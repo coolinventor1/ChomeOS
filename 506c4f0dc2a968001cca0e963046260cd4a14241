@@ -1,0 +1,939 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_d591ac22",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "These directories don\u0027t exist in this CL?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_98b23dcf",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_7881d9d7",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "These two directories don\u0027t exist in this CL?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f894a914",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This says 1 planes, but the format has 2 planes...?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_da78b4a1",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "please if (a \u0026\u0026 b) { } instead of if (a) { if (b) { } }",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_f5fa70e9",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This is never used for anything?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b8dbc18f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please explain what this function is doing. Some cases call buf_done, some call buf_queue, but nothing here seems to be about \"getting\" a \"free\" buffer, especially since the caller of this function does not use the return value in any meaningful way.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_38011177",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Indent?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_7a2ae888",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Can a context be in more than one state? Why?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_07fa66b2",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please store virtual addresses as void* and don\u0027t cast.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_da32f4f8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "What is the reasoning behind casting to these types here?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_5d96ef9f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "mutex_lock for dst, but not for src?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_35b23856",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "These two functions are always called together, and each goes through the buffer arrays. Do we need to do that twice, instead of consolidating in one function and one loop?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_e7f64ace",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Why do we need both clean_*() functions and this worker to call v4l2_m2m_buf_done() ? Is this because of display reordering?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_3add8007",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Do we need separate sizes on both queues? Are we scaling?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_872f96c8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "if (a \u0026\u0026 b)",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_a7005236",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please use buf-\u003elength",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_dda1dff8",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Each plane must have a separate fd. But we only have one plane, so please report only one plane to userspace. Userspace will handle using the fd twice if the other client needs it.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_1aebdca1",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Why do we need to do this and the following line?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_fae7f8d2",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_b59e28af",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Are we assuming that we have at most 10 jobs running? Can we instead abort any next job after the current one?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b8b501bb",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "_MEDIA_PLATFORM_MEDIATEK_MTK_VCODEC_DEC_H_\nplease similarly update all other headers.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f8ab895e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please run the CL through checkpatch to avoid issues like this end-of-line whitespace.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_e6e764d3",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "/* _MEDIA_PLATFORM_MEDIATEK_MTK_VCODEC_DEC_H_ */ at the end of the line please. Here and i other headers please.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_18c3e97f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec_drv.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Do we need to check if dev-\u003ecurr_dec_ctx is not -1 ?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_f88ee9b3",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "4k streams may have larger sizes than this.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_bc8e2501",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please use VIDEO_MAX_FRAME instead.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_a64ddcbe",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "8 is a lot, especially in 4k, that\u0027s a lot of memory. What are they needed for?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_3816b1d6",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Not used.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_1d34f766",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This enum is unused.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_3d2fb318",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Why is this a bitfield? Can we be in more than one state at once?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_3ac34080",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please use V4L2_FRMSIZE_TYPE_STEPWISE instead of DISCRETE and remove this.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_f50950e4",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This is not used anywhere apart from expbuf, so this field can be removed.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_3de8d32c",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Do we not support qp settings for vp8?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_5ad72432",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "s/@b/@/ here and below.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_b8298117",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please embed struct mtk_vcodec_buf in struct vb2_buffer, instead of having it separately. Example of how this is done: http://lxr.free-electrons.com/source/drivers/media/usb/uvc/uvcvideo.h#L356",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_67e23a1a",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "The idea behind vb2 framework is such that drivers don\u0027t need to maintain buffer status flags. If a driver gets a buffer via buf_queue, it puts it in on an internal list and it knows that all elements on that list are queued ready to use, without having to go through all buffers and checking each of them for \"queued_\" states. Similarly, when driver calls vb2_buf_done, it removes the buffer from that queue and with that it won\u0027t reuse it. Then, instead of get_free_buffer(), it\u0027s enough to just look at the list of buffers that it got from buf_queue() and haven\u0027t returned to vb2 via *_buf_done().",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_1506148f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This is never used?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_9826bd45",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Where is the definition of this struct? I don\u0027t see it in this CL.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981e7258_bddbc38f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "You could have this as private driver data of each vb2_queue instead.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_dc532161",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Parameter changes should be handled exactly before processing the buffer they were set for. So if the userspace does\n- queue buf1\n- queue buf2\n- s_ctrl X\n- queue buf3\n\nX has to be applied after finishing processing buf2, not earlier, and before processing buf3. So params have to be kept on buffers, and applied before processing the buffers, and not right after getting them via s_ctrl. If the driver is still processing buf1 when it gets the call to s_ctrl X, it cannot apply the parameters for buf2, but has to pend them and do this for buf3.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_95d8c493",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "unused.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_dc91e122",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please embed this in the vb2_buffer instead.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_1c62b936",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "You don\u0027t need this. vb2_queue has the count.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_462f5017",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "We shouldn\u0027t need mutexes for each buffer. Please explain the scenario when they are needed.\nAnd at the very least this should be in the mtk_vcodec_buf struct.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_3c5d7570",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "This field is not used.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_fc56dd52",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Not used.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_583a9556",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Not used.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_d84565c9",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Where is the definition of this struct?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8420e4b_7507a08e",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please explain.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_9c4da9bf",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Can we have both decoder and encoder running at the same time? If not, we only need one curr_ctx variable and not have two mutexes/locks, right?",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5836badf_983fdd3f",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please use BITS_TO_LONGS for finding out mask sizes.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_67b91a18",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "These irq numbers are only used in probe, so don\u0027t need to be here.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_47be1e02",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "Please use static inline functions instead of defines for type checking.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383906d1_c650e056",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-14T10:34:35Z",
+      "side": 1,
+      "message": "We don\u0027t need 4 separate contexts if they don\u0027t differ. It\u0027s enough to use the same one for everything. Different contexts are only needed if we need different allocation schemes for different planes/buffers.",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

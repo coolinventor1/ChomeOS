@@ -16,6 +16,24 @@
       "revId": "d3465b3e8bcbf852eda406bd111b33c0faadafad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3886662e_69a76597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-14T06:14:26Z",
+      "side": 1,
+      "message": "FYI...\n\n\"UPSTREAM\" is for patches cherry-picked cleanly.\n\"BACKPORT\" is for patches that need some manual fixup to cherry-pick cleanly.  A BACKPORT also requires a note (usually below the \"cherry picked from commit\" message), describing what conflicts existed, why, and how they were resolved.",
+      "parentUuid": "3886662e_092fc9c9",
+      "revId": "d3465b3e8bcbf852eda406bd111b33c0faadafad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

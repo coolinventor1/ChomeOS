@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "589a3a79_72ed983c",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T21:36:40Z",
+      "side": 1,
+      "message": "Kernel license header? Or did they stop doing that for new files?",
+      "revId": "7081e86636cfb879436f2d53f147aa9ffa7e7b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b592fa_1cf8f53d",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-14T08:32:42Z",
+      "side": 1,
+      "message": "You will want to put this in dc enable function, otherwise the H/V filter registers will not get programmed when dc resumes from suspend.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

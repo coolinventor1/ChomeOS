@@ -46,6 +46,30 @@
       "revId": "1ea97310fcc2d93af0a01acbfd4016f094afdb0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98b592fa_5cee7d00",
+        "filename": "arch/arm/boot/dts/rk3288-mickey-thermal.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-07-14T00:59:16Z",
+      "side": 1,
+      "message": "most of our concern on mickey is play the 1080p@60fps smooth,  \nand if the gpu frequency reduce to 200M, the drop frame will fast, when the mickey work, the temperature may not exceed 80C(what i test it will stable in 77C), so i think modify it to 80C will be better.",
+      "parentUuid": "1808c262_30a848e7",
+      "range": {
+        "startLine": 85,
+        "startChar": 18,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "1ea97310fcc2d93af0a01acbfd4016f094afdb0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

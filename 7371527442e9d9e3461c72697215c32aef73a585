@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "18a442b9_50bc0c58",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T03:53:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this -- if we say that the coherency model is that we flush the cache at specific points, then we get eventual coherency which is all that this requires.",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_7552c8e1",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T03:53:00Z",
+      "side": 1,
+      "message": "that is a really heavy hammer, do we really need it? Again I thought the coherency model was that we declare buffers as non-coherent, and then resolve it by hand in a couple of strategic places. These places should probably not be \"every pushbuffer ioctl\". Instead we should probably only do it when we map/unmap buffers etc.",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_d2af2419",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-14T03:53:00Z",
+      "side": 1,
+      "message": "what do you need the spinlock for? You are probably protected by other DRM mutexes, aren\u0027t you?",
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_1e8c6d07",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gm107.c",
         "patchSetId": 6

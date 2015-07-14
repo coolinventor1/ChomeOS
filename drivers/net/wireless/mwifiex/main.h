@@ -510,6 +510,7 @@ struct mwifiex_private {
 	u8 ap_11ac_enabled;
 	u32 mgmt_frame_mask;
 	struct mwifiex_roc_cfg roc_cfg;
+	struct mwifiex_ds_mem_rw mem_rw;
 };
 
 enum mwifiex_ba_status {

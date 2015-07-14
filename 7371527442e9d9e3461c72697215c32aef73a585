@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ab8a9c_1e8c6d07",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/ltc/gm107.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-14T03:27:53Z",
+      "side": 1,
+      "message": "Not needed now.",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_7a4db98e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gf100.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-14T03:27:53Z",
+      "side": 1,
+      "message": "Can be removed now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 23,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "7371527442e9d9e3461c72697215c32aef73a585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

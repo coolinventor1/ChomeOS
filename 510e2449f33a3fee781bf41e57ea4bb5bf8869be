@@ -16,6 +16,24 @@
       "revId": "510e2449f33a3fee781bf41e57ea4bb5bf8869be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_6fa3b939",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-14T22:25:58Z",
+      "side": 1,
+      "message": "I struggle with this one. I try several version, but your change works.\n\nWith this change:\n[.585796 HC 0x2b.2:0b000100008000000000140000]\n[.594615 HC resp:0080000000001300]\n\nWith your change:\n[.379906 HC 0x2b.2:0b000100008000000000140000]\n[.385292 HC resp:0080000000001300]",
+      "parentUuid": "187d22ed_6b24bdba",
+      "revId": "510e2449f33a3fee781bf41e57ea4bb5bf8869be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

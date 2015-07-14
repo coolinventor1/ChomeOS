@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ab8a9c_fe48a105",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2015-07-14T06:27:14Z",
+      "side": 1,
+      "message": "Should we use pm_request_resume() here since pm_request_resume() is safe in interrupt context while pm_runtime_resume() may not be.",
+      "revId": "d4e9b4d04c153945bcb21214e9d042079966a738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -716,6 +716,10 @@
 	};
 };
 
+&spi {
+	status = "okay";
+};
+
 &uart0 {
 	status = "okay";
 };

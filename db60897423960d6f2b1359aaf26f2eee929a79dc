@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "18a442b9_73791a6e",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c2f255_77c1eac4",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c33659_150c34c7",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "I think a better way to solve this would be:\n\nstruct tegra_dc_soc_info {\n    ...\n    const struct tegra_dc_window_soc_info *windows;\n    unsigned int num_windows;\n};\n\nThat way we don\u0027t have to reserve a fixed number of windows and additionally get a field to encode the number of supported windows on a given SoC. Like Jon says we\u0027d technically need to consider number of windows per head, but I think we can live without it for now and address it in a separate patch when we need it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c2f255_7a2e31cb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c33659_150c34c7",
       "range": {
         "startLine": 39,
         "startChar": 1,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "589a3a79_75dd8206",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a4cecc_3fb04778",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d88d4a46_51ac16aa",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -70,6 +130,24 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "I\u0027m thinking we should store a pointer to the window\u0027s SoC info structure within tegra_dc_window, so we don\u0027t have to keep indexing over and over again.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18a442b9_f3deeace",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "I think it would be more complete to have window specific soc info also in tegra_dc_soc_info structure, but if you believe that it\u0027s a perf hit everytime we dereference window_soc info in soc_info structure, I will move it outside.",
+      "parentUuid": "d88d4a46_51ac16aa",
       "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "389d8670_f485f68e",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Thierry, what would we gain by associating window soc structure in tegra plane?",
+      "parentUuid": "18a282bf_00a886e6",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "389d8670_14cefa58",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -104,6 +200,24 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "These three lines can all be collapsed into a single one.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_b5e7ead3",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389d8670_14cefa58",
       "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "18a442b9_b359c2d2",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1431,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done, please let me know if more detail about horizontal/vertical filter is needed here. Current values are derived from TRM and existing downstream driver. Thanks.",
+      "parentUuid": "f8a4cecc_7fa6cf4a",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8a6d6d3_9d99a3fd",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -138,6 +270,24 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "i should be unsigned.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_f87a492e",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "not needed anymore.",
+      "parentUuid": "b8a6d6d3_9d99a3fd",
       "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -179,6 +329,24 @@
     },
     {
       "key": {
+        "uuid": "589a3a79_d87d8529",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a6d6d3_dd104bdc",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "389bc68e_61b99634",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4
@@ -190,6 +358,24 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "This is really cumbersome. In my opinion a capabilities or flags field would work slightly better here:\n\n    .windows \u003d {\n        [0] \u003d {\n            .capabilities \u003d 0,\n        },\n        [1] \u003d {\n            .capabilities \u003d TEGRA_WINDOW_CAP_FILTER_HORIZONTAL |\n                            TEGRA_WINDOW_CAP_FILTER_VERTICAL;\n        },\n        [2] \u003d {\n            .capabilities \u003d TEGRA_WINDOW_CAP_FILTER_HORIZONTAL;\n        },\n    },\n\nThough perhaps if you reformat the above a little, the booleans will look acceptable too.",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_759008a0",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "reformatted, booleans were used for consistency with tegra_dc_soc_info.",
+      "parentUuid": "389bc68e_61b99634",
       "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -213,6 +399,24 @@
     },
     {
       "key": {
+        "uuid": "98c2f255_fa75e1a8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Latter reason. I have set it to true in https://chromium-review.googlesource.com/#/c/285213 as part of s/has_v2_blend/supports_v2_blend change suggestion. Let me know if you would prefer a separate patch for it.",
+      "parentUuid": "f8a4cecc_7f8fefb0",
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c33659_f585f88e",
         "filename": "drivers/gpu/drm/tegra/dc.h",
         "patchSetId": 4
@@ -224,6 +428,30 @@
       "writtenOn": "2015-07-14T14:33:57Z",
       "side": 1,
       "message": "Let\u0027s avoid this please. I\u0027ll provide guidance on a possible alternative further below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "db60897423960d6f2b1359aaf26f2eee929a79dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c33659_d8cbd140",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T01:38:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c33659_f585f88e",
       "range": {
         "startLine": 13,
         "startChar": 0,

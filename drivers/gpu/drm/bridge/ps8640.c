@@ -25,9 +25,8 @@
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 
-
-#define PAGE4_REV_L		0xf0
-#define PAGE4_REV_H		0xf1
+#define PAGE4_REV_L	0xf0
+#define PAGE4_REV_H	0xf1
 #define PAGE4_CHIP_L	0xf2
 #define PAGE4_CHIP_H	0xf3
 
@@ -55,13 +54,11 @@ struct ps8640_bridge {
 };
 
 static int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
-	u8 reg, u8 *value)
+		       u8 reg, u8 *value)
 {
 	int r;
 
-	u8 tx_data[] = {
-		reg,
-	};
+	u8 tx_data[] = { reg };
 	u8 rx_data[1];
 	struct i2c_msg msgs[] = {
 		{
@@ -100,7 +97,7 @@ static int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
 }
 
 static int ps8640_regw(struct i2c_client *client, u16 i2c_addr,
-	u8 reg, u8 value)
+		       u8 reg, u8 value)
 {
 	int r;
 
@@ -125,7 +122,7 @@ static int ps8640_regw(struct i2c_client *client, u16 i2c_addr,
 	}
 
 	dev_dbg(&client->dev, "%s: reg 0x%02x val 0x%02x\n",
-			__func__, reg, value);
+		__func__, reg, value);
 
 	return 0;
 }
@@ -152,9 +149,8 @@ static int ps8640_check_valid_id(struct ps8640_bridge *ps_bridge)
 	DRM_INFO("rev_id_high = 0x%x\n", rev_id_high);
 	DRM_INFO("rev_id_low = 0x%x\n", rev_id_low);
 
-
 	if ((rev_id_low == 0x00) && (rev_id_high == 0x0a) &&
-		(chip_id_low == 0x00) && (chip_id_high == 0x30))
+	    (chip_id_low == 0x00) && (chip_id_high == 0x30))
 		return 1;
 
 	return 0;
@@ -183,13 +179,10 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		container_of(bridge, struct ps8640_bridge, bridge);
 	int err;
 
-
 	DRM_INFO("ps8640_pre_enable entre %d\n", ps_bridge->enabled);
-
 
 	if (ps_bridge->enabled)
 		return;
-
 
 	regulator_set_voltage(ps_bridge->power_supplies, 3300000, 3300000);
 	err = regulator_enable(ps_bridge->power_supplies);
@@ -201,6 +194,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to prepare panel\n");
 		return;
 	}
+	gpiod_set_value(ps_bridge->gpio_pwr_1v2_n, 1);
 	gpiod_set_value(ps_bridge->gpio_pwr_n, 1);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	msleep(20);
@@ -212,10 +206,8 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 
 static void ps8640_enable(struct drm_bridge *bridge)
 {
-
 	struct ps8640_bridge *ps_bridge =
 		container_of(bridge, struct ps8640_bridge, bridge);
-
 
 	ps8640_bdg_enable(ps_bridge);
 
@@ -223,7 +215,6 @@ static void ps8640_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to enable panel\n");
 		return;
 	}
-
 }
 
 static void ps8640_disable(struct drm_bridge *bridge)
@@ -232,7 +223,6 @@ static void ps8640_disable(struct drm_bridge *bridge)
 		container_of(bridge, struct ps8640_bridge, bridge);
 
 	DRM_INFO("ps8640_disable entre %d\n", ps_bridge->enabled);
-
 
 	if (!ps_bridge->enabled)
 		return;
@@ -247,6 +237,7 @@ static void ps8640_disable(struct drm_bridge *bridge)
 	regulator_disable(ps_bridge->power_supplies);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	gpiod_set_value(ps_bridge->gpio_pwr_n, 0);
+	gpiod_set_value(ps_bridge->gpio_pwr_1v2_n, 0);
 }
 
 static void ps8640_post_disable(struct drm_bridge *bridge)
@@ -258,7 +249,6 @@ static void ps8640_post_disable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to unprepare panel\n");
 		return;
 	}
-
 }
 
 static int ps8640_get_modes(struct drm_connector *connector)
@@ -270,7 +260,7 @@ static int ps8640_get_modes(struct drm_connector *connector)
 
 	if (ps_bridge->edid) {
 		drm_mode_connector_update_edid_property(connector,
-			ps_bridge->edid);
+							ps_bridge->edid);
 		num_modes = drm_add_edid_modes(connector, ps_bridge->edid);
 	}
 
@@ -278,7 +268,7 @@ static int ps8640_get_modes(struct drm_connector *connector)
 }
 
 static int ps8640_mode_valid(struct drm_connector *connector,
-		struct drm_display_mode *mode)
+			     struct drm_display_mode *mode)
 {
 	return MODE_OK;
 }
@@ -298,7 +288,7 @@ static struct drm_connector_helper_funcs ps8640_connector_helper_funcs = {
 };
 
 static enum drm_connector_status ps8640_detect(struct drm_connector *connector,
-		bool force)
+					       bool force)
 {
 	return connector_status_connected;
 }
@@ -327,7 +317,8 @@ int ps8640_bridge_attach(struct drm_bridge *bridge)
 	}
 
 	ret = drm_connector_init(bridge->dev, &ps_bridge->connector,
-		&ps8640_connector_funcs, DRM_MODE_CONNECTOR_eDP);
+				 &ps8640_connector_funcs,
+				 DRM_MODE_CONNECTOR_eDP);
 
 	if (ret) {
 		DRM_ERROR("Failed to initialize connector with drm\n");
@@ -335,14 +326,14 @@ int ps8640_bridge_attach(struct drm_bridge *bridge)
 	}
 
 	drm_connector_helper_add(&ps_bridge->connector,
-		&ps8640_connector_helper_funcs);
+				 &ps8640_connector_helper_funcs);
 
 	drm_connector_register(&ps_bridge->connector);
 
 	ps_bridge->connector.dpms = DRM_MODE_DPMS_OFF;
 	ps_bridge->connector.encoder = bridge->encoder;
 	drm_mode_connector_attach_encoder(&ps_bridge->connector,
-		bridge->encoder);
+					  bridge->encoder);
 
 	if (ps_bridge->panel)
 		drm_panel_attach(ps_bridge->panel, &ps_bridge->connector);
@@ -350,15 +341,12 @@ int ps8640_bridge_attach(struct drm_bridge *bridge)
 	return ret;
 }
 
-
-
 static bool ps8640_bridge_mode_fixup(struct drm_bridge *bridge,
-			   const struct drm_display_mode *mode,
-			   struct drm_display_mode *adjusted_mode)
+				     const struct drm_display_mode *mode,
+				     struct drm_display_mode *adjusted_mode)
 {
 	return true;
 }
-
 
 static struct drm_bridge_funcs ps8640_bridge_funcs = {
 	.attach = ps8640_bridge_attach,
@@ -370,13 +358,12 @@ static struct drm_bridge_funcs ps8640_bridge_funcs = {
 };
 
 static int ps8640_probe(struct i2c_client *client,
-	const struct i2c_device_id *id)
+			const struct i2c_device_id *id)
 {
 	struct device *dev = &client->dev;
 	struct ps8640_bridge *ps_bridge;
 	struct device_node *np = dev->of_node;
 	struct device_node *panel_node;
-
 	int ret;
 	u32 temp_reg;
 	const u8 *edidp;
@@ -399,7 +386,6 @@ static int ps8640_probe(struct i2c_client *client,
 
 	edidp = of_get_property(np, "edid", &ps_bridge->edid_len);
 
-
 	if (edidp)
 		ps_bridge->edid = kmemdup(edidp, ps_bridge->edid_len,
 			GFP_KERNEL);
@@ -409,7 +395,6 @@ static int ps8640_probe(struct i2c_client *client,
 		dev_err(dev, "cannot get ps_bridge->power_supplies\n");
 		return PTR_ERR(ps_bridge->power_supplies);
 	}
-
 
 	ps_bridge->gpio_mode_sel_n = devm_gpiod_get(&client->dev, "mode-sel");
 	if (IS_ERR(ps_bridge->gpio_mode_sel_n)) {
@@ -448,7 +433,6 @@ static int ps8640_probe(struct i2c_client *client,
 		return ret;
 	}
 
-
 	ps_bridge->gpio_rst_n = devm_gpiod_get(&client->dev, "reset");
 	if (IS_ERR(ps_bridge->gpio_rst_n)) {
 		ret = PTR_ERR(ps_bridge->gpio_rst_n);
@@ -461,8 +445,6 @@ static int ps8640_probe(struct i2c_client *client,
 		DRM_ERROR("cannot configure gpio_rst_n\n");
 		return ret;
 	}
-
-
 
 	ret = of_property_read_u32(dev->of_node, "reg",	&temp_reg);
 	if (ret) {
@@ -484,8 +466,6 @@ static int ps8640_probe(struct i2c_client *client,
 	}
 
 	i2c_set_clientdata(client, ps_bridge);
-
-
 
 	DRM_INFO("ps8640_probe sussecsfull\n");
 
@@ -514,7 +494,6 @@ static int ps8640_suspend(struct device *dev)
 		goto errcode;
 	}
 
-
 	ps8640_disable(&ps_bridge->bridge);
 
 	return 0;
@@ -536,7 +515,6 @@ static int ps8640_resume(struct device *dev)
 		goto errcode;
 	}
 
-
 	ps8640_enable(&ps_bridge->bridge);
 
 	return 0;
@@ -550,7 +528,6 @@ static const struct dev_pm_ops ps8640_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(ps8640_suspend, ps8640_resume)
 };
 #endif
-
 
 static const struct i2c_device_id ps8640_i2c_table[] = {
 	{"parade,ps8640", 0},

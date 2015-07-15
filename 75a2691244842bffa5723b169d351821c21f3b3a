@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1809a2af_48a91f66",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-15T06:19:00Z",
+      "side": 1,
+      "message": "also set mem-\u003epa \u003d NULL",
+      "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_6b64e118",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-15T06:19:00Z",
+      "side": 1,
+      "message": "I think you want to print the address before it\u0027s set to NULL. Move the logging before dma_free_coherent.",
+      "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

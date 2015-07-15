@@ -49,6 +49,8 @@ struct ec_host_response_i2c {
 	struct ec_host_response ec_response;
 } __packed;
 
+static bool cros_ec_suspended;
+
 static inline struct cros_ec_device *to_ec_dev(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
@@ -72,6 +74,9 @@ static int cros_ec_pkt_xfer_i2c(struct cros_ec_device *ec_dev,
 	struct ec_host_response_i2c *ec_response_i2c;
 	int request_header_size = sizeof(struct ec_host_request_i2c);
 	int response_header_size = sizeof(struct ec_host_response_i2c);
+
+	if (cros_ec_suspended)
+		return 0;
 
 	i2c_msg[0].addr = client->addr;
 	i2c_msg[0].flags = 0;
@@ -189,6 +194,9 @@ static int cros_ec_cmd_xfer_i2c(struct cros_ec_device *ec_dev,
 	u8 *in_buf = NULL;
 	u8 sum;
 	struct i2c_msg i2c_msg[2];
+
+	if (cros_ec_suspended)
+		return 0;
 
 	i2c_msg[0].addr = client->addr;
 	i2c_msg[0].flags = 0;
@@ -323,20 +331,21 @@ static int cros_ec_i2c_remove(struct i2c_client *client)
 static int cros_ec_i2c_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = to_ec_dev(dev);
-
+	cros_ec_suspended = true;
 	return cros_ec_suspend(ec_dev);
 }
 
 static int cros_ec_i2c_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = to_ec_dev(dev);
-
+	cros_ec_suspended = false;
 	return cros_ec_resume(ec_dev);
 }
 #endif
 
-static SIMPLE_DEV_PM_OPS(cros_ec_i2c_pm_ops, cros_ec_i2c_suspend,
-			  cros_ec_i2c_resume);
+const struct dev_pm_ops cros_ec_i2c_pm_ops = {
+	SET_LATE_SYSTEM_SLEEP_PM_OPS(cros_ec_i2c_suspend, cros_ec_i2c_resume)
+};
 
 static const struct i2c_device_id cros_ec_i2c_id[] = {
 	{ "cros-ec-i2c", 0 },

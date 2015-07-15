@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "580f9ab1_2d04b949",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 1,
+      "message": "Add this to mt8173-oak, and disable it in -oak-rev2 / -rev1",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "a3bb630a0f3adf051ec745440a5edfe84ba04ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

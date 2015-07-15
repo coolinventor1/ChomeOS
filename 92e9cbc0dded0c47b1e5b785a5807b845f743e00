@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3886662e_c9af7119",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 0,
+      "message": "This is constant for all three, right?\nIf so, we can keep it in mt8173-oak.dtsi.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 38
+      },
+      "revId": "92e9cbc0dded0c47b1e5b785a5807b845f743e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_3de29b9c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 0,
+      "message": "All three variants enable i2c1, so let\u0027s keep this here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 1,
+        "endLine": 210,
+        "endChar": 17
+      },
+      "revId": "92e9cbc0dded0c47b1e5b785a5807b845f743e00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3886662e_e9ac3527",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 1,
+      "message": "oak-rev1 needs this too?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "4da2bec59cfa2ab40f3eddc8339f78a60f3b49e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c15a6b_1ddfd7cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 1,
+      "message": "Move all of these changes to mt8173-oak.dts\n\nFor -rev0, -rev1, -rev2, explicitly disable things that are not needed, like:\n\n\u0026bl_fixed_reg {\n  status \u003d \"disabled\";\n};\n\n\u0026i2c1 {\n  buck: mt6311@6B {\n    status \u003d \"disbaled\";\n};",
+      "revId": "4da2bec59cfa2ab40f3eddc8339f78a60f3b49e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ab8a9c_61719055",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:31:07Z",
+      "side": 1,
+      "message": "1 tab, not spaces",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "4da2bec59cfa2ab40f3eddc8339f78a60f3b49e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

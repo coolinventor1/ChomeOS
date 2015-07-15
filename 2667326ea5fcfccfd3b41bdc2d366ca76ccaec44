@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_8cdcc70b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-15T07:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_88db975b",
+      "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_cae18315",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-15T05:15:53Z",
       "side": 1,
       "message": "nit: Blank line after this line would be nice.",
+      "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_eaa1e7b5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-15T07:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_cae18315",
       "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "580f9ab1_8ab02bfd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-15T07:07:09Z",
+      "side": 1,
+      "message": "moved allocations above.",
+      "parentUuid": "580f9ab1_eadc4757",
+      "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1809a2af_a8d65b33",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-15T05:15:53Z",
       "side": 1,
       "message": "See line 1544. Also this leaks the object allocated in line 1539.",
+      "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_ebfb3189",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-15T07:07:09Z",
+      "side": 1,
+      "message": "This will not cause mem leaks as if this function fails,\n.init() will fail and then \n.fini() will be invoked for this oclass which will take care of all cleaning.\n\nSee line:1877.",
+      "parentUuid": "1809a2af_a8d65b33",
       "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

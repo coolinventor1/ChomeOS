@@ -524,6 +524,8 @@ static int __init exynos_mcpm_init(void)
 		writel(temp, EXYNOS_COMMON_OPTION(i));
 	}
 
+	exynos_cluster_power_control(1, false);
+
 	exynos_usage_count_init();
 
 	ret = mcpm_platform_register(&exynos_power_ops);

@@ -96,6 +96,26 @@
 		vin-supply = <&vcc_5v>;
 	};
 
+	bcm4354_bt_uart: bcm4354-bt-uart {
+		compatible = "brcm,brcm-bt-uart";
+		tty = "ttyS0";
+		oper-speed = <3000000>;
+		manual-fc = <1>;
+		idle-timeout = <5>;
+		configure-sleep;
+		configure-audio;
+		pcm-clockmode = <0>;
+		pcm-fillmethod = <2>;
+		pcm-fillnum = <0>;
+		pcm-fillvalue = <3>;
+		pcm-incallbitclock = <0>;
+		pcm-lsbfirst = <0>;
+		pcm-rightjustify = <0>;
+		pcm-routing = <0>;
+		pcm-shoftframesync = <0>;
+		pcm-syncmode = <0>;
+	};
+
 	bt_regulator: bt-regulator {
 		/*
 		 * On the module itself this is one of these (depending

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ab8a9c_417e9425",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:36:56Z",
+      "side": 1,
+      "message": "Move all of these to oak.dts.\n\nExplicitly disable new items in oak-rev1 / -rev2:\n\n \u0026bl_fixed_reg {\n   status \u003d \"disabled\";\n };\n\n\u0026ps8640 {\n  status \u003d \"disabled\";\n};",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "1942753b4ec87950a9d4ce38ed305a4b1b4f301a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

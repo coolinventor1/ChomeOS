@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98fcb2c6_0430b6ee",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-07-15T15:58:08Z",
+      "side": 1,
+      "message": "This is part of this dts already\n\nhttps://chromium-review.googlesource.com/282343\n\nYou can update your kernel source tree and drop this patch completely.",
+      "revId": "2b5e4020cc3a5d3d8c1396a7a9a18e0b86c27a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

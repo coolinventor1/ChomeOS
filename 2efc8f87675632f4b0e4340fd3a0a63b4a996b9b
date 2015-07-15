@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78de1e5c_0ec9eb48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:43:44Z",
+      "side": 1,
+      "message": "Remove \"FIXUP:\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "2efc8f87675632f4b0e4340fd3a0a63b4a996b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_0c01f739",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:43:44Z",
+      "side": 1,
+      "message": "You will eventually need to add BUG\u003d \u0026 TEST\u003d lines to any patches that you wish to land on chromeos-3.18.  (not the Reverts, though)",
+      "revId": "2efc8f87675632f4b0e4340fd3a0a63b4a996b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

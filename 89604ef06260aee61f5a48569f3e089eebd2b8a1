@@ -138,6 +138,29 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_e9a1f5b5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-15T05:39:56Z",
+      "side": 1,
+      "message": "The gk20a_pmu_dvfs_init() has set up the slots 0 and 7 for DVFS, can you put the slot definitions together? And please make sure you won\u0027t break the current DVFS function.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 41,
+        "endLine": 1551,
+        "endChar": 43
+      },
+      "revId": "89604ef06260aee61f5a48569f3e089eebd2b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589a3a79_3b3a0b56",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2

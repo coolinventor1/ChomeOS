@@ -16,6 +16,24 @@
       "revId": "7081e86636cfb879436f2d53f147aa9ffa7e7b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_e9cd755c",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589a3a79_72ed983c",
+      "revId": "7081e86636cfb879436f2d53f147aa9ffa7e7b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

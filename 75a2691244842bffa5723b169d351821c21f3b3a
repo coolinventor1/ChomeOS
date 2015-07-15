@@ -33,6 +33,23 @@
       "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_29e5cdca",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-15T07:35:58Z",
+      "side": 1,
+      "message": "Find a place to document what VPU is.\n\nVPU (video processor unit) is a tiny processor controlling video hardware related to video codec, scaling and color format converting. VPU interfaces with other blocks by share memory and interrupt.",
+      "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

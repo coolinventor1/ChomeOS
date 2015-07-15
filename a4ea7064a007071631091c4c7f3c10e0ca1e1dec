@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1809a2af_28782be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:02:40Z",
+      "side": 1,
+      "message": "Whenever using a SHA in a commit message like this, it is a good idea to also include the commit message subject, like this:\n\n XXX was introduced by:\n  commit 3e8008e4602ab68eb9fe7af5347701ea1e24dec1\n  CHROMIUM: thermal: of: Add support for hardware-tracked trip points",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_486b5f18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:02:40Z",
+      "side": 1,
+      "message": "introduced",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_0fad6920",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:02:40Z",
+      "side": 1,
+      "message": "nit: We usually format the BACKPORT message like:\n[wnhuang ...\n ....]\n\nAnd place it below the \"Signed-off-by\" line below the (cherry picked from ...)\n\nThis keeps the original commit message body and tags intact, up to the (cherry picked ...)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_ec05834d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:02:40Z",
+      "side": 1,
+      "message": "Hmm... this suggests that this patch was first cherry-picked into a linaro tree;  can you double check these commit SHA\u0027s are all from mainline?",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_2e3387ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:02:40Z",
+      "side": 1,
+      "message": "This patch is missing:\n\nBUG\u003d\nTEST\u003d\n\nAre all of these IPA patches missing them?  If so, please add one.  If you can\u0027t find a bug open for backporting IPA to chromeos-3.18 - please create one (I looked quickly but couldn\u0027t find one).",
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

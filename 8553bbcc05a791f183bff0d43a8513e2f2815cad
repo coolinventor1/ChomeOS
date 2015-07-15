@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "580f9ab1_aa052f1c",
+        "filename": "drivers/firmware/google/Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Okay, let me first submit a version as it is, then I\u0027ll think about refactor it into a separate module.",
+      "parentUuid": "187d22ed_31a07227",
+      "range": {
+        "startLine": 3,
+        "startChar": 29,
+        "endLine": 3,
+        "endChar": 43
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9870321a_d3e1de97",
         "filename": "drivers/firmware/google/Makefile",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2015-07-14T21:36:40Z",
       "side": 1,
       "message": "Why is vpd.o listed here and not as part of vpd-helper-y? (I think that actually does make a difference when building it as a module somehow, although I can\u0027t quite recall what right now... but I vaguely remember that there was a reason we do this two-step linking here.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 28,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_0c6577c1",
+        "filename": "drivers/firmware/google/Makefile",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9870321a_d3e1de97",
       "range": {
         "startLine": 8,
         "startChar": 28,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_e869f3a4",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9870321a_73c10ac5",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58987a8f_712042d4",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 15
@@ -76,6 +142,24 @@
       "writtenOn": "2015-07-14T21:36:40Z",
       "side": 1,
       "message": "nit: redundant with bin_attr.size",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_89dcb90b",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58987a8f_712042d4",
       "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_6cebdba1",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98975254_09f25e10",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "187d22ed_d1db968e",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 15
@@ -110,6 +212,24 @@
       "writtenOn": "2015-07-14T21:36:40Z",
       "side": 1,
       "message": "nit: goto fail, kfree(sec-\u003eraw_name), iounmap()?",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_8b238db2",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187d22ed_d1db968e",
       "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_8878376c",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187d22ed_310cf2ae",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98975254_c9f77601",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 15
@@ -150,6 +288,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_aca1c384",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98975254_c9f77601",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "187d22ed_5116c6d6",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 15
@@ -161,6 +317,24 @@
       "writtenOn": "2015-07-14T21:36:40Z",
       "side": 1,
       "message": "nit: check if ro_size is 0 first? (same for RW)",
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_ca8f4332",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-15T08:28:17Z",
+      "side": 1,
+      "message": "according to hungte, ro_size and rw_size could be zero. size being zero will not affect other memory related function, so I think we are good here.",
+      "parentUuid": "187d22ed_5116c6d6",
       "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

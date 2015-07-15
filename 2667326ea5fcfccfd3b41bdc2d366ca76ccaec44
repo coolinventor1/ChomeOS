@@ -139,6 +139,24 @@
       "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_89f5d97d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-15T07:27:37Z",
+      "side": 1,
+      "message": "Hmm, OK. Unfortunately nouveau object semantics are not well documented, so I wasn\u0027t aware of this.",
+      "parentUuid": "78de1e5c_ebfb3189",
+      "revId": "2667326ea5fcfccfd3b41bdc2d366ca76ccaec44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

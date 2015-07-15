@@ -147,6 +147,7 @@
 			reg = <3>;
 			cci-control-port = <&cci_control1>;
 		};
+#if 0
 		cpu@4 {
 			device_type = "cpu";
 			compatible = "arm,cortex-a7";
@@ -171,6 +172,7 @@
 			reg = <0x103>;
 			cci-control-port = <&cci_control0>;
 		};
+#endif
 	};
 
 	cci@10d20000 {

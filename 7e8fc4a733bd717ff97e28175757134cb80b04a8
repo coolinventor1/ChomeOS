@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "580f9ab1_0d01f539",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:36:56Z",
+      "side": 1,
+      "message": "tab not spaces",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 4
+      },
+      "revId": "7e8fc4a733bd717ff97e28175757134cb80b04a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_aed777e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:36:56Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "7e8fc4a733bd717ff97e28175757134cb80b04a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_4f1db1eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-15T17:36:56Z",
+      "side": 1,
+      "message": "This oak-rev3 stuff should all move to mt8173-oak.dtsi since it is the new \"default\".\n\noak-rev1 \u0026 oak-rev2 should then disable / change any of these new defaults that they do not support.\n\nLike, where is the EDID blob?  Do we no longer need that?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "7e8fc4a733bd717ff97e28175757134cb80b04a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

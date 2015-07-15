@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58987a8f_dc0f2569",
+        "filename": "drivers/thermal/tegra/tegra_soctherm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-15T00:14:11Z",
+      "side": 1,
+      "message": "Can you explain why you disable the soctherm clk on resume?",
+      "range": {
+        "startLine": 2593,
+        "startChar": 0,
+        "endLine": 2593,
+        "endChar": 34
+      },
+      "revId": "80b9a7ae312459fe0d2cb6c41522447193e9ffa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

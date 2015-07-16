@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "580f9ab1_6d0ab1da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T05:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_28782be7",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_35475271",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T05:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_486b5f18",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_0fad6920",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2015-07-15T17:02:40Z",
       "side": 1,
       "message": "nit: We usually format the BACKPORT message like:\n[wnhuang ...\n ....]\n\nAnd place it below the \"Signed-off-by\" line below the (cherry picked from ...)\n\nThis keeps the original commit message body and tags intact, up to the (cherry picked ...)",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_5130b4a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T05:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_0fad6920",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_0c4e97b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T05:59:31Z",
+      "side": 1,
+      "message": "Just checked all the hashes, they are all in mainline (in linux-soc-thermal/next).",
+      "parentUuid": "3812e6d8_ec05834d",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 47
+      },
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78de1e5c_2e3387ff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -105,6 +201,24 @@
       "writtenOn": "2015-07-15T17:02:40Z",
       "side": 1,
       "message": "This patch is missing:\n\nBUG\u003d\nTEST\u003d\n\nAre all of these IPA patches missing them?  If so, please add one.  If you can\u0027t find a bug open for backporting IPA to chromeos-3.18 - please create one (I looked quickly but couldn\u0027t find one).",
+      "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_554ade78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T05:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78de1e5c_2e3387ff",
       "revId": "a4ea7064a007071631091c4c7f3c10e0ca1e1dec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

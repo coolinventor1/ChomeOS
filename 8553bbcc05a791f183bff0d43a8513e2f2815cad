@@ -382,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_8c89672f",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3812e6d8_cce19f15",
+      "range": {
+        "startLine": 256,
+        "startChar": 27,
+        "endLine": 256,
+        "endChar": 45
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1809a2af_48a23ffe",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 15
@@ -393,6 +417,30 @@
       "writtenOn": "2015-07-15T15:01:17Z",
       "side": 1,
       "message": "just rw_vpd",
+      "range": {
+        "startLine": 257,
+        "startChar": 27,
+        "endLine": 257,
+        "endChar": 45
+      },
+      "revId": "8553bbcc05a791f183bff0d43a8513e2f2815cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_2d6ef9f6",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_48a23ffe",
       "range": {
         "startLine": 257,
         "startChar": 27,

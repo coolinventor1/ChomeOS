@@ -42,6 +42,10 @@ static int nouveau_platform_power_up(struct nouveau_platform_gpu *gpu)
 	if (err)
 		goto err_power;
 
+	clk_prepare_enable(gpu->clk_fuse);
+	udelay(1);
+	clk_disable_unprepare(gpu->clk_fuse);
+
 	err = clk_prepare_enable(gpu->clk_emc);
 	if (err)
 		goto err_clk_emc;
@@ -233,6 +237,10 @@ static int nouveau_platform_probe(struct platform_device *pdev)
 
 	nouveau_platform_probe_iommu(&pdev->dev, gpu);
 
+	gpu->clk_fuse = clk_get_sys("fuse", "fuse");
+	if (IS_ERR(gpu->clk_fuse))
+		return PTR_ERR(gpu->clk_fuse);
+
 	err = nouveau_platform_power_up(gpu);
 	if (err)
 		return err;
@@ -274,6 +282,8 @@ static int nouveau_platform_remove(struct platform_device *pdev)
 	nouveau_drm_device_remove(drm_dev);
 
 	err = nouveau_platform_power_down(gpu);
+
+	clk_put(gpu->clk_fuse);
 
 	nouveau_platform_remove_iommu(&pdev->dev, gpu);
 

@@ -515,6 +515,40 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_f5dd4a8a",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-16T08:08:27Z",
+      "side": 1,
+      "message": "Different places use different names. For example, chrome uses visible size and coded size. It\u0027s not obvious to me that buf size is coded size and pic size is visible size.\n\nSo please help document buf_w/buf_h are aligned up from pic_w and pic_h and give an example. E.g. suppose picture size is 176x144. Buffer size will be aligned to 176x160.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_6f3985dd",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-16T08:08:27Z",
+      "side": 1,
+      "message": "Can we just use struct v4l2_rect and handle the conversion in get_crop_info? Then we won\u0027t need vdec_crop_info.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_ef48dd05",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 28

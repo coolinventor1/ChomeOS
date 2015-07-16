@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3837466d_f079cef2",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-eeprom-parse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-07-16T21:46:57Z",
+      "side": 1,
+      "message": "This seems redundant.  The same check is being done on line 775 also.",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5834fa65_d6884473",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-fw-file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-07-16T21:46:57Z",
+      "side": 1,
+      "message": "nit: there\u0027s no \"reserved2\" field.",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e024a_9af73dca",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-nvm-parse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-07-16T21:46:57Z",
+      "side": 1,
+      "message": "This check seems redundant since the same check happens on line 374 and num_rx_ants, num_tx_ants are not getting updated between that check and this one.",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "ba255612137f4df50eb00d72889000b44789ae37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5834fa65_6b20712d",
+        "filename": "drivers/mailbox/tegra-xusb-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-16T16:10:05Z",
+      "side": 1,
+      "message": "Since there can only be at most one transaction outstanding at any given time across both channels, I don\u0027t think it\u0027s necessary.",
+      "parentUuid": "98e3d21e_55d53eac",
+      "revId": "ba255612137f4df50eb00d72889000b44789ae37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

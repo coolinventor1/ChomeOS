@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_2ff5c5f8",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183e024a_c30ac829",
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8404ed5_02b74c77",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 19
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_6c7f538b",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8404ed5_02b74c77",
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3837466d_443ec094",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 19
@@ -47,6 +83,30 @@
       "writtenOn": "2015-07-15T20:02:00Z",
       "side": 1,
       "message": "nit: and this should technically also be some iomem-compliant version of this function, but we haven\u0027t done that correctly in the memconsole driver either so I guess we don\u0027t really care too much. (It doesn\u0027t effectively make a difference, I think it\u0027s only to suppress warnings when you compile with some memory access validating stuff...)",
+      "range": {
+        "startLine": 122,
+        "startChar": 8,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_cfac01fd",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Noted, thanks Julius!",
+      "parentUuid": "3837466d_443ec094",
       "range": {
         "startLine": 122,
         "startChar": 8,
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_0ff20911",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183e024a_a305441c",
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78f7fee1_6f073cd1",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 19
@@ -104,6 +182,30 @@
       "writtenOn": "2015-07-15T20:02:00Z",
       "side": 1,
       "message": "nit: should be tagged __iomem",
+      "range": {
+        "startLine": 203,
+        "startChar": 8,
+        "endLine": 203,
+        "endChar": 17
+      },
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_ebdc4d57",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f7fee1_6f073cd1",
       "range": {
         "startLine": 203,
         "startChar": 8,
@@ -133,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_2c795ba4",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8404ed5_e2482806",
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78f7fee1_af3d347c",
         "filename": "drivers/firmware/google/vpd.c",
         "patchSetId": 19
@@ -144,6 +264,24 @@
       "writtenOn": "2015-07-15T20:02:00Z",
       "side": 1,
       "message": "nit: why not pass on the underlying error code?",
+      "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_efa7bd17",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-16T00:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f7fee1_af3d347c",
       "revId": "2badd64bf4ff3249aac030e6b582265d45a7df7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

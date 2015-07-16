@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1809a2af_eb620d39",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2015-07-16T10:32:24Z",
+      "side": 1,
+      "message": "Should we change this to\n.hsic_port_offset \u003d 5,\n\nfor Tegra124?",
+      "revId": "b1266d42c97e09386c6a99ce81246ac67adbef34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

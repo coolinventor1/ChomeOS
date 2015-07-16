@@ -111,3 +111,7 @@
 		};
 	};
 };
+
+&usb_host0_ehci {
+	status = "disabled";
+};

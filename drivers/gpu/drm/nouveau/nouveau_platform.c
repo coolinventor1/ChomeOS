@@ -39,10 +39,13 @@
 static int nouveau_platform_power_up(struct nouveau_platform_gpu *gpu)
 {
 	int err;
+	u32 val;
 
 	err = regulator_enable(gpu->vdd);
 	if (err)
 		goto err_power;
+
+	tegra_fuse_readl(0x100, &val);
 
 	err = clk_prepare_enable(gpu->clk_emc);
 	if (err)

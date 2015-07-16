@@ -63,6 +63,18 @@
 			cooling-device =
 				<&gpu 2 2>;
 		};
+
+		dmc_map0 {
+			trip = <&cpu_alert0>;
+			cooling-device =
+				<&dmc 1 1>;
+		};
+
+		dmc_map1 {
+			trip = <&cpu_alert1>;
+			cooling-device =
+				<&dmc 1 THERMAL_NO_LIMIT>;
+		};
 	};
 };
 
@@ -119,5 +131,12 @@
 			cooling-device =
 				<&gpu 2 THERMAL_NO_LIMIT>;
 		};
+
+		dmc_map0 {
+			trip = <&gpu_alert0>;
+			cooling-device =
+				<&dmc THERMAL_NO_LIMIT 1>;
+		};
+
 	};
 };

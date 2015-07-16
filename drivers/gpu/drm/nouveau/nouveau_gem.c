@@ -264,6 +264,8 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 
 		/* Need to rewrite page tables */
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
+		if ((nvbo->tile_flags >> 16) & 0x1)
+			mem->cached = 0;
 		nvkm_vm_map(vma, nvbo->bo.mem.mm_node);
 
 unreserve:
@@ -1054,9 +1056,6 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	pb_data->bo = bo;
 	ret = nouveau_abi16_put(abi16, ret);
 
-	/* Make sure that our push buffers are coherent with GPU L2 cache. */
-	nouveau_l2_invalidate(drm);
-
 	spin_lock_irqsave(&chan->pushbuf_lock, flags);
 	run_queue = list_empty(&chan->pushbuf_queue);
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
@@ -1171,9 +1170,6 @@ nouveau_gem_ioctl_pushbuf(struct drm_device *dev, void *data,
 			goto out;
 		}
 	}
-
-	/* Make sure that our push buffers are coherent with GPU L2 cache. */
-	nouveau_l2_invalidate(drm);
 
 	if (chan->dma.ib_max) {
 		ret = nouveau_dma_wait(chan, req->nr_push + 1, 16);

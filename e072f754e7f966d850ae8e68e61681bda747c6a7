@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "183e024a_8f1dc1ee",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-16T18:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_cd9f5de0",
+      "revId": "e072f754e7f966d850ae8e68e61681bda747c6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_4d712d55",
         "filename": "drivers/clk/tegra/clk-pll.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-16T07:13:41Z",
       "side": 1,
       "message": "Andrew B.,\nCould you help adding this per Tegra210 TRM?\n\n\n\treg \u003d readl_relaxed(clk_base + XUSB_PLL_CFG0);\n\treg \u0026\u003d ~XUSB_PLL_CFG0_PLLU_LOCK_DLY;\n\twritel_relaxed(reg, clk_base + XUSB_PLL_CFG0);\n\n\tudelay(1);",
+      "revId": "e072f754e7f966d850ae8e68e61681bda747c6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5834fa65_36dc1087",
+        "filename": "drivers/clk/tegra/clk-pll.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2579,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-16T18:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_4d712d55",
       "revId": "e072f754e7f966d850ae8e68e61681bda747c6a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

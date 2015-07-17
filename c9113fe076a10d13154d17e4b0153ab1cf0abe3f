@@ -52,6 +52,24 @@
       "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8caaadd_6633aefe",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-17T07:12:42Z",
+      "side": 1,
+      "message": "1) You said \"toggled only if it could be requested\". I mean no one will request because this issue can not be exactly detected before it occurs. So it can not be requested.\n\n2) I assume this code is only for Smaug, isn\u0027t it correct ? I understand your concern about the compatibility now.\n\n3) Agree. \n\nAnother question, I should create a new patch if I change the DT, right? Thanks",
+      "parentUuid": "981672ff_d4ecdc42",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

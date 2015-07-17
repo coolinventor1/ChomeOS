@@ -16,6 +16,24 @@
       "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58095adc_bdecab8c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-17T06:41:39Z",
+      "side": 1,
+      "message": "First, no one will request to toggle because no one can exactly detect this issue through SW method before the issue occurs \n\nSecond, I am curious about why you think it will break existing platform ? In fact, AFAIK, some existing platforms, such as Benson\u0027s and mine, are rescued from broken status by this patch, and some other non-broken existing platforms are not broken by this patch. \n\nThird, if the \"clk_get_sys\" makes it like a HACK. I could add it into DT. However, I am still worried about that someone may said that the \"TEGRA210_CLK_FUSE\" in the \"gpu\" node is like a HACK....\n\nAnyway, if you think it is like a HACK, I can change it.But may I know it is possible for this HACK to be landed ? Because I can not \"verified +1\" on the other GPU suspend/resume patches, some of which are \"codereview+2\"\n\nThanks !",
+      "parentUuid": "78a61e29_6b79c1a3",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

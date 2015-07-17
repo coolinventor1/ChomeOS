@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8a1ca0d_4e17b34c",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 27
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2015-07-17T07:31:19Z",
+      "side": 1,
+      "message": "I think you don\u0027t need OF anymore right?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "24bb6c9bc5f607a58d2023cb6b5a3f914e1a1d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78a61e29_6b79c1a3",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T06:00:58Z",
+      "side": 1,
+      "message": "Hmm, using clk_get_sys() still makes this a HACK. Clocks should be properly looked up from DT. However to not break existing platforms, I believe it should be made optional and toggled only if it could be requested.",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

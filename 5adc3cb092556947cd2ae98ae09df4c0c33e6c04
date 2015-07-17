@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "78a61e29_cb2d55ce",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-17T01:53:37Z",
+      "side": 1,
+      "message": "Yes, this is a problem.\nHow about to add nvkm_volt_set_unlock() and nvkm_volt_get_unlock(), so that we can call therm_lock in here.",
+      "parentUuid": "58823a52_35b3bad6",
+      "revId": "5adc3cb092556947cd2ae98ae09df4c0c33e6c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58823a52_55951e0d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-17T00:58:58Z",
       "side": 1,
       "message": "please assert that we hold the lock instead -- it will make it future proof (and is also just 1 line)",
+      "revId": "5adc3cb092556947cd2ae98ae09df4c0c33e6c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "380ca6ed_f9d63734",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-17T01:53:37Z",
+      "side": 1,
+      "message": "Sorry, do you mean to add a line BUG_ON(!mutex_is_locked(\u0026therm_lock)); in this function ?",
+      "parentUuid": "58823a52_55951e0d",
       "revId": "5adc3cb092556947cd2ae98ae09df4c0c33e6c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

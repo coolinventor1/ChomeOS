@@ -61,6 +61,24 @@
     },
     {
       "key": {
+        "uuid": "981672ff_941a6428",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T04:35:47Z",
+      "side": 1,
+      "message": "Not that I wouldn\u0027t agree with you, but I\u0027m just trying to be consistent with what\u0027s already in the code.\n\nEven though I can see only one implementation of nvkm_ltc interface and it is in nvkm/subdev/ltc/base.c, somehow all the users call it through the function pointers of nvkm_ltc - see `git grep \"ltc\\-\u003e\" drivers/gpu/drm/nouveau/`.",
+      "parentUuid": "d8a1ca0d_6e1d4f93",
+      "revId": "aceb89fa00806c60b53fafd1ddd12de72eb1ea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7811be08_13ee6cff",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 10

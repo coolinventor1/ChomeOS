@@ -34,6 +34,58 @@
       "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981672ff_74fb483d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T04:23:45Z",
+      "side": 1,
+      "message": "Let\u0027s keep the discussion separate from this patch, so we can enable second client set on GM20B. Current kernel code uses 128K pages and this patch shouldn\u0027t attempt to change it. Such unrelated change should be done in a separate patch, after the sync w/ gfx and CUDA teams happen.",
+      "parentUuid": "f8420e4b_4fb9ad17",
+      "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981672ff_d4eb3c70",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T04:23:45Z",
+      "side": 1,
+      "message": "Looks like this write is the only difference from gk20a. Could we simply call gk20a_fb_init() from here and then add the write?",
+      "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98abd2ef_2c4d1390",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T04:23:45Z",
+      "side": 1,
+      "message": "Looks like it is the same as gk20a. Could we reuse the ctor?",
+      "revId": "9dddf619f0a75d07c7003ee2553c4c893760b349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

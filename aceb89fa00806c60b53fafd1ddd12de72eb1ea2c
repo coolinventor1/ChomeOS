@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "d8a1ca0d_6e1d4f93",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-07-17T03:22:10Z",
+      "side": 1,
+      "message": "It is just that I don\u0027t see the point of having invalidate and flush operands in struct nvkm_ltc, when we have the exact same in nvkm_ltc_impl. The invalidate/flush ops of nvkm_ltc end up always being set to nvkm_ltc_invalidate/nvkm_ltc_flush and the only abstraction taking place is that of nvkm_ltc_impl. I.e. we are using function pointers for what is fixed-functions, so we could simply get rid of them and make nvkm_ltc_invalidate/flush part of the LTC public interface and simplify things.\n\nOr am I missing something?",
+      "parentUuid": "f8ecce3d_9fd273f9",
+      "revId": "aceb89fa00806c60b53fafd1ddd12de72eb1ea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7811be08_13ee6cff",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 10

@@ -85,6 +85,7 @@
 			resets = <&tegra_car TEGRA210_CLK_DISP1>;
 			reset-names = "dc";
 			iommus = <&mc TEGRA_SWGROUP_DC>;
+			lamc = <&mc TEGRA_CLIENT_DISPLAY0A TEGRA_CLIENT_DISPLAY0B TEGRA_CLIENT_DISPLAY0C>;
 			nvidia,head = <0>;
 		};
 
@@ -844,6 +845,7 @@
 		interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>;
 
 		#iommu-cells = <1>;
+		#lamc-cells = <3>;
         };
 
 	emc: memory-controller@7001b000 {

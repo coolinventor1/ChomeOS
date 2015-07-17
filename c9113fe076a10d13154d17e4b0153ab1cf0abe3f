@@ -70,6 +70,24 @@
       "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8ecce3d_7f2def48",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T07:48:47Z",
+      "side": 1,
+      "message": "1) (The clock) should be made optional and toggled only if it could be requested (in probe). See point 2) from my previous reply.\n\n2) Well, chromeos-3.18 kernel tree is not only for Smaug, if this is what you mean. Moreover it is desired to develop with upstreamability in mind, so if you implement the patch right it could be upstreamed strightaway. And obviously upstream needs to support many different boards than Smaug.\n\n4) Yes, you should add separate patch with adds necessary clock to tegra210 dtsi and also a separate patch which updates respective DT binding documentation (assuming that one already exists for gm20b...).",
+      "parentUuid": "d8caaadd_6633aefe",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "6eeda49e0ed98bfb7d0ff88ce5317293524f7499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f88e8e7f_436b26e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-07-17T15:51:49Z",
+      "side": 1,
+      "message": "I agree that we should have at least a short explanation for why we need this in the commit description and preferrably also a link to a bug entry with more details of what this fixes.\n\nOtherwise, this looks good. (Indeed, removing these from dragon_defconfig is the correct approach for this platform.)",
+      "parentUuid": "3e700ec3_d6e2f5c0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "6eeda49e0ed98bfb7d0ff88ce5317293524f7499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

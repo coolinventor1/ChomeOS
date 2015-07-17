@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98abd2ef_0c4ad777",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-17T04:23:04Z",
+      "side": 1,
+      "message": "Was an official ID ever assigned?",
+      "revId": "c7a577a025e0f5ec29dc39ed4d3b1b4de7180de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

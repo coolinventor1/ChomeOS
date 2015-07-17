@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7811be08_33f1e8df",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-07-17T02:33:44Z",
+      "side": 1,
+      "message": "Can\u0027t you call nvkm_ltc_invalidate() here?",
+      "range": {
+        "startLine": 470,
+        "startChar": 20,
+        "endLine": 470,
+        "endChar": 21
+      },
+      "revId": "aceb89fa00806c60b53fafd1ddd12de72eb1ea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7811be08_13ee6cff",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-07-17T02:33:44Z",
+      "side": 1,
+      "message": "Same thing with nvkm_ltc_flush() here.",
+      "revId": "aceb89fa00806c60b53fafd1ddd12de72eb1ea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

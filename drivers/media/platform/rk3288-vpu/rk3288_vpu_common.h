@@ -193,6 +193,10 @@ struct rk3288_vpu_dev {
 	struct rk3288_vpu_ctx *current_ctx;
 	wait_queue_head_t run_wq;
 	struct delayed_work watchdog_work;
+	enum rk3288_vpu_ctx_mode last_mode;
+	struct rk3288_vpu_ctx *dummy_encode_ctx;
+	struct rk3288_vpu_aux_buf dummy_encode_src[RK3288_VPU_MAX_PLANES];
+	struct rk3288_vpu_aux_buf dummy_encode_dst;
 };
 
 /**

@@ -7,7 +7,7 @@ if GOLDFISH
 source "drivers/platform/goldfish/Kconfig"
 endif
 
-if ARM
+if ARM || ARM64
 source "drivers/platform/arm/Kconfig"
 endif
 

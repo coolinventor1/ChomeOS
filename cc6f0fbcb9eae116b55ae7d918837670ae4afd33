@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981672ff_947ee4d7",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2015-07-17T09:08:07Z",
+      "side": 1,
+      "message": "set flush enable here (TRM:9.2.7)",
+      "revId": "cc6f0fbcb9eae116b55ae7d918837670ae4afd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981672ff_f483d855",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2015-07-17T09:08:07Z",
+      "side": 1,
+      "message": "clear flush enable here (TRM:9.2.7)",
+      "revId": "cc6f0fbcb9eae116b55ae7d918837670ae4afd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

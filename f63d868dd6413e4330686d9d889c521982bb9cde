@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b8709650_568f6ab0",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-fw-file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-07-17T17:42:31Z",
+      "side": 1,
+      "message": "ah, I missed that one since I was expecting reserved2 to be after reserved1.",
+      "parentUuid": "18d1a28c_88b87716",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "183e024a_9af73dca",
         "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-nvm-parse.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "yeah, true. same comment as on the first one though - this is coming straight from our internal code base, I can of course rebuild it from there from scratch, but then I\u0027ll end up updating all 5 patches now, not sure the churn is worth it?",
       "parentUuid": "183e024a_9af73dca",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f88e8e7f_e3901aa5",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-nvm-parse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-07-17T17:42:31Z",
+      "side": 1,
+      "message": "No, not worth it since it doesn\u0027t cause/fix any real bugs, just code cleanliness.  It\u0027s ok to do this in the next core version update.",
+      "parentUuid": "b89c16d9_addc5d56",
       "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

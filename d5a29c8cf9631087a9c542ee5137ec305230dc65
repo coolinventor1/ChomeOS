@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58823a52_58479521",
+        "filename": "arch/arm/boot/dts/rk3288-danger-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-17T16:44:13Z",
+      "side": 1,
+      "message": "Please remove this extra blank line.",
+      "revId": "d5a29c8cf9631087a9c542ee5137ec305230dc65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

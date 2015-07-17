@@ -34,6 +34,24 @@
       "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "981672ff_d4ecdc42",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T06:52:10Z",
+      "side": 1,
+      "message": "1) Sorry, I\u0027m not sure what you mean nor to which my point it is a reply.\n\n2) There are other platforms using Nouveau, not only GM20B and not only Smaug. Do all Tegra SoCs using Nouveau have fuse clock called \"fuse\" in the clock driver?\n\nAnyway, this point was an implementation hint for DT lookup, because compatibility with existing DT binaries must be preserved, so probe cannot fail if an older board (which doesn\u0027t require the fuse workaround) doesn\u0027t have the fuse clock specified in DT.\n\n3) clk_get_sys() makes this a hack because it exports knowledge (the system name of the clock) from the clock driver to this driver. It also adds implicit dependency between drivers, unlisted in DT.\n\nSo if toggling the fuse clock is indeed necessary for the GPU to work on T210 or Smaug, I don\u0027t see why someone could call this a hack, if we have this dependency explicitly specified in DT and it is optional so it isn\u0027t executed on other platforms.\n\n---\n\nWell, it shouldn\u0027t require much effort to add proper DT look-up, so I\u0027d rather avoid committing this as is now.",
+      "parentUuid": "58095adc_bdecab8c",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

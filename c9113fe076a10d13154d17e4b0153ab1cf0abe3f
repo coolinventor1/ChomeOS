@@ -88,6 +88,24 @@
       "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "386e667b_8fbb7960",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-17T16:38:48Z",
+      "side": 1,
+      "message": "The nouveau_platform code (this file) only covers gk20a and gk20b though. So if this clock is also required on gk20a, then this code is upstreamable.",
+      "parentUuid": "f8ecce3d_7f2def48",
+      "revId": "c9113fe076a10d13154d17e4b0153ab1cf0abe3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

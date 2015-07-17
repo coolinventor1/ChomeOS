@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "f8ecce3d_9fd273f9",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-17T03:07:05Z",
+      "side": 1,
+      "message": "Hmm, my understanding was that nvkm_ltc_invalidate() in ltc/base.c was only an implementation of certain interface and here we should rather call the active implementation. See ltc/base.c, where nvkm_ltc_invalidate() is a static function and assigned to respective function pointer inside struct nvkm_ltc in nvkm_ltc_create_(), such as other \"methods\".",
+      "parentUuid": "7811be08_33f1e8df",
+      "revId": "aceb89fa00806c60b53fafd1ddd12de72eb1ea2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7811be08_13ee6cff",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 10

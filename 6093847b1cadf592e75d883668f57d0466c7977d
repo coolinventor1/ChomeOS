@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ecce3d_7f332ffe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-17T02:54:16Z",
+      "side": 1,
+      "message": "Please insert:\n\n(am from \u003cpatchwork URL here\u003e)",
+      "revId": "6093847b1cadf592e75d883668f57d0466c7977d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8a1ca0d_ce2d63ce",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-17T02:54:16Z",
+      "side": 1,
+      "message": "Probably don\u0027t need this extra blank line.",
+      "revId": "6093847b1cadf592e75d883668f57d0466c7977d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

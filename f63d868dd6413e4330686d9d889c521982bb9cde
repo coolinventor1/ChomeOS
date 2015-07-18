@@ -140,6 +140,24 @@
       "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b89c16d9_0d6bf118",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/iwl-nvm-parse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2015-07-18T18:52:40Z",
+      "side": 1,
+      "message": "Sorry about that.\nFWIW - in future core versions, there is only one occurrence of this if - the first one.\nPlease note that this code does something only on 3165 which is not used in Chrome system IIRC.",
+      "parentUuid": "f88e8e7f_e3901aa5",
+      "revId": "f63d868dd6413e4330686d9d889c521982bb9cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

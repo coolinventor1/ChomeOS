@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b83896b1_b043f6f7",
+        "filename": "drivers/soc/tegra/fuse/fuse-tegra30.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-07-20T21:44:31Z",
+      "side": 1,
+      "message": "Do I need to set PMC_FUSE_CTRL here along the lines of the downstream kernel:\n                        reg \u003d tegra_read_pmc_reg(PMC_FUSE_CTRL);\n                        reg \u0026\u003d ~(PMC_FUSE_CTRL_PS18_LATCH_CLEAR);\n                        tegra_write_pmc_reg(reg, PMC_FUSE_CTRL);\n                        mdelay(1);\n                        reg |\u003d (PMC_FUSE_CTRL_PS18_LATCH_SET);\n                        tegra_write_pmc_reg(reg, PMC_FUSE_CTRL);\n                        mdelay(1);\n\nThe downstream kernel gates that based on chip, but we\u0027ve actually got an always on regulator attached to VPP_FUSE.",
+      "revId": "82952f3d288afb0516bcd8b44e4320ebac343341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

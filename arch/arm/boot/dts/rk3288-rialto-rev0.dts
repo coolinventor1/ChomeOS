@@ -109,7 +109,19 @@
 	};
 };
 
+&cpu2 {
+	status = "disabled";
+};
+
+&cpu3 {
+	status = "disabled";
+};
+
 &dmc {
+	status = "disabled";
+};
+
+&gpu {
 	status = "disabled";
 };
 

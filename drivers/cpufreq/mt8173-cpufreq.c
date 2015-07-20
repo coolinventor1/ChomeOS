@@ -28,7 +28,8 @@
 #define MAX_VOLT_SHIFT		(200000)
 #define MAX_VOLT_LIMIT		(1150000)
 #define VOLT_TOL		(10000)
-
+#define CAPACITANCE_LITTLE	(263)
+#define CAPACITANCE_BIG		(530)
 /*
  * The struct mtk_cpu_dvfs_info holds necessary information for doing CPU DVFS
  * on each CPU power/clock domain of Mediatek SoCs. Each CPU cluster in
@@ -50,6 +51,64 @@ struct mtk_cpu_dvfs_info {
 	int intermediate_voltage;
 	bool need_voltage_tracking;
 };
+
+#ifdef CONFIG_THERMAL_GOV_POWER_ALLOCATOR
+struct mtk_cpu_static_power {
+	unsigned long voltage;
+	unsigned int power;
+};
+
+static const struct mtk_cpu_static_power mtk_ca53_static_power[] = {
+	{859000, 55},
+	{908000, 79},
+	{983000, 122},
+	{1009000, 181},
+	{1028000, 175},
+	{1083000, 233},
+	{1109000, 315},
+	{1125000, 240},
+};
+#define MTK_CA53_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca53_static_power)
+
+static const struct mtk_cpu_static_power mtk_ca57_static_power[] = {
+	{828000, 95},
+	{867000, 148},
+	{927000, 167},
+	{968000, 236},
+	{1007000, 404},
+	{1049000, 349},
+	{1089000, 550},
+	{1125000, 547},
+};
+#define MTK_CA57_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca57_static_power)
+
+int plat_get_static(cpumask_t *cpumask, int interval,
+				unsigned long voltage, u32 *power){
+
+	int nr_cpus = cpumask_weight(cpumask), i;
+
+	*power = 0;
+
+	if (nr_cpus) {
+		if (cpumask_test_cpu(0, cpumask)) {
+			for (i = 0; i < MTK_CA53_STATIC_POWER_TABLE_LEN; i++) {
+				if (voltage > mtk_ca53_static_power[i].voltage)
+					continue;
+				*power = mtk_ca53_static_power[i].power;
+				break;
+			}
+		} else{
+			for (i = 0 ; i < MTK_CA57_STATIC_POWER_TABLE_LEN; i++) {
+				if (voltage > mtk_ca57_static_power[i].voltage)
+					continue;
+				*power = mtk_ca57_static_power[i].power;
+				break;
+			}
+		}
+	}
+	return 0;
+}
+#endif
 
 static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 					int new_vproc)
@@ -272,9 +331,21 @@ static void mtk_cpufreq_ready(struct cpufreq_policy *policy)
 		return;
 
 	if (of_find_property(np, "#cooling-cells", NULL)) {
+#ifdef	CONFIG_THERMAL_GOV_POWER_ALLOCATOR
+		if (cpumask_test_cpu(0, policy->related_cpus))
+			info->cdev = of_cpufreq_power_cooling_register(np,
+				policy->related_cpus,
+				CAPACITANCE_LITTLE,
+				plat_get_static);
+		else
+			info->cdev = of_cpufreq_power_cooling_register(np,
+				policy->related_cpus,
+				CAPACITANCE_BIG,
+				plat_get_static);
+#else
 		info->cdev = of_cpufreq_cooling_register(np,
 							 policy->related_cpus);
-
+#endif
 		if (IS_ERR(info->cdev)) {
 			dev_err(info->cpu_dev,
 				"running cpufreq without cooling device: %ld\n",

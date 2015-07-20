@@ -12,8 +12,6 @@
  */
 
 #include <dt-bindings/clock/mt8173-clk.h>
-#include <dt-bindings/iommu/mt8173-iommu-port.h>
-#include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/memory/mt8173-larb-port.h>

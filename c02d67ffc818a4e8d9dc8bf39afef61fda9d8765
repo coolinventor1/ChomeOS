@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8f38a19_47d824e6",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-20T18:10:28Z",
+      "side": 1,
+      "message": "I think you need to check for !IS_ERR(gpu-\u003eclk_fuse) here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "c02d67ffc818a4e8d9dc8bf39afef61fda9d8765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

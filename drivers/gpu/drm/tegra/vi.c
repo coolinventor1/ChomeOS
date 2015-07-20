@@ -23,6 +23,7 @@
 #include <linux/iommu.h>
 #include <linux/regulator/consumer.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 
 #include "drm.h"
 #include "vi.h"
@@ -42,6 +43,7 @@ struct vi {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+        struct clk *emc_clk;
 	struct reset_control *rst;
 	struct regulator *reg;
 
@@ -78,6 +80,7 @@ static int vi_power_off(struct device *dev)
 	}
 
 	clk_disable_unprepare(vi->clk);
+        clk_disable_unprepare(vi->emc_clk);
 
 	return tegra_powergate_power_off(vi->config->powergate_id);
 }
@@ -87,21 +90,30 @@ static int vi_power_on(struct device *dev)
 	struct vi *vi = dev_get_drvdata(dev);
 	int err;
 
+        err = clk_prepare_enable(vi->emc_clk);
+        if (err)
+                return err;
+
 	err = tegra_powergate_sequence_power_up(vi->config->powergate_id,
 						vi->clk, vi->rst);
 	if (err)
-		return err;
+		goto err_emc_clk;
 
 	err = regulator_enable(vi->reg);
 	if (err) {
 		tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
 		dev_err(dev, "enable csi regulator failed.\n");
-		return err;
+		goto err_regulator;
 	}
 
 	vi_writel(vi, T12_CG_2ND_LEVEL_EN, T12_VI_CFG_CG_CTRL);
 
-	return 0;
+err_regulator:
+        tegra_powergate_power_off(vi->config->powergate_id);
+err_emc_clk:
+        clk_disable_unprepare(vi->emc_clk);
+
+	return err;
 }
 
 static void vi_reset(struct device *dev)
@@ -234,9 +246,47 @@ static int vi_exit(struct host1x_client *client)
 	return 0;
 }
 
+static int vi_get_clk_rate(struct host1x_client *client, unsigned long *data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vi *vi = to_vi(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+                        *data = clk_get_rate(vi->clk);
+                case HOST1X_REQ_BW_KBPS:
+                        *data = clk_get_rate(vi->emc_clk);
+                default:
+                        dev_err(vi->dev, "Unknown Clock request type\n");
+	}
+	return 0;
+}
+
+static int vi_set_clk_rate(struct host1x_client *client, unsigned long data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vi *vi = to_vi(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+			return clk_set_rate(vi->clk, data * 1000);
+	        case HOST1X_REQ_BW_KBPS:
+                        return clk_set_rate(vi->emc_clk,
+                                        tegra_emc_bw_to_freq_req(data) * 1000);
+                default:
+                        dev_err(vi->dev, "Unknown Clock request type\n");
+                        return -EINVAL;
+	}
+}
+
+
 static const struct host1x_client_ops vi_client_ops = {
 	.init = vi_init,
 	.exit = vi_exit,
+        .get_clk_rate = vi_get_clk_rate,
+        .set_clk_rate = vi_set_clk_rate,
 };
 
 static int vi_open_channel(struct tegra_drm_client *client,
@@ -327,6 +377,10 @@ static int vi_probe(struct platform_device *pdev)
 	vi->clk = devm_clk_get(dev, "vi");
 	if (IS_ERR(vi->clk))
 		return PTR_ERR(vi->clk);
+
+        vi->emc_clk = devm_clk_get(dev, "emc");
+        if (IS_ERR(vi->emc_clk))
+                return PTR_ERR(vi->emc_clk);
 
 	vi->reg = devm_regulator_get(dev, "avdd-dsi-csi");
 	if (IS_ERR(vi->reg)) {

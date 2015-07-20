@@ -23,6 +23,7 @@
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 #include <linux/iommu.h>
 
 #include "drm.h"
@@ -42,6 +43,7 @@ struct nvenc {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+        struct clk *emc_clk;
 	struct reset_control *rst;
 
 	struct iommu_domain *domain;
@@ -69,6 +71,7 @@ static int nvenc_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(nvenc->clk);
+	clk_disable_unprepare(nvenc->emc_clk);
 
 	return tegra_powergate_power_off(nvenc->config->powergate_id);
 }
@@ -82,8 +85,22 @@ static int nvenc_power_on(struct device *dev)
 	if (err)
 		return err;
 
-	return tegra_powergate_sequence_power_up(nvenc->config->powergate_id,
+        err = clk_prepare_enable(nvenc->emc_clk);
+        if (err)
+                goto err_falcon_power_off;
+
+	err = tegra_powergate_sequence_power_up(nvenc->config->powergate_id,
 						 nvenc->clk, nvenc->rst);
+        if (err)
+                goto err_emc_clk;
+        return 0;
+
+err_emc_clk:
+        clk_disable_unprepare(nvenc->emc_clk);
+err_falcon_power_off:
+        falcon_power_off(&nvenc->falcon);
+
+        return err;
 }
 
 static void nvenc_reset(struct device *dev)
@@ -164,9 +181,46 @@ static int nvenc_exit(struct host1x_client *client)
 	return err;
 }
 
+static int nvenc_get_clk_rate(struct host1x_client *client, unsigned long *data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvenc *nvenc = to_nvenc(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+                        *data = clk_get_rate(nvenc->clk);
+                case HOST1X_REQ_BW_KBPS:
+                        *data = clk_get_rate(nvenc->emc_clk);
+                default:
+                        dev_err(nvenc->dev, "Unknown Clock request type\n");
+	}
+	return 0;
+}
+
+static int nvenc_set_clk_rate(struct host1x_client *client, unsigned long data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvenc *nvenc = to_nvenc(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+			return clk_set_rate(nvenc->clk, data * 1000);
+	        case HOST1X_REQ_BW_KBPS:
+                        return clk_set_rate(nvenc->emc_clk,
+                                        tegra_emc_bw_to_freq_req(data) * 1000);
+                default:
+                        dev_err(nvenc->dev, "Unknown Clock request type\n");
+                        return -EINVAL;
+	}
+}
+
 static const struct host1x_client_ops nvenc_client_ops = {
 	.init = nvenc_init,
 	.exit = nvenc_exit,
+        .get_clk_rate = nvenc_get_clk_rate,
+        .set_clk_rate = nvenc_set_clk_rate,
 };
 
 static int nvenc_open_channel(struct tegra_drm_client *client,
@@ -298,6 +352,11 @@ static int nvenc_probe(struct platform_device *pdev)
 	if (IS_ERR(nvenc->clk)) {
 		dev_err(&pdev->dev, "cannot get clock\n");
 		return PTR_ERR(nvenc->clk);
+	}
+        nvenc->emc_clk = devm_clk_get(dev, "emc");
+	if (IS_ERR(nvenc->emc_clk)) {
+		dev_err(&pdev->dev, "cannot get clock\n");
+		return PTR_ERR(nvenc->emc_clk);
 	}
 	nvenc->rst = devm_reset_control_get(&pdev->dev, "nvenc");
 	if (IS_ERR(nvenc->rst)) {

@@ -23,6 +23,7 @@
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 #include <linux/iommu.h>
 
 #include "drm.h"
@@ -60,6 +61,7 @@ struct vic {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+	struct clk *emc_clk;
 	struct reset_control *rst;
 
 	struct fce fce;
@@ -90,6 +92,7 @@ static int vic_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(vic->clk);
+	clk_disable_unprepare(vic->emc_clk);
 
 	return tegra_powergate_power_off(vic->config->powergate_id);
 }
@@ -103,8 +106,22 @@ static int vic_power_on(struct device *dev)
 	if (err)
 		return err;
 
-	return tegra_powergate_sequence_power_up(vic->config->powergate_id,
+        err = clk_prepare_enable(vic->emc_clk);
+        if (err)
+                goto err_falcon_power_on;
+
+	err = tegra_powergate_sequence_power_up(vic->config->powergate_id,
 						 vic->clk, vic->rst);
+        if (err)
+                goto err_emc_clk;
+
+        return 0;
+err_emc_clk:
+        clk_disable_unprepare(vic->emc_clk);
+err_falcon_power_on:
+        falcon_power_off(&vic->falcon);
+
+	return err;
 }
 
 static void vic_finalize_poweron(struct vic *vic)
@@ -203,9 +220,47 @@ static int vic_exit(struct host1x_client *client)
 	return err;
 }
 
+static int vic_get_clk_rate(struct host1x_client *client, unsigned long *data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vic *vic = to_vic(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+                        *data = clk_get_rate(vic->clk);
+                case HOST1X_REQ_BW_KBPS:
+                        *data = clk_get_rate(vic->emc_clk);
+                default:
+                        dev_err(vic->dev, "Unknown Clock request type\n");
+	}
+	return 0;
+}
+
+static int vic_set_clk_rate(struct host1x_client *client, unsigned long data,
+				unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vic *vic = to_vic(drm);
+
+        switch (type) {
+                case HOST1X_REQ_CLK_KHZ:
+			return clk_set_rate(vic->clk, data * 1000);
+	        case HOST1X_REQ_BW_KBPS:
+                        return clk_set_rate(vic->emc_clk,
+                                        tegra_emc_bw_to_freq_req(data) * 1000);
+                default:
+                        dev_err(vic->dev, "Unknown Clock request type\n");
+                       return -EINVAL;
+	}
+}
+
+
 static const struct host1x_client_ops vic_client_ops = {
 	.init = vic_init,
 	.exit = vic_exit,
+        .get_clk_rate = vic_get_clk_rate,
+        .set_clk_rate = vic_set_clk_rate,
 };
 
 static int vic_open_channel(struct tegra_drm_client *client,
@@ -351,6 +406,11 @@ static int vic_probe(struct platform_device *pdev)
 	if (IS_ERR(vic->clk)) {
 		dev_err(&pdev->dev, "cannot get clock\n");
 		return PTR_ERR(vic->clk);
+	}
+        vic->emc_clk = devm_clk_get(dev, "emc");
+	if (IS_ERR(vic->emc_clk)) {
+		dev_err(&pdev->dev, "cannot get clock\n");
+		return PTR_ERR(vic->emc_clk);
 	}
 	vic->rst = devm_reset_control_get(&pdev->dev, "vic");
 	if (IS_ERR(vic->rst)) {

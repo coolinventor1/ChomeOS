@@ -72,12 +72,22 @@ static void __init tegra_sclk_init(void __iomem *clk_base,
 						0, 4, 0, 0, NULL);
 		*dt_clk = clk;
 	}
+
+	/* SCLK_DIV */
+	dt_clk = tegra_lookup_dt_id(tegra_clk_sclk_div, tegra_clks);
+	if (dt_clk) {
+		clk = clk_register_divider(NULL, "sclk_div", "sclk_mux", 0,
+						clk_base + SCLK_CLK_SOURCE_SYS, 0, 8,
+						0, &sysrate_lock);
+		*dt_clk = clk;
+	}
+
 	/* SCLK */
 	dt_clk = tegra_lookup_dt_id(tegra_clk_sclk, tegra_clks);
 	if (dt_clk) {
-		clk = clk_register_divider(NULL, "sclk", "sclk_mux", 0,
-						clk_base + SCLK_CLK_SOURCE_SYS, 0, 8,
-						0, &sysrate_lock);
+		clk = tegra_clk_register_super_skipper("sclk", "sclk_div", 0,
+						       clk_base + SCLK_DIVIDER,
+						       &sysrate_lock);
 		*dt_clk = clk;
 	}
 

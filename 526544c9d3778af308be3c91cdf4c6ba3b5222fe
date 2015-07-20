@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18860297_204dea8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 40
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-20T06:57:09Z",
+      "side": 1,
+      "message": "You only commented on the commit 3 hours ago ,-) Can we wait a day or 2 to get Matthias to fix it?\n\nAlso, what\u0027s up with the \"commit\" protocol? https?",
+      "revId": "526544c9d3778af308be3c91cdf4c6ba3b5222fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

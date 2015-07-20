@@ -245,13 +245,6 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	struct device		*psDev = &psLDMDev->dev;
 	unsigned long		freq;
 
-	eError = RGXRegisterGpuUtilStats(&psDVFSDevice->hGpuUtilUserDVFS);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to register to the GPU utilisation stats"));
-		return eError;
-	}
-
 	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
 	{
 		PVRSRV_DEVICE_NODE* psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[i];
@@ -271,6 +264,13 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to find RGX device"));
 		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
+	eError = RGXRegisterGpuUtilStats(&psDVFSDevice->hGpuUtilUserDVFS);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register to the GPU utilisation stats"));
+		return eError;
 	}
 
 	eError = InitializeOPPTable(psDev);
@@ -381,7 +381,6 @@ PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	RGXUnregisterGpuUtilStats(psDVFSDevice->hGpuUtilUserDVFS);
 
-	OSLockDestroy(psDVFSDevice->hDVFSLock);
 	gpsDeviceNode = NULL;
 
 	DeinitGovernor();

@@ -19,6 +19,8 @@ config DRM_POWERVR_ROGUE_DEBUG
 config DRM_POWERVR_ROGUE_DVFS
 	bool "Enable DVFS in the Rogue debug driver"
 	depends on DRM_POWERVR_ROGUE
+	depends on PM_DEVFREQ
+	depends on PM_OPP
 	default n
 	help
 	  Include DVFS support in the PowerVR Rogue driver.

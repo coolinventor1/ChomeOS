@@ -121,3 +121,15 @@
 &mt6311 {
 	status = "disabled";
 };
+
+&panel {
+	/delete-property/ power-supply; /* Not used on oak-rev1 */
+};
+
+&panel_fixed_3v3 {
+	status = "disabled";
+};
+
+&ps8640 {
+	status = "disabled";
+};

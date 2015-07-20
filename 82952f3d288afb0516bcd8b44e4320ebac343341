@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b83896b1_f033be7e",
+        "filename": "drivers/soc/tegra/fuse/fuse-tegra30.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-07-20T22:09:21Z",
+      "side": 1,
+      "message": "Do we actually need fuse_burn as well as fuse?",
+      "revId": "82952f3d288afb0516bcd8b44e4320ebac343341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b83896b1_b043f6f7",
         "filename": "drivers/soc/tegra/fuse/fuse-tegra30.c",
         "patchSetId": 2

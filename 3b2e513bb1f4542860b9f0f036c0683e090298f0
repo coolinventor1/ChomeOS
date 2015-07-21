@@ -16,6 +16,24 @@
       "revId": "3b2e513bb1f4542860b9f0f036c0683e090298f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78429e31_65146af9",
+        "filename": "sound/pci/hda/hda_i915.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2015-07-21T19:23:22Z",
+      "side": 1,
+      "message": "This is a pure and clean cherry-pick from upstream.  We don\u0027t modify backports/cherry-picks in this manner.  So, you\u0027ll have to take that question up with the upstream committer/maintainer.",
+      "parentUuid": "4d70bac3_19af4b9b",
+      "revId": "3b2e513bb1f4542860b9f0f036c0683e090298f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

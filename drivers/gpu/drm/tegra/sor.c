@@ -1249,6 +1249,9 @@ static void tegra_sor_connector_reset(struct drm_connector *connector)
 	state = kzalloc(sizeof(*state), GFP_KERNEL);
 	if (state)
 		connector->state = &state->base;
+static int tegra_sor_connector_dpms(struct drm_connector *connector, int mode)
+{
+	return 0;
 }
 
 static enum drm_connector_status

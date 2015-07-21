@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d70bac3_19af4b9b",
+        "filename": "sound/pci/hda/hda_i915.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2015-07-21T19:18:43Z",
+      "side": 1,
+      "message": "Can you give meaningful names instead of hardcoding the devices?",
+      "revId": "3b2e513bb1f4542860b9f0f036c0683e090298f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

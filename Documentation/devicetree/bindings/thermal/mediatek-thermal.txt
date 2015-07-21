@@ -18,8 +18,8 @@ Required properties:
 - resets, reset-names: Reference to the reset controller controlling the thermal
                        controller. Required reset-names:
 		"therm":	The main reset line
-- auxadc: A phandle to the AUXADC which the thermal controller uses
-- apmixedsys: A phandle to the APMIXEDSYS controller.
+- mediatek,auxadc: A phandle to the AUXADC which the thermal controller uses
+- mediatek,apmixedsys: A phandle to the APMIXEDSYS controller.
 - #thermal-sensor-cells : Should be 1. See ./thermal.txt for a description
 
 Example:
@@ -33,6 +33,6 @@ Example:
 		clock-names = "therm", "auxadc";
 		resets = <&pericfg MT8173_PERI_THERM_SW_RST>;
 		reset-names = "therm";
-		auxadc = <&auxadc>;
-		apmixedsys = <&apmixedsys>;
+		mediatek,auxadc = <&auxadc>;
+		mediatek,apmixedsys = <&apmixedsys>;
 	};

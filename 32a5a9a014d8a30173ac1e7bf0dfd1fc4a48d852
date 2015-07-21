@@ -114,6 +114,24 @@
     },
     {
       "key": {
+        "uuid": "ed524e22_c618e2ad",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-21T03:44:03Z",
+      "side": 1,
+      "message": "You are correct, and tegra has no VRAM.",
+      "parentUuid": "383666c8_bd1037db",
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b849d4_b961bf08",
         "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
         "patchSetId": 4

@@ -69,6 +69,24 @@
       "revId": "5adc3cb092556947cd2ae98ae09df4c0c33e6c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d83d4aa0_b7004a0d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/gk20a.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-21T03:37:30Z",
+      "side": 1,
+      "message": "Yes just a WARN_ON() will be enough",
+      "parentUuid": "380ca6ed_f9d63734",
+      "revId": "5adc3cb092556947cd2ae98ae09df4c0c33e6c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

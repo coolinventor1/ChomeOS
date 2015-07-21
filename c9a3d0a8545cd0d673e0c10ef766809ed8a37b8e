@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d2e328f_6b3ea1eb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-21T06:01:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "589a3a79_1b354767",
+      "revId": "c9a3d0a8545cd0d673e0c10ef766809ed8a37b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8c33659_f826cd45",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-15T04:29:55Z",
       "side": 0,
       "message": "Looks like all the pmu_perfmon_cmd_* structs have common cmd_type field. Could this be moved out of the union? Then struct pmu_perfmon_cmd_stop could be removed.",
+      "revId": "c9a3d0a8545cd0d673e0c10ef766809ed8a37b8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d2e328f_8b71cdd2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-21T06:01:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b8c33659_f826cd45",
       "revId": "c9a3d0a8545cd0d673e0c10ef766809ed8a37b8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

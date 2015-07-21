@@ -32,3 +32,25 @@ config ZRAM_DEBUG
 	help
 	  This option adds additional debugging code to the compressed
 	  RAM block device driver.
+
+
+config HWZRAM_IMPL
+       tristate "Hardware version of ZRAM"
+       default y
+
+config HWZRAM_IMPL_TEST
+       depends on HWZRAM_IMPL
+       tristate "Tests for hardware version of ZRAM"
+       default y
+
+config HWZRAM_DRV
+       depends on HWZRAM_IMPL
+       tristate "Block device on top of hardware version of ZRAM"
+       default y
+
+config HWZRAM_DEBUG
+       bool "enable debugging for hwzram"
+       depends on HWZRAM_IMPL
+       default n
+
+source "drivers/block/zram/vendor/Kconfig"

@@ -220,6 +220,13 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	if (mode->clock > INT_MAX / 1000)
 		return MODE_BAD;
 
+	/*
+	 * HACK: Modes > 1920 pixels don't display correctly in our tree.
+	 * Until we get a solution report them as bad modes.
+	 */
+	if (mode->hdisplay > 1920)
+		return MODE_BAD;
+
 	for (i = 0; i < num_rates; i++) {
 		int slop = CLK_SLOP(pclk);
 

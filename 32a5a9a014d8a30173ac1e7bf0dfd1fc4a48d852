@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "383666c8_bd1037db",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-21T03:36:32Z",
+      "side": 1,
+      "message": "I\u0027m just wondering what this piece of code does. It seems to me (but I could be wrong, it\u0027s just code inspection) that it is already a noop in the tegra case, because there is no VRAM. Is that incorrect?",
+      "parentUuid": "58ccfa7c_c27be29b",
+      "revId": "32a5a9a014d8a30173ac1e7bf0dfd1fc4a48d852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b849d4_b961bf08",
         "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
         "patchSetId": 4

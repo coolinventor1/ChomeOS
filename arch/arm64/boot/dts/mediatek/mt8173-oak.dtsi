@@ -36,21 +36,12 @@
 			255
 		>;
 		default-brightness-level = <9>;
-		power-supply = <&bl_fixed_reg>;
+		power-supply = <&mt6397_vio18_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&disp_pwm0_pins>;
 		status = "okay";
-	};
-
-	bl_fixed_reg: fixedregulator@2 {
-		compatible = "regulator-fixed";
-		regulator-name = "bl_fixed";
-		regulator-min-microvolt = <1800000>;
-		regulator-max-microvolt = <1800000>;
-		enable-active-high;
-		gpio = <&pio 29 0>;
 	};
 
 	chosen {
@@ -76,20 +67,6 @@
 			debounce-interval = <1>;
 			gpio-key,wakeup;
 		};
-	};
-
-	panel: panel {
-		compatible = "innolux,n116bge";
-		power-supply = <&panel_fixed_3v3>;
-	};
-
-	panel_fixed_3v3: fixedregulator@1 {
-		compatible = "regulator-fixed";
-		regulator-name = "PANEL_3V3";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		enable-active-high;
-		gpio = <&pio 41 0>;
 	};
 
 	sdio_fixed_3v3: fixedregulator@0 {
@@ -150,30 +127,13 @@
 };
 
 &cpu2 {
-	proc-supply = <&mt6311_vcpu_reg>;
+	proc-supply = <&da9211_vcpu_reg>;
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
 &cpu3 {
-	proc-supply = <&mt6311_vcpu_reg>;
+	proc-supply = <&da9211_vcpu_reg>;
 	sram-supply = <&mt6397_vsramca7_reg>;
-};
-
-&dsi {
-	mediatek,width = <1368>;
-	mediatek,height = <768>;
-	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@1 {
-			reg = <1>;
-
-			dsi_out: endpoint {
-				remote-endpoint = <&ps8640_in>;
-			};
-		};
-	};
 };
 
 &gpu {
@@ -208,21 +168,29 @@
 &i2c1 {
 	status = "okay";
 
-	mt6311: mt6311@6b {
-		compatible = "mediatek,mt6311";
-		reg = <0x6b>;
+	buck: da9211@68 {
+		compatible = "dlg,da9211";
+		reg = <0x68>;
 
 		regulators {
-			mt6311_vcpu_reg: VDVFS {
-				regulator-name = "VDVFS";
-				regulator-min-microvolt = < 600000>;
-				regulator-max-microvolt = <1400000>;
+			da9211_vcpu_reg: BUCKA {
+				regulator-name = "VBUCKA";
+				regulator-min-microvolt = < 700000>;
+				regulator-max-microvolt = <1310000>;
+				regulator-min-microamp	= <2000000>;
+				regulator-max-microamp	= <4400000>;
 				regulator-ramp-delay = <10000>;
+				regulator-always-on;
 			};
-			mt6311_ldo_reg: VBIASN {
-				regulator-name = "VBIASN";
-				regulator-min-microvolt = <200000>;
-				regulator-max-microvolt = <800000>;
+
+			da9211_vgpu_reg: BUCKB {
+				regulator-name = "VBUCKB";
+				regulator-min-microvolt = < 700000>;
+				regulator-max-microvolt = <1310000>;
+				regulator-min-microamp	= <2000000>;
+				regulator-max-microamp	= <3000000>;
+				regulator-ramp-delay = <10000>;
+				regulator-always-on;
 			};
 		};
 	};
@@ -238,6 +206,10 @@
 	};
 };
 
+&i2c3 {
+	status = "okay";
+};
+
 &i2c4 {
 	status = "okay";
 
@@ -248,23 +220,6 @@
 		reg = <0x15>;
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
-	};
-
-	ps8640: edp-bridge@18 {
-		compatible = "parade,ps8640";
-		reg = <0x18>;
-		edid_reg = <0x50>;
-		power-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
-		power-1v2-gpios = <&pio 30 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
-		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		disp-bdg-supply = <&mt6397_vgp2_reg>;
-		mediatek,panel = <&panel>;
-		port {
-			ps8640_in: endpoint {
-				remote-endpoint = <&dsi_out>;
-			};
-		};
 	};
 
 	thermal@4c {
@@ -700,8 +655,9 @@
 				regulator-compatible = "ldo_vgp2";
 				regulator-name = "vcamio";
 				regulator-min-microvolt = <1800000>;
-				regulator-max-microvolt = <3300000>;
+				regulator-max-microvolt = <1800000>;
 				regulator-enable-ramp-delay = <218>;
+				regulator-always-on;
 			};
 
 			mt6397_vgp3_reg: ldo_vgp3 {

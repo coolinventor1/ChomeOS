@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4deb5a63_a1cddea9",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-07-21T07:50:35Z",
+      "side": 1,
+      "message": "OK. Thanks for the information.",
+      "parentUuid": "f805aec3_3d57f750",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8612ebc_f723c0b0",
         "filename": "drivers/rtc/rtc-armada38x.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-20T19:54:26Z",
       "side": 1,
       "message": "While it\u0027s interesting that this errata is documented, how does the linux kernel hit this?\n\nIf we could prove the HW errata won\u0027t be hit by linux kernel, we could avoid the workaround and cut the \"CPU cost\" of this function in half.\n\nspinlock_irqsave() disables interrupts...what else might hold off the CPU from the 2cd readl() for more than one second?\n\nBTW, this is going to be an expensive function to call. two MMIO reads might cost several thousand CPU cycles. See  https://github.com/herjulf/mmio_test for examples how to measure this. Unfortunately, looks like svn.gnumonks.org is no longer serving the original source. :(",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d8e26f0_20bd2a03",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-07-21T07:50:35Z",
+      "side": 1,
+      "message": "You are right. We overcome the spinlock expensive latency in a following patch. see: https://chromium-review.googlesource.com/#/c/287110/",
+      "parentUuid": "f8612ebc_f723c0b0",
       "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ad33f6f3_ecc62b8e",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-07-21T07:50:35Z",
+      "side": 1,
+      "message": "This is guaranteed by the design.",
+      "parentUuid": "d8f38a19_271d18ed",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f38a19_474944e3",
         "filename": "drivers/rtc/rtc-armada38x.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4d399acf_d1c3047c",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-07-21T07:50:35Z",
+      "side": 1,
+      "message": "I think the mutex patch covers this one as well right?",
+      "parentUuid": "d8f38a19_474944e3",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b83896b1_4dc6b9ac",
         "filename": "drivers/rtc/rtc-armada38x.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-07-20T19:54:26Z",
       "side": 1,
       "message": "Can this value be cached? Will this register change value even if the CPU doesn\u0027t touch it?\n\nNot having to re-read SOC_RTC_INTERRUPT would save substantial CPU cycles.",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d432251_efc6218e",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-07-21T07:50:35Z",
+      "side": 1,
+      "message": "Good idea. i\u0027ll look into it and try to improve it in a separate patch.",
+      "parentUuid": "b83896b1_4dc6b9ac",
       "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

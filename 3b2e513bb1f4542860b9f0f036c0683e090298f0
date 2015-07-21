@@ -34,6 +34,24 @@
       "revId": "3b2e513bb1f4542860b9f0f036c0683e090298f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada13660_3c7c715d",
+        "filename": "sound/pci/hda/hda_i915.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2015-07-21T19:38:53Z",
+      "side": 1,
+      "message": "Ok, its too late then.",
+      "parentUuid": "78429e31_65146af9",
+      "revId": "3b2e513bb1f4542860b9f0f036c0683e090298f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -198,4 +198,13 @@ enum factor_mode {
 	ALPHA_SRC_GLOBAL,
 };
 
+enum lb_mode {
+	LB_RGB_3840X5 = 0x0,
+	LB_RGB_2560X8 = 0x1,
+	LB_RGB_3840X2 = 0x2,
+	LB_RGB_2560X4 = 0x3,
+	LB_RGB_1920X5 = 0x4,
+	LB_RGB_1280X8 = 0x5,
+};
+
 #endif /* _ROCKCHIP_DRM_VOP_H */

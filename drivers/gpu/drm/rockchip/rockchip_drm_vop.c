@@ -186,6 +186,7 @@ struct vop_win_phy {
 
 	struct vop_reg enable;
 	struct vop_reg format;
+	struct vop_reg lb_mode;
 	struct vop_reg rb_swap;
 	struct vop_reg act_info;
 	struct vop_reg dsp_info;
@@ -243,6 +244,7 @@ static const struct vop_win_phy win01_data = {
 	.nformats = ARRAY_SIZE(formats_01),
 	.enable = VOP_REG(WIN0_CTRL0, 0x1, 0),
 	.format = VOP_REG(WIN0_CTRL0, 0x7, 1),
+	.lb_mode = VOP_REG(WIN0_CTRL0, 0x7, 5),
 	.rb_swap = VOP_REG(WIN0_CTRL0, 0x1, 12),
 	.act_info = VOP_REG(WIN0_ACT_INFO, 0x1fff1fff, 0),
 	.dsp_info = VOP_REG(WIN0_DSP_INFO, 0x0fff0fff, 0),
@@ -423,6 +425,20 @@ static enum vop_data_format vop_convert_format(uint32_t format)
 		DRM_ERROR("unsupport format[%08x]\n", format);
 		return -EINVAL;
 	}
+}
+
+static int vop_caclu_lb_mode(int width)
+{
+	int lb_mode;
+
+	if (width > 2560)
+		lb_mode = LB_RGB_3840X2;
+	else if (width > 1920)
+		lb_mode = LB_RGB_2560X4;
+	else
+		lb_mode = LB_RGB_1920X5;
+
+	return lb_mode;
 }
 
 static bool is_alpha_support(uint32_t format)
@@ -717,10 +733,15 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 	struct vop *vop = vop_win->vop;
 	struct drm_framebuffer *fb = vop_win->pending_fb;
 	uint32_t val;
+	unsigned int actual_w;
 	unsigned int y_vir_stride;
 	enum vop_data_format format;
+	enum vop_data_format lb_mode;
 	bool is_alpha;
 	bool rb_swap;
+
+	actual_w = (vop_win->pending_dsp_info & 0xffff) + 1;
+	lb_mode = vop_caclu_lb_mode(actual_w);
 
 	is_alpha = is_alpha_support(fb->pixel_format);
 	rb_swap = has_rb_swapped(fb->pixel_format);
@@ -736,6 +757,7 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 	spin_lock(&vop->reg_lock);
 
 	VOP_WIN_SET(vop, win, format, format);
+	VOP_WIN_SET(vop, win, lb_mode, lb_mode);
 	VOP_WIN_SET(vop, win, yrgb_vir, y_vir_stride);
 	VOP_WIN_SET(vop, win, yrgb_mst, vop_win->pending_yrgb_mst);
 	VOP_WIN_SET(vop, win, act_info, vop_win->pending_dsp_info);

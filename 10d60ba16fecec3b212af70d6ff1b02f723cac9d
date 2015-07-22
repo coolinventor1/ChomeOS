@@ -16,6 +16,24 @@
       "revId": "10d60ba16fecec3b212af70d6ff1b02f723cac9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_ad4b717c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-22T22:14:09Z",
+      "side": 1,
+      "message": "Hmm, you are right. I convinced myself that that was OK, but I think we really need:\n\nif (data-\u003eirq_wake) {\n    ...\n}\n\nif (!device_may_wakeup()) {\n    ... power on ...\n}",
+      "parentUuid": "2ddc66fc_6496f2a6",
+      "revId": "10d60ba16fecec3b212af70d6ff1b02f723cac9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

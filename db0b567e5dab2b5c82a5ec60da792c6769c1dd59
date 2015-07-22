@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ddfa2f3_586dd1a9",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3284,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "optional: since you\u0027re couching, you could make this static const and remove the [3]",
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_ff510230",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3295,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "Summary of what you did here:\n* Moved save/restore of T7 out to its own function (no change to details)\n* No longer save/restore T9 and T100.  I guess because mxt_start() clobbers them anyway...",
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd2dee8_38bed11f",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t this be mxt_restore_aux_regs() now?",
+      "range": {
+        "startLine": 3322,
+        "startChar": 24,
+        "endLine": 3322,
+        "endChar": 27
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd2dee8_3bc24b7c",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "optional nit: I know you like \"error\", but everywhere else in this file they use \"ret\".  ;)",
+      "range": {
+        "startLine": 3367,
+        "startChar": 1,
+        "endLine": 3367,
+        "endChar": 11
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd2dee8_7bdf7351",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3437,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "New.  I guess this is a bugfix.  ...and uninhbit() just always increased the enable count?  Oops.",
+      "range": {
+        "startLine": 3437,
+        "startChar": 1,
+        "endLine": 3437,
+        "endChar": 32
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_cf7101d2",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3636,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "Worth a comment about setting reset to 1 causing low power consumption since it\u0027s an active low reset?",
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_7d6c437e",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3934,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "optional: since you\u0027re couching this anyway, why not make it static const?",
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_1f7de68f",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4045,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "Is there any reason to leave things powered on if there is no T9?",
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddc66fc_642832bb",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4064,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "Is this the check you want, or did you mean to check \"data-\u003eirq_wake\"?",
+      "range": {
+        "startLine": 4064,
+        "startChar": 5,
+        "endLine": 4064,
+        "endChar": 27
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddc66fc_041926af",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:08:51Z",
+      "side": 1,
+      "message": "Again, maybe meant \"data-\u003eirq_wake\"?\n\n...but you want the value from the beginning of the function since you clobber it to false above...",
+      "range": {
+        "startLine": 4120,
+        "startChar": 6,
+        "endLine": 4120,
+        "endChar": 29
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

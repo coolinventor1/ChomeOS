@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "4dd51ace_dffbdeb0",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-07-22T19:33:59Z",
+      "side": 1,
+      "message": "Ok.  But my question remains, is I2C_CLK_FORCED_LOW_STATE an appropriate state to accept as \"all bus transactions are complete, including whatever the slave is doing\"?",
+      "parentUuid": "ed808ec6_df0457d0",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_fc77dd45",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1

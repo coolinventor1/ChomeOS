@@ -16,6 +16,24 @@
       "revId": "b29d16d83631e4233470eba509b4f59f79628bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_a7fe32a2",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-07-22T18:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd2dee8_550b5eb3",
+      "revId": "b29d16d83631e4233470eba509b4f59f79628bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

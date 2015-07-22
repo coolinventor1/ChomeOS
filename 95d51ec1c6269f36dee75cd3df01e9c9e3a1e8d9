@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed808ec6_d9fd5732",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2015-07-22T01:50:18Z",
+      "side": 0,
+      "message": "This seems to be missing in the new version.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "95d51ec1c6269f36dee75cd3df01e9c9e3a1e8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

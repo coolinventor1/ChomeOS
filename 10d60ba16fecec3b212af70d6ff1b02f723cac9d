@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddc66fc_6496f2a6",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4090,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T21:42:58Z",
+      "side": 1,
+      "message": "If you\u0027re on an ACPI system where enable_irq_wake() fails, you _won\u0027t_ end up in the \"if\" here, right?  You\u0027ll end up in the \"else\" and you\u0027ll \"mxt_power_on()\".  Is that what you want?",
+      "revId": "10d60ba16fecec3b212af70d6ff1b02f723cac9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

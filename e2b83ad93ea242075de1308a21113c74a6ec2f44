@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ddfa2f3_63010a41",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T23:32:32Z",
+      "side": 1,
+      "message": "This is really not a good place to do this.  The modes still get listed and then just fail to change which is a bad experience.",
+      "revId": "e2b83ad93ea242075de1308a21113c74a6ec2f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_2e80bbd2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T23:32:32Z",
+      "side": 1,
+      "message": "This will kill all modes \u003e 2160...",
+      "revId": "e2b83ad93ea242075de1308a21113c74a6ec2f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

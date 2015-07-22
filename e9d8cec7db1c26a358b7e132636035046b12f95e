@@ -16,6 +16,24 @@
       "revId": "e9d8cec7db1c26a358b7e132636035046b12f95e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3e6aec_3d012f42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2015-07-22T09:53:58Z",
+      "side": 1,
+      "message": "According to the rk3288 datasheet the RTSN and CTSN pins have a default pull state of \"up\" anyway, so this patch only seems to restore the value anyway.\n\nOn the firefly the uart0 is connected to the bluetooth component of the AP6335 (broadcom) wifi/bt module and I don\u0027t think anybody actually used this so far. I guess Alex\u0027 change also comes from interacting with a wifi/bt component? So I\u0027d think what works on a veyron-bt-device will probably also work for the firefly ;-) .",
+      "parentUuid": "6dd2dee8_d2f3e412",
+      "revId": "e9d8cec7db1c26a358b7e132636035046b12f95e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

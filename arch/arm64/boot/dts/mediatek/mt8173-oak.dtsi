@@ -182,11 +182,6 @@
 	};
 };
 
-&gpu {
-	mfgsys-power-supply = <&mt6397_vgpu_reg>;
-	status = "okay";
-};
-
 &hdmi0 {
 	max_hdisplay = <1920>;
 	max_vdisplay = <1200>;

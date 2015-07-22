@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7552bb_59114312",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-22T09:10:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this check if this is VOP Lite or Big?",
+      "revId": "9c146bfed55712a99ccf2f8678ffd53279e23518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

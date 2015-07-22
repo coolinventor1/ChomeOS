@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdc02a18_b6908e21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-22T10:57:58Z",
+      "side": 1,
+      "message": "Add \"see CL:255560\"",
+      "revId": "781b43c22326d1deac11078429bdc138e01fb872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_5d112f12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-22T10:57:58Z",
+      "side": 1,
+      "message": "s/cwupdate/update/",
+      "revId": "781b43c22326d1deac11078429bdc138e01fb872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

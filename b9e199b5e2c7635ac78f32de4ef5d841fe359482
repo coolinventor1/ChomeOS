@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd2dee8_26d30e04",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-22T23:57:29Z",
+      "side": 1,
+      "message": "That\u0027s a lot of calls. I _THINK_ you only need:\n\npm_runtime_set_active(dev);\npm_runtime_enable(dev);\n\nand then\n\npm_runtime_use_autosuspend(dev);\npm_runtime_set_autosuspend_delay(dev, 5000);\n\nand then you use pm_runtime_get_sync() and pm_runtime_mark_last_busy()/pm_runtime_put_autosuspend() in your open/close.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 24
+      },
+      "revId": "b9e199b5e2c7635ac78f32de4ef5d841fe359482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd2dee8_46d8921d",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-22T23:57:29Z",
+      "side": 1,
+      "message": "__maybe_unused instead of #ifdef?",
+      "revId": "b9e199b5e2c7635ac78f32de4ef5d841fe359482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -211,6 +211,8 @@ struct vop_data {
 	const struct vop_ctrl *ctrl;
 	const struct vop_win_data *win;
 	unsigned int win_size;
+	unsigned int max_width;
+	unsigned int max_height;
 };
 
 static const uint32_t formats_01[] = {
@@ -326,17 +328,31 @@ static const struct vop_win_data rk3288_vop_win_data[] = {
 	{ .base = 0x00, .phy = &cursor_data, .type = DRM_PLANE_TYPE_OVERLAY },
 };
 
-static const struct vop_data rk3288_vop = {
+static const struct vop_data rk3288_vop_little = {
 	.init_table = vop_init_reg_table,
 	.table_size = ARRAY_SIZE(vop_init_reg_table),
 	.ctrl = &ctrl_data,
 	.win = rk3288_vop_win_data,
 	.win_size = ARRAY_SIZE(rk3288_vop_win_data),
+	.max_width = 2560,
+	.max_height = 1600,
+};
+
+static const struct vop_data rk3288_vop_big = {
+	.init_table = vop_init_reg_table,
+	.table_size = ARRAY_SIZE(vop_init_reg_table),
+	.ctrl = &ctrl_data,
+	.win = rk3288_vop_win_data,
+	.win_size = ARRAY_SIZE(rk3288_vop_win_data),
+	.max_width = 3840,
+	.max_height = 2160,
 };
 
 static const struct of_device_id vop_driver_dt_match[] = {
+	{ .compatible = "rockchip,rk3288-vop-big",
+	  .data = &rk3288_vop_big },
 	{ .compatible = "rockchip,rk3288-vop",
-	  .data = &rk3288_vop },
+	  .data = &rk3288_vop_little },
 	{},
 };
 
@@ -1746,6 +1762,22 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	vop = devm_kzalloc(dev, alloc_size, GFP_KERNEL);
 	if (!vop)
 		return -ENOMEM;
+
+	/* Adjust the max width / max height */
+	dev_info(dev, "DOUG: %s: %d - max width = %d\n", __func__, __LINE__, (int)drm_dev->mode_config.max_width);
+	if (drm_dev->mode_config.max_width > 0)
+		drm_dev->mode_config.max_width =
+			min_t(int, drm_dev->mode_config.max_width,
+			      vop_data->max_width);
+	else
+		drm_dev->mode_config.max_width = vop_data->max_width;
+	if (drm_dev->mode_config.max_height > 0)
+		drm_dev->mode_config.max_height =
+			min_t(int, drm_dev->mode_config.max_height,
+			      vop_data->max_height);
+	else
+		drm_dev->mode_config.max_height = vop_data->max_height;
+	dev_info(dev, "DOUG: %s: %d - max width = %d\n", __func__, __LINE__, (int)drm_dev->mode_config.max_width);
 
 	vop->dev = dev;
 	vop->data = vop_data;

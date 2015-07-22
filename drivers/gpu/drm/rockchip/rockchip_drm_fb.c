@@ -188,13 +188,24 @@ void rockchip_drm_mode_config_init(struct drm_device *dev)
 	dev->mode_config.min_width = 0;
 	dev->mode_config.min_height = 0;
 
+	pr_info("DOUG: %s: %d - max width = %d\n", __func__, __LINE__, (int)dev->mode_config.max_width);
+
 	/*
 	 * set max width and height as default value(4096x4096).
 	 * this value would be used to check framebuffer size limitation
 	 * at drm_mode_addfb().
 	 */
-	dev->mode_config.max_width = 4096;
-	dev->mode_config.max_height = 4096;
+	if (dev->mode_config.max_width > 0)
+		dev->mode_config.max_width =
+			min(dev->mode_config.max_width, 4096);
+	else
+		dev->mode_config.max_width = 4096;
+
+	if (dev->mode_config.max_height > 0)
+		dev->mode_config.max_height =
+			min(dev->mode_config.max_height, 4096);
+	else
+		dev->mode_config.max_height = 4096;
 
 	dev->mode_config.funcs = &rockchip_drm_mode_config_funcs;
 }

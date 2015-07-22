@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cdc02a18_962f928d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-22T09:16:44Z",
+      "side": 1,
+      "message": "Yes, thanks",
+      "parentUuid": "8d7552bb_99f7db4e",
+      "revId": "4bd5be93c2fe8fb5867cea6317df92a499282b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_b9f4174a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6dd2dee8_d5a8ae10",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-22T09:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7552bb_b9f4174a",
+      "revId": "4bd5be93c2fe8fb5867cea6317df92a499282b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd7bcaab_7e050584",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-07-22T09:09:26Z",
       "side": 1,
       "message": "Could you just return here and in further blocks?",
+      "revId": "4bd5be93c2fe8fb5867cea6317df92a499282b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_573e06eb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-22T09:16:44Z",
+      "side": 1,
+      "message": "Okay, corresponding to \"vop_convert_format\" ?",
+      "parentUuid": "cd7bcaab_7e050584",
       "revId": "4bd5be93c2fe8fb5867cea6317df92a499282b39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

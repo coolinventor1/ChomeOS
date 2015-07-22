@@ -70,6 +70,24 @@
       "revId": "67abe8af935a5f38ca27696a371e8d0d33c46120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_c381e09b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2015-07-22T20:29:50Z",
+      "side": 1,
+      "message": "You betcha.  It\u0027s in our todo queue and will probably be picked up by another one of our engineers soon.  Thanks.",
+      "parentUuid": "6dd2dee8_b52c0a99",
+      "revId": "67abe8af935a5f38ca27696a371e8d0d33c46120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

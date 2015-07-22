@@ -212,6 +212,23 @@
     },
     {
       "key": {
+        "uuid": "cd7bcaab_3ee8ed26",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-22T08:21:54Z",
+      "side": 1,
+      "message": "What happens with gk20adata after that?",
+      "revId": "89604ef06260aee61f5a48569f3e089eebd2b8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589a3a79_fb26c345",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2

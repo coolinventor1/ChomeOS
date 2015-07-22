@@ -152,6 +152,18 @@ void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
 	unsigned int fmt = OVL_INFMT_RGBA8888;
 	unsigned int src_con, new_set;
 
+	if (x < 0) {
+		width += x;
+		addr -= x * 4;
+		x = 0;
+	}
+
+	if (y < 0) {
+		height += y;
+		addr -= y * src_pitch;
+		y = 0;
+	}
+
 #if 1
 	if (width + x > w)
 		width = w - min(x, w);

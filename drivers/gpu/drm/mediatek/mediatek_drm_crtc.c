@@ -111,13 +111,6 @@ static int mtk_drm_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
 	}
 
 	mtk_gem = to_mtk_gem_obj(mtk_crtc->cursor_obj);
-
-	if (x < 0)
-		x = 0;
-
-	if (y < 0)
-		y = 0;
-
 	mtk_crtc->cursor_x = x;
 	mtk_crtc->cursor_y = y;
 

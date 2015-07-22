@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed808ec6_1c5e5d74",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-07-22T17:05:43Z",
+      "side": 1,
+      "message": "My understanding of the problem is that the SDA line may not have gone high (ie, STOP condition) before we return the data to the caller.  Do these states indicate the bus is in the right state?\nBUSIDLE sounds obvious, but CLK_FORCED_LOW sounds like we are still trying to send data.",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_fc77dd45",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-07-22T17:05:43Z",
+      "side": 1,
+      "message": "I recommend usleep.\nA typical 100KHz bus gives a delay of 10us, and retrying 300 times can busy the cpu for 3ms.\nWe appear not to be in interrupt context here, so it looks safe.",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

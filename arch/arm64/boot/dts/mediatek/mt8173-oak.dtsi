@@ -750,7 +750,7 @@
 &usb {
 	pinctrl-names = "default";
 	pinctrl-0 = <&usb_pins>;
-	reg-vusb33-supply = <&mt6397_vusb_reg>;
+	vusb33-supply = <&mt6397_vusb_reg>;
 };
 
 #include "../../../../arm/boot/dts/cros-ec-keyboard.dtsi"

@@ -22,6 +22,30 @@
       "revId": "95d51ec1c6269f36dee75cd3df01e9c9e3a1e8d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_7e918559",
+        "filename": "arch/arm64/configs/dragon_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-07-22T02:54:12Z",
+      "side": 0,
+      "message": "It\u0027s default y.",
+      "parentUuid": "ed808ec6_d9fd5732",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 25
+      },
+      "revId": "95d51ec1c6269f36dee75cd3df01e9c9e3a1e8d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

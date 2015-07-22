@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ed808ec6_df0457d0",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-07-22T19:01:16Z",
+      "side": 1,
+      "message": "It all comes down to the QUP controller saying it is done before the transaction is really done.  Even though the byte is read, we processed the IRQ and are getting to the end of the transaction before the ACK bit is coming from the slave.  Because this occurs, we are setting the QUP controller into the RESET state and when we do that it stops driving the clock (which was low at that point).\n\nThat introduces a glitch where the slave doesn\u0027t see a proper STOP because the slave is not the one running the clock.  The slave then goes insane and NACKS any subsequent transaction because well slaves can do whatever they like.  That\u0027s what makes the I2C protocol great and insane.\n\nNow the slave isnt running the clock, but it can stretch it by driving the SCL line low.  The master has to know this is occurring and in fact we can see that by looking at the I2C status reg.  We have to make sure the bus is not active before we set the controller into reset.\n\nOur specific problem isnt the clock stretching, it\u0027s the glitch introduced by setting the state to reset.  But the complete solution for this issue is to make sure all bus transactions are complete, including whatever the slave is doing.",
+      "parentUuid": "2ddc66fc_390a532d",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_fc77dd45",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1

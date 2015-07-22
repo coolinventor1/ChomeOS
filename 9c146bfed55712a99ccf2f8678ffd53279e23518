@@ -16,6 +16,24 @@
       "revId": "9c146bfed55712a99ccf2f8678ffd53279e23518",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ddfa2f3_32e82e27",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-22T09:19:51Z",
+      "side": 1,
+      "message": "It should, but I have not found the data struct to make an switch.",
+      "parentUuid": "8d7552bb_59114312",
+      "revId": "9c146bfed55712a99ccf2f8678ffd53279e23518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

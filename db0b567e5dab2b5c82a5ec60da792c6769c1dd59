@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "edc5ee24_e8986f86",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3367,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T20:44:04Z",
+      "side": 1,
+      "message": "We don\u0027t return it.  It\u0027s the return value of the other function.  ;)",
+      "parentUuid": "6dd2dee8_5b570f31",
+      "range": {
+        "startLine": 3367,
+        "startChar": 1,
+        "endLine": 3367,
+        "endChar": 11
+      },
+      "revId": "db0b567e5dab2b5c82a5ec60da792c6769c1dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dd2dee8_7bdf7351",
         "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
         "patchSetId": 4

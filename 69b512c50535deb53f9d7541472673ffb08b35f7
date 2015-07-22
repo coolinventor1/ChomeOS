@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddc66fc_13716e55",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport_tx_drv.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-22T03:18:54Z",
+      "side": 1,
+      "message": "%s %s",
+      "revId": "69b512c50535deb53f9d7541472673ffb08b35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ddc66fc_3376f24e",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport_tx_drv.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-22T03:18:54Z",
+      "side": 1,
+      "message": "Don\u0027t split the string.",
+      "revId": "69b512c50535deb53f9d7541472673ffb08b35f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

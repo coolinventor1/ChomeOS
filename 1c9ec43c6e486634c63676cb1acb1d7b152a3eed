@@ -16,6 +16,24 @@
       "revId": "1c9ec43c6e486634c63676cb1acb1d7b152a3eed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed808ec6_d9479721",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/volt/base.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-07-22T01:33:30Z",
+      "side": 1,
+      "message": "Yes, will do it.",
+      "parentUuid": "78429e31_85279641",
+      "revId": "1c9ec43c6e486634c63676cb1acb1d7b152a3eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

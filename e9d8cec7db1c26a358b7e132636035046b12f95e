@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd2dee8_d2f3e412",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T00:38:30Z",
+      "side": 1,
+      "message": "Do you want to add a justification that we\u0027re already pulling up rx so we should be OK?\n\nAlso note that upstream this appears to change the behavior of the firefly board.  You should certainly make sure the maintainer for that DTS is on the CC list.  You should think about whether this change is OK for that board and maybe mention that board in the commit message?",
+      "revId": "e9d8cec7db1c26a358b7e132636035046b12f95e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

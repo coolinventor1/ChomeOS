@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd674a30_95f144d5",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-07-22T17:13:03Z",
+      "side": 1,
+      "message": "This is the case where a slave device does clock stretching.  So you have to also take this into account.",
+      "parentUuid": "ed808ec6_1c5e5d74",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_fc77dd45",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-22T17:05:43Z",
       "side": 1,
       "message": "I recommend usleep.\nA typical 100KHz bus gives a delay of 10us, and retrying 300 times can busy the cpu for 3ms.\nWe appear not to be in interrupt context here, so it looks safe.",
+      "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_69c480d7",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1116380
+      },
+      "writtenOn": "2015-07-22T17:13:03Z",
+      "side": 1,
+      "message": "unless there is clock stretching, this should only last 1 bit length.  But we aren\u0027t really concerned with the responsiveness of the i2c transaction so yeah this could be a usleep_range() so that we use a hrtimer.",
+      "parentUuid": "8d7552bb_fc77dd45",
       "revId": "7a1a45ff6c4bf9cd0234f7df6259b57933862c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

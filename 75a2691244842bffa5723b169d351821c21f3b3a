@@ -50,6 +50,24 @@
       "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_eeaf1613",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-07-22T14:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3812e6d8_29e5cdca",
+      "revId": "75a2691244842bffa5723b169d351821c21f3b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "e9d8cec7db1c26a358b7e132636035046b12f95e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_3c10f58b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-22T15:23:39Z",
+      "side": 1,
+      "message": "The pullup is _probably_ not needed if hooked up to Broadcom BT, but it is unlikely to hurt much other than a tiny extra power draw.\n\nWe have a pullup on our BT CTS line mostly to deal with the fact that the Marvell boards don\u0027t hook up the UART lines and it\u0027s nice if the line doesn\u0027t float.  In the DTS we don\u0027t differentiate between Marvell and Broadcom boards.\n\nThe change Alex is making is actually for another board where the UART is exposed to the user and we don\u0027t know what they\u0027ll hook up.",
+      "parentUuid": "cd3e6aec_3d012f42",
+      "revId": "e9d8cec7db1c26a358b7e132636035046b12f95e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

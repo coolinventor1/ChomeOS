@@ -18,7 +18,7 @@
 
 #include <linux/platform_device.h>
 #include <linux/slab.h>
-#include <linux/fiq_glue.h>
+#include <asm/fiq_glue.h>
 
 #include "ote_protocol.h"
 

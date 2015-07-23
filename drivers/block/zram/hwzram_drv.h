@@ -19,7 +19,7 @@
 #include <linux/atomic.h>
 #include <linux/zsmalloc.h>
 
-#include "zcomp.h" /* !!! */
+#include "hwzram_impl.h"
 
 /*
  * Some arbitrary value. This is just to catch
@@ -67,8 +67,8 @@ static const size_t max_zpage_size = PAGE_SIZE / 4 * 3; /* !!! */
 /* Flags for zram pages (table[page_no].value) */
 enum hwzram_pageflags {
 	/* Page consists entirely of zeros */
-	HWZRAM_ZERO = HWZRAM_FLAG_SHIFT + 1,
-	HWZRAM_ACCESS,	/* page in now accessed */
+	HWZRAM_DRV_ZERO = HWZRAM_FLAG_SHIFT + 1,
+	HWZRAM_DRV_ACCESS,	/* page in now accessed */
 
 	__NR_HWZRAM_PAGEFLAGS,
 };
@@ -77,8 +77,8 @@ enum hwzram_pageflags {
 
 /* Allocated for each disk page */
 struct hwzram_table_entry {
-	unsigned long handle;
 	unsigned long value;
+	phys_addr_t compressed_buffers[HWZRAM_MAX_BUFFERS_USED];
 };
 
 struct hwzram_stats {
@@ -96,14 +96,14 @@ struct hwzram_stats {
 
 struct hwzram_meta {
 	struct hwzram_table_entry *table;
-	struct zs_pool *mem_pool;
 };
 
 struct hwzram {
+	bool used;
 	struct hwzram_meta *meta;
 	struct request_queue *queue;
 	struct gendisk *disk;
-	struct zcomp *comp; /* !!! */
+	struct hwzram_impl *hwz;
 
 	/* Prevent concurrent execution of device init, reset and R/W request */
 	struct rw_semaphore init_lock;
@@ -112,7 +112,6 @@ struct hwzram {
 	 * we can store in a disk.
 	 */
 	u64 disksize;	/* bytes */
-	int max_comp_streams;
 	atomic_t nr_opens;	/* number of active file handles */
 	struct hwzram_stats stats;
 	/*
@@ -120,6 +119,5 @@ struct hwzram {
 	 */
 	unsigned long limit_pages;
 
-	char compressor[10];
 };
 #endif /* _HWZRAM_DRV_H */

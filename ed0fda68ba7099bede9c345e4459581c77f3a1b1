@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ddc66fc_4a0ad72d",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-07-23T00:12:34Z",
+      "side": 1,
+      "message": "Why not 1, 72, 4? This would get us 432.",
+      "range": {
+        "startLine": 1197,
+        "startChar": 36,
+        "endLine": 1197,
+        "endChar": 38
+      },
+      "revId": "ed0fda68ba7099bede9c345e4459581c77f3a1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

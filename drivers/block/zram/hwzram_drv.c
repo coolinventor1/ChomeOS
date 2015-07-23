@@ -19,6 +19,8 @@
 #define DEBUG
 #endif
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/bio.h>
@@ -38,7 +40,6 @@
 /* Globals */
 static int hwzram_major;
 static struct hwzram *hwzram_devices;
-static const char *default_compressor = "lzo";
 
 /* Module params (documentation at end) */
 static unsigned int num_devices = 1;
@@ -102,25 +103,13 @@ static ssize_t mem_used_total_show(struct device *dev,
 
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram)) {
-		struct hwzram_meta *meta = hwzram->meta;
-		val = zs_get_total_pages(meta->mem_pool);
+ 		/* struct hwzram_meta *meta = hwzram->meta; */
+		/* val = zs_get_total_pages(meta->mem_pool); */
+		val = hwzram_impl_get_total_used(hwzram->hwz);
 	}
 	up_read(&hwzram->init_lock);
 
-	return scnprintf(buf, PAGE_SIZE, "%llu\n", val << PAGE_SHIFT);
-}
-
-static ssize_t max_comp_streams_show(struct device *dev,
-		struct device_attribute *attr, char *buf)
-{
-	int val;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
-
-	down_read(&hwzram->init_lock);
-	val = hwzram->max_comp_streams;
-	up_read(&hwzram->init_lock);
-
-	return scnprintf(buf, PAGE_SIZE, "%d\n", val);
+	return scnprintf(buf, PAGE_SIZE, "%llu\n", val);
 }
 
 static ssize_t mem_limit_show(struct device *dev,
@@ -182,68 +171,11 @@ static ssize_t mem_used_max_store(struct device *dev,
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram)) {
 		struct hwzram_meta *meta = hwzram->meta;
-		atomic_long_set(&hwzram->stats.max_used_pages,
-				zs_get_total_pages(meta->mem_pool));
+		/* atomic_long_set(&hwzram->stats.max_used_pages, */
+		/* 		zs_get_total_pages(meta->mem_pool)); */
 	}
 	up_read(&hwzram->init_lock);
 
-	return len;
-}
-
-static ssize_t max_comp_streams_store(struct device *dev,
-		struct device_attribute *attr, const char *buf, size_t len)
-{
-	int num;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
-	int ret;
-
-	ret = kstrtoint(buf, 0, &num);
-	if (ret < 0)
-		return ret;
-	if (num < 1)
-		return -EINVAL;
-
-	down_write(&hwzram->init_lock);
-	if (init_done(hwzram)) {
-		if (!zcomp_set_max_streams(hwzram->comp, num)) {
-			pr_info("Cannot change max compression streams\n");
-			ret = -EINVAL;
-			goto out;
-		}
-	}
-
-	hwzram->max_comp_streams = num;
-	ret = len;
-out:
-	up_write(&hwzram->init_lock);
-	return ret;
-}
-
-static ssize_t comp_algorithm_show(struct device *dev,
-		struct device_attribute *attr, char *buf)
-{
-	size_t sz;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
-
-	down_read(&hwzram->init_lock);
-	sz = zcomp_available_show(hwzram->compressor, buf);
-	up_read(&hwzram->init_lock);
-
-	return sz;
-}
-
-static ssize_t comp_algorithm_store(struct device *dev,
-		struct device_attribute *attr, const char *buf, size_t len)
-{
-	struct hwzram *hwzram = dev_to_hwzram(dev);
-	down_write(&hwzram->init_lock);
-	if (init_done(hwzram)) {
-		up_write(&hwzram->init_lock);
-		pr_info("Can't change algorithm for initialized device\n");
-		return -EBUSY;
-	}
-	strlcpy(hwzram->compressor, buf, sizeof(hwzram->compressor));
-	up_write(&hwzram->init_lock);
 	return len;
 }
 
@@ -311,7 +243,7 @@ static inline int valid_io_request(struct hwzram *hwzram, struct bio *bio)
 
 static void hwzram_meta_free(struct hwzram_meta *meta)
 {
-	zs_destroy_pool(meta->mem_pool);
+	/* zs_destroy_pool(meta->mem_pool); */
 	vfree(meta->table);
 	kfree(meta);
 }
@@ -330,12 +262,6 @@ static struct hwzram_meta *hwzram_meta_alloc(u64 disksize)
 		goto free_meta;
 	}
 
-	meta->mem_pool = zs_create_pool(GFP_NOIO | __GFP_HIGHMEM);
-	if (!meta->mem_pool) {
-		pr_err("Error creating memory pool\n");
-		goto free_table;
-	}
-
 	return meta;
 
 free_table:
@@ -352,21 +278,6 @@ static void update_position(u32 *index, int *offset, struct bio_vec *bvec)
 	if (*offset + bvec->bv_len >= PAGE_SIZE)
 		(*index)++;
 	*offset = (*offset + bvec->bv_len) % PAGE_SIZE;
-}
-
-static int page_zero_filled(void *ptr)
-{
-	unsigned int pos;
-	unsigned long *page;
-
-	page = (unsigned long *)ptr;
-
-	for (pos = 0; pos != PAGE_SIZE / sizeof(*page); pos++) {
-		if (page[pos])
-			return 0;
-	}
-
-	return 1;
 }
 
 static void handle_zero_page(struct bio_vec *bvec)
@@ -393,63 +304,24 @@ static void handle_zero_page(struct bio_vec *bvec)
 static void hwzram_free_page(struct hwzram *hwzram, size_t index)
 {
 	struct hwzram_meta *meta = hwzram->meta;
-	unsigned long handle = meta->table[index].handle;
 
-	if (unlikely(!handle)) {
-		/*
-		 * No memory is allocated for zero filled pages.
-		 * Simply clear zero page flag.
-		 */
-		if (hwzram_test_flag(meta, index, HWZRAM_ZERO)) {
-			hwzram_clear_flag(meta, index, HWZRAM_ZERO);
-			atomic64_dec(&hwzram->stats.zero_pages);
-		}
-		return;
+	if (hwzram_test_flag(meta, index, HWZRAM_DRV_ZERO)) {
+		hwzram_clear_flag(meta, index, HWZRAM_DRV_ZERO);
+		atomic64_dec(&hwzram->stats.zero_pages);
 	}
 
-	zs_free(meta->mem_pool, handle);
+	hwzram_impl_free_buffers(hwzram->hwz,
+				 meta->table[index].compressed_buffers,
+				 HWZRAM_MAX_BUFFERS_USED);
+	memset(meta->table[index].compressed_buffers, 0,
+	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
 	atomic64_sub(hwzram_get_obj_size(meta, index),
 			&hwzram->stats.compr_data_size);
 	atomic64_dec(&hwzram->stats.pages_stored);
 
-	meta->table[index].handle = 0;
+
 	hwzram_set_obj_size(meta, index, 0);
-}
-
-static int hwzram_decompress_page(struct hwzram *hwzram, char *mem, u32 index)
-{
-	int ret = 0;
-	unsigned char *cmem;
-	struct hwzram_meta *meta = hwzram->meta;
-	unsigned long handle;
-	size_t size;
-
-	bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
-	handle = meta->table[index].handle;
-	size = hwzram_get_obj_size(meta, index);
-
-	if (!handle || hwzram_test_flag(meta, index, HWZRAM_ZERO)) {
-		bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
-		clear_page(mem);
-		return 0;
-	}
-
-	cmem = zs_map_object(meta->mem_pool, handle, ZS_MM_RO);
-	if (size == PAGE_SIZE)
-		copy_page(mem, cmem);
-	else
-		ret = zcomp_decompress(hwzram->comp, cmem, size, mem);
-	zs_unmap_object(meta->mem_pool, handle);
-	bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
-
-	/* Should NEVER happen. Return bio error if it does. */
-	if (unlikely(ret)) {
-		pr_err("Decompression failed! err=%d, page=%u\n", ret, index);
-		return ret;
-	}
-
-	return 0;
 }
 
 static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
@@ -457,48 +329,46 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 {
 	int ret;
 	struct page *page;
-	unsigned char *user_mem, *uncmem = NULL;
 	struct hwzram_meta *meta = hwzram->meta;
+	unsigned int i, buf_count, compr_size;
+	bool copied = false;
 	page = bvec->bv_page;
 
-	bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
-	if (unlikely(!meta->table[index].handle) ||
-			hwzram_test_flag(meta, index, HWZRAM_ZERO)) {
-		bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
+	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
+	compr_size = hwzram_get_obj_size(meta, index);
+	if (hwzram_test_flag(meta, index, HWZRAM_DRV_ZERO) ||
+	    !compr_size) {
+		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 		handle_zero_page(bvec);
 		return 0;
 	}
-	bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
 
-	if (is_partial_io(bvec))
-		/* Use  a temporary buffer to decompress the page */
-		uncmem = kmalloc(PAGE_SIZE, GFP_NOIO);
+	/* if the size is this, we should just have one buffer */
+	if (compr_size >= UNCOMPRESSED_BLOCK_SIZE)
+	        copied = true;
 
-	user_mem = kmap_atomic(page);
-	if (!is_partial_io(bvec))
-		uncmem = user_mem;
-
-	if (!uncmem) {
-		pr_info("Unable to allocate temp memory\n");
-		ret = -ENOMEM;
-		goto out_cleanup;
+	/* look through the buffers */
+	buf_count = 0;
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+		if (meta->table[index].compressed_buffers[i]) {
+			buf_count++;
+			if (copied) {
+				BUG_ON(buf_count > 1);
+				ret = hwzram_impl_copy_buf(hwzram->hwz, page,
+					    meta->table[index].compressed_buffers[i]);
+			}
+		}
 	}
+	pr_devel("%s: index %lu offset %d buf_count %u size %u copied %u\n",
+		__func__, index, offset, buf_count,
+		hwzram_get_obj_size(meta, index), copied);
+	if (!copied)
+		ret = hwzram_impl_decompress_page_atomic(hwzram->hwz, page,
+					 hwzram_get_obj_size(meta, index),
+					 meta->table[index].compressed_buffers,
+					 buf_count);
+	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
-	ret = hwzram_decompress_page(hwzram, uncmem, index);
-	/* Should NEVER happen. Return bio error if it does. */
-	if (unlikely(ret))
-		goto out_cleanup;
-
-	if (is_partial_io(bvec))
-		memcpy(user_mem + bvec->bv_offset, uncmem + offset,
-				bvec->bv_len);
-
-	flush_dcache_page(page);
-	ret = 0;
-out_cleanup:
-	kunmap_atomic(user_mem);
-	if (is_partial_io(bvec))
-		kfree(uncmem);
 	return ret;
 }
 
@@ -517,130 +387,67 @@ static inline void update_used_max(struct hwzram *hwzram,
 	} while (old_max != cur_max);
 }
 
-static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
-			   int offset)
+static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 {
-	int ret = 0;
-	size_t clen;
-	unsigned long handle;
-	struct page *page;
-	unsigned char *user_mem, *cmem, *src, *uncmem = NULL;
+	struct hwzram *hwzram = cmpl->hwzram;
+	struct bio *bio = cmpl->bio;
 	struct hwzram_meta *meta = hwzram->meta;
-	struct zcomp_strm *zstrm;
-	bool locked = false;
-	unsigned long alloced_pages;
+	u32 index = cmpl->index;
+	unsigned int compr_size = cmpl->compr_size;
 
-	page = bvec->bv_page;
-	if (is_partial_io(bvec)) {
-		/*
-		 * This is a partial IO. We need to read the full page
-		 * before to write the changes.
-		 */
-		uncmem = kmalloc(PAGE_SIZE, GFP_NOIO);
-		if (!uncmem) {
-			ret = -ENOMEM;
-			goto out;
-		}
-		ret = hwzram_decompress_page(hwzram, uncmem, index);
-		if (ret)
-			goto out;
-	}
+	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%llx\n", __func__, index,
+		 compr_size, cmpl->buffers[0]);
 
-	zstrm = zcomp_strm_find(hwzram->comp);
-	locked = true;
-	user_mem = kmap_atomic(page);
-
-	if (is_partial_io(bvec)) {
-		memcpy(uncmem + offset, user_mem + bvec->bv_offset,
-		       bvec->bv_len);
-		kunmap_atomic(user_mem);
-		user_mem = NULL;
-	} else {
-		uncmem = user_mem;
-	}
-
-	if (page_zero_filled(uncmem)) {
-		if (user_mem)
-			kunmap_atomic(user_mem);
-		/* Free memory associated with this sector now. */
-		bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
-		hwzram_free_page(hwzram, index);
-		hwzram_set_flag(meta, index, HWZRAM_ZERO);
-		bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
-
-		atomic64_inc(&hwzram->stats.zero_pages);
-		ret = 0;
-		goto out;
-	}
-
-	ret = zcomp_compress(hwzram->comp, zstrm, uncmem, &clen);
-	if (!is_partial_io(bvec)) {
-		kunmap_atomic(user_mem);
-		user_mem = NULL;
-		uncmem = NULL;
-	}
-
-	if (unlikely(ret)) {
-		pr_err("Compression failed! err=%d\n", ret);
-		goto out;
-	}
-	src = zstrm->buffer;
-	if (unlikely(clen > max_zpage_size)) {
-		clen = PAGE_SIZE;
-		if (is_partial_io(bvec))
-			src = uncmem;
-	}
-
-	handle = zs_malloc(meta->mem_pool, clen);
-	if (!handle) {
-		pr_info("Error allocating memory for compressed page: %u, size=%zu\n",
-			index, clen);
-		ret = -ENOMEM;
-		goto out;
-	}
-
-	alloced_pages = zs_get_total_pages(meta->mem_pool);
-	if (hwzram->limit_pages && alloced_pages > hwzram->limit_pages) {
-		zs_free(meta->mem_pool, handle);
-		ret = -ENOMEM;
-		goto out;
-	}
-
-	update_used_max(hwzram, alloced_pages);
-
-	cmem = zs_map_object(meta->mem_pool, handle, ZS_MM_WO);
-
-	if ((clen == PAGE_SIZE) && !is_partial_io(bvec)) {
-		src = kmap_atomic(page);
-		copy_page(cmem, src);
-		kunmap_atomic(src);
-	} else {
-		memcpy(cmem, src, clen);
-	}
-
-	zcomp_strm_release(hwzram->comp, zstrm);
-	locked = false;
-	zs_unmap_object(meta->mem_pool, handle);
-
-	/*
-	 * Free memory associated with this sector
-	 * before overwriting unused sectors.
-	 */
-	bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
+	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	hwzram_free_page(hwzram, index);
 
-	meta->table[index].handle = handle;
-	hwzram_set_obj_size(meta, index, clen);
-	bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
+	if (cmpl->status == HWZRAM_ZERO) {
+		hwzram_set_flag(meta, index, HWZRAM_DRV_ZERO);
+		atomic64_inc(&hwzram->stats.zero_pages);
+	}
+
+	memcpy(meta->table[index].compressed_buffers, cmpl->buffers,
+	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
+
+	hwzram_set_obj_size(meta, index, compr_size);
+	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 	/* Update stats */
-	atomic64_add(clen, &hwzram->stats.compr_data_size);
+	atomic64_add(compr_size, &hwzram->stats.compr_data_size);
 	atomic64_inc(&hwzram->stats.pages_stored);
+	/* update_used_max(hwzram, cmpl->used_size); */
+
+	if ((cmpl->status == HWZRAM_COPIED) ||
+	    (cmpl->status == HWZRAM_COMPRESSED) ||
+	    (cmpl->status == HWZRAM_ZERO)) {
+		set_bit(BIO_UPTODATE, &bio->bi_flags);
+		bio_endio(bio, 0);
+	} else {
+		bio_io_error(bio);
+	}
+
+	kfree(cmpl);
+}
+
+static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
+			     int offset, struct bio *bio)
+{
+	int ret;
+	struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),
+						      GFP_ATOMIC);
+	/* !!! make this a static allocation of fifo_size */
+	if (!cmpl) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	cmpl->index = index;
+	cmpl->status = HWZRAM_IDLE;
+	cmpl->hwzram = hwzram;
+	cmpl->bio = bio;
+	cmpl->callback = hwzram_impl_cb;
+	ret = hwzram_impl_compress_page(hwzram->hwz, bvec->bv_page, cmpl);
 out:
-	if (locked)
-		zcomp_strm_release(hwzram->comp, zstrm);
-	if (is_partial_io(bvec))
-		kfree(uncmem);
 	return ret;
 }
 
@@ -655,7 +462,7 @@ static int hwzram_bvec_rw(struct hwzram *hwzram, struct bio_vec *bvec, u32 index
 		ret = hwzram_bvec_read(hwzram, bvec, index, offset, bio);
 	} else {
 		atomic64_inc(&hwzram->stats.num_writes);
-		ret = hwzram_bvec_write(hwzram, bvec, index, offset);
+		ret = hwzram_bvec_write(hwzram, bvec, index, offset, bio);
 	}
 
 	if (unlikely(ret)) {
@@ -698,9 +505,9 @@ static void hwzram_bio_discard(struct hwzram *hwzram, u32 index,
 	}
 
 	while (n >= PAGE_SIZE) {
-		bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
+		bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 		hwzram_free_page(hwzram, index);
-		bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
+		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 		atomic64_inc(&hwzram->stats.notify_free);
 		index++;
 		n -= PAGE_SIZE;
@@ -724,15 +531,10 @@ static void hwzram_reset_device(struct hwzram *hwzram, bool reset_capacity)
 	meta = hwzram->meta;
 	/* Free all pages that are still in this hwzram device */
 	for (index = 0; index < hwzram->disksize >> PAGE_SHIFT; index++) {
-		unsigned long handle = meta->table[index].handle;
-		if (!handle)
-			continue;
-
-		zs_free(meta->mem_pool, handle);
+		hwzram_impl_free_buffers(hwzram->hwz,
+					 meta->table[index].compressed_buffers,
+					 HWZRAM_MAX_BUFFERS_USED);
 	}
-
-	zcomp_destroy(hwzram->comp);
-	hwzram->max_comp_streams = 1;
 
 	hwzram_meta_free(hwzram->meta);
 	hwzram->meta = NULL;
@@ -758,7 +560,6 @@ static ssize_t disksize_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t len)
 {
 	u64 disksize;
-	struct zcomp *comp;
 	struct hwzram_meta *meta;
 	struct hwzram *hwzram = dev_to_hwzram(dev);
 	int err;
@@ -772,23 +573,14 @@ static ssize_t disksize_store(struct device *dev,
 	if (!meta)
 		return -ENOMEM;
 
-	comp = zcomp_create(hwzram->compressor, hwzram->max_comp_streams);
-	if (IS_ERR(comp)) {
-		pr_info("Cannot initialise %s compressing backend\n",
-				hwzram->compressor);
-		err = PTR_ERR(comp);
-		goto out_free_meta;
-	}
-
 	down_write(&hwzram->init_lock);
 	if (init_done(hwzram)) {
 		pr_info("Cannot change disksize for initialized device\n");
 		err = -EBUSY;
-		goto out_destroy_comp;
+		goto out_up_write;
 	}
 
 	hwzram->meta = meta;
-	hwzram->comp = comp;
 	hwzram->disksize = disksize;
 	set_capacity(hwzram->disk, hwzram->disksize >> SECTOR_SHIFT);
 	up_write(&hwzram->init_lock);
@@ -802,9 +594,9 @@ static ssize_t disksize_store(struct device *dev,
 
 	return len;
 
-out_destroy_comp:
+out_up_write:
 	up_write(&hwzram->init_lock);
-	zcomp_destroy(comp);
+
 out_free_meta:
 	hwzram_meta_free(meta);
 	return err;
@@ -851,7 +643,7 @@ out:
 	return ret;
 }
 
-static void __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
+static int __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 {
 	int offset;
 	u32 index;
@@ -865,7 +657,7 @@ static void __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 	if (unlikely(bio->bi_rw & REQ_DISCARD)) {
 		hwzram_bio_discard(hwzram, index, offset, bio);
 		bio_endio(bio, 0);
-		return;
+		return 0;
 	}
 
 	bio_for_each_segment(bvec, bio, iter) {
@@ -877,6 +669,10 @@ static void __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 			 * hwzram page. Split the bio vector.
 			 */
 			struct bio_vec bv;
+
+			pr_info("%s: split bio vector case bvec.bv_len %d "
+				" max %d\n",
+				__func__, bvec.bv_len, max_transfer_size);
 
 			bv.bv_page = bvec.bv_page;
 			bv.bv_len = max_transfer_size;
@@ -896,12 +692,17 @@ static void __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 		update_position(&index, &offset, &bvec);
 	}
 
-	set_bit(BIO_UPTODATE, &bio->bi_flags);
-	bio_endio(bio, 0);
-	return;
+	/* !!! clean up */
+	if (bio_data_dir(bio) == READ) {
+		set_bit(BIO_UPTODATE, &bio->bi_flags);
+		bio_endio(bio, 0);
+	}
+
+	return 0;
 
 out:
 	bio_io_error(bio);
+	return 1;
 }
 
 /*
@@ -939,9 +740,9 @@ static void hwzram_slot_free_notify(struct block_device *bdev,
 	hwzram = bdev->bd_disk->private_data;
 	meta = hwzram->meta;
 
-	bit_spin_lock(HWZRAM_ACCESS, &meta->table[index].value);
+	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	hwzram_free_page(hwzram, index);
-	bit_spin_unlock(HWZRAM_ACCESS, &meta->table[index].value);
+	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	atomic64_inc(&hwzram->stats.notify_free);
 }
 
@@ -998,10 +799,6 @@ static DEVICE_ATTR(mem_limit, S_IRUGO | S_IWUSR, mem_limit_show,
 		mem_limit_store);
 static DEVICE_ATTR(mem_used_max, S_IRUGO | S_IWUSR, mem_used_max_show,
 		mem_used_max_store);
-static DEVICE_ATTR(max_comp_streams, S_IRUGO | S_IWUSR,
-		max_comp_streams_show, max_comp_streams_store);
-static DEVICE_ATTR(comp_algorithm, S_IRUGO | S_IWUSR,
-		comp_algorithm_show, comp_algorithm_store);
 
 HWZRAM_ATTR_RO(num_reads);
 HWZRAM_ATTR_RO(num_writes);
@@ -1028,8 +825,6 @@ static struct attribute *hwzram_disk_attrs[] = {
 	&dev_attr_mem_used_total.attr,
 	&dev_attr_mem_limit.attr,
 	&dev_attr_mem_used_max.attr,
-	&dev_attr_max_comp_streams.attr,
-	&dev_attr_comp_algorithm.attr,
 	NULL,
 };
 
@@ -1037,10 +832,12 @@ static struct attribute_group hwzram_disk_attr_group = {
 	.attrs = hwzram_disk_attrs,
 };
 
-static int create_device(struct hwzram *hwzram, int device_id)
+static int create_device(struct hwzram *hwzram, int device_id,
+			 struct hwzram_impl *hwz)
 {
 	int ret = -ENOMEM;
 
+	hwzram->hwz = hwz;
 	init_rwsem(&hwzram->init_lock);
 
 	hwzram->queue = blk_alloc_queue(GFP_KERNEL);
@@ -1106,9 +903,9 @@ static int create_device(struct hwzram *hwzram, int device_id)
 		pr_warn("Error creating sysfs group");
 		goto out_free_disk;
 	}
-	strlcpy(hwzram->compressor, default_compressor, sizeof(hwzram->compressor));
+
 	hwzram->meta = NULL;
-	hwzram->max_comp_streams = 1;
+
 	return 0;
 
 out_free_disk:
@@ -1129,11 +926,45 @@ static void destroy_device(struct hwzram *hwzram)
 	put_disk(hwzram->disk);
 
 	blk_cleanup_queue(hwzram->queue);
+	hwzram_impl_destroy(hwzram->hwz);
+}
+
+
+int hwzram_create_devices(int num_devices)
+{
+	int ret, dev_id, created = 0;
+
+	pr_info("%s: num_devices %d\n", __func__, num_devices);
+	if (!hwzram_devices) {
+		pr_info("%s: hwzram_devices not yet initialized!\n", __func__);
+		return 0;
+	}
+	for (dev_id = 0; dev_id < max_num_devices; dev_id++) {
+		struct hwzram_impl *hwz;
+		if (hwzram_devices[dev_id].used)
+			continue;
+
+		hwz = hwzram_get_impl();
+		if (hwz) {
+			ret = create_device(&hwzram_devices[dev_id], dev_id,
+					    hwz);
+			if (ret) {
+				hwzram_return_impl(hwz);
+				continue;
+			}
+			hwzram_devices[dev_id].used = true;
+			created++;
+			if (created == num_devices)
+				return created;
+		}
+	}
+
+	return created;
 }
 
 static int __init hwzram_init(void)
 {
-	int ret, dev_id;
+	int ret, dev_id, created = 0;
 
 	if (num_devices > max_num_devices) {
 		pr_warn("Invalid value for num_devices: %u\n",
@@ -1156,13 +987,8 @@ static int __init hwzram_init(void)
 		goto unregister;
 	}
 
-	for (dev_id = 0; dev_id < num_devices; dev_id++) {
-		ret = create_device(&hwzram_devices[dev_id], dev_id);
-		if (ret)
-			goto free_devices;
-	}
-
-	pr_info("Created %u device(s) ...\n", num_devices);
+	created = hwzram_create_devices(num_devices);
+	pr_info("Created %u device(s) ...\n", created);
 
 	return 0;
 

@@ -479,11 +479,12 @@ static int rockchip_set_mux(struct rockchip_pin_bank *bank, int pin, int mux)
 
 	spin_lock_irqsave(&bank->slock, flags);
 
+	clk_enable(bank->clk);
 	data = (mask << (bit + 16));
 	rmask = data | (data >> 16);
 	data |= (mux & mask) << bit;
 	ret = regmap_update_bits(regmap, reg, rmask, data);
-
+	clk_disable(bank->clk);
 	spin_unlock_irqrestore(&bank->slock, flags);
 
 	return ret;
@@ -684,7 +685,9 @@ static int rockchip_get_pull(struct rockchip_pin_bank *bank, int pin_num)
 
 	ctrl->pull_calc_reg(bank, pin_num, &regmap, &reg, &bit);
 
+	clk_enable(bank->clk);
 	ret = regmap_read(regmap, reg, &data);
+	clk_disable(bank->clk);
 	if (ret)
 		return ret;
 
@@ -740,18 +743,18 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 	switch (ctrl->type) {
 	case RK2928:
 		spin_lock_irqsave(&bank->slock, flags);
-
+		clk_enable(bank->clk);
 		data = BIT(bit + 16);
 		if (pull == PIN_CONFIG_BIAS_DISABLE)
 			data |= BIT(bit);
 		ret = regmap_write(regmap, reg, data);
-
+		clk_disable(bank->clk);
 		spin_unlock_irqrestore(&bank->slock, flags);
 		break;
 	case RK3188:
 	case RK3288:
 		spin_lock_irqsave(&bank->slock, flags);
-
+		clk_enable(bank->clk);
 		/* enable the write to the equivalent lower bits */
 		data = ((1 << RK3188_PULL_BITS_PER_PIN) - 1) << (bit + 16);
 		rmask = data | (data >> 16);
@@ -769,6 +772,7 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 			data |= (3 << bit);
 			break;
 		default:
+			clk_disable(bank->clk);
 			spin_unlock_irqrestore(&bank->slock, flags);
 			dev_err(info->dev, "unsupported pull setting %d\n",
 				pull);
@@ -776,7 +780,7 @@ static int rockchip_set_pull(struct rockchip_pin_bank *bank,
 		}
 
 		ret = regmap_update_bits(regmap, reg, rmask, data);
-
+		clk_disable(bank->clk);
 		spin_unlock_irqrestore(&bank->slock, flags);
 		break;
 	default:
@@ -890,14 +894,16 @@ static int _rockchip_pmx_gpio_set_direction(struct gpio_chip *chip,
 		return ret;
 
 	spin_lock_irqsave(&bank->slock, flags);
-
+	clk_enable(bank->clk);
 	data = readl_relaxed(bank->reg_base + GPIO_SWPORT_DDR);
 	/* set bit to 1 for output, 0 for input */
 	if (!input)
 		data |= BIT(pin);
 	else
 		data &= ~BIT(pin);
+
 	writel_relaxed(data, bank->reg_base + GPIO_SWPORT_DDR);
+	clk_disable(bank->clk);
 
 	spin_unlock_irqrestore(&bank->slock, flags);
 
@@ -1317,11 +1323,13 @@ static int rockchip_pinctrl_register(struct platform_device *pdev,
 
 static int rockchip_gpio_request(struct gpio_chip *chip, unsigned offset)
 {
+
 	return pinctrl_request_gpio(chip->base + offset);
 }
 
 static void rockchip_gpio_free(struct gpio_chip *chip, unsigned offset)
 {
+
 	pinctrl_free_gpio(chip->base + offset);
 }
 
@@ -1333,13 +1341,13 @@ static void rockchip_gpio_set(struct gpio_chip *gc, unsigned offset, int value)
 	u32 data;
 
 	spin_lock_irqsave(&bank->slock, flags);
-
+	clk_enable(bank->clk);
 	data = readl(reg);
 	data &= ~BIT(offset);
 	if (value)
 		data |= BIT(offset);
 	writel(data, reg);
-
+	clk_disable(bank->clk);
 	spin_unlock_irqrestore(&bank->slock, flags);
 }
 
@@ -1352,7 +1360,9 @@ static int rockchip_gpio_get(struct gpio_chip *gc, unsigned offset)
 	struct rockchip_pin_bank *bank = gc_to_pin_bank(gc);
 	u32 data;
 
+	clk_enable(bank->clk);
 	data = readl(bank->reg_base + GPIO_EXT_PORT);
+	clk_disable(bank->clk);
 	data >>= offset;
 	data &= 1;
 	return data;
@@ -1365,6 +1375,7 @@ static int rockchip_gpio_get(struct gpio_chip *gc, unsigned offset)
  */
 static int rockchip_gpio_direction_input(struct gpio_chip *gc, unsigned offset)
 {
+
 	return pinctrl_gpio_direction_input(gc->base + offset);
 }
 
@@ -1376,6 +1387,7 @@ static int rockchip_gpio_direction_input(struct gpio_chip *gc, unsigned offset)
 static int rockchip_gpio_direction_output(struct gpio_chip *gc,
 					  unsigned offset, int value)
 {
+
 	rockchip_gpio_set(gc, offset, value);
 	return pinctrl_gpio_direction_output(gc->base + offset);
 }
@@ -1421,6 +1433,8 @@ static void rockchip_irq_demux(unsigned int irq, struct irq_desc *desc)
 	dev_dbg(bank->drvdata->dev, "got irq for bank %s\n", bank->name);
 
 	chained_irq_enter(chip, desc);
+
+	clk_enable(bank->clk);
 
 	pend = readl_relaxed(bank->reg_base + GPIO_INT_STATUS);
 
@@ -1470,6 +1484,8 @@ static void rockchip_irq_demux(unsigned int irq, struct irq_desc *desc)
 		generic_handle_irq(virq);
 	}
 
+	clk_disable(bank->clk);
+
 	chained_irq_exit(chip, desc);
 }
 
@@ -1491,6 +1507,7 @@ static int rockchip_irq_set_type(struct irq_data *d, unsigned int type)
 
 	spin_lock_irqsave(&bank->slock, flags);
 
+	clk_enable(bank->clk);
 	data = readl_relaxed(bank->reg_base + GPIO_SWPORT_DDR);
 	data &= ~mask;
 	writel_relaxed(data, bank->reg_base + GPIO_SWPORT_DDR);
@@ -1544,6 +1561,7 @@ static int rockchip_irq_set_type(struct irq_data *d, unsigned int type)
 		polarity &= ~mask;
 		break;
 	default:
+		clk_disable(bank->clk);
 		irq_gc_unlock(gc);
 		spin_unlock_irqrestore(&bank->slock, flags);
 		return -EINVAL;
@@ -1552,6 +1570,7 @@ static int rockchip_irq_set_type(struct irq_data *d, unsigned int type)
 	writel_relaxed(level, gc->reg_base + GPIO_INTTYPE_LEVEL);
 	writel_relaxed(polarity, gc->reg_base + GPIO_INT_POLARITY);
 
+	clk_disable(bank->clk);
 	irq_gc_unlock(gc);
 	spin_unlock_irqrestore(&bank->slock, flags);
 
@@ -1573,6 +1592,34 @@ static void rockchip_irq_resume(struct irq_data *d)
 	struct rockchip_pin_bank *bank = gc->private;
 
 	irq_reg_writel(bank->saved_masks, gc->reg_base + GPIO_INTMASK);
+}
+
+static void rockchip_irq_gc_mask_clr_bit(struct irq_data *d)
+{
+	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+	struct rockchip_pin_bank *bank = gc->private;
+	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+	u32 mask = d->mask;
+
+	irq_gc_lock(gc);
+	clk_enable(bank->clk);
+	*ct->mask_cache &= ~mask;
+	irq_reg_writel(*ct->mask_cache, gc->reg_base + ct->regs.mask);
+	irq_gc_unlock(gc);
+}
+
+void rockchip_irq_gc_mask_set_bit(struct irq_data *d)
+{
+	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+	struct rockchip_pin_bank *bank = gc->private;
+	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+	u32 mask = d->mask;
+
+	irq_gc_lock(gc);
+	*ct->mask_cache |= mask;
+	irq_reg_writel(*ct->mask_cache, gc->reg_base + ct->regs.mask);
+	clk_disable(bank->clk);
+	irq_gc_unlock(gc);
 }
 
 static int rockchip_interrupts_register(struct platform_device *pdev,
@@ -1625,7 +1672,7 @@ static int rockchip_interrupts_register(struct platform_device *pdev,
 		gc->chip_types[0].regs.ack = GPIO_PORTS_EOI;
 		gc->chip_types[0].chip.irq_ack = irq_gc_ack_set_bit;
 		gc->chip_types[0].chip.irq_mask = irq_gc_mask_set_bit;
-		gc->chip_types[0].chip.irq_unmask = irq_gc_mask_clr_bit;
+		gc->chip_types[0].chip.irq_unmask = rockchip_irq_gc_mask_clr_bit;
 		gc->chip_types[0].chip.irq_set_wake = irq_gc_set_wake;
 		gc->chip_types[0].chip.irq_suspend = rockchip_irq_suspend;
 		gc->chip_types[0].chip.irq_resume = rockchip_irq_resume;
@@ -1759,7 +1806,7 @@ static int rockchip_get_bank_data(struct rockchip_pin_bank *bank,
 	if (IS_ERR(bank->clk))
 		return PTR_ERR(bank->clk);
 
-	return clk_prepare_enable(bank->clk);
+	return clk_prepare(bank->clk);
 }
 
 static const struct of_device_id rockchip_pinctrl_dt_match[];
@@ -1878,6 +1925,7 @@ static int __maybe_unused rockchip_pinctrl_suspend(struct device *dev)
 static int __maybe_unused rockchip_pinctrl_resume(struct device *dev)
 {
 	struct rockchip_pinctrl *info = dev_get_drvdata(dev);
+
 	int ret = regmap_write(info->regmap_base, RK3288_GRF_GPIO6C_IOMUX,
 			       rk3288_grf_gpio6c_iomux |
 			       GPIO6C6_SEL_WRITE_ENABLE);

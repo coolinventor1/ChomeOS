@@ -493,6 +493,12 @@
 			thermal-sensors = <&skin_temp>;
 		};
 	};
+
+	tlk {
+		compatible = "nvidia,trusted-little-kernel";
+		logger = "enabled";
+		storage = "enabled";
+	};
 };
 
 // GEN1_I2C

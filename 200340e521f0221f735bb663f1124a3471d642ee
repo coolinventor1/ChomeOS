@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edc5ee24_3861e603",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1116857
+      },
+      "writtenOn": "2015-07-23T02:54:37Z",
+      "side": 1,
+      "message": "not a big fan of doing ops inside of the parenthesis but otherwise ok.",
+      "range": {
+        "startLine": 407,
+        "startChar": 32,
+        "endLine": 407,
+        "endChar": 33
+      },
+      "revId": "200340e521f0221f735bb663f1124a3471d642ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

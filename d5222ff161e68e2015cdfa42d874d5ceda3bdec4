@@ -22,6 +22,30 @@
       "revId": "d5222ff161e68e2015cdfa42d874d5ceda3bdec4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dfe5e71_55d21ece",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-23T16:31:23Z",
+      "side": 1,
+      "message": "The 50ms was apparently excessive.  The corresponding change in the downstream nvidia kernel also uses 10ms.",
+      "parentUuid": "0ddfa2f3_498c2588",
+      "range": {
+        "startLine": 335,
+        "startChar": 21,
+        "endLine": 335,
+        "endChar": 40
+      },
+      "revId": "d5222ff161e68e2015cdfa42d874d5ceda3bdec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

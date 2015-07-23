@@ -22,6 +22,30 @@
       "revId": "ecf0eeaeab995febc09d79e396017ab3617fa3ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_3e4ea642",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-23T18:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edc5ee24_aed02c42",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "ecf0eeaeab995febc09d79e396017ab3617fa3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

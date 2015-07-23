@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d7552bb_59b38338",
+        "filename": "drivers/soc/tegra/fuse/fuse-tegra30.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-07-23T08:02:42Z",
+      "side": 1,
+      "message": "I have a lot of concern over the correctness of these values.  They\u0027re sourced from the TRM but it\u0027s been shown to be incorrect.",
+      "revId": "9632aef18bfbbbcd252fb21399ad2818f14b3b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1177,17 +1177,17 @@ static int __init host1x_drm_init(void)
 	if (err < 0)
 		goto unregister_vic;
 
-	err = platform_driver_register(&tegra_nvdec_driver);
+	err = platform_driver_register(&tegra_nvjpg_driver);
 	if (err < 0)
 		goto unregister_nvenc;
 
-	err = platform_driver_register(&tegra_nvjpg_driver);
+	err = platform_driver_register(&tegra_nvdec_driver);
 	if (err < 0)
-		goto unregister_nvdec;
+		goto unregister_nvjpg;
 
 	err = platform_driver_register(&tegra_isp_driver);
 	if (err < 0)
-		goto unregister_nvjpg;
+		goto unregister_nvdec;
 
 	err = platform_driver_register(&tegra_vi_driver);
 	if (err < 0)
@@ -1197,10 +1197,10 @@ static int __init host1x_drm_init(void)
 
 unregister_isp:
 	platform_driver_unregister(&tegra_isp_driver);
-unregister_nvjpg:
-	platform_driver_unregister(&tegra_nvjpg_driver);
 unregister_nvdec:
 	platform_driver_unregister(&tegra_nvdec_driver);
+unregister_nvjpg:
+	platform_driver_unregister(&tegra_nvjpg_driver);
 unregister_nvenc:
 	platform_driver_unregister(&tegra_nvenc_driver);
 unregister_vic:
@@ -1229,8 +1229,8 @@ static void __exit host1x_drm_exit(void)
 {
 	platform_driver_unregister(&tegra_vi_driver);
 	platform_driver_unregister(&tegra_isp_driver);
-	platform_driver_unregister(&tegra_nvjpg_driver);
 	platform_driver_unregister(&tegra_nvdec_driver);
+	platform_driver_unregister(&tegra_nvjpg_driver);
 	platform_driver_unregister(&tegra_nvenc_driver);
 	platform_driver_unregister(&tegra_vic_driver);
 	platform_driver_unregister(&tegra_gr3d_driver);

@@ -22,6 +22,30 @@
       "revId": "99421e89018da12293da8c1ff85fcdf61d89d442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_5866321d",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-07-23T02:54:45Z",
+      "side": 1,
+      "message": "Those value come from many time HDMI single-end test, maybe not corresponding to PHY document, but it did pass all HDMI signal test (different-end \u0026 single-end )",
+      "parentUuid": "9870321a_64b14aff",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 51
+      },
+      "revId": "99421e89018da12293da8c1ff85fcdf61d89d442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

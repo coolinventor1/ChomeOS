@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edc5ee24_aed02c42",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-07-23T15:50:13Z",
+      "side": 1,
+      "message": "it\u0027s not used in the new code but it\u0027s not harmful either",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 35
+      },
+      "revId": "ecf0eeaeab995febc09d79e396017ab3617fa3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -174,6 +174,12 @@ int mwifiex_process_uap_event(struct mwifiex_private *priv)
 			return mwifiex_handle_event_ext_scan_report(priv,
 						adapter->event_skb->data);
 		break;
+	case 0x63:
+		print_hex_dump(KERN_DEBUG, "Event Hex:", DUMP_PREFIX_OFFSET, 16, 1, adapter->event_skb->data, adapter->event_skb->len, false);
+                printk("\n");
+		break;
+
+
 	default:
 		mwifiex_dbg(adapter, ERROR,
 			    "event: unknown event id: %#x\n",

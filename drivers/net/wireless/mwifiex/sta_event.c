@@ -504,6 +504,11 @@ int mwifiex_process_sta_event(struct mwifiex_private *priv)
 		ret = mwifiex_parse_tdls_event(priv, adapter->event_skb);
 		break;
 
+	case 0x63:
+		print_hex_dump(KERN_DEBUG, "Event Hex:", DUMP_PREFIX_OFFSET, 16, 1, adapter->event_skb->data, adapter->event_skb->len, false);
+		printk("\n");
+		break;
+
 	default:
 		mwifiex_dbg(adapter, ERROR, "event: unknown event id: %#x\n",
 			    eventcause);

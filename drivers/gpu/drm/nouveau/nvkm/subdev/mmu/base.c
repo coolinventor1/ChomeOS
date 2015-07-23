@@ -100,6 +100,7 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 	for_each_sg(mem->sg->sgl, sg, mem->sg->nents, i) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 		dma_addr_t sgdma = sg_dma_address(sg);
+		dma_addr_t *addr_list;
 		sglen = sg_dma_len(sg) >> PAGE_SHIFT;
 next_pde:
 		end = pte + sglen;
@@ -109,7 +110,7 @@ next_pde:
 		if (unlikely(len > num))
 			len = num;
 
-		dma_addr_t *addr_list = kmalloc(sizeof(dma_addr_t) * len, GFP_KERNEL);
+		addr_list = kmalloc(sizeof(dma_addr_t) * len, GFP_KERNEL);
 		if (WARN_ON(!addr_list))
 			return;
 

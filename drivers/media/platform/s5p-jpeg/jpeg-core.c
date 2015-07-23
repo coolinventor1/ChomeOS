@@ -893,7 +893,7 @@ static bool s5p_jpeg_parse_hdr(struct s5p_jpeg_q_data *result,
 			       unsigned long buffer, unsigned long size,
 			       struct s5p_jpeg_ctx *ctx)
 {
-	int c, components, notfound;
+	int c, components, notfound, hdr;
 	unsigned int height, width, word, subsampling = 0;
 	long length;
 	struct s5p_jpeg_buffer jpeg_buffer;
@@ -903,7 +903,8 @@ static bool s5p_jpeg_parse_hdr(struct s5p_jpeg_q_data *result,
 	jpeg_buffer.curr = 0;
 
 	notfound = 1;
-	while (notfound) {
+	hdr = 1;
+	while (notfound || hdr) {
 		c = get_byte(&jpeg_buffer);
 		if (c == -1)
 			return false;
@@ -944,6 +945,14 @@ static bool s5p_jpeg_parse_hdr(struct s5p_jpeg_q_data *result,
 			skip(&jpeg_buffer, components * 2);
 			break;
 
+		case DHT:
+			if (get_word_be(&jpeg_buffer, &word))
+				break;
+			hdr = 0;
+			length = (long)word - 2;
+			skip(&jpeg_buffer, length);
+			break;
+
 		/* skip payload-less markers */
 		case RST ... RST + 7:
 		case SOI:
@@ -981,7 +990,10 @@ static bool s5p_jpeg_parse_hdr(struct s5p_jpeg_q_data *result,
 		return false;
 	}
 
-	return !notfound;
+	if(hdr)
+		pr_err("HUFFMAN table NOT found.. !\n");
+
+	return !(notfound | hdr);
 }
 
 static int s5p_jpeg_querycap(struct file *file, void *priv,

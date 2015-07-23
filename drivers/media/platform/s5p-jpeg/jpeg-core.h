@@ -44,6 +44,7 @@
 #define SOI				0xd8
 #define EOI				0xd9
 #define DHP				0xde
+#define DHT				0xc4
 
 /* Flags that indicate a format can be used for capture/output */
 #define SJPEG_FMT_FLAG_ENC_CAPTURE	(1 << 0)

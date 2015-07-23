@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "4dd51ace_ae6ca57e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "Please do not split lines between type and name.",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_98a1fa26",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "Missing break ?",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_7b22f0ab",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "Do not split line between type and name.",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_dcaf7c13",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "What\u0027s the point of this function? Can\u0027t we call mtk_hdmi_hw_send_aud_packet directly?",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adcf7646_4fb3d138",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 61
@@ -13,6 +81,125 @@
       "writtenOn": "2015-07-23T06:11:07Z",
       "side": 1,
       "message": "disable",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_57d90768",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "There must be a better way to do this.\n\nE.g. mtk_hdmi_write(hdmi-\u003egrl_regs, MYREG, 0x00)",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_5c1a8cff",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "writable.",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_fc1ef8f0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "version?",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_19ee5dfc",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "I have no idea what this is about. But the enable logic seems inverted... (0 \u003d enabled?)",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d61d221_5685f2e1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "Why are you not using mtk_hdmi_mask_grl?",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d61d221_96966a1e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "mtk_hdmi_mask_grl",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dd51ace_6ee8fd27",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_regs.h",
+        "patchSetId": 61
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T07:21:40Z",
+      "side": 1,
+      "message": "There is a mixture of tabs and spaces in this file.",
       "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

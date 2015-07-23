@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd2dee8_61010041",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T03:53:31Z",
+      "side": 1,
+      "message": "what is \"caclu\"?  Perhaps:\n\n  vop_width_to_lb_mode()",
+      "range": {
+        "startLine": 440,
+        "startChar": 33,
+        "endLine": 440,
+        "endChar": 38
+      },
+      "revId": "ac393c662e7e5743a70ecf21f6fab3e003506fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_3c77907c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-23T03:53:31Z",
+      "side": 1,
+      "message": "Do the actual_w -\u003e lb_mode conversion in vop_update_plane_event() and store it as vop_win-\u003epending_lb_mode.",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 39
+      },
+      "revId": "ac393c662e7e5743a70ecf21f6fab3e003506fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

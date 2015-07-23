@@ -70,6 +70,30 @@
       "revId": "99421e89018da12293da8c1ff85fcdf61d89d442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d61d221_13deec8c",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-23T03:32:43Z",
+      "side": 1,
+      "message": "Did you actually ever try keeping clk and data voltages the same? Also: did someone help you come up with these values or did you pick them yourself? Did whoever picked them read the docs where it said to keep data and clk the same? Did that person read docs about Vswing?",
+      "parentUuid": "4dd51ace_d36af68c",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 51
+      },
+      "revId": "99421e89018da12293da8c1ff85fcdf61d89d442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

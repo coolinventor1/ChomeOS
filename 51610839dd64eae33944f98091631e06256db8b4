@@ -16,6 +16,23 @@
       "revId": "51610839dd64eae33944f98091631e06256db8b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ddfa2f3_699c89f5",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport_tx_drv.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-23T09:11:04Z",
+      "side": 1,
+      "message": "Expanding the macro, this means:\n\nif (sp_tx_system_state !\u003d (STATE_WAITTING_CABLE_PLUG) + 1) break;\n\nWe know that sp_tx_system_state \u003d STATE_WAITTING_CABLE_PLUG, so that\u0027s:\n\nif (STATE_WAITTING_CABLE_PLUG !\u003d STATE_WAITTING_CABLE_PLUG + 1) break;\n\nIn other words:\n\nbreak;",
+      "revId": "51610839dd64eae33944f98091631e06256db8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

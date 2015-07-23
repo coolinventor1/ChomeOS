@@ -10,7 +10,10 @@ Any standard regulator properties can be used to configure the single max8973
 or max77621 DCDC.
 
 Optional properties:
-
+- interrupts: Interrupt number can be provided as detailed on
+	Documentation/devicetree/bindings/interrupt-controller/interrupts.txt
+- interrupt-flags: Provide interrupt flags as per
+	include/dt-bindings/interrupt-controller/irq.h.
 -maxim,externally-enable: boolean, externally control the regulator output
 		enable/disable.  Otherwise, enable/disable via I2C registers.
 -maxim,enable-gpios: gpio, can be provided to configure a gpio for the
@@ -30,6 +33,9 @@ Optional properties:
 -maxim,enable-frequency-shift: boolean, enable 9% frequency shift.
 -maxim,enable-bias-control: boolean, enable bias control. By enabling this
 		startup delay can be reduce to 20us from 220us.
+- maxim,junction-temp-warning: Junction temp thrshold for which warnign
+		generated. This is milli-celcius like for 120degC, it is
+		120000.
 
 Example:
 

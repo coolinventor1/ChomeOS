@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dd2dee8_06784a36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7bcaab_a15379ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "Please provide a signed-off line.",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_d5daeb09",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "This should be || instead of \u0026\u0026 ?",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_f5d607c0",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "Looks like we could just return -EINVAL and get rid of err variable?",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad7a16a8_89a1c926",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "We should be verifying that type is in range.",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d61d221_b33578e2",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "Ditto, ||.",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_155f13be",
+        "filename": "include/linux/host1x.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "We are mixing types, u32 in ioctl and unsigned long here.",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd2dee8_e6a8a610",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "Given that both structs are identical, can we use one?",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edc5ee24_55203b56",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-23T01:13:40Z",
+      "side": 1,
+      "message": "Clock in KBps?",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

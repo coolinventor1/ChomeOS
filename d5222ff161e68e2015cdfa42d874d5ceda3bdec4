@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ddfa2f3_498c2588",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-07-23T15:14:54Z",
+      "side": 1,
+      "message": "shouldn\u0027t be the timeout at least the old delay (50 ms) ?",
+      "range": {
+        "startLine": 335,
+        "startChar": 21,
+        "endLine": 335,
+        "endChar": 40
+      },
+      "revId": "d5222ff161e68e2015cdfa42d874d5ceda3bdec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

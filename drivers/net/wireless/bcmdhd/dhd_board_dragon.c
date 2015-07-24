@@ -27,6 +27,8 @@
 #include <linux/random.h>
 #include <linux/of_gpio.h>
 
+#include <soc/tegra/sysedp.h>
+
 static void (*wifi_status_cb)(int card_present, void *dev_id);
 static void *wifi_status_cb_dev_id;
 
@@ -37,6 +39,8 @@ static int dragon_wifi_get_mac_addr(unsigned char *buf);
 static void *dragon_wifi_get_country_code(char *country_iso_code, u32 flags);
 
 static int dragon_wlan_pwr = -1;
+
+static struct sysedp_consumer *dragon_sysedpc;
 
 static struct wifi_platform_data dragon_wifi_control = {
 	.set_power	= dragon_wifi_power,
@@ -78,10 +82,16 @@ static int dragon_wifi_power(int on)
 {
 	pr_info("%s: %d\n", __func__, on);
 
+	if (on && dragon_sysedpc)
+		sysedp_set_state(dragon_sysedpc, on);
+
 	if (dragon_wlan_pwr >= 0) {
 		gpio_set_value(dragon_wlan_pwr, on);
 		msleep(100);
 	}
+
+	if ((!on) && dragon_sysedpc)
+		sysedp_set_state(dragon_sysedpc, on);
 
 	return 0;
 }
@@ -342,6 +352,9 @@ int __init dhd_wifi_platform_register_device(void)
 		if (rc < 0)
 			return rc;
 		dragon_wlan_pwr = rc;
+
+		dragon_sysedpc = sysedp_create_consumer(np, np->name);
+		sysedp_set_state(dragon_sysedpc, 1);
 	} else {
 		pr_err("%s: No Wlan Node found!\n", __func__);
 		return -1;

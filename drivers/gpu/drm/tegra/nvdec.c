@@ -23,6 +23,7 @@
 #include <linux/platform_device.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 #include <linux/iommu.h>
 
 #include "drm.h"
@@ -42,6 +43,7 @@ struct nvdec {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+	struct clk *emc_clk;
 	struct reset_control *rst;
 
 	struct iommu_domain *domain;
@@ -69,6 +71,7 @@ static int nvdec_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(nvdec->clk);
+	clk_disable_unprepare(nvdec->emc_clk);
 
 	return tegra_powergate_power_off(nvdec->config->powergate_id);
 }
@@ -81,9 +84,23 @@ static int nvdec_power_on(struct device *dev)
 	err = falcon_power_on(&nvdec->falcon);
 	if (err)
 		return err;
+	err = clk_prepare_enable(nvdec->emc_clk);
+	if (err)
+		goto err_falcon_power_off;
 
-	return tegra_powergate_sequence_power_up(nvdec->config->powergate_id,
+	err = tegra_powergate_sequence_power_up(nvdec->config->powergate_id,
 						 nvdec->clk, nvdec->rst);
+	if (err)
+		goto err_emc_clk;
+
+	return 0;
+
+err_emc_clk:
+	clk_disable_unprepare(nvdec->emc_clk);
+err_falcon_power_off:
+	falcon_power_off(&nvdec->falcon);
+
+	return err;
 }
 
 static void nvdec_reset(struct device *dev)
@@ -164,9 +181,47 @@ static int nvdec_exit(struct host1x_client *client)
 	return err;
 }
 
+static int nvdec_get_clk_rate(struct host1x_client *client, unsigned long *data,
+					unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvdec *nvdec = to_nvdec(drm);
+
+	switch (type) {
+		case HOST1X_REQ_CLK_KHZ:
+                        *data = clk_get_rate(nvdec->clk);
+		case HOST1X_REQ_BW_KBPS:
+			*data = clk_get_rate(nvdec->emc_clk);
+                default:
+			dev_err(nvdec->dev, "Unknown Clock request type\n");
+			return -EINVAL;
+	}
+	return 0;
+}
+
+static int nvdec_set_clk_rate(struct host1x_client *client, unsigned long data,
+					unsigned int type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvdec *nvdec = to_nvdec(drm);
+
+	switch (type) {
+		case HOST1X_REQ_CLK_KHZ:
+			return clk_set_rate(nvdec->clk, data * 1000);
+		case HOST1X_REQ_BW_KBPS:
+			return clk_set_rate(nvdec->emc_clk,
+				tegra_emc_bw_to_freq_req(data) * 1000);
+                default:
+			dev_err(nvdec->dev, "Unknown Clock request type\n");
+			return -EINVAL;
+	}
+}
+
 static const struct host1x_client_ops nvdec_client_ops = {
 	.init = nvdec_init,
 	.exit = nvdec_exit,
+	.get_clk_rate = nvdec_get_clk_rate,
+	.set_clk_rate = nvdec_set_clk_rate,
 };
 
 static int nvdec_open_channel(struct tegra_drm_client *client,
@@ -296,8 +351,13 @@ static int nvdec_probe(struct platform_device *pdev)
 
 	nvdec->clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(nvdec->clk)) {
-		dev_err(dev, "cannot get clock\n");
+		dev_err(dev, "cannot get nvdec clock\n");
 		return PTR_ERR(nvdec->clk);
+	}
+	nvdec->emc_clk = devm_clk_get(dev, "emc");
+	if (IS_ERR(nvdec->emc_clk)) {
+		dev_err(dev, "cannot get emc clock\n");
+		return PTR_ERR(nvdec->emc_clk);
 	}
 	nvdec->rst = devm_reset_control_get(&pdev->dev, "nvdec");
 	if (IS_ERR(nvdec->rst)) {

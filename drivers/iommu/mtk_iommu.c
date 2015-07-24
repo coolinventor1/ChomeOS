@@ -590,7 +590,8 @@ static struct iommu_ops mtk_iommu_ops = {
 	.iova_to_phys	= mtk_iommu_iova_to_phys,
 	.add_device	= mtk_iommu_add_device,
 	.of_xlate	= mtk_iommu_of_xlate,
-	.pgsize_bitmap	= -1UL,
+//	.pgsize_bitmap	= -1UL,
+	.pgsize_bitmap	= SZ_4K | SZ_64K | SZ_1M | SZ_16M,
 };
 
 static const struct of_device_id mtk_iommu_of_ids[] = {

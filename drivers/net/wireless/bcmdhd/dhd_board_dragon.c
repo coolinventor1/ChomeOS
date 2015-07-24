@@ -354,6 +354,8 @@ int __init dhd_wifi_platform_register_device(void)
 		if (rc < 0)
 			return rc;
 		dragon_wlan_pwr = rc;
+
+		dragon_wifi_device.dev.of_node = np;
 	} else {
 		pr_err("%s: No Wlan Node found!\n", __func__);
 		return -1;

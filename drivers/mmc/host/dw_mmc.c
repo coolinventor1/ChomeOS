@@ -2908,6 +2908,8 @@ int dw_mci_probe(struct dw_mci *host)
 	u32 fifo_size;
 	int init_slots = 0;
 
+	host->last_tuned_speed = 0xffffffff;
+
 	if (!host->pdata) {
 		host->pdata = dw_mci_parse_dt(host);
 		if (IS_ERR(host->pdata)) {

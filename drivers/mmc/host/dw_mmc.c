@@ -1498,6 +1498,10 @@ static int dw_mci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 		return -EINVAL;
 	}
 
+	dev_info(host->dev, "DOUG: delay before tuning\n");
+	msleep(1000);
+	dev_info(host->dev, "DOUG: ...done delay before tuning\n");
+
 	if (drv_data && drv_data->execute_tuning)
 		err = drv_data->execute_tuning(slot, opcode, &tuning_data);
 	else

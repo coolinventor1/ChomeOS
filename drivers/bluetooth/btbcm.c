@@ -3,6 +3,7 @@
  *  Bluetooth support for Broadcom devices
  *
  *  Copyright (C) 2015  Intel Corporation
+ *  Copyright (C) 2015  Broadcom Corporation
  *
  *
  *  This program is free software; you can redistribute it and/or modify
@@ -34,6 +35,12 @@
 
 #define BDADDR_BCM20702A0 (&(bdaddr_t) {{0x00, 0xa0, 0x02, 0x70, 0x20, 0x00}})
 #define BDADDR_BCM4324B3 (&(bdaddr_t) {{0x00, 0x00, 0x00, 0xb3, 0x24, 0x43} })
+
+#define BTBCM_USE_MODPROBE_FW_NAME TRUE
+
+#ifdef BTBCM_USE_MODPROBE_FW_NAME
+static char bcm_fw_name[128] = "\0";
+#endif
 
 int btbcm_check_bdaddr(struct hci_dev *hdev)
 {
@@ -295,6 +302,15 @@ int btbcm_initialize(struct hci_dev *hdev, char *fw_name, size_t len)
 		return 0;
 	}
 
+#ifdef BTBCM_USE_MODPROBE_FW_NAME
+	if (bcm_fw_name != NULL && bcm_fw_name[0] != '\0') {
+		snprintf(fw_name, len, "brcm/%s", bcm_fw_name);
+		BT_INFO("%s : Using firmware %s", hdev->name, fw_name);
+	} else {
+		BT_ERR("%s : No bcm_fw_name defined in config!", hdev->name);
+	}
+#endif
+
 	BT_INFO("%s: %s (%3.3u.%3.3u.%3.3u) build %4.4u", hdev->name,
 		hw_name ? : "BCM", (subver & 0x7000) >> 13,
 		(subver & 0x1f00) >> 8, (subver & 0x00ff), rev & 0x0fff);
@@ -484,6 +500,11 @@ int btbcm_setup_apple(struct hci_dev *hdev)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(btbcm_setup_apple);
+
+#ifdef BTBCM_USE_MODPROBE_FW_NAME
+module_param_string(bcm_fw_name, bcm_fw_name, sizeof(bcm_fw_name), 0444);
+MODULE_PARM_DESC(bcm_fw_name, " Firmware filename. Usage: bcm_fw_name=BCM4354_test.hcd");
+#endif
 
 MODULE_AUTHOR("Marcel Holtmann <marcel@holtmann.org>");
 MODULE_DESCRIPTION("Bluetooth support for Broadcom devices ver " VERSION);

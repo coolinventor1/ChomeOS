@@ -1487,9 +1487,11 @@ static int dw_mci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 
 	if (opcode == MMC_SEND_TUNING_BLOCK_HS200) {
 		if (mmc->ios.bus_width == MMC_BUS_WIDTH_8) {
+			dev_info(host->dev, "DOUG: tuning in 8-bit mode\n");
 			tuning_data.blk_pattern = tuning_blk_pattern_8bit;
 			tuning_data.blksz = sizeof(tuning_blk_pattern_8bit);
 		} else if (mmc->ios.bus_width == MMC_BUS_WIDTH_4) {
+			dev_info(host->dev, "DOUG: tuning in 4-bit mode, OOPS\n");
 			tuning_data.blk_pattern = tuning_blk_pattern_4bit;
 			tuning_data.blksz = sizeof(tuning_blk_pattern_4bit);
 		} else {

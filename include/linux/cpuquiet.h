@@ -39,9 +39,13 @@ struct cpuquiet_governor {
 
 struct cpuquiet_driver {
 	char			name[CPUQUIET_NAME_LEN];
-	int (*quiesce_cpu)	(unsigned int cpunumber, bool sync);
-	int (*wake_cpu)		(unsigned int cpunumber, bool sync);
 	int			avg_hotplug_latency_ms;
+};
+
+/* Contains platform specific informatoin for CPU Quiet */
+struct cpuquiet_platform_info {
+	char	plat_name[CPUQUIET_NAME_LEN];
+	int	avg_hotplug_latency_ms;
 };
 
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);

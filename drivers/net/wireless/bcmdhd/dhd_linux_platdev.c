@@ -27,6 +27,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/init.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 #include <bcmutils.h>
 #include <linux_osl.h>
@@ -137,6 +138,10 @@ int wifi_platform_set_power(wifi_adapter_info_t *adapter, bool on, unsigned long
 	plat_data = adapter->wifi_plat_data;
 
 	DHD_ERROR(("%s = %d\n", __FUNCTION__, on));
+
+	if (on && (adapter->sysedpc))
+		sysedp_set_state(adapter->sysedpc, on);
+
 	if (plat_data->set_power) {
 #ifdef ENABLE_4335BT_WAR
 		if (on) {
@@ -153,6 +158,9 @@ int wifi_platform_set_power(wifi_adapter_info_t *adapter, bool on, unsigned long
 
 		err = plat_data->set_power(on);
 	}
+
+	if ((!on) && (adapter->sysedpc))
+		sysedp_set_state(adapter->sysedpc, on);
 
 	if (msec && !err)
 		OSL_SLEEP(msec);
@@ -270,6 +278,10 @@ static int wifi_plat_dev_drv_probe(struct platform_device *pdev)
 		adapter->intr_flags = resource->flags & IRQF_TRIGGER_MASK;
 	}
 
+	if (pdev->dev.of_node) {
+		struct device_node *np = pdev->dev.of_node;
+		adapter->sysedpc = sysedp_create_consumer(np, np->name);
+	}
 
 	wifi_plat_dev_probe_ret = dhd_wifi_platform_load();
 	return wifi_plat_dev_probe_ret;
@@ -466,6 +478,12 @@ static int bcmdhd_wifi_plat_dev_drv_remove(struct platform_device *pdev)
 		wifi_platform_set_power(adapter, FALSE, WIFI_TURNOFF_DELAY);
 		wifi_platform_bus_enumerate(adapter, FALSE);
 	}
+
+	if (adapter->sysedpc) {
+		sysedp_free_consumer(adapter->sysedpc);
+		adapter->sysedpc = NULL;
+	}
+
 	return 0;
 }
 

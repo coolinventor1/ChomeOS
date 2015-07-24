@@ -1381,6 +1381,9 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 		return -EIO;
 	}
 
+	dev_info(host->dev, "DOUG: sample clock before tuning: %lu Hz\n",
+		 clk_get_rate(host->sample_clk));
+
 	blk_test = kmalloc(blksz, GFP_KERNEL);
 	if (!blk_test)
 		return -ENOMEM;
@@ -1410,6 +1413,9 @@ static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,
 
 		prev_v = v;
 	}
+
+	dev_info(host->dev, "DOUG: sample clock after tuning: %lu Hz\n",
+		 clk_get_rate(host->sample_clk));
 
 	if (range_count == 0) {
 		dev_info(host->dev, "All phases bad!");

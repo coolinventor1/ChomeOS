@@ -51,6 +51,8 @@
 #include <linux/wlan_plat.h>
 #endif
 
+#include <soc/tegra/sysedp.h>
+
 #if !defined(CONFIG_WIFI_CONTROL_FUNC)
 #define WLAN_PLAT_NODFS_FLAG	0x01
 struct wifi_platform_data {
@@ -84,6 +86,7 @@ typedef struct wifi_adapter_info {
 	uint		bus_type;
 	uint		bus_num;
 	uint		slot_num;
+	struct sysedp_consumer *sysedpc;
 } wifi_adapter_info_t;
 
 typedef struct bcmdhd_wifi_platdata {

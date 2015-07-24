@@ -471,5 +471,13 @@
 		compatible = "nvidia,tegra124-sysedp";
 		nvidia,margin = <0>;
 		nvidia,min-budget = <0>;
+
+		consumers {
+			consumer-wifi {
+				nvidia,consumer = <&wifi>;
+				/* it's the fake data, need to update */
+				nvidia,states = <0 1500>; /* OFF ON */
+			};
+		};
 	};
 };

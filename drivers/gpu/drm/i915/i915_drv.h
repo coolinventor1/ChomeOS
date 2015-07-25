@@ -736,6 +736,7 @@ enum csr_state {
 };
 
 struct intel_csr {
+	struct work_struct work;
 	const char *fw_path;
 	__be32 *dmc_payload;
 	uint32_t dmc_fw_size;

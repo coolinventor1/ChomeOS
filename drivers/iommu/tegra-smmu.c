@@ -30,6 +30,7 @@ struct tegra_smmu {
 
 	unsigned long *asids;
 	struct mutex lock;
+	spinlock_t ptc_lock;
 
 	struct list_head list;
 
@@ -134,7 +135,9 @@ static inline void smmu_flush_ptc(struct tegra_smmu *smmu, struct page *page,
 {
 	phys_addr_t phys = page ? page_to_phys(page) : 0;
 	u32 value;
+	unsigned long flags;
 
+	spin_lock_irqsave(&smmu->ptc_lock, flags);
 	if (page) {
 		offset &= ~(smmu->mc->soc->atom_size - 1);
 
@@ -153,6 +156,7 @@ static inline void smmu_flush_ptc(struct tegra_smmu *smmu, struct page *page,
 	}
 
 	smmu_writel(smmu, value, SMMU_PTC_FLUSH);
+	spin_unlock_irqrestore(&smmu->ptc_lock, flags);
 }
 
 static inline void smmu_flush_tlb(struct tegra_smmu *smmu)
@@ -802,6 +806,7 @@ struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 		return ERR_PTR(-ENOMEM);
 
 	mutex_init(&smmu->lock);
+	spin_lock_init(&smmu->ptc_lock);
 
 	smmu->regs = mc->regs;
 	smmu->soc = soc;

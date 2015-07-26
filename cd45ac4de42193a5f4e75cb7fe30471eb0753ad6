@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cda66ad5_9dee43ab",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1114265
+      },
+      "writtenOn": "2015-07-26T12:49:18Z",
+      "side": 1,
+      "message": "nit: the \"20\" is a special value and it looks like arbitary too - so I guess it might be nicer to have it define as constant above the function and not hide it inside the function.",
+      "revId": "cd45ac4de42193a5f4e75cb7fe30471eb0753ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

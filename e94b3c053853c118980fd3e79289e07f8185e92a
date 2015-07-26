@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d86fa2e_5ed33102",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-26T05:12:34Z",
+      "side": 1,
+      "message": "I like this, this is essentially the only reason why we didn\u0027t want to have 360 deg before.",
+      "range": {
+        "startLine": 11,
+        "startChar": 38,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "e94b3c053853c118980fd3e79289e07f8185e92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

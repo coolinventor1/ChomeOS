@@ -125,6 +125,15 @@
 	>;
 };
 
+&gpu {
+	/* Don't go about 200MHz */
+	operating-points = <
+		/* KHz uV */
+		200000 950000
+		100000 950000
+	>;
+};
+
 &dmc {
 	status = "disabled";
 };

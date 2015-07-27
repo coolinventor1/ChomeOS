@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d9ade79_ed951e4c",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-27T17:47:02Z",
+      "side": 1,
+      "message": "If non-monotonicity is ok in favour of testing more delay element ranges, then why don\u0027t we assume these are 40ps long?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 42
+      },
+      "revId": "5d656fa01fd9571696b789ab1bb473f9853e88b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

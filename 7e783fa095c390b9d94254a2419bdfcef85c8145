@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd42eadd_602c0c4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-27T22:17:26Z",
+      "side": 1,
+      "message": "This is not what I meant by my length message on the last CL. You\u0027re supposed to explain in detail of a test that fails before the CL is cherry-picked and passes after the CL is cherry-picked.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "7e783fa095c390b9d94254a2419bdfcef85c8145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

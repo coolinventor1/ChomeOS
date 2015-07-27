@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9d1a6f_60877c65",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-27T06:05:07Z",
+      "side": 1,
+      "message": "should be \"goto free_domain\".",
+      "revId": "5b84b9fb6b871f690d317b095a06aa1fa6dbf741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd882a39_9c04d1cf",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-27T06:05:07Z",
+      "side": 1,
+      "message": "the same, should be \"goto free_domain\".",
+      "revId": "5b84b9fb6b871f690d317b095a06aa1fa6dbf741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

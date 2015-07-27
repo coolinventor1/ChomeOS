@@ -33,6 +33,7 @@
 #include <linux/module.h>
 #include <linux/reset.h>
 #include <linux/regulator/consumer.h>
+#include <soc/tegra/pmc.h>
 
 #include <asm/unaligned.h>
 
@@ -374,11 +375,31 @@ static int tegra_vi_i2c_fill_tx_fifo(struct tegra_vi_i2c_dev *i2c_dev)
 
 static inline int tegra_vi_i2c_power_enable(struct tegra_vi_i2c_dev *i2c_dev)
 {
-	return regulator_enable(i2c_dev->reg);
+	int ret;
+
+	ret = regulator_enable(i2c_dev->reg);
+	if (ret)
+		return ret;
+
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_VENC);
+	if (ret) {
+		regulator_disable(i2c_dev->reg);
+		dev_err(i2c_dev->dev,
+			"Failed to power on VENC partition %d\n", ret);
+		return ret;
+	}
+
+	return 0;
 }
 
 static inline int tegra_vi_i2c_power_disable(struct tegra_vi_i2c_dev *i2c_dev)
 {
+	int ret;
+
+	ret = tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
+	dev_warn(i2c_dev->dev,
+		"Failed to power off VENC partition %d\n", ret);
+
 	return regulator_disable(i2c_dev->reg);
 }
 
@@ -439,6 +460,13 @@ static int tegra_vi_i2c_init(struct tegra_vi_i2c_dev *i2c_dev)
 	int err = 0;
 	u32 clk_divisor;
 
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_VENC);
+	if (err < 0) {
+		dev_err(i2c_dev->dev,
+			"Failed to power on VENC partition %d\n", err);
+		return err;
+	}
+
 	err = tegra_vi_i2c_clock_enable(i2c_dev);
 	if (err < 0) {
 		dev_err(i2c_dev->dev, "Clock enable failed %d\n", err);
@@ -480,6 +508,11 @@ static int tegra_vi_i2c_init(struct tegra_vi_i2c_dev *i2c_dev)
 		i2c_dev->irq_disabled = 0;
 		enable_irq(i2c_dev->irq);
 	}
+
+	err = tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
+	if (err < 0)
+		dev_warn(i2c_dev->dev,
+			"Failed to power off VENC partition %d\n", err);
 
 	return err;
 }

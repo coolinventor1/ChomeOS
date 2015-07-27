@@ -22,6 +22,30 @@
       "revId": "0a65ce423974931ceb2a4b673267c0d3ec502c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdfd8ac1_8b8a7123",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-27T22:22:33Z",
+      "side": 1,
+      "message": "ISPA, VI and vi-i2c are in this partition, all of them have their own clocks. I saw vi-i2c related clocks are enabled as part of tegra_vi_i2c_clock_enable(), so used power_on instead of sequence_power_up.",
+      "parentUuid": "cd882a39_9c705101",
+      "range": {
+        "startLine": 384,
+        "startChar": 7,
+        "endLine": 384,
+        "endChar": 31
+      },
+      "revId": "0a65ce423974931ceb2a4b673267c0d3ec502c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -750,7 +750,8 @@ static int azx_runtime_idle(struct device *dev)
 		return 0;
 
 	if (!power_save_controller ||
-	    !(chip->driver_caps & AZX_DCAPS_PM_RUNTIME))
+	    !(chip->driver_caps & AZX_DCAPS_PM_RUNTIME) ||
+		!chip->initialized)
 		return -EBUSY;
 
 	return 0;

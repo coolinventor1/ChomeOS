@@ -72,6 +72,18 @@ enum rk3288_vpu_codec_mode {
 };
 
 /**
+ * enum rk3288_vpu_ctx_mode - context operating mode.
+ * @RK_VPU_MODE_NONE:	No operating mode. Context unitialized.
+ * @RK_VPU_MODE_DECODE:	Decoding.
+ * @RK_VPU_MODE_ENCODE:	Encoding.
+ */
+enum rk3288_vpu_ctx_mode {
+	RK_VPU_MODE_NONE,
+	RK_VPU_MODE_DECODE,
+	RK_VPU_MODE_ENCODE,
+};
+
+/**
  * enum rk3288_vpu_plane - indices of planes inside a VB2 buffer.
  * @PLANE_Y:		Plane containing luminance data (also denoted as Y).
  * @PLANE_CB_CR:	Plane containing interleaved chrominance data (also
@@ -438,6 +450,15 @@ static inline struct rk3288_vpu_ctx *ctrl_to_ctx(struct v4l2_ctrl *ctrl)
 static inline struct rk3288_vpu_buf *vb_to_buf(struct vb2_buffer *vb)
 {
 	return container_of(vb, struct rk3288_vpu_buf, b);
+}
+
+static inline enum rk3288_vpu_ctx_mode
+rk3288_vpu_ctx_mode(struct rk3288_vpu_ctx *ctx)
+{
+	if (ctx->vpu_dst_fmt->codec_mode != RK_VPU_CODEC_NONE)
+		return RK_VPU_MODE_ENCODE;
+	else
+		return RK_VPU_MODE_DECODE;
 }
 
 int rk3288_vpu_ctrls_setup(struct rk3288_vpu_ctx *ctx,

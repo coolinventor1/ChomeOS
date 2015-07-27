@@ -938,6 +938,10 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 				old_crtc_state->last_vblank_count !=
 					drm_vblank_count(dev, i),
 				msecs_to_jiffies(50));
+		if (!ret) {
+			DRM_ERROR("VSYNC TIMEOUT");
+			WARN_ON(1);
+		}
 
 		drm_crtc_vblank_put(crtc);
 	}
@@ -1322,6 +1326,7 @@ void drm_atomic_helper_swap_state(struct drm_device *dev,
 		if (!crtc)
 			continue;
 
+		WARN_ON(crtc->state->event);
 		crtc->state->state = state;
 		swap(state->crtc_states[i], crtc->state);
 		crtc->state->state = NULL;

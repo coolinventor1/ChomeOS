@@ -34,6 +34,24 @@
       "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdd4aa39_cd3c0982",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-27T11:35:18Z",
+      "side": 1,
+      "message": "Well, looking at the wrong table. But anyway, with high performance cluster, the situation is analogous, up to 1224 MHz the voltage is the same.\n\nCould you please try measuring the power consumption with cpufreq min frequency capped to 1224? If there are no other interfering factors (such as cpufreq based EMC scaling; some IP blocks other than ARM cores alone being clocked by CPU clock; broken kernel or userspace code which does a lot of busy waiting instead of sleeping) then the CPU should spend all the extra free time gained by increasing frequency in idle mode, effectively not being clocked at all and giving more preformance benefits than running all the time at lower frequency without entering idle mode.",
+      "parentUuid": "4d127ad9_69806502",
+      "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

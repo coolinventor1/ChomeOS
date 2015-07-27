@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d981e90_05b3f439",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Let\u0027s use unsigned int fourcc for the format. There\u0027s no need to use a new enum just for the encoder format. See vdec_if_create for the reference. https://chromium-review.googlesource.com/#/c/269878/35/drivers/media/platform/mediatek/common/vdec_drv_if.c",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d7d46ed_6b667d1d",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Use mtk_vcodec_debug and mtk_vcodec_err. Same for other pr_err and pr_debug.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2df0e6db_d0a01c23",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Let\u0027s move this to line 47 so assignments are together.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed76ce11_89f49dc5",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "vdec_if_create doesn\u0027t clear |handle| when the format is wrong. Any reason to choose one way or the other? I\u0027m leaning towards not touching |handle| because this function already returns an error code. Also, if there are multiple output parameters, we usually don\u0027t want to clear all of them if there\u0027s an error in the function.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed76ce11_490b8561",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "This indicates a bug and shouldn\u0027t happen. Right? Let\u0027s remove these if (!h) checks in this file.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d7d46ed_8b6ad1dd",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Let\u0027s switch the order of |ctx| and |handle|. It\u0027s more intuitive the input are first and output are after the input.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed76ce11_6910418d",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Let\u0027s document venc_common_if and venc_handle like vdec_drv_base.h. See https://chromium-review.googlesource.com/#/c/269878/35/drivers/media/platform/mediatek/include/vdec_drv_base.h.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edd96e70_2e7a6798",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "|out| not used? If not, remove.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edd96e70_ce908359",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "s/enum venc_video_fmt enc_fmt/unsigned int fourcc/ for consistency with vdec_drv_base.h.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dde3259_2b193987",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Use struct mtk_vcodec_ctx *.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d127ad9_c942b165",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Let\u0027s remove all _DRV_ of the enums in this file. For example, s/VENC_DRV_START_OPT_UNKNOWN/VENC_START_OPT_UNKNOWN/. DRV doesn\u0027t convey extra messages and VENC should be enough. Also, the prefix of VENC_DRV_START_OPT_UNKNOWN should be the same to the enum type venc_start_opt.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d09c6af_08ba07a7",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "s/venc_set_type/venc_set_param_type/",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d127ad9_2975cdbd",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "This is thread safe. See the reason in line 41 of vdec_h264_vpu.h. Use enc_mutex to protect it.\n\nhttps://chromium-review.googlesource.com/#/c/269878/35/drivers/media/platform/mediatek/h264_dec/vdec_h264_vpu.h.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d0c02bf_a7856a15",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "Use mtk_vcodec_debug_enter and mtk_vcodec_debug_leave. Same for all these in this CL.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdd4aa39_6d9ab547",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-27T08:24:09Z",
+      "side": 1,
+      "message": "vp8_enc_free_work_buf doesn\u0027t fail. Remove the return value of vp8_enc_free_work_buf.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

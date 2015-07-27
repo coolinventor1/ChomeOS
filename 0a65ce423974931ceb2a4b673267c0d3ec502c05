@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd882a39_9c705101",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-27T16:41:04Z",
+      "side": 1,
+      "message": "Any reason not to use tegra_powergate_sequence_power_up() here?  Is there a corresponding clock and reset for this partition?",
+      "range": {
+        "startLine": 384,
+        "startChar": 7,
+        "endLine": 384,
+        "endChar": 31
+      },
+      "revId": "0a65ce423974931ceb2a4b673267c0d3ec502c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

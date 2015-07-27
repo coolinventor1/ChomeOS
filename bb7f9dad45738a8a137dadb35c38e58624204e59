@@ -52,6 +52,24 @@
       "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d0c02bf_87d706ed",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-27T11:40:15Z",
+      "side": 1,
+      "message": "By the way, the WFI/WFE state latency is almost zero, so I\u0027m not sure what role the number of background processes plays here. If the CPU load is 100% at let\u0027s say 102 MHz, then at 1020 MHz it will be 10%, so instead of keeping the CPU clocked at 100% of the time it will be gated 90% of the time.",
+      "parentUuid": "cdd4aa39_cd3c0982",
+      "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

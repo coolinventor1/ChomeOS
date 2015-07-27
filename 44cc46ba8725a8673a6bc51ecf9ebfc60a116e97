@@ -354,6 +354,24 @@
     },
     {
       "key": {
+        "uuid": "ade3f61d_ac4d4346",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-27T05:05:45Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "6dd2dee8_41d2bcce",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edc5ee24_55203b56",
         "filename": "include/uapi/drm/tegra_drm.h",
         "patchSetId": 2
@@ -383,6 +401,24 @@
       "side": 1,
       "message": "REQ_BW_KBPS is used to set the shared emc clock rate of this client. And REQ_CLK_KHZ is to set the clock of the client (eg. nvdec, vic etc)",
       "parentUuid": "edc5ee24_55203b56",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed024e8c_0672fad5",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-27T05:05:45Z",
+      "side": 1,
+      "message": "So emc clock rate is somehow looked up from kbps to khz?",
+      "parentUuid": "4dd51ace_39b001c6",
       "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

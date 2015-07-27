@@ -201,8 +201,8 @@ static void rk3288_vpu_vp8e_set_buffers(struct rk3288_vpu_dev *vpu,
 		rec_buf_dma += rounded_size * 3 / 2;
 	ctx->hw.vp8e.ref_rec_ptr ^= 1;
 
-	dst_dma = vb2_dma_contig_plane_dma_addr(&ctx->run.dst->b, 0);
-	dst_size = vb2_plane_size(&ctx->run.dst->b, 0);
+	dst_dma = ctx->run.dst_dma_addr;
+	dst_size = ctx->run.dst_size;
 
 	/*
 	 * stream addr-->|
@@ -266,12 +266,12 @@ static void rk3288_vpu_vp8e_set_buffers(struct rk3288_vpu_dev *vpu,
 				VEPU_REG_ADDR_REC_CHROMA);
 
 	/* Source buffer. */
-	vepu_write_relaxed(vpu, vb2_dma_contig_plane_dma_addr(&ctx->run.src->b,
-				PLANE_Y), VEPU_REG_ADDR_IN_LUMA);
-	vepu_write_relaxed(vpu, vb2_dma_contig_plane_dma_addr(&ctx->run.src->b,
-				PLANE_CB), VEPU_REG_ADDR_IN_CB);
-	vepu_write_relaxed(vpu, vb2_dma_contig_plane_dma_addr(&ctx->run.src->b,
-				PLANE_CR), VEPU_REG_ADDR_IN_CR);
+	vepu_write_relaxed(vpu, ctx->run.src_dma_addr[PLANE_Y],
+				VEPU_REG_ADDR_IN_LUMA);
+	vepu_write_relaxed(vpu, ctx->run.src_dma_addr[PLANE_CB],
+				VEPU_REG_ADDR_IN_CB);
+	vepu_write_relaxed(vpu, ctx->run.src_dma_addr[PLANE_CR],
+				VEPU_REG_ADDR_IN_CR);
 
 	/* Source parameters. */
 	vepu_write_relaxed(vpu, enc_in_img_ctrl(ctx), VEPU_REG_IN_IMG_CTRL);

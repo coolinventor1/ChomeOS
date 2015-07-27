@@ -78,6 +78,7 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 static void __rk3288_vpu_dequeue_run_locked(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_buf *src, *dst;
+	int i;
 
 	/*
 	 * Since ctx was dequeued from ready_ctxs list, we know that it has
@@ -91,6 +92,13 @@ static void __rk3288_vpu_dequeue_run_locked(struct rk3288_vpu_ctx *ctx)
 
 	ctx->run.src = src;
 	ctx->run.dst = dst;
+
+	for (i = 0; i < ctx->src_fmt.num_planes; ++i)
+		ctx->run.src_dma_addr[i] =
+				vb2_dma_contig_plane_dma_addr(&src->b, i);
+
+	ctx->run.dst_dma_addr = vb2_dma_contig_plane_dma_addr(&dst->b, 0);
+	ctx->run.dst_size = vb2_plane_size(&dst->b, 0);
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)

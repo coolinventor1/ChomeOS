@@ -45,6 +45,7 @@
 #define DST_QUEUE_OFF_BASE		(TASK_SIZE / 2)
 
 #define RK3288_VPU_MAX_CTRLS		32
+#define RK3288_VPU_MAX_PLANES		3
 
 #define MB_DIM				16
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
@@ -248,6 +249,11 @@ struct rk3288_vpu_run {
 
 	struct rk3288_vpu_aux_buf priv_src;
 	struct rk3288_vpu_aux_buf priv_dst;
+
+	dma_addr_t src_dma_addr[RK3288_VPU_MAX_PLANES];
+
+	size_t dst_size; /* Always one plane. */
+	dma_addr_t dst_dma_addr;
 
 	/* Specific for particular operating modes. */
 	union {

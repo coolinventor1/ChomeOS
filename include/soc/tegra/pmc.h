@@ -116,7 +116,6 @@ int tegra_pmc_cpu_remove_clamping(int cpuid);
 int tegra_powergate_is_powered(int id);
 int tegra_powergate_power_on(int id);
 int tegra_powergate_power_off(int id);
-int tegra_powergate_remove_clamping(int id);
 /* Only for Tegra124 and later */
 int tegra_powergate_gpu_set_clamping(bool assert);
 
@@ -142,11 +141,6 @@ static inline int tegra_powergate_power_on(int id)
 }
 
 static inline int tegra_powergate_power_off(int id)
-{
-	return -ENOSYS;
-}
-
-static inline int tegra_powergate_remove_clamping(int id)
 {
 	return -ENOSYS;
 }

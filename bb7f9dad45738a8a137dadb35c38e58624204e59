@@ -16,6 +16,24 @@
       "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d127ad9_69806502",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-07-27T10:47:14Z",
+      "side": 1,
+      "message": "Currently, we don\u0027t support LP cluster, so we don\u0027t focus on optimizing it.\n\nI think the CPUFreq governor selects the frequency based on current CPU usage and system loading. If the frequency less than 518MHz is selected, this means the frequency is fast enough for current CPU usage and system loading.\n\nBTW, current cpuidle driver doesn\u0027t support many idle states. If there are many background processes existed, the CPU may not have opportunity to enter to idle. So, for the frequencies with the same voltage, choosing lower frequency can save more power.",
+      "parentUuid": "0d0c02bf_4768eee5",
+      "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

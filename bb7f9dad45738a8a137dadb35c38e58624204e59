@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0c02bf_4768eee5",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-27T04:27:21Z",
+      "side": 1,
+      "message": "Hmm, just out of curiosity:\n\nI\u0027m assuming that the second value is voltage. If we must scale down the frequency alone (the voltage is the same up to 518 MHz, doesn\u0027t it mean that our cpuidle is screwed up? Shouldn\u0027t the CPU clock be effectively masked in WFI/WFE state? According to the \"race to idle\" theory, we should be better with just capping the minimal frequency to 518 MHz if cpuidle is working correctly.",
+      "revId": "bb7f9dad45738a8a137dadb35c38e58624204e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

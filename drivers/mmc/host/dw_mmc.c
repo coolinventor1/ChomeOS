@@ -1353,7 +1353,7 @@ static int dw_mci_tuning_test(struct dw_mci_slot *slot, u32 opcode,
 	}
 }
 
-#define NUM_PHASES			360
+#define NUM_PHASES			32
 #define TUNING_ITERATION_TO_PHASE(i)	(DIV_ROUND_UP((i) * 360, NUM_PHASES))
 
 static int dw_mci_execute_generic_tuning(struct dw_mci_slot *slot, u32 opcode,

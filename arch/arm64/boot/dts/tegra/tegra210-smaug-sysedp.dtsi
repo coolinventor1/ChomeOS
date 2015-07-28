@@ -494,6 +494,11 @@
 				nvidia,consumer = <&imx208>;
 				nvidia,states = <0 90>; /* OFF ON */
 			};
+
+			consumer-emmc {
+				nvidia,consumer = <&sdmmc4>;
+				nvidia,states = <0 990>; /* OFF ON */
+			};
 		};
 	};
 };

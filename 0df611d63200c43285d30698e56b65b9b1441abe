@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db8e63c_165f7cbd",
+        "filename": "drivers/clk/rockchip/clk-mmc-phase.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-28T22:23:43Z",
+      "side": 1,
+      "message": "Alex suggested something similar.\n\nOne downside of this is that the clock phase is pretty different than you might think it is.\n\nLet\u0027s say that:\n* We are assuming 40ps per element.  It\u0027s actually 77 so delays are longer than we expect.\n* We see 42 - 136 as good.\n* Actually we have min: 42 * (77 / 40.) \u003d 81\n* Actually we have max: 90 + (136-90) * (77 / 40.) \u003d 179\n* ...so actually we have 81 - 179 as good\n* We will pick (136 - 42) / 2 + 42 \u003d 89\n* When we pick 89 we actually get 171\n\n...in the above (obviously contrived) example we thought that we were picking a really good phase right in the middle of a range (we picked 89, right between 42 and 136).  We actually picked a phase that was right at the border of being acceptable (true valid ranges were 81 - 179 and we picked 171).\n\n\nThere are other (possibly less contrived) cases where we can get almost as bad.  If we see 0 - 136 as good (truth is 0 - 179 are good) we will pick 68.  In that case we could end up actually making 131.  That\u0027s still within the range of 0 - - 179, but not ideal...",
+      "revId": "0df611d63200c43285d30698e56b65b9b1441abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

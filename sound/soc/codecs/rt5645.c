@@ -3171,7 +3171,6 @@ static struct snd_soc_codec_driver soc_codec_dev_rt5645 = {
 	.suspend = rt5645_suspend,
 	.resume = rt5645_resume,
 	.set_bias_level = rt5645_set_bias_level,
-	.idle_bias_off = true,
 	.controls = rt5645_snd_controls,
 	.num_controls = ARRAY_SIZE(rt5645_snd_controls),
 	.dapm_widgets = rt5645_dapm_widgets,

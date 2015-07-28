@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db8e63c_93b7fe22",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:16:19Z",
+      "side": 1,
+      "message": "You need \u003clinux/io.h\u003e here",
+      "revId": "f08a72b1b1a935537ed2f303472d927db109dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1696fe_972c26cf",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:16:19Z",
+      "side": 1,
+      "message": "drivers/firmware/google/vpd.c: In function ‘vpd_section_init’:\ndrivers/firmware/google/vpd.c:151:2: error: implicit declaration of function ‘ioremap_cache’ [-Werror\u003dimplicit-function-declaration]\n  sec-\u003ebaseaddr \u003d ioremap_cache(physaddr, size);\n  ^",
+      "revId": "f08a72b1b1a935537ed2f303472d927db109dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eda16e0d_d4c17478",
+        "filename": "drivers/firmware/google/vpd.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-07-28T17:16:19Z",
+      "side": 1,
+      "message": "drivers/firmware/google/vpd.c:191:2: error: implicit declaration of function ‘iounmap’ [-Werror\u003dimplicit-function-declaration]\n  iounmap(sec-\u003ebaseaddr);\n  ^",
+      "revId": "f08a72b1b1a935537ed2f303472d927db109dee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

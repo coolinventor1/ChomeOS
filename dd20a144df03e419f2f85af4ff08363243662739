@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edf32e19_81169c7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-28T01:46:15Z",
+      "side": 1,
+      "message": "This is no longer correct - we\u0027re instead powering up NVJPG from the NVDEC driver now.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdee6a36_204fc48b",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-28T01:46:15Z",
+      "side": 1,
+      "message": "DT changes should go in a separate patch.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd42eadd_26c7fc39",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-28T01:46:15Z",
+      "side": 1,
+      "message": "The re-ordering should no longer be necessary.",
+      "range": {
+        "startLine": 1180,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 24
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

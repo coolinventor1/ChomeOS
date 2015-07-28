@@ -46,6 +46,30 @@
       "revId": "0a65ce423974931ceb2a4b673267c0d3ec502c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d4162d7_82a7dc04",
+        "filename": "drivers/i2c/busses/i2c-tegra-vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-28T00:22:33Z",
+      "side": 1,
+      "message": "I see... note that you\u0027ll need to EXPORT_SYMBOL_GPL() tegra_powergate_power_on() then.",
+      "parentUuid": "cdfd8ac1_8b8a7123",
+      "range": {
+        "startLine": 384,
+        "startChar": 7,
+        "endLine": 384,
+        "endChar": 31
+      },
+      "revId": "0a65ce423974931ceb2a4b673267c0d3ec502c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

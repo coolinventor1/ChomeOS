@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db19a56_b485cee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-28T17:38:30Z",
+      "side": 1,
+      "message": "The subject should be:\n\nCHROMIUM: ARM: dts: Veyron: specify regulator for Mali",
+      "revId": "1709802bf2dc98b8c63032a7df5c4da8a4339134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

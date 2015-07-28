@@ -145,7 +145,6 @@ static struct gpd_dev_ops tegra_pd_ops = {
 	.thaw = tegra_pd_thaw_dev,
 };
 
-//#ifdef CONFIG_ARCH_TEGRA_21x_SOC
 static int tegra_mc_clk_power_off(struct generic_pm_domain *genpd)
 {
 	int32_t val = cpu_to_le32(true);
@@ -171,7 +170,6 @@ static int tegra_mc_clk_power_on(struct generic_pm_domain *genpd)
 
 	return 0;
 }
-//#endif
 
 #ifdef CONFIG_MMC_PM_DOMAIN
 static voi suspend_devices_in_domain(struct generic_pm_domain *genpd)
@@ -229,8 +227,7 @@ static int tegra_core_power_off(struct generic_pm_domain *genpd)
 }
 #endif
 
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
-
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 enum {
 	APE_CLK = 0,
 	APB2APE_CLK,
@@ -316,16 +313,12 @@ static int tegra_ape_power_on(struct generic_pm_domain *genpd)
 	struct pm_domain_data *pdd;
 	int ret = 0;
 	int partition_id;
-#ifdef CONFIG_PM_GENERIC_DOMAINS_OF
 	struct device_node *dn;
 
 	dn = genpd->of_node;
 	ret = of_property_read_u32(dn, "partition-id", &partition_id);
 	if (ret)
 		return -EINVAL;
-#else
-	partition_id = TEGRA_POWERGATE_APE;
-#endif
 
 	wake_lock(&tegra_ape_wakelock);
 
@@ -337,7 +330,7 @@ static int tegra_ape_power_on(struct generic_pm_domain *genpd)
 		return ret;
 	}
 
-	ret = tegra_unpowergate_partition(partition_id);
+	ret = tegra_powergate_power_on(partition_id);
 	if (ret) {
 		tegra_ape_pd_disable_clks(ape_pd);
 		wake_unlock(&tegra_ape_wakelock);
@@ -365,16 +358,12 @@ static int tegra_ape_power_off(struct generic_pm_domain *genpd)
 	struct pm_domain_data *pdd;
 	int ret = 0;
 	int partition_id;
-#ifdef CONFIG_PM_GENERIC_DOMAINS_OF
 	struct device_node *dn;
 
 	dn = genpd->of_node;
 	ret = of_property_read_u32(dn, "partition-id", &partition_id);
 	if (ret)
 		return -EINVAL;
-#else
-	partition_id = TEGRA_POWERGATE_APE;
-#endif
 
 	list_for_each_entry(pdd, &genpd->dev_list, list_node)
 		TEGRA_PD_DEV_CALLBACK(suspend, pdd->dev);
@@ -389,7 +378,7 @@ static int tegra_ape_power_off(struct generic_pm_domain *genpd)
 		return ret;
 	}
 
-	ret = tegra_powergate_partition(partition_id);
+	ret = tegra_powergate_power_off(partition_id);
 
 	wake_unlock(&tegra_ape_wakelock);
 	return ret;
@@ -397,35 +386,28 @@ static int tegra_ape_power_off(struct generic_pm_domain *genpd)
 
 #endif
 
-#ifdef CONFIG_PM_GENERIC_DOMAINS_OF
-
 typedef int (*of_tegra_pd_init_cb_t)(struct generic_pm_domain *);
 
 static int __init tegra_init_mc_clk(struct generic_pm_domain *pd)
 {
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 	pd->power_off = tegra_mc_clk_power_off;
 	pd->power_on = tegra_mc_clk_power_on;
 #endif
 	return 0;
 }
 
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
 static int __init tegra_init_ape(struct generic_pm_domain *pd)
 {
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 	pd->power_off = tegra_ape_power_off;
 	pd->power_on = tegra_ape_power_on;
 
 	wake_lock_init(&tegra_ape_wakelock, WAKE_LOCK_SUSPEND,
 		       "tegra-ape-pd");
-	return 0;
-}
-#else
-static int __init tegra_init_ape(struct generic_pm_domain *pd)
-{
-	return 0;
-}
 #endif
+	return 0;
+}
 
 #ifdef CONFIG_MMC_PM_DOMAIN
 static int __init tegra_init_sdhci(struct generic_pm_domain *pd)
@@ -519,7 +501,7 @@ void tegra_pd_add_device(struct device *dev)
 }
 EXPORT_SYMBOL(tegra_pd_add_device);
 
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 void tegra_ape_pd_add_device(struct device *dev)
 {
 	pm_genpd_dev_need_save(dev, false);
@@ -588,7 +570,7 @@ int tegra_pd_get_powergate_id(struct of_device_id *dev_id)
 }
 EXPORT_SYMBOL(tegra_pd_get_powergate_id);
 
-#else
+#if 0
 
 struct domain_client {
 	const char *name;
@@ -613,13 +595,13 @@ static struct tegra_pm_domain tegra_sdhci2 = {
 
 static struct tegra_pm_domain tegra_mc_clk = {
 	.gpd.name = "tegra_mc_clk",
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 	.gpd.power_off = tegra_mc_clk_power_off,
 	.gpd.power_on = tegra_mc_clk_power_on,
 #endif
 };
 
-#ifndef CONFIG_ARCH_TEGRA_21x_SOC
+#ifndef CONFIG_ARCH_TEGRA_210_SOC
 static struct tegra_pm_domain tegra_nvavp = {
 	.gpd.name = "tegra_nvavp",
 };
@@ -645,6 +627,9 @@ static struct domain_client client_list[] = {
 #if 0 //ifndef CONFIG_ARCH_TEGRA_21x_SOC
 	{ .name = "tegra_nvavp", .domain = &tegra_mc_clk.gpd },
 	{ .name = "nvavp", .domain = &tegra_nvavp.gpd },
+#else
+	{ .name = "tegra_ape", .domain = &tegra_mc_clk.gpd },
+	{ .name = "tegra_adsp", .domain = &tegra_ape.gpd },
 #endif
 #ifdef CONFIG_MMC_PM_DOMAIN
 	{ .name = "sdhci-tegra.3", .domain = &tegra_sdhci3.gpd },
@@ -656,10 +641,6 @@ static struct domain_client client_list[] = {
 	{ .name = "tegra12-se", .domain = &tegra_mc_clk.gpd },
 	{ .name = "tegra-pcie", .domain = &tegra_mc_clk.gpd },
 	{ .name = "gpu", .domain = &tegra_mc_clk.gpd },
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
-	{ .name = "tegra_ape", .domain = &tegra_mc_clk.gpd },
-	{ .name = "tegra_adsp", .domain = &tegra_ape.gpd },
-#endif
 	{},
 };
 
@@ -687,7 +668,7 @@ static int __init tegra_init_pm_domain(void)
 	pm_genpd_set_poweroff_delay(&tegra_sdhci2.gpd, 5000);
 #endif
 
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 	wake_lock_init(&tegra_ape_wakelock, WAKE_LOCK_SUSPEND,
 		       "tegra-ape-pd");
 
@@ -760,7 +741,7 @@ void tegra_pd_remove_sd(struct generic_pm_domain *sd)
 }
 EXPORT_SYMBOL(tegra_pd_remove_sd);
 
-#ifdef CONFIG_ARCH_TEGRA_21x_SOC
+#ifdef CONFIG_ARCH_TEGRA_210_SOC
 void tegra_ape_pd_add_device(struct device *dev)
 {
 	pm_genpd_add_device(&tegra_ape.gpd, dev);

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2db8e63c_f0864067",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-28T18:40:04Z",
+      "side": 1,
+      "message": "Please re-read my comment. :) I\u0027m not sure what \"you are right\" applies to.\n\nCan you answer my questions?\n1) how does the linux kernel hit this?\n2) what else might hold off the CPU from the 2cd readl() for more than one second?\n\nBTW, Mutex\u0027s are even more expensive than spinlocks (cost more CPU cycles).\n\nLastly, I NACK\u0027d the mutex patch since I think it\u0027s also incorrect. Sorry.",
+      "parentUuid": "2d8e26f0_20bd2a03",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f38a19_271d18ed",
         "filename": "drivers/rtc/rtc-armada38x.c",
         "patchSetId": 1
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "0dbb223c_12b02ac6",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-28T18:40:04Z",
+      "side": 1,
+      "message": "What design?\n\nPlease explain how the linux kernel might hit that issue and then I might understand why reading a third time will work.",
+      "parentUuid": "ad33f6f3_ecc62b8e",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8f38a19_474944e3",
         "filename": "drivers/rtc/rtc-armada38x.c",
         "patchSetId": 1
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "I think the mutex patch covers this one as well right?",
       "parentUuid": "d8f38a19_474944e3",
+      "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1c0e21_f93113a7",
+        "filename": "drivers/rtc/rtc-armada38x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-07-28T18:40:04Z",
+      "side": 1,
+      "message": "Yes, using a mutex will allow the code to sleep here. But that patch is incorrect. Please rework it. I don\u0027t think using a mutex is feasible since the IRQ handler is touching the same registers.\n\nBut (a) you didn\u0027t answer my question. In particular, would reading _any_ other register interfere with this sequence?",
+      "parentUuid": "4d399acf_d1c3047c",
       "revId": "a8c771dfc12533e27b6f79be26da9a628d7022e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

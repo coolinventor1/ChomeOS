@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed788e71_564c7494",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-07-28T18:28:41Z",
+      "side": 1,
+      "message": "I don\u0027t think you should enable it for all arm64 platform? We currently only want to enable it on mt8173.",
+      "revId": "dbb8b38d0b29b6f039d99e2cc86b2b639b2dcdeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

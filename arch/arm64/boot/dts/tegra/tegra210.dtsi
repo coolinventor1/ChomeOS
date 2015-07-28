@@ -1,6 +1,7 @@
 #include <dt-bindings/clock/tegra210-car.h>
 #include <dt-bindings/memory/tegra210-mc.h>
 #include <dt-bindings/gpio/tegra-gpio.h>
+#include <dt-bindings/soc/nvidia,tegra210-powergate.h>
 #include <dt-bindings/pinctrl/pinctrl-tegra.h>
 #include <dt-bindings/pinctrl/pinctrl-tegra-xusb.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -1524,6 +1525,24 @@
 		compatible = "nvidia,tegra-core-cdev-action";
 		cdev-type = "CORE-cap";
 		#cooling-cells = <2>; /* min followed by max */
+	};
+
+	mc_clk_pd: mc-clk-pd {
+		compatible = "nvidia,tegra210-mc-clk-pd";
+		#power-domain-cells = <0>;
+	};
+
+	ape_pd: ape-pd {
+		compatible = "nvidia,tegra210-ape-pd";
+		#power-domain-cells = <0>;
+		power-domains = <&mc_clk_pd>;
+		partition-id = <TEGRA_POWERGATE_APE>;
+	};
+
+	adsp_pd: adsp-pd {
+		compatible = "nvidia,tegra210-adsp-pd";
+		#power-domain-cells = <0>;
+		power-domains = <&ape_pd>;
 	};
 
 	thermal-zones {

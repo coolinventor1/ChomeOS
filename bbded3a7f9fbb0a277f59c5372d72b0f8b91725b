@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_cc399f62",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1809a2af_68a50304",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3812e6d8_ecdc6357",
         "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
         "patchSetId": 28
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-16T02:46:08Z",
       "side": 1,
       "message": "Move these around deinit. We don\u0027t need to protect drv_init_flag.\n\nif (h-\u003edrv_init_flag) {\n  mtk_vdec_lock(h-\u003ectx);\n  mtk_vcodec_dec_pw_on();\n  ret \u003d h-\u003edec_if-\u003edeinit(h-\u003edrv_handle);\n  mtk_vcodec_dec_pw_off();\n  mtk_vdec_unlock(h-\u003ectx);\n  h-\u003edrv_init_flag \u003d false;\n}",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_4b4a3979",
+        "filename": "drivers/media/platform/mediatek/common/vdec_drv_if.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3812e6d8_ecdc6357",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "98e3d21e_af8ad570",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c15a6b_5a44351b",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58c15a6b_3a41810b",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "clear vsi-\u003emv_buf_pa[i] to be symmetric to allocate_all_working_buf",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_8f8f1981",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c15a6b_3a41810b",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +177,42 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_0e9c4bb5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c15a6b_7a47f921",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_4c46cfd5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_ca298394",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_fea78117",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_4e07f3d0",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_fea78117",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_1e9c6db5",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -133,6 +259,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "s/check_start_code/find_start_code/",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_ef79fdf2",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_1e9c6db5",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -174,6 +318,42 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_0b444168",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78de1e5c_8b5eed41",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_2f9f05ae",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_21cf089f",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98b592fa_bc690174",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -185,6 +365,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "Document this is flush.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_cf7e41d9",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b592fa_bc690174",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -226,6 +424,42 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_2c415b0b",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "hdr_bs_buf is used inside VPU.",
+      "parentUuid": "98b592fa_5c1d5deb",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_4ea253fe",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Because PPS header parsing is SW+HW parsing in VPU. For SW parsing, we need to copy bitstream to the memory space which VPU can access it. That\u0027s why we do memcpy here.",
+      "parentUuid": "3812e6d8_c9fbd170",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_6a961755",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -237,6 +471,24 @@
       "writtenOn": "2015-07-16T02:46:08Z",
       "side": 1,
       "message": "VDEC_ST_NO_FRAME is not used in other places. Remove it completely?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_55a3fe38",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "no use now, remove it.",
+      "parentUuid": "580f9ab1_6a961755",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -260,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_cba629cc",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78de1e5c_ab32c91b",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78929e67_8b1f2de6",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -271,6 +541,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "combine with the previous line",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_8b14b17c",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78929e67_8b1f2de6",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -294,6 +582,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_0c3e9793",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "78929e67_ae915723",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "580f9ab1_6a23b7e2",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -305,6 +611,24 @@
       "writtenOn": "2015-07-16T02:46:08Z",
       "side": 1,
       "message": "s/int list_no/char *list_name/. Let\u0027s pass the string from line 314 and 318. This will increase the readability in line 314/318 and make vdec_h264_get_fb more generic.\n\nvdec_h264_get_fb(inst, \u0026inst-\u003evsi-\u003elist_disp, \"disp\", out);\n\nvdec_h264_get_fb(inst, \u0026inst-\u003evsi-\u003elist_disp, \"free\", out);",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "580f9ab1_cd9cfd46",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580f9ab1_6a23b7e2",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -328,6 +652,24 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_4e3013a2",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "This is not a bug, this can happen.",
+      "parentUuid": "98b592fa_1c27d543",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58c15a6b_bdcd8b2b",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
         "patchSetId": 28
@@ -339,6 +681,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "return vdec_h264_vpu_get_param(inst, param_id, out);",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3812e6d8_2ce27b9c",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c15a6b_bdcd8b2b",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -362,6 +722,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_2c439bc5",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_4c201fd4",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_e164809d",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
         "patchSetId": 28
@@ -373,6 +751,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "((value) \u0026 0x1F) to avoid operator precedence problem.\n\nSame for next line: (((value) \u0026 0x60) \u003e\u003e 5)",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_6e0aafda",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_e164809d",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -396,6 +792,24 @@
     },
     {
       "key": {
+        "uuid": "78de1e5c_8e24bb72",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78929e67_cb5695a1",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3886662e_c9405109",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
         "patchSetId": 28
@@ -407,6 +821,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "s/h264_fb_list/h264_fb/. This is a single fb, not a list.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_ee157ffb",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3886662e_c9405109",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -430,6 +862,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_acd78be8",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3886662e_e93d1598",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8ab8a9c_beb1f952",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
         "patchSetId": 28
@@ -441,6 +891,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "- s/pointer/index/. It\u0027s an index, not a pointer.\n- s/w/write_idx/ and s/r/read_idx/. Please make it more readable. It\u0027s hard to know what it is from the name.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e3d21e_4fb93134",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_beb1f952",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -464,6 +932,24 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_4cbfefa9",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3886662e_89465924",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78929e67_6b1be1fb",
         "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
         "patchSetId": 28
@@ -475,6 +961,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "As discussed, these are all DMA address? If yes, update the comments and s/mv_buf_pa/mv_buf_dma_addr/. Also replace other pa throughout this patch.",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1809a2af_4beeb900",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78929e67_6b1be1fb",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -498,6 +1002,24 @@
     },
     {
       "key": {
+        "uuid": "1809a2af_2beb85f0",
+        "filename": "drivers/media/platform/mediatek/h264_dec/vdec_h264_decode.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ab8a9c_a16e7877",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78929e67_8e949b14",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 28
@@ -509,6 +1031,24 @@
       "writtenOn": "2015-07-14T14:52:34Z",
       "side": 1,
       "message": "Please document this. What does NO_FRAME mean?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78de1e5c_347996a4",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "no need now. remove it",
+      "parentUuid": "78929e67_8e949b14",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -532,6 +1072,24 @@
     },
     {
       "key": {
+        "uuid": "580f9ab1_ed06a190",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_f5dd4a8a",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3812e6d8_6f3985dd",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 28
@@ -549,6 +1107,24 @@
     },
     {
       "key": {
+        "uuid": "2d654696_8837f709",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "OK, use v4l2_rect and remove this strcture",
+      "parentUuid": "3812e6d8_6f3985dd",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98e3d21e_ef48dd05",
         "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
         "patchSetId": 28
@@ -560,6 +1136,24 @@
       "writtenOn": "2015-07-16T02:46:08Z",
       "side": 1,
       "message": "Please document for the same vdec_handle, these functions below are not thread safe. For different vdec_handle, these functions can be called at the same time.\n\nIs my understanding correct?",
+      "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d654696_48525f36",
+        "filename": "drivers/media/platform/mediatek/include/vdec_drv_if.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-07-28T03:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e3d21e_ef48dd05",
       "revId": "bbded3a7f9fbb0a277f59c5372d72b0f8b91725b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

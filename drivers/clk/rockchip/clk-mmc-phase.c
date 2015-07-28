@@ -45,7 +45,7 @@ static unsigned long rockchip_mmc_recalc(struct clk_hw *hw,
  * Each fine delay is between 40ps-80ps. Assume each fine delay is 60ps to
  * simplify calculations. So 45degs could be anywhere between 33deg and 66deg.
  */
-#define ROCKCHIP_MMC_DELAY_ELEMENT_PSEC 60
+#define ROCKCHIP_MMC_DELAY_ELEMENT_PSEC 40
 
 static int rockchip_mmc_get_phase(struct clk_hw *hw)
 {

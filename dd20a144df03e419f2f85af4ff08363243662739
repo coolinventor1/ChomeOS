@@ -68,6 +68,40 @@
       "revId": "dd20a144df03e419f2f85af4ff08363243662739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd590aea_45eecafc",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-28T01:49:40Z",
+      "side": 1,
+      "message": "Do we need to falcon_power_off() here?",
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5392c9_c3007640",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-28T01:49:40Z",
+      "side": 1,
+      "message": "Do we need to falcon_power_off() and powergate_power_off here if this fails?",
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

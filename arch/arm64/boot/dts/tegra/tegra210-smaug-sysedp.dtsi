@@ -471,5 +471,13 @@
 		compatible = "nvidia,tegra124-sysedp";
 		nvidia,margin = <0>;
 		nvidia,min-budget = <0>;
+
+		consumers {
+			consumer-emmc {
+				nvidia,consumer = <&sdmmc4>;
+				/* it's fake data, need to update */
+				nvidia,states = <0 966>; /* OFF ON */
+			};
+		};
 	};
 };

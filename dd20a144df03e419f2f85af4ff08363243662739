@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2dd1c68c_6816e37f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-07-28T11:31:52Z",
+      "side": 1,
+      "message": "Ack\u0027ed",
+      "parentUuid": "edf32e19_81169c7c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdee6a36_204fc48b",
         "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-07-28T01:46:15Z",
       "side": 1,
       "message": "DT changes should go in a separate patch.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da63226_6bff01a0",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-07-28T11:31:52Z",
+      "side": 1,
+      "message": "Ack\u0027ed",
+      "parentUuid": "cdee6a36_204fc48b",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8da63226_4bfcc5a9",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-07-28T11:31:52Z",
+      "side": 1,
+      "message": "Ack\u0027ed, will change this.",
+      "parentUuid": "cd42eadd_26c7fc39",
+      "range": {
+        "startLine": 1180,
+        "startChar": 0,
+        "endLine": 1186,
+        "endChar": 24
+      },
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd590aea_45eecafc",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "4dda7aaa_2936adec",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-07-28T11:31:52Z",
+      "side": 1,
+      "message": "Ack\u0027ed",
+      "parentUuid": "cd590aea_45eecafc",
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5392c9_c3007640",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -99,6 +189,24 @@
       "writtenOn": "2015-07-28T01:49:40Z",
       "side": 1,
       "message": "Do we need to falcon_power_off() and powergate_power_off here if this fails?",
+      "revId": "dd20a144df03e419f2f85af4ff08363243662739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd9caada_4d169956",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-07-28T11:31:52Z",
+      "side": 1,
+      "message": "Ack\u0027ed",
+      "parentUuid": "8d5392c9_c3007640",
       "revId": "dd20a144df03e419f2f85af4ff08363243662739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

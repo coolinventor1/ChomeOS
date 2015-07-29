@@ -113,8 +113,6 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	if (mtk_crtc->fence)
 		drm_fence_signal_and_put(&mtk_crtc->fence);
 
-	if (mtk_crtc->pending_fence)
-		drm_fence_signal_and_put(&mtk_crtc->pending_fence);
 	spin_unlock_irqrestore(&dev->event_lock, flags);
 
 	drm_crtc_cleanup(crtc);

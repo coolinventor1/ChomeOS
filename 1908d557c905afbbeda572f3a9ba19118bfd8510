@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed788e71_16991c89",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "xxx?",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_b05bf85b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "Can we keep these entries in alphabetical order?",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_f33cb0ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "0x1c (keep the capitalization consistent)",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_56a394b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "keep the naming consistent? either comp or components.",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_d0607c02",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "4 ddp components, 5 names?",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_6f49b183",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:26:47Z",
+      "side": 1,
+      "message": "lowercase 0xf0",
+      "revId": "1908d557c905afbbeda572f3a9ba19118bfd8510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

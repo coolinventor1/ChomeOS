@@ -352,6 +352,23 @@
     },
     {
       "key": {
+        "uuid": "2d0386c0_381c29a0",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "If it\u0027s not used at all, no need to keep it. Remove.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d127ad9_c942b165",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
         "patchSetId": 29
@@ -387,6 +404,74 @@
     },
     {
       "key": {
+        "uuid": "0dede237_5f13cb8d",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "remove unused value",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_0fc7458b",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Can we just use V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE, V4L2_MPEG_VIDEO_H264_PROFILE_MAIN, and V4L2_MPEG_VIDEO_H264_PROFILE_HIGH? Then we can remove this enum.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d6242c0_d7d31c49",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Can we use V4L2_MPEG_VIDEO_H264_LEVEL_1_0, and etc? Then we can remove this enum.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_54e8ecec",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Document the unit. Is this bit or byte or KB?",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d09c6af_08ba07a7",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
         "patchSetId": 29
@@ -416,6 +501,176 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "2d09c6af_08ba07a7",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_14ee74fb",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Remove. If venc_if_set_param is called, a valid venc_set_type must be provided.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3dee9f_4ed15345",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "s/VENC_DRV_SET_TYPE_PARAM_ENC/VENC_DRV_SET_PARAM_ENC/ _TYPE_ is only necessary for the enum type venc_set_type. The actual enumerator names do not need _TYPE. Remove all _TYPE_ from this.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_70cef0a5",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Will this be used? If not, remove. Please remove all unused enums.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5f06fb_18eea5fb",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "s/NONREFP/NON_REF_P/ to be consistent with other names.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5f06fb_38eb69ec",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Document this is for VENC_DRV_SET_TYPE_PARAM_ENC.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_91d99c6f",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "VP8 doesn\u0027t use profile and level. Right? Please document it.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_8fd9756f",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "Is this used by both VP8 and H264? If not, document it. Same for other parameters.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_d0d31c49",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "What\u0027s the difference between venc_done_result.bs_size and venc_bs_buf.bs_size?",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_943d24ef",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "s/Retirm/Return/",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_74e5e811",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-07-29T11:36:05Z",
+      "side": 1,
+      "message": "nit: Two return is redundant. s/Return: Return 0/Return: 0/. Same for other comments.",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

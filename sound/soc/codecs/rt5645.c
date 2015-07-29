@@ -22,6 +22,7 @@
 #include <linux/acpi.h>
 #include <linux/dmi.h>
 #include <linux/regulator/consumer.h>
+#include <linux/clk.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -248,6 +249,7 @@ struct rt5645_priv {
 	struct delayed_work jack_detect_work, rcclock_work;
 	struct regulator_bulk_data supplies[ARRAY_SIZE(rt5645_supply_names)];
 	struct rt5645_eq_param_s *eq_param;
+	struct clk *mclk;
 
 	int codec_type;
 	int sysclk;
@@ -3168,6 +3170,13 @@ static int rt5645_probe(struct snd_soc_codec *codec)
 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
 
+	rt5645->mclk = devm_clk_get(codec->dev, "mclk");
+	if (PTR_ERR(rt5645->mclk) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
+
+	if (!IS_ERR(rt5645->mclk))
+		clk_prepare_enable(rt5645->mclk);
+
 	rt5645->codec = codec;
 
 	switch (rt5645->codec_type) {
@@ -3218,12 +3227,20 @@ static int rt5645_suspend(struct snd_soc_codec *codec)
 	regcache_cache_only(rt5645->regmap, true);
 	regcache_mark_dirty(rt5645->regmap);
 
+	if (!IS_ERR(rt5645->mclk)) {
+		clk_disable(rt5645->mclk);
+	}
+
 	return 0;
 }
 
 static int rt5645_resume(struct snd_soc_codec *codec)
 {
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
+
+	if (!IS_ERR(rt5645->mclk)) {
+		clk_enable(rt5645->mclk);
+	}
 
 	regcache_cache_only(rt5645->regmap, false);
 	regcache_sync(rt5645->regmap);

@@ -864,7 +864,7 @@ int go2001_map_buffer(struct go2001_ctx *ctx, struct go2001_buffer *buf)
 
 	if (buf->mapped) {
 		go2001_err(gdev, "Buffer already mapped\n");
-		return -EINVAL;
+		return 0;
 	}
 
 	if (vb->num_planes > GO2001_MMAP_MAX_ENTRIES) {
@@ -905,11 +905,6 @@ int go2001_unmap_buffer(struct go2001_ctx *ctx, struct go2001_buffer *buf)
 	struct go2001_msg msg;
 	unsigned int i;
 	int ret;
-
-	if (ctx->state == ERROR) {
-		go2001_dbg(gdev, 1, "Context in error state\n");
-		return 0;
-	}
 
 	if (!buf->mapped) {
 		go2001_dbg(gdev, 1, "Buffer not mapped\n");

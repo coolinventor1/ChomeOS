@@ -433,7 +433,6 @@ static int mtk_drm_sys_resume(struct device *dev)
 	}
 	drm_modeset_unlock_all(ddev);
 
-	drm_helper_resume_force_mode(ddev);
 	drm_kms_helper_poll_enable(ddev);
 
 	DRM_INFO("mtk_drm_sys_resume\n");

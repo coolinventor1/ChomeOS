@@ -3239,6 +3239,8 @@ static int rt5645_resume(struct snd_soc_codec *codec)
 	if (rt5645->pdata.jd_mode) {
 		/* FIXME: Not sure if necessary */
 		snd_soc_codec_force_bias_level(codec, SND_SOC_BIAS_STANDBY);
+
+		rt5645_irq(0, rt5645);
 	}
 
 	return 0;

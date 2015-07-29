@@ -53,10 +53,9 @@ int intel_lpss_resume(struct device *dev);
 #define INTEL_LPSS_RUNTIME_PM_OPS
 #endif /* CONFIG_PM */
 
-#define INTEL_LPSS_PM_OPS(name)			\
-const struct dev_pm_ops name = {		\
-	INTEL_LPSS_SLEEP_PM_OPS			\
-	INTEL_LPSS_RUNTIME_PM_OPS		\
-}
+static const struct dev_pm_ops intel_lpss_pm_ops = {
+	INTEL_LPSS_SLEEP_PM_OPS
+	INTEL_LPSS_RUNTIME_PM_OPS
+};
 
 #endif /* __MFD_INTEL_LPSS_H */

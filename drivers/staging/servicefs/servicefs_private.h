@@ -49,7 +49,7 @@ struct channel {
 	int                  c_id;
 
 	// TODO(eieio): consider adding a c_mutex member to protect these
-	int                  c_events;         // events for poll/select
+	long                 c_events;         // events for poll/select
 	wait_queue_head_t    c_waitqueue;      // wait queue for poll/select
 
 #define CHANNEL_FLAGS_CANCELED             (1<<0)

@@ -42,7 +42,7 @@ static int servicefs_create(struct inode *dir, struct dentry *dentry, umode_t mo
 			  void *data, const struct file_operations *fops);
 
 static int inode_ops_create(struct inode *dir, struct dentry *dentry, umode_t mode,
-		struct nameidata *nd)
+		bool excl)
 {
 	struct service *svc;
 

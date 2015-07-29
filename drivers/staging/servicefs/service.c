@@ -176,17 +176,14 @@ static int alloc_channel_id(struct channel *c)
 
 	lockdep_assert_held(&svc->s_mutex);
 
-	do {
-		ret = -ENOMEM;
-		if (idr_pre_get(&svc->s_channel_idr, GFP_KERNEL))
-			ret = idr_get_new_above(&svc->s_channel_idr, c,
-					svc->s_channel_start, &c->c_id);
-	} while (ret == -EAGAIN);
-
-	if (!ret)
+	ret = idr_alloc(&svc->s_channel_idr, c, svc->s_channel_start, -1, GFP_KERNEL);
+	if (ret < 0)
+		return ret;
+	else
 		svc->s_channel_start = (svc->s_channel_start + 1) & 0x7fffffff;
 
-	return ret;
+	c->c_id = ret;
+	return 0;
 }
 
 /**
@@ -226,17 +223,14 @@ static int alloc_message_id(struct message *m)
 
 	lockdep_assert_held(&svc->s_mutex);
 
-	do {
-		ret = -ENOMEM;
-		if (idr_pre_get(&svc->s_message_idr, GFP_KERNEL))
-			ret = idr_get_new_above(&svc->s_message_idr, m,
-					svc->s_message_start, &m->m_id);
-	} while (ret == -EAGAIN);
-
-	if (!ret)
+	ret = idr_alloc(&svc->s_message_idr, m, svc->s_message_start, -1, GFP_KERNEL);
+	if (ret < 0)
+		return ret;
+	else
 		svc->s_message_start = (svc->s_message_start + 1) & 0x7fffffff;
 
-	return ret;
+	m->m_id = ret;
+	return 0;
 }
 
 /**
@@ -504,7 +498,7 @@ static void message_release_kref(struct kref *ref)
 	struct message *msg = container_of(ref, struct message, m_ref);
 
 	pr_debug("msg=%p m_id=%d m_completed=%d m_interrupted=%d "
-			"m_status=%d\n", msg, msg->m_id, msg->m_completed,
+			"m_status=%zu\n", msg, msg->m_id, msg->m_completed,
 			msg->m_interrupted, msg->m_status);
 
 	/* remove the message in case it's queued */
@@ -950,7 +944,7 @@ int servicefs_msg_seek(struct service *svc, int msgid, long offset,
 	return -EINVAL;
 }
 
-int servicefs_msg_busv(struct service *svc, int dst_msgid, long dst_off,
+ssize_t servicefs_msg_busv(struct service *svc, int dst_msgid, long dst_off,
 		int src_msgid, long src_off, size_t len)
 {
 	return -EINVAL;
@@ -985,7 +979,7 @@ int servicefs_msg_reply_fd(struct service *svc, int msgid, unsigned int pushfd)
 	int newfd;
 	struct file *filp;
 
-	pr_debug("svc=%p msgid=%d pushfd=%zd\n", svc, msgid, pushfd);
+	pr_debug("svc=%p msgid=%d pushfd=%u\n", svc, msgid, pushfd);
 
 	mutex_lock(&svc->s_mutex);
 
@@ -1043,7 +1037,7 @@ int servicefs_msg_push_fd(struct service *svc, int msgid, unsigned int pushfd)
 	int newfd;
 	struct file *filp;
 
-	pr_debug("svc=%p msgid=%d pushfd=%zd\n", svc, msgid, pushfd);
+	pr_debug("svc=%p msgid=%d pushfd=%u\n", svc, msgid, pushfd);
 
 	mutex_lock(&svc->s_mutex);
 
@@ -1094,7 +1088,7 @@ int servicefs_msg_get_fd(struct service *svc, int msgid, unsigned int index)
 	int getfd;
 	struct file *filp;
 
-	pr_debug("svc=%p msgid=%d index=%zd\n", svc, msgid, index);
+	pr_debug("svc=%p msgid=%d index=%u\n", svc, msgid, index);
 
 	mutex_lock(&svc->s_mutex);
 

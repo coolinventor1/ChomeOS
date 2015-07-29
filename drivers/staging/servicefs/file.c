@@ -228,7 +228,7 @@ static long service_ioctl(struct file *filp, unsigned int cmd,
 			}
 
 			ret = rw_copy_check_uvector(WRITE, params.vec, params.len,
-					ARRAY_SIZE(iovstack), iovstack, &vec, 1);
+					ARRAY_SIZE(iovstack), iovstack, &vec);
 			if (ret < 0)
 				goto error;
 
@@ -245,7 +245,7 @@ static long service_ioctl(struct file *filp, unsigned int cmd,
 			}
 
 			ret = rw_copy_check_uvector(READ, params.vec, params.len,
-					ARRAY_SIZE(iovstack), iovstack, &vec, 1);
+					ARRAY_SIZE(iovstack), iovstack, &vec);
 			if (ret < 0)
 				goto error;
 
@@ -508,7 +508,7 @@ static long channel_ioctl(struct file *filp, unsigned int cmd,
 
 			if (params.svec) {
 				ret = rw_copy_check_uvector(READ, params.svec, params.scnt,
-						ARRAY_SIZE(siovstack), siovstack, &svec, 1);
+						ARRAY_SIZE(siovstack), siovstack, &svec);
 				if (ret < 0)
 					goto error;
 			} else {
@@ -517,7 +517,7 @@ static long channel_ioctl(struct file *filp, unsigned int cmd,
 
 			if (params.rvec) {
 				ret = rw_copy_check_uvector(WRITE, params.rvec, params.rcnt,
-						ARRAY_SIZE(riovstack), riovstack, &rvec, 1);
+						ARRAY_SIZE(riovstack), riovstack, &rvec);
 				if (ret < 0)
 					goto error;
 			} else {

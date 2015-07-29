@@ -3095,6 +3095,9 @@ static int rt5645_suspend(struct snd_soc_codec *codec)
 	regcache_cache_only(rt5645->regmap, true);
 	regcache_mark_dirty(rt5645->regmap);
 
+	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies),
+			rt5645->supplies);
+
 	return 0;
 }
 
@@ -3103,6 +3106,11 @@ static int rt5645_resume(struct snd_soc_codec *codec)
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
 
 	dev_info(codec->dev, "RESUME");
+
+	regulator_bulk_enable(ARRAY_SIZE(rt5645->supplies),
+			rt5645->supplies);
+
+	msleep(300);
 
 	regcache_cache_only(rt5645->regmap, false);
 	regcache_sync(rt5645->regmap);

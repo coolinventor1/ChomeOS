@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2af28c55_c6fd96a7",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-07-29T20:48:45Z",
+      "side": 1,
+      "message": "style nit: kernel comments should be formatted as:\n\n/*\n * Blah blah blah\n */",
+      "range": {
+        "startLine": 273,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 4
+      },
+      "revId": "47b51520764cea0fb49c281d505a6dbb5e2b4527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

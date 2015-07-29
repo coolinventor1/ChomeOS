@@ -3193,6 +3193,7 @@ static int rt5645_probe(struct snd_soc_codec *codec)
 
 	/* for JD function */
 	if (rt5645->pdata.jd_mode) {
+		dapm->idle_bias_off = false;
 		snd_soc_dapm_force_enable_pin(dapm, "JD Power");
 		snd_soc_dapm_force_enable_pin(dapm, "LDO2");
 		snd_soc_dapm_sync(dapm);
@@ -3217,6 +3218,9 @@ static int rt5645_suspend(struct snd_soc_codec *codec)
 
 	dev_info(codec->dev, "SUSPEND");
 
+	/* FIXME: Not sure if necessary */
+	snd_soc_codec_force_bias_level(codec, SND_SOC_BIAS_OFF);
+
 	regcache_cache_only(rt5645->regmap, true);
 	regcache_mark_dirty(rt5645->regmap);
 
@@ -3231,6 +3235,11 @@ static int rt5645_resume(struct snd_soc_codec *codec)
 
 	regcache_cache_only(rt5645->regmap, false);
 	regcache_sync(rt5645->regmap);
+
+	if (rt5645->pdata.jd_mode) {
+		/* FIXME: Not sure if necessary */
+		snd_soc_codec_force_bias_level(codec, SND_SOC_BIAS_STANDBY);
+	}
 
 	return 0;
 }

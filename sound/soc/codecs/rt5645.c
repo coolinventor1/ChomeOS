@@ -22,6 +22,7 @@
 #include <linux/acpi.h>
 #include <linux/dmi.h>
 #include <linux/regulator/consumer.h>
+#include <linux/clk.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
@@ -240,6 +241,7 @@ struct rt5645_priv {
 	struct snd_soc_jack *btn_jack;
 	struct delayed_work jack_detect_work;
 	struct regulator_bulk_data supplies[ARRAY_SIZE(rt5645_supply_names)];
+	struct clk *mclk;
 
 	int codec_type;
 	int sysclk;
@@ -2509,6 +2511,13 @@ static int rt5645_set_dai_sysclk(struct snd_soc_dai *dai,
 	if (freq == rt5645->sysclk && clk_id == rt5645->sysclk_src)
 		return 0;
 
+	/* FIXME: This seems more theoritical than anything: it never happens
+	 * in our setup */
+	if (clk_id == RT5645_SCLK_S_MCLK && !IS_ERR(rt5645->mclk)) {
+		freq = clk_round_rate(rt5645->mclk, freq);
+		clk_set_rate(rt5645->mclk, freq);
+	}
+
 	switch (clk_id) {
 	case RT5645_SCLK_S_MCLK:
 		reg_val |= RT5645_SCLK_SRC_MCLK;
@@ -2528,7 +2537,7 @@ static int rt5645_set_dai_sysclk(struct snd_soc_dai *dai,
 	rt5645->sysclk = freq;
 	rt5645->sysclk_src = clk_id;
 
-	dev_dbg(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
+	dev_info(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
 
 	return 0;
 }
@@ -3042,6 +3051,13 @@ static int rt5645_probe(struct snd_soc_codec *codec)
 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
 
+	rt5645->mclk = devm_clk_get(codec->dev, "mclk");
+	if (PTR_ERR(rt5645->mclk) == -EPROBE_DEFER)
+		return -EPROBE_DEFER;
+
+	if (!IS_ERR(rt5645->mclk))
+		clk_prepare_enable(rt5645->mclk);
+
 	rt5645->codec = codec;
 
 	switch (rt5645->codec_type) {
@@ -3098,6 +3114,10 @@ static int rt5645_suspend(struct snd_soc_codec *codec)
 	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies),
 			rt5645->supplies);
 
+	if (!IS_ERR(rt5645->mclk)) {
+		clk_disable_unprepare(rt5645->mclk);
+	}
+
 	return 0;
 }
 
@@ -3106,6 +3126,10 @@ static int rt5645_resume(struct snd_soc_codec *codec)
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
 
 	dev_info(codec->dev, "RESUME");
+
+	if (!IS_ERR(rt5645->mclk)) {
+		clk_prepare_enable(rt5645->mclk);
+	}
 
 	regulator_bulk_enable(ARRAY_SIZE(rt5645->supplies),
 			rt5645->supplies);

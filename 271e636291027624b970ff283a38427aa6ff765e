@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3dee9f_0e0f4b3c",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3173,
+      "author": {
+        "id": 1133054
+      },
+      "writtenOn": "2015-07-29T07:25:45Z",
+      "side": 1,
+      "message": "It is better to set .idle_bias_off \u003d false in only some\ncondition. Because DAPM will set bias_level \u003d standby\ninstead of off when codec is idle if idle_bias_off is\nfalse. And we want DAPM to set bias_level off in normal\ncase. So, my suggestion is to set .idle_bias_off \u003d false\nif rt5645-\u003epdata.en_jd_func is true.\nFor example:\nIn rt5645_probe\nif (rt5645-\u003epdata.en_jd_func) {\n+              dapm.idle_bias_off \u003d false;\n\t\tsnd_soc_dapm_force_enable_pin(\u0026codec-\u003edapm, \"JD Power\");\n\t\tsnd_soc_dapm_force_enable_pin(\u0026codec-\u003edapm, \"LDO2\");\n\t\tsnd_soc_dapm_sync(\u0026codec-\u003edapm);\n\t}",
+      "range": {
+        "startLine": 3173,
+        "startChar": 0,
+        "endLine": 3173,
+        "endChar": 1
+      },
+      "revId": "271e636291027624b970ff283a38427aa6ff765e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

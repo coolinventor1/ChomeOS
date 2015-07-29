@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4d4d1a59_f12028a1",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d981e90_05b3f439",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7d46ed_6b667d1d",
         "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
         "patchSetId": 29
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "Use mtk_vcodec_debug and mtk_vcodec_err. Same for other pr_err and pr_debug.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_f752dae4",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7d46ed_6b667d1d",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8d6d52b6_53948415",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df0e6db_d0a01c23",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed76ce11_89f49dc5",
         "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
         "patchSetId": 29
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "vdec_if_create doesn\u0027t clear |handle| when the format is wrong. Any reason to choose one way or the other? I\u0027m leaning towards not touching |handle| because this function already returns an error code. Also, if there are multiple output parameters, we usually don\u0027t want to clear all of them if there\u0027s an error in the function.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_b68a28f5",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed76ce11_89f49dc5",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8d6d52b6_73918024",
+        "filename": "drivers/media/platform/mediatek/common/venc_drv_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed76ce11_490b8561",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d7d46ed_8b6ad1dd",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
         "patchSetId": 29
@@ -98,6 +188,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "Let\u0027s switch the order of |ctx| and |handle|. It\u0027s more intuitive the input are first and output are after the input.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3dee9f_2ee167b9",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7d46ed_8b6ad1dd",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "0d6242c0_979e0444",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed76ce11_6910418d",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "edd96e70_2e7a6798",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
         "patchSetId": 29
@@ -132,6 +258,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "|out| not used? If not, remove.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_936c5cb0",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd96e70_2e7a6798",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "6d4ade43_b5684a13",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd96e70_ce908359",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dde3259_2b193987",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
         "patchSetId": 29
@@ -166,6 +328,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "Use struct mtk_vcodec_ctx *.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3dee9f_4edeb300",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_base.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dde3259_2b193987",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "ed3dee9f_6edb6f0f",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d127ad9_c942b165",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d09c6af_08ba07a7",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
         "patchSetId": 29
@@ -200,6 +398,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "s/venc_set_type/venc_set_param_type/",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_17483632",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d09c6af_08ba07a7",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "ad72168f_37453219",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "I add mtk_venc_lock/mtk_venc_unlock in venc_if_init/venc_if_set_param/venc_if_encode/venc_if_deinit to guarantee its thread safe.",
+      "parentUuid": "4d127ad9_2975cdbd",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d0c02bf_a7856a15",
         "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
         "patchSetId": 29
@@ -240,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "8d6d52b6_b3715889",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "PC will help to coordinate all of the codec\u0027s LOG macro. I will change it once he finalized.",
+      "parentUuid": "0d0c02bf_a7856a15",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdd4aa39_6d9ab547",
         "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
         "patchSetId": 29
@@ -251,6 +503,24 @@
       "writtenOn": "2015-07-27T08:24:09Z",
       "side": 1,
       "message": "vp8_enc_free_work_buf doesn\u0027t fail. Remove the return value of vp8_enc_free_work_buf.",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5f06fb_38ba89b9",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-29T10:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd4aa39_6d9ab547",
       "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

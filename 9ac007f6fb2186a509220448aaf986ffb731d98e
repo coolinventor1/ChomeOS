@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3dee9f_ce60e302",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:30:03Z",
+      "side": 1,
+      "message": "Remove the comment",
+      "revId": "9ac007f6fb2186a509220448aaf986ffb731d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_f065800f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:30:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the commit just before?",
+      "revId": "9ac007f6fb2186a509220448aaf986ffb731d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_106be4e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-29T00:30:03Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9ac007f6fb2186a509220448aaf986ffb731d98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

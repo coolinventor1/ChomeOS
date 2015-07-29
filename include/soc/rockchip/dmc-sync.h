@@ -24,6 +24,9 @@
 #define DMC_PAUSE_CPU_TIME_NS	(30 * NSEC_PER_USEC)
 #define DMC_DEFAULT_TIMEOUT_NS	NSEC_PER_SEC
 
+/* CPU needs to be running this fast for us to do changes */
+#define DMC_MIN_CPU_KHZ		1008000
+
 enum dmc_enable_op {
 	DMC_ENABLE = 0,
 	DMC_DISABLE,

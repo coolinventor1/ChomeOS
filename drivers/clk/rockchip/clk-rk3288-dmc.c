@@ -15,6 +15,7 @@
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
 #include <linux/cpu.h>
+#include <linux/cpufreq.h>
 #include <linux/err.h>
 #include <linux/hrtimer.h>
 #include <linux/io.h>
@@ -1014,6 +1015,15 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	unsigned int this_cpu;
 	unsigned int cpu;
 	int ret = 0;
+
+	/*
+	 * If we're running too slow (probably because we're thermally
+	 * thottled) then we just won't be able to do the retraining
+	 * we need without glitching the screen.  Don't waste CPU
+	 * cycles trying to throttle anyway.
+	 */
+	if (cpufreq_quick_get_max(0) < DMC_MIN_CPU_KHZ)
+		return -EAGAIN;
 
 	dmc->training_retries = 0;
 	/* Make sure other CPUs aren't processing the previous IPI. */

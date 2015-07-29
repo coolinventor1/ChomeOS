@@ -756,3 +756,10 @@ config MMC_MTK
 	  If you have a machine with a integrated SD/MMC card reader, say Y or M here.
 	  This is needed if support for any SD/SDIO/MMC devices is required.
 	  If unsure, say N.
+
+config MMC_SDIO_MT8173
+	tristate "MediaTek MT8173 SDIO Interface support"
+	depends on HAS_DMA
+	help
+	  This selects support for the MT8173 SDIO
+	  Host Controller

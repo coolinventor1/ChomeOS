@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a59ac45_0b65e10f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-30T21:12:10Z",
+      "side": 1,
+      "message": "You need to have your sign-off as well. Applies everywhere.",
+      "revId": "3a2bd01140c1efdb7a206a76846957623d95a63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -308,6 +308,7 @@ static const struct drm_display_mode default_mode = {
 	.vtotal = 1800 + 4 + 4 + 4,
 
 	.vrefresh = 60,
+	.private_flags = DRM_PANEL_FLAG_PREFER_ONE_SHOT,
 };
 
 static int panel_jdi_get_modes(struct drm_panel *panel)

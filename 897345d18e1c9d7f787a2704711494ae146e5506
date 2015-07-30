@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a6260ef_b2df66d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-07-30T23:14:00Z",
+      "side": 1,
+      "message": "Can you change it to Signed-off-by instead of reported-by?",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea523422_ac4ca794",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-07-30T23:14:00Z",
+      "side": 1,
+      "message": "can you move this write to line 157? hold the value here in another variable.",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea295486_542ee4c6",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-07-30T23:14:00Z",
+      "side": 1,
+      "message": "can you take spin lock here and write FLUSH_HI here?",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

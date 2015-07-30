@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4ade43_668ab6a3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-30T11:27:56Z",
+      "side": 1,
+      "message": "cannot change it as it is an interfacing structure.\n\ni.e same structure used by PMU firmware and nouveau to communicate., so changing it will corrupt the communication.",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 8
+      },
+      "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_f9c1f377",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-30T11:27:56Z",
+      "side": 1,
+      "message": "cannot change it as it part of interfacing structs.\n\ni.e shared between nouveau and PMU firmware.",
+      "range": {
+        "startLine": 182,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 6
+      },
+      "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -515,6 +515,9 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	jdi->base.dev = &dsi->dev;
 	jdi->base.funcs = &panel_jdi_funcs;
 
+	/* set the panel-specific flags */
+	jdi->base.flags = DRM_PANEL_FLAG_PREFER_ONE_SHOT;
+
 	ret = drm_panel_add(&jdi->base);
 	if (ret < 0) {
 		DRM_ERROR("drm_panel_add failed: %d\n", ret);

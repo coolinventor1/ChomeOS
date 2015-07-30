@@ -308,7 +308,7 @@ static void tegra_smmu_enable(struct tegra_smmu *smmu, unsigned int swgroup,
 			      unsigned int asid)
 {
 	const struct tegra_smmu_swgroup *group;
-	unsigned int i;
+	unsigned int i, num;
 	u32 value;
 
 	for (i = 0; i < smmu->soc->num_clients; i++) {
@@ -326,7 +326,12 @@ static void tegra_smmu_enable(struct tegra_smmu *smmu, unsigned int swgroup,
 	if (group) {
 		value = smmu_readl(smmu, group->reg);
 		value &= ~SMMU_ASID_MASK;
-		value |= SMMU_ASID_VALUE(asid);
+		if (group->has_multiasids)
+			num = 4;
+		else
+			num = 1;
+		for (i = 0; i < num; i++)
+			value |= SMMU_ASID_VALUE(asid) << (i * 8);
 		value |= SMMU_ASID_ENABLE;
 		smmu_writel(smmu, value, group->reg);
 	}
@@ -684,6 +689,7 @@ static int tegra_smmu_swgroups_show(struct seq_file *s, void *data)
 		const struct tegra_smmu_swgroup *group = &smmu->soc->swgroups[i];
 		const char *status;
 		unsigned int asid;
+		int j, num;
 
 		value = smmu_readl(smmu, group->reg);
 
@@ -692,10 +698,16 @@ static int tegra_smmu_swgroups_show(struct seq_file *s, void *data)
 		else
 			status = "no";
 
-		asid = value & SMMU_ASID_MASK;
-
-		seq_printf(s, "%-9s  %-7s  %#04x\n", group->name, status,
-			   asid);
+		seq_printf(s, "%-9s  %-7s  ", group->name, status);
+		if (group->has_multiasids)
+			num = 4;
+		else
+			num = 1;
+		for (j = 0; j < num; j++) {
+			asid = (value >> (j * 8)) & SMMU_ASID_MASK;
+			seq_printf(s, "%#04x ", asid);
+		}
+		seq_printf(s, "\n");
 	}
 
 	return 0;

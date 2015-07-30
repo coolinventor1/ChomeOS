@@ -56,6 +56,7 @@ struct tegra_smmu_swgroup {
 	const char *name;
 	unsigned int swgroup;
 	unsigned int reg;
+	bool has_multiasids;
 };
 
 struct tegra_smmu_ops {

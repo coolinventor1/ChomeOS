@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed3dee9f_0ecd8bda",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2015-07-30T08:19:07Z",
+      "side": 1,
+      "message": "padctl_irq isn\u0027t used anywhere other than the probe function, maybe we can use a local variable instead.",
+      "revId": "8745b5f13f4ec924ea6c13b267982ec47c500df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

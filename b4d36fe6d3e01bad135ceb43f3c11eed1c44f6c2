@@ -16,6 +16,24 @@
       "revId": "b4d36fe6d3e01bad135ceb43f3c11eed1c44f6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea295486_d1a4263c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-07-30T22:13:47Z",
+      "side": 1,
+      "message": "In userspace HAL",
+      "parentUuid": "ca4d7087_280ae35c",
+      "revId": "b4d36fe6d3e01bad135ceb43f3c11eed1c44f6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

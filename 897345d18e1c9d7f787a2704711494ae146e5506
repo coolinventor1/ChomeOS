@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6a5f2428_f0e4b8cc",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-07-31T02:28:42Z",
+      "side": 1,
+      "message": "when flush type is all, write to flush_hi doesn\u0027t matter.  I am trying to minimize the spin lock duration by moving flush_hi below.",
+      "parentUuid": "ea295486_d4be541b",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea295486_542ee4c6",
         "filename": "drivers/iommu/tegra-smmu.c",
         "patchSetId": 2

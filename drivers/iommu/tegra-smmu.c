@@ -470,6 +470,7 @@ static u32 *as_get_pte(struct tegra_smmu_as *as, dma_addr_t iova,
 	struct page *page;
 	unsigned int i;
 
+	mutex_lock(&smmu->lock);
 	if (pd[pde] == 0) {
 		page = alloc_page(GFP_KERNEL | __GFP_DMA);
 		if (!page)
@@ -501,17 +502,20 @@ static u32 *as_get_pte(struct tegra_smmu_as *as, dma_addr_t iova,
 	if (pt[pte] == 0)
 		count[pde]++;
 
+	mutex_unlock(&smmu->lock);
 	return &pt[pte];
 }
 
 static void as_put_pte(struct tegra_smmu_as *as, dma_addr_t iova)
 {
+	struct tegra_smmu *smmu = as->smmu;
 	u32 pde = (iova >> SMMU_PDE_SHIFT) & 0x3ff;
 	u32 pte = (iova >> SMMU_PTE_SHIFT) & 0x3ff;
 	u32 *count = page_address(as->count);
 	u32 *pd = page_address(as->pd), *pt;
 	struct page *page;
 
+	mutex_lock(&smmu->lock);
 	page = pfn_to_page(pd[pde] & as->smmu->pfn_mask);
 	pt = page_address(page);
 
@@ -528,6 +532,7 @@ static void as_put_pte(struct tegra_smmu_as *as, dma_addr_t iova)
 
 		pt[pte] = 0;
 	}
+	mutex_unlock(&smmu->lock);
 }
 
 static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,

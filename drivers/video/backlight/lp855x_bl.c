@@ -259,6 +259,8 @@ static int lp855x_bl_update_status(struct backlight_device *bl)
 	struct lp855x *lp = bl_get_data(bl);
 	int brightness = bl->props.brightness;
 
+	lp855x_configure(lp);
+
 	if (bl->props.state & (BL_CORE_SUSPENDED | BL_CORE_FBBLANK))
 		brightness = 0;
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d6d52b6_f69adef5",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-07-31T06:14:51Z",
+      "side": 1,
+      "message": "how about s/notfound/has_sof0/ and s/hdr/has_dht/?",
+      "revId": "72333bed1d74cb51a5b97d6520852f3e43c8ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d6242c0_7af5d543",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-07-31T06:14:51Z",
+      "side": 1,
+      "message": "move DHT after SOF0",
+      "revId": "72333bed1d74cb51a5b97d6520852f3e43c8ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

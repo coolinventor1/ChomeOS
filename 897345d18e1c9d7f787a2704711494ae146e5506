@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea295486_34b8f830",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-31T01:32:52Z",
+      "side": 1,
+      "message": "Sure. Thanks! :)",
+      "parentUuid": "4a6260ef_b2df66d2",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea523422_ac4ca794",
         "filename": "drivers/iommu/tegra-smmu.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-30T23:14:00Z",
       "side": 1,
       "message": "can you move this write to line 157? hold the value here in another variable.",
+      "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea295486_d4be541b",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-07-31T01:32:52Z",
+      "side": 1,
+      "message": "Do you mean we should also set PTC_FLUSH_HI when the flush type is ALL?",
+      "parentUuid": "ea523422_ac4ca794",
       "revId": "897345d18e1c9d7f787a2704711494ae146e5506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

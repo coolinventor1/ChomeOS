@@ -564,7 +564,7 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 	u32 *pte;
 
 	pte = as_get_pte(as, iova, &page);
-	if (!pte)
+	if (*pte == 0)
 		return 0;
 
 	offset = offset_in_page(pte);

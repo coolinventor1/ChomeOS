@@ -172,6 +172,13 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 	/* T5 = 2ms */
 	usleep_range(2000, 4000);
 
+	regulator_disable(jdi->ddi_supply);
+
+	/* T6 = 10us */
+	usleep_range(100, 300);
+
+	regulator_disable(jdi->supply);
+
 	jdi->enabled = false;
 
 	return 0;
@@ -184,6 +191,24 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 
 	if (jdi->enabled)
 		return 0;
+
+	ret = regulator_enable(jdi->supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable supply: %d\n", ret);
+		return ret;
+	}
+
+	/* T1 = 2ms */
+	usleep_range(2000, 4000);
+
+	ret = regulator_enable(jdi->ddi_supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
+		return ret;
+	}
+
+	/* T2 = 1ms */
+	usleep_range(1000, 3000);
 
 	gpio_set_value(jdi->enable_gpio,
 		(jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
@@ -505,24 +530,6 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		return ret;
 	}
 
-	ret = regulator_enable(jdi->supply);
-	if (ret < 0) {
-		DRM_ERROR("failed to enable supply: %d\n", ret);
-		return ret;
-	}
-
-	/* T1 = 2ms */
-	usleep_range(2000, 4000);
-
-	ret = regulator_enable(jdi->ddi_supply);
-	if (ret < 0) {
-		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
-		return ret;
-	}
-
-	/* T2 = 1ms */
-	usleep_range(1000, 3000);
-
 	drm_panel_init(&jdi->base);
 	jdi->base.dev = &dsi->dev;
 	jdi->base.funcs = &panel_jdi_funcs;
@@ -572,13 +579,6 @@ static int panel_jdi_dsi_remove(struct mipi_dsi_device *dsi)
 		return 0;
 
 	panel_jdi_disable(&jdi->base);
-
-	regulator_disable(jdi->supply);
-
-	/* T6 = 2ms */
-	usleep_range(2000, 4000);
-
-	regulator_disable(jdi->ddi_supply);
 
 	/* Specified by JDI @ 50ms, subject to change */
 	msleep(50);

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d4ade43_61f8e03f",
+        "filename": "Documentation/devicetree/bindings/mailbox/nvidia,tegra210-bpmp-mbox.txt",
+        "patchSetId": 23
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-31T01:29:20Z",
+      "side": 1,
+      "message": "Ah. I changed the design by loading the bpmp fw in the bpmp mailman driver. Forgot to move this to the mailman section. Will fix. Thanks.",
+      "parentUuid": "4a6260ef_1254f2d0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "da8590453704b4a43bd078d7aa0faffee528243a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca4d7087_ab4c8d94",
         "filename": "Documentation/devicetree/bindings/mailbox/nvidia,tegra210-bpmp-mbox.txt",
         "patchSetId": 23

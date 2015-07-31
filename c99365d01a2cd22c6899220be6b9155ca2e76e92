@@ -877,6 +877,24 @@
     },
     {
       "key": {
+        "uuid": "0a3dc8ed_5f0fcb6b",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-07-31T09:55:24Z",
+      "side": 1,
+      "message": "Sorry, I think I explained wrongly.\nThe venc_bs_buf.bs_addr.size is used for bitstream buffer size.\nThe venc_done_result.bs_size is used for return the final bitstream size.\nAnd the venc_bs_buf.bs_size is just temp variable for driver working.",
+      "parentUuid": "2d5466e3_d0d31c49",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad72168f_943d24ef",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
         "patchSetId": 29

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a5ce834_b6ee3627",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-07-31T23:05:41Z",
+      "side": 1,
+      "message": "fixed naming",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "86145317acf0941b5a61089c8d11c1dc0b2ee213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

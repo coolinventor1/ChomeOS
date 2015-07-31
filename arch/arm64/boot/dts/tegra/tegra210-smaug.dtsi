@@ -844,8 +844,6 @@
 		compatible = "ti,lp8557";
 		reg = <0x2c>;
 
-		power-supply = <&pplcd_vdd>;
-
 		bl-name = "lp8557-backlight";
 		dev-ctrl = /bits/ 8 <0x01>;
 		init-brt = /bits/ 8 <0xFF>;

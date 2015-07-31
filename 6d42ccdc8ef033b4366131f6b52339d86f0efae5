@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad72168f_5dd72f6a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-31T04:52:26Z",
+      "side": 1,
+      "message": "I wonder if this would actually be simpler:\n\nbool static inline is_encoder(ctx) { return ctx-\u003evpu_dst_fmt-\u003e !\u003d RK_VPU_CODEC_NONE; }\n\nand for decoder use if (!is_encoder(ctx))...",
+      "revId": "6d42ccdc8ef033b4366131f6b52339d86f0efae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_25c1ce77",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-31T04:52:26Z",
+      "side": 1,
+      "message": "Please add documentation above.",
+      "revId": "6d42ccdc8ef033b4366131f6b52339d86f0efae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_740c26f4",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-31T04:52:26Z",
+      "side": 1,
+      "message": "s/while/after/",
+      "revId": "6d42ccdc8ef033b4366131f6b52339d86f0efae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d6242c0_1a485932",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-31T04:52:26Z",
+      "side": 1,
+      "message": "Could we unify this with l.602, etc.?",
+      "revId": "6d42ccdc8ef033b4366131f6b52339d86f0efae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

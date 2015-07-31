@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a5ce834_70db2665",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T08:38:03Z",
+      "side": 1,
+      "message": "What if the nvkm_gpuobj_new or nvkm_gpuobj_map fails? So please don\u0027t destroy stuffs outside of init_pmu_setup_hw1.",
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

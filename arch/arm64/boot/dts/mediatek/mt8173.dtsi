@@ -206,45 +206,40 @@
 			polling-delay = <1000>; /* milliseconds */
 
 			thermal-sensors = <&thermal 0>;
-			sustainable-power = <2000>;
+			sustainable-power = <1500>;
 
 			trips {
-				cpu_passive0: cpu_passive0 {
+				threshold: trip-point@0 {
 					temperature = <68000>; /* millicelsius */
 					hysteresis = <2000>; /* millicelsius */
 					type = "passive";
 				};
-				cpu_passive2: cpu_passive2 {
-					temperature = <80000>; /* millicelsius */
+				target: trip-point@1 {
+					temperature = <85000>; /* millicelsius */
 					hysteresis = <2000>; /* millicelsius */
 					type = "passive";
 				};
-				cpu_crit0 {
-					temperature = <100000>; /* millicelsius */
-					hysteresis = <2000>; /* millicelsius */
-					type = "critical";
-				};
-				cpu_crit2 {
-					temperature = <100000>; /* millicelsius */
+				cpu_crit: cpu_crit@0 {
+					temperature = <115000>; /* millicelsius */
 					hysteresis = <2000>; /* millicelsius */
 					type = "critical";
 				};
 			};
 
 			cooling-maps {
-				map0 {
-					trip = <&cpu_passive0>;
+				map@0 {
+					trip = <&target>;
 					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 					contribution = <1024>;
 				};
-				map2 {
-					trip = <&cpu_passive2>;
+				map@1 {
+					trip = <&target>;
 					cooling-device = <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 					contribution = <2048>;
 				};
 			};
 		};
-        };
+	};
 
 	timer {
 		compatible = "arm,armv8-timer";

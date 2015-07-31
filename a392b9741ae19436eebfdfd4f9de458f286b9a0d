@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a59ac45_ee585b85",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T01:16:12Z",
+      "side": 1,
+      "message": "In nvgpu, this arg is determined by different gm20b skus. So is this OK to use the same arg structure for all gm20b?",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a2e188f_51ddd48d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T01:16:12Z",
+      "side": 1,
+      "message": "Call \"nvkm_gpuobj_ref(NULL, \u0026priv-\u003etrace_buf.obj)\" before return.",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa33dcf3_12e74c5a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T01:16:12Z",
+      "side": 1,
+      "message": "Use \"\u003e\u003e 8\" instread of \"/0x100\".",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea523422_4c6ad30a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T01:16:12Z",
+      "side": 1,
+      "message": "Where will this \"pmu_state\" be used? In another patch set?",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca2490af_fca7f53d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-31T01:16:12Z",
+      "side": 1,
+      "message": "It will be better to check whether the trace_buf has been created/mapped before unmapping/destroying it.",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

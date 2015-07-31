@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed788e71_f94c9319",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-31T06:15:36Z",
+      "side": 1,
+      "message": "Args are not different for different sku\u0027s, infact in nvgpu it is used to know which version of args to use with a particular PMU firmware version.\n\nNOTE:\nThese args are interfacing structures used between PMU and nouveau, and it should be same on both sides.",
+      "parentUuid": "2a59ac45_ee585b85",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a2e188f_51ddd48d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-31T01:16:12Z",
       "side": 1,
       "message": "Call \"nvkm_gpuobj_ref(NULL, \u0026priv-\u003etrace_buf.obj)\" before return.",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_39028bc2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-31T06:15:36Z",
+      "side": 1,
+      "message": "Mark,\n\nohhh!!\n\nI thought gm20b_init_pmu_setup_hw1() is called inside init.\nI was wrong, i checked it and found it is called independently.\n\nHandled now...",
+      "parentUuid": "8a2e188f_51ddd48d",
       "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "caa9f05f_65e0260a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-31T06:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa33dcf3_12e74c5a",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea523422_4c6ad30a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "caa9f05f_45b2ca36",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-31T06:15:36Z",
+      "side": 1,
+      "message": "Yes, it will be used in next patches.\n\nWe should have ideally changed the state(member of gk20a_pmu_priv) before starting PMU.\n\nIf we are having a PMU state variable, we must update it whenever we change PMU\u0027s state.",
+      "parentUuid": "ea523422_4c6ad30a",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca2490af_fca7f53d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 7
@@ -81,6 +153,24 @@
       "writtenOn": "2015-07-31T01:16:12Z",
       "side": 1,
       "message": "It will be better to check whether the trace_buf has been created/mapped before unmapping/destroying it.",
+      "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_45dbaa64",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-07-31T06:15:36Z",
+      "side": 1,
+      "message": "i think this func() call checks before unmapping and destroying.\ni have verified this thing @ my end.",
+      "parentUuid": "ca2490af_fca7f53d",
       "revId": "a392b9741ae19436eebfdfd4f9de458f286b9a0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

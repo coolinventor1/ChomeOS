@@ -895,6 +895,24 @@
     },
     {
       "key": {
+        "uuid": "ed788e71_b904db89",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "I see. Then venc_bs_buf.bs_size should be removed. struct venc_bs_buf has only one member variable and venc_bs_buf can be removed. Maybe |bs_addr| can be renamed to venc_bs_buf.\n\nAdd an unsigned long* bs_size to vp8_enc_encode_frame and vp8_enc_compose_one_frame to to return the output bitstream size.",
+      "parentUuid": "0a3dc8ed_5f0fcb6b",
+      "revId": "c99365d01a2cd22c6899220be6b9155ca2e76e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad72168f_943d24ef",
         "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
         "patchSetId": 29

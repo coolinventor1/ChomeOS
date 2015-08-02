@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed788e71_56a474ff",
+        "filename": "drivers/media/platform/mediatek/include/venc_drv_if.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "As discussed, this should be the buffer size of bs_addr.",
+      "revId": "244cf4cbabc9a44c735bc33807b90370c94782a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5f06fb_9831d57a",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "s/bit stream/bitstream/",
+      "revId": "244cf4cbabc9a44c735bc33807b90370c94782a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4ade43_1ba94713",
+        "filename": "drivers/media/platform/mediatek/vp8_enc/venc_drv_vp8_if.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "As discussed, since |bs_buf| is input for vp8_enc_encode, let\u0027s not change its value. Add a unsigned int *bs_size to store the output of vp8_enc_encode_frame and vp8_enc_compose_one_frame.",
+      "revId": "244cf4cbabc9a44c735bc33807b90370c94782a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed788e71_d9f997f8",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "VDEC uses different ID range. Can we be consistent about the range? Please talk to H264 and VP8 decode authors and decide a consistent usage.\nAP_IPIMSG_DEC_INIT  \u003d 0xC000\nVPU_IPIMSG_DEC_INIT_ACK  \u003d 0xD000\nAP_IPIMSG_H264_DEC_INIT                 \u003d 0xA000,\nVPU_IPIMSG_H264_DEC_INIT_ACK            \u003d 0xB000",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_b9de9752",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "These values cannot conflict with what decoders use. Right? If yes, move AP_IPIMSG_VENC_BASE and VPU_IPIMSG_VENC_BASE to a file that is shared with VDEC. For example, VDEC also needs AP_IPIMSG_VDEC_BASE and VPU_IPIMSG_VDEC_BASE. Maybe include/mtk_vpu_ipi.h?",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_c5979a54",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Document IPI stands for inter-processor interrupt.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_a8e9e378",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "not used? Remove.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_743d0645",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Just use venc_set_param_type and remove entire enum venc_ipi_msg_param_id. Document venc_ipi_msg_param_id and say the value is also passed to vpu and must be consistent with the vpu firmware.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3dee9f_715992d5",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Same above. s/venc_ipi_msg_param_id/venc_set_param_type/",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_d9d35349",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "What\u0027s this for? It seems it\u0027s always 0. If not used, remove.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_b4ddae91",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "not used? Remove. Please remove all unused fields.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_e8e3db92",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Change all unsigned int to uint32_t and unsigned long to uint64_t. So this file and VPU firmware source can use the same struct in 32-bit or 64-bit architecture. If this is a problem, please also make sure other structs in this file.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4ade43_8c789be7",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Please document the actual type. It\u0027s struct venc_vp8_handle *. Right? Same for other drv_id in this file.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_94d8aaa2",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Document the actual type. It\u0027s struct venc_vp8_vpu_drv *. Right?",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d4ade43_ac639f35",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Please use the same naming like h264 decoder. s/drv_id/inst_id/. Same for other drv_id in this file. https://chromium-review.googlesource.com/#/c/269878/38/drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_d4e23248",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "The size of this struct may be aligned to 64-bits and there will be padding at the end. Should the message size be the same between AP and VPU? If yes, I think you want to add a 32-bit |reserved| variable at the end of venc_vpu_ipi_msg_init.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_b6b77022",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-02T06:45:16Z",
+      "side": 1,
+      "message": "Not used? Remove. Please remove all unused types in this file like venc_vpu_ipi_msg_deinit, venc_vpu_ipi_msg_enc and venc_vpu_ipi_msg_set_param.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

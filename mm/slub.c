@@ -4025,6 +4025,12 @@ void __init kmem_cache_init_late(void)
  */
 static int slab_unmergeable(struct kmem_cache *s)
 {
+#ifdef CONFIG_KASAN
+	/* Temporarily disable slab merging under KASan. This restriction may
+	 * be relaxed later.
+	 */
+	return 1;
+#endif
 	if (slub_nomerge || (s->flags & SLUB_NEVER_MERGE))
 		return 1;
 

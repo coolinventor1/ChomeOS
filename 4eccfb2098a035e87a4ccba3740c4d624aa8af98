@@ -93,6 +93,30 @@
       "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_3997e71c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-03T12:30:30Z",
+      "side": 1,
+      "message": "Acc. to me it should neither be there in fini nor in dtor ().\n\nAs trace_buf is allocated and mapped in a separate call, which is neither part of ctor or dtor.",
+      "parentUuid": "8d6d52b6_79ba3fa8",
+      "range": {
+        "startLine": 1887,
+        "startChar": 43,
+        "endLine": 1887,
+        "endChar": 45
+      },
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

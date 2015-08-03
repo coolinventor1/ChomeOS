@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4acfc072_6476a481",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-03T23:20:14Z",
+      "side": 1,
+      "message": "nit: extra blank lines",
+      "revId": "24a06f2287656b4a2dbfe4dda66dbd45a9286b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa14bc88_07f0785a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-03T23:20:14Z",
+      "side": 1,
+      "message": "we need to add a tegra_mc_flush_put() in the remove path (and in the error paths in this function).",
+      "revId": "24a06f2287656b4a2dbfe4dda66dbd45a9286b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,47 @@
       "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_9700ac3f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-03T11:09:44Z",
+      "side": 1,
+      "message": "Looking at the original code above, it doesn\u0027t handle clean-up here. Isn\u0027t this actually handled by gm20b_pmu_dtor() which would be called after this function fails?",
+      "parentUuid": "ed788e71_391c4bf7",
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_79ba3fa8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-03T11:09:44Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this rather be in gm20b_pmu_dtor()?",
+      "range": {
+        "startLine": 1887,
+        "startChar": 43,
+        "endLine": 1887,
+        "endChar": 45
+      },
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a0ff877_43754641",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-03T22:57:29Z",
+      "side": 1,
+      "message": "We\u0027re missing crypto/mcryptd.c, so I guess technically that would be a BACKPORT.\n\nIn general, should most commits be prefixed with either:\n\nCHROMIUM (for changes that aren\u0027t applicable to an upstream);\nUPSTREAM (for changes that are identical to an upstream);\nBACKPORT (for changes that are \"inspired by\" an upstream, but needed some modifications); or\nother special cases (e.g., \"Revert ...\")\n?\n\nOr at least, would that rule of thumb apply to those projects which have a clear, semi-active upstream?",
+      "parentUuid": "ca157084_e5527662",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "a55202bf86bb141d9b4ed2c18ed09ce878a0cad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad60c0d_c0d2fecb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

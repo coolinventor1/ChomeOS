@@ -10,6 +10,7 @@
 #include <linux/debugfs.h>
 #include <linux/host1x.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
@@ -54,6 +55,9 @@ struct tegra_dsi {
 	struct host1x_client client;
 	struct tegra_output output;
 	struct device *dev;
+
+	bool dc_active;
+	struct mutex dcs_lock;
 
 	void __iomem *regs;
 
@@ -702,6 +706,7 @@ static void tegra_dsi_disable(struct tegra_dsi *dsi)
 	int i;
 	u32 value;
 
+	mutex_lock(&dsi->dcs_lock);
 	if (dsi->slave) {
 		tegra_dsi_ganged_disable(dsi->slave);
 		tegra_dsi_ganged_disable(dsi);
@@ -715,9 +720,11 @@ static void tegra_dsi_disable(struct tegra_dsi *dsi)
 	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
 	value &= ~DSI_POWER_CONTROL_ENABLE;
 	tegra_dsi_writel(dsi, value, DSI_POWER_CONTROL);
+	dsi->dc_active = false;
 
 	if (dsi->slave)
 		tegra_dsi_disable(dsi->slave);
+	mutex_unlock(&dsi->dcs_lock);
 
 	usleep_range(5000, 10000);
 }
@@ -914,6 +921,8 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	if (output->panel)
 		drm_panel_prepare(output->panel);
 
+	mutex_lock(&dsi->dcs_lock);
+
 	tegra_dsi_configure(dsi, dc->pipe, mode);
 
 	/* enable display controller */
@@ -922,9 +931,14 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
 
 	tegra_dc_commit(dc);
+	dsi->dc_active = true;
+	if (dsi->slave)
+		dsi->slave->dc_active = true;
 
 	/* enable DSI controller */
 	tegra_dsi_enable(dsi);
+
+	mutex_unlock(&dsi->dcs_lock);
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
@@ -1258,6 +1272,12 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 	ssize_t err;
 	u32 value;
 
+	mutex_lock(&dsi->dcs_lock);
+	if (dsi->dc_active) {
+		DRM_ERROR("Can't send dcs commands while dc is active\n");
+		return -EIO;
+	}
+
 	err = mipi_dsi_create_packet(&packet, msg);
 	if (err < 0)
 		return err;
@@ -1372,6 +1392,8 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 		 */
 		count = 4 + packet.payload_length;
 	}
+
+	mutex_unlock(&dsi->dcs_lock);
 
 	return count;
 }
@@ -1489,6 +1511,8 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 	dsi->output.dev = dsi->dev = &pdev->dev;
 	dsi->video_fifo_depth = 1920;
 	dsi->host_fifo_depth = 64;
+	dsi->dc_active = false;
+	mutex_init(&dsi->dcs_lock);
 
 	err = tegra_dsi_ganged_probe(dsi);
 	if (err < 0)

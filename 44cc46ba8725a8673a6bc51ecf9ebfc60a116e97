@@ -422,6 +422,24 @@
       "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed3dee9f_f18bc26e",
+        "filename": "include/uapi/drm/tegra_drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-08-03T13:18:46Z",
+      "side": 1,
+      "message": "Yes, the function tegra_emc_bw_to_freq_req() in include/soc/tegra/tegra_emc.h does calculate the frequency from given badnwidth.",
+      "parentUuid": "ed024e8c_0672fad5",
+      "revId": "44cc46ba8725a8673a6bc51ecf9ebfc60a116e97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

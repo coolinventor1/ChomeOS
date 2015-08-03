@@ -155,6 +155,7 @@ static void __drm_helper_disable_unused_functions(struct drm_device *dev)
 		if (!drm_helper_encoder_in_use(encoder)) {
 			drm_encoder_disable(encoder);
 			/* disconnector encoder from any connector */
+			pr_info("DOUG: crtc is going to be NULL\n");
 			encoder->crtc = NULL;
 		}
 	}
@@ -604,7 +605,10 @@ int drm_crtc_helper_set_config(struct drm_mode_set *set)
 		if (new_crtc != connector->encoder->crtc) {
 			DRM_DEBUG_KMS("crtc changed, full mode switch\n");
 			mode_changed = true;
+			pr_info("DOUG: sleeping before CRTC\n");
+			msleep(5000);
 			connector->encoder->crtc = new_crtc;
+			pr_info("DOUG: CRTC is now set\n");
 		}
 		if (new_crtc) {
 			DRM_DEBUG_KMS("[CONNECTOR:%d:%s] to [CRTC:%d]\n",

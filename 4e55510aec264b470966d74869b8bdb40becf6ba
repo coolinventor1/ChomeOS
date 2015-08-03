@@ -22,6 +22,30 @@
       "revId": "4e55510aec264b470966d74869b8bdb40becf6ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a536c56_3b2303b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-03T15:15:13Z",
+      "side": 1,
+      "message": "I\u0027ll put that in the comment.  It still should be a valid hack though because we won\u0027t ever have an internal display that big on this platform.",
+      "parentUuid": "2a08cc62_50006c73",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "4e55510aec264b470966d74869b8bdb40becf6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

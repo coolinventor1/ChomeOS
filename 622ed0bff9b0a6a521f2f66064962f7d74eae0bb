@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d4d1a59_17f59cbf",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-camera.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-03T12:20:46Z",
+      "side": 1,
+      "message": "+/- nit: Blank space above this line would be nice.",
+      "revId": "622ed0bff9b0a6a521f2f66064962f7d74eae0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

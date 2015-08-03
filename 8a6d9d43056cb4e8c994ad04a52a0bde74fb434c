@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad60c0d_00b946b0",
+        "filename": "drivers/net/wireless/bcmdhd/dhd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-03T21:59:46Z",
+      "side": 1,
+      "message": "Why are we leaving pointer if we are removing support?",
+      "revId": "8a6d9d43056cb4e8c994ad04a52a0bde74fb434c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -388,6 +388,11 @@ static void csr_load_work_fn(struct work_struct *work)
 
 	dev_priv = container_of(work, typeof(*dev_priv), csr.work);
 
+	/* Wait until root filesystem is loaded in case the firmware
+	 * is not built-in but in /lib/firmware */
+	while (system_state != SYSTEM_RUNNING)
+		msleep(500);
+
 	ret = request_firmware(&fw, dev_priv->csr.fw_path,
 			       &dev_priv->dev->pdev->dev);
 	if (!fw)

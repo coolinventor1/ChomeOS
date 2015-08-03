@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a536c56_7b873b1e",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-03T14:46:53Z",
+      "side": 1,
+      "message": "Can we just call sysedp_set_state() once e.g. before changing speaker power state?\n\nsysedp_set_state(machine-\u003esysedpc, !!SND_SOC_DAPM_EVENT_ON(event));\n\n\n\nOr does strict order is important?",
+      "revId": "19def151eda5ebba0dd6c3d2226eaa5983dd75a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

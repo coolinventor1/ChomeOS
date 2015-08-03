@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6d4ade43_d9b98469",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-03T12:26:17Z",
+      "side": 1,
+      "message": "No, it will not be called.\nDTOR() will be called, if ctor() fails. and this function is not part of CTOR function().",
+      "parentUuid": "4d4d1a59_9700ac3f",
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d6d52b6_79ba3fa8",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 8

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d57a2ea_d5b86c35",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-08-03T13:18:46Z",
+      "side": 1,
+      "message": "The ops structure in host1x.h has introduced the new get[set]_clk_rate functions and it does compile.",
+      "parentUuid": "0df322eb_6f807102",
+      "revId": "b34f8f2d57fc34781f4f0729a1f9816b71654c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d0f3eb2_aad2cffc",
         "filename": "drivers/gpu/drm/tegra/drm.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-27T05:05:45Z",
       "side": 1,
       "message": "Cast should not be needed.",
+      "revId": "b34f8f2d57fc34781f4f0729a1f9816b71654c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_85df62d2",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-08-03T13:18:46Z",
+      "side": 1,
+      "message": "Used explicit cast to avoid the warning.",
+      "parentUuid": "6d0f3eb2_aad2cffc",
       "revId": "b34f8f2d57fc34781f4f0729a1f9816b71654c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

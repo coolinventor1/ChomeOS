@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad9483e_a2d500b7",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-03T23:40:24Z",
+      "side": 1,
+      "message": "what is the motivation for making those non-static? It\u0027s not explained in the message.",
+      "revId": "3a1bda3c66edb6181bfc0c265edc94c927b9d7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

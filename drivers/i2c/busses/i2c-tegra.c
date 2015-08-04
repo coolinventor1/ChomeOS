@@ -983,6 +983,11 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 	}
 
 	if (i2c_dev->hw->is_vi) {
+		static int defer = 0;
+
+		if (defer++ < 2)
+			return -EPROBE_DEFER;
+
 		i2c_dev->slow_clk = devm_clk_get(&pdev->dev, "slow-clk");
 		if (IS_ERR(i2c_dev->slow_clk)) {
 			dev_err(&pdev->dev, "missing slow clock");

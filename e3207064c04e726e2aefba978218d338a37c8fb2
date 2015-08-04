@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a0ff877_ac36a7eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-04T23:24:05Z",
+      "side": 1,
+      "message": "Please remove internal references (Bug, Reviewed-on) -- comment applies to all cherry-picks.",
+      "revId": "e3207064c04e726e2aefba978218d338a37c8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

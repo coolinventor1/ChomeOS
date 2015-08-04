@@ -986,10 +986,7 @@ fail_free_append_data:
 	pvr_sync_free_append_fences_data(psFDFenceData);
 #endif
 #if defined(SUPPORT_BUFFER_SYNC)
-	if (psAppendData)
-	{
-		pvr_buffer_sync_append_abort(psAppendData);
-	}
+	pvr_buffer_sync_append_abort(psAppendData);
 fail_sync_append:
 #endif
 fail_populate_sync_addr_list:

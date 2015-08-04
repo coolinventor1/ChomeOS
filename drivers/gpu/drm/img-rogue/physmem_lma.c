@@ -346,15 +346,22 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 	RA_BASE_T uiCardAddr;
 	RA_LENGTH_T uiActualSize;
 	IMG_UINT32 i,ui32Index=0;
-	IMG_UINT32 uiAllocSize = psPageArrayData->uiAllocSize;
-	IMG_UINT32 uiLog2AllocSize = psPageArrayData->uiLog2AllocSize;
-	PVRSRV_DEVICE_NODE *psDevNode = psPageArrayData->psDevNode;
-	IMG_BOOL bPoisonOnAlloc =  psPageArrayData->bPoisonOnAlloc;
-	IMG_BOOL bZeroOnAlloc =  psPageArrayData->bZeroOnAlloc;
-	RA_ARENA *pArena=psDevNode->psLocalDevMemArena;
+	IMG_UINT32 uiAllocSize;
+	IMG_UINT32 uiLog2AllocSize;
+	PVRSRV_DEVICE_NODE *psDevNode;
+	IMG_BOOL bPoisonOnAlloc;
+	IMG_BOOL bZeroOnAlloc;
+	RA_ARENA *pArena;
 
 	PVR_ASSERT(NULL != psPageArrayData);
     PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
+
+    uiAllocSize = psPageArrayData->uiAllocSize;
+    uiLog2AllocSize = psPageArrayData->uiLog2AllocSize;
+    psDevNode = psPageArrayData->psDevNode;
+    bPoisonOnAlloc = psPageArrayData->bPoisonOnAlloc;
+    bZeroOnAlloc = psPageArrayData->bZeroOnAlloc;
+    pArena = psDevNode->psLocalDevMemArena;
 
     if(psPageArrayData->uiTotalNumPages < (psPageArrayData->iNumPagesAllocated + psPageArrayData->uiPagesToAlloc))
     {
@@ -1041,21 +1048,27 @@ PMRChangeSparseMemLocalMem(PMR_IMPL_PRIVDATA pPriv,
 
 	{
 		/* Validate the free page indices */
-		if(ui32FreePageCount && (NULL != pai32FreeIndices))
+		if(ui32FreePageCount)
 		{
-			for(ui32Loop=0; ui32Loop<ui32FreePageCount; ui32Loop++)
+			if(NULL != pai32FreeIndices)
 			{
-				uiFreepgidx = pai32FreeIndices[ui32Loop];
-				if((uiFreepgidx > psPMRPageArrayData->uiTotalNumPages))
+				for(ui32Loop=0; ui32Loop<ui32FreePageCount; ui32Loop++)
 				{
-					eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
-					goto SparseMemChangeFailed;
+					uiFreepgidx = pai32FreeIndices[ui32Loop];
+					if((uiFreepgidx > psPMRPageArrayData->uiTotalNumPages))
+					{
+						eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
+						goto SparseMemChangeFailed;
+					}
+					if(INVALID_PAGE == psPageArray[uiFreepgidx].uiAddr)
+					{
+						eError = PVRSRV_ERROR_INVALID_PARAMS;
+						goto SparseMemChangeFailed;
+					}
 				}
-				if(INVALID_PAGE == psPageArray[uiFreepgidx].uiAddr)
-				{
-					eError = PVRSRV_ERROR_INVALID_PARAMS;
-					goto SparseMemChangeFailed;
-				}
+			}else{
+				eError = PVRSRV_ERROR_INVALID_PARAMS;
+				return eError;
 			}
 		}
 

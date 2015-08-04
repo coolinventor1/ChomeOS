@@ -344,6 +344,10 @@ PVRSRV_ERROR OSBridgeCopyToUser (void *pvProcess,
 						size_t ui32Bytes);
 #endif
 
+/* Fairly arbitrary sizes - hopefully enough for all bridge calls */
+#define PVRSRV_MAX_BRIDGE_IN_SIZE      0x2000
+#define PVRSRV_MAX_BRIDGE_OUT_SIZE     0x1000
+
 PVRSRV_ERROR OSGetGlobalBridgeBuffers (void **ppvBridgeInBuffer,
 							IMG_UINT32 *pui32BridgeInBufferSize,
 							void **ppvBridgeOutBuffer,

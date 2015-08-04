@@ -245,13 +245,6 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	struct device		*psDev = &psLDMDev->dev;
 	unsigned long		freq;
 
-	eError = RGXRegisterGpuUtilStats(&psDVFSDevice->hGpuUtilUserDVFS);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to register to the GPU utilisation stats"));
-		return eError;
-	}
-
 	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
 	{
 		PVRSRV_DEVICE_NODE* psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[i];
@@ -271,6 +264,13 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to find RGX device"));
 		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
+	eError = RGXRegisterGpuUtilStats(&psDVFSDevice->hGpuUtilUserDVFS);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register to the GPU utilisation stats"));
+		return eError;
 	}
 
 	eError = InitializeOPPTable(psDev);
@@ -381,7 +381,6 @@ PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	RGXUnregisterGpuUtilStats(psDVFSDevice->hGpuUtilUserDVFS);
 
-	OSLockDestroy(psDVFSDevice->hDVFSLock);
 	gpsDeviceNode = NULL;
 
 	DeinitGovernor();
@@ -395,17 +394,6 @@ PVRSRV_ERROR SuspendDVFS(void)
 
 	psDVFSDevice->bEnabled = IMG_FALSE;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-{
-	IMG_UINT32		ui32Error = devfreq_suspend_device(psDVFSDevice->psDevFreq);
-	if (ui32Error)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to suspend devfreq"));
-		return PVRSRV_ERROR_INVALID_PARAMS;
-	}
-}
-#endif
-
 	return PVRSRV_OK;
 }
 
@@ -415,16 +403,6 @@ PVRSRV_ERROR ResumeDVFS(void)
 
 	psDVFSDevice->bEnabled = IMG_TRUE;
 
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-{
-	IMG_UINT32	ui32Error = devfreq_resume_device(psDVFSDevice->psDevFreq);
-	if (ui32Error)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to resume devfreq"));
-		return PVRSRV_ERROR_INVALID_PARAMS;
-	}
-}
-#endif
 	return PVRSRV_OK;
 }
 

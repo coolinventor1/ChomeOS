@@ -117,6 +117,7 @@ CacheOpQueue_exit:
  * Server bridge dispatch related glue 
  */
 
+static IMG_BOOL bUseLock = IMG_TRUE;
 
 PVRSRV_ERROR InitCACHEGENERICBridge(void);
 PVRSRV_ERROR DeinitCACHEGENERICBridge(void);
@@ -128,8 +129,7 @@ PVRSRV_ERROR InitCACHEGENERICBridge(void)
 {
 
 	SetDispatchTableEntry(PVRSRV_BRIDGE_CACHEGENERIC, PVRSRV_BRIDGE_CACHEGENERIC_CACHEOPQUEUE, PVRSRVBridgeCacheOpQueue,
-					NULL, NULL,
-					0, 0);
+					NULL, bUseLock);
 
 
 	return PVRSRV_OK;

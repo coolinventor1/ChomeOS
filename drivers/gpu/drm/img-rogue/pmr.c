@@ -892,7 +892,6 @@ PMRExportPMR(PMR *psPMR,
 PVRSRV_ERROR
 PMRUnexportPMR(PMR_EXPORT *psPMRExport)
 {
-    /* FIXME: probably shouldn't be assertions? */
     PVR_ASSERT(psPMRExport != NULL);
     PVR_ASSERT(psPMRExport->psPMR != NULL);
     PVR_ASSERT(psPMRExport->psPMR->uiRefCount > 0);
@@ -914,7 +913,6 @@ PMRImportPMR(PMR_EXPORT *psPMRExport,
 {
     PMR *psPMR;
 
-    /* FIXME: probably shouldn't be assertions? */
     PVR_ASSERT(psPMRExport != NULL);
     PVR_ASSERT(psPMRExport->psPMR != NULL);
     PVR_ASSERT(psPMRExport->psPMR->uiRefCount > 0);
@@ -1556,7 +1554,6 @@ PMR_WriteBytes(PMR *psPMR,
     IMG_DEVMEM_OFFSET_T uiPhysicalOffset;
     size_t uiBytesCopied = 0;
 
-	/* FIXME: When we honour CPU mapping flags remove the #if 0*/
 	#if 0
 	/* Check that writes are allowed */
     uiFlags = PMR_Flags(psPMR);
@@ -2309,10 +2306,6 @@ PMRPDumpSaveToFile(const PMR *psPMR,
 }
 #endif	/* PDUMP */
 
-/*
-   FIXME: Find a better way to do this
- */
-
 void *PMRGetPrivateDataHack(const PMR *psPMR,
                                 const PMR_IMPL_FUNCTAB *psFuncTab)
 {
@@ -2356,7 +2349,6 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
     IMG_UINT32 *pui32DataPtr = NULL;
     IMG_BOOL *pbPageIsValid;
 #endif
-    /* FIXME: should this be configurable? */
     uiWordSize = 4;
 
     /* check we're being asked to write the same number of 4-byte units as there are pages */
@@ -2601,7 +2593,7 @@ e3:
 }
 
 
-PVRSRV_ERROR /* FIXME: should be void */
+PVRSRV_ERROR
 PMRUnwritePMPageList(PMR_PAGELIST *psPageList)
 {
     PVRSRV_ERROR eError2;
@@ -2944,12 +2936,6 @@ PMRDeInit()
 	OSLockDestroy(gGlobalLookupPMRLock);
 
     _gsSingletonPMRContext.bModuleInitialised = IMG_FALSE;
-
-    /*
-      FIXME:
-
-      should deinitialise the mutex here
-    */
 
     return PVRSRV_OK;
 }

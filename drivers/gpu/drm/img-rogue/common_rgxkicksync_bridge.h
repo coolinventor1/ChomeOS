@@ -53,7 +53,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif_shared.h"
 
 
-
 #define PVRSRV_BRIDGE_RGXKICKSYNC_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXKICKSYNC_RGXCREATEKICKSYNCCONTEXT			PVRSRV_BRIDGE_RGXKICKSYNC_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXKICKSYNC_RGXDESTROYKICKSYNCCONTEXT			PVRSRV_BRIDGE_RGXKICKSYNC_CMD_FIRST+1
@@ -71,14 +70,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATEKICKSYNCCONTEXT_TAG
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATEKICKSYNCCONTEXT;
 
-
 /* Bridge out structure for RGXCreateKickSyncContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEKICKSYNCCONTEXT_TAG
 {
 	IMG_HANDLE hKickSyncContext;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATEKICKSYNCCONTEXT;
-
 
 
 /*******************************************
@@ -91,13 +88,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYKICKSYNCCONTEXT_TAG
 	IMG_HANDLE hKickSyncContext;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYKICKSYNCCONTEXT;
 
-
 /* Bridge out structure for RGXDestroyKickSyncContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYKICKSYNCCONTEXT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYKICKSYNCCONTEXT;
-
 
 
 /*******************************************
@@ -126,14 +121,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNC_TAG
 	IMG_UINT32 ui32InternalJobReference;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKSYNC;
 
-
 /* Bridge out structure for RGXKickSync */
 typedef struct PVRSRV_BRIDGE_OUT_RGXKICKSYNC_TAG
 {
 	IMG_INT32 i32UpdateFenceFD;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXKICKSYNC;
-
 
 
 #endif /* COMMON_RGXKICKSYNC_BRIDGE_H */

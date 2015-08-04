@@ -128,15 +128,15 @@ typedef struct _MMU_DEVICEATTRIBS_
 	const struct _MMU_DEVVADDR_CONFIG_ *psTopLevelDevVAddrConfig;
 
 	/*! Callback for creating protection bits for the page catalogue entry with 8 byte entry */
-	IMG_UINT64 (*pfnDerivePCEProt8)(IMG_UINT32, IMG_UINT8);
+	IMG_UINT64 (*pfnDerivePCEProt8)(IMG_UINT32, IMG_UINT32);
 	/*! Callback for creating protection bits for the page catalogue entry with 4 byte entry */
 	IMG_UINT32 (*pfnDerivePCEProt4)(IMG_UINT32);
 	/*! Callback for creating protection bits for the page directory entry with 8 byte entry */
-	IMG_UINT64 (*pfnDerivePDEProt8)(IMG_UINT32, IMG_UINT8);
+	IMG_UINT64 (*pfnDerivePDEProt8)(IMG_UINT32, IMG_UINT32);
 	/*! Callback for creating protection bits for the page directory entry with 4 byte entry */
 	IMG_UINT32 (*pfnDerivePDEProt4)(IMG_UINT32);
 	/*! Callback for creating protection bits for the page table entry with 8 byte entry */
-	IMG_UINT64 (*pfnDerivePTEProt8)(IMG_UINT32, IMG_UINT8);
+	IMG_UINT64 (*pfnDerivePTEProt8)(IMG_UINT32, IMG_UINT32);
 	/*! Callback for creating protection bits for the page table entry with 4 byte entry */
 	IMG_UINT32 (*pfnDerivePTEProt4)(IMG_UINT32);
 
@@ -200,34 +200,24 @@ typedef struct _MMU_DEVVADDR_CONFIG_
 	where v is the variable page table modifier and is optional
 */
 /*!
-	Generic MMU page * entry description. This is used to describe PC, PD and PT
+	Generic MMU entry description. This is used to describe PC, PD and PT entries.
 */
 typedef struct _MMU_PxE_CONFIG_
 {
-	/*! Size of an entry in bytes */
-	IMG_UINT8	uiBytesPerEntry;
+	IMG_UINT8	uiBytesPerEntry;  /*! Size of an entry in bytes */
 
-	/*! Physical address mask */
-	IMG_UINT64	 uiAddrMask;
-	/*! Physical address shift */
-	IMG_UINT8	 uiAddrShift;
-	/*! Log 2 alignment */
-	IMG_UINT8	 uiLog2Align;
+	IMG_UINT64	 uiAddrMask;      /*! Physical address mask */
+	IMG_UINT8	 uiAddrShift;     /*! Physical address shift */
+	IMG_UINT8	 uiAddrLog2Align; /*! Physical address Log 2 alignment */
 
-	/*! Variable control mask */
-	IMG_UINT64	 uiVarCtrlMask;
-	/*! Variable control shift */
-	IMG_UINT8	 uiVarCtrlShift;
+	IMG_UINT64	 uiVarCtrlMask;	  /*! Variable control mask */
+	IMG_UINT8	 uiVarCtrlShift;  /*! Variable control shift */
 
-	/*! Protection flags mask */
-	IMG_UINT64	 uiProtMask;
-	/*! Protection flags shift */
-	IMG_UINT8	 uiProtShift;
+	IMG_UINT64	 uiProtMask;      /*! Protection flags mask */
+	IMG_UINT8	 uiProtShift;     /*! Protection flags shift */
 
-	/*! Entry valid bit mask */
-	IMG_UINT64   uiValidEnMask;
-	/*! Entry valid bit shift */
-	IMG_UINT8    uiValidEnShift;
+	IMG_UINT64   uiValidEnMask;   /*! Entry valid bit mask */
+	IMG_UINT8    uiValidEnShift;  /*! Entry valid bit shift */
 } MMU_PxE_CONFIG;
 
 /* MMU Protection flags */
@@ -352,7 +342,7 @@ extern void
 MMU_Free (MMU_CONTEXT *psMMUContext,
           IMG_DEV_VIRTADDR sDevVAddr,
           IMG_DEVMEM_SIZE_T uiSize,
-          IMG_UINT8 uiLog2PageSize);
+          IMG_UINT32 uiLog2DataPageSize);
 
 
 /*************************************************************************/ /*!

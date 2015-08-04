@@ -820,14 +820,14 @@ DevmemIntReserveRange(DEVMEMINT_HEAP *psDevmemHeap,
 PVRSRV_ERROR
 DevmemIntUnreserveRange(DEVMEMINT_RESERVATION *psReservation)
 {
-	IMG_DEV_VIRTADDR sBase    = psReservation->sBase;
-	IMG_UINT32 uiLength       = psReservation->uiLength;
-	IMG_UINT32 uiLog2PageSize = psReservation->psDevmemHeap->uiLog2PageSize;
+	IMG_DEV_VIRTADDR sBase        = psReservation->sBase;
+	IMG_UINT32 uiLength           = psReservation->uiLength;
+	IMG_UINT32 uiLog2DataPageSize = psReservation->psDevmemHeap->uiLog2PageSize;
 
     MMU_Free (psReservation->psDevmemHeap->psDevmemCtx->psMMUContext,
               sBase,
               uiLength,
-              uiLog2PageSize);
+              uiLog2DataPageSize);
 
 	_DevmemIntHeapRelease(psReservation->psDevmemHeap);
 	OSFreeMem(psReservation);

@@ -112,10 +112,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define OSFUNC_USE_PHYS_CONTIG_PAGES_MAP_POOL 1
 #endif
 
-/* Fairly arbitrary sizes - hopefully enough for all bridge calls */
-#define PVRSRV_MAX_BRIDGE_IN_SIZE	0x2000
-#define PVRSRV_MAX_BRIDGE_OUT_SIZE	0x1000
-
 static void *g_pvBridgeBuffers = NULL;
 
 struct task_struct *OSGetBridgeLockOwner(void);
@@ -1499,7 +1495,7 @@ IMG_UINT8 OSReadHWReg8(void *pvLinRegBaseAddr,
 #if !defined(NO_HARDWARE)
 	return (IMG_UINT8) readb((IMG_PBYTE)pvLinRegBaseAddr+ui32Offset);
 #else
-	return 0x4e;	/* FIXME: OSReadHWReg should not exist in no hardware builds */
+	return 0x4e;
 #endif
 }
 
@@ -1512,7 +1508,7 @@ IMG_UINT16 OSReadHWReg16(void *pvLinRegBaseAddr,
 #if !defined(NO_HARDWARE)
 	return (IMG_UINT16) readw((IMG_PBYTE)pvLinRegBaseAddr+ui32Offset);
 #else
-	return 0x3a4e;	/* FIXME: OSReadHWReg should not exist in no hardware builds */
+	return 0x3a4e;
 #endif
 }
 
@@ -1525,7 +1521,7 @@ IMG_UINT32 OSReadHWReg32(void *pvLinRegBaseAddr,
 #if !defined(NO_HARDWARE)
 	return (IMG_UINT32) readl((IMG_PBYTE)pvLinRegBaseAddr+ui32Offset);
 #else
-	return 0x30f73a4e;	/* FIXME: OSReadHWReg should not exist in no hardware builds */
+	return 0x30f73a4e;
 #endif
 }
 
@@ -1555,8 +1551,6 @@ IMG_DEVMEM_SIZE_T OSReadHWRegBank(void *pvLinRegBaseAddr,
 {
 #if !defined(NO_HARDWARE)
 	IMG_DEVMEM_SIZE_T uiCounter;
-
-	/* FIXME: optimize this */
 
 	for(uiCounter = 0; uiCounter < uiDstBufLen; uiCounter++) {
 		*(pui8DstBuf + uiCounter) =
@@ -1631,8 +1625,6 @@ IMG_DEVMEM_SIZE_T OSWriteHWRegBank(void *pvLinRegBaseAddr,
 {
 #if !defined(NO_HARDWARE)
 	IMG_DEVMEM_SIZE_T uiCounter;
-
-	/* FIXME: optimize this */
 
 	for(uiCounter = 0; uiCounter < uiSrcBufLen; uiCounter++) {
 		writeb(*(pui8SrcBuf + uiCounter),

@@ -786,9 +786,6 @@ PVRSRV_BridgeDispatchKM(struct file *pFile, unsigned int unref__ ioctlCmd, unsig
 		return -EFAULT;
 	}
 	
-	/* FIXME - Currently the CopyFromUserWrapper which collects stats about
-	 * how much data is shifted to/from userspace isn't available to us
-	 * here. */
 	if (OSCopyFromUser(NULL,
 					  psBridgePackageKM,
 					  psBridgePackageUM,

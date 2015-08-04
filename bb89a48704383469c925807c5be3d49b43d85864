@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acc847d_b679c03d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-04T17:38:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be setting the cbus clock so that nvdec may be switched between pll_c3 and pll_p?",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "bb89a48704383469c925807c5be3d49b43d85864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

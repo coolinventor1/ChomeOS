@@ -40,7 +40,14 @@ struct cpuquiet_platform_info {
 	unsigned int	avg_hotplug_latency_ms;
 };
 
+#ifdef CONFIG_CPU_QUIET
 extern int cpuquiet_init(struct cpuquiet_platform_info *plat_info);
+#else
+static inline int cpuquiet_init(struct cpuquiet_platform_info *plat_info)
+{
+	return 0;
+}
+#endif
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);
 extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);
 extern int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync);

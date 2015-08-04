@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "0d57a2ea_78233558",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa9f05f_c5979a54",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad72168f_a8e9e378",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -64,6 +82,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "not used? Remove.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d4d1a59_f74c9819",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad72168f_a8e9e378",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "2d5466e3_d61a342f",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4d1a59_743d0645",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed3dee9f_715992d5",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -98,6 +152,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "Same above. s/venc_ipi_msg_param_id/venc_set_param_type/",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_5c8575a6",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3dee9f_715992d5",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "6d4ade43_32c7058c",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6d52b6_d9d35349",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d4d1a59_b4ddae91",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -132,6 +222,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "not used? Remove. Please remove all unused fields.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_656a660b",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "h264_enc in use.\nH264_BS_MODE_SPS / H264_BS_MODE_PPS / H264_BS_MODE_FRAME",
+      "parentUuid": "4d4d1a59_b4ddae91",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "ed3dee9f_f4ee50ab",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad72168f_e8e3db92",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4ade43_8c789be7",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -166,6 +292,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "Please document the actual type. It\u0027s struct venc_vp8_handle *. Right? Same for other drv_id in this file.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d6d52b6_39c0c790",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4ade43_8c789be7",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "0d6242c0_bd3cc780",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4d1a59_94d8aaa2",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4ade43_ac639f35",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -200,6 +362,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "Please use the same naming like h264 decoder. s/drv_id/inst_id/. Same for other drv_id in this file. https://chromium-review.googlesource.com/#/c/269878/38/drivers/media/platform/mediatek/h264_dec/vdec_h264_ipi.h",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_2eaa3bd0",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "all of the uint64_t \u0027drv_id\u0027 change to \u0027venc_inst\u0027 (similar to the \u0027vdec_inst\u0027 in vdec_h264_ipi.h)\nall of the uint32_t \u0027drv_id\u0027 change to \u0027inst_id\u0027.",
+      "parentUuid": "6d4ade43_ac639f35",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "ed788e71_7c8231a1",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4d1a59_d4e23248",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d5466e3_b6b77022",
         "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
         "patchSetId": 32
@@ -234,6 +432,24 @@
       "writtenOn": "2015-08-02T06:45:16Z",
       "side": 1,
       "message": "Not used? Remove. Please remove all unused types in this file like venc_vpu_ipi_msg_deinit, venc_vpu_ipi_msg_enc and venc_vpu_ipi_msg_set_param.",
+      "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_f61f381c",
+        "filename": "drivers/media/platform/mediatek/include/venc_ipi_msg.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1130709
+      },
+      "writtenOn": "2015-08-04T14:14:46Z",
+      "side": 1,
+      "message": "h264_enc in use",
+      "parentUuid": "2d5466e3_b6b77022",
       "revId": "e9376224741f463f3cfb9e4cd0516380f2da2ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

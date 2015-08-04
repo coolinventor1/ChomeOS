@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "ed3dee9f_7477c0ad",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-04T08:31:38Z",
+      "side": 1,
+      "message": "hi Tomasz,\n\nAs said earlier we can raise a separate bug to move the clean up code from dtor().\nOr if you want i can do this in this bug as well.\n\nPlease suggest me, so that we can finish off this thing.",
+      "parentUuid": "0d57a2ea_989e1944",
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d6d52b6_79ba3fa8",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 8

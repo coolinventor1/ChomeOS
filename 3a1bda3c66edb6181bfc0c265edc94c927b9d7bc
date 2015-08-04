@@ -16,6 +16,24 @@
       "revId": "3a1bda3c66edb6181bfc0c265edc94c927b9d7bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caa9f05f_a50a9ed5",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-04T01:15:34Z",
+      "side": 1,
+      "message": "These 2 functions are needed by the \"nouveau_platform\" driver for PM routine",
+      "parentUuid": "0ad9483e_a2d500b7",
+      "revId": "3a1bda3c66edb6181bfc0c265edc94c927b9d7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

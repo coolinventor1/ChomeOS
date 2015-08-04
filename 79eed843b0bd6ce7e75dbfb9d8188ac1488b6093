@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad60c0d_d4f0fcd1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-04T18:45:11Z",
+      "side": 1,
+      "message": "Please document this binding",
+      "revId": "79eed843b0bd6ce7e75dbfb9d8188ac1488b6093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  *
  * Copyright (c) 2013 MundoReader S.L.
  * Author: Heiko Stuebner <heiko@sntech.de>
+ *         Francisco Rojo <frojo@chromium.org>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,6 +21,7 @@
 #include <linux/of_platform.h>
 #include <linux/irqchip.h>
 #include <linux/memblock.h>
+#include <linux/cpuquiet.h>
 #include <asm/mach/arch.h>
 #include <asm/mach/map.h>
 #include <asm/hardware/cache-l2x0.h>
@@ -32,6 +34,18 @@ static void __init rockchip_dt_init(void)
 	rockchip_suspend_init();
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);
 	platform_device_register_simple("cpufreq-cpu0", 0, NULL, 0);
+}
+
+static void __init rockchip_dt_init_late(void)
+{
+#ifdef CONFIG_CPU_QUIET
+	struct cpuquiet_platform_info plat_info = {
+		.plat_name = "rockchip",
+		.avg_hotplug_latency_ms = 2,
+	};
+
+	cpuquiet_init(&plat_info);
+#endif
 }
 
 static void __init rockchip_memory_init(void)
@@ -50,6 +64,7 @@ static const char * const rockchip_board_dt_compat[] = {
 
 DT_MACHINE_START(ROCKCHIP_DT, "Rockchip (Device Tree)")
 	.init_machine	= rockchip_dt_init,
+	.init_late	= rockchip_dt_init_late,
 	.dt_compat	= rockchip_board_dt_compat,
 	.reserve        = rockchip_memory_init,
 MACHINE_END

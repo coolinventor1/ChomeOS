@@ -1936,6 +1936,7 @@ static int _regulator_do_disable(struct regulator_dev *rdev)
 {
 	int ret;
 
+	trace_printk("%s\n", rdev_get_name(rdev));
 	trace_regulator_disable(rdev_get_name(rdev));
 
 	if (rdev->ena_pin) {
@@ -1957,6 +1958,7 @@ static int _regulator_do_disable(struct regulator_dev *rdev)
 		rdev->last_off_jiffy = jiffies;
 
 	trace_regulator_disable_complete(rdev_get_name(rdev));
+	trace_printk("%s DONE\n", rdev_get_name(rdev));
 
 	return 0;
 }

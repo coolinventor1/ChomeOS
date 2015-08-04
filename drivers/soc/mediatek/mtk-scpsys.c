@@ -225,6 +225,8 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	u32 val;
 	int ret;
 
+	trace_printk("%s\n", genpd->name);
+
 	if (scpd->clk) {
 		ret = clk_prepare_enable(scpd->clk);
 		if (ret)
@@ -312,12 +314,17 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	u32 val;
 	int ret;
 
+	trace_printk("%s\n", genpd->name);
+	trace_dump_stack(0);
+
 	if (scpd->bus_prot_mask) {
 		ret = mtk_infracfg_set_bus_protection(scp->infracfg,
 				scpd->bus_prot_mask);
 		if (ret)
 			goto out;
 	}
+
+	trace_printk("ctl\n");
 
 	val = readl(ctl_addr);
 	val |= scpd->sram_pdn_bits;
@@ -338,20 +345,38 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 			expired = true;
 	}
 
+	mdelay(10);
+	trace_printk("ctl ISO\n");
+
 	val |= PWR_ISO_BIT;
 	writel(val, ctl_addr);
+
+	mdelay(10);
+	trace_printk("ctl RST_B\n");
 
 	val &= ~PWR_RST_B_BIT;
 	writel(val, ctl_addr);
 
+	mdelay(10);
+	trace_printk("ctl DIS\n");
+
 	val |= PWR_CLK_DIS_BIT;
 	writel(val, ctl_addr);
+
+	mdelay(10);
+	trace_printk("ctl ON\n");
 
 	val &= ~PWR_ON_BIT;
 	writel(val, ctl_addr);
 
+	mdelay(10);
+	trace_printk("ctl ON_2ND\n");
+
 	val &= ~PWR_ON_2ND_BIT;
 	writel(val, ctl_addr);
+
+	mdelay(10);
+	trace_printk("ctl others done\n");
 
 	/* wait until PWR_ACK = 0 */
 	timeout = jiffies + HZ;

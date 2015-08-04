@@ -2157,11 +2157,19 @@ int regmap_read(struct regmap *map, unsigned int reg, unsigned int *val)
 	if (reg % map->reg_stride)
 		return -EINVAL;
 
+//	trace_printk("bef lock\n");
+
 	map->lock(map->lock_arg);
+
+//	trace_printk("locked\n");
 
 	ret = _regmap_read(map, reg, val);
 
+//	trace_printk("read\n");
+
 	map->unlock(map->lock_arg);
+
+//	trace_printk("done\n");
 
 	return ret;
 }

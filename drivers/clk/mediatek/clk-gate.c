@@ -40,7 +40,11 @@ static int mtk_cg_bit_is_set(struct clk_hw *hw)
 	struct mtk_clk_gate *cg = to_clk_gate(hw);
 	u32 val;
 
+	trace_printk("regmap read %x\n", cg->sta_ofs);
+
 	regmap_read(cg->regmap, cg->sta_ofs, &val);
+
+	trace_printk("done\n");
 
 	val &= BIT(cg->bit);
 

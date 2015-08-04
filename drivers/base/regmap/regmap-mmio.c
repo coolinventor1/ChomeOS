@@ -153,17 +153,24 @@ static int regmap_mmio_read(void *context,
 	unsigned int offset;
 	int ret;
 
+	trace_printk("start\n");
+
 	regmap_mmio_regsize_check(reg_size);
 
 	if (!IS_ERR(ctx->clk)) {
+		trace_printk("clk_enable\n");
+
 		ret = clk_enable(ctx->clk);
 		if (ret < 0)
 			return ret;
 	}
 
+	trace_printk("get_offset\n");
+
 	offset = regmap_mmio_get_offset(reg, reg_size);
 
 	while (val_size) {
+		trace_printk("read at %p\n", ctx->regs + offset);
 		switch (ctx->val_bytes) {
 		case 1:
 			*(u8 *)val = readb(ctx->regs + offset);
@@ -190,6 +197,8 @@ static int regmap_mmio_read(void *context,
 
 	if (!IS_ERR(ctx->clk))
 		clk_disable(ctx->clk);
+
+	trace_printk("done!\n");
 
 	return 0;
 }

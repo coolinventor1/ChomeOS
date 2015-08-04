@@ -683,8 +683,12 @@ static void clk_disable_unused_subtree(struct clk *clk)
 	if (!clk)
 		goto out;
 
+	trace_printk("enter %s\n", clk->name);
+
 	hlist_for_each_entry(child, &clk->children, child_node)
 		clk_disable_unused_subtree(child);
+
+	trace_printk("locking %s\n", clk->name);
 
 	flags = clk_enable_lock();
 
@@ -694,20 +698,26 @@ static void clk_disable_unused_subtree(struct clk *clk)
 	if (clk->flags & CLK_IGNORE_UNUSED)
 		goto unlock_out;
 
+	trace_printk("reading %s\n", clk->name);
+
 	/*
 	 * some gate clocks have special needs during the disable-unused
 	 * sequence.  call .disable_unused if available, otherwise fall
 	 * back to .disable
 	 */
 	if (__clk_is_enabled(clk)) {
+		trace_printk("unused %s\n", clk->name);
 		if (clk->ops->disable_unused)
 			clk->ops->disable_unused(clk->hw);
 		else if (clk->ops->disable)
 			clk->ops->disable(clk->hw);
+		trace_printk("unused %s DONE\n", clk->name);
 	}
 
 unlock_out:
 	clk_enable_unlock(flags);
+
+	trace_printk("returning %s\n", clk->name);
 
 out:
 	return;
@@ -732,17 +742,27 @@ static int clk_disable_unused(void)
 
 	clk_prepare_lock();
 
+	trace_printk("Start root_list\n");
+
 	hlist_for_each_entry(clk, &clk_root_list, child_node)
 		clk_disable_unused_subtree(clk);
+
+	trace_printk("Start orphan_list\n");
 
 	hlist_for_each_entry(clk, &clk_orphan_list, child_node)
 		clk_disable_unused_subtree(clk);
 
+	trace_printk("Start root_list unprepare\n");
+
 	hlist_for_each_entry(clk, &clk_root_list, child_node)
 		clk_unprepare_unused_subtree(clk);
 
+	trace_printk("Start orphan_list unprepare\n");
+
 	hlist_for_each_entry(clk, &clk_orphan_list, child_node)
 		clk_unprepare_unused_subtree(clk);
+
+	trace_printk("Done!\n");
 
 	clk_prepare_unlock();
 
@@ -1075,8 +1095,12 @@ static void __clk_disable(struct clk *clk)
 	if (--clk->enable_count > 0)
 		return;
 
+	trace_printk("%s\n", clk->name);
+
 	if (clk->ops->disable)
 		clk->ops->disable(clk->hw);
+
+	trace_printk("%s ops ok\n", clk->name);
 
 #ifdef CONFIG_COMMON_CLK_FREQ_STATS_ACCOUNTING
 
@@ -1116,9 +1140,12 @@ void clk_disable(struct clk *clk)
 	if (IS_ERR_OR_NULL(clk))
 		return;
 
+	trace_printk("%s\n", clk->name);
 	flags = clk_enable_lock();
+	trace_printk("%s locked\n", clk->name);
 	__clk_disable(clk);
 	clk_enable_unlock(flags);
+	trace_printk("%s DONE\n", clk->name);
 }
 EXPORT_SYMBOL_GPL(clk_disable);
 
@@ -1174,9 +1201,11 @@ int clk_enable(struct clk *clk)
 	unsigned long flags;
 	int ret;
 
+	trace_printk("%s\n", clk->name);
 	flags = clk_enable_lock();
 	ret = __clk_enable(clk);
 	clk_enable_unlock(flags);
+	trace_printk("%s DONE\n", clk->name);
 
 	return ret;
 }

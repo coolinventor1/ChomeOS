@@ -592,6 +592,8 @@ static int pm_genpd_poweroff(struct generic_pm_domain *genpd)
 	return ret;
 }
 
+#include <linux/delay.h>
+
 /**
  * genpd_power_off_work_fn - Power off PM domain whose subdomain count is 0.
  * @work: Work structure used for scheduling the execution of this function.
@@ -601,6 +603,14 @@ static void genpd_power_off_work_fn(struct work_struct *work)
 	struct generic_pm_domain *genpd;
 
 	genpd = container_of(work, struct generic_pm_domain, power_off_work);
+
+	if (!strcmp(genpd->name, "venc_lt")) {
+		pr_info("Delaying powering off venc_lt\n");
+		mdelay(5000);
+		pr_info("Done delaying... powering off venc_lt\n");
+//		pr_info("Done delaying... RETURN\n");
+//		return;
+	}
 
 	genpd_acquire_lock(genpd);
 	pm_genpd_poweroff(genpd);
@@ -735,10 +745,14 @@ void pm_genpd_poweroff_unused(void)
 {
 	struct generic_pm_domain *genpd;
 
+	pr_info("genpd: pm_genpd_poweroff_unused\n");
+
 	if (pd_ignore_unused) {
 		pr_warn("genpd: Not disabling unused power domains\n");
 		return;
 	}
+
+	trace_printk("Start\n");
 
 	mutex_lock(&gpd_list_lock);
 
@@ -746,6 +760,8 @@ void pm_genpd_poweroff_unused(void)
 		genpd_queue_power_off_work(genpd);
 
 	mutex_unlock(&gpd_list_lock);
+
+	trace_printk("Stop\n");
 }
 
 static int __init genpd_poweroff_unused(void)

@@ -52,6 +52,24 @@
       "revId": "3a1bda3c66edb6181bfc0c265edc94c927b9d7bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_f80f256a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-04T01:23:34Z",
+      "side": 1,
+      "message": "Got it, thanks. I\u0027ll update it",
+      "parentUuid": "eadf9421_e769d098",
+      "revId": "3a1bda3c66edb6181bfc0c265edc94c927b9d7bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

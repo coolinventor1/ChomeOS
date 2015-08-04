@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad60c0d_e9bb6da8",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-04T17:34:43Z",
+      "side": 1,
+      "message": "\u0026args-\u003edata ?",
+      "range": {
+        "startLine": 824,
+        "startChar": 40,
+        "endLine": 824,
+        "endChar": 67
+      },
+      "revId": "ab06b58c9a539d989ab8c5edc90b5c26bd041823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cadad034_11c35c2d",
+        "filename": "include/linux/host1x.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-04T17:34:43Z",
+      "side": 1,
+      "message": "Since the argument structs use u32 for type and u64 for data, why not just do the same here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 22
+      },
+      "revId": "ab06b58c9a539d989ab8c5edc90b5c26bd041823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

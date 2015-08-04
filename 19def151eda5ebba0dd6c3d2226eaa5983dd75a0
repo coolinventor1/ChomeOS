@@ -16,6 +16,24 @@
       "revId": "19def151eda5ebba0dd6c3d2226eaa5983dd75a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d57a2ea_d860a102",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-04T02:19:38Z",
+      "side": 1,
+      "message": "Yes, this order is important. We can\u0027t change this logic.\nLet me explain it.\nThe System-EDP framework is used to calculate the system available power budget, if the budget is lower, it will limit the CPU/GPU max frequency. In the budget calculation, it will calculate battery\u0027s power, and then subtract the registered sysedp consumer\u0027s power, such as wifi, speaker, backlight, if they are powered on. That\u0027s why we need to report the power on/off state to the System-EDP.\nSo the logic is that we need to report \"ON\" before the HW powered on, and report \"OFF\" after HW powered off.",
+      "parentUuid": "2a536c56_7b873b1e",
+      "revId": "19def151eda5ebba0dd6c3d2226eaa5983dd75a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

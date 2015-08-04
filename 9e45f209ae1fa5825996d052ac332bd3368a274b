@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4acfc072_aa62337d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6597,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-04T05:03:29Z",
+      "side": 1,
+      "message": "No need for inline, let compiler decide.  Same for others below.",
+      "range": {
+        "startLine": 6597,
+        "startChar": 7,
+        "endLine": 6597,
+        "endChar": 13
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad60c0d_46a36686",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6606,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-04T05:03:29Z",
+      "side": 1,
+      "message": "All of these get_and_ref routines could be abstracted to save code size for better storage and reviewing efficiency.  \nSuggest making this change POST RSI release.",
+      "range": {
+        "startLine": 6599,
+        "startChar": 1,
+        "endLine": 6606,
+        "endChar": 30
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -70,6 +70,9 @@ struct PVRSRV_CLIENT_SYNC_PRIM;
  * @list_lock: protects the active and active foreign lists
  * @signal_list: list of fences waiting to be signalled
  * @fence_list: list of fences (used for debugging)
+ * @deferred_free_list: list of fences that we will free when we are no longer
+ * holding spinlocks.  The frees get implemented when an update fence is
+ * signalled or the context is freed.
  */
 struct pvr_fence_context {
 	spinlock_t lock;
@@ -89,6 +92,7 @@ struct pvr_fence_context {
 	spinlock_t list_lock;
 	struct list_head signal_list;
 	struct list_head fence_list;
+	struct list_head deferred_free_list;
 };
 
 /**
@@ -98,7 +102,7 @@ struct pvr_fence_context {
  * @name: fence name (used for debugging)
  * @fence: pointer to base fence structure or foreign fence
  * @sync: services sync primitive used by hardware
- * @fence_head: entry on the context fence list
+ * @fence_head: entry on the context fence and deferred free list
  * @signal_head: entry on the context signal list
  * @cb: foreign fence callback to set the sync to signalled
  */

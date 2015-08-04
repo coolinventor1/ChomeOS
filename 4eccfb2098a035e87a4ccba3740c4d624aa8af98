@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "0d57a2ea_989e1944",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-04T08:13:38Z",
+      "side": 1,
+      "message": "yes, we need to move them from dtor().",
+      "parentUuid": "0d6242c0_dd4dfb45",
+      "revId": "4eccfb2098a035e87a4ccba3740c4d624aa8af98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d6d52b6_79ba3fa8",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 8

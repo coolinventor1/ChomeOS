@@ -16,6 +16,24 @@
       "revId": "ceea6f801f3436d7a199550c88c1bc8577d8b721",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad72168f_63d7ec6a",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-sysedp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-04T02:41:40Z",
+      "side": 1,
+      "message": "Our HW AE engineer will work with Google to get these real data.\nBTW these fake data is from T132/A44 project.",
+      "parentUuid": "2a536c56_1b927f60",
+      "revId": "ceea6f801f3436d7a199550c88c1bc8577d8b721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

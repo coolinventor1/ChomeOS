@@ -127,35 +127,53 @@ pvr_fence_context_signal_fences(struct work_struct *data)
 		container_of(data, struct pvr_fence_context, signal_work);
 	struct pvr_fence *pvr_fence, *tmp;
 	unsigned long flags;
+	struct list_head signal_list;
+	struct list_head deferred_free_list;
+	INIT_LIST_HEAD(&signal_list);
+	INIT_LIST_HEAD(&deferred_free_list);
 
+	/*
+	 * We can't call fence_signal while holding the lock as we can end up
+	 * in a situation whereby pvr_fence_foreign_signal_sync, which also
+	 * takes the list lock, ends up being called as a result of the
+	 * fence_signal below, i.e. fence_signal(fence) -> fence->callback()
+	 *  -> fence_signal(foreign_fence) -> foreign_fence->callback() where
+	 * the foreign_fence callback is pvr_fence_foreign_signal_sync.
+	 *
+	 * So extract the items we intend to signal and add them to their own
+	 * queue.
+	 */
 	spin_lock_irqsave(&fctx->list_lock, flags);
 	list_for_each_entry_safe(pvr_fence, tmp, &fctx->signal_list, signal_head) {
 		if (!pvr_fence_sync_value_met(pvr_fence,
 					      PVR_FENCE_SYNC_VAL_SIGNALED))
 			break;
 
-		list_del(&pvr_fence->signal_head);
-
-		/*
-		 * We have to drop the lock as we can end up in a situation
-		 * whereby pvr_fence_foreign_signal_sync, which also takes the
-		 * list lock, ends up being called as a result of the
-		 * fence_signal below, i.e. fence_signal(fence) ->
-		 * fence->callback() -> fence_signal(foreign_fence) ->
-		 * foreign_fence->callback() where the foreign_fence callback is
-		 * pvr_fence_foreign_signal_sync.
-		 */
-		spin_unlock_irqrestore(&fctx->list_lock, flags);
-
-		PVR_FENCE_TRACE(pvr_fence->fence, "signalled fence (%s)\n",
-				pvr_fence->name);
-
-		fence_signal(pvr_fence->fence);
-		fence_put(pvr_fence->fence);
-
-		spin_lock_irqsave(&fctx->list_lock, flags);
+		list_move(&pvr_fence->signal_head, &signal_list);
 	}
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
+
+	list_for_each_entry_safe(pvr_fence, tmp, &signal_list, signal_head) {
+
+		PVR_FENCE_TRACE(&pvr_fence->base, "signalled fence\n");
+		list_del(&pvr_fence->signal_head);
+		fence_signal(pvr_fence->fence);
+		fence_put(pvr_fence->fence);
+	}
+
+	/* Take this opportunity to free up any fence objects we
+	 * have deferred freeing. */
+	spin_lock_irqsave(&fctx->list_lock, flags);
+	list_for_each_entry_safe(pvr_fence, tmp, &fctx->deferred_free_list, fence_head)
+		list_move(&pvr_fence->fence_head, &deferred_free_list);
+	spin_unlock_irqrestore(&fctx->list_lock, flags);
+
+	list_for_each_entry_safe(pvr_fence, tmp, &fctx->deferred_free_list, fence_head) {
+		list_del(&pvr_fence->fence_head);
+		SyncPrimFree(pvr_fence->sync);
+		fence_free(&pvr_fence->base);
+	}
+
 }
 
 static void
@@ -197,6 +215,7 @@ pvr_fence_context_create(void *dev_cookie,
 	spin_lock_init(&fctx->list_lock);
 	INIT_LIST_HEAD(&fctx->signal_list);
 	INIT_LIST_HEAD(&fctx->fence_list);
+	INIT_LIST_HEAD(&fctx->deferred_free_list);
 
 	fctx->fence_context = fence_context_alloc(1);
 	fctx->name = name;
@@ -334,11 +353,8 @@ pvr_fence_release(struct fence *fence)
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_DONE);
 
 	spin_lock_irqsave(&fctx->list_lock, flags);
-	list_del(&pvr_fence->fence_head);
+	list_move(&pvr_fence->fence_head, &fctx->deferred_free_list);
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
-
-	SyncPrimFree(pvr_fence->sync);
-	fence_free(&pvr_fence->base);
 }
 
 const struct fence_ops pvr_fence_ops = {
@@ -442,11 +458,8 @@ pvr_fence_foreign_release(struct fence *fence)
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_DONE);
 
 	spin_lock_irqsave(&fctx->list_lock, flags);
-	list_del(&pvr_fence->fence_head);
+	list_move(&pvr_fence->fence_head, &fctx->deferred_free_list);
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
-
-	SyncPrimFree(pvr_fence->sync);
-	fence_free(&pvr_fence->base);
 }
 
 const struct fence_ops pvr_fence_foreign_ops = {

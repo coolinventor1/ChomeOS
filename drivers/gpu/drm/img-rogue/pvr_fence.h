@@ -89,6 +89,7 @@ struct pvr_fence_context {
 	spinlock_t list_lock;
 	struct list_head signal_list;
 	struct list_head fence_list;
+	struct list_head deferred_free_list;
 };
 
 /**
@@ -98,7 +99,7 @@ struct pvr_fence_context {
  * @name: fence name (used for debugging)
  * @fence: pointer to base fence structure or foreign fence
  * @sync: services sync primitive used by hardware
- * @fence_head: entry on the context fence list
+ * @fence_head: entry on the context fence and deferred free list
  * @signal_head: entry on the context signal list
  * @cb: foreign fence callback to set the sync to signalled
  */

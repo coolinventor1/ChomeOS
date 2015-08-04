@@ -49,4 +49,7 @@ obj-$(CONFIG_VIDEO_RENESAS_VSP1)	+= vsp1/
 
 obj-y	+= omap/
 
+obj-$(CONFIG_MEDIATEK_JPEG_CODEC)	+= mtk-jpeg/
+
 ccflags-y += -I$(srctree)/drivers/media/i2c
+

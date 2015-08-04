@@ -161,6 +161,29 @@ FORCE_INLINE PVRSRV_ERROR SysCheckMemAllocSize(struct _PVRSRV_DEVICE_NODE_ *psDe
 	return PVRSRV_OK;
 }
 
+/* Address mask for the physical device addresses.
+ * Some systems are limited to 32 bit like TC or Emulator because of the
+ * PCI card they are using. */
+typedef enum 
+{
+    SYS_PHYS_ADDRESS_64_BIT = 0xFFFFFFFFFFFFFFFF,
+    SYS_PHYS_ADDRESS_32_BIT = 0xFFFFFFFF
+} SYS_PHYS_ADDRESS_MASK;
+
+/*!
+******************************************************************************
+
+ @Function		SysDevicePhysAddressMask
+
+ @Description	Function to retrieve a mask for the device physical address. 
+                Often PCI cards like the TC or EMU have restrictions on the 
+                maximum address size.
+
+ @Return		The max address value.
+
+******************************************************************************/
+SYS_PHYS_ADDRESS_MASK SysDevicePhysAddressMask(void);
+
 #if defined(__cplusplus)
 }
 #endif

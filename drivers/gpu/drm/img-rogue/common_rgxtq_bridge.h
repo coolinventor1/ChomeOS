@@ -53,7 +53,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif_shared.h"
 
 
-
 #define PVRSRV_BRIDGE_RGXTQ_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXTQ_RGXCREATETRANSFERCONTEXT			PVRSRV_BRIDGE_RGXTQ_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXTQ_RGXDESTROYTRANSFERCONTEXT			PVRSRV_BRIDGE_RGXTQ_CMD_FIRST+1
@@ -77,14 +76,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATETRANSFERCONTEXT_TAG
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATETRANSFERCONTEXT;
 
-
 /* Bridge out structure for RGXCreateTransferContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATETRANSFERCONTEXT_TAG
 {
 	IMG_HANDLE hTransferContext;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATETRANSFERCONTEXT;
-
 
 
 /*******************************************
@@ -97,13 +94,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYTRANSFERCONTEXT_TAG
 	IMG_HANDLE hTransferContext;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYTRANSFERCONTEXT;
 
-
 /* Bridge out structure for RGXDestroyTransferContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYTRANSFERCONTEXT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYTRANSFERCONTEXT;
-
 
 
 /*******************************************
@@ -139,14 +134,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER_TAG
 	IMG_HANDLE * phSyncPMRs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXSUBMITTRANSFER;
 
-
 /* Bridge out structure for RGXSubmitTransfer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXSUBMITTRANSFER_TAG
 {
 	IMG_INT32 i32UpdateFenceFD;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSUBMITTRANSFER;
-
 
 
 /*******************************************
@@ -160,13 +153,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSETTRANSFERCONTEXTPRIORITY_TAG
 	IMG_UINT32 ui32Priority;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXSETTRANSFERCONTEXTPRIORITY;
 
-
 /* Bridge out structure for RGXSetTransferContextPriority */
 typedef struct PVRSRV_BRIDGE_OUT_RGXSETTRANSFERCONTEXTPRIORITY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSETTRANSFERCONTEXTPRIORITY;
-
 
 
 /*******************************************
@@ -196,14 +187,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER_TAG
 	IMG_UINT32 ui32IntJobRef;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKSYNCTRANSFER;
 
-
 /* Bridge out structure for RGXKickSyncTransfer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXKICKSYNCTRANSFER_TAG
 {
 	IMG_INT32 i32UpdateFenceFD;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXKICKSYNCTRANSFER;
-
 
 
 #endif /* COMMON_RGXTQ_BRIDGE_H */

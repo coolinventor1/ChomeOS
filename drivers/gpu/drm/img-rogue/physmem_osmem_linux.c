@@ -57,6 +57,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pmr.h"
 #include "pmr_impl.h"
 #include "devicemem_server_utils.h"
+#include "syscommon.h"
 
 /* ourselves */
 #include "physmem_osmem.h"
@@ -1218,13 +1219,15 @@ _OSAllocRamBackedPages(struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr, IMG_
 	IMG_UINT32 uiPageIndex;
 	IMG_UINT32 ui32CPUCacheFlags;
 	struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData = *ppsPageArrayDataPtr;
-	struct page **ppsPageArray = psPageArrayData->pagearray;
+	struct page **ppsPageArray;
 	unsigned int gfp_flags;
 
     PVR_ASSERT(NULL != psPageArrayData);
     PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
 
+    ppsPageArray = psPageArrayData->pagearray;
     PVR_ASSERT(NULL != ppsPageArray);
+
     if(psPageArrayData->uiTotalNumPages < \
     			(psPageArrayData->iNumPagesAllocated + psPageArrayData->uiPagesToAlloc))
     {
@@ -1236,10 +1239,19 @@ _OSAllocRamBackedPages(struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr, IMG_
 
 	gfp_flags = GFP_USER | __GFP_NOWARN | __GFP_NOMEMALLOC;
 
-#if !defined(CONFIG_X86_64)
-	gfp_flags |= __GFP_HIGHMEM;
-#endif
-
+	if (SysDevicePhysAddressMask() == SYS_PHYS_ADDRESS_32_BIT)
+	{
+		/* Limit to 32 bit.
+		 * Achieved by NOT setting __GFP_HIGHMEM for 32 bit systems and
+         * setting __GFP_DMA32 for 64 bit systems */
+		gfp_flags |= __GFP_DMA32; 
+	}
+	else
+	{
+		/* If our system is able to handle large addresses use highmem */
+		gfp_flags |= __GFP_HIGHMEM;
+	}
+	
 	if (psPageArrayData->bZero)
 	{
 		gfp_flags |= __GFP_ZERO;
@@ -2179,21 +2191,27 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 		 * and any error will be handled then
 		 * */
 		/*Validate the free parameters*/
-		if(ui32FreePageCount && (NULL != pai32FreeIndices))
+		if(ui32FreePageCount)
 		{
-			for(ui32Loop=0; ui32Loop<ui32FreePageCount; ui32Loop++)
-			{
-				uiFreepgidx = pai32FreeIndices[ui32Loop];
-				if((uiFreepgidx > psPMRPageArrayData->uiTotalNumPages))
+			if(NULL != pai32FreeIndices){
+
+				for(ui32Loop=0; ui32Loop<ui32FreePageCount; ui32Loop++)
 				{
-					eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
-					goto SparseMemChangeFailed;
+					uiFreepgidx = pai32FreeIndices[ui32Loop];
+					if((uiFreepgidx > psPMRPageArrayData->uiTotalNumPages))
+					{
+						eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
+						goto SparseMemChangeFailed;
+					}
+					if(INVALID_PAGE == psPageArray[uiFreepgidx])
+					{
+						eError = PVRSRV_ERROR_INVALID_PARAMS;
+						goto SparseMemChangeFailed;
+					}
 				}
-				if(INVALID_PAGE == psPageArray[uiFreepgidx])
-				{
-					eError = PVRSRV_ERROR_INVALID_PARAMS;
-					goto SparseMemChangeFailed;
-				}
+			}else{
+				eError = PVRSRV_ERROR_INVALID_PARAMS;
+				return eError;
 			}
 		}
 

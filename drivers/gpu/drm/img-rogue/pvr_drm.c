@@ -282,12 +282,6 @@ static const struct file_operations sPVRFileOps =
 	.owner			= THIS_MODULE,
 	.open			= drm_open,
 	.release		= drm_release,
-	/*
-	 * FIXME:
-	 * Wrap this in a function that checks enough data has been
-	 * supplied with the ioctl (e.g. _IOCDIR(nr) != _IOC_NONE &&
-	 * _IOC_SIZE(nr) == size).
-	 */
 	.unlocked_ioctl		= drm_ioctl,
 #if defined(CONFIG_COMPAT)
 	.compat_ioctl		= PVRSRVDRMCompatIoctl,

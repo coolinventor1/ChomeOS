@@ -50,6 +50,10 @@
 #define PVR_BUILD_TYPE "release"
 #define RELEASE
 #endif
+#ifdef CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT
+#define RGX_FW_FILENAME "rgx.fw"
+#define SUPPORT_KERNEL_SRVINIT
+#endif
 #ifdef CONFIG_DRM_POWERVR_ROGUE_MT8173E1
 #define RGX_BVNC_CORE_KM_HEADER "cores/rgxcore_km_4.29.2.51.h"
 #else

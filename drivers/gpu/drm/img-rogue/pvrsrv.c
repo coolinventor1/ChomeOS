@@ -49,6 +49,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "allocmem.h"
 #include "pmr.h"
 #include "pvrsrv.h"
+#include "srvcore.h"
 #if defined(SUPPORT_PVRSRV_GPUVIRT)
 #include "pvrsrv_virt.h"
 #endif
@@ -730,7 +731,6 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVInit(void *hDevice)
 	PVRSRV_DATA	*psPVRSRVData = NULL;
 
 #if defined (SUPPORT_RGX)
-	/* FIXME find a way to do this without device-specific code here */
 	sRegisterDevice[PVRSRV_DEVICE_TYPE_RGX] = RGXRegisterDevice;
 #endif
 
@@ -789,6 +789,8 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVInit(void *hDevice)
 								  &psPVRSRVData->apsRegisteredPhysHeaps[i]);
 		if (eError != PVRSRV_OK)
 		{
+			/* point gpsPVRSRVData to the actual data, so it will be freed */
+			gpsPVRSRVData = psPVRSRVData;
 			goto Error;
 		}
 		psPVRSRVData->ui32RegisteredPhysHeaps++;
@@ -816,6 +818,13 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVInit(void *hDevice)
 		goto Error;
 	}
 #endif
+
+	eError = BridgeBufferPoolCreate();
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to initialise bridge buffer pool."));
+		goto Error;
+	}
 
 	eError = PMRInit();
 	if (eError != PVRSRV_OK)
@@ -900,7 +909,6 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVInit(void *hDevice)
 	{
 		if (PVRSRVRegisterDevice(&psSysConfig->pasDevices[i]) != PVRSRV_OK)
 		{
-			/* FIXME: We should unregister devices if we fail */
 			return eError;
 		}
 
@@ -1184,6 +1192,8 @@ void IMG_CALLCONV PVRSRVDeInit(void *hDevice)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVDeInit: PMRDeInit() failed"));
 	}
+
+	BridgeBufferPoolDestroy();
 
 #if defined(PVR_RI_DEBUG)
 	RIDeInitKM();
@@ -1610,12 +1620,6 @@ static PVRSRV_ERROR IMG_CALLCONV PVRSRVRegisterDevice(PVRSRV_DEVICE_CONFIG *psDe
 	PVRSRVVirtRegisterDevice(gpsSysConfig, psDevConfig, psDeviceNode);
 #endif
 
-	/*
-		FIXME: We might want PT memory to come from a different heap so it
-		would make sense to specify the HeapID for it, but need to think
-		if/how this would affect how we do the CPU <> Dev physical address
-		translation.
-	*/
 	psDeviceNode->pszMMUPxPDumpMemSpaceName = PhysHeapPDumpMemspaceName(psDeviceNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL]);
 	psDeviceNode->uiMMUPxLog2AllocGran = OSGetPageShift();
 

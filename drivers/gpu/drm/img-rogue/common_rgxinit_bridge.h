@@ -55,7 +55,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif.h"
 
 
-
 #define PVRSRV_BRIDGE_RGXINIT_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXINIT_RGXINITALLOCFWIMGMEM			PVRSRV_BRIDGE_RGXINIT_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXINIT_RGXINITFIRMWARE			PVRSRV_BRIDGE_RGXINIT_CMD_FIRST+1
@@ -77,7 +76,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXINITALLOCFWIMGMEM_TAG
 	IMG_DEVMEM_SIZE_T uiFWCoremem;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXINITALLOCFWIMGMEM;
 
-
 /* Bridge out structure for RGXInitAllocFWImgMem */
 typedef struct PVRSRV_BRIDGE_OUT_RGXINITALLOCFWIMGMEM_TAG
 {
@@ -90,7 +88,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITALLOCFWIMGMEM_TAG
 	RGXFWIF_DEV_VIRTADDR sFWCorememMetaVAddrBase;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITALLOCFWIMGMEM;
-
 
 
 /*******************************************
@@ -117,7 +114,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXINITFIRMWARE_TAG
 	FW_PERF_CONF eFirmwarePerf;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXINITFIRMWARE;
 
-
 /* Bridge out structure for RGXInitFirmware */
 typedef struct PVRSRV_BRIDGE_OUT_RGXINITFIRMWARE_TAG
 {
@@ -125,7 +121,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXINITFIRMWARE_TAG
 	IMG_HANDLE hHWPerfPMR;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITFIRMWARE;
-
 
 
 /*******************************************
@@ -139,13 +134,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXINITFINALISEFWIMAGE_TAG
 	IMG_UINT64 ui64FWImgLen;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXINITFINALISEFWIMAGE;
 
-
 /* Bridge out structure for RGXInitFinaliseFWImage */
 typedef struct PVRSRV_BRIDGE_OUT_RGXINITFINALISEFWIMAGE_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITFINALISEFWIMAGE;
-
 
 
 /*******************************************
@@ -167,13 +160,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXINITDEVPART2_TAG
 	IMG_HANDLE hHWPerfPMR;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXINITDEVPART2;
 
-
 /* Bridge out structure for RGXInitDevPart2 */
 typedef struct PVRSRV_BRIDGE_OUT_RGXINITDEVPART2_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXINITDEVPART2;
-
 
 
 /*******************************************
@@ -187,13 +178,11 @@ typedef struct PVRSRV_BRIDGE_IN_GPUVIRTPOPULATELMASUBARENAS_TAG
 	IMG_UINT32 * pui32Elements;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_GPUVIRTPOPULATELMASUBARENAS;
 
-
 /* Bridge out structure for GPUVIRTPopulateLMASubArenas */
 typedef struct PVRSRV_BRIDGE_OUT_GPUVIRTPOPULATELMASUBARENAS_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_GPUVIRTPOPULATELMASUBARENAS;
-
 
 
 #endif /* COMMON_RGXINIT_BRIDGE_H */

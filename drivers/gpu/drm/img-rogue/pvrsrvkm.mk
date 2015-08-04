@@ -97,6 +97,8 @@ pvrsrvkm-y += \
  mt8173/mt8173_mfgdvfs.o \
  mt8173/mt8173_mfgsys.o \
  mt8173/mt8173_sysconfig.o
+pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT) += \
+ client_rgxinit_bridge.o
 pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DVFS) += \
  pvr_dvfs_device.o \
  pvr_dvfs_governor.o

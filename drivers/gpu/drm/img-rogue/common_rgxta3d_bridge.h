@@ -53,7 +53,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif_shared.h"
 
 
-
 #define PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST			0
 #define PVRSRV_BRIDGE_RGXTA3D_RGXCREATEHWRTDATA			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+0
 #define PVRSRV_BRIDGE_RGXTA3D_RGXDESTROYHWRTDATA			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+1
@@ -107,7 +106,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATEHWRTDATA_TAG
 	IMG_UINT16 ui16MaxRTs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATEHWRTDATA;
 
-
 /* Bridge out structure for RGXCreateHWRTData */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEHWRTDATA_TAG
 {
@@ -117,7 +115,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEHWRTDATA_TAG
 	IMG_UINT32 ui32FWHWRTData;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATEHWRTDATA;
-
 
 
 /*******************************************
@@ -130,13 +127,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYHWRTDATA_TAG
 	IMG_HANDLE hCleanupCookie;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYHWRTDATA;
 
-
 /* Bridge out structure for RGXDestroyHWRTData */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYHWRTDATA_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYHWRTDATA;
-
 
 
 /*******************************************
@@ -149,7 +144,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATERENDERTARGET_TAG
 	IMG_DEV_VIRTADDR spsVHeapTableDevVAddr;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATERENDERTARGET;
 
-
 /* Bridge out structure for RGXCreateRenderTarget */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATERENDERTARGET_TAG
 {
@@ -157,7 +151,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCREATERENDERTARGET_TAG
 	IMG_UINT32 ui32sRenderTargetFWDevVAddr;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATERENDERTARGET;
-
 
 
 /*******************************************
@@ -170,13 +163,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYRENDERTARGET_TAG
 	IMG_HANDLE hsRenderTargetMemDesc;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYRENDERTARGET;
 
-
 /* Bridge out structure for RGXDestroyRenderTarget */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYRENDERTARGET_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYRENDERTARGET;
-
 
 
 /*******************************************
@@ -191,7 +182,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATEZSBUFFER_TAG
 	PVRSRV_MEMALLOCFLAGS_T uiMapFlags;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATEZSBUFFER;
 
-
 /* Bridge out structure for RGXCreateZSBuffer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEZSBUFFER_TAG
 {
@@ -199,7 +189,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEZSBUFFER_TAG
 	IMG_UINT32 ui32sZSBufferFWDevVAddr;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATEZSBUFFER;
-
 
 
 /*******************************************
@@ -212,13 +201,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYZSBUFFER_TAG
 	IMG_HANDLE hsZSBufferMemDesc;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYZSBUFFER;
 
-
 /* Bridge out structure for RGXDestroyZSBuffer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYZSBUFFER_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYZSBUFFER;
-
 
 
 /*******************************************
@@ -231,14 +218,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXPOPULATEZSBUFFER_TAG
 	IMG_HANDLE hsZSBufferKM;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXPOPULATEZSBUFFER;
 
-
 /* Bridge out structure for RGXPopulateZSBuffer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXPOPULATEZSBUFFER_TAG
 {
 	IMG_HANDLE hsPopulation;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXPOPULATEZSBUFFER;
-
 
 
 /*******************************************
@@ -251,13 +236,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXUNPOPULATEZSBUFFER_TAG
 	IMG_HANDLE hsPopulation;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXUNPOPULATEZSBUFFER;
 
-
 /* Bridge out structure for RGXUnpopulateZSBuffer */
 typedef struct PVRSRV_BRIDGE_OUT_RGXUNPOPULATEZSBUFFER_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXUNPOPULATEZSBUFFER;
-
 
 
 /*******************************************
@@ -276,14 +259,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATEFREELIST_TAG
 	IMG_DEVMEM_OFFSET_T uiPMROffset;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATEFREELIST;
 
-
 /* Bridge out structure for RGXCreateFreeList */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATEFREELIST_TAG
 {
 	IMG_HANDLE hCleanupCookie;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATEFREELIST;
-
 
 
 /*******************************************
@@ -296,13 +277,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYFREELIST_TAG
 	IMG_HANDLE hCleanupCookie;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYFREELIST;
 
-
 /* Bridge out structure for RGXDestroyFreeList */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYFREELIST_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYFREELIST;
-
 
 
 /*******************************************
@@ -316,13 +295,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXADDBLOCKTOFREELIST_TAG
 	IMG_UINT32 ui3232NumPages;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXADDBLOCKTOFREELIST;
 
-
 /* Bridge out structure for RGXAddBlockToFreeList */
 typedef struct PVRSRV_BRIDGE_OUT_RGXADDBLOCKTOFREELIST_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXADDBLOCKTOFREELIST;
-
 
 
 /*******************************************
@@ -335,13 +312,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXREMOVEBLOCKFROMFREELIST_TAG
 	IMG_HANDLE hsFreeList;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXREMOVEBLOCKFROMFREELIST;
 
-
 /* Bridge out structure for RGXRemoveBlockFromFreeList */
 typedef struct PVRSRV_BRIDGE_OUT_RGXREMOVEBLOCKFROMFREELIST_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXREMOVEBLOCKFROMFREELIST;
-
 
 
 /*******************************************
@@ -359,14 +334,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXCREATERENDERCONTEXT_TAG
 	IMG_HANDLE hPrivData;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXCREATERENDERCONTEXT;
 
-
 /* Bridge out structure for RGXCreateRenderContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXCREATERENDERCONTEXT_TAG
 {
 	IMG_HANDLE hRenderContext;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXCREATERENDERCONTEXT;
-
 
 
 /*******************************************
@@ -379,13 +352,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXDESTROYRENDERCONTEXT_TAG
 	IMG_HANDLE hCleanupCookie;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXDESTROYRENDERCONTEXT;
 
-
 /* Bridge out structure for RGXDestroyRenderContext */
 typedef struct PVRSRV_BRIDGE_OUT_RGXDESTROYRENDERCONTEXT_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXDESTROYRENDERCONTEXT;
-
 
 
 /*******************************************
@@ -448,7 +419,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKTA3D_TAG
 	IMG_HANDLE * phSyncPMRs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKTA3D;
 
-
 /* Bridge out structure for RGXKickTA3D */
 typedef struct PVRSRV_BRIDGE_OUT_RGXKICKTA3D_TAG
 {
@@ -457,7 +427,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXKICKTA3D_TAG
 	IMG_BOOL bbCommittedRefCounts3D;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXKICKTA3D;
-
 
 
 /*******************************************
@@ -471,13 +440,11 @@ typedef struct PVRSRV_BRIDGE_IN_RGXSETRENDERCONTEXTPRIORITY_TAG
 	IMG_UINT32 ui32Priority;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXSETRENDERCONTEXTPRIORITY;
 
-
 /* Bridge out structure for RGXSetRenderContextPriority */
 typedef struct PVRSRV_BRIDGE_OUT_RGXSETRENDERCONTEXTPRIORITY_TAG
 {
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXSETRENDERCONTEXTPRIORITY;
-
 
 
 /*******************************************
@@ -490,7 +457,6 @@ typedef struct PVRSRV_BRIDGE_IN_RGXGETLASTRENDERCONTEXTRESETREASON_TAG
 	IMG_HANDLE hRenderContext;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXGETLASTRENDERCONTEXTRESETREASON;
 
-
 /* Bridge out structure for RGXGetLastRenderContextResetReason */
 typedef struct PVRSRV_BRIDGE_OUT_RGXGETLASTRENDERCONTEXTRESETREASON_TAG
 {
@@ -498,7 +464,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXGETLASTRENDERCONTEXTRESETREASON_TAG
 	IMG_UINT32 ui32LastResetJobRef;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXGETLASTRENDERCONTEXTRESETREASON;
-
 
 
 /*******************************************
@@ -511,14 +476,12 @@ typedef struct PVRSRV_BRIDGE_IN_RGXGETPARTIALRENDERCOUNT_TAG
 	IMG_HANDLE hHWRTDataMemDesc;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXGETPARTIALRENDERCOUNT;
 
-
 /* Bridge out structure for RGXGetPartialRenderCount */
 typedef struct PVRSRV_BRIDGE_OUT_RGXGETPARTIALRENDERCOUNT_TAG
 {
 	IMG_UINT32 ui32NumPartialRenders;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXGETPARTIALRENDERCOUNT;
-
 
 
 #endif /* COMMON_RGXTA3D_BRIDGE_H */

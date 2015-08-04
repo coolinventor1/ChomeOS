@@ -338,6 +338,11 @@ PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,
 	return PVRSRV_OK;
 }
 
+SYS_PHYS_ADDRESS_MASK SysDevicePhysAddressMask(void)
+{
+	return SYS_PHYS_ADDRESS_64_BIT;
+}
+
 /******************************************************************************
  End of file (sysconfig.c)
 ******************************************************************************/

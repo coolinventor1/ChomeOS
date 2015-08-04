@@ -898,7 +898,7 @@ static PVRSRV_ERROR _SetupPTE(MMU_CONTEXT *psMMUContext,
 
 	/* Calculate Entry */
 	ui64PxE64 =    psDevPAddr->uiAddr /* Calculate the offset to that base */
-	            >> psConfig->uiLog2Align /* Shift away the useless bits, because the alignment is very coarse and we address by alignment */
+	            >> psConfig->uiAddrLog2Align /* Shift away the useless bits, because the alignment is very coarse and we address by alignment */
 	            << psConfig->uiAddrShift /* Shift back to fit address in the Px entry */
 	             & psConfig->uiAddrMask; /* Delete unused bits */
 	ui64PxE64 |= uiProtFlags;
@@ -944,7 +944,7 @@ static PVRSRV_ERROR _SetupPTE(MMU_CONTEXT *psMMUContext,
 						  pszSymbolicAddr,
 						  uiSymbolicAddrOffset,
 						  psConfig->uiBytesPerEntry,
-						  psConfig->uiLog2Align,
+						  psConfig->uiAddrLog2Align,
 						  psConfig->uiAddrShift,
 						  psConfig->uiAddrMask,
 						  psConfig->uiProtMask,
@@ -997,14 +997,14 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 								IMG_DEVMEM_OFFSET_T uiSymbolicAddrOffset,
 #endif
 								MMU_FLAGS_T uiProtFlags,
-								IMG_UINT8 uiLog2PageSize)
+								IMG_UINT32 uiLog2DataPageSize)
 {
 	PVRSRV_DEVICE_NODE *psDevNode = psMMUContext->psDevNode;
 	MMU_MEMORY_DESC *psMemDesc = &psLevel->sMemDesc;
 	PVRSRV_ERROR eError;
 
 	IMG_UINT32 (*pfnDerivePxEProt4)(IMG_UINT32);
-	IMG_UINT64 (*pfnDerivePxEProt8)(IMG_UINT32, IMG_UINT8);
+	IMG_UINT64 (*pfnDerivePxEProt8)(IMG_UINT32, IMG_UINT32);
 
 	if (!psDevPAddr)
 	{
@@ -1066,10 +1066,10 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 
 			pui32Px = psMemDesc->pvCpuVAddr; /* Give the virtual base address of Px */
 
-			ui64PxE64 = psDevPAddr->uiAddr /* Calculate the offset to that base */
-							>> psConfig->uiLog2Align /* Shift away the useless bits, because the alignment is very coarse and we address by alignment */
-							<< psConfig->uiAddrShift /* Shift back to fit address in the Px entry */
-							& psConfig->uiAddrMask; /* Delete unused bits */
+			ui64PxE64 = psDevPAddr->uiAddr               /* Calculate the offset to that base */
+							>> psConfig->uiAddrLog2Align /* Shift away the unnecessary bits of the address */
+							<< psConfig->uiAddrShift     /* Shift back to fit address in the Px entry */
+							& psConfig->uiAddrMask;      /* Delete unused higher bits */
 
 			ui64PxE64 |= (IMG_UINT64)pfnDerivePxEProt4(uiProtFlags);
 			/* assert that the result fits into 32 bits before writing
@@ -1093,11 +1093,11 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 		{
 			IMG_UINT64 *pui64Px = psMemDesc->pvCpuVAddr; /* Give the virtual base address of Px */
 			
-			pui64Px[uiIndex] = psDevPAddr->uiAddr  /* Calculate the offset to that base */
-								>> psConfig->uiLog2Align
-								<< psConfig->uiAddrShift
-								& psConfig->uiAddrMask;
-			pui64Px[uiIndex] |= pfnDerivePxEProt8(uiProtFlags, uiLog2PageSize);
+			pui64Px[uiIndex] = psDevPAddr->uiAddr             /* Calculate the offset to that base */
+								>> psConfig->uiAddrLog2Align  /* Shift away the unnecessary bits of the address */
+								<< psConfig->uiAddrShift      /* Shift back to fit address in the Px entry */
+								& psConfig->uiAddrMask;       /* Delete unused higher bits */
+			pui64Px[uiIndex] |= pfnDerivePxEProt8(uiProtFlags, uiLog2DataPageSize);
 
 			HTBLOGK(HTB_SF_MMU_PAGE_OP_TABLE,
 				HTBLOG_PTR_BITS_HIGH(psLevel), HTBLOG_PTR_BITS_LOW(psLevel),
@@ -1126,7 +1126,7 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 						  pszSymbolicAddr,
 						  uiSymbolicAddrOffset,
 						  psConfig->uiBytesPerEntry,
-						  psConfig->uiLog2Align,
+						  psConfig->uiAddrLog2Align,
 						  psConfig->uiAddrShift,
 						  psConfig->uiAddrMask,
 						  psConfig->uiProtMask,
@@ -1206,23 +1206,23 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 */
 /*****************************************************************************/
 static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
-								MMU_Levelx_INFO *psLevel,
-								IMG_UINT32 auiStartArray[],
-								IMG_UINT32 auiEndArray[],
-								IMG_UINT32 auiEntriesPerPxArray[],
-								const MMU_PxE_CONFIG *apsConfig[],
-								MMU_LEVEL aeMMULevel[],
-								IMG_UINT32 *pui32CurrentLevel,
-								IMG_UINT32 uiStartIndex,
-								IMG_UINT32 uiEndIndex,
-								IMG_BOOL bFirst,
-								IMG_BOOL bLast)
+							   MMU_Levelx_INFO *psLevel,
+							   IMG_UINT32 auiStartArray[],
+							   IMG_UINT32 auiEndArray[],
+							   IMG_UINT32 auiEntriesPerPxArray[],
+							   const MMU_PxE_CONFIG *apsConfig[],
+							   MMU_LEVEL aeMMULevel[],
+							   IMG_UINT32 *pui32CurrentLevel,
+							   IMG_UINT32 uiStartIndex,
+							   IMG_UINT32 uiEndIndex,
+							   IMG_BOOL bFirst,
+							   IMG_BOOL bLast,
+							   IMG_UINT32 uiLog2DataPageSize)
 {
 	IMG_UINT32 uiThisLevel = *pui32CurrentLevel;
 	const MMU_PxE_CONFIG *psConfig = apsConfig[uiThisLevel];
 	IMG_UINT32 i;
 	IMG_BOOL bFreed = IMG_FALSE;
-	IMG_UINT8 uiLog2PageSize;
 
 	/* Sanity check */
 	PVR_ASSERT(*pui32CurrentLevel < MMU_MAX_LEVEL);
@@ -1272,7 +1272,7 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 								auiEndArray, auiEntriesPerPxArray,
 								apsConfig, aeMMULevel, pui32CurrentLevel,
 								uiNextStartIndex, uiNextEndIndex,
-								bNextFirst, bNextLast))
+								bNextFirst, bNextLast, uiLog2DataPageSize))
 			{
 				/* The level below us is empty, drop the refcount and clear the pointer */
 				psLevel->ui32RefCount--;
@@ -1283,7 +1283,6 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 				{
 					PVRSRV_ERROR eError;
 
-					uiLog2PageSize = apsConfig[MMU_LEVEL_1]->uiLog2Align;
 					/* Un-wire the entry */
 					eError = _SetupPxE(psMMUContext,
 									psLevel,
@@ -1294,10 +1293,10 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 #if defined(PDUMP)
 									NULL,	/* Only required for data page */
 									NULL,	/* Only required for data page */
-									0,			/* Only required for data page */
+									0,      /* Only required for data page */
 #endif
 									MMU_PROTFLAGS_INVALID,
-									uiLog2PageSize);		
+									uiLog2DataPageSize);		
 
 					PVR_ASSERT(eError == PVRSRV_OK);
 				}
@@ -1392,7 +1391,8 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 									IMG_UINT32 uiStartIndex,
 									IMG_UINT32 uiEndIndex,
 									IMG_BOOL bFirst,
-									IMG_BOOL bLast)
+									IMG_BOOL bLast,
+									IMG_UINT32 uiLog2DataPageSize)
 {
 	IMG_UINT32 uiThisLevel = *pui32CurrentLevel; /* Starting with 0 */
 	const MMU_PxE_CONFIG *psConfig = apsConfig[uiThisLevel]; /* The table config for the current level */
@@ -1418,7 +1418,6 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 			IMG_UINT32 uiNextEndIndex;
 			IMG_BOOL bNextFirst;
 			IMG_BOOL bNextLast;
-			IMG_UINT8 uiLog2PageSize;
 
 			/* If there is already a next Px level existing, do not allocate it */
 			if (!psLevel->apsNextLevel[i])
@@ -1451,14 +1450,13 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 				eError = _PxMemAlloc(psMMUContext, uiNextEntries, apsConfig[uiThisLevel + 1],
 										aeMMULevel[uiThisLevel + 1],
 										&psNextLevel->sMemDesc,
-										psConfig->uiLog2Align);
+										psConfig->uiAddrLog2Align);
 				if (eError != PVRSRV_OK)
 				{
 					uiAllocState = 1;
 					goto e0;
 				}
 
-				uiLog2PageSize = apsConfig[MMU_LEVEL_1]->uiLog2Align;
 				/* Wire up the entry */
 				eError = _SetupPxE(psMMUContext,
 									psLevel,
@@ -1467,12 +1465,12 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 									aeMMULevel[uiThisLevel],
 									&psNextLevel->sMemDesc.sDevPAddr,
 #if defined(PDUMP)
-									NULL,	/* Only required for data page */
-									NULL,	/* Only required for data page */
-									0,			/* Only required for data page */
+									NULL, /* Only required for data page */
+									NULL, /* Only required for data page */
+									0,    /* Only required for data page */
 #endif
 									0,
-									uiLog2PageSize);
+									uiLog2DataPageSize);
 
 				if (eError != PVRSRV_OK)
 				{
@@ -1510,16 +1508,17 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 			/* Recurse into the next level */
 			(*pui32CurrentLevel)++;
 			eError = _MMU_AllocLevel(psMMUContext, psLevel->apsNextLevel[i],
-										auiStartArray,
-										auiEndArray,
-										auiEntriesPerPxArray,
-										apsConfig,
-										aeMMULevel,
-										pui32CurrentLevel,
-										uiNextStartIndex,
-										uiNextEndIndex,
-										bNextFirst,
-										bNextLast);
+									 auiStartArray,
+									 auiEndArray,
+									 auiEntriesPerPxArray,
+									 apsConfig,
+									 aeMMULevel,
+									 pui32CurrentLevel,
+									 uiNextStartIndex,
+									 uiNextEndIndex,
+									 bNextFirst,
+									 bNextLast,
+									 uiLog2DataPageSize);
 			(*pui32CurrentLevel)--;
 			if (eError != PVRSRV_OK)
 			{
@@ -1544,8 +1543,8 @@ e0:
 	PVR_DPF((PVR_DBG_ERROR, "_MMU_AllocLevel: Error %d allocating Px for level %d in stage %d"
 							,eError, aeMMULevel[uiThisLevel], uiAllocState));
 
-	/* the start value of index variable i is nor initialized on purpose 
-	   indeed this for loop deinitialize what has already been initialized 
+	/* the start value of index variable i is nor initialised on purpose 
+	   indeed this for loop deinitialise what has already been initialised 
 	   just before failing in reverse order. So the i index has already the
 	   right value. */
 	for (/* i already set */ ; i>= uiStartIndex  &&  i< uiEndIndex; i--)
@@ -1590,7 +1589,7 @@ e0:
 											auiEntriesPerPxArray, apsConfig,
 											aeMMULevel, pui32CurrentLevel,
 											uiNextStartIndex, uiNextEndIndex,
-											bNextFirst, bNextLast))
+											bNextFirst, bNextLast, uiLog2DataPageSize))
 						{
 							psLevel->ui32RefCount--;
 							psLevel->apsNextLevel[i] = NULL;
@@ -1659,16 +1658,10 @@ e0:
 @Input          apsConfig               Array of PxE configs (one for each level)
 
 @Input          aeMMULevel              Array of MMU levels (one for each level)
-@Input          apsConfig               Array of PxE configs (one for each level)
 
-@Input          aeMMULevel              Array of MMU levels (one for each level)
+@Input          ppsMMUDevVAddrConfig    Device virtual address config
 
-@Input          pui32CurrentLevel       Pointer to a variable which is set to our
-                                        current level 
-
-@Input          uiStartIndex            Start index of the range to free
-
-@Input          uiEndIndex              End index of the range to free
+@Input			phPriv					Private data of page size config		
 
 @Return         IMG_TRUE if the last reference to psLevel was dropped
 */
@@ -1780,7 +1773,7 @@ static void _MMU_PutLevelData(MMU_CONTEXT *psMMUContext, IMG_HANDLE hPriv)
 
 @Input          sDevVAddrEnd            End device virtual address
 
-@Input          uiProtFlags             Generic MMU protection flags
+@Input          uiLog2DataPageSize      Page size of the data pages
 
 @Return         PVRSRV_OK if the allocation was successful
 */
@@ -1789,8 +1782,7 @@ static PVRSRV_ERROR
 _AllocPageTables(MMU_CONTEXT *psMMUContext,
                  IMG_DEV_VIRTADDR sDevVAddrStart,
                  IMG_DEV_VIRTADDR sDevVAddrEnd,
-                 MMU_FLAGS_T uiProtFlags,
-                 IMG_UINT8 uiLog2PageSize)
+                 IMG_UINT32 uiLog2DataPageSize)
 {
 	PVRSRV_ERROR eError;
 	IMG_UINT32 auiStartArray[MMU_MAX_LEVEL];
@@ -1817,7 +1809,7 @@ _AllocPageTables(MMU_CONTEXT *psMMUContext,
 #endif
 
 	_MMU_GetLevelData(psMMUContext, sDevVAddrStart, sDevVAddrEnd,
-						(IMG_UINT32) uiLog2PageSize, auiStartArray, auiEndArray,
+						(IMG_UINT32) uiLog2DataPageSize, auiStartArray, auiEndArray,
 						auiEntriesPerPx, apsConfig, aeMMULevel,
 						&psDevVAddrConfig, &hPriv);
 
@@ -1829,7 +1821,7 @@ _AllocPageTables(MMU_CONTEXT *psMMUContext,
 								auiStartArray, auiEndArray, auiEntriesPerPx,
 								apsConfig, aeMMULevel, &ui32CurrentLevel,
 								auiStartArray[0], auiEndArray[0],
-								IMG_TRUE, IMG_TRUE);
+								IMG_TRUE, IMG_TRUE, uiLog2DataPageSize);
 
 	_MMU_PutLevelData(psMMUContext, hPriv);
 
@@ -1848,13 +1840,15 @@ _AllocPageTables(MMU_CONTEXT *psMMUContext,
 
 @Input          sDevVAddrEnd            End device virtual address
 
+@Input          uiLog2DataPageSize      Page size of the data pages
+
 @Return         None
 */
 /*****************************************************************************/
 static void _FreePageTables(MMU_CONTEXT *psMMUContext,
 							IMG_DEV_VIRTADDR sDevVAddrStart,
 							IMG_DEV_VIRTADDR sDevVAddrEnd,
-							IMG_UINT8 uiLog2PageSize)
+							IMG_UINT32 uiLog2DataPageSize)
 {
 	IMG_UINT32 auiStartArray[MMU_MAX_LEVEL];
 	IMG_UINT32 auiEndArray[MMU_MAX_LEVEL];
@@ -1873,7 +1867,7 @@ static void _FreePageTables(MMU_CONTEXT *psMMUContext,
 			 ));
 
 	_MMU_GetLevelData(psMMUContext, sDevVAddrStart, sDevVAddrEnd,
-						uiLog2PageSize, auiStartArray, auiEndArray,
+						uiLog2DataPageSize, auiStartArray, auiEndArray,
 						auiEntriesPerPx, apsConfig, aeMMULevel,
 						&psDevVAddrConfig, &hPriv);
 
@@ -1885,7 +1879,7 @@ static void _FreePageTables(MMU_CONTEXT *psMMUContext,
 					auiStartArray, auiEndArray, auiEntriesPerPx,
 					apsConfig, aeMMULevel, &ui32CurrentLevel,
 					auiStartArray[0], auiEndArray[0],
-					IMG_TRUE, IMG_TRUE);
+					IMG_TRUE, IMG_TRUE, uiLog2DataPageSize);
 
 	_MMU_PutLevelData(psMMUContext, hPriv);
 }
@@ -2304,7 +2298,7 @@ MMU_Alloc (MMU_CONTEXT *psMMUContext,
 	sDevVAddrEnd.uiAddr += uSize;
 
 	OSLockAcquire(psMMUContext->hLock);
-	eError = _AllocPageTables(psMMUContext, *psDevVAddr, sDevVAddrEnd, uiProtFlags, uiLog2PageSize);
+	eError = _AllocPageTables(psMMUContext, *psDevVAddr, sDevVAddrEnd, uiLog2PageSize);
 	OSLockRelease(psMMUContext->hLock);
 
 	if (eError != PVRSRV_OK)
@@ -2325,7 +2319,7 @@ void
 MMU_Free (MMU_CONTEXT *psMMUContext,
           IMG_DEV_VIRTADDR sDevVAddr,
           IMG_DEVMEM_SIZE_T uiSize,
-          IMG_UINT8 uiLog2PageSize)
+          IMG_UINT32 uiLog2DataPageSize)
 {
 	IMG_DEV_VIRTADDR sDevVAddrEnd;
 
@@ -2344,7 +2338,7 @@ MMU_Free (MMU_CONTEXT *psMMUContext,
 
 	OSLockAcquire(psMMUContext->hLock);
 
-	_FreePageTables(psMMUContext, sDevVAddr, sDevVAddrEnd, uiLog2PageSize);
+	_FreePageTables(psMMUContext, sDevVAddr, sDevVAddrEnd, uiLog2DataPageSize);
 
 	OSLockRelease(psMMUContext->hLock);
 }
@@ -3222,7 +3216,7 @@ MMU_ChangeValidity(MMU_CONTEXT *psMMUContext,
 							  aszSymbolicAddress,
 							  uiSymbolicAddrOffset,
 							  psConfig->uiBytesPerEntry,
-							  psConfig->uiLog2Align,
+							  psConfig->uiAddrLog2Align,
 							  psConfig->uiAddrShift,
 							  psConfig->uiAddrMask,
 							  psConfig->uiProtMask,

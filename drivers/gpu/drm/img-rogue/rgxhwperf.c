@@ -1128,7 +1128,10 @@ void RGXHWPerfHostDeInit(void)
 		gpsRgxDevInfo->hLockHWPerfHostStream = NULL;
 	}
 
-	gpsRgxDevInfo->bHWPerfHostEnabled = IMG_FALSE;
+	if (gpsRgxDevInfo)
+	{
+		gpsRgxDevInfo->bHWPerfHostEnabled = IMG_FALSE;
+	}
 }
 
 void RGXHWPerfHostSetEventFilter(IMG_UINT32 ui32Filter)
@@ -1206,9 +1209,6 @@ static void RGXHWPerfFTraceCmdCompleteNotify(PVRSRV_CMDCOMP_HANDLE);
 static PVRSRV_ERROR RGXHWPerfFTraceGPUEnable(void)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
-	/* FIXME: This is a temporary solution. Remove this when DebugFS entry for
-	 * controlling HWPerfHost filter is added.
-	 * We use host filter because at this point only one bit is used. */
 	IMG_UINT64 ui64UFOFilter = RGX_HWPERF_EVENT_MASK_VALUE(RGX_HWPERF_UFO)
 			& ((IMG_UINT64) gpsRgxDevInfo->ui32HWPerfHostFilter) << 32;
 

@@ -815,12 +815,6 @@ static void _RGXDecodeBIFReqTags(RGXDBG_BIF_ID	eBankID,
 				}
 				switch (ui32GroupEnc)
 				{
-#if defined(RGX_FEATURE_XT_TOP_INFRASTRUCTURE)
-					case 0x0: pszGroupEnc = "PDS_REQ"; break;
-					case 0x1: pszGroupEnc = "USC_REQ"; break;
-					case 0x2: pszGroupEnc = "MADD_REQ"; break;
-					case 0x3: pszGroupEnc = "USCB_USC"; break;
-#else
 					case 0x0: pszGroupEnc = "TPUA_USC"; break;
 					case 0x1: pszGroupEnc = "TPUB_USC"; break;
 					case 0x2: pszGroupEnc = "USCA_USC"; break;
@@ -832,7 +826,6 @@ static void _RGXDecodeBIFReqTags(RGXDBG_BIF_ID	eBankID,
 					case 0x5: pszGroupEnc = "UPUC_USC"; break;
 					case 0x6: pszGroupEnc = "TPUC_USC"; break;
 					case 0x7: pszGroupEnc = "PDSRW"; break;
-#endif
 #endif
 				}
 				switch (ui32Group)
@@ -2720,7 +2713,7 @@ static void _RGXDumpRGXDebugSummary(DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
 				ui64RegValMMUStatus = OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_TEXAS_BIF_FAULT_BANK0_MMU_STATUS);
 				ui64RegValREQStatus = OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_TEXAS_BIF_FAULT_BANK0_REQ_STATUS);
 
-				_RGXDumpRGXBIFBank(pfnDumpDebugPrintf, psDevInfo, RGXDBG_TEXAS, ui64RegValMMUStatus, ui64RegValREQStatus, 0, 0, IMG_TRUE);
+				_RGXDumpRGXBIFBank(pfnDumpDebugPrintf, psDevInfo, RGXDBG_TEXAS_BIF, ui64RegValMMUStatus, ui64RegValREQStatus, 0, 0, IMG_TRUE);
 			}
 		}
 #else

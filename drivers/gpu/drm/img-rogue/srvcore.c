@@ -83,6 +83,22 @@ PVRSRV_BRIDGE_DISPATCH_TABLE_ENTRY g_BridgeDispatchTable[BRIDGE_DISPATCH_TABLE_E
 #define 	PVR_DISPATCH_OFFSET_LAST_FUNC 			1
 #define		PVR_DISPATCH_OFFSET_ARRAY_MAX 			2
 
+#define PVR_BUFFER_POOL_MAX 10
+#define PVR_BUFFER_POOL_IN_BUFFER_SIZE 0x200
+#define PVR_BUFFER_POOL_OUT_BUFFER_SIZE 0x100
+
+typedef struct
+{
+	IMG_BOOL bTaken;
+	void *pvBuffer;
+} PVR_POOL_BUFFER;
+
+static struct
+{
+	POS_LOCK hLock;
+	IMG_UINT uiCount;
+	PVR_POOL_BUFFER asPool[PVR_BUFFER_POOL_MAX];
+} *g_psBridgePool = NULL;
 
 static IMG_UINT16 g_BridgeDispatchTableStartOffsets[BRIDGE_DISPATCH_TABLE_START_ENTRY_COUNT][PVR_DISPATCH_OFFSET_ARRAY_MAX];
 
@@ -603,9 +619,7 @@ _SetDispatchTableEntry(IMG_UINT32 ui32BridgeGroup,
 					   const IMG_CHAR *pszFunctionName,
 					   POS_LOCK hBridgeLock,
 					   const IMG_CHAR *pszBridgeLockName,
-					   IMG_BYTE* pbyBridgeBuffer,
-					   IMG_UINT32 ui32BridgeInBufferSize,
-					   IMG_UINT32 ui32BridgeOutBufferSize)
+					   IMG_BOOL bUseLock)
 {
 	static IMG_UINT32 ui32PrevIndex = IMG_UINT32_MAX;		/* -1 */
 #if !defined(DEBUG)
@@ -720,9 +734,7 @@ _SetDispatchTableEntry(IMG_UINT32 ui32BridgeGroup,
 
 	g_BridgeDispatchTable[ui32Index].pfFunction = pfFunction;
 	g_BridgeDispatchTable[ui32Index].hBridgeLock = hBridgeLock;
-	g_BridgeDispatchTable[ui32Index].pvBridgeBuffer = (void *) pbyBridgeBuffer;
-	g_BridgeDispatchTable[ui32Index].ui32BridgeInBufferSize = ui32BridgeInBufferSize;
-	g_BridgeDispatchTable[ui32Index].ui32BridgeOutBufferSize = ui32BridgeOutBufferSize;
+	g_BridgeDispatchTable[ui32Index].bUseLock = bUseLock;
 #if defined(DEBUG_BRIDGE_KM)
 	g_BridgeDispatchTable[ui32Index].pszIOCName = pszIOCName;
 	g_BridgeDispatchTable[ui32Index].pszFunctionName = pszFunctionName;
@@ -760,6 +772,137 @@ PVRSRVInitSrvDisconnectKM(CONNECTION_DATA *psConnection,
 	return eError;
 }
 
+PVRSRV_ERROR BridgeBufferPoolCreate(void)
+{
+	PVRSRV_ERROR eError;
+
+	PVR_DPF((PVR_DBG_VERBOSE, "BridgePoolCreate: Creating bridge buffer pool."));
+
+	g_psBridgePool = OSAllocZMem(sizeof(*g_psBridgePool));
+	if (g_psBridgePool == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "BridgePoolCreate: Failed to allocate memory "
+				"for the bridge buffer pool."));
+		return PVRSRV_ERROR_OUT_OF_MEMORY;
+	}
+
+	eError = OSLockCreate(&g_psBridgePool->hLock, LOCK_TYPE_PASSIVE);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "BridgePoolCreate: Failed to create lock "
+				"for the bridge buffer pool."));
+		OSFREEMEM(g_psBridgePool);
+		return eError;
+	}
+
+	return PVRSRV_OK;
+}
+
+void BridgeBufferPoolDestroy(void)
+{
+	IMG_UINT i;
+
+	PVR_DPF((PVR_DBG_VERBOSE, "Destroying bridge buffer pool."));
+
+	for (i = 0; i < g_psBridgePool->uiCount; i++)
+		OSFreeMem(g_psBridgePool->asPool[i].pvBuffer);
+
+	OSLockDestroy(g_psBridgePool->hLock);
+	OSFREEMEM(g_psBridgePool);
+}
+
+static PVR_POOL_BUFFER *_BridgePoolAcquireBuffer(void **ppvBridgeIn,
+                                                 IMG_UINT32 *ui32BridgeInBufferSize,
+                                                 void **ppvBridgeOut,
+                                                 IMG_UINT32 *ui32BridgeOutBufferSize)
+{
+	PVR_POOL_BUFFER *psPoolBuffer = NULL;
+	IMG_UINT i;
+
+	PVR_ASSERT(g_psBridgePool != NULL);
+	PVR_ASSERT(ppvBridgeIn != NULL && ppvBridgeOut != NULL);
+	PVR_ASSERT(ui32BridgeInBufferSize != NULL &&
+	           ui32BridgeOutBufferSize != NULL);
+
+	OSLockAcquire(g_psBridgePool->hLock);
+
+	for (i = 0; i < PVR_BUFFER_POOL_MAX; i++)
+	{
+		PVR_POOL_BUFFER *psBuffer = &g_psBridgePool->asPool[i];
+
+		if (psBuffer->pvBuffer != NULL)
+		{
+			if (psBuffer->bTaken)
+				continue;
+
+			PVR_DPF((PVR_DBG_VERBOSE, "_BridgePoolAcquireBuffer: "
+			        "Reusing buffer %p.", psBuffer->pvBuffer));
+
+			psBuffer->bTaken = IMG_TRUE;
+			*ppvBridgeIn = psBuffer->pvBuffer;
+			*ui32BridgeInBufferSize = PVR_BUFFER_POOL_IN_BUFFER_SIZE;
+			*ppvBridgeOut = ((IMG_BYTE *) psBuffer->pvBuffer) +
+			        PVR_BUFFER_POOL_IN_BUFFER_SIZE;
+			*ui32BridgeOutBufferSize = PVR_BUFFER_POOL_OUT_BUFFER_SIZE;
+
+			psPoolBuffer = psBuffer;
+			goto return_;
+		}
+		else
+		{
+			PVR_DPF((PVR_DBG_VERBOSE, "_BridgePoolAcquireBuffer: "
+			        "Allocating new bridge buffer."));
+
+			psBuffer->pvBuffer = OSAllocMem(PVR_BUFFER_POOL_IN_BUFFER_SIZE +
+			                                PVR_BUFFER_POOL_OUT_BUFFER_SIZE);
+			if (psBuffer->pvBuffer == NULL)
+			{
+				PVR_DPF((PVR_DBG_ERROR, "_BridgePoolAcquireBuffer: "
+				        "Out of memory! Could not allocate new buffer."));
+				goto return_;
+			}
+
+			*ppvBridgeIn = psBuffer->pvBuffer;
+			*ui32BridgeInBufferSize = PVR_BUFFER_POOL_IN_BUFFER_SIZE;
+			*ppvBridgeOut = ((IMG_BYTE *) psBuffer->pvBuffer) +
+			        PVR_BUFFER_POOL_IN_BUFFER_SIZE;
+			*ui32BridgeOutBufferSize = PVR_BUFFER_POOL_OUT_BUFFER_SIZE;
+			g_psBridgePool->uiCount++;
+
+			psPoolBuffer = psBuffer;
+			goto return_;
+		}
+	}
+
+	PVR_DPF((PVR_DBG_ERROR, "_BridgePoolAcquireBuffer: "
+	        "Not enough buffers in the pool."));
+
+return_:
+	OSLockRelease(g_psBridgePool->hLock);
+
+	return psPoolBuffer;
+}
+
+static void _BridgePoolReleaseBuffers(PVR_POOL_BUFFER *psBuffer)
+{
+	PVR_ASSERT(g_psBridgePool != NULL);
+
+	if (psBuffer == NULL)
+	{
+		PVR_DPF((PVR_DBG_WARNING, "%s: Called release on NULL buffer",
+		        __FUNCTION__));
+		return;
+	}
+
+	OSLockAcquire(g_psBridgePool->hLock);
+
+	PVR_DPF((PVR_DBG_VERBOSE, "_BridgePoolReleaseBuffers: "
+	        "Releasing buffer %p.", psBuffer->pvBuffer));
+	psBuffer->bTaken = IMG_FALSE;
+
+	OSLockRelease(g_psBridgePool->hLock);
+}
+
 IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
                           PVRSRV_BRIDGE_PACKAGE   * psBridgePackageKM)
 {
@@ -771,6 +914,7 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 	IMG_INT      err          = -EFAULT;
 	IMG_UINT32	ui32BridgeInBufferSize;
 	IMG_UINT32	ui32BridgeOutBufferSize;
+	PVR_POOL_BUFFER *psPoolBuffer = NULL;
 
 #if defined(DEBUG_BRIDGE_KM_STOP_AT_DISPATCH)
 	PVR_DBG_BREAK;
@@ -816,34 +960,54 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 	g_BridgeGlobalStats.ui32IOCTLCount++;
 #endif
 
-	if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock)
-	{
-		/* Acquire module specific bridge lock */
-		OSLockAcquire(g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock);
-		
-		/* Use buffers which are allocated for this bridge module */
-		psBridgeIn = g_BridgeDispatchTable[ui32DispatchTableEntry].pvBridgeBuffer;
-		ui32BridgeInBufferSize = g_BridgeDispatchTable[ui32DispatchTableEntry].ui32BridgeInBufferSize;
-		psBridgeOut = (void *)((IMG_PBYTE)psBridgeIn + ui32BridgeInBufferSize);
-		ui32BridgeOutBufferSize = g_BridgeDispatchTable[ui32DispatchTableEntry].ui32BridgeOutBufferSize;
-	}
-	else
+	if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock == NULL &&
+	    g_BridgeDispatchTable[ui32DispatchTableEntry].bUseLock)
 	{
 		/* Acquire default global bridge lock if calling module has no independent lock */
 		OSAcquireBridgeLock();
 
 		/* Request for global bridge buffers */
 		OSGetGlobalBridgeBuffers(&psBridgeIn,
-					&ui32BridgeInBufferSize,
-					&psBridgeOut,
-					&ui32BridgeOutBufferSize);
+		                         &ui32BridgeInBufferSize,
+		                         &psBridgeOut,
+		                         &ui32BridgeOutBufferSize);
 	}
-	
-	/* check we are not using a bigger bridge than allocated */
-#if defined(DEBUG)
-	PVR_ASSERT(psBridgePackageKM->ui32InBufferSize <= ui32BridgeInBufferSize);
-	PVR_ASSERT(psBridgePackageKM->ui32OutBufferSize <= ui32BridgeOutBufferSize);
-#endif
+	else
+	{
+		if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock != NULL &&
+		    g_BridgeDispatchTable[ui32DispatchTableEntry].bUseLock)
+		{
+			OSLockAcquire(g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock);
+		}
+
+		psPoolBuffer = _BridgePoolAcquireBuffer(&psBridgeIn,
+		                                        &ui32BridgeInBufferSize,
+		                                        &psBridgeOut,
+		                                        &ui32BridgeOutBufferSize);
+		if (psPoolBuffer == NULL)
+		{
+			err = PVRSRV_ERROR_OUT_OF_MEMORY;
+			goto unlock_and_return_error;
+		}
+	}
+
+	if (psBridgePackageKM->ui32InBufferSize > ui32BridgeInBufferSize)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Bridge input buffer too small "
+		        "(data size %u, buffer size %u)!", __FUNCTION__,
+		        psBridgePackageKM->ui32InBufferSize, ui32BridgeInBufferSize));
+		err = PVRSRV_ERROR_BUFFER_TOO_SMALL;
+		goto unlock_and_return_error;
+	}
+
+	if (psBridgePackageKM->ui32OutBufferSize > ui32BridgeOutBufferSize)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Bridge output buffer too small "
+		        "(data size %u, buffer size %u)!", __FUNCTION__,
+		        psBridgePackageKM->ui32OutBufferSize, ui32BridgeOutBufferSize));
+		err = PVRSRV_ERROR_BUFFER_TOO_SMALL;
+		goto unlock_and_return_error;
+	}
 
 	if((CopyFromUserWrapper (psConnection,
 					ui32DispatchTableEntry,
@@ -864,7 +1028,7 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 		goto unlock_and_return_error;
 	}
 
-	if(ui32DispatchTableEntry > (BRIDGE_DISPATCH_TABLE_ENTRY_COUNT))
+	if(ui32DispatchTableEntry >= (BRIDGE_DISPATCH_TABLE_ENTRY_COUNT))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: ui32DispatchTableEntry = %d is out if range!",
 				 __FUNCTION__, ui32DispatchTableEntry));
@@ -911,14 +1075,22 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 	err = 0;
 
 unlock_and_return_error:
-	if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock)
-	{
-		OSLockRelease(g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock);
-	}
-	else
+	if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock == NULL &&
+	    g_BridgeDispatchTable[ui32DispatchTableEntry].bUseLock)
 	{
 		OSReleaseBridgeLock();
 	}
+	else
+	{
+		if (g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock != NULL &&
+		    g_BridgeDispatchTable[ui32DispatchTableEntry].bUseLock)
+		{
+			OSLockRelease(g_BridgeDispatchTable[ui32DispatchTableEntry].hBridgeLock);
+		}
+
+		_BridgePoolReleaseBuffers(psPoolBuffer);
+	}
+
 return_error:
 	if (err)
 	{

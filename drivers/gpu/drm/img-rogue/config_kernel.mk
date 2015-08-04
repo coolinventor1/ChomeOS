@@ -18,6 +18,10 @@ else
 override BUILD := release
 override PVR_BUILD_TYPE := release
 endif
+ifeq ($(CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT),y)
+override RGX_FW_FILENAME := rgx.fw
+override SUPPORT_KERNEL_SRVINIT := 1
+endif
 ifeq ($(CONFIG_DRM_POWERVR_ROGUE_DVFS),y)
 override PVR_DVFS := 1
 endif

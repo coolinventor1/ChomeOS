@@ -137,6 +137,8 @@ retry:
 fail:
 	while (i--) {
 		resv = pmr_reservation_object_get(pmrs[i]);
+		if (WARN_ON_ONCE(!resv))
+			continue;
 		ww_mutex_unlock(&resv->lock);
 	}
 
@@ -164,6 +166,8 @@ pvr_buffer_sync_pmrs_unlock(u32 nr_pmrs, PMR **pmrs)
 
 	for (i = 0; i < nr_pmrs; i++) {
 		resv = pmr_reservation_object_get(pmrs[i]);
+		if (WARN_ON_ONCE(!resv))
+			continue;
 		ww_mutex_unlock(&resv->lock);
 	}
 
@@ -182,7 +186,11 @@ pvr_buffer_sync_pmrs_fence_count(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 
 	for (i = 0; i < nr_pmrs; i++) {
 		exclusive = !!(pmr_flags[i] & PVR_BUFFER_FLAG_WRITE);
+
 		resv = pmr_reservation_object_get(pmrs[i]);
+		if (WARN_ON_ONCE(!resv))
+			continue;
+
 		resv_list = reservation_object_get_list(resv);
 		fence = reservation_object_get_excl(resv);
 
@@ -213,22 +221,19 @@ pvr_buffer_sync_check_fences_create(u32 nr_pmrs, PMR **pmrs, u32 *pmr_flags)
 	if (!data)
 		return NULL;
 
-	/*
-	 * Even if there are no fences to check we still want to return
-	 * check data as it's used to keep the update fence around
-	 * until the HW has finished with it.
-	 */
 	fence_count = pvr_buffer_sync_pmrs_fence_count(nr_pmrs, pmrs,
 						       pmr_flags);
-	if (!fence_count)
-		return data;
-
-	data->fences = kcalloc(fence_count, sizeof(*data->fences), GFP_KERNEL);
-	if (!data->fences)
-		goto err_check_data_free;
+	if (fence_count) {
+		data->fences = kcalloc(fence_count, sizeof(*data->fences),
+				       GFP_KERNEL);
+		if (!data->fences)
+			goto err_check_data_free;
+	}
 
 	for (i = 0; i < nr_pmrs; i++) {
 		resv = pmr_reservation_object_get(pmrs[i]);
+		if (WARN_ON_ONCE(!resv))
+			continue;
 
 		exclusive = !!(pmr_flags[i] & PVR_BUFFER_FLAG_WRITE);
 		if (!exclusive) {
@@ -338,8 +343,10 @@ pvr_buffer_sync_append_fences(u32 nr,
 	}
 
 	/* Copy the original data */
-	memcpy(ufo_addresses_new, ufo_addresses, sizeof(*ufo_addresses) * nr);
-	memcpy(values_new, values, sizeof(*values) * nr);
+	if (nr) {
+		memcpy(ufo_addresses_new, ufo_addresses, sizeof(*ufo_addresses) * nr);
+		memcpy(values_new, values, sizeof(*values) * nr);
+	}
 
 	/* Append the fence data */
 	for (i = 0; i < nr_fences; i++) {
@@ -556,6 +563,9 @@ finish:
 void
 pvr_buffer_sync_append_abort(struct pvr_buffer_sync_append_data *data)
 {
+	if (!data)
+		return;
+
 	if (!data->appended)
 		goto finish;
 

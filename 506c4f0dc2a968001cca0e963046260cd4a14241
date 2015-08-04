@@ -1401,6 +1401,24 @@
     },
     {
       "key": {
+        "uuid": "58095adc_e04796f0",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-08-04T08:45:15Z",
+      "side": 1,
+      "message": "We already use mtk_vcodec_ctx as private of vb2_queue.",
+      "parentUuid": "981e7258_bddbc38f",
+      "revId": "506c4f0dc2a968001cca0e963046260cd4a14241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_dc532161",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_drv.h",
         "patchSetId": 26

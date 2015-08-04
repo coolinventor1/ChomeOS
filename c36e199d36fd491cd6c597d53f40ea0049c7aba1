@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cadad034_d2ae5269",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-04T23:42:41Z",
+      "side": 1,
+      "message": "What happened to the branch?",
+      "revId": "c36e199d36fd491cd6c597d53f40ea0049c7aba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -757,28 +757,37 @@
 		};
 
 		crtc_main: crtc0@1400c000 {
-			compatible = "mediatek,mt8173-crtc-main";
-			interrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_LOW>,
+			compatible = "mediatek,mt8173-crtc-ddp";
+			interrupts = <GIC_SPI 180 IRQ_TYPE_LEVEL_LOW>,
 				     <GIC_SPI 181 IRQ_TYPE_LEVEL_LOW>;
 			reg = <0 0x1400c000 0 0x1000>,	/* OVL0 */
-			      <0 0x1400e000 0 0x1000>,	/* RDMA0 */
 			      <0 0x14013000 0 0x1000>,	/* COLOR0 */
 			      <0 0x14015000 0 0x1000>,	/* AAL */
-			      <0 0x1401a000 0 0x1000>,	/* UFOE */
-			      <0 0x14023000 0 0x1000>;	/* OD */
+			      <0 0x14023000 0 0x1000>,	/* OD */
+			      <0 0x1400e000 0 0x1000>,	/* RDMA0 */
+			      <0 0x1401a000 0 0x1000>;	/* UFOE */
 			clocks = <&mmsys CLK_MM_DISP_OVL0>,
-				 <&mmsys CLK_MM_DISP_RDMA0>,
 				 <&mmsys CLK_MM_DISP_COLOR0>,
 				 <&mmsys CLK_MM_DISP_AAL>,
-				 <&mmsys CLK_MM_DISP_UFOE>,
-				 <&mmsys CLK_MM_DISP_OD>;
+				 <&mmsys CLK_MM_DISP_OD>,
+				 <&mmsys CLK_MM_DISP_RDMA0>,
+				 <&mmsys CLK_MM_DISP_UFOE>;
 			clock-names = "ovl0_disp",
-				      "rdma0_disp",
 				      "color0_disp",
 				      "aal_disp",
-				      "ufoe_disp",
-				      "od_disp";
+				      "od_disp",
+				      "rdma0_disp",
+				      "ufoe_disp";
 			ddp = <&ddp>;
+			ddp-comp-nr = <8>;
+			ddp-comp-names = "OVL0",
+				"COLOR0",
+				"AAL",
+				"OD",
+				"RDMA0",
+				"UFOE",
+				"DSI0",
+				"PWM0";
 		};
 
 		pwm0: pwm@1401e000 {

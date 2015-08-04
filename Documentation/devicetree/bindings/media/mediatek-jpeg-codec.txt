@@ -1,0 +1,33 @@
+* Mediatek JPEG Codec
+
+Mediatek JPEG Codec device driver is a v4l2 driver which can decode
+JPEG-encoded video frames.
+
+Required properties:
+  - compatible : "mediatek,mt8173-jpgdec"
+  - reg : Physical base address of the jpeg codec registers and length of
+        memory mapped region.
+  - interrupts : interrupt number to the cpu.
+  - clocks : clock name from clock manager
+  - clock-names: the clocks of the jpeg codec H/W
+  - power-domains : a phandle to the power domain.
+  - larb : must contain the larbes of current platform
+  - iommus : Mediatek IOMMU H/W has designed the fixed associations with
+        the multimedia H/W. and there is only one multimedia iommu domain.
+        "iommus = <&iommu portid>" the "portid" is from
+        dt-bindings\iommu\mt8173-iommu-port.h, it means that this portid will
+        enable iommu. The portid default is disable iommu if "<&iommu portid>"
+        don't be added.
+
+Example:
+	jpegdec: jpegdec@18004000 {
+		compatible = "mediatek,mt8173-jpgdec";
+		reg = <0 0x18004000 0 0x1000>;
+		interrupts = <GIC_SPI 203 IRQ_TYPE_LEVEL_LOW>;
+		clocks = <&vencsys CLK_VENC_CKE3>;
+		clock-names = "MT_CG_VENC_JPGDEC";
+		power-domains = <&scpsys MT8173_POWER_DOMAIN_VENC>;
+		larb = <&larb3>;
+		iommus = <&iommu M4U_LARB3_ID M4U_PORT_JPGDEC_WDMA>,
+			 <&iommu M4U_LARB3_ID M4U_PORT_JPGDEC_BSDMA>;
+	};

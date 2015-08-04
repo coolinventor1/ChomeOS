@@ -21,6 +21,7 @@
 #include <linux/of_platform.h>
 #include <linux/irqchip.h>
 #include <linux/memblock.h>
+#include <linux/cpuquiet.h>
 #include <asm/mach/arch.h>
 #include <asm/mach/map.h>
 #include <asm/hardware/cache-l2x0.h>
@@ -110,6 +111,16 @@ static void __init rockchip_dt_init(void)
 	rockchip_panic_init();
 }
 
+static const __initconst struct cpuquiet_platform_info plat_info = {
+	.plat_name = "rockchip",
+	.avg_hotplug_latency_ms = 2,
+};
+
+static void __init rockchip_dt_init_late(void)
+{
+	cpuquiet_init(&plat_info);
+}
+
 static void __init rockchip_memory_init(void)
 {
 	memblock_reserve(0xfe000000, 0x1000000);
@@ -126,6 +137,7 @@ static const char * const rockchip_board_dt_compat[] = {
 
 DT_MACHINE_START(ROCKCHIP_DT, "Rockchip (Device Tree)")
 	.init_machine	= rockchip_dt_init,
+	.init_late	= rockchip_dt_init_late,
 	.dt_compat	= rockchip_board_dt_compat,
 	.reserve        = rockchip_memory_init,
 MACHINE_END

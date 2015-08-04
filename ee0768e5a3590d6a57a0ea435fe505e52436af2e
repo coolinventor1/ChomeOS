@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0ad9483e_4887eeef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-04T23:44:28Z",
+      "side": 1,
+      "message": "Also, all of these should be tagged CHROMIUM (unless they\u0027ve been posted upstream?)",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cadad034_31c21800",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

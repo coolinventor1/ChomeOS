@@ -16,6 +16,24 @@
       "revId": "912b14fd6d3eb9b88bd4ee2ab226258169ba5e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "383666c8_b89cc545",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_pm.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1127390
+      },
+      "writtenOn": "2015-08-04T08:45:15Z",
+      "side": 1,
+      "message": "mtk_vcodec_enc_pw_on and mtk_vcodec_enc_pw_on are used in upper layer API venc_if_encode",
+      "parentUuid": "1809a2af_a88adb70",
+      "revId": "912b14fd6d3eb9b88bd4ee2ab226258169ba5e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

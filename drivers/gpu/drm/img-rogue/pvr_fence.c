@@ -326,8 +326,7 @@ pvr_fence_enable_signaling(struct fence *fence)
 	list_add_tail(&pvr_fence->signal_head, &fctx->signal_list);
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
 
-	PVR_FENCE_TRACE(pvr_fence->fence, "signalling enabled (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "signalling enabled\n");
 
 	return true;
 }
@@ -347,8 +346,7 @@ pvr_fence_release(struct fence *fence)
 	struct pvr_fence_context *fctx = pvr_fence->fctx;
 	unsigned long flags;
 
-	PVR_FENCE_TRACE(pvr_fence->fence, "released fence (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "released fence\n");
 
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_DONE);
 
@@ -409,7 +407,7 @@ pvr_fence_create(struct pvr_fence_context *fctx, const char *name)
 	list_add_tail(&pvr_fence->fence_head, &fctx->fence_list);
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
 
-	PVR_FENCE_TRACE(pvr_fence->fence, "created fence (%s)\n", name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "created fence (%s)\n", name);
 
 	return pvr_fence;
 
@@ -451,9 +449,9 @@ pvr_fence_foreign_release(struct fence *fence)
 	struct pvr_fence_context *fctx = pvr_fence->fctx;
 	unsigned long flags;
 
-	PVR_FENCE_TRACE(pvr_fence->fence,
-			"released fence for foreign fence (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base,
+			"released fence for foreign fence %d#%d\n",
+			pvr_fence->fence->context, pvr_fence->fence->seqno);
 
 	pvr_fence_sync_value_set(pvr_fence, PVR_FENCE_SYNC_VAL_DONE);
 
@@ -483,8 +481,8 @@ pvr_fence_foreign_signal_sync(struct fence *fence, struct fence_cb *cb)
 
 	queue_work(fctx->fence_wq, &fctx->check_status_work);
 
-	PVR_FENCE_TRACE(pvr_fence->fence, "foreign fence signalled (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "foreign fence %d#%d signalled\n",
+			pvr_fence->fence->context, pvr_fence->fence->seqno);
 
 	/* Drop the reference on the base fence */
 	fence_put(&pvr_fence->base);
@@ -511,6 +509,7 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 			    const char *name)
 {
 	struct pvr_fence *pvr_fence = to_pvr_fence(fence);
+	unsigned seqno;
 	unsigned long flags;
 	PVRSRV_ERROR srv_err;
 	int err;
@@ -545,8 +544,9 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 	 * We use the base fence to refcount the PVR fence and to do the
 	 * necessary clean up once the refcount drops to 0.
 	 */
+	seqno = pvr_fence_context_seqno_next(fctx);
 	fence_init(&pvr_fence->base, &pvr_fence_foreign_ops, &fctx->lock,
-		   UINT_MAX, UINT_MAX);
+		   fctx->fence_context, seqno);
 
 	/*
 	 * Take an extra reference on the base fence that gets dropped when the
@@ -557,6 +557,11 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 	spin_lock_irqsave(&fctx->list_lock, flags);
 	list_add_tail(&pvr_fence->fence_head, &fctx->fence_list);
 	spin_unlock_irqrestore(&fctx->list_lock, flags);
+
+	PVR_FENCE_TRACE(&pvr_fence->base,
+			"created fence from foreign fence %d#%d (%s)\n",
+			pvr_fence->fence->context, pvr_fence->fence->seqno,
+			name);
 
 	err = fence_add_callback(fence, &pvr_fence->cb,
 				 pvr_fence_foreign_signal_sync);
@@ -569,12 +574,10 @@ pvr_fence_create_from_fence(struct pvr_fence_context *fctx,
 		 */
 		pvr_fence_sync_value_set(pvr_fence,
 					 PVR_FENCE_SYNC_VAL_SIGNALED);
-
+		PVR_FENCE_TRACE(&pvr_fence->base, "Fence already signaled\n");
 		fence_put(&pvr_fence->base);
 	}
 
-	PVR_FENCE_TRACE(pvr_fence->fence,
-			"created fence from foreign fence (%s)\n", name);
 
 	return pvr_fence;
 
@@ -599,8 +602,7 @@ err_free_pvr_fence:
 void
 pvr_fence_destroy(struct pvr_fence *pvr_fence)
 {
-	PVR_FENCE_TRACE(pvr_fence->fence, "destroyed fence (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "destroyed fence\n");
 
 	fence_put(&pvr_fence->base);
 }
@@ -624,8 +626,7 @@ pvr_fence_sync_sw_signal(struct pvr_fence *pvr_fence)
 	queue_work(pvr_fence->fctx->fence_wq,
 		   &pvr_fence->fctx->check_status_work);
 
-	PVR_FENCE_TRACE(pvr_fence->fence, "sw set fence sync signalled (%s)\n",
-			pvr_fence->name);
+	PVR_FENCE_TRACE(&pvr_fence->base, "sw set fence sync signalled\n");
 
 	return 0;
 }

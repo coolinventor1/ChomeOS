@@ -288,8 +288,10 @@ pvr_buffer_sync_check_fences_destroy(struct pvr_buffer_sync_check_data *data)
 {
 	int i;
 
-	for (i = 0; i < data->nr_fences; i++)
+	for (i = 0; i < data->nr_fences; i++) {
+		PVR_FENCE_TRACE(&data->fences[i]->base, "check_fences_destroy fence \n");
 		pvr_fence_destroy(data->fences[i]);
+	}
 
 	kfree(data->fences);
 	kfree(data);
@@ -521,13 +523,13 @@ pvr_buffer_sync_append_finish(struct pvr_buffer_sync_append_data *data)
 			continue;
 
 		if (data->pmr_flags[i] & PVR_BUFFER_FLAG_WRITE) {
-			PVR_FENCE_TRACE(data->update_fence->fence,
+			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
 			reservation_object_add_excl_fence(resv,
 							  &data->update_fence->base);
 		} else if (data->pmr_flags[i] & PVR_BUFFER_FLAG_READ) {
-			PVR_FENCE_TRACE(data->update_fence->fence,
+			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added non-exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
 			reservation_object_add_shared_fence(resv,

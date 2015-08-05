@@ -28,6 +28,47 @@
 #include "dsi.h"
 #include "mipi-phy.h"
 
+static const u32 init_reg[] = {
+	DSI_INT_ENABLE,
+	DSI_INT_STATUS,
+	DSI_INT_MASK,
+	DSI_INIT_SEQ_DATA_0,
+	DSI_INIT_SEQ_DATA_1,
+	DSI_INIT_SEQ_DATA_2,
+	DSI_INIT_SEQ_DATA_3,
+	DSI_INIT_SEQ_DATA_4,
+	DSI_INIT_SEQ_DATA_5,
+	DSI_INIT_SEQ_DATA_6,
+	DSI_INIT_SEQ_DATA_7,
+	DSI_INIT_SEQ_DATA_15,
+	DSI_DCS_CMDS,
+	DSI_PKT_SEQ_0_LO,
+	DSI_PKT_SEQ_1_LO,
+	DSI_PKT_SEQ_2_LO,
+	DSI_PKT_SEQ_3_LO,
+	DSI_PKT_SEQ_4_LO,
+	DSI_PKT_SEQ_5_LO,
+	DSI_PKT_SEQ_0_HI,
+	DSI_PKT_SEQ_1_HI,
+	DSI_PKT_SEQ_2_HI,
+	DSI_PKT_SEQ_3_HI,
+	DSI_PKT_SEQ_4_HI,
+	DSI_PKT_SEQ_5_HI,
+	DSI_CONTROL,
+	DSI_HOST_CONTROL,
+	DSI_PAD_CONTROL_0,
+	DSI_PAD_CONTROL_CD,
+	DSI_SOL_DELAY,
+	DSI_MAX_THRESHOLD,
+	DSI_TRIGGER,
+	DSI_TX_CRC,
+	DSI_INIT_SEQ_CONTROL,
+	DSI_PKT_LEN_0_1,
+	DSI_PKT_LEN_2_3,
+	DSI_PKT_LEN_4_5,
+	DSI_PKT_LEN_6_7,
+};
+
 struct tegra_dsi_state {
 	struct drm_connector_state base;
 
@@ -362,6 +403,23 @@ static const u32 pkt_seq_command_mode[NUM_PKT_SEQ] = {
 	[11] = 0,
 };
 
+static int tegra_dsi_wait_idle(struct tegra_dsi *dsi, unsigned long timeout)
+{
+	u32 value;
+
+	timeout = jiffies + msecs_to_jiffies(timeout);
+
+	while (time_before(jiffies, timeout)) {
+		value = tegra_dsi_readl(dsi, DSI_STATUS);
+		if (value & DSI_STATUS_IDLE)
+			return 0;
+
+		usleep_range(1000, 2000);
+	}
+
+	return -ETIMEDOUT;
+}
+
 static void tegra_dsi_set_phy_timing(struct tegra_dsi *dsi,
 				     unsigned long period,
 				     const struct mipi_dphy_timing *timing)
@@ -490,6 +548,7 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 	struct tegra_dsi_state *state;
 	const u32 *pkt_seq;
 	u32 value;
+	int err;
 
 	/* XXX: pass in state into this function? */
 	if (dsi->master)
@@ -510,6 +569,14 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 		DRM_DEBUG_KMS("Command mode\n");
 		pkt_seq = pkt_seq_command_mode;
 	}
+
+	/*
+	 * There is a lot more than this to switch from LP mode to HS mode,
+	 * but let's try get away with this as far as we can.
+	 */
+	err = tegra_dsi_wait_idle(dsi, 100);
+	if (err < 0)
+		dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
 
 	value = DSI_CONTROL_CHANNEL(0) |
 		DSI_CONTROL_FORMAT(state->format) |
@@ -627,23 +694,6 @@ static void tegra_dsi_configure(struct tegra_dsi *dsi, unsigned int pipe,
 		tegra_dsi_ganged_enable(dsi->slave, mode->hdisplay / 2,
 					mode->hdisplay / 2);
 	}
-}
-
-static int tegra_dsi_wait_idle(struct tegra_dsi *dsi, unsigned long timeout)
-{
-	u32 value;
-
-	timeout = jiffies + msecs_to_jiffies(timeout);
-
-	while (time_before(jiffies, timeout)) {
-		value = tegra_dsi_readl(dsi, DSI_STATUS);
-		if (value & DSI_STATUS_IDLE)
-			return 0;
-
-		usleep_range(1000, 2000);
-	}
-
-	return -ETIMEDOUT;
 }
 
 static void tegra_dsi_video_disable(struct tegra_dsi *dsi)
@@ -869,6 +919,17 @@ static int tegra_dsi_pad_calibrate(struct tegra_dsi *dsi)
 	return 0;
 }
 
+static void tegra_dsi_clear(struct tegra_dsi *dsi)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(init_reg); i++)
+		tegra_dsi_writel(dsi, 0, init_reg[i]);
+
+	if (dsi->slave)
+		return tegra_dsi_clear(dsi->slave);
+}
+
 static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 				       struct drm_display_mode *mode,
 				       struct drm_display_mode *adjusted)
@@ -895,6 +956,10 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 	 * multiply the period by 8.
 	 */
 	tegra_dsi_set_phy_timing(dsi, state->period * 8, &state->timing);
+
+	tegra_dsi_clear(dsi);
+	tegra_dsi_enable(dsi);
+	usleep_range(300, 1000);
 
 	if (output->panel)
 		drm_panel_prepare(output->panel);
@@ -1260,12 +1325,6 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 		tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
 		usleep_range(10, 20);
 	}
-
-	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
-	value |= DSI_POWER_CONTROL_ENABLE;
-	tegra_dsi_writel(dsi, value, DSI_POWER_CONTROL);
-
-	usleep_range(5000, 10000);
 
 	value = DSI_HOST_CONTROL_CRC_RESET | DSI_HOST_CONTROL_TX_TRIG_HOST |
 		DSI_HOST_CONTROL_CS | DSI_HOST_CONTROL_ECC;

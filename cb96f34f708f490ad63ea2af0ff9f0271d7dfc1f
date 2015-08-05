@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2a7d2ced_48a8df5f",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T19:35:05Z",
+      "side": 1,
+      "message": "Ah, just noticed the sclk_div register was changed to CLK_SOURCE_SYS, which is a fractional divider.",
+      "parentUuid": "aa975c53_6ce77b59",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 4
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8abd38cc_73758041",
         "filename": "drivers/clk/tegra/clk-cbus-shared.c",
         "patchSetId": 2
@@ -156,6 +180,29 @@
         "startChar": 0,
         "endLine": 765,
         "endChar": 60
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea76b411_268cb610",
+        "filename": "drivers/clk/tegra/clk-tegra-super-gen5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T19:35:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be registering a fractional divider here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 24
       },
       "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

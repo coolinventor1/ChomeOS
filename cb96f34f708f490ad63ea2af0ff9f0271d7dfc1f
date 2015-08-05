@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa975c53_6ce77b59",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "So SCLK_DIVIDER is a fractional divider?  tegra_sclk_init() doesn\u0027t register it as such, and the TRM states it\u0027s a normal divider.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 4
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8abd38cc_73758041",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "Spaces around binary operators please.",
+      "range": {
+        "startLine": 437,
+        "startChar": 25,
+        "endLine": 437,
+        "endChar": 28
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca71f01c_8569e2eb",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "Maybe make this sbus_find_sel_by_rate() and replace the loop searching for the selector in clk_system_table_set_rate() as well.",
+      "range": {
+        "startLine": 454,
+        "startChar": 11,
+        "endLine": 454,
+        "endChar": 32
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea76b411_a6f0a6d0",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this bit?  To avoid overclocking pclk when increasing the sclk rate?  A comment would be useful.",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 2
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a83a41d_0a233bb0",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "Won\u0027t this always be false?  Or am I missing something here?\n\nThere are two /4 dividers between sclk and pclk: hclk_div and pclk_div, so even if hclk_div is cleared (i.e. /1), then the minimum pclk rate will be sclk/4.  So this condition becomes rate \u003c (rate / 4) * 2, which is obviously always false.",
+      "range": {
+        "startLine": 543,
+        "startChar": 1,
+        "endLine": 543,
+        "endChar": 40
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea76b411_06a41abe",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "It\u0027s kind of strange to have a 1hz margin where we round down... is this really needed?",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 9
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aa788c0_8fee55f9",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T18:25:02Z",
+      "side": 1,
+      "message": "Use kcalloc()",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 60
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

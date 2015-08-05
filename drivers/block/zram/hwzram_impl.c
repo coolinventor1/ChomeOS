@@ -10,7 +10,9 @@
 #include <linux/kernel.h>
 #include <linux/mm.h>
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/pci.h>
+#include <linux/platform_device.h>
 #include <linux/sched.h>
 #include <linux/spinlock.h>
 #include <asm/atomic.h>
@@ -176,13 +178,12 @@ static void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 		volatile uint32_t *hi = (uint32_t *)&hwz->regs[offset +
 						     sizeof(uint32_t)];
 		writel(val >> 32ULL, hi);
-		/* *hi = (val >> 32ULL); */
 		writel(val & 0xFFFFFFFFULL, lo);
-		/* *lo = (val & 0xFFFFFFFFULL); */
 	} else {
+#if 0
 		volatile uint64_t *reg = (uint64_t*)&hwz->regs[offset];
-		/* *reg = val; */
 		writeq(val, reg);
+#endif
 	}
 }
 
@@ -198,7 +199,9 @@ static uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 		ret = (uint64_t)readl(hi) << 32ULL;
 		ret |= (uint64_t)readl(lo);
 	} else {
+#if 0
 		ret = readq(hwz->regs + offset);
+#endif
 	}
 
 	return ret;
@@ -975,6 +978,7 @@ int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 	return 0;
 }
 
+#ifdef HWZRAM_PCI
 static void hwzram_pci_driver_remove(struct pci_dev *dev)
 {
 	struct hwzram_impl *hwz = pci_get_drvdata(dev);
@@ -988,6 +992,7 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 {
 	struct hwzram_impl *hwz;
 
+	/* !!! hack */
 	extern int hwzram_create_devices(int num_devices);
 
 	pr_devel("%s starting\n", __func__);
@@ -1025,3 +1030,63 @@ static struct pci_driver hwzram_pci_driver = {
 };
 
 module_pci_driver(hwzram_pci_driver);
+#endif
+
+#ifdef CONFIG_OF
+
+static int hwzram_impl_of_probe(struct platform_device *pdev)
+{
+	int ret;
+	struct hwzram_impl *hwz;
+	struct resource *mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	int irq = platform_get_irq(pdev, 0);
+
+	/* !!! hack */
+	extern int hwzram_create_devices(int num_devices);
+
+
+	pr_devel("%s starting\n", __func__);
+
+	hwz = hwzram_impl_init(&pdev->dev, default_fifo_size,
+			       mem->start, irq);
+
+	platform_set_drvdata(pdev, hwz);
+	hwzram_create_devices(1);
+
+	if (IS_ERR(hwz))
+		  return -EINVAL;
+
+	return 0;
+}
+
+static int hwzram_impl_of_remove(struct platform_device *pdev)
+{
+  	struct hwzram_impl *hwz = platform_get_drvdata(pdev);
+
+	hwzram_impl_destroy(hwz);
+
+	return 0;
+}
+
+static const struct of_device_id hwzram_impl_of_match[] = {
+	{ .compatible = "google,hw_zram", },
+	{ .compatible = "mtk,hw_zram", },
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(of, dw_wdt_of_match);
+#endif
+
+static struct platform_driver hwzram_impl_of_driver = {
+	.probe		= hwzram_impl_of_probe,
+	.remove		= hwzram_impl_of_remove,
+	.driver		= {
+		.name	= "hwzram_impl",
+		.of_match_table = of_match_ptr(hwzram_impl_of_match),
+	},
+};
+
+module_platform_driver(hwzram_impl_of_driver);
+
+MODULE_AUTHOR("Sonny Rao");
+MODULE_DESCRIPTION("Google Hardware Memory compression accelerator");
+MODULE_LICENSE("GPL");

@@ -47,6 +47,7 @@ extern unsigned int nr_boost_cpus;
 
 extern int cpuquiet_register_governor(struct cpuquiet_governor *gov);
 extern void cpuquiet_unregister_governor(struct cpuquiet_governor *gov);
+extern int cpuquiet_get_avg_hotplug_latency(void);
 extern int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync);
 extern int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync);
 extern int cpuquiet_get_avg_hotplug_latency(void);

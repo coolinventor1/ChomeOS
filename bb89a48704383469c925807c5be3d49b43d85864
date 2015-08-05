@@ -46,6 +46,30 @@
       "revId": "bb89a48704383469c925807c5be3d49b43d85864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aafec90_5bd5f72d",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-05T17:30:33Z",
+      "side": 1,
+      "message": "You should acquire and enable the nvdec.cbus clock and call clk_{get,set}_rate() in order to get/set the nvdec rate.  For the actual nvdec clock, you just need to enable/disable it when necessary.",
+      "parentUuid": "ed788e71_9f853fe8",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "bb89a48704383469c925807c5be3d49b43d85864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -149,11 +149,17 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 	ret = mipi_dsi_dcs_set_display_off(jdi->dsi);
 	if (ret < 0)
 		DRM_ERROR("failed to set display off: %d\n", ret);
+	ret = mipi_dsi_dcs_set_display_off(jdi->slave);
+	if (ret < 0)
+		DRM_ERROR("failed to set display off: %d\n", ret);
 
 	/* Specified by JDI @ 50ms, subject to change */
 	msleep(50);
 
 	ret = mipi_dsi_dcs_enter_sleep_mode(jdi->dsi);
+	if (ret < 0)
+		DRM_ERROR("failed to enter sleep mode: %d\n", ret);
+	ret = mipi_dsi_dcs_enter_sleep_mode(jdi->slave);
 	if (ret < 0)
 		DRM_ERROR("failed to enter sleep mode: %d\n", ret);
 
@@ -450,6 +456,8 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	jdi->mode = &default_mode;
 	jdi->slave = slave;
 	jdi->dsi = dsi;
+	/* TODO: remove once we do not leave DSI enabled in bootloader */
+	jdi->enabled = true;
 
 	jdi->supply = devm_regulator_get(&dsi->dev, "power");
 	if (IS_ERR(jdi->supply))

@@ -16,6 +16,24 @@
       "revId": "542587739cbdb1b0f94c549acdf84f553cda2ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aac2fc54_d4171c52",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/core/mm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-05T17:50:37Z",
+      "side": 1,
+      "message": "Dang.  Careless of me.  Sorry.  Fixed.",
+      "parentUuid": "2ad60c0d_07187580",
+      "revId": "542587739cbdb1b0f94c549acdf84f553cda2ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

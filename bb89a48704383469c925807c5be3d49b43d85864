@@ -22,6 +22,30 @@
       "revId": "bb89a48704383469c925807c5be3d49b43d85864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed788e71_9f853fe8",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-08-05T14:02:51Z",
+      "side": 1,
+      "message": "I have limited understanding of common clock framework.\nFrom clk_summary dump here is the parent-child relationship:\npll_c3\n  nvdec\n  c3bus\n    nvdec.cbus\nSo that\u0027s why I thought setting only the clock rate for nvdec should be enough.\n\nIf I understand your comment correctly, I will need to acquire nvdec.cbus and do the same thing for nvdec.cbus clock whereever I am setting nvdec clock, is that what you mean ? Or should I re-look at clock initialization for nvdec.",
+      "parentUuid": "6acc847d_b679c03d",
+      "range": {
+        "startLine": 232,
+        "startChar": 3,
+        "endLine": 232,
+        "endChar": 48
+      },
+      "revId": "bb89a48704383469c925807c5be3d49b43d85864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

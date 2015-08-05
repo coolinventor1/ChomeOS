@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d57a2ea_2348a232",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-08-05T09:22:04Z",
+      "side": 1,
+      "message": "Since this ioctl is private, we should not be afraid of breaking its backward-compatibility. How about adding a new \u0027flags\u0027 variable into struct drm_nouveau_gem_set_tiling that would serve the same purpose as the flags of nouveau_gem_new, and accept the already-existing NOUVEAU_GEM_DOMAIN_COHERENT? Adding a new NOUVEAU_GEM_FLAGS_COHERENT adds confusion since they serve the same purpose.\n\nUltimately, in order to do things right, that SET_TILING ioctl should be replaced by a more generic ioctl that allows to set all parameters typically set by nouveau_gem_new() (that is, tile_mode, tile_flags, flags and in the future mapping address). Tiling is just one aspect of GEM objects, and we overlooked the fact that we would need to cover *all* of them (excepted the ones that do not make sense for PRIME objects, like the domain).",
+      "range": {
+        "startLine": 231,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 58
+      },
+      "revId": "8b3eee6ca38c505816b16ea76897274cd572e689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

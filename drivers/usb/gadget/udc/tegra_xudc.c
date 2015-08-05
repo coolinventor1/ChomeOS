@@ -3305,6 +3305,14 @@ static int tegra_xudc_powergate(struct tegra_xudc *xudc)
 	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBB,
 					    xudc->dev_clk, xudc->dev_rst);
 
+
+	phy_exit(xudc->usb3_phy);
+	phy_exit(xudc->utmi_phy);
+
+	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
+
+	tegra_xudc_clk_disable(xudc);
+
 	return 0;
 }
 
@@ -3315,10 +3323,20 @@ static int tegra_xudc_unpowergate(struct tegra_xudc *xudc)
 
 	dev_dbg(xudc->dev, "exiting ELPG\n");
 
+	tegra_xudc_clk_enable(xudc);
+
+	err = regulator_bulk_enable(xudc->soc->num_supplies, xudc->supplies);
+	if (err < 0)
+		return err;
+
+	phy_init(xudc->usb3_phy);
+	phy_init(xudc->utmi_phy);
+
 	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBB,
 						xudc->dev_clk, xudc->dev_rst);
 	if (err < 0)
 		return err;
+
 	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBA,
 						xudc->ss_clk, xudc->ss_rst);
 	if (err < 0)
@@ -3372,13 +3390,6 @@ static int tegra_xudc_suspend(struct device *dev)
 
 	pm_runtime_disable(dev);
 
-	phy_exit(xudc->usb3_phy);
-	phy_exit(xudc->utmi_phy);
-
-	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
-
-	tegra_xudc_clk_disable(xudc);
-
 	return 0;
 }
 
@@ -3387,15 +3398,6 @@ static int tegra_xudc_resume(struct device *dev)
 	struct tegra_xudc *xudc = dev_get_drvdata(dev);
 	unsigned long flags;
 	int err;
-
-	tegra_xudc_clk_enable(xudc);
-
-	err = regulator_bulk_enable(xudc->soc->num_supplies, xudc->supplies);
-	if (err < 0)
-		return err;
-
-	phy_init(xudc->usb3_phy);
-	phy_init(xudc->utmi_phy);
 
 	err = tegra_xudc_unpowergate(xudc);
 	if (err < 0)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d6d52b6_dc1b417a",
+        "filename": "drivers/gpu/host1x/job.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-05T06:59:08Z",
+      "side": 0,
+      "message": "To not lose the ability to signal error, even though currently host1x_bo_pin() simply returns an already available address, I\u0027d suggest changing the API to pass the address through a pointer argument and only return an integer error code.",
+      "revId": "32600c39a1d1327c41846d5190a5a9369458dca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eadf9421_393e7842",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T02:02:41Z",
+      "side": 1,
+      "message": "Is there a future change which does this?",
+      "revId": "8a484c5c75069e291b9a75ab611c909501c9f6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cadad034_26b9f7b0",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T02:02:41Z",
+      "side": 1,
+      "message": "Why not just try the register with buffers right away?  It\u0027s the most likely case and saves an unneeded smc.",
+      "revId": "8a484c5c75069e291b9a75ab611c909501c9f6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad60c0d_751aca2f",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T02:02:41Z",
+      "side": 1,
+      "message": "This check should just exist in the else branch above, or it should exist before the register req buf call.",
+      "revId": "8a484c5c75069e291b9a75ab611c909501c9f6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

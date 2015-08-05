@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac1e46b_1d159749",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T21:23:38Z",
+      "side": 1,
+      "message": "Why bother with this temporary?",
+      "revId": "cb55a7c2a53c0318c56c62e52ba1f694cc1c231e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

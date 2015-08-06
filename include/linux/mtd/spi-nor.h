@@ -199,5 +199,6 @@ struct spi_nor {
  * Return: 0 for success, others for failure.
  */
 int spi_nor_scan(struct spi_nor *nor, const char *name, enum read_mode mode);
+extern int add_mtd_device(struct mtd_info *mtd);
 
 #endif

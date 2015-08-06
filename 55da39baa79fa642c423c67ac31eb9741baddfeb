@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a7fc04c_61d0d643",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-06T04:02:57Z",
+      "side": 1,
+      "message": "Hmm reading the config descriptions for these two options, they seem mutually exclusive:\n\nconfig CHROMEOS_VBC_BLK\n  Select this if you have a ChromeOS firmware that does not support storing vboot context in EC\u0027s nvram.\n\nconfig CHROMEOS_VBC_EC\n  Select this if you have a ChromeOS firmware that supports storing vboot context in EC\u0027s nvram.\n\nHowever, they are both selected by ARM_CHROMEOS_FIRMWARE.  This seems a bit strange.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "55da39baa79fa642c423c67ac31eb9741baddfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

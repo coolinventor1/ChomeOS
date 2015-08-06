@@ -374,6 +374,7 @@
 		compatible = "nvidia,tegra210-axbar";
 		reg = <0x0 0x702d0800 0x0 0x800>;
 		status = "disabled";
+		power-domains = <&ape_pd>;
 
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -867,6 +868,7 @@
 	adma: adma@702e2000 {
 		compatible = "nvidia,tegra210-adma";
 		reg = <0x0 0x702e2000 0x0 0x2000>;
+		power-domains = <&ape_pd>;
 		interrupt-parent = <&tegra_agic>;
 		interrupts = <GIC_SPI INT_ADMA_EOT0 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI INT_ADMA_EOT1 IRQ_TYPE_LEVEL_HIGH>,

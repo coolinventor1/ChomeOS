@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "8abff831_637ba29b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "383906d1_9a0c6cc9",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_680b2b60",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -116,6 +134,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "Remove.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7c8457_6231b6f2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_680b2b60",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -139,6 +175,24 @@
     },
     {
       "key": {
+        "uuid": "4a7fc04c_41af5265",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_878b1628",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_5a1604d7",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -150,6 +204,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "What is an \"unknown\" pixel format?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ada60aa_4c504f5a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "383906d1_5a1604d7",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -173,6 +245,24 @@
     },
     {
       "key": {
+        "uuid": "eaca34dd_067e3a8b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "5836badf_385d9170",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_4fe3ed54",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -184,6 +274,30 @@
       "writtenOn": "2015-07-07T15:20:40Z",
       "side": 1,
       "message": "spaces around \u003c\u003c and no ()",
+      "range": {
+        "startLine": 103,
+        "startChar": 27,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ad4e87b_472e6e90",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_4fe3ed54",
       "range": {
         "startLine": 103,
         "startChar": 27,
@@ -237,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "8abff831_4378269d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_58685516",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_b8506155",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -248,6 +380,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "Why is this enabled?",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7c8457_a2c73e3e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "5836badf_b8506155",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -271,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "cac570ce_a522bea9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "981e7258_08fa77b2",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_d8c44186",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -282,6 +450,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "Uhh, actually OVL_INPUT_FORMAT doesn\u0027t contain values for register usage...\n\nPlease rename OVL_COLOR_BASE to OVL_COLOR_RGB_SWAP and use BIT(13) as its value. Then just write (fmt \u003c\u003c 12) to DISP_REG_OVL_L0_CON. Then you can get rid of this if and rgb_swap variable.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aac4bcd2_84fea675",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "use has_rb_swapped() to control swap R/B",
+      "parentUuid": "f8420e4b_d8c44186",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -305,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "aac4bcd2_c4089e35",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Old flow we had a issue to change config without framebuffer\nso we add a check here to prevent pitch \u003d\u003d 0 case\nRemove it now",
+      "parentUuid": "383906d1_5ae8442d",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_6790fa51",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -316,6 +520,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "What are these magical values? Please define appropriate bitfields.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ad7247f_6a41b7bc",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_6790fa51",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -339,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "4a7fc04c_c18b62f8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_4785fe11",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_a79cd26f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -356,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "6ad7247f_4a3e7342",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "7819be71_a79cd26f",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_88068758",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
         "patchSetId": 2
@@ -367,6 +625,24 @@
       "writtenOn": "2015-07-09T11:07:34Z",
       "side": 1,
       "message": "Similar comment as for line 271.",
+      "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7c8457_e2d146fc",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-06T12:32:27Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "981e7258_88068758",
       "revId": "a773ee84251e87514d21b57881fa52d34d64b7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -95,9 +95,14 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 		goto err_config_cleanup;
 	}
 
-	/* TODO(djkurtz): fetch the mapping start/size from somewhere */
+	/*
+	 * TODO(djkurtz): fetch the mapping start/size from somewhere
+	 *
+	 * ...note that the 0xfe000000 is a rk3288 (and other similar SoC)
+	 * limitation for DMA.
+	 */
 	mapping = arm_iommu_create_mapping(&platform_bus_type, 0x00000000,
-					   SZ_2G);
+					   0xfe000000);
 	if (IS_ERR(mapping)) {
 		ret = PTR_ERR(mapping);
 		goto err_config_cleanup;

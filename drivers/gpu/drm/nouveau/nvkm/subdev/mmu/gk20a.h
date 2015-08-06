@@ -6,6 +6,10 @@
 
 #include "gf100.h"
 
+void gk20a_instobj_map(struct nvkm_vma *vma, struct nvkm_object *object,
+		       struct nvkm_mem *mem, u32 pte, u32 cnt, u64 phys,
+		       u64 delta);
+
 void gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 			  struct nvkm_mem *mem, u32 pte, u32 cnt,
 			  dma_addr_t *list);

@@ -25,6 +25,13 @@
 #include "gk20a.h"
 
 static void
+gk20a_vm_map(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
+	     struct nvkm_mem *mem, u32 pte, u32 cnt, u64 phys, u64 delta)
+{
+	gk20a_instobj_map(vma, pgt->parent, mem, pte, cnt, phys, delta);
+}
+
+static void
 gk20a_vm_map_sg(struct nvkm_vma *vma, struct nvkm_gpuobj *pgt,
 		struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
 {
@@ -50,6 +57,7 @@ gk20a_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		return ret;
 
 	priv = (void *)*pobject;
+	priv->base.map = gk20a_vm_map;
 	priv->base.map_sg = gk20a_vm_map_sg;
 	priv->base.unmap = gk20a_vm_unmap;
 

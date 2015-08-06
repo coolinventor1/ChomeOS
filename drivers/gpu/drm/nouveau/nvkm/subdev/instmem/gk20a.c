@@ -123,6 +123,20 @@ gk20a_instobj_rd32(struct nvkm_object *object, u64 offset)
 	return data;
 }
 
+static inline u64
+gk20a_vm_addr(struct nvkm_vma *vma, u64 phys, u32 memtype, u32 target)
+{
+	phys >>= 8;
+
+	phys |= 0x00000001; /* present */
+	if (vma->access & NV_MEM_ACCESS_SYS)
+		phys |= 0x00000002;
+
+	phys |= ((u64)target  << 32);
+	phys |= ((u64)memtype << 36);
+	return phys;
+}
+
 void
 gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 		     struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
@@ -157,9 +171,9 @@ gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 
 	pte <<= 1;
 	while (cnt--) {
-		ramin_ptr[pte] = (*list >> 8) | 0x1 /* present */;
-		ramin_ptr[pte + 1] = target | (memtype << 4);
-		list ++;
+		u64 phys = gk20a_vm_addr(vma, *list++, memtype, target);
+		ramin_ptr[pte] = lower_32_bits(phys);
+		ramin_ptr[pte + 1] = upper_32_bits(phys);
 		pte += 2;
 	}
 

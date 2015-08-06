@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac9b89e_cdbbed0d",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-08-06T20:19:05Z",
+      "side": 1,
+      "message": "I think you need to delete this block too. This came in a separate commit, and extend_wakelock doesn\u0027t exist anymore after your revert.",
+      "range": {
+        "startLine": 2460,
+        "startChar": 0,
+        "endLine": 2464,
+        "endChar": 22
+      },
+      "revId": "de6af8a0e1efbf34fb0fe16df8727cf336b0c071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

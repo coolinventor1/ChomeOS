@@ -399,6 +399,30 @@
       "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaa1540d_4ec973ba",
+        "filename": "drivers/clk/tegra/clk-tegra-super-gen5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-06T15:50:15Z",
+      "side": 1,
+      "message": "It\u0027s not a generic divider - those divide by (N + 1).  Instead, you should be registering a Tegra divider (see drivers/clk/tegra/clk-divider.c).",
+      "parentUuid": "4a7fc04c_81dcfa05",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

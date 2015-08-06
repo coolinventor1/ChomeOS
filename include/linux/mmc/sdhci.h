@@ -110,6 +110,9 @@ struct sdhci_host {
 #define SDHCI_QUIRK2_BAYTRAIL_EMMC			(1<<10)
 /* Tegra errata: Turn card clock off while sending tuning command */
 #define SDHCI_QUIRK2_TUNING_CLOCK_OFF			(1<<11)
+/* Do not disable internal clk on power-off */
+#define SDHCI_QUIRK2_KEEP_INT_CLK_ON			(1<<12)
+
 
 	int irq;		/* Device IRQ */
 	void __iomem *ioaddr;	/* Mapped address */

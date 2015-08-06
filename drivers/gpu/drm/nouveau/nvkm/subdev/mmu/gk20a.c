@@ -21,6 +21,7 @@
  */
 
 #include <core/gpuobj.h>
+#include <subdev/ltc.h>
 
 #include "gk20a.h"
 
@@ -44,6 +45,16 @@ gk20a_vm_unmap(struct nvkm_gpuobj *pgt, u32 pte, u32 cnt)
 	gk20a_instobj_unmap_sg(pgt->parent, pte, cnt);
 }
 
+static void
+gk20a_vm_flush(struct nvkm_vm *vm)
+{
+	struct nvkm_mmu *mmu = vm->mmu;
+	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
+
+	ltc->invalidate(ltc);
+	gf100_vm_flush(vm);
+}
+
 int
 gk20a_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	       struct nvkm_oclass *oclass, void *data, u32 size,
@@ -59,6 +70,7 @@ gk20a_mmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	priv = (void *)*pobject;
 	priv->base.map = gk20a_vm_map;
 	priv->base.map_sg = gk20a_vm_map_sg;
+	priv->base.flush = gk20a_vm_flush;
 	priv->base.unmap = gk20a_vm_unmap;
 
 	return 0;

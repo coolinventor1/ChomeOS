@@ -138,6 +138,53 @@ gk20a_vm_addr(struct nvkm_vma *vma, u64 phys, u32 memtype, u32 target)
 }
 
 void
+gk20a_instobj_map(struct nvkm_vma *vma, struct nvkm_object *object,
+		  struct nvkm_mem *mem, u32 pte, u32 cnt, u64 phys, u64 delta)
+{
+	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
+	u64 next = 1 << (vma->node->type - 8);
+	unsigned long flags;
+	u32 *ramin_ptr;
+
+	phys = gk20a_vm_addr(vma, phys, mem->memtype, 0);
+
+	if (!priv->domain) {
+		struct gk20a_instobj_dma *node_dma = (void *)object;
+		ramin_ptr = node_dma->cpuaddr;
+	} else {
+		struct gk20a_instobj_iommu *node_iommu = (void *)object;
+		int num_ramin_pages, first_ramin_page, last_ramin_page;
+
+		first_ramin_page = pte / 512;
+		last_ramin_page = (cnt + pte - 1) / 512;
+		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
+
+		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
+				 num_ramin_pages, VM_MAP,
+				 pgprot_writecombine(PAGE_KERNEL));
+		pte -= first_ramin_page * 512;
+	}
+
+	spin_lock_irqsave(&priv->lock, flags);
+
+	/* Write posting -- ensure that previous mmio has completed */
+	nv_rd32(priv, 0x700000);
+
+	pte <<= 1;
+	while (cnt--) {
+		ramin_ptr[pte] = lower_32_bits(phys);
+		ramin_ptr[pte + 1] = upper_32_bits(phys);
+		phys += next;
+		pte += 2;
+	}
+
+	spin_unlock_irqrestore(&priv->lock, flags);
+
+	if (priv->domain)
+		vunmap(ramin_ptr);
+}
+
+void
 gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 		     struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
 {

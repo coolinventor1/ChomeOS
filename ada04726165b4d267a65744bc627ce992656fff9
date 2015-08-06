@@ -16,6 +16,24 @@
       "revId": "ada04726165b4d267a65744bc627ce992656fff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a09e4dc_1aaf9d66",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-06T01:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8f887d_af643914",
+      "revId": "ada04726165b4d267a65744bc627ce992656fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

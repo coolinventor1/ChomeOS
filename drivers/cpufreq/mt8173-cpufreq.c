@@ -59,26 +59,26 @@ struct mtk_cpu_static_power {
 };
 
 static const struct mtk_cpu_static_power mtk_ca53_static_power[] = {
-	{859000, 55},
-	{908000, 79},
-	{983000, 122},
-	{1009000, 181},
-	{1028000, 175},
-	{1083000, 233},
-	{1109000, 315},
-	{1125000, 240},
+	{859000, 43},
+	{908000, 52},
+	{983000, 86},
+	{1009000, 123},
+	{1028000, 138},
+	{1083000, 172},
+	{1109000, 180},
+	{1125000, 192},
 };
 #define MTK_CA53_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca53_static_power)
 
 static const struct mtk_cpu_static_power mtk_ca57_static_power[] = {
-	{828000, 95},
-	{867000, 148},
-	{927000, 167},
-	{968000, 236},
-	{1007000, 404},
-	{1049000, 349},
-	{1089000, 550},
-	{1125000, 547},
+	{828000, 72},
+	{867000, 90},
+	{927000, 156},
+	{968000, 181},
+	{1007000, 298},
+	{1049000, 435},
+	{1089000, 533},
+	{1125000, 533},
 };
 #define MTK_CA57_STATIC_POWER_TABLE_LEN ARRAY_SIZE(mtk_ca57_static_power)
 

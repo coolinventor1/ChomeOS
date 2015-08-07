@@ -1,5 +1,10 @@
 /*
- * Compressed RAM block device
+ * Hardware Compressed RAM block device
+ * Copyright (C) 2015 Google Inc.
+ *
+ * Sonny Rao <sonnyrao@chromium.org>
+ *
+ * Based on Compressed RAM block device (zram)
  *
  * Copyright (C) 2008, 2009, 2010  Nitin Gupta
  *               2012, 2013 Minchan Kim
@@ -18,8 +23,6 @@
 #ifdef CONFIG_HWZRAM_DEBUG
 #define DEBUG
 #endif
-
-#define DEBUG
 
 #include <linux/module.h>
 #include <linux/kernel.h>
@@ -170,7 +173,7 @@ static ssize_t mem_used_max_store(struct device *dev,
 
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram)) {
-		struct hwzram_meta *meta = hwzram->meta;
+		/* struct hwzram_meta *meta = hwzram->meta; */
 		/* atomic_long_set(&hwzram->stats.max_used_pages, */
 		/* 		zs_get_total_pages(meta->mem_pool)); */
 	}
@@ -343,8 +346,8 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 		return 0;
 	}
 
-	/* if the size is this, we should just have one buffer */
-	if (compr_size >= UNCOMPRESSED_BLOCK_SIZE)
+	/* if the size is set to UNCOMPRESSED_BLOCK_SIZE it's a copy */
+	if (compr_size == UNCOMPRESSED_BLOCK_SIZE)
 	        copied = true;
 
 	/* look through the buffers */
@@ -359,7 +362,7 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 			}
 		}
 	}
-	pr_devel("%s: index %lu offset %d buf_count %u size %u copied %u\n",
+	pr_devel("%s: index %u offset %d buf_count %u size %u copied %u\n",
 		__func__, index, offset, buf_count,
 		hwzram_get_obj_size(meta, index), copied);
 	if (!copied)
@@ -395,8 +398,8 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	u32 index = cmpl->index;
 	unsigned int compr_size = cmpl->compr_size;
 
-	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%llx\n", __func__, index,
-		 compr_size, cmpl->buffers[0]);
+	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%pap\n", __func__, index,
+		 compr_size, &cmpl->buffers[0]);
 
 	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	hwzram_free_page(hwzram, index);
@@ -409,7 +412,12 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	memcpy(meta->table[index].compressed_buffers, cmpl->buffers,
 	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
-	hwzram_set_obj_size(meta, index, compr_size);
+	if (cmpl->status == HWZRAM_COMPRESSED)
+	  	hwzram_set_obj_size(meta, index, compr_size);
+
+	if (cmpl->status == HWZRAM_COPIED)
+		hwzram_set_obj_size(meta, index, UNCOMPRESSED_BLOCK_SIZE);
+
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 	/* Update stats */

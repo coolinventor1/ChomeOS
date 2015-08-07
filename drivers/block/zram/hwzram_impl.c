@@ -1,4 +1,14 @@
+/*
+ * Hardware Compressed RAM block device
+ * Copyright (C) 2015 Google Inc.
+ *
+ * Sonny Rao <sonnyrao@chromium.org>
+ *
+ */
+
+#ifdef CONFIG_HWZRAM_DEBUG
 #define DEBUG
+#endif
 
 #include <asm/page.h>
 #include <linux/delay.h>
@@ -15,6 +25,7 @@
 #include <linux/platform_device.h>
 #include <linux/sched.h>
 #include <linux/spinlock.h>
+#include <linux/timer.h>
 #include <asm/atomic.h>
 #include <asm/cacheflush.h>
 #include <asm/irqflags.h>
@@ -31,15 +42,17 @@ static DEFINE_SPINLOCK(hwzram_list_lock);
 
 /* !!! make these module parameters */
 static unsigned int default_fifo_size = 64;
-static bool hwzram_force_non_coherent = false;
+static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
+static bool hwzram_force_timer = true;
+
 /*
  * TODO:
  *
  * use Decompression Interrupts
  * use Decompression result write
- * hash option
- * randomization of buffer sizes
+ * support hash option
+ * support client specified buffers or sizes
  */
 
 static bool inline hwzram_non_coherent(struct hwzram_impl *hwz)
@@ -57,23 +70,26 @@ static dma_addr_t hwzram_alloc_size(struct hwzram_impl *hwz, uint16_t size,
 {
 	unsigned int index = ffs(size) - 1 - ZRAM_MIN_SIZE_SHIFT;
 	struct kmem_cache *cache = hwz->allocator.size_allocator[index];
-	volatile void *virt;
+	void *virt;
 
-	pr_devel("[%s] %s %s size %u (idx %u) cache %p\n", current->comm, hwz->name, __func__, size, index, cache);
+	pr_devel("[%s] %s %s size %u (idx %u) cache %p\n", current->comm,
+		 hwz->name, __func__, size, index, cache);
 
 	virt = kmem_cache_alloc(cache, gfp_flags);
 	if (virt) {
 		atomic64_inc(&hwz->allocator.size_count[index]);
 		if (hwzram_non_coherent(hwz)) {
-			dma_addr_t dma_addr = phys_to_dma(hwz->dev,
-							  virt_to_phys(virt));
-			/* !!! not sure if we really need to do this */
-			dma_sync_single_range_for_device(hwz->dev,
-							 dma_addr,
-							 0, size,
-							 DMA_TO_DEVICE);
-
-			return dma_addr;
+			dma_addr_t daddr = dma_map_single(hwz->dev,
+							  virt,
+							  size,
+							  DMA_FROM_DEVICE);
+			if (dma_mapping_error(hwz->dev, daddr)) {
+				pr_err("%s: error dma mapping %p\n",
+				       hwz->name, virt);
+				kmem_cache_free(cache, virt);
+				return 0;
+			}
+			return daddr;
 		} else {
 			return virt_to_phys(virt);
 		}
@@ -104,9 +120,9 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs,
 		index = ffs(size) - 1 - ZRAM_MIN_SIZE_SHIFT;
 		cache = hwz->allocator.size_allocator[index];
 
-		pr_devel("%s: freeing encoded 0x%llx size %u addr 0x%llx "
+		pr_devel("%s: freeing encoded %pa size %u addr %pa "
 			" cache %p\n",
-			__func__, bufs[i], size, addr, cache);
+			__func__, &bufs[i], size, &addr, cache);
 
 
 		kmem_cache_free(cache, phys_to_virt(addr));
@@ -180,7 +196,7 @@ static void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 		writel(val >> 32ULL, hi);
 		writel(val & 0xFFFFFFFFULL, lo);
 	} else {
-#if 0
+#if defined(writeq)
 		volatile uint64_t *reg = (uint64_t*)&hwz->regs[offset];
 		writeq(val, reg);
 #endif
@@ -199,7 +215,7 @@ static uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 		ret = (uint64_t)readl(hi) << 32ULL;
 		ret |= (uint64_t)readl(lo);
 	} else {
-#if 0
+#if defined(readq)
 		ret = readq(hwz->regs + offset);
 #endif
 	}
@@ -207,15 +223,75 @@ static uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 	return ret;
 }
 
+static void hwzram_impl_dump_regs(struct hwzram_impl *hwz)
+{
+	unsigned int offset = 0;
+	pr_info("%s: dump_regs: global\n", hwz->name);
+	for (offset = ZRAM_HWID; offset <= ZRAM_ERR_MSK; offset += 8)
+		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
+			hwzram_read_register(hwz, offset));
+
+	pr_info("%s: dump_regs: compression\n", hwz->name);
+	for (offset = ZRAM_CDESC_LOC; offset <= ZRAM_CINTERP_CTRL; offset += 8)
+		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
+			hwzram_read_register(hwz, offset));
+
+	pr_info("%s: dump_regs: vendor\n", hwz->name);
+	for (offset = ZRAM_BUSCFG; offset <= 0x118; offset += 8)
+		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
+			hwzram_read_register(hwz, offset));
+
+}
+
 static void update_complete_index(struct hwzram_impl *hwz);
 
-static irqreturn_t hwzram_impl_irq(int irq, void *data)
+static void hwzram_impl_rearm_timer(struct hwzram_impl *hwz)
 {
-	struct hwzram_impl *hwz = data;
+	if (hwz->need_timer) {
+		pr_devel("%s: %s: timer expires 0x%lx mod to 0x%lx\n",
+			 hwz->name, __func__, hwz->timer.expires,
+			 jiffies + HWZRAM_TIMER_DELAY);
+		if (timer_pending(&hwz->timer)) {
+			pr_devel("%s %s pending\n", hwz->name, __func__);
+			mod_timer(&hwz->timer, jiffies + HWZRAM_TIMER_DELAY);
+		} else {
+			hwz->timer.expires = jiffies + HWZRAM_TIMER_DELAY;
+			add_timer(&hwz->timer);
+		}
+	}
+}
+
+static void abort_incomplete_descriptors(struct hwzram_impl *hwz)
+{
+	uint16_t new_complete_index = hwzram_read_register(hwz,
+							   ZRAM_CDESC_CTRL) &
+		ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK;
+	int i;
+
+	uint16_t masked_write_index = hwz->write_index & hwz->fifo_index_mask;
+	new_complete_index &= hwz->fifo_index_mask;
+
+	for (i = new_complete_index; i != masked_write_index;
+	     i = (i + 1) & hwz->fifo_index_mask) {
+		/* !!! handle type 1 desc */
+		struct compr_desc_0 *desc = hwz->fifo + (sizeof(*desc) * i);
+		struct hwzram_impl_completion *cmpl = hwz->completions[i];
+		if (cmpl) {
+			cmpl->status = HWZRAM_ERROR_HALTED;
+			cmpl->callback(cmpl);
+			hwz->completions[i] = NULL;
+		}
+	}
+}
+
+static void hwzram_impl_timer_fn(unsigned long data)
+{
+	struct hwzram_impl *hwz = (void *)data;
 	unsigned int compr, decompr, error;
+	unsigned long flags;
 	u64 intrp_sts = hwzram_read_register(hwz, ZRAM_INTRP_STS);
 
-	pr_devel("%s: (%s) intrp_sts 0x%llx\n", __func__, hwz->name,
+	pr_devel("%s: (%s) intrp_sts 0x%llx\n", hwz->name, __func__,
 		(unsigned long long)intrp_sts);
 
 	compr   = ZRAM_INTRP_STS_COMPR(intrp_sts);
@@ -223,16 +299,41 @@ static irqreturn_t hwzram_impl_irq(int irq, void *data)
 	error   = ZRAM_INTRP_STS_ERROR(intrp_sts);
 
 	/* !!! if error handle errors */
+	if (error) {
+		pr_err("%s: error interrupt was active\n", hwz->name);
+		hwzram_impl_dump_regs(hwz);
+		return;
+	}
 
-	spin_lock(&hwz->fifo_lock);
+	spin_lock_irqsave(&hwz->fifo_lock, flags);
+	error = hwzram_read_register(hwz, ZRAM_ERR_COND);
+	if (error) {
+		pr_err("%s: error condition interrupt non-zero 0x%llx\n",
+		       hwz->name, (u64)error);
+		hwzram_impl_dump_regs(hwz);
+		abort_incomplete_descriptors(hwz);
+		spin_unlock_irqrestore(&hwz->fifo_lock, flags);
+		return;
+	}
+
 	/* always update index, we can race with interrupt clearing */
 	update_complete_index(hwz);
-	spin_unlock(&hwz->fifo_lock);
 
 	if (compr) {
 		hwzram_write_register(hwz, ZRAM_INTRP_STS,
 				      1 << ZRAM_INTRP_STS_COMPR_SHIFT);
 	}
+
+	if ((hwz->need_timer) && (hwz->write_index != hwz->complete_index))
+		hwzram_impl_rearm_timer(hwz);
+
+	spin_unlock_irqrestore(&hwz->fifo_lock, flags);
+}
+
+static irqreturn_t hwzram_impl_irq(int irq, void *data)
+{
+	pr_devel("%s irq %d\n", __func__, irq);
+	hwzram_impl_timer_fn((unsigned long)data);
 	return IRQ_HANDLED;
 }
 
@@ -254,19 +355,39 @@ static int hwzram_reset(struct hwzram_impl *hwz)
 	}
 
 	if (count == HWZRAM_MAX_RESET_WAIT) {
-		pr_warn("timeout waiting for reset\n");
+		pr_warn("%s: timeout waiting for reset\n",
+			hwz->name);
 		return 1;
 	}
 
 	return 0;
 }
 
+static void hwzram_platform_init(struct hwzram_impl *hwz,
+				 unsigned int vendor, unsigned int device)
+{
+	if ((vendor == ZRAM_VENDOR_ID_GOOGLE) &&
+	    (device == 0)) {
+		/* needed for FPGA bringup */
+		hwzram_write_register(hwz, ZRAM_BUSCFG2, 0x0000000033003000LL);
+		hwzram_write_register(hwz, ZRAM_BUSCFG, 0x0030030030030000LL);
+		hwzram_write_register(hwz, ZRAM_PROT, 0);
+		hwzram_write_register(hwz, 0x118, 0x188LL);
+	}
+
+}
+
 static void hwzram_compr_fifo_init(struct hwzram_impl *hwz)
 {
 	uint64_t data = ffs(hwz->fifo_size) - 1;
 
-	if (!hwz->fifo_fixed)
-		data |= (uint64_t)virt_to_phys(hwz->fifo);
+	if (!hwz->fifo_fixed) {
+		if (hwz->fifo_dma_addr) {
+			data |= (uint64_t)hwz->fifo_dma_addr;
+		} else {
+			data |= (uint64_t)virt_to_phys(hwz->fifo);
+		}
+	}
 
 	hwzram_write_register(hwz, ZRAM_CDESC_LOC, data);
 
@@ -348,7 +469,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	}
 
 	snprintf(hwz->name, HWZRAM_IMPL_MAX_NAME, "hwzram%u", hwz->id);
-	pr_devel("probing zram device %s\n", hwz->name);
+	pr_devel("%s: probing zram device\n", hwz->name);
 
 	INIT_LIST_HEAD(&hwz->hwzram_list);
 	spin_lock(&hwzram_list_lock);
@@ -357,7 +478,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 
 	hwz->regs = devm_ioremap(hwz->dev, regs, HWZRAM_REGS_SIZE);
 	if (!hwz->regs) {
-		pr_err("ioremap failed\n");
+		pr_err("%s: ioremap failed\n", hwz->name);
 		ret = -EINVAL;
 		goto out_free_id;
 	}
@@ -382,6 +503,12 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	hwz->need_cache_invalidate = ZRAM_FEATURES2_WR_COHERENT(hwfeatures2);
 	hwz->decompr_cmd_count = ZRAM_FEATURES2_DECOMPR_CMDS(hwfeatures2);
 
+	pr_info("%s: desc_type %u fifo_fixed %u max_bufs %u non-coherent %u "
+		" decompress commmand sets %u\n",
+		hwz->name, hwz->descriptor_type, hwz->fifo_fixed,
+		hwz->max_buffer_count, hwzram_non_coherent(hwz),
+		hwz->decompr_cmd_count);
+
 	if (hwz->descriptor_type)
 		hwz->descriptor_size = sizeof(struct compr_desc_1);
 	else
@@ -389,10 +516,13 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	desc_size = hwz->descriptor_size;
 
 	if ((ZRAM_HWID_VENDOR(hwid) != ZRAM_VENDOR_ID_GOOGLE) ||
-	    hwzram_force_4B_reg_access)
+	    hwzram_force_4B_reg_access) {
+		pr_info("%s: using 4B register accesses\n", hwz->name);
 		hwz->full_width_reg_access = false;
-	else
+	} else {
+		pr_info("%s: using 8B register accesses\n", hwz->name);
 		hwz->full_width_reg_access = true;
+	}
 
 	if (!hwz->max_buffer_count) {
 		pr_err("%s: max buffer count is 0!\n", hwz->name);
@@ -439,13 +569,12 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 			ret = -ENOMEM;
 			goto out_free_mem;
 		}
-		pr_devel("%s fifo_dma_addr = 0x%llx fifo = %p\n",
-			 hwz->name, (u64)hwz->fifo_dma_addr, hwz->fifo);
+		pr_info("%s: fifo_dma_addr = %pad fifo = %p\n",
+			 hwz->name, &hwz->fifo_dma_addr, hwz->fifo);
 	}
 
 	/* driver allocates fifo in regular memory - dma coherent case */
-	if (!hwz->fifo_fixed && !hwz->need_cache_flush &&
-	    !hwz->need_cache_invalidate) {
+	if (!hwz->fifo_fixed && !hwzram_non_coherent(hwz)) {
 		hwz->fifo_alloc = devm_kzalloc(hwz->dev,
 					       fifo_size * (desc_size + 1),
 					       GFP_KERNEL | GFP_DMA);
@@ -456,8 +585,11 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		}
 
 		hwz->fifo = PTR_ALIGN(hwz->fifo_alloc, desc_size);
-		pr_devel("%s fifo is %p phys 0x%llx\n", hwz->name, hwz->fifo,
-			 virt_to_phys(hwz->fifo));
+		{
+			phys_addr_t pfifo = virt_to_phys(hwz->fifo);
+			pr_info("%s: fifo is %p phys %pap\n", hwz->name,
+				hwz->fifo, &pfifo);
+		}
 
 	}
 
@@ -466,12 +598,13 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		phys_addr_t fifo_addr = hwzram_read_register(hwz,
 							     ZRAM_CDESC_LOC);
 		fifo_addr &= ZRAM_CDESC_LOC_BASE_MASK;
-
+		pr_info("%s: using fixed fifo at %pap\n", hwz->name,
+			&fifo_addr);
 		/* TODO(sonnyrao) look at using ioremap_wc() */
 		hwz->fifo = devm_ioremap(hwz->dev, fifo_addr,
 					 fifo_size * desc_size);
 		if (!hwz->fifo) {
-			pr_err("%s unable to map HW fifo\n", hwz->name);
+			pr_err("%s: unable to map HW fifo\n", hwz->name);
 			ret = -EIO;
 			goto out_free_mem;
 
@@ -483,12 +616,21 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		ret = devm_request_irq(hwz->dev, irq, hwzram_impl_irq,
 				       0, hwz->name, hwz);
 		if (ret) {
-			pr_err("%s unable to request irq %u ret %d\n",
+			pr_err("%s: unable to request irq %u ret %d\n",
 				hwz->name, irq, ret);
 			ret = -EINVAL;
 			goto out_free_mem;
 		}
 	}
+
+	if (!irq || hwzram_force_timer) {
+		pr_info("%s: no irq defined, falling back to timer\n",
+			hwz->name);
+		hwz->need_timer = true;
+		setup_timer(&hwz->timer, hwzram_impl_timer_fn,
+			    (unsigned long) hwz);
+	}
+
 	if (hwzram_allocator_init(&hwz->allocator, hwz->id))
 		goto out_free_irq;
 
@@ -499,8 +641,14 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	/* reset the block */
 	hwzram_reset(hwz);
 
+	hwzram_platform_init(hwz, ZRAM_HWID_VENDOR(hwid),
+			     ZRAM_HWID_DEVICE(hwid));
+
 	/* set up the fifo and enable */
 	hwzram_compr_fifo_init(hwz);
+
+	/* enable all the interrupts */
+	hwzram_write_register(hwz, ZRAM_INTRP_MASK, 0ULL);
 
 	return hwz;
 
@@ -536,6 +684,9 @@ out_free_completions:
 
 void hwzram_impl_destroy(struct hwzram_impl *hwz)
 {
+	if (hwz->need_timer && timer_pending(&hwz->timer))
+		del_timer_sync(&hwz->timer);
+
 	hwzram_allocator_destroy(&hwz->allocator);
 	if (hwz->irq)
 		devm_free_irq(hwz->dev, hwz->irq, hwz);
@@ -592,8 +743,8 @@ static int setup_desc_1(struct hwzram_impl *hwz, struct page *src_page,
 {
 	int i, empty_dest_bufs = 0;
 	phys_addr_t src = page_to_phys(src_page);
-	if (hwz->fifo_dma_addr)
-		src = phys_to_dma(hwz->dev, src);
+	/* if (hwz->fifo_dma_addr) */
+	/* 	src = phys_to_dma(hwz->dev, src); */
 
 	desc->u2.src_addr = src >> UNCOMPRESSED_BLOCK_SIZE_LOG2;
 	/* for now always interrupt */
@@ -624,9 +775,29 @@ static int setup_desc_0(struct hwzram_impl *hwz, struct page *src_page,
 {
 	int i, empty_dest_bufs = 0;
 
-	phys_addr_t src = page_to_phys(src_page);
-	if (hwz->fifo_dma_addr)
+	dma_addr_t src = page_to_phys(src_page);
+
+	if (hwzram_non_coherent(hwz)) {
+		phys_addr_t old_src = src;
 		src = phys_to_dma(hwz->dev, src);
+		pr_devel("%s: %s xlate phys %pap to dma %pad\n",
+			hwz->name, __func__, &old_src,
+			&src);
+
+		src = dma_map_page(hwz->dev, src_page, 0,
+				   UNCOMPRESSED_BLOCK_SIZE,
+				   DMA_TO_DEVICE);
+		if (dma_mapping_error(hwz->dev, src)) {
+			pr_err("%s: dma_map_page failed on %pad\n",
+			       hwz->name, &old_src);
+			return -ENOMEM;
+		}
+		pr_devel("%s: %s dma_map_page returned %pad\n",
+			hwz->name, __func__, &src);
+	}
+
+	pr_devel("%s: %s: desc = %p src = %pad\n",
+		 hwz->name, __func__, desc, &src);
 
 	desc->u1.src_addr = src;
 	desc->u1.s1.intr_request = 1;
@@ -656,13 +827,13 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 					struct compr_desc_0 *desc,
 					struct hwzram_impl_completion *cmpl)
 {
-
-	/* TODO(sonnyrao) validate this cache invalidate is correct */
 	if (hwz->need_cache_invalidate || hwzram_force_non_coherent) {
-		dma_sync_single_range_for_device(hwz->dev,
-				 phys_to_dma(hwz->dev, virt_to_phys(desc)),
-					 0, sizeof(*desc),
-						 DMA_FROM_DEVICE);
+		dma_addr_t daddr = hwz->fifo_dma_addr +
+			(fifo_index *  hwz->descriptor_size);
+		dma_sync_single_for_cpu(hwz->dev,
+					daddr,
+					hwz->descriptor_size,
+					DMA_FROM_DEVICE);
 	}
 
 	pr_devel("%s: desc 0x%x status 0x%x len %u src 0x%llx\n", hwz->name,
@@ -671,6 +842,17 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 
 	cmpl->status = desc->u1.s1.status;
 	cmpl->compr_size = desc->compr_len;
+	memset(cmpl->buffers, 0, sizeof(dma_addr_t) *
+	       HWZRAM_MAX_BUFFERS_USED);
+
+	if (hwzram_non_coherent(hwz)) {
+		/* !!! do something different for desc_1 */
+		dma_unmap_page(hwz->dev,
+			       (desc->u1.src_addr &
+				ZRAM_COMPR_DESC_0_SRC_MASK) ,
+			       UNCOMPRESSED_BLOCK_SIZE,
+			       DMA_TO_DEVICE);
+	}
 
 	switch (cmpl->status) {
 	/* normal case, compression completed successfully or buffer copied */
@@ -680,24 +862,30 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 		unsigned int buf_sel = 0;
 		int i;
 
-		memset(cmpl->buffers, 0, sizeof(dma_addr_t) *
-		       HWZRAM_MAX_BUFFERS_USED);
-
 		buf_sel = desc->buf_sel;
 		for (i = 0; i < hwz->max_buffer_count; i++) {
 			unsigned int index = ffs(buf_sel);
 			if (index) {
 				dma_addr_t addr = desc->dst_addr[index - 1];
 				uint16_t size = ENCODED_ADDR_TO_SIZE(addr);
-				pr_devel("%s: desc 0x%x used buf 0x%llx (%u)\n",
-					hwz->name, fifo_index, addr, size);
+				pr_devel("%s: desc 0x%x used buf %pad (%u)\n",
+					hwz->name, fifo_index, &addr, size);
+
+				if (hwzram_non_coherent(hwz)) {
+					dma_addr_t daddr = ENCODED_ADDR_TO_PHYS(addr);
+					addr = dma_to_phys(hwz->dev, daddr);
+					dma_unmap_single(hwz->dev, daddr, size,
+							 DMA_FROM_DEVICE);
+					/* pr_devel("%s: unmapped dma address %pad " */
+					/* 	 " to %pad\n", hwz->name, &daddr, */
+					/* 	 &addr); */
+					addr = PHYS_ADDR_TO_ENCODED(addr, size);
+				}
 				cmpl->buffers[i] = addr;
 
 				/* clear the entry in the descriptor */
 				desc->dst_addr[index - 1]  = 0;
 				buf_sel = buf_sel & ~(1 << (index -1));
-			} else {
-				break;
 			}
 		}
 	}
@@ -752,15 +940,18 @@ static void process_completions(struct hwzram_impl *hwz, uint16_t start,
 	end &= hwz->fifo_index_mask;
 
 	for (i = start; i != end; i = ((i + 1) & hwz->fifo_index_mask)) {
+		/* !!! handle type 1 desc */
 		struct compr_desc_0 *desc = hwz->fifo + (sizeof(*desc) * i);
 		struct hwzram_impl_completion *cmpl = hwz->completions[i];
 		process_completed_descriptor(hwz, i, desc, cmpl);
+		hwz->completions[i] = NULL;
 	}
 }
 
 static void update_complete_index(struct hwzram_impl *hwz)
 {
-	uint16_t new_complete_index = hwzram_read_register(hwz, ZRAM_CDESC_CTRL) &
+	uint16_t new_complete_index = hwzram_read_register(hwz,
+							   ZRAM_CDESC_CTRL) &
 		ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK;
 
 	if (new_complete_index != hwz->complete_index) {
@@ -795,7 +986,8 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 	void *p;
 
 	pr_devel("[%s] %s: starting desc 0x%x for page at 0x%llx\n",
-		 current->comm, hwz->name, hwz->write_index, page_to_phys(page));
+		 current->comm, hwz->name, hwz->write_index,
+		 (u64)page_to_phys(page));
 	mutex_lock(&hwz->cached_bufs_lock);
 	refill_cached_bufs(hwz, hwz->cached_bufs);
 
@@ -833,23 +1025,22 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 
 	/* TODO(sonnyrao) validate this cache flush here is correct */
 	if (hwz->need_cache_flush || hwzram_force_non_coherent) {
-		dma_sync_single_range_for_device(hwz->dev,
-					       phys_to_dma(hwz->dev,
-							   virt_to_phys(p)),
-						 0, desc_size,
-						 DMA_TO_DEVICE);
+		dma_sync_single_for_device(hwz->dev,
+					   hwz->fifo_dma_addr,
+					   UNCOMPRESSED_BLOCK_SIZE,
+					   DMA_TO_DEVICE);
 		flush_dcache_page(page);
 	}
 
 	/* write barrier to force writes to be visible everywhere */
 	wmb();
-
 	hwzram_write_register(hwz, ZRAM_CDESC_WRIDX, new_write_index);
 
 	pr_devel("%s: desc 0x%x submitted\n", hwz->name, hwz->write_index);
 	hwz->write_index = new_write_index;
 	hwz->stats.compr_total_commands++;
 
+	hwzram_impl_rearm_timer(hwz);
 
 	spin_unlock_irqrestore(&hwz->fifo_lock, flags);
 	mutex_unlock(&hwz->cached_bufs_lock);
@@ -868,36 +1059,72 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 	uint64_t csize_data, dest_data;
 	unsigned long timeout = jiffies + 100;
 	dma_addr_t daddr = 0;
+	phys_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
+	phys_addr_t page_phys = page_to_phys(page);
 
 	preempt_disable();
 	index = smp_processor_id() % hwz->decompr_cmd_count;
 
-	pr_devel("%s: cpu %u cmd set [%u] size %u num_bufs %u dest 0x%llx\n",
+	pr_devel("%s: cpu %u cmd set [%u] size 0x%x num_bufs %u dest %pa\n",
 		 __func__, smp_processor_id(), index, compr_size, num_bufs,
-		 page_to_phys(page));
+		 &page_phys);
 
-	if (!num_bufs)
+	if (!num_bufs) {
+		preempt_enable();
 		return 0;
+	}
+
+	memcpy(dma_bufs, bufs, sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
 	csize_data = compr_size << ZRAM_DCMD_CSIZE_SIZE_SHIFT;
 	dest_data = page_to_phys(page);
 
-	/* !!! hack, use a dedicated flag ? */
-	if (hwzram_non_coherent(hwz))
-		daddr = dest_data = phys_to_dma(hwz->dev, dest_data);
+	if (hwzram_non_coherent(hwz)) {
+		daddr = dest_data = dma_map_page(hwz->dev, page, 0,
+						 UNCOMPRESSED_BLOCK_SIZE,
+						 DMA_FROM_DEVICE);
+		if (dma_mapping_error(hwz->dev, daddr)) {
+			pr_err("%s: error mapping page 0x%llx for "
+			       "decompression\n",
+			       hwz->name, dest_data);
+			preempt_enable();
+			return -ENOMEM;
+		}
+	}
 
-	dest_data |= ((u64)HWZRAM_DCMD_PEND) << ZRAM_DCMD_DEST_STATUS_SHIFT;
+	dest_data |= ((uint64_t)HWZRAM_DCMD_PEND) << ZRAM_DCMD_DEST_STATUS_SHIFT;
 
 	spin_lock_irqsave(&hwz->decompr_locks[index], flags);
 
 	hwzram_write_register(hwz, ZRAM_DCMD_CSIZE(index), csize_data);
 
 	for (i = 0; i < num_bufs; i++) {
-		uint64_t size = ffs(ENCODED_ADDR_TO_SIZE(bufs[i])) -
-			ZRAM_MIN_SIZE_SHIFT;
-		uint64_t addr = ENCODED_ADDR_TO_PHYS(bufs[i]);
-		uint64_t data = addr | size << ZRAM_DCMD_BUF_SIZE_SHIFT;
-		pr_devel("%s [%u] buf %u data = 0x%llx\n", hwz->name, index, i, data);
+		unsigned int size = ENCODED_ADDR_TO_SIZE(dma_bufs[i]);
+		uint64_t encoded_size = ffs(size) - ZRAM_MIN_SIZE_SHIFT;
+		uint64_t addr = ENCODED_ADDR_TO_PHYS(dma_bufs[i]);
+		uint64_t data;
+
+		BUG_ON(encoded_size <= 0);
+
+		if (hwzram_non_coherent(hwz)) {
+			void *dest = phys_to_virt(addr);
+			addr = dma_map_single(hwz->dev, dest, size,
+					      DMA_TO_DEVICE);
+			if (dma_mapping_error(hwz->dev, addr)) {
+				pr_err("%s: error mapping buffer 0x%llx for "
+				       "decompression\n",
+				       hwz->name, addr);
+				ret = -ENOMEM;
+				goto out_dma_unmap;
+			}
+			dma_bufs[i] = PHYS_ADDR_TO_ENCODED(addr, size);
+			pr_devel("%s: [%u] dest %p dma_bufs[%u] = %pad (%u)\n",
+				hwz->name, index, dest, i, &dma_bufs[i],
+				size);
+		}
+		data = addr | encoded_size << ZRAM_DCMD_BUF_SIZE_SHIFT;
+		pr_devel("%s [%u] buf %u data = 0x%llx\n", hwz->name, index, i,
+			 data);
 		hwzram_write_register(hwz, ZRAM_DCMD_BUF0(index) + (0x8 * i),
 				      data);
 	}
@@ -916,29 +1143,67 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 		status = ZRAM_DCMD_DEST_STATUS(dest_data);
 	} while(status == HWZRAM_DCMD_PEND);
 
-	spin_unlock_irqrestore(&hwz->decompr_locks[index], flags);
-	preempt_enable();
-
 	pr_devel("%s: [%u] status = %u\n",
 		 hwz->name, index, status);
 
 	if (status != HWZRAM_DCMD_DECOMPRESSED) {
 		pr_err("%s: bad status 0x%x\n", hwz->name, status);
 		ret = -1;
+		hwzram_impl_dump_regs(hwz);
 	}
 
 	if (!ret &&
 	    (hwz->need_cache_invalidate || hwzram_force_non_coherent)) {
-		dma_sync_single_range_for_device(hwz->dev,
-						 daddr, 0,
-						 UNCOMPRESSED_BLOCK_SIZE,
-						 DMA_FROM_DEVICE);
+		dma_sync_single_range_for_cpu(hwz->dev,
+					      daddr, 0,
+					      UNCOMPRESSED_BLOCK_SIZE,
+					      DMA_FROM_DEVICE);
+	}
+
+out_dma_unmap:
+	spin_unlock_irqrestore(&hwz->decompr_locks[index], flags);
+	preempt_enable();
+
+	if (hwzram_non_coherent(hwz)) {
+		for (i = 0; i < num_bufs; i++) {
+			dma_unmap_single(hwz->dev,
+					 ENCODED_ADDR_TO_PHYS(dma_bufs[i]),
+					 ENCODED_ADDR_TO_SIZE(dma_bufs[i]),
+					 DMA_TO_DEVICE);
+		}
+	}
+
+	if (daddr) {
+		dma_unmap_page(hwz->dev, daddr, UNCOMPRESSED_BLOCK_SIZE,
+			DMA_FROM_DEVICE);
 	}
 
 	atomic64_inc(&hwz->stats.total_decompr_commands);
 	return ret;
 }
 
+int hwzram_cache_invl_buf(struct hwzram_impl *hwz, phys_addr_t paddr,
+			  size_t size)
+{
+	dma_addr_t daddr = dma_map_single(hwz->dev,
+					  phys_to_virt(paddr),
+					  UNCOMPRESSED_BLOCK_SIZE,
+					  DMA_FROM_DEVICE);
+	if (dma_mapping_error(hwz->dev, daddr)) {
+		pr_err("%s: error mapping buffer %pap for copy\n",
+		       __func__, &paddr);
+		return -ENOMEM;
+	}
+	dma_sync_single_range_for_device(hwz->dev,
+					 daddr, 0,
+					 UNCOMPRESSED_BLOCK_SIZE,
+					 DMA_FROM_DEVICE);
+	dma_unmap_single(hwz->dev, daddr, UNCOMPRESSED_BLOCK_SIZE,
+				 DMA_FROM_DEVICE);
+	return 0;
+}
+
+/* TODO !!! support multiple buffer copy */
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 			 phys_addr_t buf)
 {
@@ -951,18 +1216,18 @@ int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 		       __func__, size);
 		return -EINVAL;
 	}
+
 	if (hwz->need_cache_invalidate || hwzram_force_non_coherent) {
-		dma_addr_t daddr = phys_to_dma(hwz->dev, paddr);
-		dma_sync_single_range_for_device(hwz->dev,
-						 daddr, 0,
-						 UNCOMPRESSED_BLOCK_SIZE,
-						 DMA_FROM_DEVICE);
+		if (hwzram_cache_invl_buf(hwz, paddr, UNCOMPRESSED_BLOCK_SIZE))
+			return -ENOMEM;
 	}
+
 	dest_map = kmap_atomic(page);
 	if (!dest_map) {
 		pr_err("%s: kmap_atomic() failed for dest\n", __func__);
 		return -ENOMEM;
 	}
+
 	/* !!! assumption that PAGE_SHIFT == UNCOMPRESSED_BLOCK_SIZE_LOG2 */
 	BUILD_BUG_ON(PAGE_SHIFT != UNCOMPRESSED_BLOCK_SIZE_LOG2);
 	src_map = kmap_atomic(pfn_to_page(paddr >> PAGE_SHIFT));
@@ -992,9 +1257,6 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 {
 	struct hwzram_impl *hwz;
 
-	/* !!! hack */
-	extern int hwzram_create_devices(int num_devices);
-
 	pr_devel("%s starting\n", __func__);
 
 	if (pci_enable_device(dev) < 0)
@@ -1008,8 +1270,6 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 			       dev->irq);
 	if (IS_ERR(hwz))
 		return -EINVAL;
-
-	hwzram_create_devices(1);
 
 	return 0;
 }
@@ -1036,14 +1296,13 @@ module_pci_driver(hwzram_pci_driver);
 
 static int hwzram_impl_of_probe(struct platform_device *pdev)
 {
-	int ret;
 	struct hwzram_impl *hwz;
 	struct resource *mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	int irq = platform_get_irq(pdev, 0);
+	pr_info("%s: got irq %d\n", __func__, irq);
 
-	/* !!! hack */
-	extern int hwzram_create_devices(int num_devices);
-
+	/* if (hwzram_force_timer) */
+	/* 	irq = 0; */
 
 	pr_devel("%s starting\n", __func__);
 
@@ -1051,7 +1310,6 @@ static int hwzram_impl_of_probe(struct platform_device *pdev)
 			       mem->start, irq);
 
 	platform_set_drvdata(pdev, hwz);
-	hwzram_create_devices(1);
 
 	if (IS_ERR(hwz))
 		  return -EINVAL;
@@ -1069,12 +1327,12 @@ static int hwzram_impl_of_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id hwzram_impl_of_match[] = {
-	{ .compatible = "google,hw_zram", },
-	{ .compatible = "mtk,hw_zram", },
+	{ .compatible = "google,zram", },
+	{ .compatible = "mediatek,zram", },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, dw_wdt_of_match);
-#endif
+
 
 static struct platform_driver hwzram_impl_of_driver = {
 	.probe		= hwzram_impl_of_probe,
@@ -1086,6 +1344,7 @@ static struct platform_driver hwzram_impl_of_driver = {
 };
 
 module_platform_driver(hwzram_impl_of_driver);
+#endif
 
 MODULE_AUTHOR("Sonny Rao");
 MODULE_DESCRIPTION("Google Hardware Memory compression accelerator");

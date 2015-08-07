@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0a3068cc_cd6ffd6e",
+        "filename": "drivers/gpu/host1x/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-07T17:56:22Z",
+      "side": 1,
+      "message": "Yeah, good point.  I guess we don\u0027t need the mutex.",
+      "parentUuid": "8a42982e_eb083135",
+      "revId": "8346d3d13f944ab862b13d91c5cfa49b929483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa203c83_24e272bf",
         "filename": "drivers/gpu/host1x/bus.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-07T10:04:42Z",
       "side": 1,
       "message": "I wonder if subdevices (handled by pm_generic_suspend) shouldn\u0027t be suspended first and then the host1x itself.",
+      "revId": "8346d3d13f944ab862b13d91c5cfa49b929483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "070ea328_5dddcb54",
+        "filename": "drivers/gpu/host1x/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-07T17:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa203c83_24e272bf",
       "revId": "8346d3d13f944ab862b13d91c5cfa49b929483b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e7242fa6_fcfb8139",
+        "filename": "drivers/gpu/host1x/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-07T17:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6784bfcc_02982a80",
+      "range": {
+        "startLine": 327,
+        "startChar": 25,
+        "endLine": 327,
+        "endChar": 27
+      },
+      "revId": "8346d3d13f944ab862b13d91c5cfa49b929483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa475c3d_acfe4375",
         "filename": "drivers/gpu/host1x/bus.c",
         "patchSetId": 2
@@ -70,6 +130,30 @@
       "writtenOn": "2015-08-07T10:04:42Z",
       "side": 1,
       "message": "What about remaining ops? I.e. freeze, thaw, poweroff and restore?",
+      "range": {
+        "startLine": 338,
+        "startChar": 54,
+        "endLine": 338,
+        "endChar": 55
+      },
+      "revId": "8346d3d13f944ab862b13d91c5cfa49b929483b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7f64b4b_c66c78ad",
+        "filename": "drivers/gpu/host1x/bus.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-07T17:56:22Z",
+      "side": 1,
+      "message": "SET_SYSTEM_SLEEP_PM_OPS sets those up as well (just to host1x_suspend and host1x_resume).  AFAIK, we can take the same action for those.",
+      "parentUuid": "aa475c3d_acfe4375",
       "range": {
         "startLine": 338,
         "startChar": 54,

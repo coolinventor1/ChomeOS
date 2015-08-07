@@ -69,6 +69,8 @@ struct cros_ec_device;
  * @ec_dev: cros_ec_device structure to talk to the physical device
  * @dev: pointer to the platform device
  * @cmd_offset: offset to apply for each command.
+ * @user_lightbar_ctrl: true if userspace has requested to handle
+ *   the lightbar itself
  */
 struct cros_ec_dev {
 	struct device class_dev;
@@ -77,6 +79,7 @@ struct cros_ec_dev {
 	struct device *dev;
 	u16 cmd_offset;
 	u32 features[2];
+	int user_lightbar_ctrl;
 };
 
 /*

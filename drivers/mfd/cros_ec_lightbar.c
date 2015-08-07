@@ -400,6 +400,33 @@ static ssize_t store_program(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
+static ssize_t show_userspace_control(struct device *dev,
+				      struct device_attribute *attr,
+				      char *buf)
+{
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", ec->user_lightbar_ctrl);
+}
+
+static ssize_t store_userspace_control(struct device *dev,
+				       struct device_attribute *attr,
+				       const char *buf,
+				       size_t count)
+{
+	struct cros_ec_dev *ec = container_of(
+			dev, struct cros_ec_dev, class_dev);
+	int enable;
+	int ret;
+
+	ret = sscanf(buf, "%d", &enable);
+	if (ret != 1 || (enable != 0 && enable != 1))
+		return -EINVAL;
+
+	ec->user_lightbar_ctrl = enable;
+	return count;
+}
+
 /* Module initialization */
 
 static DEVICE_ATTR(interval_msec, S_IWUSR | S_IRUGO,
@@ -409,6 +436,9 @@ static DEVICE_ATTR(brightness, S_IWUSR | S_IWGRP, NULL, store_brightness);
 static DEVICE_ATTR(led_rgb, S_IWUSR | S_IWGRP, NULL, store_rgb);
 static DEVICE_ATTR(sequence, S_IWUSR | S_IWGRP | S_IRUGO, show_seq, store_seq);
 static DEVICE_ATTR(program, S_IWUSR | S_IWGRP, NULL, store_program);
+static DEVICE_ATTR(userspace_control, S_IWUSR | S_IWGRP | S_IRUGO,
+		   show_userspace_control,
+		   store_userspace_control);
 
 static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_interval_msec.attr,
@@ -417,6 +447,7 @@ static struct attribute *__lb_cmds_attrs[] = {
 	&dev_attr_led_rgb.attr,
 	&dev_attr_sequence.attr,
 	&dev_attr_program.attr,
+	&dev_attr_userspace_control.attr,
 	NULL,
 };
 

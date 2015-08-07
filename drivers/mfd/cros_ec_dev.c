@@ -530,6 +530,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	ec->cmd_offset = ec_platform->cmd_offset;
 	ec->features[0] = -1U; /* Not cached yet */
 	ec->features[1] = -1U; /* Not cached yet */
+	ec->user_lightbar_ctrl = 0;
 	device_initialize(&ec->class_dev);
 	cdev_init(&ec->cdev, &fops);
 
@@ -608,7 +609,8 @@ static int ec_device_remove(struct platform_device *pdev)
 static int ec_device_suspend(struct device *dev)
 {
 	struct cros_ec_dev *ec = dev_get_drvdata(dev);
-	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev))
+	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev) &&
+	    !ec->user_lightbar_ctrl)
 		lb_suspend(ec);
 
 	return 0;
@@ -627,7 +629,8 @@ static int ec_device_resume(struct device *dev)
 		dev_err(ec->ec_dev->dev, "No EC response at resume: %d\n", ret);
 		return 0;
 	}
-	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev))
+	if (ec_has_lightbar(ec) && !dev_dark_resume_active(dev) &&
+	    !ec->user_lightbar_ctrl)
 		lb_resume(ec);
 
 	return 0;

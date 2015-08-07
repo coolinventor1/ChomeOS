@@ -75,6 +75,7 @@ struct gk20a_instobj_dma {
 struct gk20a_instobj_iommu {
 	struct gk20a_instobj_priv base;
 
+	void *cpuaddr;
 	/* array of base.mem->size pages */
 	struct page *pages[];
 };
@@ -138,16 +139,7 @@ gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 		ramin_ptr = node_dma->cpuaddr;
 	} else {
 		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		int num_ramin_pages, first_ramin_page, last_ramin_page;
-
-		first_ramin_page = pte / 512;
-		last_ramin_page = (cnt + pte - 1) / 512;
-		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
-
-		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
-				 num_ramin_pages, VM_MAP,
-				 pgprot_writecombine(PAGE_KERNEL));
-		pte -= first_ramin_page * 512;
+		ramin_ptr = node_iommu->cpuaddr;
 	}
 
 	spin_lock_irqsave(&priv->lock, flags);
@@ -158,15 +150,14 @@ gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 	pte <<= 1;
 	while (cnt--) {
 		ramin_ptr[pte] = (*list >> 8) | 0x1 /* present */;
+		if (vma->access & NV_MEM_ACCESS_SYS)
+			ramin_ptr[pte] |= 0x2;
 		ramin_ptr[pte + 1] = target | (memtype << 4);
 		list ++;
 		pte += 2;
 	}
 
 	spin_unlock_irqrestore(&priv->lock, flags);
-
-	if (priv->domain)
-		vunmap(ramin_ptr);
 }
 
 void
@@ -181,16 +172,7 @@ gk20a_instobj_unmap_sg(struct nvkm_object *object, u32 pte, u32 cnt)
 		ramin_ptr = node_dma->cpuaddr;
 	} else {
 		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		int num_ramin_pages, first_ramin_page, last_ramin_page;
-
-		first_ramin_page = pte / 512;
-		last_ramin_page = (cnt + pte - 1) / 512;
-		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
-
-		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
-				 num_ramin_pages, VM_MAP,
-				 pgprot_writecombine(PAGE_KERNEL));
-		pte -= first_ramin_page * 512;
+		ramin_ptr = node_iommu->cpuaddr;
 	}
 
 	spin_lock_irqsave(&priv->lock, flags);
@@ -206,9 +188,6 @@ gk20a_instobj_unmap_sg(struct nvkm_object *object, u32 pte, u32 cnt)
 	}
 
 	spin_unlock_irqrestore(&priv->lock, flags);
-
-	if (priv->domain)
-		vunmap(ramin_ptr);
 }
 
 static void
@@ -253,6 +232,9 @@ gk20a_instobj_dtor_iommu(struct gk20a_instobj_priv *_node)
 
 	if (unlikely(list_empty(&_node->mem->regions)))
 		return;
+
+	dma_common_free_remap(node->cpuaddr,
+				_node->mem->size << PAGE_SHIFT, VM_USERMAP);
 
 	r = list_first_entry(&_node->mem->regions, struct nvkm_mm_node,
 			     rl_entry);
@@ -384,6 +366,20 @@ gk20a_instobj_ctor_iommu(struct nvkm_object *parent, struct nvkm_object *engine,
 			}
 			goto release_area;
 		}
+	}
+
+	node->cpuaddr = dma_common_pages_remap(node->pages, npages << PAGE_SHIFT,
+				VM_USERMAP,
+				pgprot_writecombine(PAGE_KERNEL),
+				__builtin_return_address(0));
+	if (node->cpuaddr == NULL) {
+		nv_error(priv, "IOMMU cpu mapping failure.\n");
+
+		for (i = 0; i < npages; i++)
+			iommu_unmap(priv->domain,
+					(r->offset + i) << priv->iommu_pgshift,
+					PAGE_SIZE);
+		goto release_area;
 	}
 
 	/* Bit 34 tells that an address is to be resolved through the IOMMU */

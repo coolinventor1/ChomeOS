@@ -32,6 +32,7 @@
 #include <engine/fifo.h>
 #include <subdev/fb.h>
 #include <subdev/mc.h>
+#include <subdev/ltc.h>
 #include <subdev/timer.h>
 #include <subdev/pmu.h>
 #include <nvif/class.h>
@@ -277,6 +278,7 @@ gf100_gr_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		      struct nvkm_object **pobject)
 {
 	struct nvkm_vm *vm = nvkm_client(parent)->vm;
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct gf100_gr_priv *priv = (void *)engine;
 	struct gf100_gr_data *data = priv->mmio_data;
 	struct gf100_gr_mmio *mmio = priv->mmio_list;
@@ -354,6 +356,7 @@ gf100_gr_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		nv_wo32(chan, 0x2c, 0);
 	}
 
+	ltc->invalidate(ltc);
 	return 0;
 }
 
@@ -1608,6 +1611,7 @@ gf100_gr_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 {
 	struct gf100_gr_oclass *oclass = (void *)bclass;
 	struct nvkm_device *device = nv_device(parent);
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct gf100_gr_priv *priv;
 	bool use_ext_fw, enable, ext_fw;
 	int ret, i, j;
@@ -1664,6 +1668,7 @@ gf100_gr_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		nv_wo32(priv->unk4188b4, i, 0x00000010);
 		nv_wo32(priv->unk4188b8, i, 0x00000010);
 	}
+	ltc->invalidate(ltc);
 
 	priv->rop_nr = (nv_rd32(priv, 0x409604) & 0x001f0000) >> 16;
 	priv->gpc_nr =  nv_rd32(priv, 0x409604) & 0x0000001f;

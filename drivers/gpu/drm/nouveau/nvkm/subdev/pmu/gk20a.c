@@ -37,6 +37,7 @@
 #include <subdev/clk.h>
 #include <subdev/timer.h>
 #include <subdev/volt.h>
+#include <subdev/ltc.h>
 
 #define APP_VERSION_GK20A  17997577
 #define GK20A_PMU_UCODE_SIZE_MAX  (256 * 1024)
@@ -193,7 +194,6 @@ gpu_obj_memwr(struct nvkm_gpuobj *ucodeobj, int offset, void *src, int size)
 		nv_wo08(ucodeobj, offset, *source8);
 		offset += 1;
 	}
-
 }
 
 static void
@@ -577,6 +577,7 @@ gk20a_pmu_init_vm(struct gk20a_pmu_priv *priv, const struct firmware *fw)
 	struct pmu_ucode_desc *desc = (struct pmu_ucode_desc *)fw->data;
 	struct nvkm_pmu_priv_vm *pmuvm = &priv->pmuvm;
 	struct nvkm_device *device = nv_device(&priv->base);
+	struct nvkm_ltc *ltc = nvkm_ltc(&priv->base);
 	struct nvkm_vm *vm;
 	const u64 pmu_area_len = 300*1024;
 
@@ -624,6 +625,7 @@ gk20a_pmu_init_vm(struct gk20a_pmu_priv *priv, const struct firmware *fw)
 	if (ret)
 		return ret;
 
+	ltc->invalidate(ltc);
 	return ret;
 }
 

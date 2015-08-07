@@ -26,6 +26,7 @@
 #include <core/device.h>
 #include <core/gpuobj.h>
 #include <subdev/fb.h>
+#include <subdev/ltc.h>
 #include <subdev/mmu.h>
 
 struct gf100_bar_priv_vm {
@@ -83,6 +84,7 @@ gf100_bar_ctor_vm(struct gf100_bar_priv *priv, struct gf100_bar_priv_vm *bar_vm,
 		  int bar_nr)
 {
 	struct nvkm_device *device = nv_device(&priv->base);
+	struct nvkm_ltc *ltc = nvkm_ltc(&priv->base);
 	struct nvkm_vm *vm;
 	resource_size_t bar_len;
 	int ret;
@@ -127,6 +129,8 @@ gf100_bar_ctor_vm(struct gf100_bar_priv *priv, struct gf100_bar_priv_vm *bar_vm,
 	nv_wo32(bar_vm->mem, 0x0204, upper_32_bits(bar_vm->pgd->addr));
 	nv_wo32(bar_vm->mem, 0x0208, lower_32_bits(bar_len - 1));
 	nv_wo32(bar_vm->mem, 0x020c, upper_32_bits(bar_len - 1));
+
+	ltc->invalidate(ltc);
 	return 0;
 }
 

@@ -49,6 +49,7 @@
 #include <subdev/mc.h>
 #include <linux/firmware.h>
 #include <subdev/timer.h>
+#include <subdev/ltc.h>
 
 struct gm20b_ctxsw_bootloader_desc {
 	u32 start_offset;
@@ -1059,7 +1060,6 @@ static int
 gm20b_lsfm_init_wpr_contents(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 						struct nvkm_gpuobj *ucodebufobj)
 {
-
 	int status = 0;
 
 	if (!ucodebufobj) {
@@ -1468,6 +1468,7 @@ static int bl_bootstrap(struct nvkm_pmu *ppmu,
 	struct flcn_bl_dmem_desc *pbl_desc, u32 bl_sz)
 {
 	struct gk20a_pmu_priv *pmu = to_gk20a_priv(ppmu);
+	struct nvkm_ltc *ltc = nvkm_ltc(ppmu);
 	struct gm20b_acr *acr = &pmu->acr;
 	u32 imem_dst_blk = 0;
 	u32 virt_addr = 0;
@@ -1502,6 +1503,7 @@ static int bl_bootstrap(struct nvkm_pmu *ppmu,
 				nv_ro32(acr->hsbl_ucode.obj, index * 4));
 	}
 
+	ltc->invalidate(ltc);
 	nv_wr32(ppmu, 0x0010a188, (0 & 0xffff) << 0);
 	nv_debug(ppmu, "Before starting falcon with BL\n");
 	nv_wr32(ppmu, 0x0010a104, (virt_addr & 0xffffffff));

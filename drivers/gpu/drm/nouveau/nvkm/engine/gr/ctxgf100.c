@@ -27,6 +27,7 @@
 #include <subdev/fb.h>
 #include <subdev/mc.h>
 #include <subdev/timer.h>
+#include <subdev/ltc.h>
 
 /*******************************************************************************
  * PGRAPH context register lists
@@ -1265,6 +1266,7 @@ gf100_grctx_generate(struct gf100_gr_priv *priv)
 {
 	struct gf100_grctx_oclass *oclass = (void *)nv_engine(priv)->cclass;
 	struct nvkm_bar *bar = nvkm_bar(priv);
+	struct nvkm_ltc *ltc = nvkm_ltc(bar);
 	struct nvkm_gpuobj *chan;
 	struct gf100_grctx info;
 	int ret, i;
@@ -1357,6 +1359,7 @@ gf100_grctx_generate(struct gf100_gr_priv *priv)
 	}
 
 done:
+	ltc->invalidate(ltc);
 	nvkm_gpuobj_ref(NULL, &chan);
 	return ret;
 }

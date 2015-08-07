@@ -95,117 +95,38 @@ struct gk20a_instmem_priv {
 	struct dma_attrs attrs;
 };
 
-/*
- * Use PRAMIN to read/write data and avoid coherency issues.
- * PRAMIN uses the GPU path and ensures data will always be coherent.
- *
- * A dynamic mapping based solution would be desirable in the future, but
- * the issue remains of how to maintain coherency efficiently. On ARM it is
- * not easy (if possible at all?) to create uncached temporary mappings.
- */
-
 static u32
 gk20a_instobj_rd32(struct nvkm_object *object, u64 offset)
 {
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
-	struct gk20a_instobj_priv *node = (void *)object;
-	unsigned long flags;
-	u64 base = (node->mem->offset + offset) & 0xffffff00000ULL;
-	u64 addr = (node->mem->offset + offset) & 0x000000fffffULL;
-	u32 data;
-
-	spin_lock_irqsave(&priv->lock, flags);
-	if (unlikely(priv->addr != base)) {
-		nv_wr32(priv, 0x001700, base >> 16);
-		priv->addr = base;
-	}
-	data = nv_rd32(priv, 0x700000 + addr);
-	spin_unlock_irqrestore(&priv->lock, flags);
-	return data;
-}
-
-void
-gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
-		     struct nvkm_mem *mem, u32 pte, u32 cnt, dma_addr_t *list)
-{
-	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
-	unsigned long flags;
-	u32 target = (vma->access & NV_MEM_ACCESS_NOSNOOP) ? 7 : 5;
-	u32 memtype = vma->vm->mmu->storage_type_map[mem->memtype & 0xff];
-	u32 *ramin_ptr;
+	void *node_va;
 
 	if (!priv->domain) {
 		struct gk20a_instobj_dma *node_dma = (void*)object;
-		ramin_ptr = node_dma->cpuaddr;
+		node_va = node_dma->cpuaddr;
 	} else {
 		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		ramin_ptr = node_iommu->cpuaddr;
+		node_va = node_iommu->cpuaddr;
 	}
 
-	spin_lock_irqsave(&priv->lock, flags);
-
-	/* Write posting -- ensure that previous mmio has completed */
-	nv_rd32(priv, 0x700000);
-
-	pte <<= 1;
-	while (cnt--) {
-		ramin_ptr[pte] = (*list >> 8) | 0x1 /* present */;
-		if (vma->access & NV_MEM_ACCESS_SYS)
-			ramin_ptr[pte] |= 0x2;
-		ramin_ptr[pte + 1] = target | (memtype << 4);
-		list ++;
-		pte += 2;
-	}
-
-	spin_unlock_irqrestore(&priv->lock, flags);
-}
-
-void
-gk20a_instobj_unmap_sg(struct nvkm_object *object, u32 pte, u32 cnt)
-{
-	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
-	unsigned long flags;
-	u32 *ramin_ptr;
-
-	if (!priv->domain) {
-		struct gk20a_instobj_dma *node_dma = (void*)object;
-		ramin_ptr = node_dma->cpuaddr;
-	} else {
-		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		ramin_ptr = node_iommu->cpuaddr;
-	}
-
-	spin_lock_irqsave(&priv->lock, flags);
-
-	/* Write posting -- ensure that previous mmio has completed */
-	nv_rd32(priv, 0x700000);
-
-	pte <<= 1;
-	while (cnt--) {
-		ramin_ptr[pte] = 0x00000000;
-		ramin_ptr[pte + 1] = 0x00000000;
-		pte += 2;
-	}
-
-	spin_unlock_irqrestore(&priv->lock, flags);
+	return *((u32 *)(node_va + offset));
 }
 
 static void
 gk20a_instobj_wr32(struct nvkm_object *object, u64 offset, u32 data)
 {
 	struct gk20a_instmem_priv *priv = (void *)nvkm_instmem(object);
-	struct gk20a_instobj_priv *node = (void *)object;
-	unsigned long flags;
-	u64 base = (node->mem->offset + offset) & 0xffffff00000ULL;
-	u64 addr = (node->mem->offset + offset) & 0x000000fffffULL;
+	void *node_va;
 
-	spin_lock_irqsave(&priv->lock, flags);
-	if (unlikely(priv->addr != base)) {
-		nv_wr32(priv, 0x001700, base >> 16);
-		priv->addr = base;
+	if (!priv->domain) {
+		struct gk20a_instobj_dma *node_dma = (void*)object;
+		node_va = node_dma->cpuaddr;
+	} else {
+		struct gk20a_instobj_iommu *node_iommu = (void*)object;
+		node_va = node_iommu->cpuaddr;
 	}
-	nv_wr32(priv, 0x700000 + addr, data);
-	spin_unlock_irqrestore(&priv->lock, flags);
+
+	*((u32 *)(node_va + offset)) = data;
 }
 
 static void

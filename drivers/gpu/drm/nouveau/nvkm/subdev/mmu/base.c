@@ -74,7 +74,7 @@ nvkm_vm_map_at(struct nvkm_vma *vma, u64 delta, struct nvkm_mem *node)
 		}
 	}
 
-	ltc->flush(ltc);
+	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
@@ -236,7 +236,7 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 		}
 	}
 
-	ltc->flush(ltc);
+	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
@@ -250,6 +250,7 @@ static void
 nvkm_vm_unmap_pgt(struct nvkm_vm *vm, int big, u32 fpde, u32 lpde)
 {
 	struct nvkm_mmu *mmu = vm->mmu;
+	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
 	struct nvkm_vm_pgd *vpgd;
 	struct nvkm_vm_pgt *vpgt;
 	struct nvkm_gpuobj *pgt;
@@ -271,12 +272,14 @@ nvkm_vm_unmap_pgt(struct nvkm_vm *vm, int big, u32 fpde, u32 lpde)
 		nvkm_gpuobj_ref(NULL, &pgt);
 		mutex_lock(&nv_subdev(mmu)->mutex);
 	}
+	ltc->invalidate(ltc);
 }
 
 static int
 nvkm_vm_map_pgt(struct nvkm_vm *vm, u32 pde, u32 type)
 {
 	struct nvkm_mmu *mmu = vm->mmu;
+	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
 	struct nvkm_vm_pgt *vpgt = &vm->pgt[pde - vm->fpde];
 	struct nvkm_vm_pgd *vpgd;
 	struct nvkm_gpuobj *pgt;
@@ -307,6 +310,7 @@ nvkm_vm_map_pgt(struct nvkm_vm *vm, u32 pde, u32 type)
 		mmu->map_pgt(vpgd->obj, pde, vpgt->obj);
 	}
 
+	ltc->invalidate(ltc);
 	return 0;
 }
 

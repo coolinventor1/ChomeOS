@@ -27,6 +27,7 @@
 #include <subdev/instmem.h>
 #include <subdev/bar.h>
 #include <subdev/mmu.h>
+#include <subdev/ltc.h>
 
 void
 nvkm_gpuobj_destroy(struct nvkm_gpuobj *gpuobj)
@@ -54,6 +55,7 @@ nvkm_gpuobj_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 		    int length, void **pobject)
 {
 	struct nvkm_instmem *imem = nvkm_instmem(parent);
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct nvkm_bar *bar = nvkm_bar(parent);
 	struct nvkm_gpuobj *gpuobj;
 	struct nvkm_mm *heap = NULL;
@@ -127,6 +129,7 @@ nvkm_gpuobj_create_(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (flags & NVOBJ_FLAG_ZERO_ALLOC) {
 		for (i = 0; i < gpuobj->size; i += 4)
 			nv_wo32(gpuobj, i, 0x00000000);
+		ltc->invalidate(ltc);
 	}
 
 	return ret;

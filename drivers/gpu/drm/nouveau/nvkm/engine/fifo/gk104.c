@@ -31,6 +31,7 @@
 #include <subdev/fb.h>
 #include <subdev/mmu.h>
 #include <subdev/timer.h>
+#include <subdev/ltc.h>
 
 #include <nvif/class.h>
 #include <nvif/unpack.h>
@@ -96,6 +97,7 @@ static void
 gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 {
 	struct nvkm_bar *bar = nvkm_bar(priv);
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
 	struct gk104_fifo_engn *engn = &priv->engine[engine];
 	struct nvkm_gpuobj *cur;
 	int i, p;
@@ -113,6 +115,7 @@ gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 		}
 	}
 	bar->flush(bar);
+	ltc->invalidate(ltc);
 
 	nv_wr32(priv, 0x002270, cur->addr >> 12);
 	nv_wr32(priv, 0x002274, (engine << 20) | (p >> 3));
@@ -129,6 +132,7 @@ gk104_fifo_context_attach(struct nvkm_object *parent,
 			  struct nvkm_object *object)
 {
 	struct nvkm_bar *bar = nvkm_bar(parent);
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct gk104_fifo_base *base = (void *)parent->parent;
 	struct nvkm_engctx *ectx = (void *)object;
 	u32 addr;
@@ -162,6 +166,7 @@ gk104_fifo_context_attach(struct nvkm_object *parent,
 	nv_wo32(base, addr + 0x00, lower_32_bits(ectx->vma.offset) | 4);
 	nv_wo32(base, addr + 0x04, upper_32_bits(ectx->vma.offset));
 	bar->flush(bar);
+	ltc->invalidate(ltc);
 	return 0;
 }
 
@@ -186,6 +191,7 @@ gk104_fifo_context_detach(struct nvkm_object *parent, bool suspend,
 			  struct nvkm_object *object)
 {
 	struct nvkm_bar *bar = nvkm_bar(parent);
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct gk104_fifo_base *base = (void *)parent->parent;
 	struct gk104_fifo_chan *chan = (void *)parent;
 	u32 addr;
@@ -212,6 +218,7 @@ gk104_fifo_context_detach(struct nvkm_object *parent, bool suspend,
 		nv_wo32(base, addr + 0x00, 0x00000000);
 		nv_wo32(base, addr + 0x04, 0x00000000);
 		bar->flush(bar);
+		ltc->invalidate(ltc);
 	}
 
 	return 0;
@@ -226,6 +233,7 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		struct kepler_channel_gpfifo_a_v0 v0;
 	} *args = data;
 	struct nvkm_bar *bar = nvkm_bar(parent);
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	struct gk104_fifo_priv *priv = (void *)engine;
 	struct gk104_fifo_base *base = (void *)parent;
 	struct gk104_fifo_chan *chan;
@@ -291,6 +299,7 @@ gk104_fifo_chan_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nv_wo32(base, 0xf8, 0x10003080); /* 0x002310 */
 	nv_wo32(base, 0xfc, 0x10000010); /* 0x002350 */
 	bar->flush(bar);
+	ltc->invalidate(ltc);
 	return 0;
 }
 
@@ -364,6 +373,7 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 			struct nvkm_object **pobject)
 {
 	struct gk104_fifo_base *base;
+	struct nvkm_ltc *ltc = nvkm_ltc(parent);
 	int ret;
 
 	ret = nvkm_fifo_context_create(parent, engine, oclass, NULL, 0x1000,
@@ -381,6 +391,8 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nv_wo32(base, 0x0204, upper_32_bits(base->pgd->addr));
 	nv_wo32(base, 0x0208, 0xffffffff);
 	nv_wo32(base, 0x020c, 0x000000ff);
+
+	ltc->invalidate(ltc);
 
 	ret = nvkm_vm_ref(nvkm_client(parent)->vm, &base->vm, base->pgd);
 	if (ret)

@@ -87,7 +87,7 @@ struct compr_desc_0 {
       /* pad out the rest of the word */
       uint64_t padding:60;
     } s1;
-
+#define ZRAM_COMPR_DESC_0_SRC_MASK ~(0xFULL)
     uint64_t src_addr;
   } u1;
 
@@ -199,7 +199,7 @@ struct compr_desc_1 {
 #define ZRAM_CDESC_RDIDX   0x410
 #define ZRAM_CDESC_CTRL    0x418
 #define ZRAM_CINTERP_CTRL  0x420
-#define ZRAM_CINTERP_TIMER 0x420
+#define ZRAM_CINTERP_TIMER 0x428
 
 
 /* meanings of some of the bits for compression */

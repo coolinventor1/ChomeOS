@@ -76,6 +76,7 @@ struct gk20a_instobj_dma {
 struct gk20a_instobj_iommu {
 	struct gk20a_instobj_priv base;
 
+	void *cpuaddr;
 	/* array of base.mem->size pages */
 	struct page **pages;
 	dma_addr_t *page_addrs;
@@ -140,16 +141,7 @@ gk20a_instobj_map(struct nvkm_vma *vma, struct nvkm_object *object,
 		ramin_ptr = node_dma->cpuaddr;
 	} else {
 		struct gk20a_instobj_iommu *node_iommu = (void *)object;
-		int num_ramin_pages, first_ramin_page, last_ramin_page;
-
-		first_ramin_page = pte / 512;
-		last_ramin_page = (cnt + pte - 1) / 512;
-		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
-
-		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
-				 num_ramin_pages, VM_MAP,
-				 pgprot_writecombine(PAGE_KERNEL));
-		pte -= first_ramin_page * 512;
+		ramin_ptr = node_iommu->cpuaddr;
 	}
 
 	phys = (phys >> 8)
@@ -165,9 +157,6 @@ gk20a_instobj_map(struct nvkm_vma *vma, struct nvkm_object *object,
 		phys += next;
 		pte += 2;
 	}
-
-	if (priv->domain)
-		vunmap(ramin_ptr);
 }
 
 void
@@ -188,20 +177,11 @@ gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 		target |= 1;
 
 	if (!priv->domain) {
-		struct gk20a_instobj_dma *node_dma = (void*)object;
+		struct gk20a_instobj_dma *node_dma = (void *)object;
 		ramin_ptr = node_dma->cpuaddr;
 	} else {
-		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		int num_ramin_pages, first_ramin_page, last_ramin_page;
-
-		first_ramin_page = pte / 512;
-		last_ramin_page = (cnt + pte - 1) / 512;
-		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
-
-		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
-				 num_ramin_pages, VM_MAP,
-				 pgprot_writecombine(PAGE_KERNEL));
-		pte -= first_ramin_page * 512;
+		struct gk20a_instobj_iommu *node_iommu = (void *)object;
+		ramin_ptr = node_iommu->cpuaddr;
 	}
 
 	if (mem->tag)
@@ -210,15 +190,14 @@ gk20a_instobj_map_sg(struct nvkm_vma *vma, struct nvkm_object *object,
 	pte <<= 1;
 	while (cnt--) {
 		ramin_ptr[pte] = (*list >> 8) | 0x1 /* present */;
+		if (vma->access & NV_MEM_ACCESS_SYS)
+			ramin_ptr[pte] |= 0x2;
 		ramin_ptr[pte + 1] = target | (memtype << 4) | (tag << 12);
 		list ++;
 		pte += 2;
 		if (mem->tag)
 			tag++;
 	}
-
-	if (priv->domain)
-		vunmap(ramin_ptr);
 }
 
 void
@@ -228,20 +207,11 @@ gk20a_instobj_unmap_sg(struct nvkm_object *object, u32 pte, u32 cnt)
 	u32 *ramin_ptr;
 
 	if (!priv->domain) {
-		struct gk20a_instobj_dma *node_dma = (void*)object;
+		struct gk20a_instobj_dma *node_dma = (void *)object;
 		ramin_ptr = node_dma->cpuaddr;
 	} else {
-		struct gk20a_instobj_iommu *node_iommu = (void*)object;
-		int num_ramin_pages, first_ramin_page, last_ramin_page;
-
-		first_ramin_page = pte / 512;
-		last_ramin_page = (cnt + pte - 1) / 512;
-		num_ramin_pages = last_ramin_page - first_ramin_page + 1;
-
-		ramin_ptr = vmap(&node_iommu->pages[first_ramin_page],
-				 num_ramin_pages, VM_MAP,
-				 pgprot_writecombine(PAGE_KERNEL));
-		pte -= first_ramin_page * 512;
+		struct gk20a_instobj_iommu *node_iommu = (void *)object;
+		ramin_ptr = node_iommu->cpuaddr;
 	}
 
 	pte <<= 1;
@@ -250,9 +220,6 @@ gk20a_instobj_unmap_sg(struct nvkm_object *object, u32 pte, u32 cnt)
 		ramin_ptr[pte + 1] = 0x00000000;
 		pte += 2;
 	}
-
-	if (priv->domain)
-		vunmap(ramin_ptr);
 }
 
 static void
@@ -299,6 +266,9 @@ gk20a_instobj_dtor_iommu(struct gk20a_instobj_priv *_node)
 
 	if (unlikely(list_empty(&_node->mem->regions)))
 		return;
+
+	dma_common_free_remap(node->cpuaddr,
+				_node->mem->size << PAGE_SHIFT, VM_USERMAP);
 
 	r = list_first_entry(&_node->mem->regions, struct nvkm_mm_node,
 			     rl_entry);
@@ -418,6 +388,15 @@ gk20a_instobj_ctor_iommu(struct nvkm_object *parent, struct nvkm_object *engine,
 
 		node->pages[i] = p;
 		node->page_addrs[i] = addr;
+	}
+
+	node->cpuaddr = dma_common_pages_remap(node->pages, npages << PAGE_SHIFT,
+				VM_USERMAP,
+				pgprot_writecombine(PAGE_KERNEL),
+				__builtin_return_address(0));
+	if (node->cpuaddr == NULL) {
+		nv_error(priv, "create cpu mapping for pages failed.\n");
+		goto free_pages;
 	}
 
 	mutex_lock(priv->mm_mutex);

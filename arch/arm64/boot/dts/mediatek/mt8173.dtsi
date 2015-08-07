@@ -157,14 +157,19 @@
 				arm,psci-suspend-param = <0x0010000>;
 			};
 		};
+
+		system-suspend {
+			compatible = "arm,system-suspend";
+			entry-method = "arm,psci";
+			arm,psci-suspend-param = <0x2010000>;
+		};
+
+
 	};
 
 	psci {
-		compatible = "arm,psci";
+		compatible = "arm,psci-1.0";
 		method = "smc";
-		cpu_suspend   = <0x84000001>;
-		cpu_off	      = <0x84000002>;
-		cpu_on	      = <0x84000003>;
 	};
 
 	clk26m: oscillator@0 {

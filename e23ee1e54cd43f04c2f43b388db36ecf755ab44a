@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca3810b3_8d7b41e8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-07T07:24:23Z",
+      "side": 1,
+      "message": "Maybe move this function before the iommu mapping, so that you can save the clean up code below.",
+      "revId": "e23ee1e54cd43f04c2f43b388db36ecf755ab44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

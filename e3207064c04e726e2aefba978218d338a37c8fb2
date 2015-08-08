@@ -16,6 +16,24 @@
       "revId": "e3207064c04e726e2aefba978218d338a37c8fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "070ea328_7d840fec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "Sure, I will update.",
+      "parentUuid": "8a0ff877_ac36a7eb",
+      "revId": "e3207064c04e726e2aefba978218d338a37c8fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

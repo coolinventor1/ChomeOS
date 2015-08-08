@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "070ea328_3d7e975e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "Ok. Will add the prefix.",
+      "parentUuid": "0ad9483e_4887eeef",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cadad034_31c21800",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Please remove internal references (Bug, Reviewed-on) -- comment applies to all cherry-picks.",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7fb4f32_87666c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "Sure. Will update.",
+      "parentUuid": "cadad034_31c21800",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "273ac7f6_830d8079",
+        "filename": "security/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "I believe built-in.o need not to be placed in obj lists, just the directory name suffice. I will remove built-in.o.",
+      "parentUuid": "0ad9483e_536a440a",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cadad034_11a27cf4",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Why is this converted to an unsigned long when it\u0027s just going to be cast back to a struct page **?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7a8775c_cb248663",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "If we define pages as a double pointer to page structure in te_prep_mem_buffer, we will have to allocate memory for that. This way we don\u0027t need to do that.",
+      "parentUuid": "cadad034_11a27cf4",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "47bedb91_8c7227d3",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "This code is no longer present in HEAD.",
+      "parentUuid": "6acc847d_d133aefa",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cadad034_51dde48d",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "pages leaked?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7a9eb5f_eb7e258a",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "This code is nolonger present in HEAD.",
+      "parentUuid": "cadad034_51dde48d",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "47bedb91_2c3bfbf5",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "page_cache_release is directly mapped to put_page, so this should be fine, I believe.",
+      "parentUuid": "aa14bc88_24b76726",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad60c0d_140b44dc",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -132,6 +258,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Why these extra scopes?  There\u0027s already extra variables being declared for CONFIG_SMP, so why not just declare ret and local_cpu_mask and avoid the extra confusing scopes.",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "273ac7f6_c36828eb",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "This code is nolonger present in HEAD.",
+      "parentUuid": "2ad60c0d_140b44dc",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "c7a9eb5f_6b2555b2",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "code is nolonger present in HEAD version.",
+      "parentUuid": "ca157084_f48346a3",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_51815e50",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -166,6 +328,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Remove?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "273ac7f6_a3652411",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "code is nolonger present in head version.",
+      "parentUuid": "6acc847d_51815e50",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "67303f13_252f58c6",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "Sure. Will handle this.",
+      "parentUuid": "ca157084_1fa39b87",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca157084_7fa8cf5f",
         "filename": "security/tlk_driver/ote_device.c",
         "patchSetId": 2
@@ -200,6 +398,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Memory leaked?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47bedb91_2cb69bf4",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "I will look more to handle this failure.",
+      "parentUuid": "ca157084_7fa8cf5f",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "c7a9eb5f_0ba70194",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "I am not sure why there is no synchronization for these lists.\nI will have to check with other TLK folks.",
+      "parentUuid": "aa14bc88_7f4e0811",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_f7fd02a7",
         "filename": "security/tlk_driver/ote_fs.c",
         "patchSetId": 2
@@ -234,6 +468,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Some comment on the magic value or make it a #define?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87a3737f_43308671",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "not present in HEAD version.",
+      "parentUuid": "6acc847d_f7fd02a7",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "c7a9eb5f_cbb009c8",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "no longer present in the HEAD version.",
+      "parentUuid": "0ad9483e_f4eede27",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aae91cd1_313f72e6",
         "filename": "security/tlk_driver/ote_fs.c",
         "patchSetId": 2
@@ -268,6 +538,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "strlcpy otherwise new_req-\u003ename might not be properly null terminated.",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87a3737f_032a8e03",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "No longer present in the HEAD version.",
+      "parentUuid": "aae91cd1_313f72e6",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "67303f13_e5461075",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "no longer present in the HEAD version.",
+      "parentUuid": "0ad9483e_b4aa96cc",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa14bc88_50c8594d",
         "filename": "security/tlk_driver/ote_protocol.h",
         "patchSetId": 2
@@ -302,6 +608,24 @@
       "writtenOn": "2015-08-04T23:24:05Z",
       "side": 1,
       "message": "Where is this actually used?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67303f13_65b680f5",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-08T01:14:52Z",
+      "side": 1,
+      "message": "this is the same structure used to pass data from normal world-secure world (or) with in two TA\u0027s. \nI can see some references of this TLK ote library.",
+      "parentUuid": "aa14bc88_50c8594d",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7ceb7a1_d7737e8c",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-10T16:56:37Z",
+      "side": 1,
+      "message": "This logic doesn\u0027t make sense. Suppose we have source_rate \u003d 400Mhz and rate \u003d 100Mhz.  That gives us a div of 8, which is clearly wrong.  Instead of picking the dividers ahead of time, why not just call clk_set_rate() on sclk_div directly?",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 1
+      },
+      "revId": "a0a83c606e036566fe1d234f8c00ac1bdb490015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

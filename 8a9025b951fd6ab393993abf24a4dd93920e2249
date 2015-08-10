@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7d98f70_0e47ab72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-10T07:29:03Z",
+      "side": 1,
+      "message": "For such invasive change a bit more testing would be nice.",
+      "revId": "8a9025b951fd6ab393993abf24a4dd93920e2249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7ceb7a1_8844c7d0",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-08-10T22:53:26Z",
+      "side": 1,
+      "message": "Can we put all the platform data into a separate struct in a header under include/sound/nau8825.h ?\n\nBoard configuration files need a public header and struct to fill in the platform data.",
+      "revId": "b5ff1a8d5a6f83ae4544c592a04e9aeec20ec385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7cf2b9d_3e8ccdbd",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-08-10T22:53:26Z",
+      "side": 1,
+      "message": "Defining the needed bits of NAU8825_REG_INTERRUPT_MASK in the header may be better.",
+      "range": {
+        "startLine": 699,
+        "startChar": 56,
+        "endLine": 699,
+        "endChar": 60
+      },
+      "revId": "b5ff1a8d5a6f83ae4544c592a04e9aeec20ec385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7ceb7a1_c3b060fa",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-08-10T22:53:26Z",
+      "side": 1,
+      "message": "Can we add a comment on what interrupts are unmasked here?",
+      "range": {
+        "startLine": 768,
+        "startChar": 63,
+        "endLine": 768,
+        "endChar": 69
+      },
+      "revId": "b5ff1a8d5a6f83ae4544c592a04e9aeec20ec385",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

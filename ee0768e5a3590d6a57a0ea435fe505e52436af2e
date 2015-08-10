@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "47c41b7d_a28c4442",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:45:57Z",
+      "side": 1,
+      "message": "Sorry, don\u0027t mean to be daft but don\u0027t follow why there\u0027s an extra allocation if this function just gets changed to:\nte_pin_user_pages(void *buffer, size_t size, struct page ***pages_ptr).  The assignment here is the same without the cast, and in te_pin_mem_buffers pages becomes struct page ** and the call to te_add_shmem_desc avoids the cast.",
+      "parentUuid": "a7a8775c_cb248663",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_d133aefa",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "This code is no longer present in HEAD.",
       "parentUuid": "6acc847d_d133aefa",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7d42f30_2adda7ff",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:45:57Z",
+      "side": 1,
+      "message": "In HEAD, if get_user_pages fails in te_pin_user_pages, does pages from kzalloc get leaked?",
+      "parentUuid": "47bedb91_8c7227d3",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -241,6 +277,24 @@
       "side": 1,
       "message": "page_cache_release is directly mapped to put_page, so this should be fine, I believe.",
       "parentUuid": "aa14bc88_24b76726",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c41b7d_628f4cb5",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:45:57Z",
+      "side": 1,
+      "message": "As I said it\u0027s nit.  To me it just feels like depending on an implementation detail that could change vs the documented way of releasing memory properly is potentially error prone in the future.",
+      "parentUuid": "47bedb91_2c3bfbf5",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -457,6 +511,24 @@
     },
     {
       "key": {
+        "uuid": "c7cf2b9d_9ee641a4",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:45:57Z",
+      "side": 1,
+      "message": "I think this particular issue might be resolved later on by a mutex around some of the ioctls in some of the later changes I reviewed.  Not sure about HEAD yet.",
+      "parentUuid": "c7a9eb5f_0ba70194",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_f7fd02a7",
         "filename": "security/tlk_driver/ote_fs.c",
         "patchSetId": 2
@@ -626,6 +698,24 @@
       "side": 1,
       "message": "this is the same structure used to pass data from normal world-secure world (or) with in two TA\u0027s. \nI can see some references of this TLK ote library.",
       "parentUuid": "aa14bc88_50c8594d",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c41b7d_ad1795d2",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-10T23:45:57Z",
+      "side": 1,
+      "message": "Sorry, I mean specifically list_tail -- it feels like it\u0027s a weird optimization that is cluttering up the protocol which can be avoided by just maintaining a bit more state when creating the operation.",
+      "parentUuid": "67303f13_65b680f5",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

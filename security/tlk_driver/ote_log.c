@@ -147,7 +147,7 @@ void ote_print_logs(void)
 	 * This warning serves to alert the user to possibly use a bigger buffer
 	 */
 	if (cb->overflow == 1) {
-		pr_info("\n[TLK] **WARNING** TLK buffer overwritten.\n\n");
+		pr_warn("[TLK] **WARNING** TLK buffer overwritten.\n");
 		cb->overflow = 0;
 	}
 
@@ -181,7 +181,6 @@ void ote_print_logs(void)
  */
 static int __init ote_logger_init(void)
 {
-	uintptr_t smc_args[MAX_EXT_SMC_ARGS];
 	int ret;
 
 	/* logger disabled? */
@@ -192,10 +191,7 @@ static int __init ote_logger_init(void)
 		return ret;
 	} else if (ret == -ENOTSUPP) {
 		/* Node is present, but logger is disabled */
-		smc_args[0] = TE_SMC_INIT_LOGGER;
-		smc_args[1] = 0;
-		send_smc(smc_args[0], smc_args[1], 0);
-
+		send_smc(TE_SMC_INIT_LOGGER, 0, 0);
 		return ret;
 	}
 
@@ -208,11 +204,8 @@ static int __init ote_logger_init(void)
 	if (circ_buf_init(&cb) != 0)
 		return -1;
 
-	smc_args[0] = TE_SMC_INIT_LOGGER;
-	smc_args[1] = (uintptr_t)cb;
-
 	/* enable logging only if secure firmware supports it */
-	if (!send_smc(smc_args[0], smc_args[1], 0))
+	if (!send_smc(TE_SMC_INIT_LOGGER, (uintptr_t)cb, 0))
 		ote_logging_enabled = 1;
 
 	ote_print_logs();

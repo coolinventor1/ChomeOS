@@ -37,7 +37,7 @@ core_param(verbose_smc, verbose_smc, bool, 0644);
 #define SET_RESULT(req, r, ro)	{ req->result = r; req->result_origin = ro; }
 
 static int te_pin_user_pages(void *buffer, size_t size,
-		unsigned long *pages_ptr, uint32_t buf_type, bool *is_locked)
+		struct page ***pages_ptr, uint32_t buf_type, bool *is_locked)
 {
 	int ret = 0;
 	unsigned int nr_pages;
@@ -70,7 +70,7 @@ static int te_pin_user_pages(void *buffer, size_t size,
 		return ret;
 	}
 
-	*pages_ptr = (unsigned long) pages;
+	*pages_ptr = pages;
 	nr_pages = ret;
 
 	down_read(&current->mm->mmap_sem);
@@ -133,7 +133,7 @@ static int te_prep_mem_buffer(uint32_t session_id,
 		void *buffer, size_t size, uint32_t buf_type,
 		struct te_session *session)
 {
-	unsigned long pages = 0;
+	struct page **pages = NULL;
 	struct te_shmem_desc *shmem_desc = NULL;
 	int ret = 0, nr_pages = 0;
 	bool is_locked = false;
@@ -162,7 +162,7 @@ static int te_prep_mem_buffer(uint32_t session_id,
 	shmem_desc->buffer = buffer;
 	shmem_desc->size = size;
 	shmem_desc->nr_pages = nr_pages;
-	shmem_desc->pages = (struct page **)(uintptr_t)pages;
+	shmem_desc->pages = pages;
 	shmem_desc->is_locked = is_locked;
 
 	/* add shmem descriptor to proper list */
@@ -478,10 +478,12 @@ void te_open_session(struct te_opensession *cmd,
 
 	do_smc(request, context->dev);
 
+	/* release temporary mem buffers */
+	te_release_mem_buffers(&session->temp_shmem_list);
+
 	if (request->result) {
-		/* release all mem buffers if we failed */
+		/* release any persistent mem buffers if we failed */
 		te_release_mem_buffers(&session->inactive_persist_shmem_list);
-		te_release_mem_buffers(&session->temp_shmem_list);
 
 		kfree(session);
 
@@ -494,9 +496,6 @@ void te_open_session(struct te_opensession *cmd,
 	/* save off session_id and add to list */
 	session->session_id = request->session_id;
 	list_add_tail(&session->list, &context->session_list);
-
-	/* release temporary mem buffers */
-	te_release_mem_buffers(&session->temp_shmem_list);
 }
 
 /*

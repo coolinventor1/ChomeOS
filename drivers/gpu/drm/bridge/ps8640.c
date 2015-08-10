@@ -27,6 +27,8 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_edid.h>
 
+#include <ps8640_rom_update.h>
+
 #define PAGE2_GPIO_L	0xa6
 #define PAGE2_GPIO_H	0xa7
 #define PS_GPIO9	BIT(1)
@@ -39,23 +41,8 @@
 #define bridge_to_ps8640(e)	container_of(e, struct ps8640, bridge)
 #define connector_to_ps8640(e)	container_of(e, struct ps8640, connector)
 
-struct ps8640 {
-	struct drm_connector connector;
-	struct drm_bridge bridge;
-	struct i2c_client *client;
-	struct ps8640_driver_data *driver_data;
-	struct regulator *power_supplies;
-	struct drm_panel *panel;
-	struct gpio_desc *gpio_rst_n;
-	struct gpio_desc *gpio_pwr_n;
-	struct gpio_desc *gpio_pwr_1v2_n;
-	struct gpio_desc *gpio_mode_sel_n;
-	void *edid;
-	u16 base_reg;
-	bool enabled;
-};
 
-static int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
+int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
 		       u8 reg, u8 *value)
 {
 	int ret;
@@ -77,7 +64,7 @@ static int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
 	return 0;
 }
 
-static int ps8640_read_bytes(struct i2c_client *client, u16 i2c_addr,
+int ps8640_read_bytes(struct i2c_client *client, u16 i2c_addr,
 			     u8 reg, u8 *buf, int len)
 {
 	int ret;
@@ -99,7 +86,7 @@ static int ps8640_read_bytes(struct i2c_client *client, u16 i2c_addr,
 	return 0;
 }
 
-static int ps8640_regw(struct i2c_client *client, u16 i2c_addr,
+int ps8640_regw(struct i2c_client *client, u16 i2c_addr,
 		       u8 reg, u8 value)
 {
 	int ret;
@@ -216,6 +203,8 @@ static void ps8640_enable(struct drm_bridge *bridge)
 		DRM_ERROR("failed to enable panel\n");
 		return;
 	}
+
+	ps8640_rom_upload_start = 1;
 }
 
 static void ps8640_disable(struct drm_bridge *bridge)
@@ -224,6 +213,8 @@ static void ps8640_disable(struct drm_bridge *bridge)
 
 	if (!ps_bridge->enabled)
 		return;
+
+	ps8640_rom_upload_start = 0;
 
 	ps_bridge->enabled = false;
 
@@ -477,6 +468,9 @@ static int ps8640_probe(struct i2c_client *client,
 	}
 
 	i2c_set_clientdata(client, ps_bridge);
+
+	set_ps8640_bridge_info(ps_bridge);
+	ps8640_rom_thread_init();
 
 	return 0;
 }

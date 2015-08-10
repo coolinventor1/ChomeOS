@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e97bf9_e5bb5e5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-10T23:03:06Z",
+      "side": 1,
+      "message": "In case this wasn\u0027t clear: I don\u0027t think the w25q32dw should be here. Among other reasons, this node describes the controller, not the flash. If you need to still describe the flash (and I don\u0027t think you need to), it will be a separate node, I expect.\n\nAlso, you dropped the \"mediatek,\" prefix from the \"mt8173-nor\".\n\nSo this line should be changed back to:\n\n    compatible \u003d \"mediatek,mt8173-nor\";",
+      "revId": "a76b1e365ba8120628fbb3c76dd06981bf9c41e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

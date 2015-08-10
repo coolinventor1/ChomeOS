@@ -423,6 +423,30 @@
       "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa203c83_e4085a35",
+        "filename": "drivers/clk/tegra/clk-tegra-super-gen5.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-08-10T01:59:39Z",
+      "side": 1,
+      "message": "Yes, I should use Tegra divider instead. Thanks.",
+      "parentUuid": "eaa1540d_4ec973ba",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "cb96f34f708f490ad63ea2af0ff9f0271d7dfc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e730af80_367978a0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-08-10T08:56:31Z",
+      "side": 1,
+      "message": "As I talked yesterday, I meet a boot issue after merge this time.\n  In this function I will save a variable who record a iommu info for each local arbiter device. \n  And this funcion \"mtk_smi_config_port\" will run before smi-larb device probe. so I can\u0027t use the dev-\u003edriver_data here. \nBefore I used dev-\u003earchdata-\u003eiommu to record this info, but it fail due to mtk-iommu will check it in mtk_iommu_add_device.\nCurrently I use dev-\u003eplatform data instead of archdata-\u003eiommu to record the iommu info for each larb device.",
+      "revId": "b76399dab9b1d6427ca9223f4621911b256449fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

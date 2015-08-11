@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27f007dc_e4400261",
+        "filename": "drivers/phy/phy-twl4030-usb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T11:01:40Z",
+      "side": 1,
+      "message": "We are discarding init_data. This is not right.\n\nAs I mentioned before (CL:288452), please cherry-pick\n61211b1bda0321803fdedc61158c55eab2685ad6 \"phy: twl4030: use the new lookup method\" before this commit.",
+      "revId": "19dac12e7c8c5338ee0f507b643d836987904b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

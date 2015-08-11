@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "07f303eb_0f89e5ad",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T08:04:12Z",
+      "side": 1,
+      "message": "It makes it more difficult to follow the code, and these wrappers add a large number of lines. So I\u0027d rather you remove at least the simplest ones.\n\nAlso, there is no point having a return value here: the function cannot fail, and you do not check the return value anyway...",
+      "parentUuid": "07f303eb_6fb191c9",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adcf7646_4fb3d138",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 61
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "can you please describe the way more detail ?",
       "parentUuid": "cd7bcaab_57d90768",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e730af80_165a3cca",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T08:04:12Z",
+      "side": 1,
+      "message": "Ah well, it\u0027s probably fine, actually.",
+      "parentUuid": "6784bfcc_628ed63f",
       "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -311,6 +347,24 @@
       "side": 1,
       "message": "actually, no ,it\u0027s right",
       "parentUuid": "4dd51ace_19ee5dfc",
+      "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27f007dc_b9b0e3f8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_hw.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T08:04:12Z",
+      "side": 1,
+      "message": "Alright, disabling HDMI 2.0 means enabling HDMI 1.4.",
+      "parentUuid": "6784bfcc_a2a4deba",
       "revId": "ce1680cb43ff7cdeba55c14ed572bb7c49c58bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f303eb_b25ebe47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-11T17:58:08Z",
+      "side": 1,
+      "message": "CHROMIUM: drm/img-rogue",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "0561bc986c21403597e5c0a6c0a317f628e979ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7d98f70_b15eba47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-11T17:58:08Z",
+      "side": 1,
+      "message": "Please create a new chrome-os-partner bug for updating img-ddk, and on the bug describe:\n\n (a) what the new version # is\n (b) very briefly summarize what is changed / fixed in this drop\n (c) which patches are required and for which repositories\n\nAnd please use this new bug # for all patches in (c).",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "0561bc986c21403597e5c0a6c0a317f628e979ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "07f303eb_6f0751d5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T08:04:12Z",
+      "side": 1,
+      "message": "Ok, so why not calling clk_prepare_enable directly?",
+      "parentUuid": "ca3810b3_70718ed1",
+      "revId": "b0cc7f376bea911a36292e1ab580d7859faf14af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4ade43_12d76cbd",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 65

@@ -60,7 +60,6 @@ static inline int cpuquiet_quiesce_cpu(unsigned int cpunumber, bool sync)
 {
 	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, false);
 }
-
 static inline int cpuquiet_wake_cpu(unsigned int cpunumber, bool sync)
 {
 	return cpuquiet_wake_quiesce_cpu(cpunumber, sync, true);

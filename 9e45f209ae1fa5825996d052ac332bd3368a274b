@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "c7cf2b9d_de83995a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "Simply booting is not sufficient to ensure the new code is correct.",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87c9b39e_48cfcba3",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "This looks odd.  Is it intended that the ci-\u003eflags is logically inverted *before* being bitwise ANDED with the ECM_DB_CONNECTION_FLAGS_INSERTED?",
+      "range": {
+        "startLine": 1996,
+        "startChar": 5,
+        "endLine": 1996,
+        "endChar": 50
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7cf2b9d_49cb51b8",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3640,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "This and the next N functions have identical flow. They could have all be abstracted into a single function.\nN \u003d 16",
+      "range": {
+        "startLine": 3639,
+        "startChar": 2,
+        "endLine": 3640,
+        "endChar": 54
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87c9b39e_c85e3b49",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "Needs common indentation.",
+      "range": {
+        "startLine": 5077,
+        "startChar": 1,
+        "endLine": 5077,
+        "endChar": 8
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07bea3e2_b1bff0f7",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5083,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "needs common indentation",
+      "range": {
+        "startLine": 5083,
+        "startChar": 1,
+        "endLine": 5083,
+        "endChar": 8
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7cf2b9d_a964253d",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6594,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2015-08-11T00:59:25Z",
+      "side": 1,
+      "message": "This next set of functions could be abstracted to be a single function.",
+      "range": {
+        "startLine": 6594,
+        "startChar": 2,
+        "endLine": 6594,
+        "endChar": 51
+      },
+      "revId": "9e45f209ae1fa5825996d052ac332bd3368a274b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4acfc072_aa62337d",
         "filename": "drivers/net/ethernet/atheros/nss-ecm/ecm_db.c",
         "patchSetId": 1

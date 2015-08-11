@@ -46,6 +46,30 @@
       "revId": "a0a83c606e036566fe1d234f8c00ac1bdb490015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7ceb7a1_fbc54007",
+        "filename": "drivers/clk/tegra/clk-cbus-shared.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T16:42:46Z",
+      "side": 1,
+      "message": "That\u0027s really a pretty confusing way of doing it, but ok.",
+      "parentUuid": "07f303eb_2fdf09d3",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 1
+      },
+      "revId": "a0a83c606e036566fe1d234f8c00ac1bdb490015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

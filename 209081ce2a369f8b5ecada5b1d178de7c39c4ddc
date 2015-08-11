@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87f7f3e0_c6598463",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-11T14:48:54Z",
+      "side": 1,
+      "message": "This will be run on modeset, every time the mode changes. Are you sure you want to do this?",
+      "range": {
+        "startLine": 1311,
+        "startChar": 2,
+        "endLine": 1312,
+        "endChar": 25
+      },
+      "revId": "209081ce2a369f8b5ecada5b1d178de7c39c4ddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

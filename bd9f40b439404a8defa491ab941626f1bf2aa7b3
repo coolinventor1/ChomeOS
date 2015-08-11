@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7d42f30_0bc1cdfb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T05:12:39Z",
+      "side": 1,
+      "message": "this is calling the powergate code whether we have it enabled or not.",
+      "revId": "bd9f40b439404a8defa491ab941626f1bf2aa7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

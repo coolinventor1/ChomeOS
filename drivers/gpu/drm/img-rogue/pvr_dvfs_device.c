@@ -84,8 +84,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/pci.h>
 #endif
 
-#define DVFS_MHZ_TO_HZ(FREQ) ((FREQ) * (1000 * 1000))
-#define DVFS_HZ_TO_MHZ(FREQ) ((FREQ) / (1000 * 1000))
+#define DVFS_KHZ_TO_HZ(FREQ) ((FREQ) * (1000))
+#define DVFS_HZ_TO_KHZ(FREQ) ((FREQ) / (1000))
 
 static PVRSRV_DEVICE_NODE* gpsDeviceNode = NULL;
 
@@ -113,7 +113,7 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 	ui32Volt = OPP_GET_VOLTAGE(opp);
 	rcu_read_unlock();
 
-	ui32CurFreq = DVFS_HZ_TO_MHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	ui32CurFreq = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
 
 	if (ui32CurFreq == ui32Freq)
 	{
@@ -141,7 +141,7 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 		psDVFSDeviceCfg->pfnSetVoltage(ui32Volt);
 	}
 
-	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_MHZ_TO_HZ(ui32Freq);
+	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_KHZ_TO_HZ(ui32Freq);
 
 	PVRSRVDevicePostClockSpeedChange(0, psDVFSDeviceCfg->bIdleReq, NULL);
 
@@ -157,7 +157,7 @@ static IMG_INT32 devfreq_get_dev_status(struct device *dev, struct devfreq_dev_s
 	RGXFWIF_GPU_UTIL_STATS	sGpuUtilStats;
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
-	stat->current_frequency = DVFS_HZ_TO_MHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	stat->current_frequency = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
 
 	if (psDevInfo->pfnGetGpuUtilStats == NULL)
 	{
@@ -188,7 +188,7 @@ static IMG_INT32 devfreq_cur_freq(struct device *dev, unsigned long *freq)
 	RGX_DATA		*psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
 	RGX_TIMING_INFORMATION	*psRGXTimingInfo = psRGXData->psRGXTimingInfo;
 
-	*freq = DVFS_HZ_TO_MHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	*freq = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
 
 	return 0;
 }
@@ -299,7 +299,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	psDVFSDeviceCfg->pfnSetFrequency(ui32InitialFreq);
 
-	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_MHZ_TO_HZ(ui32InitialFreq);
+	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_KHZ_TO_HZ(ui32InitialFreq);
 
 	psDVFSDeviceCfg->pfnSetVoltage(ui32InitialVolt);
 

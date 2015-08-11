@@ -48,6 +48,9 @@ struct hwzram_impl_completion {
 	enum desc_status status;
 	uint16_t compr_size;
 
+	/* a copy of the source dma address, used by type 1 descriptors */
+	dma_addr_t src_copy;
+
 	/*
 	 * These are the encoded addresses of the buffers used during
 	 * compression. The encoding includes the size.
@@ -175,7 +178,7 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       unsigned int num_bufs);
 
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
-			 phys_addr_t buf);
+			 phys_addr_t *buf, unsigned int buf_count);
 
 /*
  * free a set of buffers which were returned through a compression

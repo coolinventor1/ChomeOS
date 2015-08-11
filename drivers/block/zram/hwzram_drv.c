@@ -246,7 +246,6 @@ static inline int valid_io_request(struct hwzram *hwzram, struct bio *bio)
 
 static void hwzram_meta_free(struct hwzram_meta *meta)
 {
-	/* zs_destroy_pool(meta->mem_pool); */
 	vfree(meta->table);
 	kfree(meta);
 }
@@ -267,8 +266,6 @@ static struct hwzram_meta *hwzram_meta_alloc(u64 disksize)
 
 	return meta;
 
-free_table:
-	vfree(meta->table);
 free_meta:
 	kfree(meta);
 	meta = NULL;
@@ -348,28 +345,29 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 
 	/* if the size is set to UNCOMPRESSED_BLOCK_SIZE it's a copy */
 	if (compr_size == UNCOMPRESSED_BLOCK_SIZE)
-	        copied = true;
+		copied = true;
 
 	/* look through the buffers */
 	buf_count = 0;
 	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
 		if (meta->table[index].compressed_buffers[i]) {
 			buf_count++;
-			if (copied) {
-				BUG_ON(buf_count > 1);
-				ret = hwzram_impl_copy_buf(hwzram->hwz, page,
-					    meta->table[index].compressed_buffers[i]);
-			}
 		}
 	}
-	pr_devel("%s: index %u offset %d buf_count %u size %u copied %u\n",
-		__func__, index, offset, buf_count,
-		hwzram_get_obj_size(meta, index), copied);
-	if (!copied)
+	pr_devel("%s: index %u offset %d buf_count %u size %zu copied %u\n",
+		 __func__, index, offset, buf_count,
+		 hwzram_get_obj_size(meta, index), copied);
+
+	if (copied)
+		ret = hwzram_impl_copy_buf(hwzram->hwz, page,
+					   meta->table[index].compressed_buffers,
+					   HWZRAM_MAX_BUFFERS_USED);
+	else
 		ret = hwzram_impl_decompress_page_atomic(hwzram->hwz, page,
-					 hwzram_get_obj_size(meta, index),
-					 meta->table[index].compressed_buffers,
-					 buf_count);
+							 hwzram_get_obj_size(meta, index),
+							 meta->table[index].compressed_buffers,
+							 buf_count);
+
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 	return ret;
@@ -605,7 +603,6 @@ static ssize_t disksize_store(struct device *dev,
 out_up_write:
 	up_write(&hwzram->init_lock);
 
-out_free_meta:
 	hwzram_meta_free(meta);
 	return err;
 }
@@ -972,7 +969,7 @@ int hwzram_create_devices(int num_devices)
 
 static int __init hwzram_init(void)
 {
-	int ret, dev_id, created = 0;
+	int ret, created = 0;
 
 	if (num_devices > max_num_devices) {
 		pr_warn("Invalid value for num_devices: %u\n",
@@ -1000,10 +997,6 @@ static int __init hwzram_init(void)
 
 	return 0;
 
-free_devices:
-	while (dev_id)
-		destroy_device(&hwzram_devices[--dev_id]);
-	kfree(hwzram_devices);
 unregister:
 	unregister_blkdev(hwzram_major, "hwzram");
 out:
@@ -1039,5 +1032,5 @@ module_param(num_devices, uint, 0);
 MODULE_PARM_DESC(num_devices, "Number of hwzram devices");
 
 MODULE_LICENSE("Dual BSD/GPL");
-MODULE_AUTHOR("Nitin Gupta <ngupta@vflare.org>");
-MODULE_DESCRIPTION("Compressed RAM Block Device");
+MODULE_AUTHOR("Sonny Rao <sonnyrao@chromium.org>");
+MODULE_DESCRIPTION("Hardware Compressed RAM Block Device");

@@ -1,5 +1,10 @@
 /*
- * Compressed RAM block device
+ * Hardware Compressed RAM block device
+ * Copyright (C) 2015 Google Inc.
+ *
+ * Sonny Rao <sonnyrao@chromium.org>
+ *
+ * Based on Compressed RAM block device (zram)
  *
  * Copyright (C) 2008, 2009, 2010  Nitin Gupta
  *               2012, 2013 Minchan Kim
@@ -26,22 +31,6 @@
  * invalid value for num_devices module parameter.
  */
 static const unsigned max_num_devices = 32;
-
-/*-- Configurable parameters */
-
-/*
- * Pages that compress to size greater than this are stored
- * uncompressed in memory.
- */
-static const size_t max_zpage_size = PAGE_SIZE / 4 * 3; /* !!! */
-
-/*
- * NOTE: max_zpage_size must be less than or equal to:
- *   ZS_MAX_ALLOC_SIZE. Otherwise, zs_malloc() would
- * always return failure.
- */
-
-/*-- End of configurable params */
 
 #define SECTOR_SHIFT		9
 #define SECTORS_PER_PAGE_SHIFT	(PAGE_SHIFT - SECTOR_SHIFT)

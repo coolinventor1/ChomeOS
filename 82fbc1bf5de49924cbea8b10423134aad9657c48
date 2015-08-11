@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e97bf9_60bcfcb1",
+        "filename": "include/linux/cpuquiet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T00:21:15Z",
+      "side": 1,
+      "message": "Does this really need to be exported out of cpuquiet? i.e. should it instead go in drivers/cpuquiet/cpuquiet.h?\n\nAlso, it should probably go in the patch that introduced cpuquiet_get_avg_hotplug_latency().",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "82fbc1bf5de49924cbea8b10423134aad9657c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

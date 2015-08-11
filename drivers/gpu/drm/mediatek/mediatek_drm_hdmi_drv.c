@@ -105,10 +105,11 @@ static void hdmi_encoder_destroy(struct drm_encoder *encoder)
 static void hdmi_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct mediatek_hdmi *hctx = hdmi_ctx_from_encoder(encoder);
+
 	if (DRM_MODE_DPMS_ON == mode)
-		mtk_hdmi_signal_on(hctx);
+		mtk_hdmi_signal_output(hctx, true);
 	else
-		mtk_hdmi_signal_off(hctx);
+		mtk_hdmi_signal_output(hctx, false);
 }
 
 static bool hdmi_encoder_mode_fixup(struct drm_encoder *encoder,
@@ -258,7 +259,7 @@ static int mtk_hdmi_create_conn_enc(struct mediatek_hdmi *hdmi_context)
 	int ret;
 
 	ret = drm_encoder_init(hdmi_context->drm_dev, &hdmi_context->encoder,
-			     &mtk_hdmi_encoder_funcs, DRM_MODE_ENCODER_TMDS);
+			       &mtk_hdmi_encoder_funcs, DRM_MODE_ENCODER_TMDS);
 	if (ret) {
 		mtk_hdmi_err("drm_encoder_init failed! ret = %d\n", ret);
 		goto errcode;
@@ -267,8 +268,8 @@ static int mtk_hdmi_create_conn_enc(struct mediatek_hdmi *hdmi_context)
 			       &mtk_hdmi_encoder_helper_funcs);
 
 	ret = drm_connector_init(hdmi_context->drm_dev, &hdmi_context->conn,
-			       &mtk_hdmi_connector_funcs,
-			       DRM_MODE_CONNECTOR_HDMIA);
+				 &mtk_hdmi_connector_funcs,
+				 DRM_MODE_CONNECTOR_HDMIA);
 	if (ret) {
 		mtk_hdmi_err("drm_connector_init failed! ret = %d\n", ret);
 		goto errcode;
@@ -287,7 +288,7 @@ static int mtk_hdmi_create_conn_enc(struct mediatek_hdmi *hdmi_context)
 	}
 
 	ret = drm_mode_connector_attach_encoder(&hdmi_context->conn,
-					      &hdmi_context->encoder);
+						&hdmi_context->encoder);
 	if (ret) {
 		mtk_hdmi_err("drm_mode_connector_attach_encoder failed! (%d)\n",
 			     ret);
@@ -614,6 +615,7 @@ static int mtk_drm_hdmi_remove(struct platform_device *pdev)
 static int mtk_hdmi_suspend(struct device *dev)
 {
 	struct mediatek_hdmi *hctx = dev_get_drvdata(dev);
+
 	if (IS_ERR(hctx)) {
 		mtk_hdmi_info("hdmi suspend failed!\n");
 		return PTR_ERR(hctx);

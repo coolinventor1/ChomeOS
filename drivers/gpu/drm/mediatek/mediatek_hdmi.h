@@ -74,16 +74,7 @@ struct mediatek_hdmi {
 	bool audio_enable;
 	bool vid_black;
 	bool output;
-	enum hdmi_audio_coding_type aud_codec;
-	enum hdmi_audio_sample_frequency aud_hdmi_fs;
-	enum hdmi_audio_sample_size aud_sampe_size;
-	enum hdmi_aud_input_type aud_input_type;
-	enum hdmi_aud_i2s_fmt aud_i2s_fmt;
-	enum hdmi_aud_mclk aud_mclk;
-	enum hdmi_aud_iec_frame_rate iec_frame_fs;
-	enum hdmi_aud_channel_type aud_input_chan_type;
-	u8 hdmi_l_channel_state[6];
-	u8 hdmi_r_channel_state[6];
+	struct hdmi_audio_param aud_param;
 	struct mutex hdmi_mutex;/*to do */
 };
 
@@ -138,8 +129,7 @@ static inline int mtk_hdmi_clk_enable(struct mediatek_hdmi *hdmi,
 int mtk_hdmi_output_init(void *private_data);
 int mtk_hdmi_hpd_high(struct mediatek_hdmi *hdmi_context);
 void mtk_hdmi_htplg_irq_clr(struct mediatek_hdmi *hdmi_context);
-int mtk_hdmi_signal_on(struct mediatek_hdmi *hdmi_context);
-int mtk_hdmi_signal_off(struct mediatek_hdmi *hdmi_context);
+int mtk_hdmi_signal_output(struct mediatek_hdmi *hdmi_context, bool enable);
 int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 				     void *private_data);
 void mtk_hdmi_power_on(struct mediatek_hdmi *hdmi_context);

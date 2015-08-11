@@ -214,12 +214,9 @@ static const u8 HDMI_NCTS[7][9][NCTS_BYTES] = {
 void mtk_hdmi_hw_vid_black(struct mediatek_hdmi *hdmi,
 			   bool black)
 {
-	if (black)
-		mtk_hdmi_mask_grl(hdmi, VIDEO_CFG_4,
-				  GEN_RGB, VIDEO_SOURCE_SEL);
-	else
-		mtk_hdmi_mask_grl(hdmi,
-				  VIDEO_CFG_4, NORMAL_PATH, VIDEO_SOURCE_SEL);
+	mtk_hdmi_mask_grl(hdmi, VIDEO_CFG_4,
+			  black ? GEN_RGB : NORMAL_PATH,
+			  VIDEO_SOURCE_SEL);
 }
 
 void mtk_hdmi_hw_make_reg_writable(struct mediatek_hdmi *hdmi,
@@ -239,10 +236,8 @@ void mtk_hdmi_hw_make_reg_writable(struct mediatek_hdmi *hdmi,
 void mtk_hdmi_hw_1p4_version_enable(struct mediatek_hdmi *hdmi,
 				    bool enable)
 {
-	if (enable)
-		mtk_hdmi_mask_sys(hdmi, HDMI_SYS_CFG20, 0, HDMI2P0_EN);
-	else
-		mtk_hdmi_mask_sys(hdmi, HDMI_SYS_CFG20, HDMI2P0_EN, HDMI2P0_EN);
+	mtk_hdmi_mask_sys(hdmi, HDMI_SYS_CFG20,
+			  enable ? 0 : HDMI2P0_EN, HDMI2P0_EN);
 }
 
 bool mtk_hdmi_hw_is_hpd_high(struct mediatek_hdmi *hdmi)
@@ -276,14 +271,8 @@ void mtk_hdmi_hw_reset(struct mediatek_hdmi *hdmi, bool reset)
 void mtk_hdmi_hw_enable_notice(struct mediatek_hdmi *hdmi,
 			       bool enable_notice)
 {
-	u32 val = 0;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_CFG2);
-	if (enable_notice)
-		val |= CFG2_NOTICE_EN;
-	else
-		val &= ~CFG2_NOTICE_EN;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG2, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG2,
+			  enable_notice ? CFG2_NOTICE_EN : 0, CFG2_NOTICE_EN);
 }
 
 void mtk_hdmi_hw_write_int_mask(struct mediatek_hdmi *hdmi,
@@ -295,14 +284,7 @@ void mtk_hdmi_hw_write_int_mask(struct mediatek_hdmi *hdmi,
 void mtk_hdmi_hw_enable_dvi_mode(struct mediatek_hdmi *hdmi,
 				 bool enable)
 {
-	u32 val = 0;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_CFG1);
-	if (enable)
-		val |= CFG1_DVI;
-	else
-		val &= ~CFG1_DVI;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG1, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG1, enable ? CFG1_DVI : 0, CFG1_DVI);
 }
 
 u32 mtk_hdmi_hw_get_int_type(struct mediatek_hdmi *hdmi)
@@ -357,7 +339,6 @@ void mtk_hdmi_hw_on_off_tmds(struct mediatek_hdmi *hdmi,
 void mtk_hdmi_hw_send_info_frame(struct mediatek_hdmi *hdmi,
 				 u8 *buffer, u8 len)
 {
-	u32 val;
 	u32 ctrl_reg = GRL_CTRL;
 	int i;
 	u8 *frame_data;
@@ -381,20 +362,26 @@ void mtk_hdmi_hw_send_info_frame(struct mediatek_hdmi *hdmi,
 	    ("frame_type:0x%x,frame_ver:0x%x,frame_len:0x%x,checksum:0x%x\n",
 	     frame_type, frame_ver, frame_len, checksum);
 
-	if (HDMI_INFOFRAME_TYPE_AVI == frame_type) {
+	switch (frame_type) {
+	case HDMI_INFOFRAME_TYPE_AVI:
 		ctrl_frame_en = CTRL_AVI_EN;
 		ctrl_reg = GRL_CTRL;
-	} else if (HDMI_INFOFRAME_TYPE_SPD == frame_type) {
+		break;
+	case HDMI_INFOFRAME_TYPE_SPD:
 		ctrl_frame_en = CTRL_SPD_EN;
 		ctrl_reg = GRL_CTRL;
-	} else if (HDMI_INFOFRAME_TYPE_AUDIO == frame_type) {
+		break;
+	case HDMI_INFOFRAME_TYPE_AUDIO:
 		ctrl_frame_en = CTRL_AUDIO_EN;
 		ctrl_reg = GRL_CTRL;
-	} else if (HDMI_INFOFRAME_TYPE_VENDOR == frame_type) {
+		break;
+	case HDMI_INFOFRAME_TYPE_VENDOR:
 		ctrl_frame_en = VS_EN;
 		ctrl_reg = GRL_ACP_ISRC_CTRL;
+		break;
+	default:
+		break;
 	}
-
 	mtk_hdmi_mask_grl(hdmi, ctrl_reg, 0, ctrl_frame_en);
 	mtk_hdmi_write_grl(hdmi, GRL_INFOFRM_TYPE, frame_type);
 	mtk_hdmi_write_grl(hdmi, GRL_INFOFRM_VER, frame_ver);
@@ -404,20 +391,15 @@ void mtk_hdmi_hw_send_info_frame(struct mediatek_hdmi *hdmi,
 	for (i = 0; i < frame_len; i++)
 		mtk_hdmi_write_grl(hdmi, GRL_IFM_PORT, frame_data[i]);
 
-	val = mtk_hdmi_read_grl(hdmi, ctrl_reg);
-	val |= ctrl_frame_en;
-	mtk_hdmi_write_grl(hdmi, ctrl_reg, val);
+	mtk_hdmi_mask_grl(hdmi, ctrl_reg, ctrl_frame_en, ctrl_frame_en);
 }
 
 void mtk_hdmi_hw_send_aud_packet(struct mediatek_hdmi *hdmi,
 				 bool enable)
 {
-	if (enable)
-		mtk_hdmi_mask_grl(hdmi, GRL_SHIFT_R2, 0, AUDIO_PACKET_OFF);
-	else
-		mtk_hdmi_mask_grl(hdmi, GRL_SHIFT_R2,
-				  AUDIO_PACKET_OFF,
-				  AUDIO_PACKET_OFF);
+	mtk_hdmi_mask_grl(hdmi, GRL_SHIFT_R2,
+			  enable ? 0 : AUDIO_PACKET_OFF,
+			  AUDIO_PACKET_OFF);
 }
 
 void mtk_hdmi_hw_set_pll(struct mediatek_hdmi *hdmi,
@@ -594,7 +576,7 @@ int mtk_hdmi_hw_set_clock(struct mediatek_hdmi *hctx, u32 clock)
 				     MEDIATEK_HDMI_CLK_DPI_DIV4);
 	}
 
-	if (hctx->aud_input_type == HDMI_AUD_INPUT_SPDIF)
+	if (hctx->aud_param.aud_input_type == HDMI_AUD_INPUT_SPDIF)
 		mtk_hdmi_clk_disable(hctx, MEDIATEK_HDMI_CLK_AUD_BCLK);
 	else
 		mtk_hdmi_clk_enable(hctx, MEDIATEK_HDMI_CLK_AUD_BCLK);
@@ -647,58 +629,32 @@ void mtk_hdmi_hw_set_deep_color_mode(struct mediatek_hdmi *hdmi,
 
 void mtk_hdmi_hw_send_av_mute(struct mediatek_hdmi *hdmi)
 {
-	u32 val;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_CFG4);
-	val &= ~CTRL_AVMUTE;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG4, val);
-
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG4, 0, CTRL_AVMUTE);
 	mdelay(2);
-
-	val |= CTRL_AVMUTE;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG4, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG4, CTRL_AVMUTE, CTRL_AVMUTE);
 }
 
 void mtk_hdmi_hw_send_av_unmute(struct mediatek_hdmi *hdmi)
 {
-	u32 val;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_CFG4);
-	val |= CFG4_AV_UNMUTE_EN;
-	val &= ~CFG4_AV_UNMUTE_SET;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG4, val);
-
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG4, CFG4_AV_UNMUTE_EN,
+			  CFG4_AV_UNMUTE_EN | CFG4_AV_UNMUTE_SET);
 	mdelay(2);
-
-	val &= ~CFG4_AV_UNMUTE_EN;
-	val |= CFG4_AV_UNMUTE_SET;
-	mtk_hdmi_write_grl(hdmi, GRL_CFG4, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CFG4, CFG4_AV_UNMUTE_SET,
+			  CFG4_AV_UNMUTE_EN | CFG4_AV_UNMUTE_SET);
 }
 
 void mtk_hdmi_hw_ncts_enable(struct mediatek_hdmi *hdmi,
 			     bool on)
 {
-	u32 val;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_CTS_CTRL);
-	if (on)
-		val &= ~CTS_CTRL_SOFT;
-	else
-		val |= CTS_CTRL_SOFT;
-	mtk_hdmi_write_grl(hdmi, GRL_CTS_CTRL, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CTS_CTRL,
+			  on ? 0 : CTS_CTRL_SOFT, CTS_CTRL_SOFT);
 }
 
 void mtk_hdmi_hw_ncts_auto_write_enable(struct mediatek_hdmi
 					*hdmi, bool enable)
 {
-	u32 val = 0;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_DIVN);
-	if (enable)
-		val |= NCTS_WRI_ANYTIME;
-	else
-		val &= ~NCTS_WRI_ANYTIME;
-	mtk_hdmi_write_grl(hdmi, GRL_DIVN, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_CTS_CTRL,
+			  enable ? NCTS_WRI_ANYTIME : 0, NCTS_WRI_ANYTIME);
 }
 
 void mtk_hdmi_hw_msic_setting(struct mediatek_hdmi *hdmi,
@@ -746,15 +702,8 @@ void mtk_hdmi_hw_aud_set_channel_swap(struct mediatek_hdmi
 void mtk_hdmi_hw_aud_raw_data_enable(struct mediatek_hdmi *hdmi,
 				     bool enable)
 {
-	u32 val = 0;
-
-	val = mtk_hdmi_read_grl(hdmi, GRL_MIX_CTRL);
-	if (enable)
-		val |= MIX_CTRL_FLAT;
-	else
-		val &= ~MIX_CTRL_FLAT;
-
-	mtk_hdmi_write_grl(hdmi, GRL_MIX_CTRL, val);
+	mtk_hdmi_mask_grl(hdmi, GRL_MIX_CTRL,
+			  enable ? MIX_CTRL_FLAT : 0, MIX_CTRL_FLAT);
 }
 
 void mtk_hdmi_hw_aud_set_bit_num(struct mediatek_hdmi *hdmi,
@@ -808,69 +757,30 @@ void mtk_hdmi_hw_aud_set_i2s_fmt(struct mediatek_hdmi *hdmi,
 void mtk_hdmi_hw_aud_set_high_bitrate(struct mediatek_hdmi
 				      *hdmi, bool enable)
 {
-	u32 val = 0;
-
-	if (enable) {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AOUT_BNUM_SEL);
-		val |= HIGH_BIT_RATE_PACKET_ALIGN;
-		mtk_hdmi_write_grl(hdmi, GRL_AOUT_BNUM_SEL, val);
-
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val |= HIGH_BIT_RATE;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	} else {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AOUT_BNUM_SEL);
-		val &= ~HIGH_BIT_RATE_PACKET_ALIGN;
-		mtk_hdmi_write_grl(hdmi, GRL_AOUT_BNUM_SEL, val);
-
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val &= ~HIGH_BIT_RATE;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	}
+	mtk_hdmi_mask_grl(hdmi, GRL_AOUT_BNUM_SEL,
+			  enable ? HIGH_BIT_RATE_PACKET_ALIGN : 0,
+			  HIGH_BIT_RATE_PACKET_ALIGN);
+	mtk_hdmi_mask_grl(hdmi, GRL_AUDIO_CFG,
+			  enable ? HIGH_BIT_RATE : 0, HIGH_BIT_RATE);
 }
 
 void mtk_hdmi_phy_aud_dst_normal_double_enable(struct mediatek_hdmi
 					       *hdmi, bool enable)
 {
-	u32 val = 0;
-
-	if (enable) {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val |= DST_NORMAL_DOUBLE;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	} else {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val &= ~DST_NORMAL_DOUBLE;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	}
+	mtk_hdmi_mask_grl(hdmi, GRL_AUDIO_CFG,
+			  enable ? DST_NORMAL_DOUBLE : 0, DST_NORMAL_DOUBLE);
 }
 
 void mtk_hdmi_hw_aud_dst_enable(struct mediatek_hdmi *hdmi,
 				bool enable)
 {
-	u32 val = 0;
-
-	if (enable) {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val |= SACD_DST;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	} else {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val &= ~SACD_DST;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	}
+	mtk_hdmi_mask_grl(hdmi, GRL_AUDIO_CFG, enable ? SACD_DST : 0, SACD_DST);
 }
 
 void mtk_hdmi_hw_aud_dsd_enable(struct mediatek_hdmi *hdmi,
 				bool enable)
 {
-	u32 val = 0;
-
-	if (!enable) {
-		val = mtk_hdmi_read_grl(hdmi, GRL_AUDIO_CFG);
-		val &= ~SACD_SEL;
-		mtk_hdmi_write_grl(hdmi, GRL_AUDIO_CFG, val);
-	}
+	mtk_hdmi_mask_grl(hdmi, GRL_AUDIO_CFG, enable ? SACD_SEL : 0, SACD_SEL);
 }
 
 void mtk_hdmi_hw_aud_set_i2s_chan_num(struct mediatek_hdmi

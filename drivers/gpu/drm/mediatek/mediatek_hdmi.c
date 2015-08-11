@@ -101,69 +101,35 @@ static u8 mtk_hdmi_aud_get_chnl_count(
 	return output_chan_number;
 }
 
-static int mtk_hdmi_video_black(struct mediatek_hdmi *hdmi_context)
+static int mtk_hdmi_video_black(struct mediatek_hdmi *hdmi_context, bool enable)
 {
-	if (hdmi_context->vid_black)
+	if (hdmi_context->vid_black == enable)
 		return -EINVAL;
 
-	mtk_hdmi_hw_vid_black(hdmi_context, true);
-
-	hdmi_context->vid_black = true;
+	mtk_hdmi_hw_vid_black(hdmi_context, enable);
+	hdmi_context->vid_black = enable;
 	return 0;
 }
 
-static int mtk_hdmi_video_unblack(struct mediatek_hdmi *hdmi_context)
+static int mtk_hdmi_audio_mute(struct mediatek_hdmi *hdmi_context, bool enable)
 {
-	if (!hdmi_context->vid_black)
+	if (hdmi_context->aud_mute == enable)
 		return -EINVAL;
 
-	mtk_hdmi_hw_vid_black(hdmi_context, false);
+	mtk_hdmi_hw_aud_mute(hdmi_context, enable);
 
-	hdmi_context->vid_black = false;
+	hdmi_context->aud_mute = enable;
 	return 0;
 }
 
-static int mtk_hdmi_audio_mute(struct mediatek_hdmi *hdmi_context)
+int mtk_hdmi_signal_output(struct mediatek_hdmi *hdmi_context, bool enable)
 {
-	if (hdmi_context->aud_mute)
+	if (hdmi_context->output == enable)
 		return -EINVAL;
 
-	mtk_hdmi_hw_aud_mute(hdmi_context, true);
+	mtk_hdmi_hw_on_off_tmds(hdmi_context, enable);
 
-	hdmi_context->aud_mute = true;
-	return 0;
-}
-
-static int mtk_hdmi_audio_unmute(struct mediatek_hdmi *hdmi_context)
-{
-	if (!hdmi_context->aud_mute)
-		return -EINVAL;
-
-	mtk_hdmi_hw_aud_mute(hdmi_context, false);
-
-	hdmi_context->aud_mute = false;
-	return 0;
-}
-
-int mtk_hdmi_signal_on(struct mediatek_hdmi *hdmi_context)
-{
-	if (hdmi_context->output)
-		return -EINVAL;
-
-	mtk_hdmi_hw_on_off_tmds(hdmi_context, true);
-
-	hdmi_context->output = true;
-	return 0;
-}
-
-int mtk_hdmi_signal_off(struct mediatek_hdmi *hdmi_context)
-{
-	if (!hdmi_context->output)
-		return -EINVAL;
-
-	mtk_hdmi_hw_on_off_tmds(hdmi_context, false);
-
-	hdmi_context->output = false;
+	hdmi_context->output = enable;
 	return 0;
 }
 
@@ -215,29 +181,32 @@ static int mtk_hdmi_aud_on_off_hw_ncts(struct mediatek_hdmi
 
 static int mtk_hdmi_aud_set_input(struct mediatek_hdmi *hdmi_context)
 {
-	u8 chan_count = 0;
+	u8 chan_count;
 
 	mtk_hdmi_hw_aud_set_channel_swap(hdmi_context, HDMI_AUD_SWAP_LFE_CC);
 	mtk_hdmi_hw_aud_raw_data_enable(hdmi_context, true);
 
-	if (hdmi_context->aud_input_type == HDMI_AUD_INPUT_SPDIF &&
-	    hdmi_context->aud_codec == HDMI_AUDIO_CODING_TYPE_DST) {
+	if (hdmi_context->aud_param.aud_input_type == HDMI_AUD_INPUT_SPDIF &&
+	    hdmi_context->aud_param.aud_codec == HDMI_AUDIO_CODING_TYPE_DST) {
 		mtk_hdmi_hw_aud_set_bit_num(hdmi_context,
 					    HDMI_AUDIO_SAMPLE_SIZE_24);
-	} else if (hdmi_context->aud_i2s_fmt == HDMI_I2S_MODE_LJT_24BIT) {
-		hdmi_context->aud_i2s_fmt = HDMI_I2S_MODE_LJT_16BIT;
+	} else if (hdmi_context->aud_param.aud_i2s_fmt ==
+			HDMI_I2S_MODE_LJT_24BIT) {
+		hdmi_context->aud_param.aud_i2s_fmt = HDMI_I2S_MODE_LJT_16BIT;
 	}
 
-	mtk_hdmi_hw_aud_set_i2s_fmt(hdmi_context, hdmi_context->aud_i2s_fmt);
+	mtk_hdmi_hw_aud_set_i2s_fmt(hdmi_context,
+				    hdmi_context->aud_param.aud_i2s_fmt);
 	mtk_hdmi_hw_aud_set_bit_num(hdmi_context, HDMI_AUDIO_SAMPLE_SIZE_24);
 
 	mtk_hdmi_hw_aud_set_high_bitrate(hdmi_context, false);
 	mtk_hdmi_phy_aud_dst_normal_double_enable(hdmi_context, false);
 	mtk_hdmi_hw_aud_dst_enable(hdmi_context, false);
 
-	if (hdmi_context->aud_input_type == HDMI_AUD_INPUT_SPDIF) {
+	if (hdmi_context->aud_param.aud_input_type == HDMI_AUD_INPUT_SPDIF) {
 		mtk_hdmi_hw_aud_dsd_enable(hdmi_context, false);
-		if (hdmi_context->aud_codec == HDMI_AUDIO_CODING_TYPE_DST) {
+		if (hdmi_context->aud_param.aud_codec ==
+			HDMI_AUDIO_CODING_TYPE_DST) {
 			mtk_hdmi_phy_aud_dst_normal_double_enable(hdmi_context,
 								  true);
 			mtk_hdmi_hw_aud_dst_enable(hdmi_context, true);
@@ -254,10 +223,10 @@ static int mtk_hdmi_aud_set_input(struct mediatek_hdmi *hdmi_context)
 		mtk_hdmi_hw_aud_dsd_enable(hdmi_context, false);
 		chan_count =
 			mtk_hdmi_aud_get_chnl_count(
-			hdmi_context->aud_input_chan_type);
+			hdmi_context->aud_param.aud_input_chan_type);
 		mtk_hdmi_hw_aud_set_i2s_chan_num(
 			hdmi_context,
-			hdmi_context->aud_input_chan_type,
+			hdmi_context->aud_param.aud_input_chan_type,
 			chan_count);
 		mtk_hdmi_hw_aud_set_input_type(hdmi_context,
 					       HDMI_AUD_INPUT_I2S);
@@ -270,8 +239,8 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 {
 	mtk_hdmi_aud_on_off_hw_ncts(hdmi_context, false);
 
-	if (hdmi_context->aud_input_type == HDMI_AUD_INPUT_I2S) {
-		switch (hdmi_context->aud_hdmi_fs) {
+	if (hdmi_context->aud_param.aud_input_type == HDMI_AUD_INPUT_I2S) {
+		switch (hdmi_context->aud_param.aud_hdmi_fs) {
 		case HDMI_AUDIO_SAMPLE_FREQUENCY_32000:
 		case HDMI_AUDIO_SAMPLE_FREQUENCY_44100:
 		case HDMI_AUDIO_SAMPLE_FREQUENCY_48000:
@@ -279,17 +248,18 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 		case HDMI_AUDIO_SAMPLE_FREQUENCY_96000:
 			mtk_hdmi_hw_aud_src_off(hdmi_context);
 			/* mtk_hdmi_hw_aud_src_enable(hdmi_context, false); */
-			mtk_hdmi_hw_aud_set_mclk(hdmi_context,
-						 hdmi_context->aud_mclk);
+			mtk_hdmi_hw_aud_set_mclk(
+			hdmi_context,
+			hdmi_context->aud_param.aud_mclk);
 			mtk_hdmi_hw_aud_aclk_inv_enable(hdmi_context, false);
 			break;
 		default:
 			break;
 		}
 	} else {
-		switch (hdmi_context->iec_frame_fs) {
+		switch (hdmi_context->aud_param.iec_frame_fs) {
 		case HDMI_IEC_32K:
-			hdmi_context->aud_hdmi_fs =
+			hdmi_context->aud_param.aud_hdmi_fs =
 			    HDMI_AUDIO_SAMPLE_FREQUENCY_32000;
 			mtk_hdmi_hw_aud_src_off(hdmi_context);
 			mtk_hdmi_hw_aud_set_mclk(hdmi_context,
@@ -297,7 +267,7 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 			mtk_hdmi_hw_aud_aclk_inv_enable(hdmi_context, false);
 			break;
 		case HDMI_IEC_48K:
-			hdmi_context->aud_hdmi_fs =
+			hdmi_context->aud_param.aud_hdmi_fs =
 			    HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
 			mtk_hdmi_hw_aud_src_off(hdmi_context);
 			mtk_hdmi_hw_aud_set_mclk(hdmi_context,
@@ -305,7 +275,7 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 			mtk_hdmi_hw_aud_aclk_inv_enable(hdmi_context, false);
 			break;
 		case HDMI_IEC_44K:
-			hdmi_context->aud_hdmi_fs =
+			hdmi_context->aud_param.aud_hdmi_fs =
 			    HDMI_AUDIO_SAMPLE_FREQUENCY_44100;
 			mtk_hdmi_hw_aud_src_off(hdmi_context);
 			mtk_hdmi_hw_aud_set_mclk(hdmi_context,
@@ -316,8 +286,9 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 			break;
 		}
 	}
-	mtk_hdmi_hw_aud_set_ncts(hdmi_context, hdmi_context->depth,
-				 hdmi_context->aud_hdmi_fs, mode->clock);
+	mtk_hdmi_hw_aud_set_ncts(
+		hdmi_context, hdmi_context->depth,
+	hdmi_context->aud_param.aud_hdmi_fs, mode->clock);
 
 	mtk_hdmi_hw_aud_src_reenable(hdmi_context);
 	return 0;
@@ -326,10 +297,11 @@ static int mtk_hdmi_aud_set_src(struct mediatek_hdmi *hdmi_context,
 static int mtk_hdmi_aud_set_chnl_status(struct mediatek_hdmi
 					 *hdmi_context)
 {
-	mtk_hdmi_hw_aud_set_channel_status(hdmi_context,
-					   hdmi_context->hdmi_l_channel_state,
-					   hdmi_context->hdmi_r_channel_state,
-					   hdmi_context->aud_hdmi_fs);
+	mtk_hdmi_hw_aud_set_channel_status(
+		hdmi_context,
+	   hdmi_context->aud_param.hdmi_l_channel_state,
+	   hdmi_context->aud_param.hdmi_r_channel_state,
+	   hdmi_context->aud_param.aud_hdmi_fs);
 	return 0;
 }
 
@@ -337,7 +309,7 @@ static int mtk_hdmi_aud_output_config(struct mediatek_hdmi
 				       *hdmi_context,
 				       struct drm_display_mode *mode)
 {
-	mtk_hdmi_audio_mute(hdmi_context);
+	mtk_hdmi_audio_mute(hdmi_context, true);
 	mtk_hdmi_aud_enable_packet(hdmi_context, false);
 
 	mtk_hdmi_aud_set_input(hdmi_context);
@@ -348,7 +320,7 @@ static int mtk_hdmi_aud_output_config(struct mediatek_hdmi
 
 	mtk_hdmi_aud_on_off_hw_ncts(hdmi_context, true);
 	mtk_hdmi_aud_enable_packet(hdmi_context, true);
-	mtk_hdmi_audio_unmute(hdmi_context);
+	mtk_hdmi_audio_mute(hdmi_context, false);
 	return 0;
 }
 
@@ -436,8 +408,8 @@ static int mtk_hdmi_setup_audio_infoframe(struct mediatek_hdmi
 	frame.sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_STREAM;
 	frame.sample_size = HDMI_AUDIO_SAMPLE_SIZE_STREAM;
 	frame.channels =
-	    mtk_hdmi_aud_get_chnl_count(hdmi_context->
-						  aud_input_chan_type);
+	    mtk_hdmi_aud_get_chnl_count(
+	    hdmi_context->aud_param.aud_input_chan_type);
 
 	err = hdmi_audio_infoframe_pack(&frame, buffer, sizeof(buffer));
 	if (err < 0) {
@@ -493,26 +465,27 @@ int mtk_hdmi_output_init(void *private_data)
 {
 	struct mediatek_hdmi *hdmi_context =
 		(struct mediatek_hdmi *)private_data;
+	struct hdmi_audio_param *aud_param;
 
 	if (hdmi_context->init)
 		return -EINVAL;
-
+	aud_param = &hdmi_context->aud_param;
 	hdmi_context->csp = HDMI_COLORSPACE_RGB;
 	hdmi_context->depth = HDMI_DEEP_COLOR_24BITS;
 	hdmi_context->aud_mute = false;
 	hdmi_context->output = true;
 	hdmi_context->vid_black = false;
 
-	hdmi_context->aud_codec = HDMI_AUDIO_CODING_TYPE_PCM;
-	hdmi_context->aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
-	hdmi_context->aud_sampe_size = HDMI_AUDIO_SAMPLE_SIZE_16;
-	hdmi_context->aud_input_type = HDMI_AUD_INPUT_I2S;
-	hdmi_context->aud_i2s_fmt = HDMI_I2S_MODE_I2S_24BIT;
-	hdmi_context->aud_mclk = HDMI_AUD_MCLK_128FS;
-	hdmi_context->iec_frame_fs = HDMI_IEC_48K;
-	hdmi_context->aud_input_chan_type = HDMI_AUD_CHAN_TYPE_2_0;
-	hdmi_context->hdmi_l_channel_state[2] = 2;
-	hdmi_context->hdmi_r_channel_state[2] = 2;
+	aud_param->aud_codec = HDMI_AUDIO_CODING_TYPE_PCM;
+	aud_param->aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
+	aud_param->aud_sampe_size = HDMI_AUDIO_SAMPLE_SIZE_16;
+	aud_param->aud_input_type = HDMI_AUD_INPUT_I2S;
+	aud_param->aud_i2s_fmt = HDMI_I2S_MODE_I2S_24BIT;
+	aud_param->aud_mclk = HDMI_AUD_MCLK_128FS;
+	aud_param->iec_frame_fs = HDMI_IEC_48K;
+	aud_param->aud_input_chan_type = HDMI_AUD_CHAN_TYPE_2_0;
+	aud_param->hdmi_l_channel_state[2] = 2;
+	aud_param->hdmi_r_channel_state[2] = 2;
 	hdmi_context->init = true;
 
 	return 0;
@@ -551,20 +524,7 @@ int mtk_hdmi_audio_set_param(struct mediatek_hdmi *hctx,
 		mtk_hdmi_err("hdmi audio is in disable state!\n");
 		return -EINVAL;
 	}
-
-	hctx->aud_codec = param->aud_codec;
-	hctx->aud_hdmi_fs = param->aud_hdmi_fs;
-	hctx->aud_sampe_size = param->aud_sampe_size;
-	hctx->aud_input_type = param->aud_input_type;
-	hctx->aud_i2s_fmt = param->aud_i2s_fmt;
-	hctx->aud_mclk = param->aud_mclk;
-	hctx->iec_frame_fs = param->iec_frame_fs;
-	hctx->aud_input_chan_type = param->aud_input_chan_type;
-	memcpy(hctx->hdmi_l_channel_state, param->hdmi_l_channel_state,
-	       sizeof(hctx->hdmi_l_channel_state));
-	memcpy(hctx->hdmi_r_channel_state, param->hdmi_r_channel_state,
-	       sizeof(hctx->hdmi_r_channel_state));
-
+	memcpy(&hctx->aud_param, param, sizeof(*param));
 	return mtk_hdmi_aud_output_config(hctx, &hctx->display_node->mode);
 }
 
@@ -584,10 +544,10 @@ int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 		return -EINVAL;
 	}
 
-	mtk_hdmi_video_black(hdmi_context);
-	mtk_hdmi_audio_mute(hdmi_context);
+	mtk_hdmi_video_black(hdmi_context, true);
+	mtk_hdmi_audio_mute(hdmi_context, true);
 	mtk_hdmi_setup_av_mute_packet(hdmi_context);
-	mtk_hdmi_signal_off(hdmi_context);
+	mtk_hdmi_signal_output(hdmi_context, false);
 
 	ret = mtk_hdmi_video_change_vpll(hdmi_context,
 					 display_mode->clock * 1000,
@@ -598,7 +558,7 @@ int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 	}
 	mtk_hdmi_video_set_display_mode(hdmi_context, display_mode);
 
-	mtk_hdmi_signal_on(hdmi_context);
+	mtk_hdmi_signal_output(hdmi_context, true);
 	mtk_hdmi_aud_output_config(hdmi_context, display_mode);
 
 	mtk_hdmi_setup_audio_infoframe(hdmi_context);
@@ -609,8 +569,8 @@ int mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 							 display_mode);
 	}
 
-	mtk_hdmi_video_unblack(hdmi_context);
-	mtk_hdmi_audio_unmute(hdmi_context);
+	mtk_hdmi_video_black(hdmi_context, false);
+	mtk_hdmi_audio_mute(hdmi_context, false);
 	mtk_hdmi_setup_av_unmute_packet(hdmi_context);
 
 	return 0;

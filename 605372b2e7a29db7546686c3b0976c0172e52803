@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "07f303eb_4f5dadc0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-11T05:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed788e71_fc2641ea",
+      "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4ade43_668ab6a3",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -59,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "078f837d_af9c39f0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-11T05:34:30Z",
+      "side": 1,
+      "message": "yes, done",
+      "parentUuid": "caa9f05f_25d1cec9",
+      "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d5466e3_16991c89",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -70,6 +106,24 @@
       "writtenOn": "2015-08-03T11:52:57Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e730af80_36809898",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-11T05:34:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5466e3_16991c89",
       "revId": "605372b2e7a29db7546686c3b0976c0172e52803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

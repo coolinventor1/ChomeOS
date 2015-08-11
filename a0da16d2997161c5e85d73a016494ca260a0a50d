@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f303eb_0f8fa503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-11T01:32:24Z",
+      "side": 1,
+      "message": "Can you copy-paste the resolution? Searching for that commit id falls back on this CL.",
+      "revId": "a0da16d2997161c5e85d73a016494ca260a0a50d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -87,6 +87,8 @@ struct compr_desc_0 {
       /* pad out the rest of the word */
       uint64_t padding:60;
     } s1;
+
+    /* This is the mask to apply when extracting the address */
 #define ZRAM_COMPR_DESC_0_SRC_MASK ~(0xFULL)
     uint64_t src_addr;
   } u1;
@@ -104,10 +106,13 @@ struct compr_desc_1 {
 
 	/* 32-bit word 1 */
 	union {
+
+	  /* This is the mask to apply when extracting the address */
+#define ZRAM_COMPR_DESC_1_SRC_MASK ~((1ULL << 23) - 1)
 		uint32_t src_addr:23;
 		struct {
 			unsigned int buf_sel:6;           /* [5:0] */
-			unsigned int reserved1:7;         /* [11:6] */
+			unsigned int reserved1:6;         /* [11:6] */
 			unsigned int compressed_size:13;  /* [24:12] */
 			unsigned int reserved2:1;         /* [25] */
 			unsigned int zero:1;              /* [26] */

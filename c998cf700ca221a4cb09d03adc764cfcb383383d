@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e97bf9_0620a8a2",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-11T16:18:56Z",
+      "side": 1,
+      "message": "This clock needs to get enabled/disabled in power_on/power_off like all the other clocks.",
+      "range": {
+        "startLine": 387,
+        "startChar": 1,
+        "endLine": 387,
+        "endChar": 16
+      },
+      "revId": "c998cf700ca221a4cb09d03adc764cfcb383383d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

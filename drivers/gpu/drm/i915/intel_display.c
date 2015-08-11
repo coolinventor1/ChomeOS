@@ -11642,6 +11642,7 @@ void intel_modeset_setup_hw_state(struct drm_device *dev,
 
 	if (dev_dark_resume_active(dev->dev)) {
 		dev_info(dev->dev, "disabled for dark resume\n");
+		intel_modeset_update_staged_output_state(dev);
 		return;
 	}
 

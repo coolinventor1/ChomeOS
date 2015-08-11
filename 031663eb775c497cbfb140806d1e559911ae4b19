@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "07bb033c_2fc50984",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-11T20:37:47Z",
+      "side": 1,
+      "message": "Apparently, this is really the \"ARM Debug interface\".\n* Coresight is a valid implementation of the \"ARM Debug interface\".\n* You can have an ARM Debug interface that\u0027s not coresight compliant.\n\n...so it\u0027s a bit complicated?",
+      "parentUuid": "47c41b7d_68a84b10",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "031663eb775c497cbfb140806d1e559911ae4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07bea3e2_c65f4c6c",
         "filename": "arch/arm/mach-rockchip/rockchip.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Good point.  I\u0027ll add them, which would be better than this.",
       "parentUuid": "07bea3e2_c65f4c6c",
+      "range": {
+        "startLine": 72,
+        "startChar": 12,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "031663eb775c497cbfb140806d1e559911ae4b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "075783ea_ef076123",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-11T20:37:47Z",
+      "side": 1,
+      "message": "Exported in the prev patch now.",
+      "parentUuid": "87c9b39e_089d5346",
       "range": {
         "startLine": 72,
         "startChar": 12,

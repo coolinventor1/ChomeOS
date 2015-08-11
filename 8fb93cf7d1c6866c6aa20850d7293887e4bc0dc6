@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670f5fb2_6a2e1747",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-08-11T04:05:48Z",
+      "side": 1,
+      "message": "I assume this is only a workaround, you should add a label \u0027HACK: \u0027 to prevent this CL being cherry-picked to ToT by accident.",
+      "revId": "8fb93cf7d1c6866c6aa20850d7293887e4bc0dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

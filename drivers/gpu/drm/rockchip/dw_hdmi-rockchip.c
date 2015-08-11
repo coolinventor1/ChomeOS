@@ -7,10 +7,13 @@
  * (at your option) any later version.
  */
 
-#include <linux/module.h>
-#include <linux/platform_device.h>
+#include <linux/crc16.h>
 #include <linux/mfd/syscon.h>
+#include <linux/module.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
 #include <linux/regmap.h>
+
 #include <drm/drm_of.h>
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
@@ -21,8 +24,12 @@
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_vop.h"
 
+#include "../../../../arch/arm/mach-rockchip/efuse.h"
+
 #define GRF_SOC_CON6                    0x025c
 #define HDMI_SEL_VOP_LIT                (1 << 4)
+
+#define EFUSE_CHIP_UID_LEN              16
 
 struct rockchip_hdmi {
 	struct device *dev;
@@ -314,6 +321,81 @@ static struct drm_encoder_helper_funcs dw_hdmi_rockchip_encoder_helper_funcs = {
 	.disable    = dw_hdmi_rockchip_encoder_disable,
 };
 
+static ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	struct dw_hdmi_hdcp_key_1x key;
+	struct mutex hdcp_key_mutex;
+	struct device_node *efuse_np;
+	struct platform_device *efuse;
+	char uid[EFUSE_CHIP_UID_LEN];
+	u16 encrypt_seed;
+	int retval;
+	int i;
+
+	/*
+	 * The HDCP Key should look like this: "12,34,56,78...",
+	 * so if the key don't contain the crc number, then we would
+	 * receive at least (308 * 3) byte.
+	 */
+	if (count < sizeof(struct dw_hdmi_hdcp_key_1x) * 3)
+		return -EFAULT;
+
+	efuse_np = of_parse_phandle(dev->of_node, "rockchip,efuse", 0);
+	if (!efuse_np) {
+		dev_err(dev, "missing rockchip,efuse property\n");
+		return -EINVAL;
+	}
+
+	efuse = of_find_device_by_node(efuse_np);
+	of_node_put(efuse_np);
+
+	if (!efuse) {
+		dev_err(dev, "couldn't find efuse device\n");
+		return -EINVAL;
+	}
+
+	retval = rockchip_efuse_get_uid(efuse, uid);
+	platform_device_put(efuse);
+
+	if (retval) {
+		dev_err(dev, "failed to read efuse cpu uid\n");
+		return -EFAULT;
+	}
+
+	mutex_init(&hdcp_key_mutex);
+	mutex_lock(&hdcp_key_mutex);
+
+	/*
+	 * The format of input HDCP Key should be "12,34,56,78,...".
+	 * And this is not an standard format, and actually there
+	 * don't have standard format for HDCP Key, so it just made
+	 * up for this driver.
+	 */
+	for (i = 0; i < ARRAY_SIZE(key.ksv); ++i, buf += 3)
+		if (sscanf(buf, "%2hhx,", &key.ksv[i]) != 1)
+			return -EINVAL;
+	for (i = 0; i < ARRAY_SIZE(key.device_key); ++i, buf += 3)
+		if (sscanf(buf, "%2hhx,", &key.device_key[i]) != 1)
+			return -EINVAL;
+	for (i = 0; i < ARRAY_SIZE(key.sha1); ++i, buf += 3)
+		if (sscanf(buf, "%2hhx,", &key.sha1[i]) != 1)
+			return -EINVAL;
+
+	encrypt_seed = crc16(0xFFFF, uid, EFUSE_CHIP_UID_LEN);
+	key.seed[0] = encrypt_seed & 0xFF;
+	key.seed[1] = (encrypt_seed >> 8) & 0xFF;
+
+	retval = dw_hdmi_config_hdcp_key(dev, &key);
+	if (retval)
+		return retval;
+
+	mutex_unlock(&hdcp_key_mutex);
+
+	return sizeof(struct dw_hdmi_hdcp_key_1x) * 3;
+}
+static DEVICE_ATTR(hdcp_key, S_IWUSR, NULL, hdcp_key_store);
+
 static const struct dw_hdmi_plat_data rockchip_hdmi_drv_data = {
 	.mode_valid = dw_hdmi_rockchip_mode_valid,
 	.mpll_cfg   = rockchip_mpll_cfg,
@@ -378,6 +460,8 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
 		dev_err(hdmi->dev, "Unable to parse OF data\n");
 		return ret;
 	}
+
+	device_create_file(dev, &dev_attr_hdcp_key);
 
 	drm_encoder_helper_add(encoder, &dw_hdmi_rockchip_encoder_helper_funcs);
 	drm_encoder_init(drm, encoder, &dw_hdmi_rockchip_encoder_funcs,

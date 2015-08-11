@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07f303eb_8fe6f5a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-11T03:44:36Z",
+      "side": 1,
+      "message": "nit: I usually like to see these between the tags \u0026 Change-Id.\n\nThis keeps the original upstream commit message intact (ie, with the real upstream sob/rb tags), with the separator being the \"(cherry picked ...\" line.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "5c4889ffeda0f9ec206b16f2dee3eb5720fda535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

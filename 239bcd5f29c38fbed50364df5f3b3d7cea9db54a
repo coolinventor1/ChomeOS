@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "073063cc_e7114290",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-11T20:37:47Z",
+      "side": 1,
+      "message": "Made it obvious that this is rk3288-specific.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "239bcd5f29c38fbed50364df5f3b3d7cea9db54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "073063cc_c70c3e7d",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-11T20:37:47Z",
+      "side": 1,
+      "message": "I think this is the new cool way to saw __raw_readl().",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "239bcd5f29c38fbed50364df5f3b3d7cea9db54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "275487e3_7080b099",
+        "filename": "arch/arm/mach-rockchip/rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-11T20:37:47Z",
+      "side": 1,
+      "message": "As I tested more I found that I didn\u0027t need the offset.  You can tell this programatically, but since we\u0027re only running on an A17 here and the A17 docs say there\u0027s never an offset, just hardcoding it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "239bcd5f29c38fbed50364df5f3b3d7cea9db54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

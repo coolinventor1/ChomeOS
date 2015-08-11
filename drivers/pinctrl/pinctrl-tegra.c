@@ -284,6 +284,9 @@ static int tegra_pinctrl_set_mux(struct pinctrl_dev *pctldev,
 	const struct tegra_pingroup *g;
 	int i;
 	u32 val;
+#if 1
+	u32 old_val;
+#endif
 
 	g = &pmx->soc->groups[group];
 
@@ -298,8 +301,18 @@ static int tegra_pinctrl_set_mux(struct pinctrl_dev *pctldev,
 		return -EINVAL;
 
 	val = pmx_readl(pmx, g->mux_bank, g->mux_reg);
+#if 1
+	old_val = val;
+#endif
 	val &= ~(0x3 << g->mux_bit);
 	val |= i << g->mux_bit;
+#if 1
+	if (old_val != val) {
+		dev_info(pctldev->dev,
+			"pin %s mux bank %02x reg %04x: %x -> %x\n",
+			g->name, g->mux_bank, g->mux_reg, old_val, val);
+	}
+#endif
 	pmx_writel(pmx, val, g->mux_bank, g->mux_reg);
 
 	return 0;
@@ -506,6 +519,11 @@ static int tegra_pinconf_group_set(struct pinctrl_dev *pctldev,
 	s8 bank, bit, width;
 	s16 reg;
 	u32 val, mask;
+#if 1
+	u32 old_val;
+	const char *pname = "unknown";
+	int j;
+#endif
 
 	g = &pmx->soc->groups[group];
 
@@ -541,10 +559,28 @@ static int tegra_pinconf_group_set(struct pinctrl_dev *pctldev,
 			return -EINVAL;
 		}
 
+#if 1
+		old_val = val;
+#endif
+
 		/* Update register */
 		val &= ~(mask << bit);
 		val |= arg << bit;
 		pmx_writel(pmx, val, bank, reg);
+
+#if 1
+		if (old_val != val) {
+			for (j = 0; j < ARRAY_SIZE(cfg_params); j++) {
+				if (cfg_params[j].param == param) {
+					pname = cfg_params[j].property;
+					break;
+				}
+			}
+			dev_info(pctldev->dev,
+				"pin %s %s bank %02x reg %04x: %x -> %x\n",
+				g->name, pname, bank, reg, old_val, val);
+		}
+#endif
 	} /* for each config */
 
 	return 0;

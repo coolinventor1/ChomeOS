@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04df81f3_cfc33d80",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-12T07:57:54Z",
+      "side": 1,
+      "message": "2a is preferred",
+      "parentUuid": "a43315f4_8cfc47a8",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_032a6eb1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 74
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e4c50d25_2ed8c761",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-12T07:57:54Z",
+      "side": 1,
+      "message": "2a",
+      "parentUuid": "8447f166_032a6eb1",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41f2953_1511748f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 74
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-12T04:11:38Z",
       "side": 1,
       "message": "Same remark as above. Maybe this case is different. Is 2a or 2b correct?",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_ceeca306",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-12T07:57:54Z",
+      "side": 1,
+      "message": "2a",
+      "parentUuid": "c41f2953_1511748f",
       "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

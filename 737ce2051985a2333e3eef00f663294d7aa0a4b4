@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "645f5d28_44e4e256",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-12T19:05:45Z",
+      "side": 1,
+      "message": "unrelated: shouldn\u0027t we call tegra_powergate_sequence_power_down here instead?",
+      "revId": "737ce2051985a2333e3eef00f663294d7aa0a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

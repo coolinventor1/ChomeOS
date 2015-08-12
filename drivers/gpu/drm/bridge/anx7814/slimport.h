@@ -28,7 +28,6 @@
 #include <linux/regulator/consumer.h>
 #include <linux/err.h>
 #include <linux/async.h>
-#include <slimport.h>
 
 #include "slimport_tx_drv.h"
 #include "slimport_tx_reg.h"

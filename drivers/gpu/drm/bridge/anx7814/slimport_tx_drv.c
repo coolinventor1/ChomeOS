@@ -634,7 +634,7 @@ bool slimport_chip_detect(void)
 	sp_read_reg(TX_P2, SP_TX_DEV_IDH_REG, &idh);
 	id = idl | (idh << 8);
 
-	pr_info("%S %S : CHIPID: ANX%x\n", LOG_TAG, __func__, id & 0xffff);
+	pr_info("%s %s : CHIPID: ANX%x\n", LOG_TAG, __func__, id & 0xffff);
 	for (i = 0; i < sizeof(chipid_list) / sizeof(uint16_t); i++) {
 		if (id == chipid_list[i])
 			return 1;
@@ -1370,8 +1370,7 @@ static unchar sp_tx_bw_lc_sel(ulong pclk)
 
 	if (sp_tx_get_link_bw() != c1) {
 		g_changed_bandwidth = c1;
-		pr_info("%s %s : It is different bandwidth
-				 between sink support and cur video!%.2x\n",
+		pr_info("%s %s : It is different bandwidth between sink support and cur video!%.2x\n",
 				LOG_TAG, __func__, (uint)c1);
 		return 1;
 	}

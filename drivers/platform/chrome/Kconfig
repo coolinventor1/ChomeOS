@@ -23,6 +23,15 @@ config ARM_CHROMEOS_FIRMWARE
 
 	  Say Y here if you are building for a ChromeOS device.
 
+config CHROMEOS
+	bool
+	depends on ARM_CHROMEOS_FIRMWARE || (NVRAM && ACPI_CHROMEOS)
+
+	---help---
+	  Provides abstracted interfaces to the firmware features provided on
+	  ChromeOS devices. It depends on a lowlevel driver to implement the
+	  firmware interface on the platform.
+
 config CHROMEOS_LAPTOP
 	tristate "Chrome OS Laptop"
 	depends on I2C && DMI && X86
@@ -47,5 +56,13 @@ config CHROMEOS_PSTORE
 	  If you have a supported Chromebook, choose Y or M here.
 	  The module will be called chromeos_pstore.
 
+config CHROMEOS_VBC_EC
+	bool
+	depends on CHROMEOS && MFD_CROS_EC
+
+	---help---
+	  Provides access to vboot context stored on EC's nvram.  Select this
+	  if you have a ChromeOS firmware that supports storing vboot context
+	  in EC's nvram.
 
 endif # CHROMEOS_PLATFORMS

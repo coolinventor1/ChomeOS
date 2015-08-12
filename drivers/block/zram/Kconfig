@@ -35,13 +35,13 @@ config ZRAM_DEBUG
 
 
 config HWZRAM_IMPL
-       bool "Hardware version of ZRAM"
+       tristate "Hardware version of ZRAM"
        default y
 
 config HWZRAM_IMPL_TEST
-       bool "Tests for hardware version of ZRAM"
+       tristate "Tests for hardware version of ZRAM"
        default n
 
-config HWZRAM_IMPL_DRV
-       bool "Block device on top of hardware version of ZRAM"
+config HWZRAM_DRV
+       tristate "Block device on top of hardware version of ZRAM"
        default y

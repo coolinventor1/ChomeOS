@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4298d86_d7189602",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T17:49:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this put_cpu()  not occur until after the work on cpu 0?\n\nOr simplify by always using work_on_cpu(0)",
+      "revId": "1ed873f4ac937e9cb93e0b971dc086e90ac1823c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

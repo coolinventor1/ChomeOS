@@ -129,6 +129,7 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs,
 		atomic64_dec(&hwz->allocator.size_count[index]);
 	}
 }
+EXPORT_SYMBOL(hwzram_impl_free_buffers);
 
 /* TODO(sonnyrao) when using non-hacky allocator need to count fragmentation */
 uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz)
@@ -147,6 +148,7 @@ uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz)
 	pr_devel("%s: returning 0x%llx\n", __func__, total);
 	return total;
 }
+EXPORT_SYMBOL(hwzram_impl_get_total_used);
 
 static void hwzram_allocator_destroy(struct hwzram_impl_allocator *allocator)
 {
@@ -411,6 +413,7 @@ struct hwzram_impl *hwzram_get_impl(void)
 
 	return hwz;
 }
+EXPORT_SYMBOL(hwzram_get_impl);
 
 void hwzram_return_impl(struct hwzram_impl *hwz)
 {
@@ -420,6 +423,7 @@ void hwzram_return_impl(struct hwzram_impl *hwz)
 	list_add_tail(&hwz->hwzram_list, &hwzram_list);
 	spin_unlock_irqrestore(&hwzram_list_lock, flags);
 }
+EXPORT_SYMBOL(hwzram_return_impl);
 
 /* initialize hardware zram block */
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
@@ -679,6 +683,7 @@ out_free_completions:
 
 	return ERR_PTR(ret);
 }
+EXPORT_SYMBOL(hwzram_impl_init);
 
 void hwzram_impl_destroy(struct hwzram_impl *hwz)
 {
@@ -706,6 +711,7 @@ void hwzram_impl_destroy(struct hwzram_impl *hwz)
 	devm_kfree(hwz->dev, hwz->completions);
 	devm_kfree(hwz->dev, hwz);
 }
+EXPORT_SYMBOL(hwzram_impl_destroy);
 
 static void refill_cached_bufs(struct hwzram_impl *hwz, phys_addr_t *bufs)
 {
@@ -1118,6 +1124,7 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 
 	return 0;
 }
+EXPORT_SYMBOL(hwzram_impl_compress_page);
 
 int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       struct page *page,
@@ -1252,6 +1259,7 @@ out_dma_unmap:
 	atomic64_inc(&hwz->stats.total_decompr_commands);
 	return ret;
 }
+EXPORT_SYMBOL(hwzram_impl_decompress_page_atomic);
 
 int hwzram_cache_invl_buf(struct hwzram_impl *hwz, phys_addr_t paddr,
 			  size_t size)
@@ -1274,7 +1282,6 @@ int hwzram_cache_invl_buf(struct hwzram_impl *hwz, phys_addr_t paddr,
 	return 0;
 }
 
-/* TODO !!! support multiple buffer copy */
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 			 phys_addr_t *bufs, unsigned int buf_count)
 {
@@ -1333,6 +1340,7 @@ out:
 
 	return ret;
 }
+EXPORT_SYMBOL(hwzram_impl_copy_buf);
 
 module_param(hwzram_force_non_coherent, bool, 0644);
 module_param(hwzram_force_4B_reg_access, bool, 0644);
@@ -1340,4 +1348,4 @@ module_param(hwzram_force_timer, bool, 0644);
 
 MODULE_AUTHOR("Sonny Rao");
 MODULE_DESCRIPTION("Google Hardware Memory compression accelerator");
-MODULE_LICENSE("BSD/GPL");
+MODULE_LICENSE("GPL");

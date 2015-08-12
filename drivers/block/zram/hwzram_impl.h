@@ -139,7 +139,7 @@ struct hwzram_impl {
 	int irq;
 
 	/* no interrupts, need to use a timer */
-	#define HWZRAM_TIMER_DELAY 100
+#define HWZRAM_TIMER_DELAY 100
 	bool need_timer;
 	struct timer_list timer;
 };

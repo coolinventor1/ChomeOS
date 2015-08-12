@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47a35a8_d41e7c96",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-08-12T11:18:37Z",
+      "side": 1,
+      "message": "This header really shouldn\u0027t be including itself. This line should probably be deleted.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "9a7e8e0267c0abe301bdc55e8187228f913f8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47a35a8_342a50b2",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport_tx_drv.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-08-12T11:18:37Z",
+      "side": 1,
+      "message": "Compile warning fix: \"%S\" is for unicode wide-char strings. This format specifier should be \"%s\".",
+      "range": {
+        "startLine": 637,
+        "startChar": 10,
+        "endLine": 637,
+        "endChar": 15
+      },
+      "revId": "9a7e8e0267c0abe301bdc55e8187228f913f8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "240ba519_d8968d56",
+        "filename": "drivers/gpu/drm/bridge/anx7814/slimport_tx_drv.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-08-12T11:18:37Z",
+      "side": 1,
+      "message": "Breaking a string in this way is invalid C and breaks most compilers.",
+      "range": {
+        "startLine": 1373,
+        "startChar": 11,
+        "endLine": 1374,
+        "endChar": 47
+      },
+      "revId": "9a7e8e0267c0abe301bdc55e8187228f913f8c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

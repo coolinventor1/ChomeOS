@@ -16,6 +16,24 @@
       "revId": "c36e199d36fd491cd6c597d53f40ea0049c7aba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42489af_36511ee1",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T18:27:25Z",
+      "side": 1,
+      "message": "I don\u0027t think branch is required in the first place.\nAfter SMC, the next statement that will be executed anyway is the return. Hence, I believe, this is a cleanup that they have done along with this change. \n\nIn head version, this is cleaned up to in much cleaner way.(through ote_asm.S)",
+      "parentUuid": "cadad034_d2ae5269",
+      "revId": "c36e199d36fd491cd6c597d53f40ea0049c7aba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

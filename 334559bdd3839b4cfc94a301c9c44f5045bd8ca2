@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44141933_c8f6b751",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-12T23:33:55Z",
+      "side": 1,
+      "message": "since we have a flush at the end of every pushbuf do we really need this?",
+      "revId": "334559bdd3839b4cfc94a301c9c44f5045bd8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

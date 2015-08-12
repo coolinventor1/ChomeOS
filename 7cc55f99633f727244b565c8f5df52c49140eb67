@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a41eb557_a3e3a411",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T20:24:53Z",
+      "side": 1,
+      "message": "Move to a constant?",
+      "revId": "7cc55f99633f727244b565c8f5df52c49140eb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

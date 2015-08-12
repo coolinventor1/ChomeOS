@@ -247,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "c41f2953_f5f5d8bf",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T04:11:38Z",
+      "side": 1,
+      "message": "I probably wasn\u0027t clear, sorry ,-) I\u0027m not saying you should remove these 4 functions (especially considering that some of them are quite complex).\n\nOne advantage of putting mtk_hdmi_video_change_vpll in the hw file is that the compiler would be able to auto-inline the 4 smaller functions. That\u0027d also simplify your header file quite significantly (so you would have much fewer functions to export), and, generally, reduce compiled code size.",
+      "parentUuid": "a43315f4_cce92ff4",
+      "revId": "af43f0d6272379adb528818e65816b158094d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7d98f70_8ec5dbd6",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 72
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "do you mean this function should return void instead of int ?",
       "parentUuid": "27f007dc_b9a6a394",
+      "revId": "af43f0d6272379adb528818e65816b158094d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4fb4d32_7e2bf1b8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T04:11:38Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "a44cf58b_04d83661",
       "revId": "af43f0d6272379adb528818e65816b158094d4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

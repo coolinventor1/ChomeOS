@@ -292,6 +292,8 @@ static int nouveau_platform_probe(struct platform_device *pdev)
 	if (IS_ERR(gpu->clk_fuse))
 		dev_warn(&pdev->dev, "failed to get fuse clock\n");
 
+	dma_set_mask(&pdev->dev, 0x1ffffffff);
+
 	nouveau_platform_probe_iommu(&pdev->dev, gpu);
 
 	err = nouveau_platform_get_mc(&pdev->dev, &gpu->mc, &gpu->swgroup);

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "44d5f9cd_31d83062",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-12T08:02:15Z",
+      "side": 1,
+      "message": "Please remove this function.  This is not an external interface that must validate its inputs.  It is a useless internal layer that facilitates one mtk_hdmi function from another.  If the callers are doing it wrong, fix them.",
+      "parentUuid": "04df81f3_cfc33d80",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_032a6eb1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 74

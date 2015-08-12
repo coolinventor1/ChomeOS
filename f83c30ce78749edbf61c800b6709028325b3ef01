@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44141933_42896830",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T18:33:33Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s necessary to log twice if the module is compiled in but it\u0027s not enabled via device tree.  It precludes having a unified kernel.",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "645f5d28_44e3c297",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T18:33:33Z",
+      "side": 1,
+      "message": "This seems like a non-standard way of adding device tree sujpport.  Why not use the more common way of module_platform_driver with of_match_table.  As it stands, if you have something disabled with a non-okay status in the device tree, it will still get loaded here.",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "645f5d28_a4f39e5f",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T18:33:33Z",
+      "side": 1,
+      "message": "Any reason not to initialize the other components as children nodes as is done typically?",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141933_e2475c23",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T18:33:33Z",
+      "side": 1,
+      "message": "As a nit, for the status property normally \"okay\" is used to enable things instead of enabled.",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_dd579f51",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T18:33:33Z",
+      "side": 1,
+      "message": "Disabled isn\u0027t failure.",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

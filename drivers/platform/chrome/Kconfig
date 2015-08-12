@@ -15,7 +15,7 @@ if CHROME_PLATFORMS
 
 config ARM_CHROMEOS_FIRMWARE
 	bool "ChromeOS firmware interface driver"
-	depends on ARM
+	depends on OF && MFD_CROS_EC
 	select CHROMEOS
 	select CHROMEOS_VBC_EC
 	---help---

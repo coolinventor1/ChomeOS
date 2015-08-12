@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a41eb557_28d89361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-08-12T18:45:44Z",
+      "side": 1,
+      "message": "Why not chromeos_of.c or chromeos-of.c? There are two drivers to provide this functionality, and what sets this apart from x86/chromeos_acpi.c is that it looks up resources via the device tree instead of ACPI tables.",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "b3d8b4e38594d79bc12b97642e9825041db262ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046a21d9_7a075559",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-08-12T18:45:25Z",
+      "side": 1,
+      "message": "Why should this depend on the EC? In fact, not all of our ARM devices have an EC anymore. The driver is still compiled in because we\u0027re not that fine-grained in chromeos/config/*, but I don\u0027t see an explicit dependency why it would need to and there\u0027s no reason not to make this more flexible.",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "f566480d8259a09e750b7d76477b897f3d629b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64111d42_e3ac0075",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-08-12T18:45:25Z",
+      "side": 1,
+      "message": "Is there really a reason for this to depend on any VBC driver? I don\u0027t see a dependency. Can\u0027t we just select that separately from chromeos/config/*?",
+      "revId": "f566480d8259a09e750b7d76477b897f3d629b06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

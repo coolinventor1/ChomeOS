@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "c4f6494b_e0419cc0",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T02:04:54Z",
+      "side": 1,
+      "message": "If pages_ptr is a pointer, how can we assign some thing to *pages_ptr, if the memory is not alllocated ?\nAm I missing something, please let me know ?",
+      "parentUuid": "47c41b7d_a28c4442",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_d133aefa",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "In HEAD, if get_user_pages fails in te_pin_user_pages, does pages from kzalloc get leaked?",
       "parentUuid": "47bedb91_8c7227d3",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141933_bc286d36",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T02:04:54Z",
+      "side": 1,
+      "message": "You are correct David. Pages need to be freed in te_pin_user_pages. One of our teammates, also identified the same. I will push the change once it is completed the internal review.",
+      "parentUuid": "e7d42f30_2adda7ff",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -716,6 +752,24 @@
       "side": 1,
       "message": "Sorry, I mean specifically list_tail -- it feels like it\u0027s a weird optimization that is cluttering up the protocol which can be avoided by just maintaining a bit more state when creating the operation.",
       "parentUuid": "67303f13_65b680f5",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64111d42_fdcdc3dc",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-12T02:04:54Z",
+      "side": 1,
+      "message": "Got it. Thanks for the clarification.\n\nI understand that we can manage without tail field as well. This is just being added to simplify the add operation. \n\nI\u0027m afraid changing the data structure like this involves changes at multiple layers. I would like to keep this structure as is unless there are some serious issues.",
+      "parentUuid": "47c41b7d_ad1795d2",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

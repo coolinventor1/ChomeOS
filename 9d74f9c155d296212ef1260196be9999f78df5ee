@@ -1,0 +1,803 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4fb4d32_de644516",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "static",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4fb4d32_1e63cd0f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "This line should be indented a bit more to the right.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a44cf58b_64f80a8a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "of_clk_get_by_name already prints an error. So this is not necessary.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4fb4d32_be7179d2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "static",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a43315f4_4cfd3f78",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "err, or error, is a better label name.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a44cf58b_44fd0e78",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "I\u0027d really prefer for (i \u003d i-1; i \u003e\u003d 0; i--)\n    mtk_hdmi_clk_disable(hdmi, i);",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04430151_4f59ad5f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "mtk_hdmi_signal_output(hctx, mode \u003d\u003d DRM_MODE_DPMS_ON);",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04430151_2f5e6949",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "indentation",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a43315f4_2c02f317",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "return hdmi_context-\u003ehpd ? connector_status_connected : connector_status_disconnected;",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8447f166_4394e649",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "!!(mode-\u003eflags \u0026 DRM_MODE_FLAG_INTERLACE) is a nice shorthand.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a44cf58b_04071628",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "remove parenthesis around mode-\u003eclock. I\u0027m also curious where these bounds come from.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a43315f4_cc080f35",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "one more tab",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04430151_af7139d2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "This can fit on one line.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41f2953_7554282b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "if (mtk_hdmi_display_add_pre_node(hdmi_context-\u003edisplay_node,\n                                  display_node)) {",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8447f166_8379bea0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "No space at beginning of string?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44eb3963_01becaaa",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Incomplete cleanup on error (at least disable clocks)",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_562b54b8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Use:\nstatic SIMPLE_DEV_PM_OPS(mediatek_hdmi_pm_ops, mtk_hdmi_suspend, mtk_hdmi_resume);\n\nThis can be done outside the ifdef block (the macro will do the right thing).",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_76b53019",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Spaces around inside {}",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_d2f524c0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Not really necessary if you use the suggestion above.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8447f166_23020a18",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "return ret on error, and cleanup",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4cf9546_6cdedb53",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Both power_on and power_off set mtk_hdmi_hw_1p4_version_enable to true, is that normal?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_75b52819",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "a bit odd, this is a mixture of hardcoded position (24) and defined mask (DDCM_DATA7).",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_35bfb0f9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Can be massively simplified by using a loop. (reading DDCMD0 for read_count \u003c\u003d 4, etc.)",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_7230f821",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Indentation: at least 1-2 more tabs to the right.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_d61e8496",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "No need to set to NULL",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_362a58b2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "sizeof(*display_node)",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_31111090",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Not needed. (kzalloc)",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_0e370b0b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Is there going to be another caller for this function?\n\nGenerally, I\u0027m not sure to understand why you need this complex abstraction layer. AFAICS, there will be only 2 nodes in the list, so it might be easier and clearer to hard-code the dependencies.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_cfec9d06",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "kfree does not mind NULL parameters. But... aren\u0027t you supposed to remove it from the list, too?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_ade35d11",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.h",
+        "patchSetId": 75
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Please fix the indentation.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_f3e390c2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.h",
+        "patchSetId": 75
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "mediatek?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_951804a9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_ctrl.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "No one is calling this function, nor any of the _set_ functions below.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_f51b78a3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_ctrl.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Similar comments as another file. What happens if you set the color format anyway? Please take a look at all the functions below... Maybe most of this logic is not necessary...",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_8fe69522",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_ctrl.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Can this ever happen?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_8e4a1b79",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_ctrl.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Can this ever happen?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_5254d42a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_ctrl.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Please fix indentation in this function.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_165e3c49",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "no need to set to NULL",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_2bd8b961",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "sizeof(*dpi), all on one line.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_91ff9c9c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "No cleanup required?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_ae47d771",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "no need to assign to NULL",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_cbec9506",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "no need to assign either",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_edf2c5d5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "Please use functions.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_cdf589c0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "The last 4 functions look terribly similar, any way they could be merged?",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_7259d85f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "switch statement",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24dc85fc_5054cc2a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "switch statement",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_53c044f8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "switch statement",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_abe34911",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_regs.h",
+        "patchSetId": 75
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T09:43:41Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a great idea to define both ENABLE and ENABLE_MASK: this is error-prone...\n\nFor most purposes, ENABLE_MASK is enough (then you don\u0027t need to call it \"MASK\").\n\nAlso, please use BIT(0) macros.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

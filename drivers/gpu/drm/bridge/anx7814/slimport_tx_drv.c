@@ -1370,8 +1370,7 @@ static unchar sp_tx_bw_lc_sel(ulong pclk)
 
 	if (sp_tx_get_link_bw() != c1) {
 		g_changed_bandwidth = c1;
-		pr_info("%s %s : It is different bandwidth
-				 between sink support and cur video!%.2x\n",
+		pr_info("%s %s : It is different bandwidth between sink support and cur video!%.2x\n",
 				LOG_TAG, __func__, (uint)c1);
 		return 1;
 	}

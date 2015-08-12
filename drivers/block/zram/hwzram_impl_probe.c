@@ -110,7 +110,7 @@ static const struct of_device_id hwzram_impl_of_match[] = {
 	{ .compatible = "mediatek,zram", },
 	{ /* sentinel */ }
 };
-MODULE_DEVICE_TABLE(of, dw_wdt_of_match);
+MODULE_DEVICE_TABLE(of, hwzram_impl_of_match);
 
 
 static struct platform_driver hwzram_impl_of_driver = {
@@ -128,4 +128,4 @@ module_platform_driver(hwzram_impl_of_driver);
 module_param(hwzram_default_fifo_size, uint, 0644);
 MODULE_AUTHOR("Sonny Rao");
 MODULE_DESCRIPTION("Google Hardware Memory compression accelerator");
-MODULE_LICENSE("BSD/GPL");
+MODULE_LICENSE("GPL");

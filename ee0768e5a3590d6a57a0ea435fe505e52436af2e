@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "645f5d28_04f6eacb",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T17:33:12Z",
+      "side": 1,
+      "message": "pages_ptr is a pointer to the struct page ** created on the stack during te_pin_mem_bufers.\n\nte_pin_mem_buffers(...)\n{\nstruct page **pages \u003d 0;\n...\nnr_pages \u003d te_pin_user_pages(buffer, size, \u0026pages);\n}",
+      "parentUuid": "c4f6494b_e0419cc0",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_d133aefa",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -770,6 +788,41 @@
       "side": 1,
       "message": "Got it. Thanks for the clarification.\n\nI understand that we can manage without tail field as well. This is just being added to simplify the add operation. \n\nI\u0027m afraid changing the data structure like this involves changes at multiple layers. I would like to keep this structure as is unless there are some serious issues.",
       "parentUuid": "47c41b7d_ad1795d2",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "645f5d28_842bfab7",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T17:33:12Z",
+      "side": 1,
+      "message": "No, there\u0027s no serious issues, it just seems unclean.",
+      "parentUuid": "64111d42_fdcdc3dc",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "645f5d28_64300622",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-12T17:33:12Z",
+      "side": 1,
+      "message": "interface_side?",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

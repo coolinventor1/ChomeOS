@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43315f4_8cfc47a8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T04:11:38Z",
+      "side": 1,
+      "message": "Okay, maybe I misunderstood the intent here. There are 2 things happening here:\n\n 1. You return a value that none of the callers cares about. The return should be removed, if it does not matter.\n\n 2. You avoid calling mtk_hdmi_hw_vid_black if the video is already black. Is it really an issue to call mtk_hdmi_hw_vid_black with the same value a second time?\n   a. A second call is harmful: Either make sure it cannot happen in the code (it seems doable, there are very few callers...), or keep context-\u003evid_black if that\u0027s too difficult to achieve.\n   b. A second call is harmless: then there is no need to protect that with context-\u003evid_black, just call mtk_hdmi_hw_vid_black again.\n\nWhich of 2a or 2b correct?",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8447f166_032a6eb1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T04:11:38Z",
+      "side": 1,
+      "message": "Same remark as above. Maybe this case is different. Is 2a or 2b correct?",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41f2953_1511748f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-12T04:11:38Z",
+      "side": 1,
+      "message": "Same remark as above. Maybe this case is different. Is 2a or 2b correct?",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

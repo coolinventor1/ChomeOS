@@ -1252,19 +1252,12 @@ static void tegra_sor_edp_disable(struct drm_encoder *encoder)
 	u32 value;
 	int err;
 
-	mutex_lock(&sor->lock);
-
-	if (!sor->enabled)
-		goto unlock;
-
 	if (output->panel)
 		drm_panel_disable(output->panel);
 
 	err = tegra_sor_detach(sor);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to detach SOR: %d\n", err);
-		goto unlock;
-	}
 
 	tegra_sor_writel(sor, 0, SOR_STATE1);
 	tegra_sor_update(sor);
@@ -1282,35 +1275,24 @@ static void tegra_sor_edp_disable(struct drm_encoder *encoder)
 	}
 
 	err = tegra_sor_power_down(sor);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to power down SOR: %d\n", err);
-		goto unlock;
-	}
 
 	if (sor->dpaux) {
 		err = tegra_dpaux_disable(sor->dpaux);
-		if (err < 0) {
+		if (err < 0)
 			dev_err(sor->dev, "failed to disable DP: %d\n", err);
-			goto unlock;
-		}
 	}
 
 	err = tegra_io_rail_power_off(TEGRA_IO_RAIL_LVDS);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to power off I/O rail: %d\n", err);
-		goto unlock;
-	}
 
 	if (output->panel)
 		drm_panel_unprepare(output->panel);
 
 	reset_control_assert(sor->rst);
 	clk_disable_unprepare(sor->clk);
-
-	sor->enabled = false;
-
-unlock:
-	mutex_unlock(&sor->lock);
 }
 
 #if 0
@@ -1368,14 +1350,9 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 	int err = 0;
 	u32 value;
 
-	mutex_lock(&sor->lock);
-
-	if (sor->enabled)
-		goto unlock;
-
 	err = clk_prepare_enable(sor->clk);
 	if (err < 0)
-		goto unlock;
+		dev_err(sor->dev, "failed to enable clock: %d\n", err);
 
 	reset_control_deassert(sor->rst);
 
@@ -1394,7 +1371,7 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 		if (err < 0) {
 			dev_err(sor->dev, "failed to probe eDP link: %d\n",
 				err);
-			goto unlock;
+			return;
 		}
 	}
 
@@ -1476,10 +1453,8 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 
 	/* step 2 */
 	err = tegra_io_rail_power_on(TEGRA_IO_RAIL_LVDS);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to power on I/O rail: %d\n", err);
-		goto unlock;
-	}
 
 	usleep_range(5, 100);
 
@@ -1672,10 +1647,8 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 	}
 
 	err = tegra_sor_power_up(sor, 250);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to power up SOR: %d\n", err);
-		goto unlock;
-	}
 
 	/*
 	 * configure panel (24bpp, vsync-, hsync-, DP-A protocol, complete
@@ -1748,10 +1721,8 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 
 	/* PWM setup */
 	err = tegra_sor_setup_pwm(sor, 250);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to setup PWM: %d\n", err);
-		goto unlock;
-	}
 
 	tegra_sor_update(sor);
 
@@ -1762,24 +1733,15 @@ static void tegra_sor_edp_enable(struct drm_encoder *encoder)
 	tegra_dc_commit(dc);
 
 	err = tegra_sor_attach(sor);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to attach SOR: %d\n", err);
-		goto unlock;
-	}
 
 	err = tegra_sor_wakeup(sor);
-	if (err < 0) {
+	if (err < 0)
 		dev_err(sor->dev, "failed to enable DC: %d\n", err);
-		goto unlock;
-	}
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
-
-	sor->enabled = true;
-
-unlock:
-	mutex_unlock(&sor->lock);
 }
 
 static int

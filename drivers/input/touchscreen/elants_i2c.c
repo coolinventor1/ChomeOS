@@ -102,7 +102,7 @@
 #define ELAN_FW_PAGESIZE	132
 
 /* calibration timeout definition */
-#define ELAN_CALI_TIMEOUT_MSEC	10000
+#define ELAN_CALI_TIMEOUT_MSEC	15000
 
 #define ELAN_POWERON_DELAY_USEC	500
 #define ELAN_RESET_DELAY_MSEC	20
@@ -760,7 +760,7 @@ static int elants_i2c_fw_update(struct elants_data *ts)
 out_enable_irq:
 	ts->state = ELAN_STATE_NORMAL;
 	enable_irq(client->irq);
-	msleep(100);
+	msleep(500);
 
 	if (!error)
 		elants_i2c_calibrate(ts);

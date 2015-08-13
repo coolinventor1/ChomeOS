@@ -1329,7 +1329,7 @@ nouveau_gem_ioctl_set_error_notifier(struct drm_device *dev, void *data,
 	if (ret)
 		goto out;
 
-	/* userspace should keep this buf alive */
+	/* the gem reference keeps this alive */
 	chan->error_notifier.buffer = nvbo;
 	chan->error_notifier.offset = req->offset;
 
@@ -1340,7 +1340,6 @@ nouveau_gem_ioctl_set_error_notifier(struct drm_device *dev, void *data,
 	nouveau_bo_wr32(nvbo, req->offset / sizeof(u32) + 3, 0);
 
 out:
-	drm_gem_object_unreference_unlocked(gem);
 	return nouveau_abi16_put(abi16, ret);
 }
 

@@ -16,6 +16,75 @@
       "revId": "737ce2051985a2333e3eef00f663294d7aa0a4b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a8755c_840f66ea",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-13T19:56:41Z",
+      "side": 1,
+      "message": "The EMC request should be initialized to 0, i.e.\n\nclk_set_rate(nvdec-\u003eemc_clk, 0);",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "737ce2051985a2333e3eef00f663294d7aa0a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "043dc1ed_bffc1733",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-13T19:56:41Z",
+      "side": 1,
+      "message": "In previous patch sets, data was in kHz.  Has the userspace part changed such that Hz are used instead?",
+      "range": {
+        "startLine": 243,
+        "startChar": 10,
+        "endLine": 243,
+        "endChar": 45
+      },
+      "revId": "737ce2051985a2333e3eef00f663294d7aa0a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4434d7f_deb645c0",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-13T19:56:41Z",
+      "side": 1,
+      "message": "Same here, but kbps instead of khz.",
+      "range": {
+        "startLine": 245,
+        "startChar": 10,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "737ce2051985a2333e3eef00f663294d7aa0a4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

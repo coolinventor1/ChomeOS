@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44d5f9cd_d14a042c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-13T05:25:33Z",
+      "side": 1,
+      "message": "Should be free_domain actually. Mark also pointed this out but I just forgot. Sorry. Will fix.",
+      "parentUuid": "64367de0_a1b6e8be",
+      "revId": "519f4455963c98a9de29a1465016e284a8460cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42489af_16685de6",
         "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-13T05:18:50Z",
       "side": 1,
       "message": "here too?",
+      "revId": "519f4455963c98a9de29a1465016e284a8460cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_f1470823",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-13T05:25:33Z",
+      "side": 1,
+      "message": "Yes. Will fix.",
+      "parentUuid": "c42489af_16685de6",
       "revId": "519f4455963c98a9de29a1465016e284a8460cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

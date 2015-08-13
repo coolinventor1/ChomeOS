@@ -308,7 +308,7 @@
 		cpu {
 			trips {
 				balanced_cpu_trip0: balanced_cpu_trip {
-					temperature = <89000>;
+					temperature = <69000>;
 					hysteresis = <1000>;
 					type = "passive";
 				};
@@ -330,7 +330,7 @@
 		gpu {
 			trips {
 				balanced_gpu_trip0: balanced_gpu_trip {
-					temperature = <90000>;
+					temperature = <70000>;
 					hysteresis = <1000>;
 					type = "passive";
 				};

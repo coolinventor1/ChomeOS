@@ -688,12 +688,18 @@ static void tegra_dsi_set_timeout(struct tegra_dsi *dsi, unsigned long bclk,
 
 static void tegra_dsi_disable(struct tegra_dsi *dsi)
 {
+	int i;
 	u32 value;
 
 	if (dsi->slave) {
 		tegra_dsi_ganged_disable(dsi->slave);
 		tegra_dsi_ganged_disable(dsi);
 	}
+
+	tegra_dsi_writel(dsi, 0, DSI_CONTROL);
+	tegra_dsi_writel(dsi, 0, DSI_HOST_CONTROL);
+	for (i = 0; i < NUM_PKT_SEQ; i++)
+		tegra_dsi_writel(dsi, 0, DSI_PKT_SEQ_0_LO + i);
 
 	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
 	value &= ~DSI_POWER_CONTROL_ENABLE;

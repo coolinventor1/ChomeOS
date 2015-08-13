@@ -39,6 +39,30 @@
       "revId": "b400b78b1e0c67c3b0c3dea1d5fe45d6c02dee12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24dc85fc_f0bce022",
+        "filename": "drivers/soc/tegra/tegra210-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1117369
+      },
+      "writtenOn": "2015-08-13T07:34:10Z",
+      "side": 1,
+      "message": "I have sent another patch (CL:293155) to set rail minimum as regulator minimum. Please check. Thanks.",
+      "parentUuid": "a7207783_041d76f2",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "b400b78b1e0c67c3b0c3dea1d5fe45d6c02dee12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

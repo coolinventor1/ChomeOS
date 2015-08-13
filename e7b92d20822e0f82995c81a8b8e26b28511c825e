@@ -1,0 +1,837 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d2fde8_529cd449",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Fix that indentation. No tabs between fields, and align to (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_95c7a43b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "goto\u0027s are still considered harmful... They are ok to handle error cleanups, but not really this case: !handle is not an error AFAICS.\n\nJust set the default value of obj and mtk_gem to NULL, then put the code below in a if (handle) block.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_4f9c2d4a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Really? No even a smaller cursor would work?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_6fa1f17e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Remove it altogether.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_d63442e5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_8e445b20",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Broken indentation. Probably better using spaces in this case.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_d5bd1caf",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Those are uint32_t. Be consistent with the types in mtk_drm_crtc_cursor_set.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_b68f4801",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_566ef4a9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "No need to cast from void*.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_55f34c97",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "\"i\" is a more common name for simple loop counters like this...",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_12a64c98",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_adc4bd36",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_2b5679d9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "If you used i instead of idx, this would fit on one line ,-)",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_6b4001f0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "No need to cast void*",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_96dd6cda",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24dc85fc_5095ac95",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04df81f3_ef95e112",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "No cast",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_0e1ceb26",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Please put { } around this block (the main if does, so should this).",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24dc85fc_108f2488",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "This is only relevant if (crtc-\u003ebase.primary \u0026\u0026 crtc-\u003ebase.primary-\u003efb) is true, please move to if block above.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_ae0cb7f5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Same remark, move to if block above.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_b6dae8dd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Align with (",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_f25e28f5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "No cast",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_7140f8ef",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "No cast.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_926b1c92",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "if (ctx-\u003epipe \u003e\u003d 0 \u0026\u0026 ctx-\u003edrm_dev)\n    crtc_ddp_irq(ctx);\n\nThen get rid of the goto.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24dc85fc_b09f38af",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "These parentheses are not needed.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_1135ec90",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Does this really warrant a WARNING? Isn\u0027t the error below enough?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_76ee9081",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "This fits on one line.\n\nAlso, error checking is missing.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_0d7f115a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Use devm_kmalloc_array (you don\u0027t need to zero these arrays, unless you want to unprepare the clocks on error), and sizeof(ctx-\u003eddp_comp_clk)",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_758a08f9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_7640ceef",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_0b47fdf8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "else {",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_725c78f9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "The clocks do not get unprepared on error.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_5257f4d7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Do not split error strings, it breaks grep.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_f12b8831",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Error checking?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e480adc6_d6fc4434",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "so reg_addr \u003d 0 means invalid address?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d2fde8_d24a042c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "reg |\u003d comp_out_enable[curr_comp][next_comp].value, and remove variable value.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_ee74ff43",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Similar remark.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_1635da90",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Similar remark, drop mask and value.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_2bc519d6",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "The 2 cases are identical, apart from the first write, please merge them together.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_363a5680",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Please assign all these in the variable declaration, and make them const.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_cba9f514",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Just use return, if there is no cleanup to be done.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_4bb66579",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_f674de43",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Interesting. This looks like a dirty hack, is there a way to fix this in a more proper way?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_4b9f45e7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Drop reg and use swap \u003c\u003c 24 | fmt \u003c\u003c 12 directly.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_6ba48138",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Well, you could just write 0, right?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_b67e661e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Ah, I see where the hardcoded 64 comes from in mediatek_drm_crtc.c... Is that really necessary?",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ca9137_2b9e79e8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "U isn\u0027t really necessary...",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4c00918_4d6e79aa",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Fits on one line.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_358490e9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-13T09:09:46Z",
+      "side": 1,
+      "message": "Fits on one line.",
+      "revId": "e7b92d20822e0f82995c81a8b8e26b28511c825e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

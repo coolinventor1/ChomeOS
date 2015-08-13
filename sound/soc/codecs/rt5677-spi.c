@@ -346,11 +346,18 @@ static const struct acpi_device_id rt5677_spi_acpi_id[] = {
 MODULE_DEVICE_TABLE(acpi, rt5677_spi_acpi_id);
 #endif
 
+static const struct of_device_id rt5677_spi_of_match[] = {
+	{ .compatible = "realtek,rt5677-spi", },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, max98090_of_match);
+
 static struct spi_driver rt5677_spi_driver = {
 	.driver = {
 		.name = "rt5677spi",
 		.owner = THIS_MODULE,
 		.acpi_match_table = ACPI_PTR(rt5677_spi_acpi_id),
+		.of_match_table = of_match_ptr(rt5677_spi_of_match),
 	},
 	.probe = rt5677_spi_probe,
 	.remove = rt5677_spi_remove,

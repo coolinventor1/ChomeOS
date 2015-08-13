@@ -16,6 +16,24 @@
       "revId": "334559bdd3839b4cfc94a301c9c44f5045bd8ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_d50bdc2e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-13T02:14:40Z",
+      "side": 1,
+      "message": "I believe that this is a rarely used ioctl and AFAIK userspace stacks which use it do not emit flushes every pushbuffer, while correct operation should be preserved for them.\n\nThis shouldn\u0027t really affect the stack we use, should it?",
+      "parentUuid": "44141933_c8f6b751",
+      "revId": "334559bdd3839b4cfc94a301c9c44f5045bd8ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

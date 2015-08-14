@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c47ba9ab_f5185802",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-evb.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-14T07:42:49Z",
+      "side": 1,
+      "message": "Please fix your git settings to set the \u0027x\u0027 mode bit on source files.",
+      "revId": "ee23cbb9c810eb4f7d7778fcf2b824793a4f73b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

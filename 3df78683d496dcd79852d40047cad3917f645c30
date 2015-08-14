@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "24dc85fc_7626a8c2",
+        "filename": "drivers/gpu/host1x/job.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-14T08:39:46Z",
+      "side": 1,
+      "message": "It cares. Whenever there is an error or num_unpins is 0, the caller skips gather patching and firewalling.",
+      "parentUuid": "847531bb_1cd3b94a",
+      "revId": "3df78683d496dcd79852d40047cad3917f645c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44d5f9cd_3407be28",
         "filename": "drivers/gpu/host1x/job.c",
         "patchSetId": 4

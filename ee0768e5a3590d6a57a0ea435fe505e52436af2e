@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "04b861a5_c179c69f",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-14T22:33:17Z",
+      "side": 1,
+      "message": "Got it. I will change the function signature accordingly.\n \nSorry, didn\u0027t follow your statement earlier.",
+      "parentUuid": "645f5d28_04f6eacb",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6acc847d_d133aefa",
         "filename": "security/tlk_driver/ote_comms.c",
         "patchSetId": 2
@@ -823,6 +841,24 @@
       "writtenOn": "2015-08-12T17:33:12Z",
       "side": 1,
       "message": "interface_side?",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fb1585_355792d9",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-14T22:33:17Z",
+      "side": 1,
+      "message": "This will be used in OTE library corresponding to TA/service in TLK. \nThis value will be 1 when the operation is re-constructed at service side. This can be used to make sure that no extra params will be created at receiver TAs.",
+      "parentUuid": "645f5d28_64300622",
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

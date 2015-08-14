@@ -5,6 +5,8 @@
  * The OPP code in function cpu0_set_target() is reused from
  * drivers/cpufreq/omap-cpufreq.c
  *
+ * Much of this code is cloned from drivers/cpufreq/cpufreq-cpu0.c
+ *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
@@ -16,7 +18,6 @@
 #include <linux/cpu.h>
 #include <linux/cpu_cooling.h>
 #include <linux/cpufreq.h>
-#include <linux/cpuquiet.h>
 #include <linux/cpumask.h>
 #include <linux/err.h>
 #include <linux/module.h>
@@ -26,6 +27,10 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/thermal.h>
+#include <linux/cpuquiet.h>
+
+#define MAX_NON_BOOST_FREQ 1800000
+#define MAX_BOOST_CPUS NR_BOOST_CPUS
 
 static unsigned int transition_latency;
 static unsigned int voltage_tolerance; /* in percentage */
@@ -36,6 +41,175 @@ static struct regulator *cpu_reg;
 static struct cpufreq_frequency_table *freq_table;
 static struct thermal_cooling_device *cdev;
 
+static int current_boost_state;
+static int new_boost_state;
+
+static DEFINE_MUTEX(boost_lock);
+
+/**
+ * change_max_frequency - Raises/lowers maximum frequency of policy
+ *
+ * @policy Cpufreq policy whose max frequency will be raised/lowered
+ * @state Whether to raise or lower maximum frequency (true == raise,
+ * false == lower)
+ *
+ * Returns error on fail
+ */
+static int change_max_frequency(struct cpufreq_policy *policy, int state)
+{
+	unsigned int new_max_freq;
+	struct cpufreq_frequency_table *table =
+				cpufreq_frequency_get_table(policy->cpu);
+
+	new_max_freq = state ? cpufreq_frequency_table_max_freq(table) :
+							MAX_NON_BOOST_FREQ;
+	if (new_max_freq < 0)
+		return new_max_freq;
+
+	if (policy->max != new_max_freq)
+		cpufreq_verify_within_limits(policy, 0, new_max_freq);
+
+	return 0;
+}
+
+/**
+ * update_boost_state - Enable/disable boost based on number of online CPUs
+ *
+ * Should be holding the boost_lock
+ *
+ * Returns an error on fail
+ */
+static int update_boost_state(struct cpufreq_policy *policy)
+{
+	if (new_boost_state == current_boost_state)
+		return 0;
+	current_boost_state = new_boost_state;
+
+	return change_max_frequency(policy, current_boost_state);
+}
+
+/**
+ * cpufreq_boost_notifier - notifier callback for cpufreq policy change.
+ * @nb: struct notifier_block * with callback info.
+ * @event: value showing cpufreq event for which this function invoked.
+ * @data: cpufreq policy that is being updated
+ *
+ * Callback to highjack the notification on cpufreq policy transition.
+ * Every time there is a change in policy, we will intercept and
+ * update the cpufreq policy's max frequency if appropriate
+ *
+ * Return: 0 (success)
+ */
+static int cpufreq_boost_notifier(struct notifier_block *nb,
+				    unsigned long event, void *data)
+{
+	if (event != CPUFREQ_ADJUST)
+		return NOTIFY_OK;
+
+	mutex_lock(&boost_lock);
+	update_boost_state(data);
+	mutex_unlock(&boost_lock);
+
+	return NOTIFY_OK;
+}
+
+/**
+ * initiate_boost_state_change - Triggers boost update if appropriate
+ *
+ * This function assumes that no CPUs will be hotplugged while it is executing
+ */
+static void initiate_boost_state_change(void)
+{
+	mutex_lock(&boost_lock);
+
+	new_boost_state = (num_online_cpus() <= MAX_BOOST_CPUS);
+	if (new_boost_state == current_boost_state) {
+		mutex_unlock(&boost_lock);
+		return;
+	}
+
+	mutex_unlock(&boost_lock);
+
+	/* Actual boosting is triggered by cpufreq policy update.
+	 *
+	 * We only need to updated policy for CPU 0, because right now
+	 * all CPUs just reference CPU 0's policy
+	 */
+	cpufreq_update_policy(0);
+}
+
+/* Notifier for cpufreq policy change */
+static struct notifier_block boost_cpufreq_notifier_block = {
+	.notifier_call = cpufreq_boost_notifier,
+};
+
+/**
+ * cpu_hotplug_boost_notify - callback function for triggering freq boost
+ */
+static int cpu_hotplug_boost_notify(struct notifier_block *nb,
+					unsigned long action, void *hcpu)
+{
+	switch (action) {
+	case CPU_ONLINE:
+	case CPU_ONLINE_FROZEN:
+	case CPU_DEAD:
+	case CPU_DEAD_FROZEN:
+		initiate_boost_state_change();
+		break;
+	default:
+		break;
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block hotplug_boost_nb = {
+	.notifier_call = cpu_hotplug_boost_notify,
+};
+
+/**
+ * boost_freq_init - Initialize frequency boosting functionality
+ */
+static int boost_freq_init(void)
+{
+	int err;
+
+	pr_err("Boost freq init!\n");
+
+	new_boost_state = false;
+	current_boost_state = true;
+
+	err = cpufreq_register_notifier(&boost_cpufreq_notifier_block,
+					  CPUFREQ_POLICY_NOTIFIER);
+	if (err)
+		goto out;
+
+	err = register_cpu_notifier(&hotplug_boost_nb);
+	if (err)
+		goto unreg_cpufreq_notify;
+
+	get_online_cpus();
+	initiate_boost_state_change();
+	put_online_cpus();
+
+	return 0;
+
+unreg_cpufreq_notify:
+	cpufreq_unregister_notifier(&boost_cpufreq_notifier_block,
+						CPUFREQ_POLICY_NOTIFIER);
+out:
+	return err;
+}
+
+static int boost_freq_exit(void)
+{
+	unregister_cpu_notifier(&hotplug_boost_nb);
+	cpufreq_unregister_notifier(&boost_cpufreq_notifier_block,
+					    CPUFREQ_POLICY_NOTIFIER);
+
+	return 0;
+}
+
 static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 {
 	struct dev_pm_opp *opp;
@@ -43,19 +217,8 @@ static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 	unsigned int old_freq, new_freq;
 	long freq_Hz, freq_exact;
 	int ret;
-	bool boost = false;
 
-	/* boost safely */
-	if (cpufreq_boost_enabled() && (num_online_cpus() <= nr_boost_cpus)) {
-		freq_Hz = clk_round_rate(cpu_clk, policy->max * 1000);
-		boost = true;
-	} else {
-		if (freq_table[index].driver_data == CPUFREQ_BOOST_FREQ)
-			return -EINVAL;
-
-		freq_Hz = clk_round_rate(cpu_clk, freq_table[index].frequency * 1000);
-	}
-
+	freq_Hz = clk_round_rate(cpu_clk, freq_table[index].frequency * 1000);
 	if (freq_Hz <= 0)
 		freq_Hz = freq_table[index].frequency * 1000;
 
@@ -116,24 +279,6 @@ static int cpu0_cpufreq_init(struct cpufreq_policy *policy)
 	return cpufreq_generic_init(policy, freq_table, transition_latency);
 }
 
-static int cpu0_set_boost(int state)
-{
-	struct cpufreq_policy policy;
-
-	if (state) {
-		/* boost safely */
-		if (!(num_online_cpus() <= nr_boost_cpus))
-			return -EINVAL;
-
-		if (cpufreq_get_policy(&policy, 0))
-			if (policy.max < policy.cpuinfo.max_freq)
-				return -EINVAL;
-	}
-
-	/* overload cpufreq_boost_set_sw */
-	return cpufreq_boost_set_sw(state);
-}
-
 static struct cpufreq_driver cpu0_cpufreq_driver = {
 	.flags = CPUFREQ_STICKY | CPUFREQ_NEED_INITIAL_FREQ_CHECK,
 	.verify = cpufreq_generic_frequency_table_verify,
@@ -143,33 +288,6 @@ static struct cpufreq_driver cpu0_cpufreq_driver = {
 	.exit = cpufreq_generic_exit,
 	.name = "cpufreq-rockchip",
 	.attr = cpufreq_generic_attr,
-	.boost_supported = 1,
-	.set_boost = cpu0_set_boost,
-};
-
-static int boost_notify(struct notifier_block *nb, unsigned long action,
-                      void *hcpu)
-{
-        switch (action & ~CPU_TASKS_FROZEN) {
-        case CPU_UP_PREPARE:
-		/*
-		 * We should decrease freq(down to 1.8GHz) before cpu up
-		 * and the number of online increase, avoid to cpu current
-		 * increase suddenly.
-		 */
-		if (num_online_cpus() >= nr_boost_cpus) {
-			cpufreq_boost_trigger_state(0);
-		}
-                break;
-        default:
-                break;
-        }
-
-        return NOTIFY_OK;
-}
-
-static struct notifier_block boost_nb = {
-        .notifier_call          = boost_notify,
 };
 
 static int cpu0_cpufreq_probe(struct platform_device *pdev)
@@ -257,9 +375,6 @@ static int cpu0_cpufreq_probe(struct platform_device *pdev)
 		ret = regulator_set_voltage_time(cpu_reg, min_uV, max_uV);
 		if (ret > 0)
 			transition_latency += ret * 1000;
-
-		/* >1800MHz is boost freq */
-		freq_table[i-1].driver_data = CPUFREQ_BOOST_FREQ;
 	}
 
 	ret = cpufreq_register_driver(&cpu0_cpufreq_driver);
@@ -279,10 +394,9 @@ static int cpu0_cpufreq_probe(struct platform_device *pdev)
 			       PTR_ERR(cdev));
 	}
 
+	boost_freq_init();
+
 	of_node_put(np);
-
-	register_cpu_notifier(&boost_nb);
-
 	return 0;
 
 out_free_table:
@@ -300,8 +414,7 @@ out_put_node:
 
 static int cpu0_cpufreq_remove(struct platform_device *pdev)
 {
-	unregister_cpu_notifier(&boost_nb);
-
+	boost_freq_exit();
 	cpufreq_cooling_unregister(cdev);
 	cpufreq_unregister_driver(&cpu0_cpufreq_driver);
 	dev_pm_opp_free_cpufreq_table(cpu_dev, &freq_table);

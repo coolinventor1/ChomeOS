@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e480adc6_b9689b95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-14T15:31:46Z",
+      "side": 1,
+      "message": "Where is this temperature sensor?  Why do we want to enable this thermal sensor driver?  Who is going to read this temperature sensor?  Why?  What will the value be used for, and by what software?",
+      "revId": "f47927750c4614084c9f0960d0d3a92494b91e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_f1baa2b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-14T15:31:46Z",
+      "side": 1,
+      "message": "Please create a bug for this work on crosbug.com/p and answer the questions above (or if there is an existing bug open, include it here).",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "f47927750c4614084c9f0960d0d3a92494b91e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

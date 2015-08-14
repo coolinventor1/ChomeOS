@@ -16,6 +16,40 @@
       "revId": "3df78683d496dcd79852d40047cad3917f645c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_1cd3b94a",
+        "filename": "drivers/gpu/host1x/job.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-08-14T08:34:53Z",
+      "side": 1,
+      "message": "We return num_unpins, but the caller doesn\u0027t care about this. Should it care, or should we just return 0 or an error always?",
+      "revId": "3df78683d496dcd79852d40047cad3917f645c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_3407be28",
+        "filename": "drivers/gpu/host1x/job.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-08-14T08:34:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the goto site set the error to an appropriate one? It seems to me like a failure of host1x_bo_pin() is different than a failure of host1x_bo_get() for example?\n\nAlso, this method returns unsigned int...",
+      "revId": "3df78683d496dcd79852d40047cad3917f645c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e480adc6_59a627cb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-08-14T07:32:31Z",
+      "side": 1,
+      "message": "please help change this to \"mtk-hdmi-codec\", so that hdmi driver patch in CL:280311 can be removed.",
+      "range": {
+        "startLine": 364,
+        "startChar": 39,
+        "endLine": 364,
+        "endChar": 65
+      },
+      "revId": "17aa5f11341ccc63e364d4b1ca25465de1999535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -459,6 +459,13 @@ struct cpufreq_frequency_table {
 				    * order */
 };
 
+int cpufreq_frequency_table_order(struct cpufreq_frequency_table *table);
+inline int cpufreq_frequency_table_max_freq_index(
+				struct cpufreq_frequency_table *table,
+				int is_ascending);
+int cpufreq_frequency_table_max_freq(
+				struct cpufreq_frequency_table *table);
+
 int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
 				    struct cpufreq_frequency_table *table);
 

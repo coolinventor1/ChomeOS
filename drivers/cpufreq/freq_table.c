@@ -18,6 +18,125 @@
  *                     FREQUENCY TABLE HELPERS                       *
  *********************************************************************/
 
+static int max_freq_index_descending(struct cpufreq_frequency_table *table)
+{
+	int i;
+
+	BUG_ON(!table);
+
+	for (i = 0; table[i].frequency != CPUFREQ_TABLE_END; i++) {
+		/* In a descending table, first valid freq is the largest */
+		if (table[i].frequency != CPUFREQ_ENTRY_INVALID)
+			return i;
+	}
+
+	/* No valid entries */
+	return -EINVAL;
+}
+
+static int max_freq_index_ascending(struct cpufreq_frequency_table *table)
+{
+	int i;
+	int last_valid_index;
+
+	BUG_ON(!table);
+
+	last_valid_index = -1;
+	for (i = 0; table[i].frequency != CPUFREQ_TABLE_END; i++) {
+		if (table[i].frequency == CPUFREQ_ENTRY_INVALID)
+			continue;
+
+		last_valid_index = i;
+	}
+
+	if (last_valid_index != -1)
+		return last_valid_index;
+
+	/* No valid entries */
+	return -EINVAL;
+}
+
+/**
+ * cpufreq_frequency_table_max_freq_index - gets the max freq in cpufreq table
+ * @table: a valid cpufreq frequency table
+ * @is_ascending: whether or not the table is in ascending order
+ */
+inline int cpufreq_frequency_table_max_freq_index(
+			struct cpufreq_frequency_table *table, int is_ascending)
+{
+	BUG_ON(!table);
+
+	if (is_ascending)
+		return max_freq_index_ascending(table);
+	else
+		return max_freq_index_descending(table);
+}
+
+/**
+ * cpufreq_frequency_table_order - gets the order of the frequency table
+ * @table: a valid cpufreq frequency table
+ *
+ * Returns 1 if table is in ascending order, 0 for descending or no order,
+ * or a negative error code if there are no valid entries
+ */
+int cpufreq_frequency_table_order(struct cpufreq_frequency_table *table)
+{
+	int i;
+	unsigned int prev_freq;
+
+	BUG_ON(!table);
+
+	/* Get order of the frequency table */
+	prev_freq = CPUFREQ_ENTRY_INVALID;
+	for (i = 0; table[i].frequency != CPUFREQ_TABLE_END; i++) {
+		/* Ignore invalid or repeated entries */
+		if (table[i].frequency == CPUFREQ_ENTRY_INVALID)
+			continue;
+		if (prev_freq == table[i].frequency)
+			continue;
+
+		/**
+		 * If we find a difference in frequency entries, then we know
+		 * the order
+		 */
+		if (prev_freq != CPUFREQ_ENTRY_INVALID)
+			return !!(prev_freq < table[i].frequency);
+
+		prev_freq = table[i].frequency;
+	}
+
+	/* Case where all frequencies are same value. Default to 0 */
+	if (prev_freq != CPUFREQ_ENTRY_INVALID)
+		return 0;
+
+	/* No valid entries */
+	return -EINVAL;
+}
+
+/**
+ * cpufreq_frequency_table_max_freq - figure out the max possible frequency of a cpu
+ * @cpu: number of cpu to get the max possible frequency of
+ *
+ * Returns error on failure
+ */
+int cpufreq_frequency_table_max_freq(struct cpufreq_frequency_table *table)
+{
+	int order, max_freq_index;
+	if (!table)
+		return -EINVAL;
+
+	/* Get order of the frequency table */
+	order = cpufreq_frequency_table_order(table);
+	if (order == -EINVAL)
+		return -EINVAL;
+
+	max_freq_index = cpufreq_frequency_table_max_freq_index(table, order);
+	if (max_freq_index == -EINVAL)
+		return -EINVAL;
+
+	return table[max_freq_index].frequency;
+}
+
 int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy,
 				    struct cpufreq_frequency_table *table)
 {

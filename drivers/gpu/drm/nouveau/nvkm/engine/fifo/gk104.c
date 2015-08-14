@@ -643,7 +643,7 @@ static bool
 gk104_fifo_update_timeout(struct gk104_fifo_priv *priv,
 		struct gk104_fifo_chan *chan, u32 dt)
 {
-	u32 gpfifo_get = nv_rd32(priv, 34);
+	u32 gpfifo_get = nv_rd32(priv, 0x88);
 	if (gpfifo_get == chan->timeout.gpfifo_get) {
 		chan->timeout.sum_ms += dt;
 	} else {

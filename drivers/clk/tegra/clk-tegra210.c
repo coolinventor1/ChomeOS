@@ -408,7 +408,7 @@ void tegra210_xusb_pll_hw_control_enable(void)
 	val &= ~(XUSBIO_PLL_CFG0_CLK_ENABLE_SWCTL |
 		 XUSBIO_PLL_CFG0_PADPLL_RESET_SWCTL);
 	val |= XUSBIO_PLL_CFG0_PADPLL_USE_LOCKDET |
-	       XUSBIO_PLL_CFG0_PADPLL_SLEEP_IDDQ;
+		   XUSBIO_PLL_CFG0_PADPLL_SLEEP_IDDQ;
 	writel_relaxed(val, clk_base + XUSBIO_PLL_CFG0);
 }
 EXPORT_SYMBOL_GPL(tegra210_xusb_pll_hw_control_enable);
@@ -430,7 +430,7 @@ void tegra210_sata_pll_hw_control_enable(void)
 	val = readl_relaxed(clk_base + SATA_PLL_CFG0);
 	val &= ~SATA_PLL_CFG0_PADPLL_RESET_SWCTL;
 	val |= SATA_PLL_CFG0_PADPLL_USE_LOCKDET |
-	       SATA_PLL_CFG0_PADPLL_SLEEP_IDDQ;
+		   SATA_PLL_CFG0_PADPLL_SLEEP_IDDQ;
 	writel_relaxed(val, clk_base + SATA_PLL_CFG0);
 }
 EXPORT_SYMBOL_GPL(tegra210_sata_pll_hw_control_enable);
@@ -646,8 +646,8 @@ static void plldss_defaults(struct tegra_clk_pll *plldss,
 		/* ignore lock enable */
 		default_val = misc0_val;
 		_pll_misc_chk_default(clk_base, plldss->params, 0, default_val,
-				     PLLDSS_MISC0_WRITE_MASK &
-				     (~PLLDSS_MISC0_LOCK_ENABLE));
+					 PLLDSS_MISC0_WRITE_MASK &
+					 (~PLLDSS_MISC0_LOCK_ENABLE));
 
 		/*
 		 * If SSC is used, check all settings, otherwise just confirm
@@ -1081,7 +1081,7 @@ void tegra210_pllu_set_defaults(struct tegra_clk_pll *pllu)
 #define divm_mask(p) mask(p->params->div_nmp->divm_width)
 #define divn_mask(p) mask(p->params->div_nmp->divn_width)
 #define divp_mask(p) (p->params->flags & TEGRA_PLLU ? PLLU_POST_DIVP_MASK :\
-		      mask(p->params->div_nmp->divp_width))
+			  mask(p->params->div_nmp->divp_width))
 
 #define divm_shift(p) ((p)->params->div_nmp->divm_shift)
 #define divn_shift(p) ((p)->params->div_nmp->divn_shift)
@@ -1129,7 +1129,7 @@ static int tegra210_pllx_dyn_ramp(struct tegra_clk_pll *pllx,
 	udelay(1);
 
 	tegra210_wait_for_mask(pllx, pllx->params->ext_misc_reg[2],
-			       PLLX_MISC2_DYNRAMP_DONE);
+				   PLLX_MISC2_DYNRAMP_DONE);
 
 	base = readl_relaxed(clk_base + pllx->params->base_reg) &
 		(~divn_mask_shifted(pllx));
@@ -1174,8 +1174,8 @@ static int _p_div_to_hw(struct clk_hw *hw, u8 p_div)
  * - calculate SDM_DIN fractional part
  */
 static int tegra210_pll_fixed_mdiv_cfg(struct clk_hw *hw,
-			       struct tegra_clk_pll_freq_table *cfg,
-			       unsigned long rate, unsigned long input_rate)
+				   struct tegra_clk_pll_freq_table *cfg,
+				   unsigned long rate, unsigned long input_rate)
 {
 	struct tegra_clk_pll *pll = to_clk_pll(hw);
 	struct tegra_clk_pll_params *params = pll->params;
@@ -2477,7 +2477,7 @@ static __init void tegra210_emc_clk_init(void __iomem *clk_base)
 }
 
 static __init void tegra210_periph_clk_init(void __iomem *clk_base,
-					    void __iomem *pmc_base)
+						void __iomem *pmc_base)
 {
 	struct clk *clk;
 
@@ -2493,14 +2493,14 @@ static __init void tegra210_periph_clk_init(void __iomem *clk_base,
 
 	/* dsia */
 	clk = tegra_clk_register_periph_gate("dsia", "pll_d_dsi_out", 0,
-					     clk_base, 0, 48,
-					     periph_clk_enb_refcnt);
+						 clk_base, 0, 48,
+						 periph_clk_enb_refcnt);
 	clks[TEGRA210_CLK_DSIA] = clk;
 
 	/* dsib */
 	clk = tegra_clk_register_periph_gate("dsib", "pll_d_dsi_out", 0,
-					     clk_base, 0, 82,
-					     periph_clk_enb_refcnt);
+						 clk_base, 0, 82,
+						 periph_clk_enb_refcnt);
 	clks[TEGRA210_CLK_DSIB] = clk;
 
 	/* cml0 */
@@ -2519,7 +2519,7 @@ static __init void tegra210_periph_clk_init(void __iomem *clk_base,
 }
 
 static void __init tegra210_pll_init(void __iomem *clk_base,
-				     void __iomem *pmc)
+					 void __iomem *pmc)
 {
 	struct clk *clk;
 
@@ -2548,25 +2548,25 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 
 	/* PLLC2 */
 	clk = tegra_clk_register_pllc_tegra210("pll_c2", "pll_ref", clk_base,
-			     pmc, 0, &pll_c2_params, NULL);
+				 pmc, 0, &pll_c2_params, NULL);
 	clk_register_clkdev(clk, "pll_c2", NULL);
 	clks[TEGRA210_CLK_PLL_C2] = clk;
 
 	/* PLLC3 */
 	clk = tegra_clk_register_pllc_tegra210("pll_c3", "pll_ref", clk_base,
-			     pmc, 0, &pll_c3_params, NULL);
+				 pmc, 0, &pll_c3_params, NULL);
 	clk_register_clkdev(clk, "pll_c3", NULL);
 	clks[TEGRA210_CLK_PLL_C3] = clk;
 
 	/* PLLM */
 	clk = tegra_clk_register_pllm("pll_m", "osc", clk_base, pmc,
-			     CLK_SET_RATE_GATE, &pll_m_params, NULL);
+				 CLK_SET_RATE_GATE, &pll_m_params, NULL);
 	clk_register_clkdev(clk, "pll_m", NULL);
 	clks[TEGRA210_CLK_PLL_M] = clk;
 
 	/* PLLMB */
 	clk = tegra_clk_register_pllmb("pll_mb", "osc", clk_base, pmc,
-			     CLK_SET_RATE_GATE, &pll_mb_params, NULL);
+				 CLK_SET_RATE_GATE, &pll_mb_params, NULL);
 	clk_register_clkdev(clk, "pll_mb", NULL);
 	clks[TEGRA210_CLK_PLL_MB] = clk;
 
@@ -2581,8 +2581,8 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 
 	/* PLLU_VCO */
 	clk = tegra_clk_register_pllu_tegra210("pll_u_vco", "pll_ref",
-					       clk_base, 0, &pll_u_vco_params,
-					       &pll_u_lock);
+						   clk_base, 0, &pll_u_vco_params,
+						   &pll_u_lock);
 	clk_register_clkdev(clk, "pll_u_vco", NULL);
 	clks[TEGRA210_CLK_PLL_U] = clk;
 
@@ -2638,7 +2638,7 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 
 	/* PLLD */
 	clk = tegra_clk_register_pll("pll_d", "pll_ref", clk_base, pmc, 0,
-			    &pll_d_params, &pll_d_lock);
+				&pll_d_params, &pll_d_lock);
 	clk_register_clkdev(clk, "pll_d", NULL);
 	clks[TEGRA210_CLK_PLL_D] = clk;
 
@@ -2650,7 +2650,7 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 
 	/* PLLRE */
 	clk = tegra_clk_register_pllre("pll_re_vco", "pll_ref", clk_base, pmc,
-			     0, &pll_re_vco_params, &pll_re_lock, pll_ref_freq);
+				 0, &pll_re_vco_params, &pll_re_lock, pll_ref_freq);
 	clk_register_clkdev(clk, "pll_re_vco", NULL);
 	clks[TEGRA210_CLK_PLL_RE_VCO] = clk;
 
@@ -2662,13 +2662,13 @@ static void __init tegra210_pll_init(void __iomem *clk_base,
 
 	/* PLLE */
 	clk = tegra_clk_register_plle_tegra210("pll_e", "pll_ref",
-				      clk_base, 0, &pll_e_params, NULL);
+					  clk_base, 0, &pll_e_params, NULL);
 	clk_register_clkdev(clk, "pll_e", NULL);
 	clks[TEGRA210_CLK_PLL_E] = clk;
 
 	/* PLLC4 */
 	clk = tegra_clk_register_pllre("pll_c4_vco", "pll_ref", clk_base, pmc,
-			     0, &pll_c4_vco_params, NULL, pll_ref_freq);
+				 0, &pll_c4_vco_params, NULL, pll_ref_freq);
 	clk_register_clkdev(clk, "pll_c4_vco", NULL);
 	clks[TEGRA210_CLK_PLL_C4] = clk;
 
@@ -2912,6 +2912,9 @@ static struct tegra_clk_init_table common_init_table[] __initdata = {
 	{TEGRA210_CLK_CSUS, TEGRA210_CLK_CLK_MAX, 0, 1},
 	{TEGRA210_CLK_CAMERA_SCLK, TEGRA210_CLK_CLK_MAX, 0, 1},
 	{TEGRA210_CLK_CSI, TEGRA210_CLK_CLK_MAX, 0, 1},
+    {TEGRA210_CLK_KFUSE, TEGRA210_CLK_CLK_MAX, 192000000, 1},
+    {TEGRA210_CLK_FUSE, TEGRA210_CLK_CLK_MAX, 192000000, 1},
+    {TEGRA210_CLK_FUSE_BURN, TEGRA210_CLK_CLK_MAX, 192000000, 1},
 	/* This MUST be the last entry. */
 	{TEGRA210_CLK_CLK_MAX, TEGRA210_CLK_CLK_MAX, 0, 0},
 };
@@ -3088,7 +3091,7 @@ static int tegra210_clk_suspend(void)
 
 	if (!dfll_pdev) {
 		node = of_find_compatible_node(NULL, NULL,
-					       "nvidia,tegra210-dfll");
+						   "nvidia,tegra210-dfll");
 		if (node)
 			dfll_pdev = of_find_device_by_node(node);
 		of_node_put(node);
@@ -3374,7 +3377,7 @@ static void __init tegra210_clock_init(struct device_node *np)
 	}
 
 	clks = tegra_clk_init(clk_base, TEGRA210_CLK_CLK_MAX,
-			      TEGRA210_CAR_BANK_COUNT);
+				  TEGRA210_CAR_BANK_COUNT);
 	if (!clks)
 		return;
 
@@ -3382,8 +3385,8 @@ static void __init tegra210_clock_init(struct device_node *np)
 	clk_m_div = (value & CLK_M_DIVISOR_MASK) + 1;
 
 	if (tegra_osc_clk_init(clk_base, tegra210_clks, tegra210_input_freq,
-			       ARRAY_SIZE(tegra210_input_freq), clk_m_div,
-			       &osc_freq, &pll_ref_freq) < 0)
+				   ARRAY_SIZE(tegra210_input_freq), clk_m_div,
+				   &osc_freq, &pll_ref_freq) < 0)
 		return;
 
 	tegra_fixed_clk_init(tegra210_clks);
@@ -3391,8 +3394,8 @@ static void __init tegra210_clock_init(struct device_node *np)
 	tegra210_periph_clk_init(clk_base, pmc_base);
 	tegra210_emc_clk_init(clk_base);
 	tegra_audio_clk_init(clk_base, pmc_base, tegra210_clks,
-			     tegra210_audio_plls,
-			     ARRAY_SIZE(tegra210_audio_plls));
+				 tegra210_audio_plls,
+				 ARRAY_SIZE(tegra210_audio_plls));
 	tegra_pmc_clk_init(pmc_base, tegra210_clks);
 
 	/* For Tegra210, PLLD is the only source for DSIA & DSIB */

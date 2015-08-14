@@ -180,6 +180,7 @@ static int nvjpg_open_channel(struct tegra_drm_client *client,
 	if (err < 0)
 		return err;
 
+	printk("VVP : calling nvjpg falcon boot\n");
 	err = falcon_boot(&nvjpg->falcon, nvjpg->config->ucode_name);
 	if (err)
 		goto done;

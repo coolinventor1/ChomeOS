@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c50d25_11d3ae4a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "Neat, and now you can merge the 2 ifs together.",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_b5250060",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "there is a tab between \u003d and devm, replace by space",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847531bb_99927b28",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "indent at least one more",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_94e6aa22",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "Drop this: keep the original error.",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c50d25_31d82a62",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "remove tab between \u003d and devm",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c47ba9ab_5564ac98",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "Drop this",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44d5f9cd_b4e3ae11",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "Drop",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64303d13_82d3ba48",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-14T03:46:00Z",
+      "side": 1,
+      "message": "unprepare?",
+      "revId": "33c48a3defff9cf8ee53ca9d67725592653e661a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

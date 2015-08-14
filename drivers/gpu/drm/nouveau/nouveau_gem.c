@@ -1140,8 +1140,11 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
 	spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
 
-	if (run_queue)
+	if (run_queue) {
+		if (input_fence)
+			sync_fence_wait(input_fence, -1);
 		ret = nouveau_gem_pushbuf_queue_process(chan);
+	}
 
 	return ret;
 

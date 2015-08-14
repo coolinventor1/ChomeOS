@@ -65,6 +65,9 @@ static int psy_ocv_from_chip(unsigned int capacity)
 static int psy_capacity(void)
 {
 	int val;
+
+	return 100;
+
 	if (psy_get_property(POWER_SUPPLY_PROP_CAPACITY, &val))
 		return 0;
 	return val;
@@ -74,6 +77,8 @@ static int psy_capacity(void)
 static int psy_temp(void)
 {
 	int val;
+
+	return 350;
 
 	if (psy_get_property(POWER_SUPPLY_PROP_TEMP, &val))
 		return 250;

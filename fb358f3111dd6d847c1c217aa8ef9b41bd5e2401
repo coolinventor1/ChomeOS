@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b899d4_79bf27f8",
+        "filename": "drivers/gpu/host1x/job.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-08-14T23:27:27Z",
+      "side": 1,
+      "message": "Another thought, would returning 0 or error from pin_job only and doing the below here instead be perhaps cleaner?\n\nif (err || job-\u003enum_unpins \u003d\u003d 0)\n  goto out;",
+      "revId": "fb358f3111dd6d847c1c217aa8ef9b41bd5e2401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

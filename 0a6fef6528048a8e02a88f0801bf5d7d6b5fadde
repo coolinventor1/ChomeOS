@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dac934_3dde6f52",
+        "filename": "drivers/gpu/drm/tegra/gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-08-15T00:50:53Z",
+      "side": 1,
+      "message": "Since this can apparently never fail, do we need the return value at all, instead of just returning the address and not checking it?\nOr can this fail?",
+      "revId": "0a6fef6528048a8e02a88f0801bf5d7d6b5fadde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -41,9 +41,9 @@ static DEFINE_IDA(hwzram_ida);
 static LIST_HEAD(hwzram_list);
 static DEFINE_SPINLOCK(hwzram_list_lock);
 
-static bool hwzram_force_non_coherent = false;
+static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
-static bool hwzram_force_timer = false;
+static bool hwzram_force_timer = true;
 
 /*
  * TODO:

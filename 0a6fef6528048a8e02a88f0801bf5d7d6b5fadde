@@ -16,6 +16,24 @@
       "revId": "0a6fef6528048a8e02a88f0801bf5d7d6b5fadde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_72bf58f8",
+        "filename": "drivers/gpu/drm/tegra/gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T03:30:36Z",
+      "side": 1,
+      "message": "I believe this is only a temporary simple implementation. When you look at DRM drivers with more complex memory management, they do things like allocation on first pin and so on.\n\nSince the original API included a failure case (in an obviously incorrect way, by checking for addr \u003d\u003d 0), I believe the new one should keep that possibility.",
+      "parentUuid": "c4dac934_3dde6f52",
+      "revId": "0a6fef6528048a8e02a88f0801bf5d7d6b5fadde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

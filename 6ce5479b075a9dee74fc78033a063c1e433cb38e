@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4dfcd21_3e302921",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "nit: I believe this is not the right documentation format for the kernel. I know that nouveau doesn\u0027t shine in this aspect (well, the complete lack of documentation actually makes it shine negatively), but if already adding some, kerneldoc should be used.",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_abc06974",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need some locking?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_51d33449",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need some locking?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_12d9ac69",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "unlikely()/likely() are not really recommended for anything else than tight low level loops, e.g. inside of interrupt handlers.",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_1e2b6db9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Could you instead make a proper error path at the end of the function and jump to it? Same for the error check above.",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d9413e_9fecd305",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "This function seems to be only slightly modified version of the one above. Could they be unified and behave appropriately depending on certain conditions?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_2ede4752",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Where is the mutex acquired?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d9413e_7fd8ef62",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Is this code synchronized properly? How does it prevent from nouveau_gem_object_unmap() being called after this wait_event_interruptible() returns?\n\nAlso, if this is interruptible, shouldn\u0027t you check the return value for interruption and return if it happens?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_31deb052",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-15T17:22:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be somehow locked?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

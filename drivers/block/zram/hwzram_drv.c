@@ -924,14 +924,22 @@ out:
 
 static void destroy_device(struct hwzram *hwzram)
 {
-	sysfs_remove_group(&disk_to_dev(hwzram->disk)->kobj,
-			&hwzram_disk_attr_group);
 
-	del_gendisk(hwzram->disk);
-	put_disk(hwzram->disk);
+	if (!hwzram)
+		return;
 
-	blk_cleanup_queue(hwzram->queue);
-	hwzram_impl_destroy(hwzram->hwz);
+	if (hwzram->disk) {
+		sysfs_remove_group(&disk_to_dev(hwzram->disk)->kobj,
+				   &hwzram_disk_attr_group);
+
+		del_gendisk(hwzram->disk);
+		put_disk(hwzram->disk);
+	}
+	if (hwzram->queue)
+		blk_cleanup_queue(hwzram->queue);
+
+	if (hwzram->hwz)
+		hwzram_return_impl(hwzram->hwz);
 }
 
 
@@ -1010,13 +1018,14 @@ static void __exit hwzram_exit(void)
 
 	for (i = 0; i < num_devices; i++) {
 		hwzram = &hwzram_devices[i];
-
-		destroy_device(hwzram);
 		/*
 		 * Shouldn't access hwzram->disk after destroy_device
 		 * because destroy_device already released hwzram->disk.
 		 */
 		hwzram_reset_device(hwzram, false);
+		destroy_device(hwzram);
+
+
 	}
 
 	unregister_blkdev(hwzram_major, "hwzram");

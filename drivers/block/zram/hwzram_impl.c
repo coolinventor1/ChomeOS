@@ -245,6 +245,60 @@ static void hwzram_impl_dump_regs(struct hwzram_impl *hwz)
 
 }
 
+static void convert_desc1(struct compr_desc_0 *dest,
+			  struct compr_desc_1 *src,
+			  dma_addr_t src_copy)
+{
+	int i;
+
+	dest->hash = src->u1.hash;
+	dest->compr_len = src->u2.status.compressed_size;
+	dest->buf_sel = src->u2.status.buf_sel;
+	/*
+	 * for type 1 descriptors the source gets clobbered
+	 * so we have to use a copy from the completion struct
+	 */
+	dest->u1.src_addr = src_copy;
+	dest->u1.s1.status = src->u2.status.status;
+	dest->u1.s1.intr_request = src->u2.status.interrupt_request;
+
+
+	for (i = 0 ; i < ZRAM_NUM_OF_FREE_BLOCKS; i++)
+		dest->dst_addr[i] = src->dst_addr[i] << 5;
+}
+
+static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
+{
+	int i, j;
+	void *p;
+	struct compr_desc_0 *desc;
+	struct compr_desc_0 tmp;
+	struct compr_desc_1 *desc1 = NULL;
+
+	for (i = 0 ; i < hwz->fifo_size; i++) {
+		p = hwz->fifo + (i * hwz->descriptor_size);
+		if (hwz->descriptor_type) {
+			/* convert back to desc0 so addresses aren't shifted */
+			convert_desc1(&tmp, p, 0);
+			desc = &tmp;
+			desc1 = p;
+		} else {
+			desc = p;
+		}
+		hwzram_impl_free_buffers(hwz,
+					 (phys_addr_t *)desc->dst_addr,
+					 ZRAM_NUM_OF_FREE_BLOCKS);
+
+		/* clean up descriptor memory just for paranoia */
+		if (hwz->descriptor_type)
+			memset(desc1->dst_addr, 0, sizeof(*(desc->dst_addr)) *
+			       ZRAM_NUM_OF_FREE_BLOCKS);
+		else
+			memset(desc->dst_addr, 0, sizeof(*(desc->dst_addr)) *
+			       ZRAM_NUM_OF_FREE_BLOCKS);
+	}
+}
+
 static void update_complete_index(struct hwzram_impl *hwz);
 
 static void hwzram_impl_rearm_timer(struct hwzram_impl *hwz)
@@ -265,13 +319,13 @@ static void hwzram_impl_rearm_timer(struct hwzram_impl *hwz)
 
 static void abort_incomplete_descriptors(struct hwzram_impl *hwz)
 {
-	uint16_t new_complete_index = hwzram_read_register(hwz,
-							   ZRAM_CDESC_CTRL) &
-		ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK;
+	uint16_t new_complete_index, masked_write_index;
 	int i;
 
-	uint16_t masked_write_index = hwz->write_index & hwz->fifo_index_mask;
-	new_complete_index &= hwz->fifo_index_mask;
+	masked_write_index = hwz->write_index & hwz->fifo_index_mask;
+	new_complete_index = (hwzram_read_register(hwz, ZRAM_CDESC_CTRL) &
+			      ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK) &
+		hwz->fifo_index_mask;
 
 	for (i = new_complete_index; i != masked_write_index;
 	     i = (i + 1) & hwz->fifo_index_mask) {
@@ -690,6 +744,9 @@ void hwzram_impl_destroy(struct hwzram_impl *hwz)
 	if (hwz->need_timer && timer_pending(&hwz->timer))
 		del_timer_sync(&hwz->timer);
 
+	if (hwz->fifo)
+		hwzram_impl_fifo_cleanup(hwz);
+
 	hwzram_allocator_destroy(&hwz->allocator);
 	if (hwz->irq)
 		devm_free_irq(hwz->dev, hwz->irq, hwz);
@@ -837,28 +894,6 @@ static int setup_desc_0(struct hwzram_impl *hwz, dma_addr_t src,
 		return -ENOMEM;
 
 	return 0;
-}
-
-static void convert_desc1(struct compr_desc_0 *dest,
-			  struct compr_desc_1 *src,
-			  dma_addr_t src_copy)
-{
-	int i;
-
-	dest->hash = src->u1.hash;
-	dest->compr_len = src->u2.status.compressed_size;
-	dest->buf_sel = src->u2.status.buf_sel;
-	/*
-	 * for type 1 descriptors the source gets clobbered
-	 * so we have to use a copy from the completion struct
-	 */
-	dest->u1.src_addr = src_copy;
-	dest->u1.s1.status = src->u2.status.status;
-	dest->u1.s1.intr_request = src->u2.status.interrupt_request;
-
-
-	for (i = 0 ; i < ZRAM_NUM_OF_FREE_BLOCKS; i++)
-		dest->dst_addr[i] = src->dst_addr[i] << 5;
 }
 
 static int process_completed_descriptor(struct hwzram_impl *hwz,

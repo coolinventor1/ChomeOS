@@ -11,6 +11,7 @@
 #include <linux/debugfs.h>
 #include <linux/iommu.h>
 #include <linux/reset.h>
+#include <linux/clk-provider.h>
 
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/tegra-dvfs.h>
@@ -127,8 +128,15 @@ static u32 tegra_dc_readl_active(struct tegra_dc *dc, unsigned long offset)
  */
 void tegra_dc_commit(struct tegra_dc *dc)
 {
+	struct drm_display_mode *mode = &dc->base.state->adjusted_mode;
+
 	tegra_dc_writel(dc, GENERAL_ACT_REQ << 8, DC_CMD_STATE_CONTROL);
-	tegra_dc_writel(dc, GENERAL_ACT_REQ, DC_CMD_STATE_CONTROL);
+	if (mode->flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		tegra_dc_writel(dc, GENERAL_ACT_REQ | NC_HOST_TRIG,
+				DC_CMD_STATE_CONTROL);
+	else
+		tegra_dc_writel(dc, GENERAL_ACT_REQ, DC_CMD_STATE_CONTROL);
+
 }
 
 static int tegra_dc_format(u32 fourcc, u32 *format, u32 *swap)
@@ -321,6 +329,26 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	unsigned h_offset, v_offset, h_size, v_size, h_dda, v_dda, bpp;
 	unsigned long value, flags;
 	bool yuv, planar;
+	struct drm_display_mode *mode = &dc->base.state->adjusted_mode;
+
+	if (mode->flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		struct drm_device *drm = dc->base.dev;
+		struct drm_connector *connector;
+
+		if (delayed_work_pending(&dc->one_shot_work))
+			/* Cancel pending idle request */
+			cancel_delayed_work_sync(&dc->one_shot_work);
+
+		if (dc->one_shot_idle) {
+			list_for_each_entry(connector,
+				&drm->mode_config.connector_list, head) {
+				if (connector->funcs->dpms)
+					connector->funcs->dpms(connector,
+						DRM_MODE_DPMS_STANDBY);
+			}
+			dc->one_shot_idle = false;
+		}
+	}
 
 	/*
 	 * For YUV planar modes, the number of bytes per pixel takes into
@@ -540,6 +568,13 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	}
 
 	spin_unlock_irqrestore(&dc->lock, flags);
+
+	if (mode->flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		tegra_dc_commit(dc);
+		schedule_delayed_work(&dc->one_shot_work,
+			msecs_to_jiffies(dc->one_shot_delay_ms));
+	}
+
 }
 
 static void tegra_plane_destroy(struct drm_plane *plane)
@@ -1261,6 +1296,39 @@ static int tegra_dc_wait_idle(struct tegra_dc *dc, unsigned long timeout)
 	return wait_for(tegra_dc_idle(dc), timeout);
 }
 
+static void tegra_dc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	int err;
+	unsigned long value;
+
+	if (mode == DRM_MODE_DPMS_SUSPEND) {
+		tegra_dc_stop(dc);
+		clk_disable_unprepare(dc->clk);
+
+		/*
+		 * TODO: Powergate dc. This requires we re-init all stuffs
+		 * next time we want to trigger the one-shot.
+		 */
+	}
+
+	if (mode == DRM_MODE_DPMS_STANDBY) {
+		/*
+		 * TODO: Unpowergate dc if dc is powergated during DPMS SUSPEND
+		 */
+		err = clk_prepare_enable(dc->clk);
+		if (err < 0) {
+			dev_err(dc->dev, "failed to enable clock: %d\n", err);
+			return;
+		}
+
+		value = tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+		value &= ~DISP_CTRL_MODE_MASK;
+		value |= DISP_CTRL_MODE_NC_DISPLAY;
+		tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+	}
+}
+
 static void tegra_crtc_disable(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
@@ -1616,6 +1684,7 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 }
 
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
+	.dpms = tegra_dc_dpms,
 	.disable = tegra_crtc_disable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set_nofb = tegra_crtc_mode_set_nofb,
@@ -1664,6 +1733,14 @@ static int tegra_dc_show_regs(struct seq_file *s, void *data)
 {
 	struct drm_info_node *node = s->private;
 	struct tegra_dc *dc = node->info_ent->data;
+	struct drm_display_mode *mode = &dc->base.state->adjusted_mode;
+
+	if (mode->flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		if (!__clk_is_enabled(dc->clk)) {
+			dev_warn(dc->dev, "dc is at SUSPEND mode, clock is off\n");
+			return 0;
+		}
+	}
 
 #define DUMP_REG(name)						\
 	seq_printf(s, "%-40s %#05x %08x\n", #name, name,	\
@@ -2340,6 +2417,27 @@ static int tegra_dc_parse_dt(struct tegra_dc *dc)
 	return 0;
 }
 
+static void tegra_dc_one_shot_work(struct work_struct *work)
+{
+	struct tegra_dc *dc;
+	struct drm_connector *connector;
+	struct drm_device *drm;
+
+	dc = container_of(to_delayed_work(work), struct tegra_dc,
+				one_shot_work);
+	drm = dc->base.dev;
+
+	if (!dc->one_shot_idle) {
+		list_for_each_entry(connector,
+			&drm->mode_config.connector_list, head) {
+			if (connector->funcs->dpms)
+				connector->funcs->dpms(connector,
+						DRM_MODE_DPMS_SUSPEND);
+		}
+		dc->one_shot_idle = true;
+	}
+}
+
 static int tegra_dc_probe(struct platform_device *pdev)
 {
 	unsigned long flags = HOST1X_SYNCPT_CLIENT_MANAGED;
@@ -2442,6 +2540,11 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	dc->syncpt = host1x_syncpt_request(&pdev->dev, flags);
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
+
+	/* For one-shot mode*/
+	INIT_DELAYED_WORK(&dc->one_shot_work, tegra_dc_one_shot_work);
+	dc->one_shot_delay_ms = 100;
+	dc->one_shot_idle = false;
 
 	platform_set_drvdata(pdev, dc);
 

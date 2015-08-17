@@ -1331,6 +1331,24 @@
     },
     {
       "key": {
+        "uuid": "e4dfcd21_7e8471ea",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "Looks ok, indeed. So remove the err label and just return instead of jumping here.",
+      "parentUuid": "e4dfcd21_3ea10980",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c50d25_ae47d771",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
         "patchSetId": 75

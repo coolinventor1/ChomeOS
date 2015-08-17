@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_b7bc4a22",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "Unfortunately the nouveau mapping function historically doesn\u0027t care about the return value. So we generally warn people instead. Also I don\u0027t know if the open source user space can handle the mapping error as well.",
+      "parentUuid": "c4dac934_fd22472d",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_b94d3f95",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-17T11:48:16Z",
       "side": 1,
       "message": "This check suggests that return convention of .map_sg_iommu() is broken. It should either return only an ERR_PTR() or only NULL in case of error, both should never be mixed.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_59d423e9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "OK, will change to IS_ERR().",
+      "parentUuid": "44b899d4_b94d3f95",
       "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_d7c9d6be",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "Will fix as suggested. :)",
+      "parentUuid": "24af2591_f879719f",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 8
+      },
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4880939_2dabad90",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14
@@ -70,6 +130,24 @@
       "writtenOn": "2015-08-17T11:48:16Z",
       "side": 1,
       "message": "No need for WARN_ON(), kmalloc() already prints a lengthy error on allocation failure.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_cdb949b1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "Will remove WARN_ON().",
+      "parentUuid": "c4880939_2dabad90",
       "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "c4880939_edb605c0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "Will fix as \"lp_idx\".",
+      "parentUuid": "649afd79_f22b487f",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_7702e27f",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14
@@ -104,6 +200,24 @@
       "writtenOn": "2015-08-17T11:48:16Z",
       "side": 1,
       "message": "nit: To improve code readability, I believe it would be a good idea to move declarations of variables local for the loop to the beginning of the loop body, next to pgt.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_0be97d77",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "Will move declarations of pde/pte/lpoff/end/len inside the while loop.",
+      "parentUuid": "e48d0d46_7702e27f",
       "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_2bee3980",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "24af2591_3873e98f",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4880939_6dabf55d",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_7f562fda",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "c4880939_6dabf55d",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d9413e_1f6e03a9",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14
@@ -155,6 +305,24 @@
       "writtenOn": "2015-08-17T11:48:16Z",
       "side": 1,
       "message": "I believe we need flush here, not invalidate, because the only thing we need to take care of before unmapping from iommu are dirty cache lines that need to be written back.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_91e67cd4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-17T13:09:35Z",
+      "side": 1,
+      "message": "The flush has been done in nvkm_vm_unmap_at(). For the invalidate, I added it long time ago, and after that we fixed some coherency problems. I will recheck if we really need this.",
+      "parentUuid": "04d9413e_1f6e03a9",
       "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

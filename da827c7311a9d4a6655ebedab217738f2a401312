@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4dac934_40b51019",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-17T11:56:05Z",
+      "side": 1,
+      "message": "The old code caller holds the event lock.  But we will modify the flow later, thanks for reminding",
+      "parentUuid": "5836badf_f84829e1",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_79c41f09",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_bf951714",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-17T11:56:05Z",
+      "side": 1,
+      "message": "We change the crtc create function to use devm_kzalloc for allocation, do we still need to free in this function?",
+      "parentUuid": "7819be71_79c41f09",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_78355966",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-07-09T07:39:42Z",
       "side": 1,
       "message": "FYI, the proper callbacks for power control for atomic drivers are:\n - .enable() - to power on the CRTC _after_ mode setting and plane updates,\n - .prepare() - to prepare the CRTC for mode setting, instead of fully powering it off by .disable() _before_ mode setting and plane updates, if target CRTC state is \"enabled\",\n - .disable() - to power off the CRTC _before_ mode setting and plane updates, if .prepare() callback is not provided or target CRTC state is \"disabled\".\n\nin Rockchip VOP driver (there is a new version by the way, see [1]), I used the distinction between .prepare() and .disable() to eliminate full power cycle on enable-\u003eenable modesets:\n - .disable() would do full power down of the CRTC,\n - .prepare() would blank the screen or even do nothing (depending on what the hardware needs before modesetting),\n - .enable() would do power on only if the CRTC isn\u0027t already powered on.\n\nAlso note that due to the way the power callbacks are used with atomic API, you might need to check hardware power state in crtcs\u0027s atomic_begin(), atomic_flush(), .modeset_nofb() and plane\u0027s .atomic_update() and if it\u0027s powered down then skip the operation. Then programming of all state including set mode and planes would need to be done in your .enable() in this case.\n\n[1] https://chromium-review.googlesource.com/#/q/topic:rockchip-atomic",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_bd6eff21",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-17T11:56:05Z",
+      "side": 1,
+      "message": "We implement enable/disable callbacks for atomic drivers and remove old callbacks.",
+      "parentUuid": "5836badf_78355966",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -152,6 +206,24 @@
       "writtenOn": "2015-07-09T07:39:42Z",
       "side": 1,
       "message": "I don\u0027t think this callback is ever used when the driver is atomic.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_0d9c3149",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-08-17T11:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_4b84f95e",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

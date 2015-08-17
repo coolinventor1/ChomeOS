@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4880939_4d02b918",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL(hdmi-\u003eclk[i])\n\nAnd it\u0027s not immediately obvious to me where hdmi-\u003eclk is zeroed (I see where the clocks are assigned, in mtk_hdmi_get_all_clk, but where are they set to zero if any of the of_clk_get_by_name call fails?)...",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_19f8eb88",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "mode \u003d\u003d DRM_MODE_DPMS_ON.\n\nconstant-first tests are very uncommon in the kernel.",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_f8c41138",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "I\u0027m still curious where those bounds come from.",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_2b73998f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "These 2 functions should still be between ifdef CONFIG_PM_SLEEP",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_9d714305",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "mediatek?",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_4b78e567",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T10:11:50Z",
+      "side": 1,
+      "message": "Please use goto labels for cleanups.",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

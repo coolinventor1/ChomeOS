@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_38abe990",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2015-08-17T06:16:31Z",
+      "side": 1,
+      "message": "The temperature sensor is for battery and PMIC.\nIn the video_PlaybackPerf test case, it will check the max temperature by the function \"get_current_temperature_max()\". In this function, it will access the hwmon node and EC to get the max temperature. Since we can access temperature through EC, we might not need this patch to build the hwmon node. We will check it later.",
+      "parentUuid": "e480adc6_b9689b95",
+      "revId": "f47927750c4614084c9f0960d0d3a92494b91e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c50d25_f1baa2b4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2015-08-14T15:31:46Z",
       "side": 1,
       "message": "Please create a bug for this work on crosbug.com/p and answer the questions above (or if there is an existing bug open, include it here).",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "f47927750c4614084c9f0960d0d3a92494b91e41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_99679b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2015-08-17T06:16:31Z",
+      "side": 1,
+      "message": "Hi, pochun. Please help to verify if the testcase needs this patch or not. If yes, please create an issue to track.",
+      "parentUuid": "e4c50d25_f1baa2b4",
       "range": {
         "startLine": 19,
         "startChar": 4,

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_58897d30",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "blanking video is needed when changing resolution, otherwise it will cases a very bad user experiences. can we retain this function but do not validate input parameters?",
+      "parentUuid": "44d5f9cd_31d83062",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_032a6eb1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 74

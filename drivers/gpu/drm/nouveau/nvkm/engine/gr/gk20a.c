@@ -24,6 +24,8 @@
 
 #include <nvif/class.h>
 #include <subdev/timer.h>
+#include <subdev/pmu.h>
+#include <subdev/fb.h>
 
 static struct nvkm_oclass
 gk20a_gr_sclass[] = {
@@ -34,6 +36,260 @@ gk20a_gr_sclass[] = {
 	{}
 };
 
+#define GR_IDLE_CHECK_DEFAULT           100/* usec */
+#define GR_IDLE_CHECK_MAX               5000/* usec */
+
+static int
+gr_gf100_ctx_wait_ucode(struct gf100_gr_priv *g, u32 mailbox_id,
+				   u32 *mailbox_ret, u32 opc_success,
+				   u32 mailbox_ok, u32 opc_fail,
+				   u32 mailbox_fail)
+{
+	unsigned long end_jiffies = jiffies +
+		msecs_to_jiffies(20);
+	u32 delay = GR_IDLE_CHECK_DEFAULT;
+	u32 check = WAIT_UCODE_LOOP;
+	u32 reg;
+
+	while (check == WAIT_UCODE_LOOP) {
+		if (!time_before(jiffies, end_jiffies) &&
+				1)
+			check = WAIT_UCODE_TIMEOUT;
+
+		reg = nv_rd32(g, (0x00409800 + 4 * mailbox_id));
+
+		if (mailbox_ret)
+			*mailbox_ret = reg;
+
+		switch (opc_success) {
+		case GR_IS_UCODE_OP_EQUAL:
+			if (reg == mailbox_ok)
+				check = WAIT_UCODE_OK;
+			break;
+		case GR_IS_UCODE_OP_NOT_EQUAL:
+			if (reg != mailbox_ok)
+				check = WAIT_UCODE_OK;
+			break;
+		case GR_IS_UCODE_OP_AND:
+			if (reg & mailbox_ok)
+				check = WAIT_UCODE_OK;
+			break;
+		case GR_IS_UCODE_OP_LESSER:
+			if (reg < mailbox_ok)
+				check = WAIT_UCODE_OK;
+			break;
+		case GR_IS_UCODE_OP_LESSER_EQUAL:
+			if (reg <= mailbox_ok)
+				check = WAIT_UCODE_OK;
+			break;
+		case GR_IS_UCODE_OP_SKIP:
+			/* do no success check */
+			break;
+		default:
+			nv_error(g, "invalid success opcode 0x%x", opc_success);
+			check = WAIT_UCODE_ERROR;
+			break;
+		}
+
+		switch (opc_fail) {
+		case GR_IS_UCODE_OP_EQUAL:
+			if (reg == mailbox_fail)
+				check = WAIT_UCODE_ERROR;
+			break;
+		case GR_IS_UCODE_OP_NOT_EQUAL:
+			if (reg != mailbox_fail)
+				check = WAIT_UCODE_ERROR;
+			break;
+		case GR_IS_UCODE_OP_AND:
+			if (reg & mailbox_fail)
+				check = WAIT_UCODE_ERROR;
+			break;
+		case GR_IS_UCODE_OP_LESSER:
+			if (reg < mailbox_fail)
+				check = WAIT_UCODE_ERROR;
+			break;
+		case GR_IS_UCODE_OP_LESSER_EQUAL:
+			if (reg <= mailbox_fail)
+				check = WAIT_UCODE_ERROR;
+			break;
+		case GR_IS_UCODE_OP_SKIP:
+			/* do no check on fail*/
+			break;
+		default:
+			nv_error(g, "invalid fail opcode 0x%x", opc_fail);
+			check = WAIT_UCODE_ERROR;
+			break;
+		}
+
+		usleep_range(delay, delay * 2);
+		delay = min_t(u32, delay << 1, GR_IDLE_CHECK_MAX);
+	}
+
+	if (check == WAIT_UCODE_TIMEOUT) {
+		nv_error(g, "timeout waiting on ucode response");
+		return -1;
+	} else if (check == WAIT_UCODE_ERROR) {
+		nv_error(g, "ucode method failed on mailbox=%d value=0x%08x",
+							       mailbox_id, reg);
+		return -1;
+	}
+
+	return 0;
+}
+
+static int
+gr_gf100_submit_fecs_method_op(struct gf100_gr_priv *g,
+				   struct fecs_method_op_gf100 op)
+{
+	int ret;
+
+	mutex_lock(&g->fecs_mutex);
+
+	if (op.mailbox.id != 0)
+		nv_wr32(g, (0x00409800 + 4 * (op.mailbox.id)), op.mailbox.data);
+
+	nv_wr32(g, (0x00409840 + 4 * (0)), (0xffffffff & (op.mailbox.clr)));
+
+	nv_debug(g, "mailbox id = %x\n", op.mailbox.id);
+	nv_debug(g, "mailbox data = %x\n", op.mailbox.data);
+	nv_debug(g, "method data = %x\n", op.method.data);
+	nv_wr32(g, 0x00409500, op.method.data);
+	nv_wr32(g, 0x00409504, (0xfff & (op.method.addr)));
+
+	/* op.mb.id == 4 cases require waiting for completion on
+	 * for op.mb.id == 0
+	 */
+	if (op.mailbox.id == 4)
+		op.mailbox.id = 0;
+
+	ret = gr_gf100_ctx_wait_ucode(g, op.mailbox.id, op.mailbox.ret,
+				      op.cond.ok, op.mailbox.ok,
+				      op.cond.fail, op.mailbox.fail);
+
+	mutex_unlock(&g->fecs_mutex);
+
+	return ret;
+}
+
+static int
+gr_gf100_fecs_set_reglist_virtual_addr(struct gf100_gr_priv *g, u64 pmu_va)
+{
+	return gr_gf100_submit_fecs_method_op(g,
+		   (struct fecs_method_op_gf100) {
+			   .mailbox.id = 4,
+			   .mailbox.data = lower_32_bits(pmu_va >> 8),
+			   .mailbox.clr = ~0,
+			   .method.data = 1,
+			   .method.addr = 0x00000032,
+			   .mailbox.ret = NULL,
+			   .cond.ok = GR_IS_UCODE_OP_EQUAL,
+			   .mailbox.ok = 1,
+			   .cond.fail = GR_IS_UCODE_OP_SKIP,
+			   .mailbox.fail = 0});
+}
+
+static int
+gr_gf100_fecs_set_reglist_bind_inst(struct gf100_gr_priv *g, u64  addr)
+{
+	return gr_gf100_submit_fecs_method_op(g,
+		   (struct fecs_method_op_gf100){
+			   .mailbox.id = 4,
+			   .mailbox.data =
+				       ((addr >> 12) |
+					(0x1) << 30|
+					0x20000000),
+			   .mailbox.clr = ~0,
+			   .method.data = 1,
+			   .method.addr = 0x00000031,
+			   .mailbox.ret = NULL,
+			   .cond.ok = GR_IS_UCODE_OP_EQUAL,
+			   .mailbox.ok = 1,
+			   .cond.fail = GR_IS_UCODE_OP_SKIP,
+			   .mailbox.fail = 0});
+}
+
+static int
+gr_gf100_fecs_get_reglist_img_size(struct gf100_gr_priv *g, u32 *size)
+{
+	BUG_ON(size == NULL);
+	return gr_gf100_submit_fecs_method_op(g,
+		   (struct fecs_method_op_gf100) {
+			   .mailbox.id = 0,
+			   .mailbox.data = 0,
+			   .mailbox.clr = ~0,
+			   .method.data = 1,
+			   .method.addr = 0x00000030,
+			   .mailbox.ret = size,
+			   .cond.ok = GR_IS_UCODE_OP_NOT_EQUAL,
+			   .mailbox.ok = 0,
+			   .cond.fail = GR_IS_UCODE_OP_SKIP,
+			   .mailbox.fail = 0});
+}
+
+static int
+gf100_gr_bind_fecs_elpg(struct gf100_gr_priv *priv)
+{
+	struct pmu_buf_desc *pg_buf;
+	int size = 0;
+	int err = 0;
+	int ret = 0;
+	struct nvkm_pmu_priv_vm *pmuvm;
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
+
+	mutex_init(&priv->fecs_mutex);
+	pg_buf = &pmu->pg_buf;
+	pmuvm = pmu->pmu_vm;
+
+	err = gr_gf100_fecs_get_reglist_img_size(priv, &size);
+	if (err) {
+		nv_error(priv, "fail to query fecs pg buffer size\n");
+		return err;
+	}
+
+	nv_debug(priv, "fecs pg buffer size is %d\n", size);
+
+	if (!pg_buf->vma.node) {
+		ret = nvkm_gpuobj_new(nv_object(pmu), NULL, size, 0x1000, 0,
+				&pg_buf->obj);
+		if (ret) {
+			nv_error(priv, "alloc for PG buffer failed\n");
+			return ret;
+		}
+
+		nv_debug(priv, "virtual memory ptr vm = %p\n", pmuvm->vm);
+		nv_debug(priv, "pg buffer iova = %llx\n", pg_buf->obj->addr);
+
+		ret = nvkm_gpuobj_map_vm(nv_gpuobj(pg_buf->obj), pmuvm->vm,
+							NV_MEM_ACCESS_RW,
+							&pg_buf->vma);
+		if (ret) {
+			nv_error(priv, "gpuobj map vm failed\n");
+			nvkm_gpuobj_ref(NULL, &pg_buf->obj);
+			return ret;
+		}
+	}
+
+	nv_debug(priv, "bind instblk addr = %llx\n", pmuvm->mem->addr);
+	err = gr_gf100_fecs_set_reglist_bind_inst(priv, pmuvm->mem->addr);
+	if (err) {
+		nv_error(priv, "fail to bind pmu inst to gr\n");
+		goto error;
+	}
+
+	nv_debug(priv, "fecs reglist va = %llx\n", pg_buf->vma.offset);
+	err = gr_gf100_fecs_set_reglist_virtual_addr(priv, pg_buf->vma.offset);
+	if (err) {
+		nv_error(priv, "fail to set pg buffer pmu va\n");
+		goto error;
+	}
+
+	return err;
+error:
+	nvkm_gpuobj_unmap(&pg_buf->vma);
+	nvkm_gpuobj_ref(NULL, &pg_buf->obj);
+
+	return err;
+}
 static void
 gk20a_gr_init_dtor(struct gf100_gr_pack *pack)
 {
@@ -338,7 +594,13 @@ gk20a_gr_init(struct nvkm_object *object)
 
 	/* Missing LTC CBC init? */
 
-	return gf100_gr_init_ctxctl(priv);
+	ret = gf100_gr_init_ctxctl(priv);
+	if (ret) {
+		nv_error(priv, "gf100_gr_init_ctxctl failed\n");
+		return ret;
+	}
+
+	return gf100_gr_bind_fecs_elpg(priv);
 }
 
 struct nvkm_oclass *

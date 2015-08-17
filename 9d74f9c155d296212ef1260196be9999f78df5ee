@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_3fabc790",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fb4d32_de644516",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4fb4d32_1e63cd0f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "This line should be indented a bit more to the right.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_ad4ddd94",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fb4d32_1e63cd0f",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_d87cad92",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44cf58b_64f80a8a",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4fb4d32_be7179d2",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -64,6 +118,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "static",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_ed47e570",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fb4d32_be7179d2",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_9f993388",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43315f4_4cfd3f78",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a44cf58b_44fd0e78",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -98,6 +188,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "I\u0027d really prefer for (i \u003d i-1; i \u003e\u003d 0; i--)\n    mtk_hdmi_clk_disable(hdmi, i);",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_1ef8cd88",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44cf58b_44fd0e78",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_d4dd54d9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04430151_4f59ad5f",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04430151_2f5e6949",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -132,6 +258,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "indentation",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_ddb3cb7f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04430151_2f5e6949",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_bf96f754",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43315f4_2c02f317",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_4394e649",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -166,6 +328,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "!!(mode-\u003eflags \u0026 DRM_MODE_FLAG_INTERLACE) is a nice shorthand.",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_1e21ada8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8447f166_4394e649",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "449df96e_d1a3a4b1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44cf58b_04071628",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a43315f4_cc080f35",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -200,6 +398,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "one more tab",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_6db5b5e7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a43315f4_cc080f35",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_3f94a749",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04430151_af7139d2",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41f2953_7554282b",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -234,6 +468,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "if (mtk_hdmi_display_add_pre_node(hdmi_context-\u003edisplay_node,\n                                  display_node)) {",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_38fda979",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41f2953_7554282b",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_78072127",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8447f166_8379bea0",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44eb3963_01becaaa",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -268,6 +538,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "Incomplete cleanup on error (at least disable clocks)",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_9e34dde4",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44eb3963_01becaaa",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "44b899d4_59b0a3f8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e480adc6_562b54b8",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e480adc6_76b53019",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -302,6 +608,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "Spaces around inside {}",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_de2e6592",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e480adc6_76b53019",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "649afd79_5237b409",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d2fde8_d2f524c0",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_23020a18",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 75
@@ -336,6 +678,24 @@
       "writtenOn": "2015-08-12T09:43:41Z",
       "side": 1,
       "message": "return ret on error, and cleanup",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_d9a3d3b1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-17T07:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8447f166_23020a18",
       "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

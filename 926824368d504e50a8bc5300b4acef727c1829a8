@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4880939_eddd2500",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "one line",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_d1c7243a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "one space after ,",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_ab478923",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "#define DPI_TGEN_VWIDTH 0x28\n#define VPW\t\t\t0\n#define VPW_MASK\t(0xFFF \u003c\u003c 0)\n#define VPW_HALF\t16\n#define VPW_HALF_MASK\t(0x1 \u003c\u003c 16)\n\n#define DPI_TGEN_VPORCH 0x2C\n#define VBP\t0\n#define VBP_MASK\t(0xFFF \u003c\u003c 0)\n#define VFP\t\t16\n#define VFP_MASK\t\t(0xFFF \u003c\u003c 16)",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_9934fbe4",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "#define DPI_TGEN_VWIDTH_LEVEN 0x68\n#define VPW_LEVEN\t0\n#define VPW_LEVEN_MASK (0xFFF \u003c\u003c 0)\n#define VPW_HALF_LEVEN 16\n#define VPW_HALF_LEVEN_MASK (0xFFF \u003c\u003c 16)\n\n#define DPI_TGEN_VPORCH_LEVEN 0x6C\n#define VBP_LEVEN\t\t0\n#define VBP_LEVEN_MASK\t(0xFFF \u003c\u003c 0)\n#define VFP_LEVEN\t16\n#define VFP_LEVEN_MASK\t(0xFFF \u003c\u003c 16)",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_eb41910e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "#define DPI_TGEN_VWIDTH_RODD 0x70\n#define VPW_RODD\t\t0\n#define VPW_RODD_MASK\t\t(0xFFF \u003c\u003c 0)\n#define VPW_HALF_RODD\t16\n#define VPW_HALF_RODD_MASK\t(0x1 \u003c\u003c 16)\n\n#define DPI_TGEN_VPORCH_RODD 0x74\n#define VBP_RODD\t\t0\n#define VBP_RODD_MASK\t\t(0xFFF \u003c\u003c 0)\n#define VFP_RODD\t16\n#define VFP_RODD_MASK\t(0xFFF \u003c\u003c 16)",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_f1c42838",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "#define DPI_TGEN_VWIDTH_REVEN 0x78\n#define VPW_REVEN\t\t\t0\n#define VPW_REVEN_MASK\t\t(0xFFF \u003c\u003c 0)\n#define VPW_HALF_REVEN\t\t16\n#define VPW_HALF_REVEN_MASK\t(0x1 \u003c\u003c 16)\n\n#define DPI_TGEN_VPORCH_REVEN\t0x7C\n#define VBP_REVEN\t\t\t0\n#define VBP_REVEN_MASK\t\t(0xFFF \u003c\u003c 0)\n#define VFP_REVEN\t\t\t16\n#define VFP_REVEN_MASK\t\t(0xFFF \u003c\u003c 16)",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_2bc55908",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "See the comments above, I think the pattern is quite clear:\n\nBase register:\n - Bits 0-12: write sync_width\n - Bit 15: write shift_half_line (your mask VPW_HALF_LEVEN_MASK is wrong, it should be 0x1 \u003c\u003c 16 according to your datasheet)\n\nBase register + 4: \n - Bits 0-12: write back_porch\n - Bits 15-27: write front_porch\n\nUnless I\u0027m missing something (please double-check), it should be quite trivial to merge into one function hdmi_dpi_phy_config_vsync(base register, dpi, dpi_pol).\n\nThen you\u0027d still need wrappers, or pass an enum from mtk_hdmi_dpi_set_display_mode. Or find a way to move some of code in mtk_hdmi_dpi_set_display_mode here (it looks like the parameters are often very similar...)",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_4bcaa517",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "Huh, there is quite a lot a redundancy here.\n\nYou could at least put YC_MAP_RGB, YC_MAP_CYCY, etc., in a variable, and do the register write at the end...\n\nOr, if you redefined enum HDMI_DPI_OUT_YC_MAP to\nenum HDMI_DPI_OUT_YC_MAP {\n\tHDMI_DPI_OUT_YC_MAP_RGB \u003d YC_MAP_RGB,\n\tHDMI_DPI_OUT_YC_MAP_CYCY \u003d YC_MAP_CYCY,\n\tHDMI_DPI_OUT_YC_MAP_YCYC \u003d YC_MAP_YCYC,\n\tHDMI_DPI_OUT_YC_MAP_CY \u003d YC_MAP_CY,\n\tHDMI_DPI_OUT_YC_MAP_YC \u003d YC_MAP_YC\n};\n\n(please consider getting rid of either HDMI_DPI_OUT_YC_MAP_* or YC_MAP_* then)\n\nThis function could fit in one line...",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_4da63999",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_hw.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T11:35:42Z",
+      "side": 1,
+      "message": "Same trick as yc_map",
+      "revId": "926824368d504e50a8bc5300b4acef727c1829a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

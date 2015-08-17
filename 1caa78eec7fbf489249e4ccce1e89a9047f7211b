@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d0f3eb2_aa140fd2",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "Does this line belong to this patch?",
+      "revId": "1caa78eec7fbf489249e4ccce1e89a9047f7211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d09c6af_a84d3b46",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "I wonder if enum wouldn\u0027t be more appropriate for this.",
+      "revId": "1caa78eec7fbf489249e4ccce1e89a9047f7211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d0f3eb2_8a194b0c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "nit: Isn\u0027t there any way to get rid of this forward declaration?",
+      "revId": "1caa78eec7fbf489249e4ccce1e89a9047f7211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0df322eb_4ffb6d3d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "Hmm, couldn\u0027t the list be initialized at vma creation time and then this boolean flag completely removed?",
+      "revId": "1caa78eec7fbf489249e4ccce1e89a9047f7211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0df322eb_0ff56544",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "Why this operation has to be protected by a mutex, but other (map_sg, map_sg_table) don\u0027t?",
+      "revId": "1caa78eec7fbf489249e4ccce1e89a9047f7211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

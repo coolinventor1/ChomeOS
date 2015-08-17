@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dac934_9d05c3cf",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T05:21:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this kind of racy? I believe we can have (although in a slightly imaginary situation) another thread run this ioctl on the same buffer with req-\u003eoffset \u003d\u003d 0, which could manage to call nouveau_defer_vm_map() after nouveau_cancel_defer_vm_map() was called on a thread running this ioctl with req-\u003eoffset !\u003d 0.",
+      "revId": "c2ce1cc1af7f5d1389a2310f59605a42949cdfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_7d21d75c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T05:21:21Z",
+      "side": 1,
+      "message": "This isn\u0027t safe. We already deleted and freed old vma at this point, so if we return here, won\u0027t we leave the bo in some kind of incorrect state?\n\nMaybe we should wait with freeing the old vma until nouveau_bo_vma_add_offset() succeeds? Also if it fails, I believe we should re-add the old vma.",
+      "revId": "c2ce1cc1af7f5d1389a2310f59605a42949cdfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

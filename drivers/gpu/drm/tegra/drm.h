@@ -165,6 +165,10 @@ struct tegra_dc {
 	/* page-flip handling */
 	struct drm_pending_vblank_event *event;
 
+	/* one-shot mode */
+	struct delayed_work one_shot_work;
+	u32 one_shot_delay_ms;
+
 	const struct tegra_dc_soc_info *soc;
 
 	struct iommu_domain *domain;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "449df96e_91f59cc1",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T02:32:59Z",
+      "side": 1,
+      "message": "I don\u0027t mind leaving it as is, but if they are both the same, maybe one could just be replaced with another? I\u0027d rename MFC_INT_TIMEOUT to MFC_INT_TIMEOUT_MS and just change the code to use it everywhere.",
+      "revId": "3cb996a620b56165dcca15518161e82bfb4eaec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

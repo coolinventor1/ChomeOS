@@ -16,6 +16,24 @@
       "revId": "3cb996a620b56165dcca15518161e82bfb4eaec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_98f5d5c1",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-08-17T03:18:30Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ll also change MFC_BW_TIMEOUT to MFC_BW_TIMEOUT_MS. I\u0027ll update a new patchset and merge.",
+      "parentUuid": "449df96e_91f59cc1",
+      "revId": "3cb996a620b56165dcca15518161e82bfb4eaec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

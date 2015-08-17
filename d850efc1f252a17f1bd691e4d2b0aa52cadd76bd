@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_97774e47",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-17T09:26:12Z",
+      "side": 1,
+      "message": "We are asking you to remove  mtk_hdmi_video_black(), and just call mtk_hdmi_hw_vid_black() directly.",
+      "parentUuid": "24af2591_58897d30",
+      "revId": "d850efc1f252a17f1bd691e4d2b0aa52cadd76bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8447f166_032a6eb1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi.c",
         "patchSetId": 74

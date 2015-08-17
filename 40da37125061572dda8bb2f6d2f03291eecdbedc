@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "449df96e_718e783b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-17T07:16:55Z",
+      "side": 1,
+      "message": "(unless forcing async to false is necessary... Which needs to be explained then...)",
+      "parentUuid": "e4dfcd21_fe12415f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_f947b770",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 20

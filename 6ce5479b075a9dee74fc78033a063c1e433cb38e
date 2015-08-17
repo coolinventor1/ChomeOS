@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4a9e95f_c4ca3391",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dfcd21_3e302921",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84929164_abc06974",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 7
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "c4a9e95f_84599b62",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649afd79_12d9ac69",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_1e2b6db9",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 7
@@ -81,6 +117,24 @@
       "writtenOn": "2015-08-15T17:22:18Z",
       "side": 1,
       "message": "Could you instead make a proper error path at the end of the function and jump to it? Same for the error check above.",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_97377b09",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dfcd21_1e2b6db9",
       "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "04b861a5_86599f62",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d9413e_9fecd305",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_2ede4752",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 7
@@ -115,6 +187,24 @@
       "writtenOn": "2015-08-15T17:22:18Z",
       "side": 1,
       "message": "Where is the mutex acquired?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c471e91c_c84a0f7a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Sorry, this is a stupid cut and paste error when I moved code around.  Done.",
+      "parentUuid": "e48d0d46_2ede4752",
       "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +228,24 @@
     },
     {
       "key": {
+        "uuid": "04b861a5_693d5ce9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "More generally, I\u0027m not sure it makes sense for anyone to have an object still mapped into an address space, and attempt to free that address space.\n\nOne option is to migrate currently-mapped objects back into the main allocator.\n\nThe other option is to force unmap all of the objects that have been mapped through the address space to be freed.  I don\u0027t like this idea very much...it seems like a bad idea to unmap something in secret without telling everyone who has references to the object.\n\nA third option is to fail the address map free if there are still mapped objects.  Pending is okay...we\u0027ll just get blocked by this wait_event_interruptible until the pending unmaps finish.",
+      "parentUuid": "04d9413e_7fd8ef62",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449df96e_31deb052",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 7
@@ -149,6 +257,24 @@
       "writtenOn": "2015-08-15T17:22:18Z",
       "side": 1,
       "message": "Shouldn\u0027t this be somehow locked?",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c471e91c_c8c76f3a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T22:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449df96e_31deb052",
       "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

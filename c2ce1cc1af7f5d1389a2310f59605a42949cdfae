@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "243ac5f6_e7cd71dd",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T23:56:18Z",
+      "side": 1,
+      "message": "Tomasz, does the ttm_bo_reserve()/ttm_bo_release() in this routine keep the scenario you described from happening?  The second ioctl (with req-\u003eoffset \u003d\u003d 0) would block until the first thread (with req-\u003eoffset !\u003d 0) finishes cancelling the old vm map and redoing the vm map (deferred).  That second thread will then harmlessly redo the vm map (deferred).",
+      "parentUuid": "a4fb1585_96892934",
+      "revId": "c2ce1cc1af7f5d1389a2310f59605a42949cdfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_7d21d75c",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 1

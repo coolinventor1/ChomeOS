@@ -246,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "e4434d7f_afe33696",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-17T23:03:51Z",
+      "side": 1,
+      "message": "I\u0027ve decided to try the third option, which still leaves the possibility that someone allocates a vma into the address space while the address space is being freed, so I\u0027ve reused the vm-\u003eas_lock I introduced to protect the as list, and take this during the va allocation in nvkm_vm_get_offset().",
+      "parentUuid": "04b861a5_693d5ce9",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449df96e_31deb052",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 7

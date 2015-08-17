@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dac934_fd22472d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "Hmm, if there are so many things which can fail in this function, maybe it should return an error instead, which should be propagated correctly up the call stack?",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_b94d3f95",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "This check suggests that return convention of .map_sg_iommu() is broken. It should either return only an ERR_PTR() or only NULL in case of error, both should never be mixed.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_f879719f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "As mandated by kernel CodingStyle, please avoid mulitple assignments in one line. I\u0027d suggest replacing this with list \u003d addr_list; after i \u003d 0; before the while loop.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 8
+      },
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_2dabad90",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "No need for WARN_ON(), kmalloc() already prints a lengthy error on allocation failure.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_f22b487f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "Wouldn\u0027t giving this variable a more meaningful name improve readability? A simple \"i\" is kind of understandable for \"for\" loops, where you can infer what it means from the first line of the loop, but for \"while\" loops it isn\u0027t very good.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_7702e27f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "nit: To improve code readability, I believe it would be a good idea to move declarations of variables local for the loop to the beginning of the loop body, next to pgt.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_3873e98f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "nit: end \u003e max, to make it even more unlikely.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_6dabf55d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this here. Also I believe it should be done before mmu-\u003eflush(), so that MMU has clean view of page tables.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d9413e_1f6e03a9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-17T11:48:16Z",
+      "side": 1,
+      "message": "I believe we need flush here, not invalidate, because the only thing we need to take care of before unmapping from iommu are dirty cache lines that need to be written back.",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

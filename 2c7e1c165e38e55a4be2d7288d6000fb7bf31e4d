@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4880939_adf95d42",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "this function is called in mtk_hdmi_dt_parse_pdata function, and that may cases an zero clk",
+      "parentUuid": "c4880939_4d02b918",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_19f8eb88",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 82
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-17T10:11:50Z",
       "side": 1,
       "message": "mode \u003d\u003d DRM_MODE_DPMS_ON.\n\nconstant-first tests are very uncommon in the kernel.",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_cdf6a951",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b899d4_19f8eb88",
       "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c4dac934_40cfd057",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "this are hardware limitations. can i write it into device tree, and then obtain it in probe function ?",
+      "parentUuid": "24af2591_f8c41138",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84929164_2b73998f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 82
@@ -64,6 +118,24 @@
       "writtenOn": "2015-08-17T10:11:50Z",
       "side": 1,
       "message": "These 2 functions should still be between ifdef CONFIG_PM_SLEEP",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4880939_edf3655e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84929164_2b73998f",
       "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "04d9413e_7f21cf5c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_9d714305",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84929164_4b78e567",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 82
@@ -98,6 +188,24 @@
       "writtenOn": "2015-08-17T10:11:50Z",
       "side": 1,
       "message": "Please use goto labels for cleanups.",
+      "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_2b69d96e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-18T04:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84929164_4b78e567",
       "revId": "2c7e1c165e38e55a4be2d7288d6000fb7bf31e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

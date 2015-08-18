@@ -41,7 +41,7 @@ struct hwzram_impl_allocator {
 struct hwzram_impl_completion {
 	u32 index;
 	void *hwzram;
-	void *bio;
+	void *data;
 
 	void (*callback)(struct hwzram_impl_completion *);
 

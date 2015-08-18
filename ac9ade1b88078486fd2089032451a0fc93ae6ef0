@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4aeed64_5c3cdaea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-18T16:51:18Z",
+      "side": 1,
+      "message": "Some text about what you\u0027re renaming and why would be useful.",
+      "revId": "ac9ade1b88078486fd2089032451a0fc93ae6ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

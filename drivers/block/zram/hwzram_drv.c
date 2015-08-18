@@ -391,7 +391,7 @@ static inline void update_used_max(struct hwzram *hwzram,
 static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 {
 	struct hwzram *hwzram = cmpl->hwzram;
-	struct bio *bio = cmpl->bio;
+	struct bio *bio = cmpl->data;
 	struct hwzram_meta *meta = hwzram->meta;
 	u32 index = cmpl->index;
 	unsigned int compr_size = cmpl->compr_size;
@@ -450,7 +450,7 @@ static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 in
 	cmpl->index = index;
 	cmpl->status = HWZRAM_IDLE;
 	cmpl->hwzram = hwzram;
-	cmpl->bio = bio;
+	cmpl->data = bio;
 	cmpl->callback = hwzram_impl_cb;
 	ret = hwzram_impl_compress_page(hwzram->hwz, bvec->bv_page, cmpl);
 out:

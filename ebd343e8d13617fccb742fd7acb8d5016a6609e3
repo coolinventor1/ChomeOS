@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_ebed112e",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-18T06:57:43Z",
+      "side": 1,
+      "message": "Will move to the same line.",
+      "parentUuid": "e4dfcd21_fe79619f",
+      "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4880939_6d3cd5eb",
         "filename": "drivers/staging/android/ion/ion.c",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-17T06:39:28Z",
       "side": 1,
       "message": "IMHO there is no need to check if empty \u003d\u003d -1, because we don\u0027t really care which slot we take.",
+      "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d9413e_ff3b1f4d",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-18T06:57:43Z",
+      "side": 1,
+      "message": "We use \"empty\" to get the available slot and detect array size overflow. So I think we have to check if empty \u003d\u003d -1.",
+      "parentUuid": "c4880939_6d3cd5eb",
       "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

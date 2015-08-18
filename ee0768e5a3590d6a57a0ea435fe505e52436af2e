@@ -862,6 +862,24 @@
       "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4a9e95f_935c7ffa",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-18T19:48:55Z",
+      "side": 1,
+      "message": "My comment was about the seeming incorrect spelling.",
+      "parentUuid": "a4fb1585_355792d9",
+      "revId": "ee0768e5a3590d6a57a0ea435fe505e52436af2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

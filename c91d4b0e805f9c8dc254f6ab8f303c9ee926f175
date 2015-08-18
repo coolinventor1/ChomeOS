@@ -22,6 +22,29 @@
       "revId": "c91d4b0e805f9c8dc254f6ab8f303c9ee926f175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "243ac5f6_aa5e9046",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-08-18T00:17:08Z",
+      "side": 1,
+      "message": "We probably don\u0027t need this one anymore.",
+      "range": {
+        "startLine": 156,
+        "startChar": 20,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "c91d4b0e805f9c8dc254f6ab8f303c9ee926f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24af2591_187e25d7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-18T06:15:10Z",
+      "side": 1,
+      "message": "Hmm, if we are already doing the above under \u0026nv_subdev(mmu)-\u003emutex, why couldn\u0027t we protect everything with that?",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_20ac84f7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-18T06:15:10Z",
+      "side": 1,
+      "message": "Can\u0027t we just do everything under \u0026nv_subdev(mmu)-\u003emutex?",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_82bb8a2a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-18T06:15:10Z",
+      "side": 1,
+      "message": "How often address spaces are freed? Maybe you could just unconditionally call flush_workqueue() here on drm-\u003egem_unmap_wq() and remove the need to track unmap_pending, which is questionable wrt locking.",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

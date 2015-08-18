@@ -653,7 +653,6 @@ static int s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx, unsigned int reason,
 	unsigned int dec_frame_status;
 	struct s5p_mfc_buf *src_buf;
 	unsigned int res_change;
-	struct v4l2_event ev;
 
 	unsigned int index;
 
@@ -683,10 +682,6 @@ static int s5p_mfc_handle_frame(struct s5p_mfc_ctx *ctx, unsigned int reason,
 		if (ctx->state == MFCINST_RES_CHANGE_FLUSH) {
 			s5p_mfc_handle_frame_all_extracted(ctx);
 			ctx->state = MFCINST_RES_CHANGE_END;
-
-			memset(&ev, 0, sizeof(struct v4l2_event));
-			ev.type = V4L2_EVENT_RESOLUTION_CHANGE;
-			v4l2_event_queue_fh(&ctx->fh, &ev);
 
 			return 0;
 		} else {
@@ -1316,8 +1311,6 @@ static int vidioc_subscribe_event(struct v4l2_fh *fh,
 {
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
-		return v4l2_event_subscribe(fh, sub, 2, NULL);
-	case V4L2_EVENT_RESOLUTION_CHANGE:
 		return v4l2_event_subscribe(fh, sub, 2, NULL);
 	default:
 		return -EINVAL;

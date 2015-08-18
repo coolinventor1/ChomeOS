@@ -1223,9 +1223,31 @@ static ssize_t tegra_dsi_read_response(struct tegra_dsi *dsi,
 	return size;
 }
 
+static int tegra_dsi_transmit_trigger(struct tegra_dsi *dsi)
+{
+	struct tegra_dsi_state *state;
+	struct drm_crtc *crtc;
+
+	if (dsi->master)
+		state = tegra_dsi_get_state(dsi->master);
+	else
+		state = tegra_dsi_get_state(dsi);
+	if (!state)
+		return -ENOENT;
+
+	crtc = state->base.crtc;
+	if (!crtc)
+		return -ENODEV;
+
+	tegra_dc_force_update(crtc);
+	return 0;
+}
+
 static int tegra_dsi_transmit(struct tegra_dsi *dsi, unsigned long timeout)
 {
 	tegra_dsi_writel(dsi, DSI_TRIGGER_HOST, DSI_TRIGGER);
+
+	tegra_dsi_transmit_trigger(dsi);
 
 	return wait_for(!(tegra_dsi_readl(dsi, DSI_TRIGGER) & DSI_TRIGGER_HOST),
 			timeout);

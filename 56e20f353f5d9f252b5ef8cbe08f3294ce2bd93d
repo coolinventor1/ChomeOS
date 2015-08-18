@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4a9e95f_5802a47f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-18T20:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24af2591_187e25d7",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_20ac84f7",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c471e91c_b4e9aef4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-18T20:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_20ac84f7",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_82bb8a2a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-18T06:15:10Z",
       "side": 1,
       "message": "How often address spaces are freed? Maybe you could just unconditionally call flush_workqueue() here on drm-\u003egem_unmap_wq() and remove the need to track unmap_pending, which is questionable wrt locking.",
+      "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_264bdb7f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-18T20:29:01Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a great idea!  Address spaces aren\u0027t freed very often at all, so I think this would be fine, and as you say, simplifies the mess with the unmap_pending, which I don\u0027t like at all.\n\nNote I\u0027m going to do the flush in the caller of nvkm_vm_as_free(), since this file is below the abstraction layer of a nouveau_drm object, and I\u0027d like to keep it that way.  I think it\u0027s safe to do that outside of the lock, since if there are still mapped buffer objects (if someone unmaps right after the flush), nvkm_vm_as_free() will just fail.  In fact, it\u0027ll fail regardless, since we fail if there are any buffers still mapped into an address space.\n\nDone",
+      "parentUuid": "e48d0d46_82bb8a2a",
       "revId": "56e20f353f5d9f252b5ef8cbe08f3294ce2bd93d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

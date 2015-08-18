@@ -157,6 +157,10 @@ static void gic_mask_irq(struct irq_data *d)
 	unsigned long flags;
 
 	raw_spin_lock_irqsave(&irq_controller_lock, flags);
+	pr_info("%s: hwirq %lu mask 0x%x addr %p\n",
+		__func__, d->hwirq, mask,
+		gic_dist_base(d) + GIC_DIST_ENABLE_CLEAR +
+		(gic_irq(d) / 32) * 4);
 	writel_relaxed(mask, gic_dist_base(d) + GIC_DIST_ENABLE_CLEAR + (gic_irq(d) / 32) * 4);
 	if (gic_arch_extn.irq_mask)
 		gic_arch_extn.irq_mask(d);
@@ -169,6 +173,10 @@ static void gic_unmask_irq(struct irq_data *d)
 	unsigned long flags;
 
 	raw_spin_lock_irqsave(&irq_controller_lock, flags);
+	pr_info("%s: hwirq %lu mask 0x%x addr %p\n",
+		__func__, d->hwirq, mask,
+		gic_dist_base(d) + GIC_DIST_ENABLE_SET +
+		(gic_irq(d) / 32) * 4);
 	if (gic_arch_extn.irq_unmask)
 		gic_arch_extn.irq_unmask(d);
 	writel_relaxed(mask, gic_dist_base(d) + GIC_DIST_ENABLE_SET + (gic_irq(d) / 32) * 4);
@@ -926,6 +934,8 @@ static int gic_routable_irq_domain_xlate(struct irq_domain *d,
 				unsigned long *out_hwirq,
 				unsigned int *out_type)
 {
+	pr_info("%s: out_hwirq = %lu intsize %u out_type %u\n",
+		__func__, *out_hwirq, intsize, *out_type);
 	*out_hwirq += 16;
 	return 0;
 }
@@ -1000,6 +1010,8 @@ void __init gic_init_bases(unsigned int gic_nr, int irq_start,
 	if (gic_irqs > 1020)
 		gic_irqs = 1020;
 	gic->gic_irqs = gic_irqs;
+	pr_info("%s: irq_start %u gic->gic_irqs is %u\n",
+		__func__, irq_start, gic_irqs);
 
 	if (node) {		/* DT case */
 		const struct irq_domain_ops *ops = &gic_irq_domain_hierarchy_ops;
@@ -1070,9 +1082,29 @@ gic_of_init(struct device_node *node, struct device_node *parent)
 		return -ENODEV;
 
 	dist_base = of_iomap(node, 0);
+	{
+		struct resource res;
+
+		if (!of_address_to_resource(node, 0, &res)) {
+
+			pr_info("%s: mapping dist at %pap to %p\n", __func__,
+				&res.start, dist_base);
+		}
+	}
+
 	WARN(!dist_base, "unable to map gic dist registers\n");
 
 	cpu_base = of_iomap(node, 1);
+	{
+		struct resource res;
+
+		if (!of_address_to_resource(node, 1, &res)) {
+
+			pr_info("%s: mapping cpu at %pap to %p\n", __func__,
+				&res.start, cpu_base);
+		}
+	}
+
 	WARN(!cpu_base, "unable to map gic cpu registers\n");
 
 	if (of_property_read_u32(node, "cpu-offset", &percpu_offset))

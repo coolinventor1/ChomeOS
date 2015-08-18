@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4dac934_60b68c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-18T06:07:37Z",
+      "side": 1,
+      "message": "Bayi: Since this is a backport, please explain what you had to do by adding a line here that looks like this:\n[bayi.cheng@mediatek.com: Replaced xxx by yyy because zzz]",
+      "revId": "08bf5f63224d0e8295a13a3e9bf5f851cf6a9e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

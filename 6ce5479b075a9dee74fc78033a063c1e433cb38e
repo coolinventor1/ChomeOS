@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "64591d73_26459b1b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-18T20:29:01Z",
+      "side": 1,
+      "message": "Got rid of the unmap_pending stuff, so no longer needed.",
+      "parentUuid": "04d9413e_5f2b2b06",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449df96e_51d33449",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 7
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Ping.",
       "parentUuid": "449df96e_51d33449",
+      "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fb1585_c7181d03",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-08-18T20:29:01Z",
+      "side": 1,
+      "message": "Got rid of the unmap_pending stuff, so no longer needed.",
+      "parentUuid": "c4880939_0d08b1b6",
       "revId": "6ce5479b075a9dee74fc78033a063c1e433cb38e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

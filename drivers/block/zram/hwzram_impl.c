@@ -101,8 +101,7 @@ static dma_addr_t hwzram_alloc_size(struct hwzram_impl *hwz, uint16_t size,
 	return 0;
 }
 
-void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs,
-			      unsigned int num_bufs)
+void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs)
 {
 	int i;
 	phys_addr_t addr;
@@ -110,7 +109,7 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs,
 	int index;
 	struct kmem_cache *cache;
 
-	for (i = 0; i < num_bufs; i++) {
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
 		addr = bufs[i];
 		if (!addr)
 			continue;
@@ -269,7 +268,7 @@ static void convert_desc1(struct compr_desc_0 *dest,
 
 static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
 {
-	int i, j;
+	int i;
 	void *p;
 	struct compr_desc_0 *desc;
 	struct compr_desc_0 tmp;
@@ -286,8 +285,7 @@ static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
 			desc = p;
 		}
 		hwzram_impl_free_buffers(hwz,
-					 (phys_addr_t *)desc->dst_addr,
-					 ZRAM_NUM_OF_FREE_BLOCKS);
+					 (phys_addr_t *)desc->dst_addr);
 
 		/* clean up descriptor memory just for paranoia */
 		if (hwz->descriptor_type)
@@ -1164,8 +1162,7 @@ EXPORT_SYMBOL(hwzram_impl_compress_page);
 int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       struct page *page,
 				       uint16_t compr_size,
-				       phys_addr_t *bufs,
-				       unsigned int num_bufs)
+				       phys_addr_t *bufs)
 {
 	unsigned int status, index, i, ret = 0;
 	unsigned long flags;
@@ -1178,14 +1175,8 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 	preempt_disable();
 	index = smp_processor_id() % hwz->decompr_cmd_count;
 
-	pr_devel("%s: cpu %u cmd set [%u] size 0x%x num_bufs %u dest %pa\n",
-		 __func__, smp_processor_id(), index, compr_size, num_bufs,
-		 &page_phys);
-
-	if (!num_bufs) {
-		preempt_enable();
-		return 0;
-	}
+	pr_devel("%s: cpu %u cmd set [%u] size 0x%x dest %pa\n",
+		 __func__, smp_processor_id(), index, compr_size, &page_phys);
 
 	memcpy(dma_bufs, bufs, sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
@@ -1211,13 +1202,14 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 
 	hwzram_write_register(hwz, ZRAM_DCMD_CSIZE(index), csize_data);
 
-	for (i = 0; i < num_bufs; i++) {
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
 		unsigned int size = ENCODED_ADDR_TO_SIZE(dma_bufs[i]);
 		uint64_t encoded_size = ffs(size) - ZRAM_MIN_SIZE_SHIFT;
 		uint64_t addr = ENCODED_ADDR_TO_PHYS(dma_bufs[i]);
 		uint64_t data;
 
-		BUG_ON(encoded_size <= 0);
+		if (!dma_bufs[i])
+			continue;
 
 		if (hwzram_non_coherent(hwz)) {
 			void *dest = phys_to_virt(addr);
@@ -1278,7 +1270,10 @@ out_dma_unmap:
 	preempt_enable();
 
 	if (hwzram_non_coherent(hwz)) {
-		for (i = 0; i < num_bufs; i++) {
+		for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+			if (!dma_bufs[i])
+				continue;
+
 			dma_unmap_single(hwz->dev,
 					 ENCODED_ADDR_TO_PHYS(dma_bufs[i]),
 					 ENCODED_ADDR_TO_SIZE(dma_bufs[i]),
@@ -1318,7 +1313,7 @@ int hwzram_cache_invl_buf(struct hwzram_impl *hwz, phys_addr_t paddr,
 }
 
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
-			 phys_addr_t *bufs, unsigned int buf_count)
+			 phys_addr_t *bufs)
 {
 	void *dest_map, *src_map;
 	phys_addr_t paddr;
@@ -1334,7 +1329,7 @@ int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 		return -ENOMEM;
 	}
 
-	for (i = 0; i < buf_count; i++) {
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
 		if (!bufs[i])
 			continue;
 

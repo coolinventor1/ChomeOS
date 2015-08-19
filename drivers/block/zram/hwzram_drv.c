@@ -311,8 +311,7 @@ static void hwzram_free_page(struct hwzram *hwzram, size_t index)
 	}
 
 	hwzram_impl_free_buffers(hwzram->hwz,
-				 meta->table[index].compressed_buffers,
-				 HWZRAM_MAX_BUFFERS_USED);
+				 meta->table[index].compressed_buffers);
 	memset(meta->table[index].compressed_buffers, 0,
 	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
@@ -360,13 +359,11 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 
 	if (copied)
 		ret = hwzram_impl_copy_buf(hwzram->hwz, page,
-					   meta->table[index].compressed_buffers,
-					   HWZRAM_MAX_BUFFERS_USED);
+				   meta->table[index].compressed_buffers);
 	else
 		ret = hwzram_impl_decompress_page_atomic(hwzram->hwz, page,
-							 hwzram_get_obj_size(meta, index),
-							 meta->table[index].compressed_buffers,
-							 buf_count);
+				   hwzram_get_obj_size(meta, index),
+				   meta->table[index].compressed_buffers);
 
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
@@ -538,8 +535,7 @@ static void hwzram_reset_device(struct hwzram *hwzram, bool reset_capacity)
 	/* Free all pages that are still in this hwzram device */
 	for (index = 0; index < hwzram->disksize >> PAGE_SHIFT; index++) {
 		hwzram_impl_free_buffers(hwzram->hwz,
-					 meta->table[index].compressed_buffers,
-					 HWZRAM_MAX_BUFFERS_USED);
+					 meta->table[index].compressed_buffers);
 	}
 
 	hwzram_meta_free(hwzram->meta);

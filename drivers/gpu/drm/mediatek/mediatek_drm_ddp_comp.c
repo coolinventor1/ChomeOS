@@ -16,6 +16,7 @@
 
 #include <drm/drmP.h>
 #include <linux/clk.h>
+#include "mediatek_drm_ddp_comp.h"
 
 
 #define DISP_REG_OVL_INTEN			0x0004
@@ -60,75 +61,155 @@
 #define DISP_COLOR_CFG_MAIN			0x0400
 #define DISP_COLOR_START			0x0c00
 
-enum DISPLAY_PATH {
-	PRIMARY_PATH = 0,
-	EXTERNAL_PATH = 1,
-};
-
-enum RDMA_MODE {
-	RDMA_MODE_DIRECT_LINK = 0,
-	RDMA_MODE_MEMORY = 1,
-};
-
-enum RDMA_OUTPUT_FORMAT {
-	RDMA_OUTPUT_FORMAT_ARGB = 0,
-	RDMA_OUTPUT_FORMAT_YUV444 = 1,
-};
-
-#define OVL_COLOR_BASE 30
 enum OVL_INPUT_FORMAT {
 	OVL_INFMT_RGB565 = 0,
 	OVL_INFMT_RGB888 = 1,
 	OVL_INFMT_RGBA8888 = 2,
 	OVL_INFMT_ARGB8888 = 3,
-	OVL_INFMT_UYVY = 4,
-	OVL_INFMT_YUYV = 5,
-	OVL_INFMT_UNKNOWN = 16,
-
-	OVL_INFMT_BGR565 = OVL_INFMT_RGB565 + OVL_COLOR_BASE,
-	OVL_INFMT_BGR888 = OVL_INFMT_RGB888 + OVL_COLOR_BASE,
-	OVL_INFMT_BGRA8888 = OVL_INFMT_RGBA8888 + OVL_COLOR_BASE,
-	OVL_INFMT_ABGR8888 = OVL_INFMT_ARGB8888 + OVL_COLOR_BASE,
 };
 
-enum {
-	OD_RELAY_MODE           = 0x1,
-};
+#define	OVL_RDMA_MEM_GMC	0x40402020
+#define	OVL_AEN			BIT(8)
+#define	OVL_ALPHA		0xff
 
-enum {
-	UFO_BYPASS              = 0x4,
-};
+#define	OD_RELAY_MODE		BIT(0)
 
-enum {
-	COLOR_BYPASS_ALL        = (1UL<<7),
-	COLOR_SEQ_SEL           = (1UL<<13),
-};
+#define	UFO_BYPASS		BIT(2)
 
-enum {
-	OVL_LAYER_SRC_DRAM      = 0,
-};
+#define	COLOR_BYPASS_ALL	BIT(7)
+#define	COLOR_SEQ_SEL		BIT(13)
 
+static void mediatek_color_start(void __iomem *color_base)
+{
+	writel(COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
+		color_base + DISP_COLOR_CFG_MAIN);
+	writel(0x1, color_base + DISP_COLOR_START);
+}
+
+static void mediatek_od_config(void __iomem *od_base,
+		unsigned int w, unsigned int h)
+{
+	writel(w << 16 | h, od_base + DISP_OD_SIZE);
+}
+
+static void mediatek_od_start(void __iomem *od_base, unsigned int w,
+	unsigned int h)
+{
+	writel(OD_RELAY_MODE, od_base + DISP_OD_CFG);
+	writel(1, od_base + DISP_OD_EN);
+}
+
+static void mediatek_ovl_enable_vblank(void __iomem *disp_base)
+{
+	writel(0x2, disp_base + DISP_REG_OVL_INTEN);
+}
+
+static void mediatek_ovl_disable_vblank(void __iomem *disp_base)
+{
+	writel(0x0, disp_base + DISP_REG_OVL_INTEN);
+}
+
+static void mediatek_ovl_clear_vblank(void __iomem *disp_base)
+{
+	writel(0x0, disp_base + DISP_REG_OVL_INTSTA);
+}
 
 static void mediatek_ovl_start(void __iomem *ovl_base)
 {
-	writel(0x01, ovl_base + DISP_REG_OVL_EN);
+	writel(0x1, ovl_base + DISP_REG_OVL_EN);
 }
 
-void mediatek_ovl_config(void __iomem *ovl_base,
+static void mediatek_ovl_config(void __iomem *ovl_base,
 		unsigned int w, unsigned int h)
 {
 	if (of_find_compatible_node(NULL, NULL, "ite,it6151") != NULL)
 		w = ((w + 3) >> 2) << 2;
 
 	if (w != 0 && h != 0)
-	writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
-	writel(0x00000000, ovl_base + DISP_REG_OVL_ROI_BGCLR);
+		writel(h << 16 | w, ovl_base + DISP_REG_OVL_ROI_SIZE);
+	writel(0x0, ovl_base + DISP_REG_OVL_ROI_BGCLR);
 
 	writel(0x1, ovl_base + DISP_REG_OVL_RST);
 	writel(0x0, ovl_base + DISP_REG_OVL_RST);
 }
 
-void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
+static bool has_rb_swapped(unsigned int fmt)
+{
+	switch (fmt) {
+	case DRM_FORMAT_BGR888:
+	case DRM_FORMAT_BGR565:
+	case DRM_FORMAT_ABGR8888:
+	case DRM_FORMAT_XBGR8888:
+	case DRM_FORMAT_BGRA8888:
+	case DRM_FORMAT_BGRX8888:
+		return true;
+	default:
+		return false;
+	}
+}
+
+static unsigned int ovl_fmt_convert(unsigned int fmt)
+{
+	switch (fmt) {
+	case DRM_FORMAT_RGB888:
+	case DRM_FORMAT_BGR888:
+		return OVL_INFMT_RGB888;
+	case DRM_FORMAT_RGB565:
+	case DRM_FORMAT_BGR565:
+		return OVL_INFMT_RGB565;
+	case DRM_FORMAT_ARGB8888:
+	case DRM_FORMAT_ABGR8888:
+		return OVL_INFMT_ARGB8888;
+	case DRM_FORMAT_XRGB8888:
+	case DRM_FORMAT_RGBA8888:
+		return OVL_INFMT_RGBA8888;
+	default:
+		DRM_ERROR("unsupport format[%08x]\n", fmt);
+		return -EINVAL;
+	}
+}
+
+static void mediatek_ovl_layer_on(void __iomem *ovl_base)
+{
+	unsigned int reg;
+
+	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
+	reg = reg | 0x1;
+	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
+
+	writel(0x1, ovl_base + DISP_REG_OVL_RDMA0_CTRL);
+	writel(OVL_RDMA_MEM_GMC, ovl_base + DISP_REG_OVL_RDMA0_MEM_GMC_SETTING);
+}
+
+static void mediatek_ovl_layer_off(void __iomem *ovl_base)
+{
+	unsigned int reg;
+
+	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
+	reg = reg & ~0x1;
+	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
+}
+
+
+static void mediatek_ovl_layer_config(void __iomem *ovl_base,
+		unsigned int addr, unsigned int width, unsigned int height,
+		unsigned int pitch, unsigned int format)
+{
+	unsigned int reg;
+	unsigned int dst_x = 0;
+	unsigned int dst_y = 0;
+	unsigned int swap = has_rb_swapped(format);
+	unsigned int fmt = ovl_fmt_convert(format);
+
+	reg = swap << 24 | fmt << 12 | OVL_AEN | OVL_ALPHA;
+	writel(reg, ovl_base + DISP_REG_OVL_L0_CON);
+	writel(pitch & 0xFFFF, ovl_base + DISP_REG_OVL_L0_PITCH);
+	writel(height << 16 | width, ovl_base + DISP_REG_OVL_L0_SRC_SIZE);
+	writel(dst_y << 16 | dst_x, ovl_base + DISP_REG_OVL_L0_OFFSET);
+	writel(addr, ovl_base + DISP_REG_OVL_L0_ADDR);
+}
+
+static void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
 	bool enable, unsigned int addr, int x, int y, int w, int h)
 {
 	unsigned int reg;
@@ -136,9 +217,6 @@ void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
 	unsigned int width = 64;
 	unsigned int height = 64;
 	unsigned int src_pitch = 64 * 4;
-	bool keyEn = 0;
-	bool aen = 1;			/* alpha enable */
-	unsigned char alpha = 0xFF;
 	unsigned int fmt = OVL_INFMT_RGBA8888;
 	unsigned int src_con, new_set;
 
@@ -154,13 +232,11 @@ void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
 		y = 0;
 	}
 
-#if 1
 	if (width + x > w)
 		width = w - min(x, w);
 
 	if (height + y > h)
 		height = h - min(y, h);
-#endif
 
 	src_con = readl(ovl_base + DISP_REG_OVL_SRC_CON);
 	if (enable)
@@ -170,121 +246,17 @@ void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
 
 	if (new_set != src_con) {
 		writel(new_set, ovl_base + DISP_REG_OVL_SRC_CON);
-		writel(0x00000001, ovl_base + DISP_REG_OVL_RDMA1_CTRL);
-		writel(0x40402020,
+		writel(0x1, ovl_base + DISP_REG_OVL_RDMA1_CTRL);
+		writel(OVL_RDMA_MEM_GMC,
 			ovl_base + DISP_REG_OVL_RDMA1_MEM_GMC_SETTING);
 
-		reg = keyEn << 30 | fmt << 12 | aen << 8 | alpha;
+		reg = fmt << 12 | OVL_AEN | OVL_ALPHA;
 		writel(reg, ovl_base + DISP_REG_OVL_L1_CON);
 		writel(src_pitch & 0xFFFF, ovl_base + DISP_REG_OVL_L1_PITCH);
 	}
 	writel(height << 16 | width, ovl_base + DISP_REG_OVL_L1_SRC_SIZE);
 	writel(y << 16 | x, ovl_base + DISP_REG_OVL_L1_OFFSET);
 	writel(addr, ovl_base + DISP_REG_OVL_L1_ADDR);
-}
-
-static unsigned int ovl_fmt_convert(unsigned int fmt)
-{
-	switch (fmt) {
-	case DRM_FORMAT_RGB888:
-		return OVL_INFMT_RGB888;
-	case DRM_FORMAT_RGB565:
-		return OVL_INFMT_RGB565;
-	case DRM_FORMAT_ARGB8888:
-		return OVL_INFMT_ARGB8888;
-	case DRM_FORMAT_RGBA8888:
-		return OVL_INFMT_RGBA8888;
-	case DRM_FORMAT_BGR888:
-		return OVL_INFMT_BGR888;
-	case DRM_FORMAT_BGR565:
-		return OVL_INFMT_BGR565;
-	case DRM_FORMAT_ABGR8888:
-		return OVL_INFMT_ABGR8888;
-	case DRM_FORMAT_XRGB8888:
-	case DRM_FORMAT_BGRA8888:
-		return OVL_INFMT_BGRA8888;
-	case DRM_FORMAT_YUYV:
-		return OVL_INFMT_YUYV;
-	case DRM_FORMAT_UYVY:
-		return OVL_INFMT_UYVY;
-	default:
-		return OVL_INFMT_UNKNOWN;
-	}
-}
-
-void mediatek_ovl_layer_on(void __iomem *ovl_base)
-{
-	unsigned int reg;
-
-	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
-	reg = reg | 0x1;
-	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
-
-	writel(0x00000001, ovl_base + DISP_REG_OVL_RDMA0_CTRL);
-	writel(0x40402020, ovl_base + DISP_REG_OVL_RDMA0_MEM_GMC_SETTING);
-}
-
-void mediatek_ovl_layer_off(void __iomem *ovl_base)
-{
-	unsigned int reg;
-
-	reg = readl(ovl_base + DISP_REG_OVL_SRC_CON);
-	reg = reg & ~0x1;
-	writel(reg, ovl_base + DISP_REG_OVL_SRC_CON);
-}
-
-void mediatek_ovl_layer_config(void __iomem *ovl_base,
-		unsigned int addr, unsigned int width, unsigned int height,
-		unsigned int pitch, unsigned int format)
-{
-	unsigned int reg;
-	unsigned int dst_x = 0;
-	unsigned int dst_y = 0;
-	bool color_key_en = 1;
-	unsigned int color_key = 0xFF000000;
-	bool alpha_en = 0;
-	unsigned char alpha = 0x0;
-	unsigned int rgb_swap, bpp;
-	unsigned int fmt = ovl_fmt_convert(format);
-
-	writel(addr, ovl_base + DISP_REG_OVL_L0_ADDR);
-
-	if (fmt == OVL_INFMT_BGR888 || fmt == OVL_INFMT_BGR565 ||
-		fmt == OVL_INFMT_ABGR8888 || fmt == OVL_INFMT_BGRA8888) {
-		fmt -= OVL_COLOR_BASE;
-		rgb_swap = 1;
-	} else {
-		rgb_swap = 0;
-	}
-
-	switch (fmt) {
-	case OVL_INFMT_ARGB8888:
-	case OVL_INFMT_RGBA8888:
-		bpp = 4;
-		break;
-	case OVL_INFMT_RGB888:
-		bpp = 3;
-		break;
-	case OVL_INFMT_RGB565:
-	case OVL_INFMT_YUYV:
-	case OVL_INFMT_UYVY:
-		bpp = 2;
-		break;
-	default:
-		bpp = 1;
-	}
-
-	if (pitch == 0)
-		pitch = width * bpp;
-
-	reg = color_key_en << 30 | OVL_LAYER_SRC_DRAM << 28 |
-		rgb_swap << 25 | fmt << 12 | alpha_en << 8 | alpha;
-	writel(reg, ovl_base + DISP_REG_OVL_L0_CON);
-	writel(color_key, ovl_base + DISP_REG_OVL_L0_SRCKEY);
-	writel(height << 16 | width, ovl_base + DISP_REG_OVL_L0_SRC_SIZE);
-	writel(dst_y << 16 | dst_x, ovl_base + DISP_REG_OVL_L0_OFFSET);
-	writel(addr, ovl_base + DISP_REG_OVL_L0_ADDR);
-	writel(pitch & 0xFFFF, ovl_base + DISP_REG_OVL_L0_PITCH);
 }
 
 static void mediatek_rdma_start(void __iomem *rdma_base)
@@ -297,24 +269,10 @@ static void mediatek_rdma_start(void __iomem *rdma_base)
 	writel(reg, rdma_base + DISP_REG_RDMA_GLOBAL_CON);
 }
 
-static void mediatek_rdma_config_direct_link(void __iomem *rdma_base,
+static void mediatek_rdma_config(void __iomem *rdma_base,
 		unsigned width, unsigned height)
 {
 	unsigned int reg;
-	enum RDMA_MODE mode = RDMA_MODE_DIRECT_LINK;
-	enum RDMA_OUTPUT_FORMAT output_format = RDMA_OUTPUT_FORMAT_ARGB;
-
-	reg = readl(rdma_base + DISP_REG_RDMA_GLOBAL_CON);
-	if (mode == RDMA_MODE_DIRECT_LINK)
-		reg &= ~(0x2U);
-	writel(reg, rdma_base + DISP_REG_RDMA_GLOBAL_CON);
-
-	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_0);
-	if (output_format == RDMA_OUTPUT_FORMAT_ARGB)
-		reg &= ~(0x20000000U);
-	else
-		reg |= 0x20000000U;
-	writel(reg, rdma_base + DISP_REG_RDMA_SIZE_CON_0);
 
 	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_0);
 	reg = (reg & ~(0xFFFU)) | (width & 0xFFFU);
@@ -327,56 +285,132 @@ static void mediatek_rdma_config_direct_link(void __iomem *rdma_base,
 	writel(0x80F00008, rdma_base + DISP_REG_RDMA_FIFO_CON);
 }
 
-void mediatek_od_enable_vblank(void __iomem *disp_base)
-{
-	writel(0x1, disp_base + DISP_OD_INTEN);
-}
-
-void mediatek_od_disable_vblank(void __iomem *disp_base)
-{
-	writel(0x0, disp_base + DISP_OD_INTEN);
-}
-
-void mediatek_od_clear_vblank(void __iomem *disp_base)
-{
-	writel(0x0, disp_base + DISP_OD_INTS);
-}
-
-static void mediatek_od_start(void __iomem *od_base, unsigned int w,
-	unsigned int h)
-{
-	writel(w << 16 | h, od_base + DISP_OD_SIZE);
-	writel(OD_RELAY_MODE, od_base + DISP_OD_CFG);
-	writel(1, od_base + DISP_OD_EN);
-}
-
 static void mediatek_ufoe_start(void __iomem *ufoe_base)
 {
 	writel(UFO_BYPASS, ufoe_base + DISP_REG_UFO_START);
 }
 
-static void mediatek_color_start(void __iomem *color_base)
+static const struct mediatek_ddp_comp ddp_aal = {
+	.comp_type = DDP_COMPONENT_AAL,
+};
+
+static const struct mediatek_ddp_comp ddp_color0 = {
+	.comp_type = DDP_COMPONENT_COLOR0,
+	.comp_power_on = mediatek_color_start,
+};
+
+static const struct mediatek_ddp_comp ddp_color1 = {
+	.comp_type = DDP_COMPONENT_COLOR1,
+	.comp_power_on = mediatek_color_start,
+};
+
+static const struct mediatek_ddp_comp ddp_dpi0 = {
+	.comp_type = DDP_COMPONENT_DPI0,
+};
+
+static const struct mediatek_ddp_comp ddp_dsi0 = {
+	.comp_type = DDP_COMPONENT_DSI0,
+};
+
+static const struct mediatek_ddp_comp ddp_gamma = {
+	.comp_type = DDP_COMPONENT_GAMMA,
+};
+
+static const struct mediatek_ddp_comp ddp_od = {
+	.comp_type = DDP_COMPONENT_OD,
+	.comp_config = mediatek_od_config,
+	.comp_power_on = mediatek_od_start,
+};
+
+static const struct mediatek_ddp_comp ddp_ovl0 = {
+	.comp_type = DDP_COMPONENT_OVL0,
+	.comp_config = mediatek_ovl_config,
+	.comp_power_on = mediatek_ovl_start,
+	.comp_enable_vblank = mediatek_ovl_enable_vblank,
+	.comp_disable_vblank = mediatek_ovl_disable_vblank,
+	.comp_clear_vblank = mediatek_ovl_clear_vblank,
+	.comp_layer_on = mediatek_ovl_layer_on,
+	.comp_layer_off = mediatek_ovl_layer_off,
+	.comp_layer_config = mediatek_ovl_layer_config,
+	.comp_layer_config_cursor = mediatek_ovl_layer_config_cursor,
+};
+
+static const struct mediatek_ddp_comp ddp_ovl1 = {
+	.comp_type = DDP_COMPONENT_OVL1,
+	.comp_config = mediatek_ovl_config,
+	.comp_power_on = mediatek_ovl_start,
+	.comp_enable_vblank = mediatek_ovl_enable_vblank,
+	.comp_disable_vblank = mediatek_ovl_disable_vblank,
+	.comp_clear_vblank = mediatek_ovl_clear_vblank,
+	.comp_layer_on = mediatek_ovl_layer_on,
+	.comp_layer_off = mediatek_ovl_layer_off,
+	.comp_layer_config = mediatek_ovl_layer_config,
+	.comp_layer_config_cursor = mediatek_ovl_layer_config_cursor,
+};
+
+static const struct mediatek_ddp_comp ddp_pwm0 = {
+	.comp_type = DDP_COMPONENT_PWM0,
+};
+
+static const struct mediatek_ddp_comp ddp_rdma0 = {
+	.comp_type = DDP_COMPONENT_RDMA0,
+	.comp_config = mediatek_rdma_config,
+	.comp_power_on = mediatek_rdma_start,
+};
+
+static const struct mediatek_ddp_comp ddp_rdma1 = {
+	.comp_type = DDP_COMPONENT_RDMA1,
+	.comp_config = mediatek_rdma_config,
+	.comp_power_on = mediatek_rdma_start,
+};
+
+static const struct mediatek_ddp_comp ddp_ufoe = {
+	.comp_type = DDP_COMPONENT_UFOE,
+	.comp_power_on = mediatek_ufoe_start,
+};
+
+struct mediatek_ddp_comp *mediatek_ddp_get_comp(
+	char *comp_name)
 {
-	writel(COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
-		color_base + DISP_COLOR_CFG_MAIN);
-	writel(0x1, color_base + DISP_COLOR_START);
+	if (!strcmp(comp_name, "AAL"))
+		return &ddp_aal;
+
+	if (!strcmp(comp_name, "COLOR0"))
+		return &ddp_color0;
+
+	if (!strcmp(comp_name, "COLOR1"))
+		return &ddp_color1;
+
+	if (!strcmp(comp_name, "DPI0"))
+		return &ddp_dpi0;
+
+	if (!strcmp(comp_name, "DSI0"))
+		return &ddp_dsi0;
+
+	if (!strcmp(comp_name, "GAMMA"))
+		return &ddp_gamma;
+
+	if (!strcmp(comp_name, "OD"))
+		return &ddp_od;
+
+	if (!strcmp(comp_name, "OVL0"))
+		return &ddp_ovl0;
+
+	if (!strcmp(comp_name, "OVL1"))
+		return &ddp_ovl1;
+
+	if (!strcmp(comp_name, "PWM0"))
+		return &ddp_pwm0;
+
+	if (!strcmp(comp_name, "RDMA0"))
+		return &ddp_rdma0;
+
+	if (!strcmp(comp_name, "RDMA1"))
+		return &ddp_rdma1;
+
+	if (!strcmp(comp_name, "UFOE"))
+		return &ddp_ufoe;
+
+	return NULL;
 }
-
-void main_disp_path_power_on(unsigned int width, unsigned int height,
-		void __iomem *ovl_base,
-		void __iomem *rdma_base,
-		void __iomem *color_base,
-		void __iomem *ufoe_base,
-		void __iomem *od_base)
-{
-	mediatek_ovl_config(ovl_base, width, height);
-	mediatek_rdma_config_direct_link(rdma_base, width, height);
-
-	mediatek_ovl_start(ovl_base);
-	mediatek_rdma_start(rdma_base);
-	mediatek_od_start(od_base, width, height);
-	mediatek_ufoe_start(ufoe_base);
-	mediatek_color_start(color_base);
-}
-
 

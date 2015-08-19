@@ -14,7 +14,12 @@
 #ifndef MEDIATEK_DRM_DDP_H
 #define MEDIATEK_DRM_DDP_H
 
+#if 1
 void mediatek_ddp_main_path_setup(struct device *dev);
+void mediatek_ddp_ext_path_setup(struct device *dev);
+#endif
+void mediatek_ddp_add_comp_to_path(struct device *dev,
+	unsigned int pipe, unsigned int prev_comp, unsigned int curr_comp);
 
 void mediatek_ddp_clock_on(struct device *dev);
 void mediatek_ddp_clock_off(struct device *dev);

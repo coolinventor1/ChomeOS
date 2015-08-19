@@ -30,7 +30,7 @@
 #include "mediatek_drm_fb.h"
 #include "mediatek_drm_gem.h"
 #include "mediatek_drm_dmabuf.h"
-
+#include "mediatek_drm_debugfs.h"
 
 #define DRIVER_NAME "mediatek"
 #define DRIVER_DESC "Mediatek SoC DRM"
@@ -123,6 +123,9 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 
 #ifdef CONFIG_DRM_MEDIATEK_FBDEV
 	mtk_fbdev_create(dev);
+#endif
+#ifdef CONFIG_DEBUG_FS
+	mediatek_drm_debugfs_init(dev);
 #endif
 
 	return 0;
@@ -472,15 +475,15 @@ static int mediatek_drm_init(void)
 		return err;
 	}
 
-	err = platform_driver_register(&mtk_dsi_driver);
+	err = platform_driver_register(&mediatek_crtc_ddp_driver);
 	if (err < 0) {
-		DRM_DEBUG_DRIVER("register dsi driver fail.\n");
+		DRM_DEBUG_DRIVER("register crtc_ddp driver fail.\n");
 		return err;
 	}
 
-	err = platform_driver_register(&mediatek_crtc_main_driver);
+	err = platform_driver_register(&mtk_dsi_driver);
 	if (err < 0) {
-		DRM_DEBUG_DRIVER("register crtc_main driver fail.\n");
+		DRM_DEBUG_DRIVER("register dsi driver fail.\n");
 		return err;
 	}
 
@@ -494,7 +497,7 @@ static int mediatek_drm_init(void)
 static void mediatek_drm_exit(void)
 {
 	platform_driver_unregister(&mediatek_drm_platform_driver);
-	platform_driver_unregister(&mediatek_crtc_main_driver);
+	platform_driver_unregister(&mediatek_crtc_ddp_driver);
 	platform_driver_unregister(&mtk_dsi_driver);
 	platform_driver_unregister(&mediatek_ddp_driver);
 }

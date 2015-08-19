@@ -20,6 +20,7 @@
 
 #include "mediatek_drm_crtc.h"
 #include "mediatek_drm_ddp.h"
+#include "mediatek_drm_ddp_comp.h"
 
 
 #define DISP_REG_CONFIG_DISP_OVL0_MOUT_EN	0x040
@@ -30,7 +31,7 @@
 #define DISP_REG_CONFIG_DISP_COLOR0_SEL_IN	0x084
 #define DISP_REG_CONFIG_DISP_COLOR1_SEL_IN	0x088
 #define DISP_REG_CONFIG_DPI_SEL_IN		0x0ac
-#define DISP_REG_CONFIG_DISP_PATH1_SOUT_SEL_IN	0x0c8
+#define DISP_REG_CONFIG_DISP_RDMA1_MOUT_EN	0x0c8
 #define DISP_REG_CONFIG_MMSYS_CG_CON0		0x100
 
 #define DISP_REG_CONFIG_MUTEX_EN(n)      (0x20 + 0x20 * n)
@@ -38,19 +39,29 @@
 #define DISP_REG_CONFIG_MUTEX_SOF(n)     (0x30 + 0x20 * n)
 
 #define MUTEX_MOD_OVL0		11
+#define MUTEX_MOD_OVL1		12
 #define MUTEX_MOD_RDMA0		13
+#define MUTEX_MOD_RDMA1		14
 #define MUTEX_MOD_COLOR0	18
+#define MUTEX_MOD_COLOR1	19
 #define MUTEX_MOD_AAL		20
+#define MUTEX_MOD_GAMMA		21
 #define MUTEX_MOD_UFOE		22
 #define MUTEX_MOD_PWM0		23
 #define MUTEX_MOD_OD		25
 
 #define MUTEX_SOF_DSI0		1
+#define MUTEX_SOF_DPI0		3
 
 #define OVL0_MOUT_EN_COLOR0	0x1
 #define OD_MOUT_EN_RDMA0	0x1
 #define UFOE_MOUT_EN_DSI0	0x1
 #define COLOR0_SEL_IN_OVL0	0x1
+#define OVL1_MOUT_EN_COLOR1	0x1
+#define GAMMA_MOUT_EN_RDMA1 0x1
+#define RDMA1_MOUT_DPI0		0x2
+#define DPI0_SEL_IN_RDMA1	0x1
+#define COLOR1_SEL_IN_OVL1	0x1
 
 struct ddp_context {
 	struct device			*dev;
@@ -62,54 +73,72 @@ struct ddp_context {
 
 	void __iomem			*config_regs;
 	void __iomem			*mutex_regs;
-
-	bool				pending_ovl_config;
-	bool				pending_ovl_enable;
-	unsigned int			pending_ovl_addr;
-	unsigned int			pending_ovl_width;
-	unsigned int			pending_ovl_height;
-	unsigned int			pending_ovl_pitch;
-	unsigned int			pending_ovl_format;
-
-	bool pending_ovl_cursor_config;
-	bool pending_ovl_cursor_enable;
-	unsigned int pending_ovl_cursor_addr;
-	int pending_ovl_cursor_x;
-	int pending_ovl_cursor_y;
 };
 
 
-static void disp_config_main_path_connection(void __iomem *disp_base)
-{
-	writel(OVL0_MOUT_EN_COLOR0,
-		disp_base + DISP_REG_CONFIG_DISP_OVL0_MOUT_EN);
-	writel(OD_MOUT_EN_RDMA0, disp_base + DISP_REG_CONFIG_DISP_OD_MOUT_EN);
-	writel(UFOE_MOUT_EN_DSI0,
-		disp_base + DISP_REG_CONFIG_DISP_UFOE_MOUT_EN);
-	writel(COLOR0_SEL_IN_OVL0,
-		disp_base + DISP_REG_CONFIG_DISP_COLOR0_SEL_IN);
-}
+struct mediatek_ddp_comp_in_switch {
+	unsigned int reg_addr;
+	unsigned int mask;
+	unsigned int value;
+};
 
-static void disp_config_main_path_mutex(void __iomem *mutex_base)
-{
-	unsigned int id = 0;
+static struct mediatek_ddp_comp_in_switch
+	comp_in_switch[DDP_COMPONENT_TYPE_MAX][DDP_COMPONENT_TYPE_MAX];
 
-	writel((1 << MUTEX_MOD_OVL0 | 1 << MUTEX_MOD_RDMA0 |
-		1 << MUTEX_MOD_COLOR0 | 1 << MUTEX_MOD_AAL |
-		1 << MUTEX_MOD_UFOE | 1 << MUTEX_MOD_PWM0 |
-		1 << MUTEX_MOD_OD),
-		mutex_base + DISP_REG_CONFIG_MUTEX_MOD(id));
+struct mediatek_ddp_comp_out_enable {
+	unsigned int reg_addr;
+	unsigned int value;
+};
 
-	writel(MUTEX_SOF_DSI0, mutex_base + DISP_REG_CONFIG_MUTEX_SOF(id));
-	writel(1, mutex_base + DISP_REG_CONFIG_MUTEX_EN(id));
-}
+static struct mediatek_ddp_comp_out_enable
+	comp_out_enable[DDP_COMPONENT_TYPE_MAX][DDP_COMPONENT_TYPE_MAX];
 
-void mediatek_ddp_main_path_setup(struct device *dev)
+static unsigned int mutex_mod[DDP_COMPONENT_TYPE_MAX];
+
+void mediatek_ddp_add_comp_to_path(struct device *dev,
+	unsigned int pipe, unsigned int curr_comp, unsigned int next_comp)
 {
 	struct ddp_context *ddp = dev_get_drvdata(dev);
+	unsigned int reg;
+	unsigned int reg_addr;
+	unsigned int mask;
+	unsigned int value;
 
-	disp_config_main_path_connection(ddp->config_regs);
-	disp_config_main_path_mutex(ddp->mutex_regs);
+	reg_addr = comp_out_enable[curr_comp][next_comp].reg_addr;
+	value = comp_out_enable[curr_comp][next_comp].value;
+	if (reg_addr) {
+		reg = readl(ddp->config_regs + reg_addr);
+		reg |= value;
+		writel(reg, ddp->config_regs + reg_addr);
+	}
+
+	reg_addr = comp_in_switch[curr_comp][next_comp].reg_addr;
+	mask = comp_in_switch[curr_comp][next_comp].mask;
+	value = comp_in_switch[curr_comp][next_comp].value;
+	if (reg_addr) {
+		reg = readl(ddp->config_regs + reg_addr);
+		reg &= ~mask;
+		reg |= value;
+		writel(reg, ddp->config_regs + reg_addr);
+	}
+
+	reg = readl(ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_MOD(pipe));
+	reg |= (1 << mutex_mod[curr_comp]) | (1 << mutex_mod[next_comp]);
+	writel(reg, ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_MOD(pipe));
+
+	switch (next_comp) {
+	case DDP_COMPONENT_DSI0:
+		writel(MUTEX_SOF_DSI0,
+			ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_SOF(pipe));
+		writel(1, ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_EN(pipe));
+		break;
+	case DDP_COMPONENT_DPI0:
+		writel(MUTEX_SOF_DPI0,
+			ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_SOF(pipe));
+		writel(1, ddp->mutex_regs + DISP_REG_CONFIG_MUTEX_EN(pipe));
+		break;
+	}
+
 }
 
 void mediatek_ddp_clock_on(struct device *dev)
@@ -135,6 +164,72 @@ void mediatek_ddp_clock_off(struct device *dev)
 
 	/* disp_mtcmos */
 	pm_runtime_put_sync(dev);
+}
+
+static void ddp_comp_table_setup(void)
+{
+	comp_out_enable[DDP_COMPONENT_OVL0][DDP_COMPONENT_COLOR0].
+		reg_addr = DISP_REG_CONFIG_DISP_OVL0_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_OVL0][DDP_COMPONENT_COLOR0].
+		value = OVL0_MOUT_EN_COLOR0;
+
+	comp_out_enable[DDP_COMPONENT_OD][DDP_COMPONENT_RDMA0].
+		reg_addr = DISP_REG_CONFIG_DISP_OD_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_OD][DDP_COMPONENT_RDMA0].
+		value = OD_MOUT_EN_RDMA0;
+
+	comp_out_enable[DDP_COMPONENT_UFOE][DDP_COMPONENT_DSI0].
+		reg_addr = DISP_REG_CONFIG_DISP_UFOE_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_UFOE][DDP_COMPONENT_DSI0].
+		value = UFOE_MOUT_EN_DSI0;
+
+	comp_in_switch[DDP_COMPONENT_OVL0][DDP_COMPONENT_COLOR0].
+		reg_addr = DISP_REG_CONFIG_DISP_COLOR0_SEL_IN;
+	comp_in_switch[DDP_COMPONENT_OVL0][DDP_COMPONENT_COLOR0].
+		mask = COLOR0_SEL_IN_OVL0;
+	comp_in_switch[DDP_COMPONENT_OVL0][DDP_COMPONENT_COLOR0].
+		value = COLOR0_SEL_IN_OVL0;
+
+	comp_out_enable[DDP_COMPONENT_OVL1][DDP_COMPONENT_COLOR1].
+		reg_addr = DISP_REG_CONFIG_DISP_OVL1_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_OVL1][DDP_COMPONENT_COLOR1].
+		value = OVL1_MOUT_EN_COLOR1;
+
+	comp_out_enable[DDP_COMPONENT_GAMMA][DDP_COMPONENT_RDMA1].
+		reg_addr = DISP_REG_CONFIG_DISP_GAMMA_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_GAMMA][DDP_COMPONENT_RDMA1].
+		value = GAMMA_MOUT_EN_RDMA1;
+
+	comp_out_enable[DDP_COMPONENT_RDMA1][DDP_COMPONENT_DPI0].
+		reg_addr = DISP_REG_CONFIG_DISP_RDMA1_MOUT_EN;
+	comp_out_enable[DDP_COMPONENT_RDMA1][DDP_COMPONENT_DPI0].
+		value = RDMA1_MOUT_DPI0;
+
+	comp_in_switch[DDP_COMPONENT_RDMA1][DDP_COMPONENT_DPI0].
+		reg_addr = DISP_REG_CONFIG_DPI_SEL_IN;
+	comp_in_switch[DDP_COMPONENT_RDMA1][DDP_COMPONENT_DPI0].
+		mask = DPI0_SEL_IN_RDMA1;
+	comp_in_switch[DDP_COMPONENT_RDMA1][DDP_COMPONENT_DPI0].
+		value = DPI0_SEL_IN_RDMA1;
+
+	comp_in_switch[DDP_COMPONENT_OVL1][DDP_COMPONENT_COLOR1].
+		reg_addr = DISP_REG_CONFIG_DISP_COLOR1_SEL_IN;
+	comp_in_switch[DDP_COMPONENT_OVL1][DDP_COMPONENT_COLOR1].
+		mask = COLOR1_SEL_IN_OVL1;
+	comp_in_switch[DDP_COMPONENT_OVL1][DDP_COMPONENT_COLOR1].
+		value = COLOR1_SEL_IN_OVL1;
+
+	mutex_mod[DDP_COMPONENT_AAL] = MUTEX_MOD_AAL;
+	mutex_mod[DDP_COMPONENT_COLOR0] = MUTEX_MOD_COLOR0;
+	mutex_mod[DDP_COMPONENT_COLOR1] = MUTEX_MOD_COLOR1;
+	mutex_mod[DDP_COMPONENT_GAMMA] = MUTEX_MOD_GAMMA;
+	mutex_mod[DDP_COMPONENT_OD] = MUTEX_MOD_OD;
+	mutex_mod[DDP_COMPONENT_OVL0] = MUTEX_MOD_OVL0;
+	mutex_mod[DDP_COMPONENT_OVL1] = MUTEX_MOD_OVL1;
+	mutex_mod[DDP_COMPONENT_PWM0] = MUTEX_MOD_PWM0;
+	mutex_mod[DDP_COMPONENT_RDMA0] = MUTEX_MOD_RDMA0;
+	mutex_mod[DDP_COMPONENT_RDMA1] = MUTEX_MOD_RDMA1;
+	mutex_mod[DDP_COMPONENT_UFOE] = MUTEX_MOD_UFOE;
 }
 
 static int ddp_probe(struct platform_device *pdev)
@@ -171,6 +266,8 @@ static int ddp_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, ddp);
 
 	pm_runtime_enable(dev);
+
+	ddp_comp_table_setup();
 
 	return 0;
 

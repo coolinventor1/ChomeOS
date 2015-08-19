@@ -16,23 +16,45 @@
 
 #define OVL_LAYER_NR	4
 
-void mediatek_od_enable_vblank(void __iomem *drm_disp_base);
-void mediatek_od_disable_vblank(void __iomem *drm_disp_base);
-void mediatek_od_clear_vblank(void __iomem *drm_disp_base);
-void mediatek_ovl_config(void __iomem *ovl_base,
-		unsigned int w, unsigned int h);
-void mediatek_ovl_layer_on(void __iomem *ovl_base);
-void mediatek_ovl_layer_off(void __iomem *ovl_base);
-void mediatek_ovl_layer_config(void __iomem *ovl_base,
-		unsigned int addr, unsigned int width, unsigned int height,
-		unsigned int pitch,	unsigned int format);
-void mediatek_ovl_layer_config_cursor(void __iomem *ovl_base,
-		bool enable, unsigned int addr, int x, int y, int w, int h);
 
-void main_disp_path_power_on(unsigned int width, unsigned int height,
-		void __iomem *ovl_base,	void __iomem *rdma_base,
-		void __iomem *color_base, void __iomem *ufoe_base,
-		void __iomem *od_base);
+enum {
+	DDP_COMPONENT_AAL,
+	DDP_COMPONENT_COLOR0,
+	DDP_COMPONENT_COLOR1,
+	DDP_COMPONENT_DPI0,
+	DDP_COMPONENT_DSI0,
+	DDP_COMPONENT_GAMMA,
+	DDP_COMPONENT_OD,
+	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_OVL1,
+	DDP_COMPONENT_PWM0,
+	DDP_COMPONENT_RDMA0,
+	DDP_COMPONENT_RDMA1,
+	DDP_COMPONENT_UFOE,
+	DDP_COMPONENT_TYPE_MAX,
+};
+
+struct mediatek_ddp_comp {
+	unsigned int	comp_type;
+	void (*comp_config)(void __iomem *ovl_base,
+		unsigned int w, unsigned int h);
+	void (*comp_power_on)(void __iomem *ovl_base);
+	void (*comp_power_off)(void __iomem *ovl_base);
+	void (*comp_enable_vblank)(void __iomem *ovl_base);
+	void (*comp_disable_vblank)(void __iomem *ovl_base);
+	void (*comp_clear_vblank)(void __iomem *ovl_base);
+	void (*comp_layer_on)(void __iomem *ovl_base);
+	void (*comp_layer_off)(void __iomem *ovl_base);
+	void (*comp_layer_config)(void __iomem *ovl_base,
+		unsigned int addr, unsigned int width, unsigned int height,
+		unsigned int pitch, unsigned int format);
+	void (*comp_layer_config_cursor)(void __iomem *ovl_base,
+		bool enable, unsigned int addr, int x, int y, int w, int h);
+};
+
+struct mediatek_ddp_comp *mediatek_ddp_get_comp(
+	char *comp_name);
+
 
 #endif /* MEDIATEK_DRM_DDP_COMP_H */
 

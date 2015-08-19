@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a45155aa_5ced3dfe",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-19T19:50:13Z",
+      "side": 1,
+      "message": "You\u0027re not initializing dc, so at best this is always going to be true. At worst, you\u0027ll have garbage in dc and you\u0027ll segfault",
+      "range": {
+        "startLine": 1327,
+        "startChar": 0,
+        "endLine": 1327,
+        "endChar": 11
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c442c9dd_3de4ef18",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-19T19:50:13Z",
+      "side": 1,
+      "message": "Can we just always do this?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 22
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

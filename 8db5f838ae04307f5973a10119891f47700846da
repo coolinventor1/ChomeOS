@@ -16,6 +16,24 @@
       "revId": "8db5f838ae04307f5973a10119891f47700846da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a8755c_05cefed8",
+        "filename": "security/tlk_driver/ote_asm.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T06:20:50Z",
+      "side": 1,
+      "message": "We tried to adhere to linux kernel coding standards. Some times we overlooked the guidelines like here. \nThis particular files is cleaned up in head version though :)",
+      "parentUuid": "6a09e4dc_e05316e9",
+      "revId": "8db5f838ae04307f5973a10119891f47700846da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

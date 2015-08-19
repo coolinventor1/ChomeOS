@@ -101,7 +101,21 @@ static void tegra_atomic_wait_for_flip_complete(struct drm_device *dev,
 					crtc->state->event == NULL :
 					old_crtc_state->last_vblank_count !=
 						drm_vblank_count(dev, i),
-				msecs_to_jiffies(50));
+				msecs_to_jiffies(250));
+
+		if (crtc->primary && crtc->primary->state
+			&& crtc->primary->state->fb) {
+			struct tegra_bo *bo;
+			struct drm_framebuffer *fb = crtc->primary->state->fb;
+
+			bo = tegra_fb_get_plane(crtc->primary->state->fb, 0);
+
+			if (!ret)
+				DRM_ERROR("Timeout FB=%x/%p %p\n",
+					fb->base.id,
+					bo->paddr + fb->offsets[0],
+					crtc->state->event);
+		}
 
 		drm_crtc_vblank_put(crtc);
 	}

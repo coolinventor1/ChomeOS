@@ -308,19 +308,21 @@ static void hwzram_free_page(struct hwzram *hwzram, size_t index)
 	if (hwzram_test_flag(meta, index, HWZRAM_DRV_ZERO)) {
 		hwzram_clear_flag(meta, index, HWZRAM_DRV_ZERO);
 		atomic64_dec(&hwzram->stats.zero_pages);
+		atomic64_dec(&hwzram->stats.pages_stored);
+		return;
 	}
 
-	hwzram_impl_free_buffers(hwzram->hwz,
+	if (hwzram_get_obj_size(meta, index)) {
+		hwzram_impl_free_buffers(hwzram->hwz,
 				 meta->table[index].compressed_buffers);
-	memset(meta->table[index].compressed_buffers, 0,
-	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
+		memset(meta->table[index].compressed_buffers, 0,
+		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
-	atomic64_sub(hwzram_get_obj_size(meta, index),
-			&hwzram->stats.compr_data_size);
-	atomic64_dec(&hwzram->stats.pages_stored);
-
-
-	hwzram_set_obj_size(meta, index, 0);
+		atomic64_sub(hwzram_get_obj_size(meta, index),
+			     &hwzram->stats.compr_data_size);
+		atomic64_dec(&hwzram->stats.pages_stored);
+		hwzram_set_obj_size(meta, index, 0);
+	}
 }
 
 static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
@@ -393,8 +395,8 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	u32 index = cmpl->index;
 	unsigned int compr_size = cmpl->compr_size;
 
-	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%pap\n", __func__, index,
-		 compr_size, &cmpl->buffers[0]);
+	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%pap\n", __func__,
+		 index, compr_size, &cmpl->buffers[0]);
 
 	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	hwzram_free_page(hwzram, index);

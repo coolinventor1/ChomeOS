@@ -469,6 +469,7 @@ int tegra_powergate_power_on(int id)
 
 	return ret;
 }
+EXPORT_SYMBOL(tegra_powergate_power_on);
 
 /**
  * tegra_powergate_power_off() - power off partition
@@ -506,6 +507,7 @@ int tegra_powergate_is_powered(int id)
 	status = tegra_pmc_readl(PWRGATE_STATUS) & (1 << id);
 	return !!status;
 }
+EXPORT_SYMBOL(tegra_powergate_is_powered);
 
 static int __tegra_powergate_remove_clamping(int id)
 {

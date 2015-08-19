@@ -61,21 +61,58 @@ static int isp_power_off(struct device *dev)
 	struct isp *isp = dev_get_drvdata(dev);
 	int err;
 
-	err = reset_control_assert(isp->rst);
-	if (err)
-		return err;
-
+	reset_control_assert(isp->rst);
 	clk_disable_unprepare(isp->clk);
-
-	return tegra_powergate_power_off(isp->config->powergate_id);
+	err = tegra_powergate_power_off(isp->config->powergate_id);
+	WARN_ON(err);
+	err = tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	WARN_ON(err);
+	return 0;
 }
 
 static int isp_power_on(struct device *dev)
 {
 	struct isp *isp = dev_get_drvdata(dev);
+        int err;
 
-	return tegra_powergate_sequence_power_up(isp->config->powergate_id,
-						 isp->clk, isp->rst);
+	if (!tegra_powergate_is_powered(TEGRA_POWERGATE_SOR)) {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+		err = tegra_powergate_remove_clamping(TEGRA_POWERGATE_SOR);
+		if (err)
+			goto err_power_on_sor;
+
+	} else {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+	}
+
+	if (!tegra_powergate_is_powered(isp->config->powergate_id)) {
+		err = tegra_powergate_sequence_power_up(isp->config->powergate_id,
+							isp->clk, isp->rst);
+		if (err)
+			goto err_power_on_sor;
+	} else {
+		err = tegra_powergate_power_on(isp->config->powergate_id);
+		if (err)
+			goto err_power_on_sor;
+
+		reset_control_assert(isp->rst);
+		err = clk_prepare_enable(isp->clk);
+		usleep_range(10, 20);
+		if (err)
+			goto err_clk_enable;
+	}
+
+	return 0;
+
+err_clk_enable:
+	tegra_powergate_power_off(isp->config->powergate_id);
+err_power_on_sor:
+	tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	return err;
 }
 
 static void isp_reset(struct device *dev)
@@ -243,6 +280,7 @@ static int isp_probe(struct platform_device *pdev)
 	int alias_id;
 	int err;
 
+	dev_info(&pdev->dev, "probing\n");
 	alias_id = of_alias_get_id(pdev->dev.of_node, "isp");
 	if (alias_id == 0)
 		match = of_match_node(ispa_match, pdev->dev.of_node);

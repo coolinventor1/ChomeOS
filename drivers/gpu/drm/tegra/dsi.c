@@ -24,6 +24,7 @@
 
 #include <video/mipi_display.h>
 
+#include <soc/tegra/pmc.h>
 #include "dc.h"
 #include "drm.h"
 #include "dsi.h"
@@ -1531,6 +1532,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int err;
 
+	dev_info(&pdev->dev, "probing");
 	dsi = devm_kzalloc(&pdev->dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1548,7 +1550,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 	err = tegra_output_probe(&dsi->output);
 	if (err < 0)
 		return err;
-
+        dev_info(&pdev->dev, "%s %d\n", __func__,__LINE__);
 	dsi->output.connector.polled = DRM_CONNECTOR_POLL_HPD;
 
 	/*
@@ -1571,6 +1573,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 		goto reset;
 	}
 
+        dev_info(&pdev->dev, "%s %d\n", __func__,__LINE__);
 	err = clk_prepare_enable(dsi->clk);
 	if (err < 0) {
 		dev_err(&pdev->dev, "cannot enable DSI clock\n");
@@ -1610,6 +1613,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 		goto disable_clk_lp;
 	}
 
+        dev_info(&pdev->dev, "%s %d\n", __func__,__LINE__);
 	err = tegra_dsi_setup_clocks(dsi);
 	if (err < 0) {
 		dev_err(&pdev->dev, "cannot setup clocks\n");
@@ -1629,6 +1633,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 		goto disable_vdd;
 	}
 
+        dev_info(&pdev->dev, "%s %d\n", __func__,__LINE__);
 	dsi->host.ops = &tegra_dsi_host_ops;
 	dsi->host.dev = &pdev->dev;
 
@@ -1638,6 +1643,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 		goto mipi_free;
 	}
 
+        dev_info(&pdev->dev, "%s %d\n", __func__,__LINE__);
 	INIT_LIST_HEAD(&dsi->client.list);
 	dsi->client.ops = &dsi_client_ops;
 	dsi->client.dev = &pdev->dev;
@@ -1651,6 +1657,7 @@ static int tegra_dsi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dsi);
 
+	dev_info(&pdev->dev, "Initialized\n");
 	return 0;
 
 unregister:

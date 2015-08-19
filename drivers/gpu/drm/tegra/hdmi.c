@@ -1460,6 +1460,7 @@ static int tegra_hdmi_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int err;
 
+	dev_info(&pdev->dev, "probing");
 	match = of_match_node(tegra_hdmi_of_match, pdev->dev.of_node);
 	if (!match)
 		return -ENODEV;
@@ -1545,6 +1546,7 @@ static int tegra_hdmi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, hdmi);
 
+	dev_info(&pdev->dev, "Initialized");
 	return 0;
 }
 

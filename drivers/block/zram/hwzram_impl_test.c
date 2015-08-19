@@ -205,3 +205,4 @@ static void __exit hwzram_impl_test_exit(void)
 
 module_init(hwzram_impl_test_init);
 module_exit(hwzram_impl_test_exit);
+MODULE_LICENSE("GPL");

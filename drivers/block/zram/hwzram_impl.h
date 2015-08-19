@@ -174,18 +174,16 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       struct page *page,
 				       uint16_t compr_size,
-				       phys_addr_t *bufs,
-				       unsigned int num_bufs);
+				       phys_addr_t *bufs);
 
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
-			 phys_addr_t *buf, unsigned int buf_count);
+			 phys_addr_t *buf);
 
 /*
  * free a set of buffers which were returned through a compression
  * command completion
  */
-void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs,
-			      unsigned int num_bufs);
+void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs);
 
 uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz);
 

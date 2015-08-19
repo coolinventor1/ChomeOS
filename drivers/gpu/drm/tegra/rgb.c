@@ -245,6 +245,7 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
 	struct tegra_rgb *rgb;
 	int err;
 
+	dev_info(dc->dev, "probing");
 	np = of_get_child_by_name(dc->dev->of_node, "rgb");
 	if (!np || !of_device_is_available(np))
 		return -ENODEV;
@@ -281,6 +282,7 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
 
 	dc->rgb = &rgb->output;
 
+	dev_info(dc->dev, "Initialized");
 	return 0;
 }
 

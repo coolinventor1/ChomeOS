@@ -1392,6 +1392,7 @@ static int tegra_sor_init(struct host1x_client *client)
 	if (!sor->dpaux)
 		return -ENODEV;
 
+	dev_info(client->dev, "%s\n",__func__);
 	sor->output.dev = sor->dev;
 
 	drm_connector_init(drm, &sor->output.connector,
@@ -1504,6 +1505,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int err;
 
+	dev_info(&pdev->dev, "probing");
 	sor = devm_kzalloc(&pdev->dev, sizeof(*sor), GFP_KERNEL);
 	if (!sor)
 		return -ENOMEM;
@@ -1563,6 +1565,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, sor);
 
+	dev_info(&pdev->dev, "Initialized\n");
 	return 0;
 }
 

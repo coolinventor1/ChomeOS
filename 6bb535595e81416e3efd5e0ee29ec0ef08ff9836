@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4fb1585_44d8a497",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-19T17:37:17Z",
+      "side": 1,
+      "message": "Why not -ENOMEM?",
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a8755c_502b5206",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-19T17:37:17Z",
+      "side": 1,
+      "message": "Can we factor out the above into a helper function so that we free hostcmd_buf in one place?",
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04806112_a91b14fd",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-19T17:37:17Z",
+      "side": 1,
+      "message": "You can not hold a spinlock while copying to userspace since it may cause a page fault and sleep.",
+      "range": {
+        "startLine": 1259,
+        "startChar": 0,
+        "endLine": 1261,
+        "endChar": 38
+      },
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

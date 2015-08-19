@@ -25,6 +25,7 @@
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
 #include <linux/iommu.h>
+#include <uapi/drm/tegra_drm.h>
 
 #include "drm.h"
 #include "falcon.h"
@@ -64,6 +65,7 @@ struct vic {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+	struct clk *floor_clk;
 	struct reset_control *rst;
 
 	struct fce fce;
@@ -93,6 +95,7 @@ static int vic_power_off(struct device *dev)
 	if (err)
 		return err;
 
+	clk_disable_unprepare(vic->floor_clk);
 	clk_disable_unprepare(vic->clk);
 
 	return tegra_powergate_power_off(vic->config->powergate_id);
@@ -107,11 +110,16 @@ static int vic_power_on(struct device *dev)
 	if (err)
 		return err;
 
+	err = clk_prepare_enable(vic->floor_clk);
+	if (err) {
+		dev_err(dev, "Fail to enable floor clk\n");
+		goto err_clk_enable;
+	}
 	err = tegra_powergate_sequence_power_up(vic->config->powergate_id,
 						vic->clk, vic->rst);
 	if (err) {
-		falcon_power_off(&vic->falcon);
-		return err;
+		dev_err(dev, "Fail to power up\n");
+		goto err_power_up;
 	}
 
 	/*
@@ -124,6 +132,13 @@ static int vic_power_on(struct device *dev)
 	writel(0xffffffff, vic->falcon.regs + NV_PVIC_THI_SLCG_OVERRIDE_HIGH_A);
 
 	return 0;
+
+err_power_up:
+	clk_disable_unprepare(vic->floor_clk);
+err_clk_enable:
+	falcon_power_off(&vic->falcon);
+	return err;
+
 }
 
 static void vic_finalize_poweron(struct vic *vic)
@@ -222,9 +237,29 @@ static int vic_exit(struct host1x_client *client)
 	return err;
 }
 
+static int vic_set_clk_rate(struct host1x_client *client, u64 data,
+				u32 type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vic *vic = to_vic(drm);
+
+	switch (type) {
+	case DRM_TEGRA_REQ_TYPE_CLK_FLOOR_KHZ:
+		return clk_set_rate(vic->floor_clk, data);
+	case DRM_TEGRA_REQ_TYPE_CLK_KHZ:
+		return clk_set_rate(vic->clk, data);
+	default:
+		dev_err(vic->dev, "Unknow clk request\n");
+		return -EINVAL;
+	}
+
+
+}
+
 static const struct host1x_client_ops vic_client_ops = {
 	.init = vic_init,
 	.exit = vic_exit,
+	.set_clk_rate = vic_set_clk_rate
 };
 
 static int vic_open_channel(struct tegra_drm_client *client,
@@ -373,11 +408,18 @@ static int vic_probe(struct platform_device *pdev)
 	if (IS_ERR(vic->falcon.regs))
 		return PTR_ERR(vic->falcon.regs);
 
-	vic->clk = devm_clk_get(dev, NULL);
+	vic->clk = devm_clk_get(dev, "vic");
 	if (IS_ERR(vic->clk)) {
 		dev_err(&pdev->dev, "cannot get clock\n");
 		return PTR_ERR(vic->clk);
 	}
+
+	vic->floor_clk = devm_clk_get(dev, "vic_floor");
+	if (IS_ERR(vic->floor_clk)) {
+		dev_err(&pdev->dev, "cannot get floor clk\n");
+		return PTR_ERR(vic->floor_clk);
+	}
+
 	vic->rst = devm_reset_control_get(&pdev->dev, "vic");
 	if (IS_ERR(vic->rst)) {
 		dev_err(&pdev->dev, "cannot get reset\n");

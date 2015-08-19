@@ -29,6 +29,7 @@
 #include <linux/module.h>
 #include <linux/regulator/consumer.h>
 #include <linux/reset.h>
+#include <soc/tegra/pmc.h>
 
 #include <asm/unaligned.h>
 
@@ -497,18 +498,89 @@ static inline void tegra_i2c_clock_disable(struct tegra_i2c_dev *i2c_dev)
 	if (!i2c_dev->hw->has_single_clk_source)
 		clk_disable(i2c_dev->fast_clk);
 }
+static int tegra_vi_i2c_power_enable(struct tegra_i2c_dev *i2c_dev)
+{
+	int err;
+	if (!tegra_powergate_is_powered(TEGRA_POWERGATE_SOR)) {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+		err = tegra_powergate_remove_clamping(TEGRA_POWERGATE_SOR);
+		if (err)
+			goto err_power_on_sor;
+
+	} else {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+	}
+
+	if (!tegra_powergate_is_powered(TEGRA_POWERGATE_VENC)) {
+		err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_VENC,
+						i2c_dev->div_clk,i2c_dev->rst);
+		if (err)
+			goto err_power_on_sor;
+	} else {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_VENC);
+		if (err)
+			goto err_power_on_sor;
+
+		reset_control_assert(i2c_dev->rst);
+		err = clk_prepare_enable(i2c_dev->div_clk);
+		usleep_range(10,20);
+		if (err)
+			goto err_clk_enable;
+	}
+
+	return 0;
+
+err_clk_enable:
+	tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
+err_power_on_sor:
+	tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	return err;
+}
+
+static int tegra_vi_i2c_power_disable(struct tegra_i2c_dev *i2c_dev)
+{
+	int err;
+	reset_control_assert(i2c_dev->rst);
+	clk_disable_unprepare(i2c_dev->div_clk);
+	err = tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
+	WARN_ON(err);
+	err = tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	WARN_ON(err);
+	return 0;
+}
 
 static inline int tegra_i2c_power_enable(struct tegra_i2c_dev *i2c_dev)
 {
-	if (i2c_dev->hw->has_regulator)
-		return regulator_enable(i2c_dev->reg);
+	int err;
+
+	if (i2c_dev->hw->has_regulator) {
+		err = regulator_enable(i2c_dev->reg);
+		if (err)
+			return err;
+	}
+	if (i2c_dev->hw->is_vi) {
+		err = tegra_vi_i2c_power_enable(i2c_dev);
+		if (err)
+			goto err_vi_power_enable;
+	}
 	return 0;
+
+err_vi_power_enable:
+	if (i2c_dev->hw->has_regulator)
+		regulator_disable(i2c_dev->reg);
+	return err;
 }
 
 static inline void tegra_i2c_power_disable(struct tegra_i2c_dev *i2c_dev)
 {
 	if (i2c_dev->hw->has_regulator)
 		regulator_disable(i2c_dev->reg);
+	if (i2c_dev->hw->is_vi)
+		tegra_vi_i2c_power_disable(i2c_dev);
 }
 
 static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
@@ -890,6 +962,7 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 	int clk_multiplier = I2C_CLK_MULTIPLIER_STD_FAST_MODE;
 	struct clk *c;
 
+        dev_info(&pdev->dev, "probing\n");
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	base = devm_ioremap_resource(&pdev->dev, mem);
 	if (IS_ERR(base))
@@ -983,11 +1056,11 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 	}
 
 	if (i2c_dev->hw->is_vi) {
+
 		static int defer = 0;
 
 		if (defer++ < 2)
 			return -EPROBE_DEFER;
-
 		i2c_dev->slow_clk = devm_clk_get(&pdev->dev, "slow-clk");
 		if (IS_ERR(i2c_dev->slow_clk)) {
 			dev_err(&pdev->dev, "missing slow clock");
@@ -1038,7 +1111,7 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 		dev_err(i2c_dev->dev, "Clock prepare failed %d\n", ret);
 		goto unprepare_fast_clk;
 	}
-
+	tegra_i2c_power_enable(i2c_dev);
 	ret = tegra_i2c_init(i2c_dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to initialize i2c controller");
@@ -1068,6 +1141,8 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 		goto unprepare_div_clk;
 	}
 
+	tegra_i2c_power_disable(i2c_dev);
+        dev_info(&pdev->dev, "Initialized\n");
 	return 0;
 
 unprepare_div_clk:
@@ -1096,7 +1171,7 @@ static int tegra_i2c_remove(struct platform_device *pdev)
 static int tegra_i2c_suspend(struct device *dev)
 {
 	struct tegra_i2c_dev *i2c_dev = dev_get_drvdata(dev);
-
+	dev_info(dev, "%s\n", __func__);
 	i2c_lock_adapter(&i2c_dev->adapter);
 	i2c_dev->is_suspended = true;
 	i2c_unlock_adapter(&i2c_dev->adapter);
@@ -1109,13 +1184,13 @@ static int tegra_i2c_resume(struct device *dev)
 	struct tegra_i2c_dev *i2c_dev = dev_get_drvdata(dev);
 	int ret;
 
+	dev_info(dev, "%s\n", __func__);
 	if (i2c_dev->i2c6_padctl_reg)
 		tegra_i2c_set_i2c6_padctl(i2c_dev->i2c6_padctl_reg);
 	if (i2c_dev->i2c6_powerup_reg)
 		tegra_i2c_set_i2c6_powerup(i2c_dev->i2c6_powerup_reg);
 
 	i2c_lock_adapter(&i2c_dev->adapter);
-
 	ret = tegra_i2c_init(i2c_dev);
 
 	if (ret) {

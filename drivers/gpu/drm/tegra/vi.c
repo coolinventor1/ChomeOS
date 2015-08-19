@@ -75,12 +75,12 @@ static int vi_power_off(struct device *dev)
 	if (err) {
 		reset_control_deassert(vi->rst);
 		dev_err(dev, "disable csi regulator failed");
-		return err;
 	}
 
 	clk_disable_unprepare(vi->clk);
-
-	return tegra_powergate_power_off(vi->config->powergate_id);
+	tegra_powergate_power_off(vi->config->powergate_id);
+        tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	return 0;
 }
 
 static int vi_power_on(struct device *dev)
@@ -88,21 +88,54 @@ static int vi_power_on(struct device *dev)
 	struct vi *vi = dev_get_drvdata(dev);
 	int err;
 
-	err = tegra_powergate_sequence_power_up(vi->config->powergate_id,
-						vi->clk, vi->rst);
-	if (err)
-		return err;
+	if (!tegra_powergate_is_powered(TEGRA_POWERGATE_SOR)) {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+		err = tegra_powergate_remove_clamping(TEGRA_POWERGATE_SOR);
+		if (err)
+			goto err_power_on_sor;
+
+	} else {
+		err = tegra_powergate_power_on(TEGRA_POWERGATE_SOR);
+		if (err)
+			return err;
+	}
+
+	if (!tegra_powergate_is_powered(vi->config->powergate_id)) {
+		err = tegra_powergate_sequence_power_up(vi->config->powergate_id,
+							vi->clk, vi->rst);
+		if (err)
+			goto err_power_on_sor;
+	} else {
+		err = tegra_powergate_power_on(vi->config->powergate_id);
+		if (err)
+			goto err_power_on_sor;
+
+		reset_control_assert(vi->rst);
+		err = clk_prepare_enable(vi->clk);
+		usleep_range(10,20);
+		if (err)
+			goto err_clk_enable;
+	}
 
 	err = regulator_enable(vi->reg);
 	if (err) {
-		tegra_powergate_power_off(TEGRA_POWERGATE_VENC);
 		dev_err(dev, "enable csi regulator failed.\n");
-		return err;
+		goto err_reg_enable;
 	}
 
 	vi_writel(vi, T12_CG_2ND_LEVEL_EN, T12_VI_CFG_CG_CTRL);
 
 	return 0;
+
+err_reg_enable:
+	clk_disable_unprepare(vi->clk);
+err_clk_enable:
+	tegra_powergate_power_off(vi->config->powergate_id);
+err_power_on_sor:
+	tegra_powergate_power_off(TEGRA_POWERGATE_SOR);
+	return err;
 }
 
 static void vi_reset(struct device *dev)
@@ -301,6 +334,7 @@ static int vi_probe(struct platform_device *pdev)
 	struct vi *vi;
 	int err;
 
+	dev_info(&pdev->dev, "probing\n");
 	if (!dev->of_node) {
 		dev_err(&pdev->dev, "no dt node\n");
 		return -EINVAL;

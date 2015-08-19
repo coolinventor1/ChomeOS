@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4401793c_d478d2e4",
+        "filename": "include/uapi/drm/drm_mode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-19T17:45:18Z",
+      "side": 1,
+      "message": "I\u0027m not crazy about this. These are panel properties, rather than mode properties.\n\nI feel like it would be better to stick these in device tree.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "d174d8496940f2645032857a8c23afc9c64c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

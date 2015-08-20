@@ -16,6 +16,24 @@
       "revId": "1ed873f4ac937e9cb93e0b971dc086e90ac1823c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_08c53707",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:19:41Z",
+      "side": 1,
+      "message": "I think, a work-queue worker doesn\u0027t switch CPU. So, if it is already on cpu0, it will be on it till the required job is completed.",
+      "parentUuid": "e4298d86_d7189602",
+      "revId": "1ed873f4ac937e9cb93e0b971dc086e90ac1823c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "cb55a7c2a53c0318c56c62e52ba1f694cc1c231e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4aeed64_7dbbcd2b",
+        "filename": "security/tlk_driver/ote_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-20T00:20:27Z",
+      "side": 1,
+      "message": "Why not just call tlk_generic_smc(TE_SMC_INIT_LOGGER, cb, 0);",
+      "parentUuid": "243ac5f6_b66ef574",
+      "revId": "cb55a7c2a53c0318c56c62e52ba1f694cc1c231e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

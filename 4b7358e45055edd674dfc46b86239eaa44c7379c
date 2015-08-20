@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e48d0d46_1858eacd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-20T06:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_06eec029",
+      "revId": "4b7358e45055edd674dfc46b86239eaa44c7379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d9413e_621bf878",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
         "patchSetId": 93
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_3e591161",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-20T06:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d9413e_621bf878",
+      "revId": "4b7358e45055edd674dfc46b86239eaa44c7379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_01eeac29",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
         "patchSetId": 93
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-20T02:13:54Z",
       "side": 1,
       "message": "Please restore #ifdef CONFIG_PM_SLEEP around these 2 functions.",
+      "revId": "4b7358e45055edd674dfc46b86239eaa44c7379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_5126c4c1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_dpi_drv.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-20T06:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dfcd21_01eeac29",
       "revId": "4b7358e45055edd674dfc46b86239eaa44c7379c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "84929164_ceb30380",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:00:18Z",
+      "side": 1,
+      "message": "engine * 4",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a9e95f_cda32bb2",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -197,6 +214,23 @@
     },
     {
       "key": {
+        "uuid": "84929164_ce8ce3c0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:00:18Z",
+      "side": 1,
+      "message": "Hmm, definitions in headers are generally not a good idea. I believe this should be moved to a .c file and header should only declare the public parts accessed from other .c files...",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4aeed64_7a667348",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
         "patchSetId": 2
@@ -260,6 +294,40 @@
         "endLine": 306,
         "endChar": 62
       },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_ee899fad",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:00:18Z",
+      "side": 1,
+      "message": "Why is this function empty? Is it needed?",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_cb7f6a84",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:00:18Z",
+      "side": 1,
+      "message": "Aren\u0027t all the functions identical, just the used array is different? Also I believe Andrew noticed that prod seems to be always true. This could be greatly simplified.",
       "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

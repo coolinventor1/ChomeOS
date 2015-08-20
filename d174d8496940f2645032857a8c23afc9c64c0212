@@ -22,6 +22,30 @@
       "revId": "d174d8496940f2645032857a8c23afc9c64c0212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_b8af99cb",
+        "filename": "include/uapi/drm/drm_mode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-20T12:40:09Z",
+      "side": 1,
+      "message": "Thanks. But is there any good way for \"dc\" to know whether the panel prefer one-shot mode?",
+      "parentUuid": "4401793c_d478d2e4",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "d174d8496940f2645032857a8c23afc9c64c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_183fc93d",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:32:19Z",
+      "side": 1,
+      "message": "Sure. Removing the message.",
+      "parentUuid": "44141933_42896830",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "645f5d28_44e3c297",
         "filename": "security/tlk_driver/ote_device.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c4700952_164b2280",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:32:19Z",
+      "side": 1,
+      "message": "Agreed. I was also planning for the similar thing.\nI will do this once initial comments are addressed.",
+      "parentUuid": "645f5d28_44e3c297",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "645f5d28_a4f39e5f",
         "filename": "security/tlk_driver/ote_device.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-12T18:33:33Z",
       "side": 1,
       "message": "Any reason not to initialize the other components as children nodes as is done typically?",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_1aa4a1b9",
+        "filename": "security/tlk_driver/ote_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:32:19Z",
+      "side": 1,
+      "message": "No specific reason, I think.",
+      "parentUuid": "645f5d28_a4f39e5f",
       "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +135,24 @@
       "writtenOn": "2015-08-12T18:33:33Z",
       "side": 1,
       "message": "Disabled isn\u0027t failure.",
+      "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_7a804d04",
+        "filename": "security/tlk_driver/ote_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-20T23:32:19Z",
+      "side": 1,
+      "message": "Updated the message.",
+      "parentUuid": "a41eb557_dd579f51",
       "revId": "f83c30ce78749edbf61c800b6709028325b3ef01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

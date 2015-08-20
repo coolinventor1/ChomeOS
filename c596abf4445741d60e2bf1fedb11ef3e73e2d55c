@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_ddbecbfa",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-20T12:43:09Z",
+      "side": 1,
+      "message": "I set the \"static\" to the dc, so it should be NULL at first time of calling this function, right?",
+      "parentUuid": "a45155aa_5ced3dfe",
+      "range": {
+        "startLine": 1327,
+        "startChar": 0,
+        "endLine": 1327,
+        "endChar": 11
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c442c9dd_3de4ef18",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-19T19:50:13Z",
       "side": 1,
       "message": "Can we just always do this?",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 22
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440c19ee_39c42f88",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-20T12:43:09Z",
+      "side": 1,
+      "message": "Maybe not. Because I find sometimes there is no vblank interrupt even always call it.",
+      "parentUuid": "c442c9dd_3de4ef18",
       "range": {
         "startLine": 1334,
         "startChar": 0,

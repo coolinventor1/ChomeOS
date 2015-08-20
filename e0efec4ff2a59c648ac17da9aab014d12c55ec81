@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4dfcd21_c44db294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "Hmm, maybe \"possibly\" and without the parentheses. Maybe it\u0027s just me, but as it is right now it kind of feels like you are not sure that it indeed aggregates them. ;)",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4dfcd21_e44aae79",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "Why is storage type map bypassed?",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44b899d4_9c60697a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "Does this need to be a separate function if it\u0027s only used once?",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_be7fe184",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "This should be called release I believe.",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_6e020f80",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "I wonder if this is properly synchronized. If last ref is dropped, but before we acquire the mutex another user of that buffer shows up, it will still find the mapping in the radix tree and use it, even though we will sleep on the mutex here and after that context releases it, we will unmap.\n\nI believe that releasing last reference should be atomic with removing from radix tree. All the rest should be able to happen afterwards.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_4ee47357",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "Should this also check if length of the mapping is \u003e\u003d requested length? This is just for safety, so I would return an error in case it\u0027s not.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48d0d46_cba68a44",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "nit: This could be wrapped in a nicer way, without wasting screen space.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_2edf2787",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "Is this really an error? Is it possible that we want to map only a part of the buffer, i.e. length \u003c real buffer length? Maybe the check should be mapped \u003c length?",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_55e4fe56",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "nit: I know that it doesn\u0027t really change anything, but somehow my eyes feel bad reading the above 4 lines.\n\nCould initialize mapping-\u003eiova first and do the OR in the same statement and only then assign mapping-\u003eiova to *iova further in the code?\n\nActually doing the assignment to *iova just before return would be the cleanest IMHO, signifying that it\u0027s a part of return data.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_91568cd7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T11:41:24Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

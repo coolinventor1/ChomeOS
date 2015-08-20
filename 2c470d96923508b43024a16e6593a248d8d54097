@@ -233,6 +233,30 @@
       "revId": "2c470d96923508b43024a16e6593a248d8d54097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_d694b49c",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T18:59:45Z",
+      "side": 1,
+      "message": "\u003e Hmm, I checked the SoC documentation again, it only mentioned 120C.\n\nAre you sure you\u0027re looking at the right datasheet?\n\nI found a MAX77621 datasheet in the Chrome OS datasheets stash here (this one is dated 6/17/2014), and it says the TJ_WRN is 140C, and it never mentions 120C.\n\nAlso, CONTROL2[7] is \"ILIMDBEN - Current Limit Debounce Timer Enable\" -- nothing to do with temperature.",
+      "parentUuid": "84253145_5378c435",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "2c470d96923508b43024a16e6593a248d8d54097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

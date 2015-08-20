@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4dfcd21_645e9e4a",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "No, I doesn\u0027t need to compile all of this without CONFIG_THERMAL.\nBut it looks it\u0027s a good idea to handle the NULL case of thermal_zone_of_sensor_register().\nWill remove the \"#ifdef CONFIG_THERMAL\"",
+      "parentUuid": "e4aeed64_9d0809b9",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 21
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a42a3512_1400f439",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-20T03:34:18Z",
       "side": 1,
       "message": "I\u0027m curious: what makes you think you need to be 1 higher than the threshold? AFAICT, all the trip/cooling code considers\n\n    temperature \u003e\u003d trip_tmp\n\nto be a trip condition.",
+      "range": {
+        "startLine": 459,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 26
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_f58972ad",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "This is just used to show the warning temp, if it show 121C, it will more clear that the temperature is above the warning threshold, and will trigger the cooling codes.",
+      "parentUuid": "a42a3512_1400f439",
       "range": {
         "startLine": 459,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "24af2591_be644115",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "could we use dev_warn here? because this is a warning.",
+      "parentUuid": "a42a3512_94b96416",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 472,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_42cb5995",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-08-20T03:34:18Z",
       "side": 1,
       "message": "This handler is not prepared for IRQF_SHARED. A shared interrupt handler should be able to tell the difference between an interrupt intended for the device in question and one from a different regulator. In the latter case, we should not update the thermal zone, and instead return IRQ_NONE.\n\nSo, is there some kind of IRQ status bit you can check?",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 1
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_fe6eb9f0",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "It may need to check MAX8973_CHIPID1[0] \"Junction Temperature Interrupt Status\".\nI need to confirm it with Laxman.",
+      "parentUuid": "e4434d7f_42cb5995",
       "range": {
         "startLine": 468,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "449df96e_d428f237",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "No, it should be max_8973_thermal_irq",
+      "parentUuid": "e430ad80_16e79c20",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84253145_73c14077",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_8ea9fb15",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "Yes, will fix it.",
+      "parentUuid": "84253145_73c14077",
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a42a3512_14e79420",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -145,6 +283,30 @@
       "writtenOn": "2015-08-20T03:34:18Z",
       "side": 1,
       "message": "So, you\u0027re defaulting to 120 C if \"maxim,junction-temp-warning\" was not specified. Is that intentional? Shouldn\u0027t you just require the property for thermal support? (If so, specify this in the doc.)\n\nAlso, I\u0027m not sure it makes sense to accept values other than what the hardware actually supports. Rather than round, you should just reject bad values, IMO.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 37
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_d45ab2c7",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "I will remove this property, because the only 120C is documented in the datasheet.",
+      "parentUuid": "a42a3512_14e79420",
       "range": {
         "startLine": 588,
         "startChar": 0,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "449df96e_14127a17",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "I will remove it, and request IRQF_SHARED in the devm_request_threaded_irq()",
+      "parentUuid": "e430ad80_3616587d",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 39
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c471e91c_822b8b05",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -191,6 +377,30 @@
       "writtenOn": "2015-08-20T03:34:18Z",
       "side": 1,
       "message": "dev_dbg() or (preferably) just kill this",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_b10b882f",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "will remove it.",
+      "parentUuid": "c471e91c_822b8b05",
       "range": {
         "startLine": 603,
         "startChar": 2,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "44b899d4_3c52fdb6",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "The thermal_zone_of_sensor_register() will return \"-EPROBE_DEFER\" in the first probe, because the thermal_zone is not registered yet.\nHow about move it to the beginning of the probe, so we doesn\u0027t need to error handling.",
+      "parentUuid": "4485f957_91b95c16",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 13
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_71c15877",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "e4ab4d9c_3e104908",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "yes, will change it.",
+      "parentUuid": "4485f957_71c15877",
+      "range": {
+        "startLine": 802,
+        "startChar": 1,
+        "endLine": 802,
+        "endChar": 31
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_31cbd097",
         "filename": "include/linux/regulator/max8973-regulator.h",
         "patchSetId": 1
@@ -260,6 +518,30 @@
       "writtenOn": "2015-08-20T03:34:18Z",
       "side": 1,
       "message": "You\u0027ll probably want to kill this field. The driver should be specifying the flags it needs, I think, not the platform or device tree",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_717f4059",
+        "filename": "include/linux/regulator/max8973-regulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-20T09:45:25Z",
+      "side": 1,
+      "message": "Will remove it.",
+      "parentUuid": "4485f957_31cbd097",
       "range": {
         "startLine": 57,
         "startChar": 1,

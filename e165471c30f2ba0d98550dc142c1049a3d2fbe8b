@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e430ad80_5c83f511",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T18:51:42Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m beginning to second guess why you are using interrupt 86, and why it\u0027s shared with pmic@1c. I\u0027m questioning this because\n(1) the max77621 interrupt register is Read-To-Clear, meaning this is very racy in the presence of a shared interrupt\n(2) it\u0027s not actually clear how you came up with the PMU_EXT interrupt (86) to use\n\nSo when I poke through the schematics, it looks like this CPU PMIC has its NIRQ pin hooked to the BUTTON_HOME ball, which corresponds to the GPIO3_PY.01 pin. So you shouldn\u0027t be using interrupt 86, but instead should be doing something like:\n\n    interrupt-parent \u003d \u003c\u0026gpio\u003e;\n    interrupts \u003d \u003cTEGRA_GPIO(Y, 1) IRQ_TYPE_LEVEL_LOW\u003e;\n\nI\u0027m not sure if I have these details exactly right, so obviously you\u0027ll need to do some research and testing yourself.",
+      "range": {
+        "startLine": 817,
+        "startChar": 2,
+        "endLine": 817,
+        "endChar": 24
+      },
+      "revId": "e165471c30f2ba0d98550dc142c1049a3d2fbe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_106c8aa8",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T18:51:42Z",
+      "side": 1,
+      "message": "Similar comment here. I think the correct interrupt would be TEGRA_GPIO(A, 6).\n\nThen, once this interrupt is no longer shared, you can make corresponding changes to the regulator driver.",
+      "range": {
+        "startLine": 832,
+        "startChar": 2,
+        "endLine": 832,
+        "endChar": 24
+      },
+      "revId": "e165471c30f2ba0d98550dc142c1049a3d2fbe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

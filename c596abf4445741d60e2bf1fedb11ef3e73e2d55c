@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "844c5115_fba0cf7d",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-20T19:08:51Z",
+      "side": 1,
+      "message": "ah, missed the static. Let\u0027s avoid using static variables and instead do this everytime. It\u0027s theoretically possible that the dc could change between calls, or that each dsi block is using a different dc.",
+      "parentUuid": "c4ee4936_ddbecbfa",
+      "range": {
+        "startLine": 1327,
+        "startChar": 0,
+        "endLine": 1327,
+        "endChar": 11
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c442c9dd_3de4ef18",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Maybe not. Because I find sometimes there is no vblank interrupt even always call it.",
       "parentUuid": "c442c9dd_3de4ef18",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 22
+      },
+      "revId": "c596abf4445741d60e2bf1fedb11ef3e73e2d55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041a2103_b78d883e",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-08-20T19:08:51Z",
+      "side": 1,
+      "message": "hmm, that means that we\u0027re incurring 150ms penalty on messages sent while we\u0027re suspended status.\n\nThat\u0027s no good, we need to do better than that.",
+      "parentUuid": "440c19ee_39c42f88",
       "range": {
         "startLine": 1334,
         "startChar": 0,

@@ -207,6 +207,8 @@ static void mediatek_plane_atomic_disable(struct drm_plane *plane,
 {
 	struct mtk_drm_crtc *mediatek_crtc = to_mtk_crtc(old_state->crtc);
 
+	DRM_INFO("mediatek_plane_atomic_disable\n");
+
 	if (!old_state->crtc)
 		return;
 
@@ -247,6 +249,8 @@ int mediatek_plane_init(struct drm_device *dev,
 		      unsigned int zpos, unsigned int max_plane)
 {
 	int err;
+
+	DRM_INFO("mediatek_plane_init\n");
 
 	err = drm_universal_plane_init(dev, &mediatek_plane->base,
 		possible_crtcs, &mediatek_plane_funcs, formats,

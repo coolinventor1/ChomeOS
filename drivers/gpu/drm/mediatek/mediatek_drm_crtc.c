@@ -104,6 +104,8 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 	struct drm_device *dev = crtc->dev;
 	unsigned long flags;
 
+	DRM_INFO("mtk_drm_crtc_destroy %d\n", crtc->base.id);
+
 	spin_lock_irqsave(&dev->event_lock, flags);
 	if (mtk_crtc->fence)
 		drm_fence_signal_and_put(&mtk_crtc->fence);
@@ -161,6 +163,8 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
+	DRM_INFO("mtk_drm_crtc_enable %d\n", crtc->base.id);
+
 	if (mtk_crtc->enabled)
 		return;
 
@@ -174,6 +178,8 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct drm_device *dev = crtc->dev;
+	unsigned long flags;
 
 	DRM_INFO("mtk_drm_crtc_disable %d\n", crtc->base.id);
 	if (!mtk_crtc->enabled)
@@ -184,6 +190,14 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mtk_crtc->ops->hw_fini(mtk_crtc);
 
 	mtk_crtc->enabled = false;
+
+	spin_lock_irqsave(&dev->event_lock, flags);
+	if (mtk_crtc->fence)
+		drm_fence_signal_and_put(&mtk_crtc->fence);
+
+	if (mtk_crtc->pending_fence)
+		drm_fence_signal_and_put(&mtk_crtc->pending_fence);
+	spin_unlock_irqrestore(&dev->event_lock, flags);
 }
 
 static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc)

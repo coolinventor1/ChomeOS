@@ -1206,6 +1206,24 @@
     },
     {
       "key": {
+        "uuid": "24af2591_7e8e293b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-20T10:43:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_12ecea87",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_3295b0c1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -1437,6 +1455,30 @@
       "writtenOn": "2015-07-07T16:46:53Z",
       "side": 1,
       "message": "module_platform_driver(mtk_drm_platform_driver);",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 31
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d9413e_22649098",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-20T10:43:25Z",
+      "side": 1,
+      "message": "Currently, mediatek_drm_init and mediatek_drm_exit register sub driver. So can not use module_platform_driver(mtk_drm_platform_driver);",
+      "parentUuid": "383906d1_577f04d6",
       "range": {
         "startLine": 312,
         "startChar": 0,

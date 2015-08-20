@@ -771,6 +771,24 @@
     },
     {
       "key": {
+        "uuid": "e4dfcd21_2402d649",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_ddc_drv.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-08-20T06:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c47ba9ab_35bfb0f9",
+      "revId": "9d74f9c155d296212ef1260196be9999f78df5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64d2fde8_7230f821",
         "filename": "drivers/gpu/drm/mediatek/mediatek_hdmi_display_core.c",
         "patchSetId": 75

@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4aeed64_9d0809b9",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "Do you actually need to compile all of this out without CONFIG_THERMAL? I think if you make your thermal init code just handle the NULL case of thermal_zone_of_sensor_register(), then you\u0027d get essentially the same thing without having to write alternative #else case versions.",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 21
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_1400f439",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "I\u0027m curious: what makes you think you need to be 1 higher than the threshold? AFAICT, all the trip/cooling code considers\n\n    temperature \u003e\u003d trip_tmp\n\nto be a trip condition.",
+      "range": {
+        "startLine": 459,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 26
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_94b96416",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "Don\u0027t print this at KERN_INFO level. Either kill this, or make it dev_dbg(), so it\u0027s silent by default.",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 472,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4434d7f_42cb5995",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "This handler is not prepared for IRQF_SHARED. A shared interrupt handler should be able to tell the difference between an interrupt intended for the device in question and one from a different regulator. In the latter case, we should not update the thermal zone, and instead return IRQ_NONE.\n\nSo, is there some kind of IRQ status bit you can check?",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 1
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e430ad80_16e79c20",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that be \u0026max_8973_thermal_irq ?",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_73c14077",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "You don\u0027t really need to duplicate the check for MAX77621. Just check for thermal_support.",
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_14e79420",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "So, you\u0027re defaulting to 120 C if \"maxim,junction-temp-warning\" was not specified. Is that intentional? Shouldn\u0027t you just require the property for thermal support? (If so, specify this in the doc.)\n\nAlso, I\u0027m not sure it makes sense to accept values other than what the hardware actually supports. Rather than round, you should just reject bad values, IMO.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 37
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e430ad80_3616587d",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "As mentioned in the DT binding, this is really bad. Don\u0027t try to take IRQ flags from the device tree; just request the flags you need, like IRQF_SHARED.",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 39
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c471e91c_822b8b05",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "dev_dbg() or (preferably) just kill this",
+      "range": {
+        "startLine": 603,
+        "startChar": 2,
+        "endLine": 603,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_91b95c16",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "OK, so you\u0027re trying to continue with the regulator registration, even if the thermal registration fails? I guess that can make sense.\n\nIs there any case where you\u0027d see EPROBE_DEFER? I can\u0027t see one right now. But if there was, you\u0027d need to do the error handling here; we don\u0027t want to go through and register the regulator a second time if we get re-probed.",
+      "range": {
+        "startLine": 791,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 13
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_71c15877",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "What about errors?\n\n    return max8973_thermal_deinit(mchip);",
+      "range": {
+        "startLine": 802,
+        "startChar": 1,
+        "endLine": 802,
+        "endChar": 31
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_31cbd097",
+        "filename": "include/linux/regulator/max8973-regulator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-20T03:34:18Z",
+      "side": 1,
+      "message": "You\u0027ll probably want to kill this field. The driver should be specifying the flags it needs, I think, not the platform or device tree",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 48
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

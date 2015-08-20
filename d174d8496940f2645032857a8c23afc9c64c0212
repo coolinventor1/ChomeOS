@@ -46,6 +46,30 @@
       "revId": "d174d8496940f2645032857a8c23afc9c64c0212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_9b58cb5e",
+        "filename": "include/uapi/drm/drm_mode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-20T14:02:01Z",
+      "side": 1,
+      "message": "Sean,\ndc must know whether the panel prefers one-shot mode because it need to call \"tegra_dc_commit\" to send a frame everytime if using one-shot mode. However, I do not find any way for dc to know whether the panel prefers, except using \"drm_display_mode\", do you have any idea?",
+      "parentUuid": "2403a5c0_b8af99cb",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "d174d8496940f2645032857a8c23afc9c64c0212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

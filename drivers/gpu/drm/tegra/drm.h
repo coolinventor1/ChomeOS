@@ -173,6 +173,7 @@ struct tegra_dc {
 
 	bool ready;
 	bool panel_self_refresh;
+	bool clk_is_on;
 };
 
 static inline struct tegra_dc *

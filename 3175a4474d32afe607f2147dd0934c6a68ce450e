@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4fdd5ea_bcbf8179",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T11:12:29Z",
+      "side": 1,
+      "message": "FIXME: Someone should define a macro for this, because it\u0027s also like this in VI node. Apparently this is because the reset index doesn\u0027t match the index of VI clock.",
+      "revId": "3175a4474d32afe607f2147dd0934c6a68ce450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_b79b2852",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T11:12:29Z",
+      "side": 1,
+      "message": "FIXME: The priv clk and rst are needed to keep the semantics of existing API, i.e. the function must return with priv_clk prepared and enabled and priv_rst deasserted.",
+      "revId": "3175a4474d32afe607f2147dd0934c6a68ce450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_e1be82fa",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2757,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T11:12:29Z",
+      "side": 1,
+      "message": "HACK: Just for printing the clocks in initialization code below.",
+      "revId": "3175a4474d32afe607f2147dd0934c6a68ce450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_bdbf7f79",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T11:12:29Z",
+      "side": 1,
+      "message": "FIXME: rst_name used only for printing purposes.",
+      "revId": "3175a4474d32afe607f2147dd0934c6a68ce450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_3d51bb2f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2918,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T11:12:29Z",
+      "side": 1,
+      "message": "By the way, did I mention that this reset control API is poor? I had to add this hack to be able to iterate over all reset controllers specified for given node...",
+      "revId": "3175a4474d32afe607f2147dd0934c6a68ce450e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

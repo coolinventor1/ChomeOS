@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e41c2d21_d68d043e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T05:55:17Z",
+      "side": 1,
+      "message": "I know, it just sounds strange in these parentheses. :)",
+      "parentUuid": "64091ddd_5a48f580",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_e44aae79",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 16

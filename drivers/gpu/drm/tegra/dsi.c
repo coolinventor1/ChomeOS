@@ -1473,10 +1473,17 @@ static int tegra_dsi_host_attach(struct mipi_dsi_host *host,
 		struct tegra_output *output = &dsi->output;
 
 		output->panel = of_drm_find_panel(device->dev.of_node);
-		if (output->panel && output->connector.dev) {
-			drm_panel_attach(output->panel, &output->connector);
-			drm_helper_hpd_irq_event(output->connector.dev);
+		if (output->panel) {
+			output->panel_flags =
+				drm_panel_get_priv_flags(output->panel);
+			if (output->connector.dev) {
+				drm_panel_attach(output->panel,
+						&output->connector);
+				drm_helper_hpd_irq_event(
+						output->connector.dev);
+			}
 		}
+
 	}
 	tegra_dsi_encoder_disable(&dsi->output.encoder);
 

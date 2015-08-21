@@ -1153,11 +1153,17 @@ u32 tegra_dc_get_vblank_counter(struct tegra_dc *dc)
 void tegra_dc_enable_vblank(struct tegra_dc *dc)
 {
 	unsigned long value, flags;
+	struct tegra_output *output;
+
+	output = tegra_dc_get_output(dc);
 
 	spin_lock_irqsave(&dc->lock, flags);
 
 	value = tegra_dc_readl(dc, DC_CMD_INT_MASK);
-	value |= VBLANK_INT;
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value |= MSF_INT;
+	else
+		value |= VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 	spin_unlock_irqrestore(&dc->lock, flags);
@@ -1166,11 +1172,17 @@ void tegra_dc_enable_vblank(struct tegra_dc *dc)
 void tegra_dc_disable_vblank(struct tegra_dc *dc)
 {
 	unsigned long value, flags;
+	struct tegra_output *output;
+
+	output = tegra_dc_get_output(dc);
 
 	spin_lock_irqsave(&dc->lock, flags);
 
 	value = tegra_dc_readl(dc, DC_CMD_INT_MASK);
-	value &= ~VBLANK_INT;
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value &= ~MSF_INT;
+	else
+		value &= ~VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 	spin_unlock_irqrestore(&dc->lock, flags);
@@ -1557,6 +1569,7 @@ static void tegra_dc_commit_state(struct tegra_dc *dc,
 static void tegra_dc_init_hw(struct tegra_dc *dc)
 {
 	u32 value;
+	struct tegra_output *output;
 
 	if (dc->reg_initialized)
 		return;
@@ -1588,11 +1601,16 @@ static void tegra_dc_init_hw(struct tegra_dc *dc)
 		WINDOW_B_THRESHOLD(1) | WINDOW_C_THRESHOLD(1);
 	tegra_dc_writel(dc, value, DC_DISP_DISP_MEM_HIGH_PRIORITY_TIMER);
 
-	value = VBLANK_INT | WIN_A_UF_INT | WIN_B_UF_INT |
-		WIN_C_UF_INT | MSF_INT;
+	value = WIN_A_UF_INT | WIN_B_UF_INT |
+		WIN_C_UF_INT;
+	output = tegra_dc_get_output(dc);
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		value |= MSF_INT;
+	else
+		value |= VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_ENABLE);
 
-	value = WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT | MSF_INT;
+	value = WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
 	if (dc->soc->supports_border_color)
@@ -1779,6 +1797,8 @@ static irqreturn_t tegra_dc_irq(int irq, void *data)
 		/*
 		dev_dbg(dc->dev, "MSF_INT received.\n");
 		*/
+		drm_crtc_handle_vblank(&dc->base);
+		tegra_dc_finish_page_flip(dc);
 	}
 
 	return IRQ_HANDLED;

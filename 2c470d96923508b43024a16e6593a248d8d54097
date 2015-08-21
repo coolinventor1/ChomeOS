@@ -281,6 +281,30 @@
       "revId": "2c470d96923508b43024a16e6593a248d8d54097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_eb3a2d82",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-21T22:27:53Z",
+      "side": 1,
+      "message": "Yes, after checking the latest version you sent, I agree.",
+      "parentUuid": "0406a1cf_17f3f4db",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "2c470d96923508b43024a16e6593a248d8d54097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

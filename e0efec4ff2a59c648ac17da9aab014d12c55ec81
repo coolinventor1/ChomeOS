@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_5a48f580",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "The \"probably\" means we only aggregate the small pages from sg table now, and the buffer size should exactly fit the granularity of big page.",
+      "parentUuid": "e4dfcd21_c44db294",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_e44aae79",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
         "patchSetId": 16
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_1dc15378",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "The storage type is uncompressed type, here we fill the PTE entry with compressed type for compression.",
+      "parentUuid": "e4dfcd21_e44aae79",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_9c60697a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 16
@@ -47,6 +83,24 @@
       "writtenOn": "2015-08-20T11:41:24Z",
       "side": 1,
       "message": "Does this need to be a separate function if it\u0027s only used once?",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_5ecbd595",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "Will remove this function.",
+      "parentUuid": "44b899d4_9c60697a",
       "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_5b480381",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "You\u0027re right. Will rename as gk20a_mapping_release().\nI will rename gk20a_mapping_find() as gk20a_mapping_get() as well.",
+      "parentUuid": "24af2591_be7fe184",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84929164_6e020f80",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 16
@@ -87,6 +165,24 @@
       "writtenOn": "2015-08-20T11:41:24Z",
       "side": 1,
       "message": "I wonder if this is properly synchronized. If last ref is dropped, but before we acquire the mutex another user of that buffer shows up, it will still find the mapping in the radix tree and use it, even though we will sleep on the mutex here and after that context releases it, we will unmap.\n\nI believe that releasing last reference should be atomic with removing from radix tree. All the rest should be able to happen afterwards.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_b8531943",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "Thanks for catching this! This indeed was something I would like to address, but obviously I failed. I will use the kref_put_mutex() in the iommu_unmap().",
+      "parentUuid": "84929164_6e020f80",
       "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_de62450a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "Will add check for length in gk20a_mapping_find().",
+      "parentUuid": "84929164_4ee47357",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_cba68a44",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 16
@@ -121,6 +235,24 @@
       "writtenOn": "2015-08-20T11:41:24Z",
       "side": 1,
       "message": "nit: This could be wrapped in a nicer way, without wasting screen space.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_f72480e8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "e48d0d46_cba68a44",
       "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -144,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_1e65cd0f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "No. We should map the exact same length as the buffer length.",
+      "parentUuid": "84929164_2edf2787",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_55e4fe56",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 16
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "0406a1cf_d7297cbe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "649afd79_55e4fe56",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_91568cd7",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 16
@@ -172,6 +340,24 @@
       "writtenOn": "2015-08-20T11:41:24Z",
       "side": 1,
       "message": "nit: Unnecessary blank line.",
+      "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_952f04c3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T03:10:16Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "c4dac934_91568cd7",
       "revId": "e0efec4ff2a59c648ac17da9aab014d12c55ec81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

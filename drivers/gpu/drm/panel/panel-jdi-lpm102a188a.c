@@ -332,6 +332,16 @@ static int panel_jdi_get_modes(struct drm_panel *panel)
 	return 1;
 }
 
+static int panel_jdi_get_priv_flags(struct drm_panel *panel)
+{
+	struct panel_jdi *jdi = to_panel_jdi(panel);
+
+	if (jdi->mode)
+		return jdi->mode->private_flags;
+	else
+		return 0;
+}
+
 static int jdi_register_get(void *data, u64 *val)
 {
 	struct panel_jdi *jdi = (struct panel_jdi*) data;
@@ -422,6 +432,7 @@ static const struct drm_panel_funcs panel_jdi_funcs = {
 	.disable = panel_jdi_disable,
 	.unprepare = panel_jdi_unprepare,
 	.get_modes = panel_jdi_get_modes,
+	.get_priv_flags = panel_jdi_get_priv_flags,
 };
 
 static const struct of_device_id jdi_of_match[] = {

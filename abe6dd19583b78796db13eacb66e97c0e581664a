@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4750d3f_f8bf5e78",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-21T22:20:49Z",
+      "side": 1,
+      "message": "Now that you\u0027ve allowed this to run in both the CONFIG_THERMAL and the !CONFIG_THERMAL case, you need to handle the NULL return. Just warn that there\u0027s no thermal support and continue?",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 32
+      },
+      "revId": "abe6dd19583b78796db13eacb66e97c0e581664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_67e74ed2",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-21T22:20:49Z",
+      "side": 1,
+      "message": "Now that you\u0027ve moved the thermal init earlier, I think you have a different problem; what to do if the regulator registration fails later on in the probe()? I\u0027m not really sure what to do with multi-function drivers like this...\n\nBTW, are you going to get any upstream review for these modifications before submitting them?",
+      "range": {
+        "startLine": 669,
+        "startChar": 1,
+        "endLine": 671,
+        "endChar": 13
+      },
+      "revId": "abe6dd19583b78796db13eacb66e97c0e581664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

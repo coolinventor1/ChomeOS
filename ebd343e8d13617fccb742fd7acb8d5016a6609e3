@@ -87,6 +87,24 @@
       "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_bad951a4",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-21T07:22:55Z",
+      "side": 1,
+      "message": "Yeah, but I think we want the first empty slot instead of the last one here.",
+      "parentUuid": "2403a5c0_185fa5f2",
+      "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

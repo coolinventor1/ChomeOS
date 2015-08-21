@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "248c8586_ba01ce14",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-08-21T17:06:08Z",
+      "side": 1,
+      "message": "I think we should return ret here. nvkm_clk_ustate_update can return -ENOSYS",
+      "range": {
+        "startLine": 433,
+        "startChar": 9,
+        "endLine": 433,
+        "endChar": 16
+      },
+      "revId": "803ea4f302a361de7bf06e4523cd52a0807f1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_cd550dcd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-08-21T17:06:08Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 439,
+        "startChar": 10,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "803ea4f302a361de7bf06e4523cd52a0807f1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

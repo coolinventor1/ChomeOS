@@ -31,6 +31,7 @@
 #include <linux/acpi.h>
 
 #include "rt5677-spi.h"
+#include "rt5677-hotword.h"
 
 #define RT5677_SPI_BURST_LEN	240
 #define RT5677_SPI_HEADER	5
@@ -329,7 +330,12 @@ EXPORT_SYMBOL_GPL(rt5677_spi_write_firmware);
 static int rt5677_spi_probe(struct spi_device *spi)
 {
 	g_spi = spi;
-	return 0;
+	return rt5677_hotword_init(&spi->dev);
+}
+
+static int rt5677_spi_remove(struct spi_device *spi)
+{
+	return rt5677_hotword_free(&spi->dev);
 }
 
 #ifdef CONFIG_ACPI
@@ -347,6 +353,7 @@ static struct spi_driver rt5677_spi_driver = {
 		.acpi_match_table = ACPI_PTR(rt5677_spi_acpi_id),
 	},
 	.probe = rt5677_spi_probe,
+	.remove = rt5677_spi_remove,
 };
 module_spi_driver(rt5677_spi_driver);
 

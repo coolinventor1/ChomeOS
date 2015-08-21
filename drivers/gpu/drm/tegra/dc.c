@@ -11,6 +11,7 @@
 #include <linux/debugfs.h>
 #include <linux/iommu.h>
 #include <linux/reset.h>
+#include <linux/clk-provider.h>
 
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/tegra-dvfs.h>
@@ -1387,6 +1388,8 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	} else
 		tegra_dc_disable_vblank(dc);
 
+	clk_disable_unprepare(dc->clk);
+
 	if (!dc->panel_self_refresh)
 		dc->reg_initialized = false;
 
@@ -1399,6 +1402,8 @@ static void tegra_crtc_enable(struct drm_crtc *crtc)
 
 	if (dc->ready)
 		return;
+
+	tegra_dc_enable_clk(crtc);
 
 	tegra_dc_set_display(dc);
 
@@ -1569,6 +1574,8 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
+	tegra_dc_enable_clk(crtc);
+
 	tegra_dc_init_hw(dc);
 
 	tegra_dc_commit_state(dc, state);
@@ -1639,6 +1646,21 @@ static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
 	freq = tegra_emc_bw_to_freq_req(bandwidth) * 1000;
 
 	return clk_set_rate(dc->emc_clk, freq);
+}
+
+void tegra_dc_enable_clk(struct drm_crtc *crtc)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	int err;
+
+	if (!__clk_is_enabled(dc->clk)) {
+		err = clk_prepare_enable(dc->clk);
+		if (unlikely(err < 0)) {
+			dev_err(dc->dev, "failed to enable clock: %d\n", err);
+			BUG();
+		}
+	}
+
 }
 
 void tegra_dc_update_emc_pre_commit(struct drm_crtc *crtc,
@@ -1764,6 +1786,11 @@ static int tegra_dc_show_regs(struct seq_file *s, void *data)
 {
 	struct drm_info_node *node = s->private;
 	struct tegra_dc *dc = node->info_ent->data;
+
+	if (!__clk_is_enabled(dc->clk)) {
+		dev_err(dc->dev, "dc clock is disabled\n");
+		return -1;
+	}
 
 #define DUMP_REG(name)						\
 	seq_printf(s, "%-40s %#05x %08x\n", #name, name,	\

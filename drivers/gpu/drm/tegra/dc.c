@@ -338,7 +338,7 @@ static struct tegra_output *tegra_dc_get_output(struct tegra_dc *dc)
 		}
 	}
 
-	WARN(1, "dc has not any output\n");
+	WARN(1, "DC has no output !!!\n");
 	return NULL;
 }
 
@@ -1374,6 +1374,11 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 		drm_crtc_vblank_off(crtc);
 	else
 		tegra_dc_disable_vblank(dc);
+
+	if (dc->display_mode == CONTINUOUS_MODE)
+		dc->disabled = true;
+
+	dc->reg_initialized = false;
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -1554,6 +1559,9 @@ static void tegra_crtc_enable(struct drm_crtc *crtc)
 
 	if (dc->panel_self_refresh)
 		tegra_dc_enable_vblank(dc);
+
+	if (dc->display_mode == CONTINUOUS_MODE)
+		dc->disabled = false;
 }
 
 static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
@@ -2416,6 +2424,123 @@ static int tegra_dc_parse_dt(struct tegra_dc *dc)
 	return 0;
 }
 
+static void tegra_dc_one_shot_work(struct work_struct *work)
+{
+	struct tegra_dc *dc;
+	struct tegra_output *output;
+	struct drm_encoder *encoder;
+	struct drm_crtc *crtc;
+	struct drm_device *dev;
+	struct drm_encoder_helper_funcs *encoder_funcs;
+	struct drm_crtc_helper_funcs *crtc_funcs;
+	struct tegra_drm *tegra;
+	int timeout = 30;
+
+	dc = container_of(to_delayed_work(work), struct tegra_dc,
+				one_shot_work);
+
+	output = tegra_dc_get_output(dc);
+	if (unlikely(!output))
+		return;
+	encoder = &output->encoder;
+	crtc = &dc->base;
+	dev = crtc->dev;
+	tegra = dev->dev_private;
+
+	while (timeout > 0 && !mutex_trylock(&tegra->commit.lock)) {
+		usleep_range(10000, 10050);
+		timeout -= 10;
+	}
+
+	if (timeout <= 0)
+		return;
+
+	if (!dc->disabled) {
+		dc->panel_self_refresh = true;
+		encoder_funcs = encoder->helper_private;
+		encoder_funcs->disable(encoder);
+		crtc_funcs = crtc->helper_private;
+		crtc_funcs->disable(crtc);
+		dc->panel_self_refresh = false;
+		dc->disabled = true;
+	}
+	mutex_unlock(&tegra->commit.lock);
+}
+
+void tegra_dc_prepare(struct drm_crtc *crtc, struct drm_crtc_state *state)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	struct tegra_output *output;
+	struct drm_encoder *encoder;
+	struct drm_encoder_helper_funcs *encoder_funcs;
+
+	if (dc->display_mode != NON_CONTINUOUS_MODE)
+		return;
+
+	if (!state->active) {
+		/*
+		 * At screen off, we need to set "disabled"
+		 * to false in the following case.
+		 * 1. To screen on, we only need to set
+		 * it to false because dc/dsi will be
+		 * enabled by its ops
+		 * 2. Not screen on, but need to do some
+		 * commit, such as mode set, so set it to
+		 * false if it is true.
+		 */
+		if (crtc->state->active
+			|| (!crtc->state->active && dc->disabled))
+			dc->disabled = false;
+		return;
+	}
+
+	if (delayed_work_pending(&dc->one_shot_work)) {
+		/* Cancel pending idle request */
+		cancel_delayed_work_sync(&dc->one_shot_work);
+	}
+
+	if (dc->disabled) {
+		output = tegra_dc_get_output(dc);
+		if (unlikely(!output))
+			return;
+		encoder = &output->encoder;
+
+		dc->panel_self_refresh = true;
+		tegra_crtc_enable(crtc);
+		encoder_funcs = encoder->helper_private;
+		encoder_funcs->enable(encoder);
+		dc->panel_self_refresh = false;
+		dc->disabled = false;
+	}
+}
+
+void tegra_dc_finish(struct drm_crtc *crtc, struct drm_crtc_state *state)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+
+	if (dc->display_mode != NON_CONTINUOUS_MODE)
+		return;
+
+	if (!crtc->state->active) {
+		/*
+		 * To be screen off, We need to set "disabled"
+		 * to true in the following case.
+		 * 1. If from sreen on to off, we only need to
+		 * set it to false because dc/dsi should have
+		 * been disabled here.
+		 * 2. Just keep screen off, so set the
+		 * "disabled" back to true if it is false
+		 */
+		if (state->active
+			|| (!state->active && !dc->disabled))
+			dc->disabled = true;
+		return;
+	}
+
+	schedule_delayed_work(&dc->one_shot_work,
+		msecs_to_jiffies(dc->one_shot_delay_ms));
+}
+
 static int tegra_dc_probe(struct platform_device *pdev)
 {
 	unsigned long flags = HOST1X_SYNCPT_CLIENT_MANAGED;
@@ -2519,8 +2644,13 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
 
+
+	/* For one-shot mode*/
 	dc->panel_self_refresh = false;
 	dc->display_mode = UNINITIALIZED;
+	dc->one_shot_delay_ms = 100;
+	dc->disabled = false;
+	INIT_DELAYED_WORK(&dc->one_shot_work, tegra_dc_one_shot_work);
 
 	platform_set_drvdata(pdev, dc);
 

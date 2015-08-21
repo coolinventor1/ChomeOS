@@ -243,6 +243,7 @@ struct tegra_output {
 	const struct edid *edid;
 	unsigned int hpd_irq;
 	int hpd_gpio;
+	int panel_flags;
 
 	struct drm_encoder encoder;
 	struct drm_connector connector;

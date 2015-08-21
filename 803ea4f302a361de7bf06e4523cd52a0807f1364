@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84253145_a8e3df4e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-08-21T20:33:40Z",
+      "side": 1,
+      "message": "agreed.",
+      "parentUuid": "248c8586_ba01ce14",
+      "range": {
+        "startLine": 433,
+        "startChar": 9,
+        "endLine": 433,
+        "endChar": 16
+      },
+      "revId": "803ea4f302a361de7bf06e4523cd52a0807f1364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84253145_cd550dcd",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
         "patchSetId": 5

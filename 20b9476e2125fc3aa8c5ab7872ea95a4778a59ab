@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a42a3512_9e65fa11",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-21T22:20:49Z",
+      "side": 1,
+      "message": "Well, I guess since this really is an exceptional circumstance (we really shouldn\u0027t be 120C/140C!) then it doesn\u0027t matter much, but it\u0027s not really best practice to always print junk to the kernel log from an IRQ handler. (Guarding this behind a check for the interrupt status, as you do in the latest version, is slightly better.)",
+      "parentUuid": "24af2591_be644115",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 472,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_42cb5995",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "No, it should be max_8973_thermal_irq",
       "parentUuid": "e430ad80_16e79c20",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_105239b7",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-08-21T22:20:49Z",
+      "side": 1,
+      "message": "Well, you\u0027re looking for a function pointer, but I forgot that functions can be implicitly converted to pointers. So either is correct.\n\nhttp://stackoverflow.com/questions/16917043/do-function-pointers-need-an-ampersand",
+      "parentUuid": "449df96e_d428f237",
       "range": {
         "startLine": 499,
         "startChar": 11,

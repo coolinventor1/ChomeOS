@@ -171,6 +171,10 @@ struct tegra_dc {
 
 	bool reg_initialized;
 
+	/* one-shot mode */
+	struct delayed_work one_shot_work;
+	u32 one_shot_delay_ms;
+	bool one_shot_idle;
 	bool ready;
 	bool panel_self_refresh;
 	bool clk_is_on;

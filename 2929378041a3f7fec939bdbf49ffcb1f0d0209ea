@@ -878,6 +878,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_1df313dc",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-21T03:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_b2fabe36",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_6f9b51f7",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2
@@ -912,6 +930,30 @@
       "writtenOn": "2015-08-20T03:54:48Z",
       "side": 1,
       "message": "Add clean up",
+      "parentUuid": "f8420e4b_6f9b51f7",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_de29a5be",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-21T03:26:09Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "f8420e4b_6f9b51f7",
       "range": {
         "startLine": 95,
@@ -1403,6 +1445,24 @@
       "writtenOn": "2015-07-09T04:02:30Z",
       "side": 1,
       "message": "Could we avoid introducing fake devices in DT? I believe existing drivers already manage to load without fake nodes.",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_bd53ff42",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-21T03:26:09Z",
+      "side": 1,
+      "message": "One problem should be solved first. medaitek_drm_device is reponsible for gem buffer allocation and this should work with iommu. Currently, only the device declare iommus in device tree can allocate dma buffer with iommu mapping.\n\nIn device tree, mediatek drm device declare this:\niommus \u003d \u003c\u0026iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0\u003e\n\nIf I move this to crtc device, drm device can not allocate dma buffer with iommu mapping. Do you have any better suggestion?",
+      "parentUuid": "981e7258_fa5dc1f6",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

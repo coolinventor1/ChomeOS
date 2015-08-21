@@ -44,6 +44,7 @@ struct drm_panel;
  * @enable: enable panel (turn on back light, etc.)
  * @get_modes: add modes to the connector that the panel is attached to and
  * return the number of modes added
+ * @get_priv_flags: get the private flags of the default mode of the panel
  *
  * The .prepare() function is typically called before the display controller
  * starts to transmit video data. Panel drivers can use this to turn the panel
@@ -74,6 +75,7 @@ struct drm_panel_funcs {
 	int (*prepare)(struct drm_panel *panel);
 	int (*enable)(struct drm_panel *panel);
 	int (*get_modes)(struct drm_panel *panel);
+	int (*get_priv_flags)(struct drm_panel *panel);
 };
 
 struct drm_panel {
@@ -122,6 +124,14 @@ static inline int drm_panel_get_modes(struct drm_panel *panel)
 {
 	if (panel && panel->funcs && panel->funcs->get_modes)
 		return panel->funcs->get_modes(panel);
+
+	return panel ? -ENOSYS : -EINVAL;
+}
+
+static inline int drm_panel_get_priv_flags(struct drm_panel *panel)
+{
+	if (panel && panel->funcs && panel->funcs->get_priv_flags)
+		return panel->funcs->get_priv_flags(panel);
 
 	return panel ? -ENOSYS : -EINVAL;
 }

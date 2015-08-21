@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e41c2d21_1665bc0f",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-21T02:46:49Z",
+      "side": 1,
+      "message": "Thanks, I will check it.",
+      "parentUuid": "e430ad80_5c83f511",
+      "range": {
+        "startLine": 817,
+        "startChar": 2,
+        "endLine": 817,
+        "endChar": 24
+      },
+      "revId": "e165471c30f2ba0d98550dc142c1049a3d2fbe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4700952_106c8aa8",
         "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-20T18:51:42Z",
       "side": 1,
       "message": "Similar comment here. I think the correct interrupt would be TEGRA_GPIO(A, 6).\n\nThen, once this interrupt is no longer shared, you can make corresponding changes to the regulator driver.",
+      "range": {
+        "startLine": 832,
+        "startChar": 2,
+        "endLine": 832,
+        "endChar": 24
+      },
+      "revId": "e165471c30f2ba0d98550dc142c1049a3d2fbe8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_ba6dd1ad",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-21T02:46:49Z",
+      "side": 1,
+      "message": "Thanks, I will check it.",
+      "parentUuid": "c4700952_106c8aa8",
       "range": {
         "startLine": 832,
         "startChar": 2,

@@ -11,6 +11,7 @@
 #include <linux/debugfs.h>
 #include <linux/iommu.h>
 #include <linux/reset.h>
+#include <linux/clk-provider.h>
 
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/tegra-dvfs.h>
@@ -340,6 +341,17 @@ static struct tegra_output *tegra_dc_get_output(struct tegra_dc *dc)
 
 	WARN(1, "DC has no output !!!\n");
 	return NULL;
+}
+
+static void tegra_dc_enable_clk(struct tegra_dc *dc)
+{
+	int err;
+
+	err = clk_prepare_enable(dc->clk);
+	if (unlikely(err < 0)) {
+		dev_err(dc->dev, "failed to enable clock: %d\n", err);
+		BUG();
+	}
 }
 
 static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
@@ -1375,8 +1387,10 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	else
 		tegra_dc_disable_vblank(dc);
 
-	if (dc->display_mode == CONTINUOUS_MODE)
+	if (dc->display_mode == CONTINUOUS_MODE) {
+		clk_disable_unprepare(dc->clk);
 		dc->disabled = true;
+	}
 
 	dc->reg_initialized = false;
 }
@@ -1548,6 +1562,9 @@ static void tegra_crtc_enable(struct drm_crtc *crtc)
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
+	if (dc->display_mode == CONTINUOUS_MODE)
+		tegra_dc_enable_clk(dc);
+
 	tegra_dc_init_hw(dc);
 
 	tegra_dc_commit_state(dc, state);
@@ -1614,6 +1631,11 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	struct drm_device *drm = dc->base.dev;
 	unsigned long flags;
+
+	if (dc->disabled
+		&& !crtc->state->active
+		&& !crtc->state->mode_changed)
+		return;
 
 	spin_lock_irqsave(&drm->event_lock, flags);
 	if (crtc->state->event) {
@@ -1695,6 +1717,11 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
+	if (dc->disabled
+		&& !crtc->state->active
+		&& !crtc->state->mode_changed)
+		return;
+
 	tegra_dc_writel(dc, state->planes << 8, DC_CMD_STATE_CONTROL);
 	if (dc->display_mode == NON_CONTINUOUS_MODE)
 		tegra_dc_writel(dc,
@@ -1748,6 +1775,11 @@ static int tegra_dc_show_regs(struct seq_file *s, void *data)
 {
 	struct drm_info_node *node = s->private;
 	struct tegra_dc *dc = node->info_ent->data;
+
+	if (dc->disabled) {
+		dev_err(dc->dev, "dc clock is disabled\n");
+		return -1;
+	}
 
 #define DUMP_REG(name)						\
 	seq_printf(s, "%-40s %#05x %08x\n", #name, name,	\
@@ -2461,6 +2493,7 @@ static void tegra_dc_one_shot_work(struct work_struct *work)
 		encoder_funcs->disable(encoder);
 		crtc_funcs = crtc->helper_private;
 		crtc_funcs->disable(crtc);
+		clk_disable_unprepare(dc->clk);
 		dc->panel_self_refresh = false;
 		dc->disabled = true;
 	}
@@ -2489,8 +2522,10 @@ void tegra_dc_prepare(struct drm_crtc *crtc, struct drm_crtc_state *state)
 		 * false if it is true.
 		 */
 		if (crtc->state->active
-			|| (!crtc->state->active && dc->disabled))
+			|| (!crtc->state->active && dc->disabled)) {
+			tegra_dc_enable_clk(dc);
 			dc->disabled = false;
+		}
 		return;
 	}
 
@@ -2504,6 +2539,8 @@ void tegra_dc_prepare(struct drm_crtc *crtc, struct drm_crtc_state *state)
 		if (unlikely(!output))
 			return;
 		encoder = &output->encoder;
+
+		tegra_dc_enable_clk(dc);
 
 		dc->panel_self_refresh = true;
 		tegra_crtc_enable(crtc);
@@ -2532,8 +2569,10 @@ void tegra_dc_finish(struct drm_crtc *crtc, struct drm_crtc_state *state)
 		 * "disabled" back to true if it is false
 		 */
 		if (state->active
-			|| (!state->active && !dc->disabled))
+			|| (!state->active && !dc->disabled)) {
+			clk_disable_unprepare(dc->clk);
 			dc->disabled = true;
+		}
 		return;
 	}
 

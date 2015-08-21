@@ -1296,6 +1296,24 @@
     },
     {
       "key": {
+        "uuid": "c42ba915_c9bae127",
+        "filename": "drivers/media/i2c/camera_platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Non-related headers are removed",
+      "parentUuid": "7819be71_d391d422",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_34011e77",
         "filename": "include/media/ad5823.h",
         "patchSetId": 2
@@ -1307,6 +1325,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "nit: Incorrect alignment. Please use tabs to align #define values.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_856fd01e",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_34011e77",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1330,6 +1366,24 @@
     },
     {
       "key": {
+        "uuid": "a42a3512_2ee7db20",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_d291c422",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_6f8111d8",
         "filename": "include/media/ad5823.h",
         "patchSetId": 2
@@ -1341,6 +1395,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Anyway, is this header even necessary? It doesn\u0027t seem to be exposed to userspace and the only user of it is the driver, so all the definitions here could be simply moved to main driver source file.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_257ce4d6",
+        "filename": "include/media/ad5823.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_6f8111d8",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1364,6 +1436,24 @@
     },
     {
       "key": {
+        "uuid": "c42ba915_69c06d95",
+        "filename": "include/media/camera.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_f4a4b80a",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_94c20a95",
         "filename": "include/media/nvc.h",
         "patchSetId": 2
@@ -1381,6 +1471,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_22f7f04e",
+        "filename": "include/media/nvc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_94c20a95",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_b49e40af",
         "filename": "include/media/nvc_focus.h",
         "patchSetId": 2
@@ -1392,6 +1500,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Should this be a part of another CL? Where are those definitions used?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_60f73a00",
+        "filename": "include/media/nvc_focus.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T04:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_b49e40af",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

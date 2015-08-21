@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_65c42c89",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_afb5b9ba",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_b429a017",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "nit: Incorrect style of multi-line comment.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_e3f7bc99",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_b429a017",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_0342fe68",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_13806cd0",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_141bb4fc",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "See clamp() macro [1]. The code above could be rewritten to:\n\nposition_clamped \u003d clamp(position, info-\u003econfig.pos_actual_low, info-\u003econfig.pos_actual_high);\nif (position_clamped !\u003d position)\n        dev_err(); // or rather dev_warn() since this function continues after it.\n\n// Use position_clamped further in the code.\n\n[1] http://lxr.free-electrons.com/source/include/linux/kernel.h#L754",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_a336920b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_141bb4fc",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4485f957_1a5b41ce",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Removed. MFI not enabled for A44",
+      "parentUuid": "7819be71_5386e4f1",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_337b6872",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "e430ad80_852ccc4b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_337b6872",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_543a6256",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Please check error codes properly and bail out after first failure.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_234b8280",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_543a6256",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "4485f957_dab5b96b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Add check for first failure.",
+      "parentUuid": "383906d1_342fde18",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_93e11cc0",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -166,6 +310,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Hmm, why couldn\u0027t you use full IOCTL defines instead of numbers only?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_7aa7ed40",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "maybe 32bit and 64 bit compatibility?",
+      "parentUuid": "7819be71_93e11cc0",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "a47f9520_207db28b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_0fdde506",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_d4d412b4",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -200,6 +380,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Not very helpful message. (many occurrences)",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_1ab4a167",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_d4d412b4",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_c7e88e2b",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_afcb7941",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_33a24888",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -234,6 +450,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "nit: Unnecessary braces.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_639aea7c",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_33a24888",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "e430ad80_c54ba400",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_34bc7057",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_f2ea889b",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -268,6 +520,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Incorrect indentation.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_67ce5ada",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_f2ea889b",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "c42ba915_c97c215d",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_d48bfca1",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_32a25088",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -302,6 +590,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "cal.pos_high will be unitialized if (info-\u003econfig.pos_working_high \u003d\u003d 0).",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_85f350da",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_32a25088",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +631,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_87cb76c7",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_f2c16825",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_945344b0",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -336,6 +660,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "If this device can be opened multiple times, then first release will break other instances, because power_off is not reference counted. Should only one open be allowed like with sensors?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_20161256",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Added singleton guard.",
+      "parentUuid": "981e7258_945344b0",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +701,24 @@
     },
     {
       "key": {
+        "uuid": "c42ba915_296cb5a8",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_72ce985a",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_ef3861db",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -370,6 +730,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "This field is always present in this struct, so I\u0027m not sure what\u0027s the reason to surround it with #ifdef.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_803266f5",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Is compat_ioctl always present?",
+      "parentUuid": "f8420e4b_ef3861db",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +771,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_a52454e7",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_346a3067",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_d4be52ad",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -404,6 +800,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Why pdata is being changed here?\n\nWell, anyway, this should be fixed after removing non-DT support, so everything lands in ad5823_info struct.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_a301b214",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_d4be52ad",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -427,6 +841,24 @@
     },
     {
       "key": {
+        "uuid": "a47f9520_4090fe1f",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_1224ecb8",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_d23544e3",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -438,6 +870,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "What\u0027s this?\n\nBy the way, is this binding documented anywhere?",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_630c2a48",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "5836badf_d23544e3",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -461,6 +911,24 @@
     },
     {
       "key": {
+        "uuid": "a47f9520_a0776278",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_922fbc91",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_9429043f",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -472,6 +940,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Nothing to do in case of error. Just return from here.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "248c8586_854ef08d",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_9429043f",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -495,6 +981,24 @@
     },
     {
       "key": {
+        "uuid": "e430ad80_e5026081",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_d4609205",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_73f7a088",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -506,6 +1010,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Please don\u0027t change the global structure. Instead, please add struct miscdevice field to struct ad5823_info and initialize it using the global struct which would work only as a template.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_c07cee5c",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_73f7a088",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -529,6 +1051,24 @@
     },
     {
       "key": {
+        "uuid": "e4750d3f_e2d9eea2",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_f44cb695",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_748b2629",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -540,6 +1080,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "Do we even have such kconfig symbol in chromeos-3.18? I believe this driver should simply require TEGRA_CAMERA or the module that provides this API through a \"depends on\" clause in Kconfig.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_da305975",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Not used in A44. Removed",
+      "parentUuid": "383906d1_748b2629",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -563,6 +1121,24 @@
     },
     {
       "key": {
+        "uuid": "c42ba915_69fdcd2c",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_f473985d",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_d3be74ad",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -574,6 +1150,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "CodingStyle: Labels should be lowercase and name the action performed after the jump, e.g. err_regulator_disable.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_e911dd13",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_d3be74ad",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -597,6 +1191,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_079a06c6",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_34391090",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_2f1f8962",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -614,6 +1226,24 @@
     },
     {
       "key": {
+        "uuid": "048f817d_03267ec0",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_2f1f8962",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_4f2acd88",
         "filename": "drivers/media/i2c/ad5823.c",
         "patchSetId": 2
@@ -625,6 +1255,24 @@
       "writtenOn": "2015-07-07T08:08:14Z",
       "side": 1,
       "message": "I don\u0027t see any gpio_request() in this driver, while I believe it should be there. Still, there is a devm_ variant available, so this free can be removed.",
+      "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_62ce5eda",
+        "filename": "drivers/media/i2c/ad5823.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-08-21T02:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_4f2acd88",
       "revId": "b3da1da7da010c41c3f5ea4f0835c81da6f5ec18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

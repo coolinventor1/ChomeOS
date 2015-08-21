@@ -301,6 +301,28 @@ static int get_ec_port_status(struct port_data *port)
 	return ret;
 }
 
+static int set_ec_ext_power_limit(struct charger_data *charger,
+				  uint16_t current_lim, uint16_t voltage_lim)
+{
+	struct device *dev = charger->dev;
+	struct ec_params_external_power_limit_v1 req;
+	int ret;
+
+	req.current_lim = current_lim;
+	req.voltage_lim = voltage_lim;
+
+	ret = ec_command(charger, 1, EC_CMD_EXTERNAL_POWER_LIMIT,
+			 (uint8_t *)&req, sizeof(req),
+			 NULL, 0);
+	if (ret < 0) {
+		dev_info(dev, "External power limit command returned 0x%x\n",
+			 ret);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static void cros_usb_pd_charger_power_changed(struct power_supply *psy)
 {
 	struct port_data *port = container_of(psy, struct port_data, psy);
@@ -624,6 +646,10 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 		goto fail;
 	}
 
+	/* TODO(tbroch) Don't hardcode ... dts? */
+	if (set_ec_ext_power_limit(charger, EC_POWER_LIMIT_NONE, 5000))
+		dev_warn(dev, "Unable to set external power limit\n");
+
 	/* Retrieve PD event logs periodically */
 	INIT_DELAYED_WORK(&charger->log_work, cros_usb_pd_log_check);
 	charger->log_workqueue =
@@ -691,6 +717,10 @@ static int cros_usb_pd_charger_resume(struct device *dev)
 		charger->ports[i]->last_update =
 				jiffies - CROS_USB_PD_CACHE_UPDATE_DELAY;
 	}
+	/* TODO(tbroch) Don't hardcode ... dts? */
+	if (set_ec_ext_power_limit(charger, EC_POWER_LIMIT_NONE, 5000))
+		dev_warn(dev, "Unable to set external power limit\n");
+
 	queue_delayed_work(charger->log_workqueue, &charger->log_work,
 		CROS_USB_PD_LOG_UPDATE_DELAY);
 
@@ -700,6 +730,10 @@ static int cros_usb_pd_charger_resume(struct device *dev)
 static int cros_usb_pd_charger_suspend(struct device *dev)
 {
 	struct charger_data *charger = dev_get_drvdata(dev);
+
+	if (set_ec_ext_power_limit(charger, EC_POWER_LIMIT_NONE,
+				   EC_POWER_LIMIT_NONE))
+		dev_warn(dev, "Unable to remove external power limit\n");
 
 	charger->suspended = true;
 

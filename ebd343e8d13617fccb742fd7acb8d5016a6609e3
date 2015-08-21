@@ -69,6 +69,24 @@
       "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_185fa5f2",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-21T07:15:09Z",
+      "side": 1,
+      "message": "But nothing should change in the check for overflow. If there is no empty slot, empty will be left with -1 and if there is one or more empty slots then empty will be pointing at the last empty slot.",
+      "parentUuid": "04d9413e_ff3b1f4d",
+      "revId": "ebd343e8d13617fccb742fd7acb8d5016a6609e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

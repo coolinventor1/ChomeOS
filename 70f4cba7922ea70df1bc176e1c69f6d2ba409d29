@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "048f817d_5bc54630",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2015-08-22T23:12:15Z",
+      "side": 1,
+      "message": "One minor point -- I don\u0027t think the version field in that structure is actually a mask (for example, to specify version 2, just assign 2, not (1 \u003c\u003c 2)).. It\u0027s just a version #. It gets translated to a mask on the EC side through EC_VER_MASK().",
+      "revId": "70f4cba7922ea70df1bc176e1c69f6d2ba409d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

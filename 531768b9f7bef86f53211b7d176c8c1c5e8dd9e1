@@ -16,6 +16,24 @@
       "revId": "531768b9f7bef86f53211b7d176c8c1c5e8dd9e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_5858ecce",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-08-22T03:28:35Z",
+      "side": 1,
+      "message": "Terminate \u0027\u003cpmin\u003e\u0027 of \u0027\u003cpmin\u003e,\u003cpmax\u003e\u0027",
+      "parentUuid": "e430ad80_204043ef",
+      "revId": "531768b9f7bef86f53211b7d176c8c1c5e8dd9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

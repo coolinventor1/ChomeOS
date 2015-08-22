@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0406a1cf_7793502e",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/class.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-22T05:52:35Z",
+      "side": 1,
+      "message": "I\u0027d suggest removing the underscores. That\u0027s not nouveau convention.",
+      "revId": "531768b9f7bef86f53211b7d176c8c1c5e8dd9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e430ad80_204043ef",
         "filename": "drivers/gpu/drm/nouveau/nouveau_sysfs.c",
         "patchSetId": 6

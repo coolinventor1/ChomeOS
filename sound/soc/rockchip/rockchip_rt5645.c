@@ -32,7 +32,9 @@
 
 #define DRV_NAME "rockchip-snd-rt5645"
 
-static struct snd_soc_jack headset_jack;
+static struct snd_soc_jack headphone_jack;
+static struct snd_soc_jack mic_jack;
+static struct snd_soc_jack btn_jack;
 
 /* Jack detect via rt5645 driver. */
 extern int rt5645_set_jack_detect(struct snd_soc_codec *codec,
@@ -109,23 +111,37 @@ static int rk_aif1_hw_params(struct snd_pcm_substream *substream,
 
 static int rk_init(struct snd_soc_pcm_runtime *runtime)
 {
+	struct snd_soc_codec *codec = runtime->codec;
 	int ret;
 
 	/* Enable Headset and 4 Buttons Jack detection */
-	ret = snd_soc_jack_new(runtime->codec, "Headset Jack",
-				    SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |
-				    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-				    SND_JACK_BTN_2 | SND_JACK_BTN_3,
-				    &headset_jack);
-	if (!ret) {
-		dev_err(runtime->dev, "New Headset Jack failed! (%d)\n", ret);
+	ret = snd_soc_jack_new(codec, "Headphone Jack",
+			       SND_JACK_HEADPHONE,
+			       &headphone_jack);
+	if (ret < 0) {
+		dev_err(runtime->dev, "New Headphone Jack failed! (%d)\n", ret);
 		return ret;
 	}
 
-	return rt5645_set_jack_detect(runtime->codec,
-				     &headset_jack,
-				     &headset_jack,
-				     &headset_jack);
+	ret = snd_soc_jack_new(codec, "Mic Jack",
+			       SND_JACK_MICROPHONE,
+			       &mic_jack);
+	if (ret < 0) {
+		dev_err(runtime->dev, "New Mic Jack failed! (%d)\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_jack_new(codec, "Button Jack",
+			       SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+			       SND_JACK_BTN_2 | SND_JACK_BTN_3,
+			       &btn_jack);
+	if (ret < 0) {
+		dev_err(runtime->dev, "New Button Jack failed! (%d)\n", ret);
+		return ret;
+	}
+
+	return rt5645_set_jack_detect(codec, &headphone_jack, &mic_jack,
+			       &btn_jack);
 }
 
 static struct snd_soc_ops rk_aif1_ops = {

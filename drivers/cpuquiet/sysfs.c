@@ -32,6 +32,18 @@ struct cpuquiet_dev {
 static struct kobject *cpuquiet_global_kobject;
 static struct cpuquiet_dev *cpuquiet_cpu_devices[CONFIG_NR_CPUS];
 
+bool cpuquiet_cpu_devices_initialized(void)
+{
+	int i;
+	for (i = 0; i < CONFIG_NR_CPUS; i++) {
+		if (!cpuquiet_cpu_devices[i])
+			return false;
+		pr_info("cpquuiet cpu device %d initialized\n", i);
+	}
+
+	return true;
+}
+
 static ssize_t show_current_governor(struct cpuquiet_attribute *cattr,
 					char *buf)
 {

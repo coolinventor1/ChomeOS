@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_20c18e78",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-24T07:33:28Z",
+      "side": 1,
+      "message": "Ok, will change it.",
+      "parentUuid": "c42ba915_aa4673f9",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "f55bf52acdaef5628968a652579940e0537f1bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "048f817d_84091439",
         "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-21T22:27:53Z",
       "side": 1,
       "message": "This is no longer true.",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "f55bf52acdaef5628968a652579940e0537f1bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_e410508e",
+        "filename": "Documentation/devicetree/bindings/regulator/max8973-regulator.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-24T07:33:28Z",
+      "side": 1,
+      "message": "Sure, will remove it.",
+      "parentUuid": "048f817d_84091439",
       "range": {
         "startLine": 13,
         "startChar": 55,

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e430ad80_a75f85f0",
+        "filename": "drivers/cpuquiet/governors/smart_cores.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-24T22:14:13Z",
+      "side": 1,
+      "message": "Tab here, but not in other places?",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "77a01478895256140ac5d5dc95d692d43005465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_a2651f11",
+        "filename": "include/linux/cpuquiet.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-24T22:14:13Z",
+      "side": 1,
+      "message": "Seems like an odd place to define this boolean since there\u0027s only actual storage for it if CONFIG_CPU_QUIET_GOVERNOR_SMARTCORES is set.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 34
+      },
+      "revId": "77a01478895256140ac5d5dc95d692d43005465c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

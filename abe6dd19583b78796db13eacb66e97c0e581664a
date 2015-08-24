@@ -117,6 +117,30 @@
       "revId": "abe6dd19583b78796db13eacb66e97c0e581664a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_3e5b6980",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-24T10:29:22Z",
+      "side": 1,
+      "message": "Laxman will upstream this change later.\nBut as you know, upstream will take long time, so please take this CL first, we can cherry-pick back in the future.",
+      "parentUuid": "c4700952_67e74ed2",
+      "range": {
+        "startLine": 669,
+        "startChar": 1,
+        "endLine": 671,
+        "endChar": 13
+      },
+      "revId": "abe6dd19583b78796db13eacb66e97c0e581664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

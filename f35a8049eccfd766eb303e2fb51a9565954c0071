@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c41729fa_75f18808",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T11:55:04Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure if the case could happen or not, but you\u0027re right it\u0027s not impossible.\nI will check whether the return value of radix_tree_insert() is -EEXIST and try gk20a_mapping_get() again. What do you think?",
+      "parentUuid": "84f8d1fb_a43f6870",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41729fa_75298839",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 19
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Other uses don\u0027t seem to need this might_lock() so moving the mutex_unlock() to release will simplify the code.",
       "parentUuid": "440c19ee_598ac3a2",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_84298c3c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T11:55:04Z",
+      "side": 1,
+      "message": "The drm_gem.h does have the might_lock(). In chromeos-3.18, drm_crtc.c also has it for kref_put_mutex. It\u0027s not necessary though. I can remove it.\nBut the mutex_unlock() in the if clause can\u0027t be removed because we have to unlock the mutex when the refcount \u003e\u003d 2 by ourselves. The kref_put_mutex will unlock the mutex when refcount \u003d\u003d 1. When calling kref_put_mutex, the release function can\u0027t lock/unlock the mutex by itself.",
+      "parentUuid": "64091ddd_607a6695",
       "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_fd8e2389",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T05:58:34Z",
+      "side": 1,
+      "message": "On second thought, to not complicate this patch unnecessarily, we can do that in a further patch later.",
+      "parentUuid": "64091ddd_3dc09b94",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_b94d3f95",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14

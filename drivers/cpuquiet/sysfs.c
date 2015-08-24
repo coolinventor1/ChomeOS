@@ -17,6 +17,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/pm_qos.h>
 #include <linux/sysfs.h>
 #include <linux/slab.h>
 #include <linux/cpu.h>
@@ -38,7 +39,6 @@ bool cpuquiet_cpu_devices_initialized(void)
 	for (i = 0; i < CONFIG_NR_CPUS; i++) {
 		if (!cpuquiet_cpu_devices[i])
 			return false;
-		pr_info("cpquuiet cpu device %d initialized\n", i);
 	}
 
 	return true;
@@ -109,13 +109,68 @@ static ssize_t show_available_governors(struct cpuquiet_attribute *cattr,
 	return ret;
 }
 
+static ssize_t show_nr_min_cpus(struct cpuquiet_attribute *cattr, char *buf)
+{
+	return sprintf(buf, "%u\n", cpuquiet_nr_min_cpus);
+}
+
+static ssize_t show_nr_max_cpus(struct cpuquiet_attribute *cattr, char *buf)
+{
+	return sprintf(buf, "%u\n", cpuquiet_nr_max_cpus);
+}
+
+static ssize_t store_nr_cpus(struct cpuquiet_attribute *cattr,
+					const char *buf, size_t count, int max)
+{
+	ssize_t ret = 0;
+	unsigned int new_nr_cpus;
+	unsigned int max_cpus = pm_qos_request(PM_QOS_MAX_ONLINE_CPUS) ? :
+							num_present_cpus();
+	unsigned int min_cpus = pm_qos_request(PM_QOS_MIN_ONLINE_CPUS);
+
+	ret = sscanf(buf, "%u", &new_nr_cpus);
+	if (ret != 1)
+		return -EINVAL;
+
+	if (new_nr_cpus < min_cpus || new_nr_cpus > max_cpus) {
+		pr_err("%s: CPU number limit must be in valid range [%d, %d]\n",
+						__func__, min_cpus, max_cpus);
+		return -EINVAL;
+	}
+
+	if (max)
+		cpuquiet_nr_max_cpus = new_nr_cpus;
+	else
+		cpuquiet_nr_min_cpus = new_nr_cpus;
+
+	cpuquiet_queue_work();
+
+	return ret;
+}
+
+static ssize_t store_nr_min_cpus(struct cpuquiet_attribute *cattr,
+					const char *buf, size_t count)
+{
+	return store_nr_cpus(cattr, buf, count, 0);
+}
+
+static ssize_t store_nr_max_cpus(struct cpuquiet_attribute *cattr,
+					const char *buf, size_t count)
+{
+	return store_nr_cpus(cattr, buf, count, 1);
+}
+
 CPQ_ATTRIBUTE(current_governor, 0644, show_current_governor,
 			store_current_governor);
 CPQ_ATTRIBUTE(available_governors, 0444, show_available_governors, NULL);
+CPQ_ATTRIBUTE(nr_min_cpus, 0644, show_nr_min_cpus, store_nr_min_cpus);
+CPQ_ATTRIBUTE(nr_max_cpus, 0644, show_nr_max_cpus, store_nr_max_cpus);
 
 static struct attribute *cpuquiet_default_attrs[] = {
 	&current_governor_attr.attr,
 	&available_governors_attr.attr,
+	&nr_min_cpus_attr.attr,
+	&nr_max_cpus_attr.attr,
 	NULL,
 };
 

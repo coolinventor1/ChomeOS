@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "440c19ee_99161b09",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-24T03:16:58Z",
+      "side": 1,
+      "message": "Earlier, you test if state-\u003efb is NULL.\n\nIf it is NULL, mtk_fb_get_gem_obj will return an invalid pointer.\n\nEither add another test, or drop the earlier one if state-\u003efb cannot be NULL.",
+      "revId": "fc151c62061501306e1bc10ae0f7c1312634ac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_e17cc25c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-24T03:16:58Z",
+      "side": 1,
+      "message": "I know it\u0027s harmless, but it\u0027s odd to use to_mtk_crtc before you test if old_state-\u003ecrtc is NULL.\n\nPlease do the test first, then assign.",
+      "revId": "fc151c62061501306e1bc10ae0f7c1312634ac24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

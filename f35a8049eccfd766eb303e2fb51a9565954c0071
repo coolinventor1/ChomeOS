@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_617f121c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T06:24:33Z",
+      "side": 1,
+      "message": "I think it\u0027s safe, otherwise the radix_tree_insert() should return error. Oh, that reminded me that I should check the return of radix_tree_insert(). I just did and found no error after playing the UI for a while.",
+      "parentUuid": "a4fdd5ea_9c0c45cc",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41729fa_75298839",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 19
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-24T05:47:09Z",
       "side": 1,
       "message": "Hmm, looking at other users of kref_put_mutex(), it looks like mutex_unlock is called inside the release function and there is no if/else clause.\n\nSee http://lxr.free-electrons.com/ident?i\u003dkref_put_mutex for reference.",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440c19ee_598ac3a2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T06:24:33Z",
+      "side": 1,
+      "message": "Yes, kref_put_mutex() unlocks the mutex _only_ when the refcount is not a zero. And it means the gk20a_mapping_release() is always executed in a locked context, and we have to unlock the mutex if kref_put_mutex returns a \"1\".\nThe drm_gem.h does have the if/else clause. Do you want me to remove it?",
+      "parentUuid": "c41729fa_75298839",
       "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

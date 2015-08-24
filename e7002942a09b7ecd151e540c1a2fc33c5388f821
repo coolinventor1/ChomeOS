@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f34d19_3eaa4909",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-24T02:20:24Z",
+      "side": 1,
+      "message": "Actually, the original patch replaced\ninfo-\u003eid_len by name \u0026\u0026 info-\u003eid_len\nbut you are replacing\ninfo-\u003ejedec_id by name \u0026\u0026 info-\u003eid_len\n\nThat\u0027s because you did not backport this patch:\nd928a259385dc6fca3956b7775c588f21c0b50fc \"mtd: spi-nor: remove the jedec_id/ext_id\"\n\nI\u0027d recommend you cherry-pick that patch too, since it goes together with\n09ffafb6977dc930770af2910edc3b469651131d \"mtd: spi-nor: add id/id_len for flash_info{}\" (unless, of course, this breaks something else.).",
+      "revId": "e7002942a09b7ecd151e540c1a2fc33c5388f821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_7eb4d168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-24T02:20:24Z",
+      "side": 1,
+      "message": "Please add a bug here. If there are none, please file one.",
+      "revId": "e7002942a09b7ecd151e540c1a2fc33c5388f821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

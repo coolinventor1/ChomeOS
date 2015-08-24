@@ -16,6 +16,24 @@
       "revId": "4644639e5485886c7b24a40a032a0ec5a902fd5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_b18ed388",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-24T21:38:08Z",
+      "side": 1,
+      "message": "I do not think I understand your question.\n\nRetain width configuration?",
+      "parentUuid": "c4700952_6cc40e89",
+      "revId": "4644639e5485886c7b24a40a032a0ec5a902fd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_3ecec9d8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T06:05:49Z",
+      "side": 1,
+      "message": "Thanks, we can do that in a follow up patch. But one problem comes to my mind is the mapping is now delayed to the pushbuffer kicking off time, so we can only propagate the error to the last one which maps the vma, i.e. nouveau_gem_do_pushbuf().",
+      "parentUuid": "64091ddd_fd8e2389",
+      "revId": "81618a4b6018beae47e2dfda780adcb5e3fece81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_b94d3f95",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
         "patchSetId": 14

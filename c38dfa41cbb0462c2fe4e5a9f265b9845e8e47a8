@@ -141,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "c41729fa_d5721c58",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-24T06:23:01Z",
+      "side": 1,
+      "message": "I\u0027ve implement async here\n\nhttps://chromium-review.googlesource.com/#/c/294981/\n\nFunction looks work but it always print these log so performance is bad. Need to reduce these log.\n\n[  379.419500] WARNING: CPU: 3 PID: 1012 at /mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/drm_crtc.c:5193 drm_mode_page_flip_ioctl+0x258/0x2a8()\n[  379.433509] Modules linked in: rfcomm i2c_dev uinput uvcvideo videobuf2_vmalloc videobuf2_memops videobuf2_core dm9601 mwifiex_sdio btmrvl_sdio mwifiex btmrvl bluetooth zram fuse cfg80211 nf_conntrack_ipv6 nf_defrag_ipv6 ip6table_filter ip6_tables cdc_ether usbnet mii joydev ppp_async ppp_generic slhc tun\n[  379.460503] CPU: 3 PID: 1012 Comm: chrome Tainted: G        W      3.18.0 #4\n[  379.467502] Hardware name: Mediatek Oak rev3 board (DT)\n[  379.472683] Call trace:\n[  379.475119] [\u003cffffffc000208bc0\u003e] dump_backtrace+0x0/0x140\n[  379.480472] [\u003cffffffc000208d1c\u003e] show_stack+0x1c/0x28\n[  379.485491] [\u003cffffffc000832ea8\u003e] dump_stack+0x74/0x94\n[  379.490500] [\u003cffffffc000220538\u003e] warn_slowpath_common+0x90/0xb8\n[  379.496377] [\u003cffffffc0002206ec\u003e] warn_slowpath_null+0x34/0x44\n[  379.502075] [\u003cffffffc0004f6f28\u003e] drm_mode_page_flip_ioctl+0x254/0x2a8\n[  379.508478] [\u003cffffffc0004e7380\u003e] drm_ioctl+0x3a4/0x45c\n[  379.513579] [\u003cffffffc000503988\u003e] drm_compat_ioctl+0x38/0x70\n[  379.519106] [\u003cffffffc000380434\u003e] compat_SyS_ioctl+0x12c/0x14c8\n[  379.524898] ---[ end trace 413fa87b3a07e889 ]---\n[  379.914753] ------------[ cut here ]------------",
+      "parentUuid": "c4c00918_4dc0b9f8",
+      "revId": "c38dfa41cbb0462c2fe4e5a9f265b9845e8e47a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c47ba9ab_f55e18f5",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 19

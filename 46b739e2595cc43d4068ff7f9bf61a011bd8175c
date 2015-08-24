@@ -16,6 +16,24 @@
       "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42a3512_cfb97e15",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-24T16:57:25Z",
+      "side": 1,
+      "message": "Yeah, I agree with this.  I\u0027d rather we just update tegra_powergate_power_{on,off} to handle the multiple clocks/resets and the inter-domain dependencies instead of jamming it into the tegra_powergate_sequence_* API.  Ideally we\u0027d then move all existing users of the tegra_powergate_sequence_* API over to the new one.\n\nAnd yes, this all should really be done using genpd...",
+      "parentUuid": "e4f34d19_01d3ac4a",
+      "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

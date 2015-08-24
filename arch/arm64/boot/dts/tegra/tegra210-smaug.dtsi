@@ -134,15 +134,17 @@
 			codec-dai = <&rt5677>;
 			cpu-dai-name = "I2S1";
 			codec-dai-name = "rt5677-aif1";
-			format = "i2s";
+			tx-mask = <0xFF>;
+			rx-mask = <0xFF>;
+			format = "dsp_a";
 			bitclock-slave;
 			frame-slave;
 			bitclock-noninversion;
 			frame-noninversion;
 			bit-format = "s16_le";
-			bclk_ratio = <0>;
+			bclk_ratio = <1>;
 			srate = <48000>;
-			num-channel = <2>;
+			num-channel = <4>;
 		};
 	};
 

@@ -52,6 +52,24 @@
       "revId": "4644639e5485886c7b24a40a032a0ec5a902fd5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_fa3c2eef",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-08-24T21:43:10Z",
+      "side": 1,
+      "message": "This DAI is going to use TDM from the boot time. We do not need any other format configuration.",
+      "parentUuid": "248c8586_85d58661",
+      "revId": "4644639e5485886c7b24a40a032a0ec5a902fd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "0406a1cf_f71be02e",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-24T07:56:45Z",
+      "side": 1,
+      "message": "Yes, the 120C/140C are really high values, normally the system will thermal shutdown before it. We just have a warming implemented for an exceptional circumstance.\nOk, I can change it to dev_dbg",
+      "parentUuid": "a42a3512_9e65fa11",
+      "range": {
+        "startLine": 472,
+        "startChar": 1,
+        "endLine": 472,
+        "endChar": 58
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_42cb5995",
         "filename": "drivers/regulator/max8973-regulator.c",
         "patchSetId": 1
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "Well, you\u0027re looking for a function pointer, but I forgot that functions can be implicitly converted to pointers. So either is correct.\n\nhttp://stackoverflow.com/questions/16917043/do-function-pointers-need-an-ampersand",
       "parentUuid": "449df96e_d428f237",
+      "range": {
+        "startLine": 499,
+        "startChar": 11,
+        "endLine": 499,
+        "endChar": 30
+      },
+      "revId": "20b9476e2125fc3aa8c5ab7872ea95a4778a59ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440c19ee_391c2ff5",
+        "filename": "drivers/regulator/max8973-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-08-24T07:56:45Z",
+      "side": 1,
+      "message": "Hmm, thank you for your link.",
+      "parentUuid": "248c8586_105239b7",
       "range": {
         "startLine": 499,
         "startChar": 11,

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4fdd5ea_9c0c45cc",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T05:47:09Z",
+      "side": 1,
+      "message": "is it safe to start creating a new mapping without holding any mutex? Wouldn\u0027t it be possible for another thread to call this function on the same physical buffer at the same time and duplicate the mapping?",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_75298839",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T05:47:09Z",
+      "side": 1,
+      "message": "Hmm, looking at other users of kref_put_mutex(), it looks like mutex_unlock is called inside the release function and there is no if/else clause.\n\nSee http://lxr.free-electrons.com/ident?i\u003dkref_put_mutex for reference.",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

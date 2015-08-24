@@ -435,6 +435,24 @@
     },
     {
       "key": {
+        "uuid": "e41c2d21_76299039",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-24T06:47:51Z",
+      "side": 1,
+      "message": "The latest version has register many sub driver here. So do not directly return the result of register function.",
+      "parentUuid": "84ca9137_2be9992c",
+      "revId": "c38dfa41cbb0462c2fe4e5a9f265b9845e8e47a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24dc85fc_d31e8696",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
         "patchSetId": 19

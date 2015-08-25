@@ -22,6 +22,30 @@
       "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_fd874765",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002804
+      },
+      "writtenOn": "2015-08-25T06:16:49Z",
+      "side": 1,
+      "message": "Sure, In touchpad fimrware, it has two mode, \"main mode\" and \"iap mode\", the \"main mode\" is genernal mode for output x, y position and other necessary data to driver, and the \"iap mode\" will handle the job relative the update firmware. We find sometimes the bad i2c communication,  chromebook system crash, and others reasons will let firmware update fail, and it will let tp firmware stay in \"IAP mode\".\n\nIn \"IAP mode\", the ic_type will be 0xFF, but iap_version will be the same as ic_type. so, i intend to set the iap_version value to ic_type. \n\nThanks\nDuson",
+      "parentUuid": "4485f957_fac99854",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 36
+      },
+      "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

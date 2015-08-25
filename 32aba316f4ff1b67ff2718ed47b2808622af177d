@@ -16,6 +16,24 @@
       "revId": "32aba316f4ff1b67ff2718ed47b2808622af177d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_81e17cbd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T08:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41c2d21_56529461",
+      "revId": "32aba316f4ff1b67ff2718ed47b2808622af177d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

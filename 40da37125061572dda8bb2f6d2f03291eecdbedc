@@ -156,6 +156,54 @@
     },
     {
       "key": {
+        "uuid": "84929164_8b61edb6",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "Actually, drm_atomic_helper_commit() will reject async \u003d true with an error.  Forcing false like this just silently ignores that error.",
+      "parentUuid": "449df96e_718e783b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4420992d_225b74ce",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "tfiga: can you please help CK investigate recommended implementation of atomic commit.",
+      "parentUuid": "c41729fa_782fbd8e",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_f947b770",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 20
@@ -267,6 +315,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "046a21d9_06e4c4ca",
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "449df96e_1121aca8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "I really don\u0027t think we need to parse DT during suspend/resume.  If needed, this parsing should be done once at probe and saved somewhere.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 30
+      },
       "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -413,6 +484,75 @@
     },
     {
       "key": {
+        "uuid": "c4dac934_fd9fa7ad",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "SIMPLE_DEV_PM_OPS(mtk_drm_pm_ops, mtk_drm_suspend, mtk_drm_resume)",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 2
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84929164_ab5ea9f3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "uses spaces or tabs.  don\u0027t mix.",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_bda51f02",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "remove this",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 40
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_7e20f1a1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 20
@@ -430,6 +570,23 @@
         "endLine": 454,
         "endChar": 31
       },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4dac934_9da863d9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-25T16:32:05Z",
+      "side": 1,
+      "message": "remove extra blank line.",
       "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

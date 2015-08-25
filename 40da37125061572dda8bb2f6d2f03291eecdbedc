@@ -132,6 +132,30 @@
     },
     {
       "key": {
+        "uuid": "c41729fa_782fbd8e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T11:59:13Z",
+      "side": 1,
+      "message": "I think something strange in drm_mode_page_flip_ioctl() and drm_atomic_helper_page_flip(). drm_mode_page_flip_ioctl() call crtc-\u003epage_flip() and Mediatek use drm_atomic_helper_page_flip() as crtc-\u003epage_flip(). drm_atomic_helper_page_flip() call async commit but drm_mode_page_flip_ioctl() sync check whether driver has done page_flip by WARN_ON(crtc-\u003eprimary-\u003efb !\u003d fb);\n\nBecause drm_mode_page_flip_ioctl() sync check whether driver has done page_flip, so driver should only implement sync commit to pass this check.",
+      "parentUuid": "440c19ee_7ce175ba",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_f947b770",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 20

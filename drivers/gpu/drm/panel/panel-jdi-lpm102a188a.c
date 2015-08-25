@@ -479,7 +479,7 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	}
 
 	value = (jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 1 : 0;
-	ret = gpio_direction_output(jdi->enable_gpio, value);
+	ret = gpio_direction_output(jdi->enable_gpio, !value);
 	if (ret < 0) {
 		DRM_ERROR("Set enable gpio direction failed: %d\n", ret);
 		return ret;
@@ -502,7 +502,7 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	}
 
 	value = (jdi->reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1;
-	ret = gpio_direction_output(jdi->reset_gpio, value);
+	ret = gpio_direction_output(jdi->reset_gpio, !value);
 	if (ret < 0) {
 		DRM_ERROR("Set enable gpio direction failed: %d\n", ret);
 		return ret;

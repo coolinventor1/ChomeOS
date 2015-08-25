@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84253145_a54540ce",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-25T17:48:09Z",
+      "side": 1,
+      "message": "Don\u0027t think we want this bit.  We haven\u0027t disabled any of the extra_clks in this function.",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 37
+      },
+      "revId": "fa49e592f24657bf38a07954390979437aebe4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

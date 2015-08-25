@@ -84,6 +84,54 @@
     },
     {
       "key": {
+        "uuid": "440c19ee_7ce175ba",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T08:51:11Z",
+      "side": 1,
+      "message": "I\u0027ve implement async here\nhttps://chromium-review.googlesource.com/#/c/294981/\nFunction looks work but it always print log so performance is bad. Need to reduce log.",
+      "parentUuid": "449df96e_718e783b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_191ccf9b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T08:51:11Z",
+      "side": 1,
+      "message": "When async \u003d\u003d true, drm_atomic_helper_commit just return and do nothing. I\u0027ve try this and system hang when boot up.\nSo we need to implement our own async function.\n\nI\u0027ve implement async here\nhttps://chromium-review.googlesource.com/#/c/294981/\nFunction looks work but it always print log so performance is bad. Need to reduce log.",
+      "parentUuid": "e4dfcd21_fe12415f",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "40da37125061572dda8bb2f6d2f03291eecdbedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_f947b770",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 20

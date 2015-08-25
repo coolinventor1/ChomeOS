@@ -1412,6 +1412,30 @@
     },
     {
       "key": {
+        "uuid": "440c19ee_1cbb19bb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T08:02:00Z",
+      "side": 1,
+      "message": "I think, if you want to show relation between crtc \u0026 connector, I can add ports in crtc \u0026 connector and point to each other. But I still can directly point both to crtc \u0026 connector from drm device because I think drm device control all crtc \u0026 connector.\n\nIn my opinion, drm device pointer to all crtc \u0026 connector. And crtc \u0026 connector pointer to each other.",
+      "parentUuid": "7819be71_739b20f7",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_3784805e",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 2

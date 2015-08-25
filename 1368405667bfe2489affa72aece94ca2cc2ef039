@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f34d19_41c49488",
+        "filename": "drivers/gpu/drm/tegra/camera/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "DRM_TEGRA_CAMERA_AD5823",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_01ba8c08",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "Move to power on?\n\nAlso for regulator pointers IS_ERR() check should be used, not NULL check.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_80a4dabb",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "Remove the whitespace.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 250,
+        "endChar": 1
+      },
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_55d56c5e",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_24fa3836",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "Negate the condition, print an error inside and return instantly.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_1b5f9ff2",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "gpio_is_valid() should be used.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_7b6cdba9",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "Another whitespace.",
+      "range": {
+        "startLine": 315,
+        "startChar": 3,
+        "endLine": 315,
+        "endChar": 4
+      },
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_fcb58939",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "No need for unlikely.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_b74cc81c",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "Please register device as the last thing in the probe, because when this happens userspace can instantly call open and with current code it would cause access to uninitialized data.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_3d452fcd",
+        "filename": "drivers/gpu/drm/tegra/camera/ad5823.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T08:45:00Z",
+      "side": 1,
+      "message": "This could be merged with declaration.",
+      "revId": "1368405667bfe2489affa72aece94ca2cc2ef039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_69c5e030",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-25T20:07:07Z",
+      "side": 1,
+      "message": "Thank you Duson. Will ic_type be ever different from iap_version? I played with the few devices here and they seems always the same. If they are the same should we simply drop ic_type and use iap_version everywhere?",
+      "parentUuid": "c4ee4936_fd874765",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 36
+      },
+      "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

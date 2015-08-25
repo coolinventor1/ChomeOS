@@ -123,6 +123,7 @@
 
 &panel {
 	/delete-property/ power-supply; /* Not used on oak-rev1 */
+	/delete-property/ ddc-i2c-bus; /* Not used on oak-rev1 */
 };
 
 &panel_fixed_3v3 {

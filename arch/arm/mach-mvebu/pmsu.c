@@ -415,8 +415,10 @@ static __init int armada_38x_cpuidle_init(void)
 	void __iomem *mpsoc_base;
 	u32 reg;
 
-	pr_warn("CPU idle is currently broken on Armada 38x: disabling");
-	return 0;
+	if (num_possible_cpus() > 1) {
+		pr_warn("CPU idle is currently broken on Armada 38x: disabling");
+		return 0;
+	}
 
 	np = of_find_compatible_node(NULL, NULL,
 				     "marvell,armada-380-coherency-fabric");

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c41729fa_b8d83567",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ee4936_9d51e3b4",
+      "revId": "5977e2a2de7ed380c9f0513ba1231bf8a1d39cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee4936_bd4c9f1c",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
         "patchSetId": 29
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-24T03:16:58Z",
       "side": 1,
       "message": "My comment is still valid:\n\"It seems strange to parse device tree during suspend/resume... Can you save the 2 pdev node in your private_data and use that?\"\n\nSee above.",
+      "revId": "5977e2a2de7ed380c9f0513ba1231bf8a1d39cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_76551048",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_drv.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ee4936_bd4c9f1c",
       "revId": "5977e2a2de7ed380c9f0513ba1231bf8a1d39cc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

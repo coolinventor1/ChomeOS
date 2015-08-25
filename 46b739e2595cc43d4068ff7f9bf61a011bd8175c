@@ -34,6 +34,24 @@
       "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_96826c57",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-25T02:55:28Z",
+      "side": 1,
+      "message": "That would mean further diverging from upstream with all drivers which  need to support powergates... The whole powergate API is a big hack around missing genpd support and I don\u0027t think we should care that much is it\u0027s a little bit more or less hacky, until (and if) we replace it completely with genpd...\n\nThe problem right now is that we desperately need working power gating for camera, which requires the API to support the case of multiple devices inside one power partition and this is what my CL is supposed to do. It\u0027s not supposed to make this API less hacky, because the only way to make it less hacky is to completely remove it.",
+      "parentUuid": "a42a3512_cfb97e15",
+      "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

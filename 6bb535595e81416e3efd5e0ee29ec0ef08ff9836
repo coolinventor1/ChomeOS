@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "447fb94c_61e7f61f",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-08-25T12:14:35Z",
+      "side": 1,
+      "message": "Sure. I will use -ENOMEM.",
+      "parentUuid": "a4fb1585_44d8a497",
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4a8755c_502b5206",
         "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_ea20175c",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-08-25T12:14:35Z",
+      "side": 1,
+      "message": "I will use \u0027done\u0027 label and free hostcmd_buf at the end of this function.",
+      "parentUuid": "a4a8755c_502b5206",
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04806112_a91b14fd",
         "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2015-08-19T17:37:17Z",
       "side": 1,
       "message": "You can not hold a spinlock while copying to userspace since it may cause a page fault and sleep.",
+      "range": {
+        "startLine": 1259,
+        "startChar": 0,
+        "endLine": 1261,
+        "endChar": 38
+      },
+      "revId": "6bb535595e81416e3efd5e0ee29ec0ef08ff9836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_406810e8",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-08-25T12:14:35Z",
+      "side": 1,
+      "message": "This spinlock is basically redundant. I will get rid of it.\nIt was supposed to protect \u0027hostcmd_resp_data\u0027, but the structure has one read and one write call. These calls are one after another in a single thread. There should not be a race.",
+      "parentUuid": "04806112_a91b14fd",
       "range": {
         "startLine": 1259,
         "startChar": 0,

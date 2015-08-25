@@ -52,6 +52,24 @@
       "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_c1538442",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-25T04:58:43Z",
+      "side": 1,
+      "message": "I was suggesting that we could have another API just for camera now. Later if some other device drivers need to full power sequence, they can switch to it. But you\u0027re right, making it less hacky doesn\u0027t benefit us.",
+      "parentUuid": "e41c2d21_96826c57",
+      "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

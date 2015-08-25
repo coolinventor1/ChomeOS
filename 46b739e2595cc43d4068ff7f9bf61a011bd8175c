@@ -70,6 +70,24 @@
       "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4485f957_8e628ab8",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-25T17:45:36Z",
+      "side": 1,
+      "message": "I don\u0027t think diverging from upstream is too big of a concern here since Nvidia is working on genpd support and will remove the tegra_powergate_* API once it\u0027s complete.  Just thought it would make more sense for the multiple clock/reset and dependency stuff to be put in tegra_powergate_power_{on,off} rather than hacking it into tegra_powergate_sequence_* API.\n\nAnyway, it does not make a huge difference to me.",
+      "parentUuid": "e41c2d21_96826c57",
+      "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

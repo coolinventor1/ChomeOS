@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "440c19ee_bfd81f67",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T11:28:38Z",
+      "side": 1,
+      "message": "This is still racy, because after gk20a_mapping_insert() returns somebody might remove the mapping. I\u0027m afraid mapping look-up and creation must be atomic... (although could be optimized, if necessary, with rwmutex).",
+      "revId": "a956c86eb1cb9a5651443a60973f7767f4d80196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_f8e3cd4d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T11:28:38Z",
+      "side": 1,
+      "message": "By the way, IS_ERR_OR_NULL() should be always avoided.",
+      "revId": "a956c86eb1cb9a5651443a60973f7767f4d80196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

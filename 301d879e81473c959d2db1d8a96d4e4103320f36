@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4700952_61e170ba",
+        "filename": "drivers/cpuquiet/governors/runnable_threads.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-26T22:29:08Z",
+      "side": 1,
+      "message": "Why do you need this include?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "301d879e81473c959d2db1d8a96d4e4103320f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e430ad80_eb48e034",
+        "filename": "drivers/cpuquiet/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-26T22:29:08Z",
+      "side": 1,
+      "message": "I would just set a boolean flag once all cpuquiet_cpu_devices are registered and just check that when registering a governor.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "301d879e81473c959d2db1d8a96d4e4103320f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

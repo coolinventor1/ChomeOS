@@ -105,6 +105,7 @@ PVRSRV_ERROR PVRSRVRGXCreateKickSyncContextKM(CONNECTION_DATA             * psCo
 	eError = FWCommonContextAllocate(psConnection,
 									 psDeviceNode,
 									 REQ_TYPE_KICKSYNC,
+									 RGXFWIF_DM_GP,
 									 NULL,
 									 0,
 									 psFWMemContextMemDesc,

@@ -424,9 +424,9 @@ void PDumpOSSetFrame(IMG_UINT32 ui32Frame)
 	return;
 }
 
-IMG_BOOL PDumpOSAllowInitPhaseToComplete(IMG_UINT32 ui32ModuleID)
+IMG_BOOL PDumpOSAllowInitPhaseToComplete(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient)
 {
-	return (ui32ModuleID != IMG_PDUMPCTRL);
+	return (bInitClient);
 }
 
 #if defined(PVR_TESTING_UTILS)

@@ -94,6 +94,29 @@ static void _RGXUpdateGPUUtilStats(PVRSRV_RGXDEV_INFO *psDevInfo)
 }
 
 
+static PVRSRV_ERROR RGXDoStop(PVRSRV_DEVICE_NODE *psDeviceNode)
+{
+	PVRSRV_ERROR eError;
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	PVRSRV_DEVICE_CONFIG *psDevConfig = psDeviceNode->psDevConfig;
+
+	if (psDevConfig->pfnTDRGXStop == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "RGXPrePowerState: TDRGXStop not implemented!"));
+		return PVRSRV_ERROR_NOT_IMPLEMENTED;
+	}
+
+	eError = psDevConfig->pfnTDRGXStop();
+#else
+	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
+
+	eError = RGXStop(&psDevInfo->sPowerParams);
+#endif
+
+	return eError;
+}
+
 /*
 	RGXPrePowerState
 */
@@ -177,10 +200,11 @@ PVRSRV_ERROR RGXPrePowerState (IMG_HANDLE				hDevHandle,
 
 					psDevInfo->bRGXPowered = IMG_FALSE;
 
-					eError = RGXStop(psDevInfo);
+					eError = RGXDoStop(psDeviceNode);
 					if (eError != PVRSRV_OK)
 					{
-						PVR_DPF((PVR_DBG_ERROR,"RGXPrePowerState: RGXStop failed (%s)", PVRSRVGetErrorStringKM(eError)));
+						PVR_DPF((PVR_DBG_ERROR, "RGXPrePowerState: RGXDoStop failed (%s)",
+						         PVRSRVGetErrorStringKM(eError)));
 						eError = PVRSRV_ERROR_DEVICE_POWER_CHANGE_FAILURE;
 					}
 				}
@@ -213,6 +237,29 @@ PVRSRV_ERROR RGXPrePowerState (IMG_HANDLE				hDevHandle,
 }
 
 
+static INLINE PVRSRV_ERROR RGXDoStart(PVRSRV_DEVICE_NODE *psDeviceNode)
+{
+	PVRSRV_ERROR eError;
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	PVRSRV_DEVICE_CONFIG *psDevConfig = psDeviceNode->psDevConfig;
+
+	if (psDevConfig->pfnTDRGXStart == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "RGXPostPowerState: TDRGXStart not implemented!"));
+		return PVRSRV_ERROR_NOT_IMPLEMENTED;
+	}
+
+	eError = psDevConfig->pfnTDRGXStart();
+#else
+	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
+
+	eError = RGXStart(&psDevInfo->sPowerParams);
+#endif
+
+	return eError;
+}
+
 /*
 	RGXPostPowerState
 */
@@ -227,7 +274,6 @@ PVRSRV_ERROR RGXPostPowerState (IMG_HANDLE				hDevHandle,
 		PVRSRV_ERROR		 eError;
 		PVRSRV_DEVICE_NODE	 *psDeviceNode = hDevHandle;
 		PVRSRV_RGXDEV_INFO	 *psDevInfo = psDeviceNode->pvDevice;
-		PVRSRV_DEVICE_CONFIG *psDevConfig = psDeviceNode->psDevConfig;
 		RGXFWIF_INIT *psRGXFWInit;
 
 		if (eCurrentPowerState == PVRSRV_DEV_POWER_STATE_OFF)
@@ -241,10 +287,10 @@ PVRSRV_ERROR RGXPostPowerState (IMG_HANDLE				hDevHandle,
 			/*
 			 * Perform GPU reset and initialisation
 			 */
-			eError = RGXStart(psDevInfo, psDevConfig);
+			eError = RGXDoStart(psDeviceNode);
 			if (eError != PVRSRV_OK)
 			{
-				PVR_DPF((PVR_DBG_ERROR,"RGXPostPowerState: RGXStart failed"));
+				PVR_DPF((PVR_DBG_ERROR,"RGXPostPowerState: RGXDoStart failed"));
 				return eError;
 			}
 

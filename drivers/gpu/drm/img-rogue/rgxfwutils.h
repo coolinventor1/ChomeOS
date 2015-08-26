@@ -52,6 +52,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "connection_server.h"
 #include "rgxta3d.h"
 
+#if defined(SUPPORT_TRUSTED_DEVICE)
+#include "physmem_tdmetacode.h"
+#endif
 
 
 /*
@@ -152,6 +155,68 @@ static INLINE void DevmemFwFree(DEVMEM_MEMDESC *psMemDesc)
 
 	PVR_DPF_RETURN;
 }
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+static INLINE
+PVRSRV_ERROR DevmemImportTDMetaCode(PVRSRV_DEVICE_NODE *psDeviceNode,
+                                    IMG_UINT32 uiMemAllocFlags,
+                                    DEVMEM_MEMDESC **ppsMemDescPtr)
+{
+	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *) psDeviceNode->pvDevice;
+	PMR *psTDMetaCodePMR;
+	IMG_DEV_VIRTADDR sTmpDevVAddr;
+	IMG_DEVMEM_SIZE_T uiMemDescSize;
+	PVRSRV_ERROR eError;
+
+	eError = PhysmemNewTDMetaCodePMR(psDeviceNode,
+	                                 uiMemAllocFlags,
+	                                 &psTDMetaCodePMR);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "PhysmemNewTDMetaCodePMR failed (%u)", eError));
+		goto PMRCreateError;
+	}
+
+	/* NB: TDMetaCodePMR refcount: 1 -> 2 */
+	eError = DevmemLocalImport(psDeviceNode,
+	                           psTDMetaCodePMR,
+	                           uiMemAllocFlags,
+	                           ppsMemDescPtr,
+	                           &uiMemDescSize);
+	if(eError != PVRSRV_OK)
+	{
+		goto ImportError;
+	}
+
+	eError = DevmemMapToDevice(psDevInfo->psRGXFWCodeMemDesc,
+	                           psDevInfo->psFirmwareHeap,
+	                           &sTmpDevVAddr);
+	if(eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"Failed to map TD META code PMR (%u)", eError));
+		goto MapError;
+	}
+
+	/* NB: TDMetaCodePMR refcount: 2 -> 1
+	 * The PMR will be unreferenced again (and destroyed) when
+	 * the memdesc tracking it is cleaned up
+	 */
+	PMRUnrefPMR(psTDMetaCodePMR);
+
+	return PVRSRV_OK;
+
+MapError:
+	DevmemFree(psDevInfo->psRGXFWCodeMemDesc);
+	psDevInfo->psRGXFWCodeMemDesc = NULL;
+ImportError:
+	/* Unref and destroy the PMR */
+	PMRUnrefPMR(psTDMetaCodePMR);
+PMRCreateError:
+
+	return eError;
+}
+#endif
+
 
 /*
  * This function returns the value of the hardware register RGX_CR_TIMER
@@ -285,6 +350,7 @@ void RGXUnsetFirmwareAddress(DEVMEM_MEMDESC			*psSrc);
                                         (must be RGX device node)
 @Input          eRGXCCBRequestor        RGX_CCB_REQUESTOR_TYPE enum constant which
                                         which represents the requestor of this FWCC
+@Input          eDM                     Data Master type
 @Input          psAllocatedMemDesc      Pointer to pre-allocated MemDesc to use
                                         as the FW context or NULL if this function
                                         should allocate it
@@ -304,6 +370,7 @@ void RGXUnsetFirmwareAddress(DEVMEM_MEMDESC			*psSrc);
 PVRSRV_ERROR FWCommonContextAllocate(CONNECTION_DATA *psConnection,
 									 PVRSRV_DEVICE_NODE *psDeviceNode,
 									 RGX_CCB_REQUESTOR_TYPE eRGXCCBRequestor,
+									 RGXFWIF_DM eDM,
 									 DEVMEM_MEMDESC *psAllocatedMemDesc,
 									 IMG_UINT32 ui32AllocatedOffset,
 									 DEVMEM_MEMDESC *psFWMemContextMemDesc,

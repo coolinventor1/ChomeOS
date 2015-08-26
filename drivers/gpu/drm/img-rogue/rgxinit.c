@@ -493,6 +493,49 @@ PVRSRV_ERROR PVRSRVGPUVIRTPopulateLMASubArenasKM(CONNECTION_DATA    * psConnecti
 	return PVRSRV_OK;
 }
 
+
+static PVRSRV_ERROR RGXSetPowerParams(PVRSRV_RGXDEV_INFO   *psDevInfo,
+                                      PVRSRV_DEVICE_CONFIG *psDevConfig)
+{
+	IMG_DEV_PHYADDR sKernelMMUCtxPCAddr;
+	PVRSRV_ERROR eError;
+
+	eError = MMU_AcquireBaseAddr(psDevInfo->psKernelMMUCtx,
+	                             &sKernelMMUCtxPCAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "RGXSetPowerParams: Failed to acquire Kernel MMU Ctx page catalog"));
+		return eError;
+	}
+
+	/* Save information used on power transitions for later
+	 * (when RGXStart and RGXStop are executed)
+	 */
+	psDevInfo->sPowerParams.psDevInfo = psDevInfo;
+	psDevInfo->sPowerParams.psDevConfig = psDevConfig;
+	psDevInfo->sPowerParams.sPCAddr = sKernelMMUCtxPCAddr;
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/* Send information used on power transitions to the trusted device as
+	 * in this setup the driver cannot start/stop the GPU and perform resets
+	 */
+	if (psDevConfig->pfnTDSetPowerParams)
+	{
+		PVRSRV_TD_POWER_PARAMS sTDPowerParams;
+
+		sTDPowerParams.sPCAddr = psDevInfo->sPowerParams.sPCAddr;
+		eError = psDevConfig->pfnTDSetPowerParams(&sTDPowerParams);
+	}
+	else
+	{
+		PVR_DPF((PVR_DBG_ERROR, "RGXSetPowerParams: TDSetPowerParams not implemented!"));
+		eError = PVRSRV_ERROR_NOT_IMPLEMENTED;
+	}
+#endif
+
+	return eError;
+}
+
 /*
  * PVRSRVRGXInitDevPart2KM
  */ 
@@ -791,6 +834,9 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 		return eError;
 	}
 
+	eError = RGXSetPowerParams(psDevInfo, psDevConfig);
+	if (eError != PVRSRV_OK) return eError;
+
 #if !defined(NO_HARDWARE)
 	eError = RGXInstallProcessQueuesMISR(&psDevInfo->hProcessQueuesMISR, psDeviceNode);
 	if (eError != PVRSRV_OK)
@@ -829,6 +875,25 @@ PVRSRV_ERROR PVRSRVRGXInitDevPart2KM (CONNECTION_DATA       *psConnection,
 	}
 
 #endif
+
+#if defined(PDUMP) && !defined(RGX_FEATURE_S7_CACHE_HIERARCHY)
+	if (!PVRSRVSystemSnoopingOfCPUCache() && !PVRSRVSystemSnoopingOfDeviceCache())
+	{
+		PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has NO cache snooping");
+	}
+	else
+	{
+		if (PVRSRVSystemSnoopingOfCPUCache())
+		{
+			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has CPU cache snooping");
+		}
+		if (PVRSRVSystemSnoopingOfDeviceCache())
+		{
+			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has DEVICE cache snooping");
+		}
+	}
+#endif
+
 	g_bDevInit2Done = IMG_TRUE;
 
 	return PVRSRV_OK;
@@ -925,108 +990,31 @@ static void RGXDeInitDestroyFWKernelMemoryContext(PVRSRV_DEVICE_NODE *psDeviceNo
 /* Guest driver do not perform actual on-chip FW loading/initialization */
 #else
 static
-PVRSRV_ERROR RGXAllocateFWCodeRegion(PVRSRV_DEVICE_NODE	*psDeviceNode,
+PVRSRV_ERROR RGXAllocateFWCodeRegion(PVRSRV_DEVICE_NODE *psDeviceNode,
                                      IMG_DEVMEM_SIZE_T ui32FWCodeAllocSize,
                                      IMG_UINT32 uiMemAllocFlags)
 {
+	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
 	PVRSRV_ERROR eError;
-	IMG_DEV_VIRTADDR sTmpDevVAddr;
 
 #if !defined(SUPPORT_TRUSTED_DEVICE)
-	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
-
 	uiMemAllocFlags |= PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE |
-					   PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC | 
-					   PVRSRV_MEMALLOCFLAG_FW_LOCAL;
+	                   PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 
 	PDUMPCOMMENT("Allocate and export code memory for fw");
 
-	eError = DevmemAllocateExportable(psDeviceNode,
-									  ui32FWCodeAllocSize,
-									  ROGUE_CACHE_LINE_SIZE,
-									  uiMemAllocFlags,
-									  "FwExCodeRegion",
-									  &psDevInfo->psRGXFWCodeMemDesc);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"DevmemAllocateExportable failed (%u)",
-				eError));
-		PVR_DPF_RETURN_RC(eError);
-	}
-
-	/*
-		We need to map it so the heap for this allocation
-		is set
-	*/
-	eError = DevmemMapToDevice(psDevInfo->psRGXFWCodeMemDesc,
-							   psDevInfo->psFirmwareHeap,
-							   &sTmpDevVAddr);
-
+	eError = DevmemFwAllocateExportable(psDeviceNode,
+	                                    ui32FWCodeAllocSize,
+	                                    uiMemAllocFlags,
+	                                    "FwExCodeRegion",
+	                                    &psDevInfo->psRGXFWCodeMemDesc);
 	return eError;
-
 #else
-	PMR *psTDMetaCodePMR;
-	IMG_DEVMEM_SIZE_T uiMemDescSize;
-	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *) psDeviceNode->pvDevice;
-
-	PDUMPCOMMENT("Allocate TD META code memory for fw");
-
-	eError = PhysmemNewTDMetaCodePMR(psDeviceNode,
-	                                 ui32FWCodeAllocSize,
-	                                 12,
-	                                 uiMemAllocFlags,
-	                                 &psTDMetaCodePMR);
-	if(eError != PVRSRV_OK)
-	{
-		goto PMRCreateError;
-	}
-
 	PDUMPCOMMENT("Import TD META code memory for fw");
 
-	/* NB: psTDMetaCodePMR refcount: 1 -> 2 */
-	eError = DevmemLocalImport(NULL, /* bridge handle not applicable here */
-	                           psTDMetaCodePMR,
-	                           uiMemAllocFlags,
-	                           &psDevInfo->psRGXFWCodeMemDesc,
-	                           &uiMemDescSize);
-	if(eError != PVRSRV_OK)
-	{
-		goto ImportError;
-	}
-
-	eError = DevmemMapToDevice(psDevInfo->psRGXFWCodeMemDesc,
-							   psDevInfo->psFirmwareHeap,
-							   &sTmpDevVAddr);
-	if(eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"Failed to map TD META code PMR (%u)", eError));
-		goto MapError;
-	}
-
-	/* Caution, oddball code follows:
-	   When doing the DevmemLocalImport above, we wrap the PMR in a memdesc and increment
-	   the PMR's refcount. We would like to implicitly say now, that memdesc is our
-	   tracking mechanism for the PMR, and no longer the original pointer to it. The call
-	   to PMRUnimportPMR below does that. For reasons explained below, this is only done
-	   if this function will return successfully.
-
-	   NB: i.e., psTDMetaCodePMR refcount: 2 -> 1
-	*/
-	PMRUnimportPMR(psTDMetaCodePMR);
-
-	return eError;
-
-MapError:
-	DevmemFree(psDevInfo->psRGXFWCodeMemDesc);
-
-ImportError:
-	/* This is done even after the DevmemFree above because as a result of the PMRUnimportPMR
-	   at the end of the function never getting hit on an error condition, the PMR must be
-	   unreferenced "again" as part of the cleanup */
-	PMRUnimportPMR(psTDMetaCodePMR);
-
-PMRCreateError:
-
+	eError = DevmemImportTDMetaCode(psDeviceNode,
+	                                uiMemAllocFlags,
+	                                &psDevInfo->psRGXFWCodeMemDesc);
 	return eError;
 #endif
 }

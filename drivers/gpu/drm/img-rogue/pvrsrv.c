@@ -1965,13 +1965,8 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVFinaliseSystem(IMG_BOOL bInitSuccessful, IMG_UIN
 #endif
 	}
 
-	eError = PDumpStopInitPhase(IMG_SRV_INIT);
-
-	if(eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to stop PDump init phase"));
-		return eError;
-	}
+	/* Give PDump control a chance to end the init phase, depends on OS */
+	PDumpStopInitPhase(IMG_FALSE, IMG_TRUE);
 
 	return PVRSRV_OK;
 }

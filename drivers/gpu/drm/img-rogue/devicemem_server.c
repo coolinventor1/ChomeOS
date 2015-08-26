@@ -237,12 +237,15 @@ DevmemIntPinValidate(DEVMEMINT_MAPPING *psDevmemMapping, PMR *psPMR)
 		 * the old physical addresses are not valid anymore. */
 		IMG_UINT32 uiFlags;
 		uiFlags = PMR_Flags(psPMR);
-		eErrorMMU = MMU_MapPMR(psDevmemMapping->psReservation->psDevmemHeap->psDevmemCtx->psMMUContext,
-		                       psDevmemMapping->psReservation->sBase,
-		                       psPMR,
-		                       (psDevmemMapping->uiNumPages * (1 << uiLog2PageSize)),
-		                       uiFlags,
-		                       uiLog2PageSize);
+
+        eErrorMMU = MMU_MapPages(psDevmemMapping->psReservation->psDevmemHeap->psDevmemCtx->psMMUContext,
+                                 uiFlags,
+                                 psDevmemMapping->psReservation->sBase,
+                                 psPMR,
+                                 0,
+                                 psDevmemMapping->uiNumPages,
+                                 NULL,
+                                 uiLog2PageSize);
 	}
 
 	/* Just overwrite eError if the mappings failed.
@@ -629,20 +632,34 @@ DevmemIntMapPMR(DEVMEMINT_HEAP *psDevmemHeap,
 			  	goto e3;
 			}
 		}
-	}
 
-    /*  N.B.  We pass mapping permission flags to MMU_MapPMR and let
-       it reject the mapping if the permissions on the PMR are not compatible. */
-
-    eError = MMU_MapPMR (psDevmemHeap->psDevmemCtx->psMMUContext,
-                         sAllocationDevVAddr,
-                         psPMR,
-                         ui32NumDevPages << uiLog2Contiguity,
-                         uiMapFlags,
-                         uiLog2Contiguity);
-    if(PVRSRV_OK != eError)
+        /*  N.B.  We pass mapping permission flags to MMU_MapPages and let
+           it reject the mapping if the permissions on the PMR are not compatible. */
+        eError = MMU_MapPages(psDevmemHeap->psDevmemCtx->psMMUContext,
+                              uiMapFlags,
+                              sAllocationDevVAddr,
+                              psPMR,
+                              0,
+                              ui32NumDevPages,
+                              NULL,
+                              uiLog2Contiguity);
+        if(PVRSRV_OK != eError)
+        {
+            goto e4;
+        }
+    }
+    else
     {
-    	goto e4;
+        eError = MMU_MapPMRFast(psDevmemHeap->psDevmemCtx->psMMUContext,
+                             sAllocationDevVAddr,
+                             psPMR,
+                             ui32NumDevPages << uiLog2Contiguity,
+                             uiMapFlags,
+                             uiLog2Contiguity);
+        if(PVRSRV_OK != eError)
+        {
+            goto e3;
+        }
     }
 
     psMapping->psReservation = psReservation;
@@ -737,15 +754,24 @@ retry:
 		{
 			DevmemIntFreeDummyPage(psDevmemHeap);
 		}
-  	}
 
-    MMU_UnmapPages (psDevmemHeap->psDevmemCtx->psMMUContext,
-    				0,
-                    sAllocationDevVAddr,
-                    ui32NumDevPages,
-                    NULL,
-                    psMapping->psReservation->psDevmemHeap->uiLog2PageSize,
-                    IMG_FALSE);
+		MMU_UnmapPages (psDevmemHeap->psDevmemCtx->psMMUContext,
+						0,
+						sAllocationDevVAddr,
+						ui32NumDevPages,
+						NULL,
+						psMapping->psReservation->psDevmemHeap->uiLog2PageSize,
+						IMG_FALSE);
+  	}
+    else
+    {
+        MMU_UnmapPMRFast(psDevmemHeap->psDevmemCtx->psMMUContext,
+                        sAllocationDevVAddr,
+                        ui32NumDevPages,
+                        psMapping->psReservation->psDevmemHeap->uiLog2PageSize);
+    }
+
+
 
     eError = PMRUnlockSysPhysAddresses(psMapping->psPMR);
     PVR_ASSERT(eError == PVRSRV_OK);

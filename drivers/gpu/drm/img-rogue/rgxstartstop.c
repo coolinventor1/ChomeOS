@@ -41,20 +41,25 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
+/* The routines implemented here are built on top of an abstraction layer to
+ * hide DDK/OS-specific details in case they are used outside of the DDK
+ * (e.g. when trusted device is enabled).
+ * Any new dependency should be added to rgxlayer_km.h. */
 #include "rgxstartstop.h"
-#include "rgx_firmware_processor.h"
-#include "rgxdefs_km.h"
 
-#include "rgxscript.h"
-#include "pdump_km.h"
-#include "rgxutils.h"
+#if defined(RGX_FEATURE_MIPS)
 #include "devicemem_utils.h"
+#include "osfunc.h"
+#include "pdump_km.h"
+#include "physheap.h"
+#include "rgxfwutils.h"
+#endif
 
 #if defined(SUPPORT_SHARED_SLC)
 #include "rgxapi_km.h"
+#include "rgxdevice.h"
 #endif
 
-#include "rgxfwutils.h"
 
 #if !defined(FIX_HW_BRN_37453)
 /*!
@@ -64,16 +69,68 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
  @Description   Enable RGX Clocks
 
- @Input         psDevInfo - device info structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static void RGXEnableClocks(PVRSRV_RGXDEV_INFO *psDevInfo)
+static void RGXEnableClocks(const void *hPrivate)
 {
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGX clock: use default (automatic clock gating)");
+	RGXCommentLogPower(hPrivate, "RGX clock: use default (automatic clock gating)");
 }
 #endif
+
+
+#if defined(RGX_FEATURE_META)
+#if defined(PDUMP)
+static PVRSRV_ERROR RGXWriteMetaRegThroughSP(const void *hPrivate, IMG_UINT32 ui32RegAddr, IMG_UINT32 ui32RegValue)
+{
+	PVRSRV_ERROR eError = PVRSRV_OK;
+
+	/* Wait for Slave Port to be Ready */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_META_SP_MSLVCTRL1,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN);
+	if (eError != PVRSRV_OK) return eError;
+
+	/* Issue a Write */
+	RGXWriteReg32(hPrivate, RGX_CR_META_SP_MSLVCTRL0, ui32RegAddr);
+	RGXWriteReg32(hPrivate, RGX_CR_META_SP_MSLVDATAT, ui32RegValue);
+
+	return eError;
+}
+#endif /* PDUMP */
+
+
+static PVRSRV_ERROR RGXReadMetaRegThroughSP(const void *hPrivate,
+                                            IMG_UINT32 ui32RegAddr,
+                                            IMG_UINT32* ui32RegValue)
+{
+	PVRSRV_ERROR eError = PVRSRV_OK;
+
+	/* Wait for Slave Port to be Ready */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_META_SP_MSLVCTRL1,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN);
+	if (eError != PVRSRV_OK) return eError;
+
+	/* Issue a Read */
+	RGXWriteReg32(hPrivate, RGX_CR_META_SP_MSLVCTRL0, ui32RegAddr | RGX_CR_META_SP_MSLVCTRL0_RD_EN);
+
+	/* Wait for Slave Port to be Ready */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_META_SP_MSLVCTRL1,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN);
+	if (eError != PVRSRV_OK) return eError;
+
+	*ui32RegValue = RGXReadReg32(hPrivate, RGX_CR_META_SP_MSLVDATAX);
+
+	return eError;
+}
+#endif /* RGX_FEATURE_META */
 
 
 #if defined(RGX_FEATURE_META)
@@ -84,22 +141,17 @@ static void RGXEnableClocks(PVRSRV_RGXDEV_INFO *psDevInfo)
 
  @Description   Configures the hardware wrapper of the META processor
 
- @Input         psDeviceNode   - device node structure
- @Input         psDeviceConfig - device config structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXInitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
-                                           PVRSRV_DEVICE_CONFIG *psDevConfig)
+static PVRSRV_ERROR RGXInitMetaProcWrapper(const void *hPrivate)
 {
+	IMG_UINT64 ui64GartenConfig;
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
 	/* Set Garten IDLE to META idle and Set the Garten Wrapper BIF Fence address */
-
-	IMG_UINT64 ui64GartenConfig;
-
-	PVR_UNREFERENCED_PARAMETER(psDevConfig);
 
 	/* Garten IDLE bit controlled by META */
 	ui64GartenConfig = RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_IDLE_CTRL_META;
@@ -123,9 +175,9 @@ static PVRSRV_ERROR RGXInitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 #endif /* RGX_FEATURE_SLC_VIVT */
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: Configure META wrapper");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: Configure META wrapper");
+	RGXWriteReg64(hPrivate, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig);
+
 	return eError;
 }
 
@@ -138,8 +190,8 @@ static PVRSRV_ERROR RGXInitMetaProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
 
  @Description   Configures the hardware wrapper of the MIPS processor
 
- @Input         psDeviceNode   - device node structure
- @Input         psDeviceConfig - device config structure
+ @Input         psDeviceNode    : Device node structure
+ @Input         psDeviceConfig  : Device config structure
 
  @Return        void
 
@@ -264,18 +316,22 @@ static PVRSRV_ERROR RGXInitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
 
  @Description   Configures the hardware wrapper of the Firmware processor
 
- @Input         psDeviceNode   - device node structure
- @Input         psDeviceConfig - device config structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXInitFWProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
-                                         PVRSRV_DEVICE_CONFIG *psDevConfig)
+static PVRSRV_ERROR RGXInitFWProcWrapper(const void *hPrivate)
 {
 #if defined(RGX_FEATURE_META)
-	return RGXInitMetaProcWrapper(psDevInfo, psDevConfig);
+	return RGXInitMetaProcWrapper(hPrivate);
 #else
+	PVRSRV_RGXDEV_INFO *psDevInfo;
+	PVRSRV_DEVICE_CONFIG *psDevConfig;
+
+	PVR_ASSERT(hPrivate != NULL);
+	psDevInfo = ((RGX_POWER_LAYER_PARAMS*)hPrivate)->psDevInfo;
+	psDevConfig = ((RGX_POWER_LAYER_PARAMS*)hPrivate)->psDevConfig;
 	return RGXInitMipsProcWrapper(psDevInfo, psDevConfig);
 #endif
 }
@@ -291,66 +347,35 @@ static PVRSRV_ERROR RGXInitFWProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
 
  @Description   Initialise RGX SLC
 
- @Input         psDevInfo - device info structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static void _RGXInitSLC(PVRSRV_RGXDEV_INFO *psDevInfo)
+static void _RGXInitSLC(const void *hPrivate)
 {
 	IMG_UINT32 ui32Reg;
 	IMG_UINT32 ui32RegVal;
 
 #if defined(FIX_HW_BRN_36492)
 	/* Because the WA for this BRN forbids using SLC reset, need to inval it instead */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Invalidate the SLC");
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM,
-	               RGX_CR_SLC_CTRL_FLUSH_INVAL,
-	               RGX_CR_SLC_CTRL_FLUSH_INVAL_ALL_EN);
-	PDUMPREG32(RGX_PDUMPREG_NAME,
-	           RGX_CR_SLC_CTRL_FLUSH_INVAL, RGX_CR_SLC_CTRL_FLUSH_INVAL_ALL_EN,
-	           PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "Invalidate the SLC");
+	RGXWriteReg32(hPrivate, RGX_CR_SLC_CTRL_FLUSH_INVAL, RGX_CR_SLC_CTRL_FLUSH_INVAL_ALL_EN);
 
 	/* Poll for completion */
-	PVRSRVPollForValueKM((IMG_UINT32 *)((IMG_UINT8*)psDevInfo->pvRegsBaseKM + RGX_CR_SLC_STATUS0),
-	                     0x0,
-	                     RGX_CR_SLC_STATUS0_MASKFULL);
-	PDUMPREGPOL(RGX_PDUMPREG_NAME,
-	            RGX_CR_SLC_STATUS0,
-	            0x0,
-	            RGX_CR_SLC_STATUS0_MASKFULL,
-	            PDUMP_FLAGS_CONTINUOUS,
-	            PDUMP_POLL_OPERATOR_EQUAL);
+	RGXPollReg32(hPrivate, RGX_CR_SLC_STATUS0, 0x0, RGX_CR_SLC_STATUS0_MASKFULL);
 #endif
-
-	if (!PVRSRVSystemSnoopingOfCPUCache() && !PVRSRVSystemSnoopingOfDeviceCache())
-	{
-		PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has NO cache snooping");
-	}
-	else
-	{
-		if (PVRSRVSystemSnoopingOfCPUCache())
-		{
-			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has CPU cache snooping");
-		}
-		if (PVRSRVSystemSnoopingOfDeviceCache())
-		{
-			PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "System has DEVICE cache snooping");
-		}
-	}
 
 #if (RGX_FEATURE_SLC_SIZE_IN_BYTES < (128*1024))
 	/*
 	 * SLC Bypass control
 	 */
 	ui32Reg = RGX_CR_SLC_CTRL_BYPASS;
-
-	/* Bypass SLC for textures if the SLC size is less than 128kB */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Bypass SLC for TPU");
 	ui32RegVal = RGX_CR_SLC_CTRL_BYPASS_REQ_TPU_EN;
 
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, ui32Reg, ui32RegVal);
-	PDUMPREG32(RGX_PDUMPREG_NAME, ui32Reg, ui32RegVal, PDUMP_FLAGS_CONTINUOUS);
+	/* Bypass SLC for textures if the SLC size is less than 128kB */
+	RGXCommentLogPower(hPrivate, "Bypass SLC for TPU");
+	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 #endif
 
 	/*
@@ -363,11 +388,11 @@ static void _RGXInitSLC(PVRSRV_RGXDEV_INFO *psDevInfo)
 #if (RGX_FEATURE_SLC_CACHE_LINE_SIZE_BITS < 1024)
 	ui32RegVal |= RGX_CR_SLC_CTRL_MISC_BYPASS_BURST_COMBINER_EN;
 #endif
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, ui32Reg, ui32RegVal);
-	PDUMPREG32(RGX_PDUMPREG_NAME, ui32Reg, ui32RegVal, PDUMP_FLAGS_CONTINUOUS);
+
+	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 }
 
-#else /* !defined(RGX_FEATURE_S7_CACHE_HIERARCHY) */
+#else /* RGX_FEATURE_S7_CACHE_HIERARCHY */
 #define RGX_INIT_SLC _RGXInitSLC3
 
 /*!
@@ -377,12 +402,12 @@ static void _RGXInitSLC(PVRSRV_RGXDEV_INFO *psDevInfo)
 
  @Description   Initialise RGX SLC3
 
- @Input         psDevInfo - device info structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static void _RGXInitSLC3(PVRSRV_RGXDEV_INFO *psDevInfo)
+static void _RGXInitSLC3(const void *hPrivate)
 {
 	IMG_UINT32 ui32Reg;
 	IMG_UINT32 ui32RegVal;
@@ -393,17 +418,14 @@ static void _RGXInitSLC3(PVRSRV_RGXDEV_INFO *psDevInfo)
 	 */
 	ui32Reg = RGX_CR_SLC3_CTRL_MISC;
 	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_WEAVED_HASH;
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, ui32Reg, ui32RegVal);
-	PDUMPREG32(RGX_PDUMPREG_NAME, ui32Reg, ui32RegVal, PDUMP_FLAGS_CONTINUOUS);
-
+	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 #else
 	/*
 	 * SLC control
 	 */
 	ui32Reg = RGX_CR_SLC3_CTRL_MISC;
 	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_SCRAMBLE_PVR_HASH;
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, ui32Reg, ui32RegVal);
-	PDUMPREG32(RGX_PDUMPREG_NAME, ui32Reg, ui32RegVal, PDUMP_FLAGS_CONTINUOUS);
+	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 
 	/*
 	 * SLC scramble bits
@@ -435,27 +457,23 @@ static void _RGXInitSLC3(PVRSRV_RGXDEV_INFO *psDevInfo)
 #endif
 		};
 
-		for (i = 0;
-		     i < sizeof(aui64ScrambleValues)/sizeof(IMG_UINT64);
-		     i++)
+		for (i = 0; i < sizeof(aui64ScrambleValues)/sizeof(IMG_UINT64); i++)
 		{
 			IMG_UINT32 ui32Reg = aui32ScrambleRegs[i];
 			IMG_UINT64 ui64Value = aui64ScrambleValues[i];
 
-			OSWriteHWReg64(psDevInfo->pvRegsBaseKM, ui32Reg, ui64Value);
-			PDUMPREG64(RGX_PDUMPREG_NAME, ui32Reg, ui64Value, PDUMP_FLAGS_CONTINUOUS);
+			RGXWriteReg64(hPrivate, ui32Reg, ui64Value);
 		}
 	}
 #endif
 
 #if defined(HW_ERN_45914)
 	/* Disable the forced SLC coherency which the hardware enables for compatibility with older pdumps */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: disable forced SLC coherency");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_GARTEN_SLC, 0);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_GARTEN_SLC, 0, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: disable forced SLC coherency");
+	RGXWriteReg64(hPrivate, RGX_CR_GARTEN_SLC, 0);
 #endif
 }
-#endif /* !defined(RGX_FEATURE_S7_CACHE_HIERARCHY) */
+#endif /* RGX_FEATURE_S7_CACHE_HIERARCHY */
 
 
 /*!
@@ -465,85 +483,60 @@ static void _RGXInitSLC3(PVRSRV_RGXDEV_INFO *psDevInfo)
 
  @Description   Initialise RGX BIF
 
- @Input         psDevInfo - device info structure
+ @Input         hPrivate : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static void RGXInitBIF(PVRSRV_RGXDEV_INFO *psDevInfo)
+static void RGXInitBIF(const void *hPrivate)
 {
 #if !defined(RGX_FEATURE_MIPS)
-	PVRSRV_ERROR eError;
 	IMG_DEV_PHYADDR sPCAddr;
 
 	/*
 	 * Acquire the address of the Kernel Page Catalogue.
 	 */
-	eError = MMU_AcquireBaseAddr(psDevInfo->psKernelMMUCtx, &sPCAddr);
-	PVR_ASSERT(eError == PVRSRV_OK);
+	RGXAcquireKernelMMUPC(hPrivate, &sPCAddr);
 
 	/*
 	 * Write the kernel catalogue base.
 	 */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGX firmware MMU Page Catalogue");
+	RGXCommentLogPower(hPrivate, "RGX firmware MMU Page Catalogue");
 
 #if !defined(RGX_FEATURE_SLC_VIVT)
 	/* Write the cat-base address */
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM,
-	               RGX_CR_BIF_CAT_BASE0,
-	               ((sPCAddr.uiAddr
-	               >> RGX_CR_BIF_CAT_BASE0_ADDR_ALIGNSHIFT)
-	               << RGX_CR_BIF_CAT_BASE0_ADDR_SHIFT)
-	               & ~RGX_CR_BIF_CAT_BASE0_ADDR_CLRMSK);
-
-	/* Pdump catbase address */
-	MMU_PDumpWritePageCatBase(psDevInfo->psKernelMMUCtx,
-	                          RGX_PDUMPREG_NAME,
-	                          RGX_CR_BIF_CAT_BASE0,
-	                          8,
-	                          RGX_CR_BIF_CAT_BASE0_ADDR_ALIGNSHIFT,
-	                          RGX_CR_BIF_CAT_BASE0_ADDR_SHIFT,
-	                          PDUMP_FLAGS_CONTINUOUS);
+	RGXWriteKernelMMUPC64(hPrivate,
+	                      RGX_CR_BIF_CAT_BASE0,
+	                      RGX_CR_BIF_CAT_BASE0_ADDR_ALIGNSHIFT,
+	                      RGX_CR_BIF_CAT_BASE0_ADDR_SHIFT,
+	                      ((sPCAddr.uiAddr
+	                      >> RGX_CR_BIF_CAT_BASE0_ADDR_ALIGNSHIFT)
+	                      << RGX_CR_BIF_CAT_BASE0_ADDR_SHIFT)
+	                      & ~RGX_CR_BIF_CAT_BASE0_ADDR_CLRMSK);
 #else
-	/* Set the mapping index */
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM,
-	               RGX_CR_MMU_CBASE_MAPPING_CONTEXT,
-	               0);
-
-	/* Pdump mapping context */
-	PDUMPREG32(RGX_PDUMPREG_NAME,
-	           RGX_CR_MMU_CBASE_MAPPING_CONTEXT,
-	           0,
-	           PDUMP_FLAGS_CONTINUOUS);
+	/* Set the mapping context */
+	RGXWriteReg32(hPrivate, RGX_CR_MMU_CBASE_MAPPING_CONTEXT, 0);
 
 	/* Write the cat-base address */
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM,
-	               RGX_CR_MMU_CBASE_MAPPING,
-	               (IMG_UINT32)(((sPCAddr.uiAddr
-	               >> RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT)
-	               << RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT)
-	               & ~RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_CLRMSK));
-
-	/* Pdump catbase address */
-	MMU_PDumpWritePageCatBase(psDevInfo->psKernelMMUCtx,
-	                          RGX_PDUMPREG_NAME,
-	                          RGX_CR_MMU_CBASE_MAPPING,
-	                          4,
-	                          RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT,
-	                          RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT,
-	                          PDUMP_FLAGS_CONTINUOUS);
-#endif /* !defined(RGX_FEATURE_SLC_VIVT) */
+	RGXWriteKernelMMUPC32(hPrivate,
+	                      RGX_CR_MMU_CBASE_MAPPING,
+	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT,
+	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT,
+	                      (IMG_UINT32)(((sPCAddr.uiAddr
+	                      >> RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT)
+	                      << RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT)
+	                      & ~RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_CLRMSK));
+#endif /* RGX_FEATURE_SLC_VIVT */
 
 	/*
 	 * Trusted META boot
 	 */
 #if defined(SUPPORT_TRUSTED_DEVICE)
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXInitBIF: Trusted Device enabled");
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, RGX_CR_BIF_TRUST, RGX_CR_BIF_TRUST_ENABLE_EN);
-	PDUMPREG32(RGX_PDUMPREG_NAME, RGX_CR_BIF_TRUST, RGX_CR_BIF_TRUST_ENABLE_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXInitBIF: Trusted Device enabled");
+	RGXWriteReg32(hPrivate, RGX_CR_BIF_TRUST, RGX_CR_BIF_TRUST_ENABLE_EN);
 #endif
 
-#endif /* !defined(RGX_FEATURE_MIPS) */
+#endif /* RGX_FEATURE_MIPS */
 }
 
 
@@ -555,12 +548,12 @@ static void RGXInitBIF(PVRSRV_RGXDEV_INFO *psDevInfo)
 
  @Description   Initialise AXI-ACE Lite interface
 
- @Input         psDevInfo - device info structure
+ @Input         hPrivate : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static void RGXAXIACELiteInit(PVRSRV_RGXDEV_INFO *psDevInfo)
+static void RGXAXIACELiteInit(const void *hPrivate)
 {
 	IMG_UINT32 ui32RegAddr;
 	IMG_UINT64 ui64RegVal;
@@ -578,25 +571,20 @@ static void RGXAXIACELiteInit(PVRSRV_RGXDEV_INFO *psDevInfo)
 	             (2U << RGX_CR_AXI_ACE_LITE_CONFIGURATION_ARCACHE_COHERENT_SHIFT) |
 	             (2U << RGX_CR_AXI_ACE_LITE_CONFIGURATION_ARCACHE_CACHE_MAINTENANCE_SHIFT);
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Init AXI-ACE interface");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM,
-	               ui32RegAddr,
-	               ui64RegVal);
-	PDUMPREG64(RGX_PDUMPREG_NAME, ui32RegAddr, ui64RegVal, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "Init AXI-ACE interface");
+	RGXWriteReg64(hPrivate, ui32RegAddr, ui64RegVal);
 }
 #endif
 
 
-PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
-                      PVRSRV_DEVICE_CONFIG *psDevConfig)
+PVRSRV_ERROR RGXStart(const void *hPrivate)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
 #if defined(FIX_HW_BRN_37453)
 	/* Force all clocks on*/
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: force all clocks on");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_ON);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_ON, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: force all clocks on");
+	RGXWriteReg64(hPrivate, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_ON);
 #endif
 
 #if defined(SUPPORT_SHARED_SLC) && !defined(FIX_HW_BRN_36492)
@@ -605,147 +593,311 @@ PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
 	 * soft_resetting it here. If HW_BRN_36492, the bit is already masked out.
 	 */
 #define RGX_CR_SOFT_RESET_ALL  (RGX_CR_SOFT_RESET_MASKFULL ^ RGX_CR_SOFT_RESET_SLC_EN)
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS,
-	                      "RGXStart: Shared SLC (don't reset SLC as part of RGX reset)");
+	RGXCommentLogPower(hPrivate, "RGXStart: Shared SLC (don't reset SLC as part of RGX reset)");
 #else
 #define RGX_CR_SOFT_RESET_ALL  (RGX_CR_SOFT_RESET_MASKFULL)
 #endif
 
 #if defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
 	/* Set RGX in soft-reset */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: soft reset assert step 1");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: soft reset assert step 1");
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS);
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: soft reset assert step 2");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_JONES_ALL | RGX_S7_SOFT_RESET_DUSTS);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_JONES_ALL | RGX_S7_SOFT_RESET_DUSTS, PDUMP_FLAGS_CONTINUOUS);
-
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET2, RGX_S7_SOFT_RESET2);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET2, RGX_S7_SOFT_RESET2, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: soft reset assert step 2");
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_JONES_ALL | RGX_S7_SOFT_RESET_DUSTS);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET2, RGX_S7_SOFT_RESET2);
 
 	/* Read soft-reset to fence previous write in order to clear the SOCIF pipeline */
-	(void) OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	(void) RGXReadReg64(hPrivate, RGX_CR_SOFT_RESET);
 
 	/* Take everything out of reset but META/MIPS */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: soft reset de-assert step 1 excluding %s", RGXFW_PROCESSOR);
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS | RGX_CR_SOFT_RESET_GARTEN_EN);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS | RGX_CR_SOFT_RESET_GARTEN_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: soft reset de-assert step 1 excluding %s", RGXFW_PROCESSOR);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_S7_SOFT_RESET_DUSTS | RGX_CR_SOFT_RESET_GARTEN_EN);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET2, 0x0);
 
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET2, 0x0);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET2, 0x0, PDUMP_FLAGS_CONTINUOUS);
-	(void) OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	(void) RGXReadReg64(hPrivate, RGX_CR_SOFT_RESET);
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: soft reset de-assert step 2 excluding %s", RGXFW_PROCESSOR);
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN, PDUMP_FLAGS_CONTINUOUS);
-	(void) OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: soft reset de-assert step 2 excluding %s", RGXFW_PROCESSOR);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN);
+
+	(void) RGXReadReg64(hPrivate, RGX_CR_SOFT_RESET);
 #else
 	/* Set RGX in soft-reset */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: soft reset everything");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: soft reset everything");
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL);
 
 	/* Take Rascal and Dust out of reset */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: Rascal and Dust out of reset");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL ^ RGX_CR_SOFT_RESET_RASCALDUSTS_EN);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL ^ RGX_CR_SOFT_RESET_RASCALDUSTS_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: Rascal and Dust out of reset");
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_ALL ^ RGX_CR_SOFT_RESET_RASCALDUSTS_EN);
 
 	/* Read soft-reset to fence previous write in order to clear the SOCIF pipeline */
-	(void) OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	(void) RGXReadReg64(hPrivate, RGX_CR_SOFT_RESET);
 
 	/* Take everything out of reset but META/MIPS */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: Take everything out of reset but %s", RGXFW_PROCESSOR);
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: Take everything out of reset but %s", RGXFW_PROCESSOR);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_GARTEN_EN);
 #endif
 
 #if !defined(FIX_HW_BRN_37453)
 	/* Enable clocks */
-	RGXEnableClocks(psDevInfo);
+	RGXEnableClocks(hPrivate);
 #endif
 
 	/*
 	 * Initialise SLC.
 	 */
 #if !defined(SUPPORT_SHARED_SLC)
-	RGX_INIT_SLC(psDevInfo);
+	RGX_INIT_SLC(hPrivate);
 #endif
 
 #if defined(RGX_FEATURE_META)
 	/* Configure META to Master boot */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: META Master boot");
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, RGX_CR_META_BOOT, RGX_CR_META_BOOT_MODE_EN);
-	PDUMPREG32(RGX_PDUMPREG_NAME, RGX_CR_META_BOOT, RGX_CR_META_BOOT_MODE_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: META Master boot");
+	RGXWriteReg32(hPrivate, RGX_CR_META_BOOT, RGX_CR_META_BOOT_MODE_EN);
 #endif
 
 	/* Initialises META/MIPS wrapper */
-	RGXInitFWProcWrapper(psDevInfo, psDevConfig);
+	RGXInitFWProcWrapper(hPrivate);
 
 #if defined(RGX_FEATURE_AXI_ACELITE)
 	/* We must init the AXI-ACE interface before 1st BIF transaction */
-	RGXAXIACELiteInit(psDevInfo);
+	RGXAXIACELiteInit(hPrivate);
 #endif
 
 	/*
 	 * Initialise BIF.
 	 */
-	RGXInitBIF(psDevInfo);
+	RGXInitBIF(hPrivate);
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: Take %s out of reset", RGXFW_PROCESSOR);
-	/* need to wait for at least 16 cycles before taking META/MIPS out of reset ... */
-	PVRSRVSystemWaitCycles(psDevConfig, 32);
-	PDUMPIDLWITHFLAGS(32, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(hPrivate, "RGXStart: Take %s out of reset", RGXFW_PROCESSOR);
 
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, 0x0);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, 0x0, PDUMP_FLAGS_CONTINUOUS);
+	/* Need to wait for at least 16 cycles before taking META/MIPS out of reset ... */
+	RGXWaitCycles(hPrivate, 32, 3);
 
-	(void) OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	RGXWriteReg64(hPrivate, RGX_CR_SOFT_RESET, 0x0);
+	(void) RGXReadReg64(hPrivate, RGX_CR_SOFT_RESET);
 
 	/* ... and afterwards */
-	PVRSRVSystemWaitCycles(psDevConfig, 32);
-	PDUMPIDLWITHFLAGS(32, PDUMP_FLAGS_CONTINUOUS);
-#if defined(FIX_HW_BRN_37453)
-	/* we rely on the 32 clk sleep from above */
+	RGXWaitCycles(hPrivate, 32, 3);
 
-	/* switch clocks back to auto */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: set clocks back to auto");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_AUTO);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_AUTO, PDUMP_FLAGS_CONTINUOUS);
+#if defined(FIX_HW_BRN_37453)
+	/* We rely on the 32 clk sleep from above */
+
+	/* Switch clocks back to auto */
+	RGXCommentLogPower(hPrivate, "RGXStart: set clocks back to auto");
+	RGXWriteReg64(hPrivate, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_AUTO);
 #endif
 
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXStart: RGX Firmware Master boot Start");
+	RGXCommentLogPower(hPrivate, "RGXStart: RGX Firmware Master boot Start");
 
 	/* Enable Sys Bus security */
 #if defined(SUPPORT_TRUSTED_DEVICE)
-	OSWriteHWReg32(psDevInfo->pvRegsBaseKM, RGX_CR_SYS_BUS_SECURE, RGX_CR_SYS_BUS_SECURE_ENABLE_EN);
-	PDUMPREG32(RGX_PDUMPREG_NAME, RGX_CR_SYS_BUS_SECURE, RGX_CR_SYS_BUS_SECURE_ENABLE_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXWriteReg32(hPrivate, RGX_CR_SYS_BUS_SECURE, RGX_CR_SYS_BUS_SECURE_ENABLE_EN);
 #endif
 
 	return eError;
 }
 
-PVRSRV_ERROR RGXStop(PVRSRV_RGXDEV_INFO *psDevInfo)
+
+PVRSRV_ERROR RGXStop(const void *hPrivate)
 {
 	PVRSRV_ERROR eError;
 
-	eError = RGXRunScript(psDevInfo,
-	                      psDevInfo->psScripts->asDeinitCommands,
-	                      RGX_MAX_DEINIT_COMMANDS,
-	                      PDUMP_FLAGS_CONTINUOUS,
-	                      NULL);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXStop: RGXRunScript failed (%d)", eError));
-		return eError;
-	}
+	/* Wait for Sidekick/Jones to signal IDLE except for the Garten Wrapper */
+#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SIDEKICK_IDLE,
+	                      RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN),
+	                      RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN));
+#else
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_JONES_IDLE,
+	                      RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN),
+	                      RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN));
+#endif
+	if (eError != PVRSRV_OK) return eError;
 
-	return PVRSRV_OK;
+
+#if !defined(SUPPORT_SHARED_SLC)
+	/* Wait for SLC to signal IDLE */
+#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SLC_IDLE,
+	                      RGX_CR_SLC_IDLE_MASKFULL,
+	                      RGX_CR_SLC_IDLE_MASKFULL);
+#else
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SLC3_IDLE,
+	                      RGX_CR_SLC3_IDLE_MASKFULL,
+	                      RGX_CR_SLC3_IDLE_MASKFULL);
+#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
+#endif /* SUPPORT_SHARED_SLC */
+	if (eError != PVRSRV_OK) return eError;
+
+
+	/* Unset MTS DM association with threads */
+	RGXWriteReg32(hPrivate,
+	              RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC,
+	              RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC_DM_ASSOC_CLRMSK
+	              & RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC_MASKFULL);
+	RGXWriteReg32(hPrivate,
+	              RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC,
+	              RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC_DM_ASSOC_CLRMSK
+	              & RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC_MASKFULL);
+	RGXWriteReg32(hPrivate,
+	              RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC,
+	              RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC_DM_ASSOC_CLRMSK
+	              & RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC_MASKFULL);
+	RGXWriteReg32(hPrivate,
+	              RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC,
+	              RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC_DM_ASSOC_CLRMSK
+	              & RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC_MASKFULL);
+
+
+#if defined(RGX_FEATURE_META) && defined(PDUMP)
+	/* Disabling threads is only required for pdumps to stop the fw gracefully */
+
+	/* Disable thread 0 */
+	eError = RGXWriteMetaRegThroughSP(hPrivate,
+	                                  META_CR_T0ENABLE_OFFSET,
+	                                  ~META_CR_TXENABLE_ENABLE_BIT);
+	if (eError != PVRSRV_OK) return eError;
+
+	/* Disable thread 1 */
+	eError = RGXWriteMetaRegThroughSP(hPrivate,
+	                                  META_CR_T1ENABLE_OFFSET,
+	                                  ~META_CR_TXENABLE_ENABLE_BIT);
+	if (eError != PVRSRV_OK) return eError;
+
+	/* Clear down any irq raised by META (done after disabling the FW
+	 * threads to avoid a race condition).
+	 * This is only really needed for PDumps but we do it anyway driver-live.
+	 */
+	RGXWriteReg32(hPrivate, RGX_CR_META_SP_MSLVIRQSTATUS, 0x0);
+
+	/* Wait for the Slave Port to finish all the transactions */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_META_SP_MSLVCTRL1,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN | RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN,
+	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN | RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN);
+	if (eError != PVRSRV_OK) return eError;
+#endif
+
+
+	/* Extra Idle checks */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_BIF_STATUS_MMU,
+	                      0,
+	                      RGX_CR_BIF_STATUS_MMU_MASKFULL);
+	if (eError != PVRSRV_OK) return eError;
+
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_BIFPM_STATUS_MMU,
+	                      0,
+	                      RGX_CR_BIFPM_STATUS_MMU_MASKFULL);
+	if (eError != PVRSRV_OK) return eError;
+
+#if !defined(RGX_FEATURE_XT_TOP_INFRASTRUCTURE) && !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_BIF_READS_EXT_STATUS,
+	                      0,
+	                      RGX_CR_BIF_READS_EXT_STATUS_MASKFULL);
+	if (eError != PVRSRV_OK) return eError;
+#endif
+
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_BIFPM_READS_EXT_STATUS,
+	                      0,
+	                      RGX_CR_BIFPM_READS_EXT_STATUS_MASKFULL);
+	if (eError != PVRSRV_OK) return eError;
+
+	eError = RGXPollReg64(hPrivate,
+	                      RGX_CR_SLC_STATUS1,
+	                      0,
+#if defined(FIX_HW_BRN_43276)
+	                      RGX_CR_SLC_STATUS1_MASKFULL & RGX_CR_SLC_STATUS1_READS1_EXT_CLRMSK & RGX_CR_SLC_STATUS1_READS0_EXT_CLRMSK);
+#else
+	                      RGX_CR_SLC_STATUS1_MASKFULL);
+#endif
+	if (eError != PVRSRV_OK) return eError;
+
+	eError = RGXPollReg64(hPrivate,
+	                      RGX_CR_SLC_STATUS2,
+	                      0,
+	                      RGX_CR_SLC_STATUS2_MASKFULL);
+	if (eError != PVRSRV_OK) return eError;
+
+
+#if !defined(SUPPORT_SHARED_SLC)
+	/* Wait for SLC to signal IDLE */
+#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SLC_IDLE,
+	                      RGX_CR_SLC_IDLE_MASKFULL,
+	                      RGX_CR_SLC_IDLE_MASKFULL);
+#else
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SLC3_IDLE,
+	                      RGX_CR_SLC3_IDLE_MASKFULL,
+	                      RGX_CR_SLC3_IDLE_MASKFULL);
+#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
+#endif /* SUPPORT_SHARED_SLC */
+	if (eError != PVRSRV_OK) return eError;
+
+
+	/* Wait for Sidekick/Jones to signal IDLE except for the Garten Wrapper */
+#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SIDEKICK_IDLE,
+	                      RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN),
+	                      RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN));
+#else
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_JONES_IDLE,
+	                      RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN),
+	                      RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN));
+#endif
+	if (eError != PVRSRV_OK) return eError;
+
+
+#if defined(RGX_FEATURE_META)
+	{
+		IMG_UINT32 ui32RegValue;
+
+		eError = RGXReadMetaRegThroughSP(hPrivate,
+		                                 META_CR_TxVECINT_BHALT,
+		                                 &ui32RegValue);
+		if (eError != PVRSRV_OK) return eError;
+
+		if ((ui32RegValue & 0xFFFFFFFFU) == 0x0)
+		{
+			/* Wait for Sidekick/Jones to signal IDLE including
+			 * the Garten Wrapper if there is no debugger attached
+			 * (TxVECINT_BHALT = 0x0) */
+#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
+			eError = RGXPollReg32(hPrivate,
+			                      RGX_CR_SIDEKICK_IDLE,
+			                      RGX_CR_SIDEKICK_IDLE_GARTEN_EN,
+			                      RGX_CR_SIDEKICK_IDLE_GARTEN_EN);
+			if (eError != PVRSRV_OK) return eError;
+#else
+			eError = RGXPollReg32(hPrivate,
+			                      RGX_CR_JONES_IDLE,
+			                      RGX_CR_JONES_IDLE_GARTEN_EN,
+			                      RGX_CR_JONES_IDLE_GARTEN_EN);
+			if (eError != PVRSRV_OK) return eError;
+#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
+		}
+	}
+#else /* defined(RGX_FEATURE_META) */
+	eError = RGXPollReg32(hPrivate,
+	                      RGX_CR_SIDEKICK_IDLE,
+	                      RGX_CR_SIDEKICK_IDLE_GARTEN_EN,
+	                      RGX_CR_SIDEKICK_IDLE_GARTEN_EN);
+	if (eError != PVRSRV_OK) return eError;
+#endif /* RGX_FEATURE_META */
+
+	return eError;
 }
 
 
@@ -757,29 +909,28 @@ PVRSRV_ERROR RGXInitSLC(IMG_HANDLE hDevHandle)
 {
 	PVRSRV_DEVICE_NODE *psDeviceNode = hDevHandle;
 	PVRSRV_RGXDEV_INFO *psDevInfo;
+	void *pvPowerParams;
 
 	if (psDeviceNode == NULL)
 	{
 		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 	psDevInfo = psDeviceNode->pvDevice;
+	pvPowerParams = &psDevInfo->sPowerParams;
 
 #if !defined(FIX_HW_BRN_36492)
 	/* reset the SLC */
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "RGXInitSLC: soft reset SLC");
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_SLC_EN);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_SLC_EN, PDUMP_FLAGS_CONTINUOUS);
+	RGXCommentLogPower(pvPowerParams, "RGXInitSLC: soft reset SLC");
+	RGXWriteReg64(pvPowerParams, RGX_CR_SOFT_RESET, RGX_CR_SOFT_RESET_SLC_EN);
 
 	/* Read soft-reset to fence previous write in order to clear the SOCIF pipeline */
-	OSReadHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET);
-	PDUMPREGREAD64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, PDUMP_FLAGS_CONTINUOUS);
+	(void) RGXReadReg64(pvPowerParams, RGX_CR_SOFT_RESET);
 
 	/* Take everything out of reset */
-	OSWriteHWReg64(psDevInfo->pvRegsBaseKM, RGX_CR_SOFT_RESET, 0);
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_SOFT_RESET, 0, PDUMP_FLAGS_CONTINUOUS);
+	RGXWriteReg64(pvPowerParams, RGX_CR_SOFT_RESET, 0x0);
 #endif
 
-	RGX_INIT_SLC(psDevInfo);
+	RGX_INIT_SLC(pvPowerParams);
 
 	return PVRSRV_OK;
 }

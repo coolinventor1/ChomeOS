@@ -662,6 +662,8 @@ typedef struct
 	IMG_UINT32 ui32IntJobRef;
 	IMG_UINT32 ui32FWCtx;
 	IMG_UINT32 ui32StreamInfo;
+	IMG_UINT32 ui32DM;
+	IMG_UINT32 ui32Padding;
 
 	IMG_UINT32 aui32StreamData[sizeof(RGX_HWPERF_UFO_DATA_ELEMENT) / sizeof(IMG_UINT32)];
 	/*!< Data stream contains UFO objects for specific command.

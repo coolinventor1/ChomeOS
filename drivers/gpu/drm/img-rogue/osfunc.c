@@ -677,7 +677,7 @@ PVRSRV_ERROR OSInitEnvData(void)
 	}
 #endif	/* #if defined(OSFUNC_USE_PHYS_CONTIG_PAGES_MAP_POOL) */
 
-	LinuxInitPagePool();
+	LinuxInitPhysmem();
 
 	return PVRSRV_OK;
 }
@@ -692,7 +692,7 @@ PVRSRV_ERROR OSInitEnvData(void)
 void OSDeInitEnvData(void)
 {
 
-	LinuxDeinitPagePool();
+	LinuxDeinitPhysmem();
 
 #if defined(OSFUNC_USE_PHYS_CONTIG_PAGES_MAP_POOL)
 	if (pvrsrv_pool_writecombine)

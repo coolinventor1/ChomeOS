@@ -53,6 +53,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "cache_external.h"
 #include "device.h"
 #include "osfunc.h"
+#include "rgxlayer_km_impl.h"
 
 
 typedef struct _RGX_SERVER_COMMON_CONTEXT_ RGX_SERVER_COMMON_CONTEXT;
@@ -410,6 +411,8 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 #endif
 
 	RGX_DUST_STATE			sDustReqState;
+
+	RGX_POWER_LAYER_PARAMS	sPowerParams;
 } PVRSRV_RGXDEV_INFO;
 
 

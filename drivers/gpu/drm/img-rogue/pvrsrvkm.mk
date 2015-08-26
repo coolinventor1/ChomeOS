@@ -54,6 +54,7 @@ pvrsrvkm-y += \
  rgxhwperf.o \
  rgxinit.o \
  rgxkicksync.o \
+ rgxlayer_km_impl.o \
  rgxmem.o \
  rgxmmuinit.o \
  rgxpower.o \
@@ -78,7 +79,6 @@ pvrsrvkm-y += \
  pdump.o \
  physmem_dmabuf.o \
  physmem_osmem_linux.o \
- physmem_tdmetacode_linux.o \
  physmem_tdsecbuf_linux.o \
  pmr_os.o \
  pvr_bridge_k.o \
@@ -98,7 +98,16 @@ pvrsrvkm-y += \
  mt8173/mt8173_mfgsys.o \
  mt8173/mt8173_sysconfig.o
 pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT) += \
- client_rgxinit_bridge.o
+ client_rgxinit_bridge.o \
+ rgx_hwperf_table.o \
+ htbinit.o \
+ srvinit_pdump.o \
+ rgxfwload.o \
+ rgxfwimageutils.o \
+ rgxsrvinit.o \
+ rgxsrvinit_script.o \
+ os_srvinit_param.o \
+ srvinit_km.o
 pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DVFS) += \
  pvr_dvfs_device.o \
  pvr_dvfs_governor.o

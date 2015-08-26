@@ -93,33 +93,6 @@ typedef struct _PVRSRV_DEV_CONNECTION_ PVRSRV_DEV_CONNECTION;
 */
 #define PVRSRV_PDUMP_FLAGS_CONTINUOUS	0x40000000UL /*<! Output this entry always regardless of framed capture range,
                                                           used by client applications being dumped. */
-
-/*!
- ******************************************************************************
- * User Module type
- *****************************************************************************/
-typedef enum
-{
-	IMG_EGL				= 0x00000001,       /*!< EGL Module */
-	IMG_OPENGLES1		= 0x00000002,       /*!< OGLES1 Module */
-	IMG_OPENGLES3		= 0x00000003,       /*!< OGLES3 Module */
-	IMG_D3DM			= 0x00000004,       /*!< D3DM Module */
-	IMG_SRV_UM			= 0x00000005,       /*!< Services User-Mode */
-	IMG_SRV_INIT		= 0x00000006,		/*!< Services initialisation */
-	IMG_SRVCLIENT		= 0x00000007,       /*!< Services Client */
-	IMG_OPENGL			= 0x00000008,       /*!< OpenGL */
-	IMG_D3D				= 0x00000009,       /*!< D3D */
-	IMG_OPENCL			= 0x0000000A,       /*!< OpenCL */
-	IMG_ANDROID_HAL		= 0x0000000B,       /*!< Graphics HAL */
-	IMG_WEC_GPE			= 0x0000000C,		/*!< WinEC-specific GPE */
-	IMG_PVRGPE			= 0x0000000D,		/*!< WinEC/WinCE GPE */
-	IMG_RSCOMPUTE       = 0x0000000E,       /*!< RenderScript Compute */
-	IMG_OPENRL          = 0x0000000F,       /*!< OpenRL Module */
-	IMG_PDUMPCTRL		= 0x00000010,       /*!< PDump control client */
-	IMG_USC2			= 0x00000011,       /*!< Uniflex compiler */
-
-} IMG_MODULE_ID;
-
 #endif /* SERVICES_KM_H */
 /**************************************************************************//**
 End of file (services_km.h)

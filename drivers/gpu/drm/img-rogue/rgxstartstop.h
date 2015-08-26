@@ -44,9 +44,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if !defined(__RGXSTARTSTOP_H__)
 #define __RGXSTARTSTOP_H__
 
-#include "pvrsrv_error.h"
-#include "img_types.h"
-#include "rgxdevice.h"
+/* The routines declared here are built on top of an abstraction layer to
+ * hide DDK/OS-specific details in case they are used outside of the DDK
+ * (e.g. when trusted device is enabled).
+ * Any new dependency should be added to rgxlayer_km.h. */
+#include "rgxlayer_km.h"
 
 /*!
 *******************************************************************************
@@ -55,14 +57,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
  @Description   Perform GPU reset and initialisation
 
- @Input         psDevInfo   : Device info structure
- @Input         psDevConfig : Device config structure
+ @Input         hPrivate  : Implementation specific data
 
  @Return        PVRSRV_ERROR
 
 ******************************************************************************/
-PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
-                      PVRSRV_DEVICE_CONFIG *psDevConfig);
+PVRSRV_ERROR RGXStart(const void *hPrivate);
 
 /*!
 *******************************************************************************
@@ -71,11 +71,11 @@ PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
 
  @Description   Stop Rogue in preparation for power down
 
- @Input         psDevInfo : RGX device info
+ @Input         hPrivate  : Implementation specific data
 
  @Return        PVRSRV_ERROR
 
 ******************************************************************************/
-PVRSRV_ERROR RGXStop(PVRSRV_RGXDEV_INFO *psDevInfo);
+PVRSRV_ERROR RGXStop(const void *hPrivate);
 
 #endif /* __RGXSTARTSTOP_H__ */

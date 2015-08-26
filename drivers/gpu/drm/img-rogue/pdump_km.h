@@ -106,11 +106,11 @@ typedef PVRSRV_ERROR (*PFN_PDUMP_TRANSITION)(void **pvData, IMG_BOOL bInto, IMG_
 
 	void PDumpConnectionNotify(void);
 
-    PVRSRV_ERROR PDumpStopInitPhase(IMG_UINT32 ui32ModuleID);
-PVRSRV_ERROR PDumpSetFrameKM(CONNECTION_DATA *psConnection,
+	void PDumpStopInitPhase(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient);
+	PVRSRV_ERROR PDumpSetFrameKM(CONNECTION_DATA *psConnection,
                              PVRSRV_DEVICE_NODE * psDeviceNode,
                              IMG_UINT32 ui32Frame);
-PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
+	PVRSRV_ERROR PDumpGetFrameKM(CONNECTION_DATA *psConnection,
                              PVRSRV_DEVICE_NODE * psDeviceNode,
                              IMG_UINT32* pui32Frame);
 	PVRSRV_ERROR PDumpCommentKM(IMG_CHAR *pszComment, IMG_UINT32 ui32Flags);
@@ -532,11 +532,11 @@ PDumpAddPersistantProcess(void)
 #ifdef INLINE_IS_PRAGMA
 #pragma inline(PDumpStopInitPhase)
 #endif
-static INLINE PVRSRV_ERROR
-PDumpStopInitPhase(IMG_UINT32 ui32ModuleID)
+static INLINE void
+PDumpStopInitPhase(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient)
 {
-	PVR_UNREFERENCED_PARAMETER(ui32ModuleID);
-	return PVRSRV_OK;
+	PVR_UNREFERENCED_PARAMETER(bPDumpClient);
+	PVR_UNREFERENCED_PARAMETER(bInitClient);
 }
 
 #ifdef INLINE_IS_PRAGMA

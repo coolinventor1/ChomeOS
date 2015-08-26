@@ -25,7 +25,9 @@ config DRM_POWERVR_ROGUE_DVFS
 	help
 	  Include DVFS support in the PowerVR Rogue driver.
 
-config DRM_POWERVR_ROGUE_MT8173E1
-	bool "Enable PowerVR Rogue for the MT8173E1"
+config DRM_POWERVR_ROGUE_KERNEL_SRVINIT
+	bool "Enable PowerVR Rogue in-kernel firmware load."
 	depends on DRM_POWERVR_ROGUE
 	default n
+	help
+	  Enable in-kernel firmware load.

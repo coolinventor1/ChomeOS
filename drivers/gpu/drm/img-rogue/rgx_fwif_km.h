@@ -155,7 +155,7 @@ typedef struct _RGXFWIF_3DCTX_STATE_
 #if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
 	IMG_UINT32	RGXFW_ALIGN au3DReg_ISP_STORE[8];
 #else
-	IMG_UINT32	RGXFW_ALIGN au3DReg_ISP_STORE[32];
+	IMG_UINT32	RGXFW_ALIGN au3DReg_ISP_STORE[64];
 #endif
 	IMG_UINT64	RGXFW_ALIGN u3DReg_PM_DEALLOCATED_MASK_STATUS;
 	IMG_UINT64	RGXFW_ALIGN u3DReg_PM_PDS_MTILEFREE_STATUS;
@@ -228,6 +228,7 @@ typedef struct _RGXFWIF_FWCOMMONCONTEXT_
 	IMG_INT32				i32StatsNumStores;					/*!< Number of stores on this context since last update */
 	IMG_INT32				i32StatsNumOutOfMemory;				/*!< Number of OOMs on this context since last update */
 	IMG_INT32				i32StatsNumPartialRenders;			/*!< Number of PRs on this context since last update */
+	RGXFWIF_DM				eDM;								/*!< Data Master type */
 } UNCACHED_ALIGN RGXFWIF_FWCOMMONCONTEXT;
 
 /*!

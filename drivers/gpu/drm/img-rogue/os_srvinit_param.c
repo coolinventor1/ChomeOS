@@ -1,6 +1,9 @@
 /*************************************************************************/ /*!
-@Title          RGX Core BVNC 4.29.2.51
+@File
+@Title          Services initialisation parameter support
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
+@Description    Services initialisation parameter support functions for
+		the Linux kernel.
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -39,37 +42,107 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#ifndef _RGXCORE_KM_4_29_2_51_H_
-#define _RGXCORE_KM_4_29_2_51_H_
+#include <linux/kernel.h>
+#include <linux/string.h>
 
-/***** Automatically generated file (23/07/2015 09:38:00): Do not edit manually ********************/
-/***** Timestamp:  (23/07/2015 09:38:00)************************************************************/
-/***** CS: @2944502 ******************************************************************/
+#include "pvr_debug.h"
+#include "os_srvinit_param.h"
 
+void 
+*SrvInitParamOpen(void)
+{
+	return NULL;
+}
 
-/******************************************************************************
- * BVNC = 4.29.2.51 
- *****************************************************************************/
-#define RGX_BVNC_KM_B 4
-#define RGX_BVNC_KM_V 29
-#define RGX_BVNC_KM_N 2
-#define RGX_BVNC_KM_C 51
+void
+SrvInitParamClose(void *pvState)
+{
+	(void) pvState;
+}
 
-/******************************************************************************
- * Errata 
- *****************************************************************************/
+void
+_SrvInitParamGetBOOL(IMG_BOOL *pbValue, bool bDefault)
+{
+	*pbValue = bDefault;
+}
 
-#define FIX_HW_BRN_54441
+void
+_SrvInitParamGetUINT32(IMG_UINT32 *pui32Value, unsigned int uiDefault)
+{
+	*pui32Value = uiDefault;
+}
 
+bool
+_SrvInitParamGetUINT32BitField(IMG_UINT32 *puiValue, unsigned int uiDefault, const char **ppszValues, unsigned int uiNum, const SRV_INIT_PARAM_UINT32_LOOKUP *psLookup, unsigned int uiSize, const char *pszName)
+{
+	IMG_UINT32 uiValue = uiDefault;
+	bool bRet = false;
+	unsigned i, j;
 
- 
-/******************************************************************************
- * Enhancements 
- *****************************************************************************/
-#define HW_ERN_36400
-#define HW_ERN_42290
-#define HW_ERN_42606
+	for (i = 0; i < uiNum; i++)
+	{
+		const char *pszValue = ppszValues[i];
 
+		for (j = 0; j < uiSize; j++)
+		{
+			if (strcmp(psLookup[j].pszValue, pszValue) == 0)
+			{
+				uiValue |= psLookup[j].ui32Value;
+				bRet = true;
+				break;
+			}
+		}
+		if (j ==  uiSize)
+		{
+			if (strlen(pszValue) == 0)
+			{
+				PVR_DPF((PVR_DBG_WARNING, "No value set for initialisation parameter %s", pszName));
+			}
+			else
+			{
+				PVR_DPF((PVR_DBG_WARNING, "Unrecognised value (%s) for initialisation parameter %s", pszValue, pszName));
+			}
+		}
+	}
 
+	*puiValue = uiValue;
 
-#endif /* _RGXCORE_KM_4_29_2_51_H_ */
+	return bRet;
+}
+
+bool
+_SrvInitParamGetUINT32List(IMG_UINT32 *puiValue, unsigned int uiDefault, const char *pszValue, const SRV_INIT_PARAM_UINT32_LOOKUP *psLookup, unsigned int uiSize, const char *pszName)
+{
+	IMG_UINT32 uiValue = uiDefault;
+	bool bRet = false;
+	unsigned i;
+
+	if (pszValue != NULL)
+	{
+		bRet = true;
+
+		for (i = 0; i < uiSize; i++)
+		{
+			if (strcmp(psLookup[i].pszValue, pszValue) == 0)
+			{
+				uiValue = psLookup[i].ui32Value;
+				break;
+			}
+		}
+		if (i ==  uiSize)
+		{
+			if (strlen(pszValue) == 0)
+			{
+				PVR_DPF((PVR_DBG_WARNING, "No value set for initialisation parameter %s", pszName));
+			}
+			else
+			{
+				PVR_DPF((PVR_DBG_WARNING, "Unrecognised value (%s) for initialisation parameter %s", pszValue, pszName));
+			}
+		}
+	}
+
+	*puiValue = uiValue;
+
+	return bRet;
+}

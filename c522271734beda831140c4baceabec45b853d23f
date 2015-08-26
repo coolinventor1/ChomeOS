@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4700952_81a01cef",
+        "filename": "drivers/cpuquiet/sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-26T23:46:49Z",
+      "side": 1,
+      "message": "As commented in \u003chttps://chromium-review.googlesource.com/#/c/290980/4/drivers/cpuquiet/cpuquiet.c@240\u003e if someone is going to call cpuquiet_remove_dev on this CPU, you\u0027ve now freed dev but it\u0027s still left in cpuquiet_cpu_devices[cpu].\n\nMaybe you should set it to NULL?",
+      "revId": "c522271734beda831140c4baceabec45b853d23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

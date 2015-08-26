@@ -159,6 +159,24 @@
       "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_80f7b84c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-26T12:46:14Z",
+      "side": 1,
+      "message": "Oh, I understand your concern now. Thanks for your patience. Fixed.",
+      "parentUuid": "c4ee4936_40fdb02c",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84253145_0e376c0a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_sysfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-26T23:44:25Z",
+      "side": 1,
+      "message": "this strchr doesn\u0027t necessarily stop, I think? It seems like this would be a security hole.",
+      "revId": "21096f10abac91f9edf7f15b5c042134d3c4ea27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -94,6 +94,30 @@
       "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_ecb9dd14",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-26T16:46:04Z",
+      "side": 1,
+      "message": "I see. Thank you for excellent explanation. Please loop it through upstream and we\u0027ll pick it up as UPSTREAM or FROMLIST here.\n\nThanks!",
+      "parentUuid": "440c19ee_fce2a592",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 36
+      },
+      "revId": "8bc68ab00932528d2eb4c998d7cfb66f9e2e5cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

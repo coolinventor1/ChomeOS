@@ -132,6 +132,7 @@ struct elants_data {
 	u8 solution_version;
 	u8 bc_version;
 	u8 iap_version;
+	u8 cal_times;	/* 0: normal, -1(0xff): not calibration yet */
 	u16 hw_version;
 	unsigned int x_res;	/* resolution in units/mm */
 	unsigned int y_res;
@@ -403,6 +404,31 @@ static int elants_i2c_query_bc_version(struct elants_data *ts)
 	ts->iap_version = version & 0xff;
 
 	return 0;
+}
+
+/* Read the status of calibration
+    -1(0xff): means not calibration yet.
+    0: means calibration after firmware upgrade
+    1: means calibration one times */
+static int elants_i2c_check_calibration(struct elants_data *ts)
+{
+	struct i2c_client *client = ts->client;
+	const u8 cmd[] = { CMD_HEADER_READ, 0xD0, 0x00, 0x01 };
+	u8 resp[HEADER_SIZE];
+	int error;
+
+	error = elants_i2c_execute_command(client, cmd, sizeof(cmd),
+					   resp, sizeof(resp));
+	if (error) {
+		dev_err(&client->dev,
+			"read calibartion info error=%d, buf=%*phC\n",
+			error, (int)sizeof(resp), resp);
+		return error;
+	}
+	ts->cal_times = resp[3];
+	dev_info(&client->dev,
+		"No. of calibration times %x\n", ts->cal_times);
+	return ts->cal_times;
 }
 
 static int elants_i2c_query_ts_info(struct elants_data *ts)
@@ -991,8 +1017,20 @@ static ssize_t show_iap_mode(struct device *dev,
 				"Normal" : "Recovery");
 }
 
+static ssize_t show_cal_times(struct device *dev,
+			     struct device_attribute *attr, char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct elants_data *ts = i2c_get_clientdata(client);
+	int ret;
+
+	ret = elants_i2c_check_calibration(ts);
+	return sprintf(buf, "%x\n", ts->cal_times);
+}
+
 static DEVICE_ATTR(calibrate, S_IWUSR, NULL, calibrate_store);
 static DEVICE_ATTR(iap_mode, S_IRUGO, show_iap_mode, NULL);
+static DEVICE_ATTR(cal_times, S_IRUGO, show_cal_times, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, write_update_fw);
 
 struct elants_version_attribute {
@@ -1048,6 +1086,7 @@ static struct attribute *elants_attributes[] = {
 	&dev_attr_calibrate.attr,
 	&dev_attr_update_fw.attr,
 	&dev_attr_iap_mode.attr,
+	&dev_attr_cal_times.attr,
 
 	&elants_ver_attr_fw_version.dattr.attr,
 	&elants_ver_attr_hw_version.dattr.attr,

@@ -623,7 +623,7 @@ static struct snd_soc_platform_driver rt5677_hotword_platform = {
 };
 
 static const struct snd_soc_component_driver rt5677_hotword_dai_component = {
-	.name		= "rt5677-hotword-dai",
+	.name		= "rt5677-hotword",
 };
 
 static int rt5677_hotword_dai_hw_params(struct snd_pcm_substream *substream,
@@ -637,9 +637,10 @@ static struct snd_soc_dai_ops rt5677_hotword_dai_ops = {
 };
 
 static struct snd_soc_dai_driver rt5677_hotword_dai = {
-	/* The DAI name rt5677-hotword-cpu-dai isn't used. The actual DAI name
-	 * registered with ASoC is the name of the device "spi-RT5677AA:00",
-	 * because we only have one DAI. See snd_soc_register_dais().
+	/*
+	 * The DAI name rt5677-hotword-cpu-dai isn't used. The actual DAI name
+	 * registered with ASoC is the name of the device, because we only have
+	 * one DAI. See snd_soc_register_dais(), legacy_naming.
 	 */
 	.name = "rt5677-hotword-cpu-dai",
 	.id = 0,

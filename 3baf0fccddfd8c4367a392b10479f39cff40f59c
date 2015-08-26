@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84253145_da360f0d",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-08-26T21:50:40Z",
+      "side": 1,
+      "message": "This loop isn\u0027t needed since cros_usb_pd_charger_power_changed loops too. Sorry, I should\u0027ve mentioned this in my earlier comment.",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 53
+      },
+      "revId": "3baf0fccddfd8c4367a392b10479f39cff40f59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

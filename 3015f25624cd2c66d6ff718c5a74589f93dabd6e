@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c459e9e9_0b6c61a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 107
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "This patch provides support for three functional blocks, the DPI, the HDMI, and the HDMI DDC I2C master.\nThe I2C driver should be split into a separate patch for easier review.\nThe DPI and HDMI parts should probably be split up if the same DPI block is expected to be used in the future with other HDMI encoders or with the LVDS encoder (is it also connected to DPI0 on MT8173?).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 50
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24656596_ce117714",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "missing kfree(edid); before return",
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c459e9e9_2b691d99",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "better use platform_get_resource_byname",
+      "range": {
+        "startLine": 410,
+        "startChar": 7,
+        "endLine": 410,
+        "endChar": 28
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "446ed97b_0f7229d6",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "why not use devm_gpiod_get?",
+      "range": {
+        "startLine": 429,
+        "startChar": 23,
+        "endLine": 429,
+        "endChar": 40
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44e3394a_8a2fcf8d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "this should be \"ddc-i2c-bus\"",
+      "range": {
+        "startLine": 476,
+        "startChar": 32,
+        "endLine": 476,
+        "endChar": 39
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48fcdab_5e4bb57e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "This is not an error if of_find_i2c_adapter_by_node returned -EPROBE_DEFER",
+      "range": {
+        "startLine": 484,
+        "startChar": 2,
+        "endLine": 484,
+        "endChar": 58
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845371c9_a98d193e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "why do these have to be set in the device tree?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 2
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c459e9e9_ab550dcd",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "Why do these have to be set in the device tree? Can\u0027t they be calculated from the symbol rate? If not, this should probably be in units of microamps instead of register value.\nCould there ever be a reason to set ibias for (clk,d0,d1,d2) differently?",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 2
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45eedce_49f7c5ff",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:11Z",
+      "side": 1,
+      "message": "Should this be made more granular in the future? Probably most if not all clocks can be disabled while the encoder is not active.",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 2
+      },
+      "revId": "3015f25624cd2c66d6ff718c5a74589f93dabd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -88,6 +88,24 @@
       "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "447fb94c_61c8d64a",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T08:16:02Z",
+      "side": 1,
+      "message": "I mean, we would need to modify more drivers and then revert those changes after we land genpd. So it\u0027s just more unnecessary effort, while my patch quite nicely fits into existing infrastructure and doesn\u0027t require any specific changes in external code, even though it\u0027s a bit hacky, but hey, the whole API is. :)",
+      "parentUuid": "4485f957_8e628ab8",
+      "revId": "46b739e2595cc43d4068ff7f9bf61a011bd8175c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

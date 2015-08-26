@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "446ed97b_6f4e4591",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "Cursor overlay support should be moved into a separate patch from the DDP sub driver.",
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c48ac99e_fdd72732",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc_ddp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "Remove \"ddp-comp-nr\", instead determine ctx-\u003eddp_comp_nr by counting the entries in the ddp-comp-names list.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 37
+      },
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845371c9_490ca547",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "DISP_OD_INTSTA",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64e03d3d_c83a8382",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "better use #defines for named bits instead of magic values",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48fcdab_1e9a0d7b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "round_up(w, 4);",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847a9131_0ef1cb08",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_ddp_comp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-08-26T14:02:47Z",
+      "side": 1,
+      "message": "remove commented out code",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 29
+      },
+      "revId": "150d3a00b512fefc58401df6feff1b74bcda6bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

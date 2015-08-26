@@ -397,10 +397,11 @@
 #define TEGRA210_CLK_SCLK_MUX 365
 #define TEGRA210_CLK_SCLK_DIV 366
 
-/* 367 */
-/* 368 */
-/* 369 */
-/* 370 */
+#define TEGRA210_CLK_MC_CAPA 367
+#define TEGRA210_CLK_MC_CBPA 368
+#define TEGRA210_CLK_MC_CCPA 369
+#define TEGRA210_CLK_MC_CDPA 370
+
 /* 371 */
 /* 372 */
 /* 373 */

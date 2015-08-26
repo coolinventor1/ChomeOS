@@ -141,6 +141,24 @@
       "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_40fdb02c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-26T11:28:38Z",
+      "side": 1,
+      "message": "mutex_unlock() in the if clause can be moved to gk20a_mapping_release().\n\nWhen refcount \u003e\u003d 2, kref_put_mutex() doesn\u0027t even try locking the mutex and actually returns 0, so we hit else. When refcount \u003c\u003d 1, it locks the mutex and then, if refcount-- \u003e 0, it unlocks it and returns 0, or when refcount \u003d\u003d 0 it calls release() and return 1;",
+      "parentUuid": "84f8d1fb_84298c3c",
+      "revId": "f35a8049eccfd766eb303e2fb51a9565954c0071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

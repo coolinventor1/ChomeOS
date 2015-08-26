@@ -272,21 +272,19 @@ static int nvdec_open_channel(struct tegra_drm_client *client,
 	if (!context->channel)
 		return -ENOMEM;
 
+	pm_runtime_mark_last_busy(nvdec->dev);
+	pm_runtime_put_autosuspend(nvdec->dev);
+
 	return 0;
 }
 
 static void nvdec_close_channel(struct tegra_drm_context *context)
 {
-	struct nvdec *nvdec = to_nvdec(context->client);
-
 	if (!context->channel)
 		return;
 
 	host1x_channel_put(context->channel);
 	context->channel = NULL;
-
-	pm_runtime_mark_last_busy(nvdec->dev);
-	pm_runtime_put_autosuspend(nvdec->dev);
 }
 
 static int nvdec_is_addr_reg(struct device *dev, u32 class, u32 offset)
@@ -495,8 +493,15 @@ static int __maybe_unused nvdec_runtime_suspend(struct device *dev)
 
 static int __maybe_unused nvdec_runtime_resume(struct device *dev)
 {
+	struct nvdec *nvdec = dev_get_drvdata(dev);
+	int err;
+
 	dev_info(dev, "%s\n", __func__);
-	return nvdec_power_on(dev);
+	err = nvdec_power_on(dev);
+	if (err)
+		return err;
+
+	return falcon_boot(&nvdec->falcon, nvdec->config->ucode_name);
 }
 
 static int __maybe_unused nvdec_suspend(struct device *dev)

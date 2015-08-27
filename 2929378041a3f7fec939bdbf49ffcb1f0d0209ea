@@ -1856,6 +1856,30 @@
     },
     {
       "key": {
+        "uuid": "24864597_6916fd56",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-27T08:50:55Z",
+      "side": 1,
+      "message": "mtk_drm_drv-\u003egem_free_object \u003d mtk_drm_gem_free_object, so this function just free all gem resource, do not call drm_gem_object_free which cause recursive call and system hang.",
+      "parentUuid": "7819be71_f38e10b4",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_d71c14f3",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
         "patchSetId": 2

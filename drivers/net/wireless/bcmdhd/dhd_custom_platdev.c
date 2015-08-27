@@ -27,7 +27,7 @@
 
 #include <linux/kernel.h>
 #include <linux/init.h>
-#include <linux/platform_device.h>
+#include <linux/of_device.h>
 #include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/gpio.h>
@@ -51,9 +51,6 @@
 
 
 #define BCM_DBG pr_debug
-
-static int gpio_wl_reg_on = -1;
-static int brcm_wake_irq = -1;
 
 #if !defined(CONFIG_WIFI_CONTROL_FUNC)
 #define WLAN_PLAT_NODFS_FLAG	0x01
@@ -296,70 +293,44 @@ err_skb_alloc:
 }
 #endif /* CONFIG_DHD_USE_STATIC_BUF */
 
-int dhd_wifi_init_gpio(void)
+struct wifi_dt_platform_data {
+	struct wifi_platform_data ctrl_ops;
+	struct device *dev;
+	int gpio_reg_on;
+	int gpio_host_wake;
+	int wake_irq;
+};
+
+static int dhd_wlan_power(struct wifi_platform_data *pdata, int on)
 {
-	int wl_reg_on,wl_host_wake;
-	char *wlan_node = "android,bcmdhd_wlan";
-	struct device_node *np;
+	struct wifi_dt_platform_data *dt_pdata =
+		container_of(pdata, struct wifi_dt_platform_data, ctrl_ops);
+	struct device *dev = dt_pdata->dev;
+	int error;
 
-	np = of_find_compatible_node(NULL, NULL, wlan_node);
-	if (!np) {
-		WARN(1, "failed to get device node of BRCM WLAN\n");
-		return -ENODEV;
-	}
-
-	/* get wlan_reg_on */
-	wl_reg_on = of_get_named_gpio(np, "wl_reg_on", 0);
-	if (wl_reg_on >= 0) {
-		gpio_wl_reg_on = wl_reg_on;
-		BCM_DBG("%s: gpio_wl_reg_on:%d.\n", __FUNCTION__, gpio_wl_reg_on);
-	}
-
-	/* get host_wake irq */
-	wl_host_wake = of_get_named_gpio(np, "wl_host_wake", 0);
-	if (wl_host_wake >= 0) {
-		BCM_DBG("%s: wl_host_wake:%d.\n", __FUNCTION__, wl_host_wake);
-		brcm_wake_irq = gpio_to_irq(wl_host_wake);
-	}
-
-	if (gpio_request(gpio_wl_reg_on, "WL_REG_ON"))
-		pr_err("%s: Faiiled to request gpio %d for WL_REG_ON\n",
-			__func__, gpio_wl_reg_on);
-	else
-		pr_err("%s: gpio_request WL_REG_ON done\n", __func__);
-
-	if (gpio_direction_output(gpio_wl_reg_on, 1))
-		pr_err("%s: WL_REG_ON failed to pull up\n", __func__);
-	else
-		BCM_DBG("%s: WL_REG_ON is pulled up\n", __func__);
-
-	if (gpio_get_value(gpio_wl_reg_on))
-		BCM_DBG("%s: Initial WL_REG_ON: [%d]\n",
-			__func__, gpio_get_value(gpio_wl_reg_on));
-
-	return 0;
-}
-
-int dhd_wlan_power(struct wifi_platform_data *pdata, int on)
-{
-	pr_info("%s Enter: power %s\n", __func__, on ? "on" : "off");
+	dev_info(dev, "%s Enter: power %s\n", __func__, on ? "on" : "off");
 
 	if (on) {
-		if (gpio_direction_output(gpio_wl_reg_on, 1)) {
-			pr_err("%s: WL_REG_ON didn't output high\n", __func__);
-			return -EIO;
+		error = gpio_direction_output(dt_pdata->gpio_reg_on, 1);
+		if (error) {
+			dev_err(dev, "%s: WL_REG_ON didn't output high: %d\n",
+				__func__, error);
+			return error;
 		}
-		if (!gpio_get_value(gpio_wl_reg_on))
-			pr_err("[%s] gpio didn't set high.\n", __func__);
+
+		if (!gpio_get_value(dt_pdata->gpio_reg_on))
+			dev_err(dev, "[%s] gpio didn't set high.\n", __func__);
 	} else {
-		if (gpio_direction_output(gpio_wl_reg_on, 0)) {
-			pr_err("%s: WL_REG_ON didn't output low\n", __func__);
-			return -EIO;
+		error = gpio_direction_output(dt_pdata->gpio_reg_on, 0);
+		if (error) {
+			dev_err(dev, "%s: WL_REG_ON didn't output low: %d\n",
+				__func__, error);
+			return error;
 		}
 	}
+
 	return 0;
 }
-EXPORT_SYMBOL(dhd_wlan_power);
 
 static int dhd_wlan_reset(struct wifi_platform_data *pdata, int onoff)
 {
@@ -576,22 +547,13 @@ static int dhd_wifi_get_mac_addr(struct wifi_platform_data *pdata,
 
 static int dhd_wlan_get_wake_irq(struct wifi_platform_data *pdata)
 {
-	return brcm_wake_irq;
+	struct wifi_dt_platform_data *dt_pdata =
+		container_of(pdata, struct wifi_dt_platform_data, ctrl_ops);
+
+	return dt_pdata->wake_irq;
 }
 
-struct resource dhd_wlan_resources[] = {
-	[0] = {
-		.name	= "bcmdhd_wlan_irq",
-		.start	= 0, /* Dummy */
-		.end	= 0, /* Dummy */
-		.flags	= IORESOURCE_IRQ | IORESOURCE_IRQ_SHAREABLE
-			| IORESOURCE_IRQ_HIGHLEVEL, /* Dummy */
-	},
-};
-EXPORT_SYMBOL(dhd_wlan_resources);
-
-
-struct wifi_platform_data dhd_wlan_control = {
+static const struct wifi_platform_data dhd_wlan_control = {
 	.set_power	= dhd_wlan_power,
 	.set_reset	= dhd_wlan_reset,
 	.set_carddetect	= dhd_wlan_set_carddetect,
@@ -602,21 +564,74 @@ struct wifi_platform_data dhd_wlan_control = {
 	.get_wake_irq	= dhd_wlan_get_wake_irq,
 	.get_country_code = dhd_wlan_get_country_code,
 };
-EXPORT_SYMBOL(dhd_wlan_control);
+
+const struct of_device_id wifi_dt_ids[] = {
+	{ .compatible = "bcm,bcm4354" },
+	{ .compatible = "bcm,bcm4356" },
+	{ /* sentinel */ }
+};
+
+struct wifi_platform_data *wifi_plat_dev_parse_dt(struct device *dev)
+{
+	struct device_node *np = dev->of_node;
+	const struct of_device_id *of_id;
+	struct wifi_dt_platform_data *pdata;
+	int error;
+
+	of_id = of_match_device(dev->driver->of_match_table, dev);
+	if (!of_id)
+		return ERR_PTR(-ENXIO);
+
+	pdata = devm_kzalloc(dev, sizeof(*pdata), GFP_KERNEL);
+	if (!pdata)
+		return ERR_PTR(-ENOMEM);
+
+	pdata->ctrl_ops = dhd_wlan_control;
+	pdata->dev = dev;
+
+	pdata->gpio_reg_on = of_get_named_gpio(np, "wl_reg_on", 0);
+	if (gpio_is_valid(pdata->gpio_reg_on))
+		dev_dbg(dev, "%s: gpio_wl_reg_on: %d\n",
+			__func__, pdata->gpio_reg_on);
+
+	/* get host_wake irq */
+	pdata->gpio_host_wake = of_get_named_gpio(np, "wl_host_wake", 0);
+	if (gpio_is_valid(pdata->gpio_host_wake)) {
+		dev_dbg(dev, "%s: wl_host_wake: %d\n",
+			__func__, pdata->gpio_host_wake);
+		pdata->wake_irq = gpio_to_irq(pdata->gpio_host_wake);
+	}
+
+	error = gpio_request(pdata->gpio_reg_on, "WL_REG_ON");
+	if (error)
+		dev_err(dev,
+			"%s: failed to request gpio %d for WL_REG_ON: %d\n",
+			__func__, pdata->gpio_reg_on, error);
+	else
+		dev_info(dev, "%s: gpio_request WL_REG_ON done\n", __func__);
+
+	error = gpio_direction_output(pdata->gpio_reg_on, 1);
+	if (error)
+		dev_err(dev, "%s: WL_REG_ON failed to pull up: %d\n",
+			__func__, error);
+	else
+		dev_dbg(dev, "%s: WL_REG_ON is pulled up\n", __func__);
+
+	dev_dbg(dev, "%s: Initial WL_REG_ON: [%d]\n",
+		__func__, gpio_get_value(pdata->gpio_reg_on));
+
+	return &pdata->ctrl_ops;
+}
 
 int __init dhd_wlan_init(void)
 {
-	int ret;
+	int ret = 0;
 
 	printk(KERN_INFO "%s: START\n", __FUNCTION__);
 
 #ifdef CONFIG_DHD_USE_STATIC_BUF
 	ret = dhd_init_wlan_mem();
 #endif
-
-	ret = dhd_wifi_init_gpio();
-	dhd_wlan_resources[0].start = dhd_wlan_resources[0].end =
-		brcm_wake_irq;
 
 	return ret;
 }

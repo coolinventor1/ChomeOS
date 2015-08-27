@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c42ba915_12da3497",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-08-27T00:12:00Z",
+      "side": 1,
+      "message": "This is insufficient in the case of compat userspace (32-bit userspace, 64-bit kernel).",
+      "revId": "879c8ec165649333723e7e7275608e1fe5b33211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

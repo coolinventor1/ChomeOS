@@ -52,6 +52,24 @@
       "revId": "21096f10abac91f9edf7f15b5c042134d3c4ea27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_5211988e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_sysfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-08-27T22:19:35Z",
+      "side": 1,
+      "message": "Sorry, was looking at 3.10 kernel code by mistake. In 3.18 it is in fs/kernfs/file.c, kernfs_fop_write(), line 289.",
+      "parentUuid": "84253145_c22f053f",
+      "revId": "21096f10abac91f9edf7f15b5c042134d3c4ea27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

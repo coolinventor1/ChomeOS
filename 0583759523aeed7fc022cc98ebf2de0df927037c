@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4485f957_b397b251",
+        "filename": "Documentation/ABI/testing/sysfs-bus-iio",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-08-27T17:20:54Z",
+      "side": 1,
+      "message": "This hunk of this file is not part of the UPSTREAM commit a88bfe78583026eb9f21d4014ba481b22b66cee3.",
+      "range": {
+        "startLine": 1090,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 20
+      },
+      "revId": "0583759523aeed7fc022cc98ebf2de0df927037c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

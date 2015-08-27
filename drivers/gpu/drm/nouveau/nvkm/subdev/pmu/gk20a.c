@@ -266,34 +266,34 @@ gk20a_pmu_dump_firmware_info(struct nvkm_pmu *pmu, const struct firmware *fw)
 {
 	struct pmu_ucode_desc *desc = (struct pmu_ucode_desc *)fw->data;
 
-	nv_debug(pmu, "GK20A PMU firmware information\n");
-	nv_debug(pmu, "descriptor size = %u\n", desc->descriptor_size);
-	nv_debug(pmu, "image size  = %u\n", desc->image_size);
-	nv_debug(pmu, "app_version = 0x%08x\n", desc->app_version);
-	nv_debug(pmu, "date = %s\n", desc->date);
-	nv_debug(pmu, "bootloader_start_offset = 0x%08x\n",
+	nv_trace(pmu, "GK20A PMU firmware information\n");
+	nv_trace(pmu, "descriptor size = %u\n", desc->descriptor_size);
+	nv_trace(pmu, "image size  = %u\n", desc->image_size);
+	nv_trace(pmu, "app_version = 0x%08x\n", desc->app_version);
+	nv_trace(pmu, "date = %s\n", desc->date);
+	nv_trace(pmu, "bootloader_start_offset = 0x%08x\n",
 				desc->bootloader_start_offset);
-	nv_debug(pmu, "bootloader_size = 0x%08x\n", desc->bootloader_size);
-	nv_debug(pmu, "bootloader_imem_offset = 0x%08x\n",
+	nv_trace(pmu, "bootloader_size = 0x%08x\n", desc->bootloader_size);
+	nv_trace(pmu, "bootloader_imem_offset = 0x%08x\n",
 				desc->bootloader_imem_offset);
-	nv_debug(pmu, "bootloader_entry_point = 0x%08x\n",
+	nv_trace(pmu, "bootloader_entry_point = 0x%08x\n",
 				desc->bootloader_entry_point);
-	nv_debug(pmu, "app_start_offset = 0x%08x\n", desc->app_start_offset);
-	nv_debug(pmu, "app_size = 0x%08x\n", desc->app_size);
-	nv_debug(pmu, "app_imem_offset = 0x%08x\n", desc->app_imem_offset);
-	nv_debug(pmu, "app_imem_entry = 0x%08x\n", desc->app_imem_entry);
-	nv_debug(pmu, "app_dmem_offset = 0x%08x\n", desc->app_dmem_offset);
-	nv_debug(pmu, "app_resident_code_offset = 0x%08x\n",
+	nv_trace(pmu, "app_start_offset = 0x%08x\n", desc->app_start_offset);
+	nv_trace(pmu, "app_size = 0x%08x\n", desc->app_size);
+	nv_trace(pmu, "app_imem_offset = 0x%08x\n", desc->app_imem_offset);
+	nv_trace(pmu, "app_imem_entry = 0x%08x\n", desc->app_imem_entry);
+	nv_trace(pmu, "app_dmem_offset = 0x%08x\n", desc->app_dmem_offset);
+	nv_trace(pmu, "app_resident_code_offset = 0x%08x\n",
 			desc->app_resident_code_offset);
-	nv_debug(pmu, "app_resident_code_size = 0x%08x\n",
+	nv_trace(pmu, "app_resident_code_size = 0x%08x\n",
 			desc->app_resident_code_size);
-	nv_debug(pmu, "app_resident_data_offset = 0x%08x\n",
+	nv_trace(pmu, "app_resident_data_offset = 0x%08x\n",
 			desc->app_resident_data_offset);
-	nv_debug(pmu, "app_resident_data_size = 0x%08x\n",
+	nv_trace(pmu, "app_resident_data_size = 0x%08x\n",
 			desc->app_resident_data_size);
-	nv_debug(pmu, "nb_overlays = %d\n", desc->nb_overlays);
+	nv_trace(pmu, "nb_overlays = %d\n", desc->nb_overlays);
 
-	nv_debug(pmu, "compressed = %u\n", desc->compressed);
+	nv_trace(pmu, "compressed = %u\n", desc->compressed);
 }
 
 static int
@@ -437,12 +437,12 @@ void
 gk20a_pmu_enable_irq(struct gk20a_pmu_priv *priv, struct nvkm_mc *pmc, bool enable)
 {
 	if (enable) {
-		nv_debug(priv, "enable pmu irq\n");
+		nv_trace(priv, "enable pmu irq\n");
 		nv_wr32(priv, 0x0010a010, 0xff);
 		nv_mask(pmc, 0x00000640, 0x1000000, 0x1000000);
 		nv_mask(pmc, 0x00000644, 0x1000000, 0x1000000);
 	} else {
-		nv_debug(priv, "disable pmu irq\n");
+		nv_trace(priv, "disable pmu irq\n");
 		nv_mask(pmc, 0x00000640, 0x1000000, 0x00000000);
 		nv_mask(pmc, 0x00000644, 0x1000000, 0x00000000);
 		nv_wr32(priv, 0x0010a014, 0xff);
@@ -516,7 +516,7 @@ gk20a_pmu_copy_to_dmem(struct gk20a_pmu_priv *priv, u32 dst, u8 *src, u32 size,
 
 	for (i = 0; i < words; i++) {
 		nv_wr32(priv, (0x10a1c4 + (port * 8)), src_u32[i]);
-		nv_debug(priv, "0x%08x\n", src_u32[i]);
+		nv_trace(priv, "0x%08x\n", src_u32[i]);
 	}
 
 	if (bytes > 0) {
@@ -524,7 +524,7 @@ gk20a_pmu_copy_to_dmem(struct gk20a_pmu_priv *priv, u32 dst, u8 *src, u32 size,
 		for (i = 0; i < bytes; i++)
 			((u8 *)&data)[i] = src[(words << 2) + i];
 		nv_wr32(priv, (0x10a1c4 + (port * 8)), data);
-		nv_debug(priv, "0x%08x\n", data);
+		nv_trace(priv, "0x%08x\n", data);
 	}
 
 	data = nv_rd32(priv, (0x10a1c0 + (port * 8))) & addr_mask;
@@ -535,7 +535,7 @@ gk20a_pmu_copy_to_dmem(struct gk20a_pmu_priv *priv, u32 dst, u8 *src, u32 size,
 	}
 	mutex_unlock(&priv->pmu_copy_lock);
 out:
-	nv_debug(priv, "exit %s\n", __func__);
+	nv_trace(priv, "exit %s\n", __func__);
 }
 
 static void
@@ -569,18 +569,18 @@ gk20a_copy_from_dmem(struct gk20a_pmu_priv *priv, u32 src, u8 *dst, u32 size,
 
 	for (i = 0; i < words; i++) {
 		dst_u32[i] = nv_rd32(priv, (0x0010a1c4 + port * 8));
-		nv_debug(priv, "0x%08x\n", dst_u32[i]);
+		nv_trace(priv, "0x%08x\n", dst_u32[i]);
 	}
 	if (bytes > 0) {
 		data = nv_rd32(priv, (0x0010a1c4 + port * 8));
-		nv_debug(priv, "0x%08x\n", data);
+		nv_trace(priv, "0x%08x\n", data);
 
 		for (i = 0; i < bytes; i++)
 			dst[(words << 2) + i] = ((u8 *)&data)[i];
 	}
 	mutex_unlock(&priv->pmu_copy_lock);
 out:
-	nv_debug(priv, "exit %s\n", __func__);
+	nv_trace(priv, "exit %s\n", __func__);
 }
 
 void
@@ -618,7 +618,7 @@ gk20a_pmu_seq_acquire(struct gk20a_pmu_priv *priv,
 	mutex_unlock(&priv->pmu_seq_lock);
 	seq = &priv->seq[index];
 	seq->state = PMU_SEQ_STATE_PENDING;
-	nv_debug(pmu, "seq id acquired is = %d index = %d\n", seq->id, index);
+	nv_trace(pmu, "seq id acquired is = %d index = %d\n", seq->id, index);
 
 	*pseq = seq;
 	return 0;
@@ -636,7 +636,7 @@ gk20a_pmu_seq_release(struct gk20a_pmu_priv *pmu,
 	seq->out_payload = NULL;
 	seq->in_gk20a.alloc.dmem.size = 0;
 	seq->out_gk20a.alloc.dmem.size = 0;
-	nv_debug(&pmu->base, "seq released %d\n", seq->id);
+	nv_trace(&pmu->base, "seq released %d\n", seq->id);
 	clear_bit(seq->id, pmu->pmu_seq_tbl);
 }
 
@@ -654,7 +654,7 @@ gk20a_pmu_queue_init(struct gk20a_pmu_priv *priv,
 	queue->mutex_id = id;
 	mutex_init(&queue->mutex);
 
-	nv_debug(pmu, "queue %d: index %d, offset 0x%08x, size 0x%08x",
+	nv_trace(pmu, "queue %d: index %d, offset 0x%08x, size 0x%08x",
 		id, queue->index, queue->offset, queue->size);
 
 	return 0;
@@ -786,7 +786,7 @@ gk20a_pmu_mutex_acquire(struct nvkm_pmu *pmu, u32 id, u32 *token)
 		if (WARN_ON(mutex->ref_cnt == 0))
 			return -EINVAL;
 
-		nv_debug(pmu, "already acquired by owner : 0x%08x", *token);
+		nv_trace(pmu, "already acquired by owner : 0x%08x", *token);
 		mutex->ref_cnt++;
 		return 0;
 	}
@@ -814,7 +814,7 @@ gk20a_pmu_mutex_acquire(struct nvkm_pmu *pmu, u32 id, u32 *token)
 
 		if (owner == data) {
 			mutex->ref_cnt = 1;
-			nv_debug(pmu, "mutex acquired: id=%d, token=0x%x",
+			nv_trace(pmu, "mutex acquired: id=%d, token=0x%x",
 							mutex->index, *token);
 			*token = owner;
 			return 0;
@@ -824,7 +824,7 @@ gk20a_pmu_mutex_acquire(struct nvkm_pmu *pmu, u32 id, u32 *token)
 		 * in PMU. This time is sufficient/affordable for a task to
 		 * release acquired mutex.
 		 */
-		nv_debug(pmu, "fail to acquire mutex idx=0x%08x",
+		nv_trace(pmu, "fail to acquire mutex idx=0x%08x",
 							mutex->index);
 		nv_mask(pmu, 0x0010a48c, 0xff, owner & 0xff);
 		usleep_range(20, 40);
@@ -869,7 +869,7 @@ gk20a_pmu_mutex_release(struct nvkm_pmu *pmu, u32 id, u32 *token)
 
 	nv_mask(pmu, 0x0010a48c, 0xff, owner & 0xff);
 
-	nv_debug(pmu, "mutex released: id=%d, token=0x%x",
+	nv_trace(pmu, "mutex released: id=%d, token=0x%x",
 							  mutex->index, *token);
 
 	return 0;
@@ -1034,11 +1034,11 @@ gk20a_pmu_queue_rewind(struct gk20a_pmu_priv *priv,
 		err = gk20a_pmu_queue_push(priv, queue, &cmd, cmd.hdr.size);
 		if (err)
 			nv_error(pmu, "gk20a_pmu_queue_push failed\n");
-		nv_debug(pmu, "queue %d rewinded\n", queue->id);
+		nv_trace(pmu, "queue %d rewinded\n", queue->id);
 	}
 
 	queue->position = queue->offset;
-	nv_debug(pmu, "exit %s\n", __func__);
+	nv_trace(pmu, "exit %s\n", __func__);
 }
 
 /* Open for read and lock the queue */
@@ -1134,7 +1134,7 @@ gk20a_check_cmd_params(struct gk20a_pmu_priv *priv, struct pmu_cmd *cmd,
 	struct pmu_queue *queue;
 	u32 in_size, out_size;
 
-	nv_debug(pmu, "check cmd params\n");
+	nv_trace(pmu, "check cmd params\n");
 
 	if (!PMU_IS_SW_COMMAND_QUEUE(queue_id))
 		return false;
@@ -1266,7 +1266,7 @@ gk20a_pmu_validate_cmd(struct gk20a_pmu_priv *priv, struct pmu_cmd *cmd,
 
 	params_valid = gk20a_check_cmd_params(priv, cmd, msg,
 							payload, queue_id);
-	nv_debug(pmu, "pmu validate cmd\n");
+	nv_trace(pmu, "pmu validate cmd\n");
 
 	if (!params_valid)
 		nv_error(pmu, "invalid pmu cmd :\n"
@@ -1292,7 +1292,7 @@ gk20a_pmu_write_cmd(struct gk20a_pmu_priv *priv, struct pmu_cmd *cmd,
 		msecs_to_jiffies(timeout);
 	int err;
 
-	nv_debug(pmu, "pmu write cmd\n");
+	nv_trace(pmu, "pmu write cmd\n");
 
 	queue = &priv->queue[queue_id];
 
@@ -1319,7 +1319,7 @@ gk20a_pmu_write_cmd(struct gk20a_pmu_priv *priv, struct pmu_cmd *cmd,
 	if (err)
 		nv_error(pmu, "fail to close the queue %d", queue_id);
 
-	nv_debug(pmu, "cmd writing done");
+	nv_trace(pmu, "cmd writing done");
 
 	return 0;
 
@@ -1530,7 +1530,7 @@ gk20a_pmu_response_handle(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 	struct pmu_sequence *seq;
 	int ret = 0;
 
-	nv_debug(pmu, "handling pmu response\n");
+	nv_trace(pmu, "handling pmu response\n");
 	seq = &priv->seq[msg->hdr.seq_id];
 	if (seq->state != PMU_SEQ_STATE_USED &&
 	    seq->state != PMU_SEQ_STATE_CANCELLED) {
@@ -1578,7 +1578,7 @@ gk20a_pmu_response_handle(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 	gk20a_pmu_seq_release(priv, seq);
 
 	/* TBD: notify client waiting for available dmem */
-	nv_debug(pmu, "pmu response processed\n");
+	nv_trace(pmu, "pmu response processed\n");
 
 	return 0;
 }
@@ -1647,7 +1647,7 @@ gk20a_pmu_handle_pg_buf_config_msg(struct nvkm_pmu *pmu,
 	struct gk20a_pmu_priv *priv = param;
 	struct pmu_pg_msg_eng_buf_stat *buf_stat = &msg->msg.pg.eng_buf_stat;
 
-	nv_debug(pmu, "PMU_PG_CMD_ID_ENG_BUF_LOADED cmd ACK\n");
+	nv_trace(pmu, "PMU_PG_CMD_ID_ENG_BUF_LOADED cmd ACK\n");
 	if (status != 0) {
 		nv_error(pmu, "PGENG cmd aborted\n");
 		return;
@@ -1684,7 +1684,7 @@ gk20a_init_pmu_bind_fecs(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.eng_buf_load.dma_idx = GK20A_PMU_DMAIDX_VIRT;
 
 	priv->buf_loaded = false;
-	nv_debug(pmu, "cmd post Load buffer -> PMU_PGENG_GR_BUFFER_IDX_FECS\n");
+	nv_trace(pmu, "cmd post Load buffer -> PMU_PGENG_GR_BUFFER_IDX_FECS\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_LPQ,
 			gk20a_pmu_handle_pg_buf_config_msg, priv, &desc, ~0);
 	priv->pmu_state = PMU_STATE_LOADING_PG_BUF;
@@ -1714,7 +1714,7 @@ gk20a_pmu_setup_hw_load_zbc(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.eng_buf_load.dma_idx = GK20A_PMU_DMAIDX_VIRT;
 
 	priv->buf_loaded = false;
-	nv_debug(pmu, "cmd post Load buffer -> PMU_PGENG_GR_BUFFER_IDX_ZBC\n");
+	nv_trace(pmu, "cmd post Load buffer -> PMU_PGENG_GR_BUFFER_IDX_ZBC\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_LPQ,
 			gk20a_pmu_handle_pg_buf_config_msg, priv, &desc, ~0);
 	priv->pmu_state = PMU_STATE_LOADING_ZBC;
@@ -1749,7 +1749,7 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.elpg_cmd.engine_id = ENGINE_GR_GK20A;
 	cmd.cmd.pg.elpg_cmd.cmd = PMU_PG_ELPG_CMD_INIT;
 
-	nv_debug(pmu, "cmd post PMU_PG_ELPG_CMD_INIT\n");
+	nv_trace(pmu, "cmd post PMU_PG_ELPG_CMD_INIT\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
 			gk20a_pmu_handle_pg_elpg_msg, priv, &seq, ~0);
 	/* alloc dmem for powergating state log */
@@ -1762,7 +1762,7 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.stat.sub_cmd_id = PMU_PG_STAT_CMD_ALLOC_DMEM;
 	cmd.cmd.pg.stat.data = 0;
 
-	nv_debug(pmu, "cmd post PMU_PG_STAT_CMD_ALLOC_DMEM\n");
+	nv_trace(pmu, "cmd post PMU_PG_STAT_CMD_ALLOC_DMEM\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_LPQ,
 			gk20a_pmu_handle_pg_stat_msg, priv, &seq, ~0);
 
@@ -1779,7 +1779,7 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.elpg_cmd.engine_id = ENGINE_GR_GK20A;
 	cmd.cmd.pg.elpg_cmd.cmd = PMU_PG_ELPG_CMD_DISALLOW;
 
-	nv_debug(pmu, "cmd post PMU_PG_ELPG_CMD_DISALLOW\n");
+	nv_trace(pmu, "cmd post PMU_PG_ELPG_CMD_DISALLOW\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
 			gk20a_pmu_handle_pg_elpg_msg, priv, &seq, ~0);
 
@@ -1863,7 +1863,7 @@ gk20a_pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv)
 	payload.in.offset = offsetof(struct pmu_perfmon_cmd_start_gk20a,
 		counter_alloc);
 
-	nv_debug(pmu, "cmd post PMU_PERFMON_CMD_ID_START\n");
+	nv_trace(pmu, "cmd post PMU_PERFMON_CMD_ID_START\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, &payload, PMU_COMMAND_QUEUE_LPQ,
 			NULL, NULL, &seq, ~0);
 
@@ -2055,12 +2055,12 @@ gk20a_pmu_init_perfmon(struct gk20a_pmu_priv *priv)
 	payload.in.offset = offsetof(struct pmu_perfmon_cmd_start_gk20a,
 		counter_alloc);
 
-	nv_debug(pmu,
+	nv_trace(pmu,
 		"payload in=%p, in_size=%d, in_offset=%d,\n"
 		"payload out=%p, out_size=%d, out_offset=%d",
 		&payload.in, payload.in.size, payload.in.offset,
 		&payload.out, payload.out.size, payload.out.offset);
-	nv_debug(pmu, "cmd post PMU_PERFMON_CMD_ID_INIT\n");
+	nv_trace(pmu, "cmd post PMU_PERFMON_CMD_ID_INIT\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, &payload, PMU_COMMAND_QUEUE_LPQ,
 			NULL, NULL, &seq, ~0);
 
@@ -2258,7 +2258,7 @@ gk20a_pmu_bootstrap(struct gk20a_pmu_priv *priv)
 	addr_args = (nv_rd32(priv, 0x0010a108) >> 9) & 0x1ff;
 	addr_args = addr_args << GK20A_PMU_DMEM_BLKSIZE2;
 	addr_args -= sizeof(struct pmu_cmdline_args_gk20a);
-	nv_debug(priv, "initiating copy to dmem\n");
+	nv_trace(priv, "initiating copy to dmem\n");
 	gk20a_pmu_copy_to_dmem(priv, addr_args,
 			(u8 *)&cmdline_args,
 			sizeof(struct pmu_cmdline_args_gk20a), 0);
@@ -2277,25 +2277,25 @@ gk20a_pmu_bootstrap(struct gk20a_pmu_priv *priv)
 			desc->bootloader_start_offset) >> 8);
 
 	nv_wr32(priv, 0x0010a1c4, GK20A_PMU_DMAIDX_UCODE);
-	nv_debug(priv, "0x%08x\n", GK20A_PMU_DMAIDX_UCODE);
+	nv_trace(priv, "0x%08x\n", GK20A_PMU_DMAIDX_UCODE);
 	nv_wr32(priv, 0x0010a1c4, (addr_code));
-	nv_debug(priv, "0x%08x\n", (addr_code));
+	nv_trace(priv, "0x%08x\n", (addr_code));
 	nv_wr32(priv, 0x0010a1c4, desc->app_size);
-	nv_debug(priv, "0x%08x\n", desc->app_size);
+	nv_trace(priv, "0x%08x\n", desc->app_size);
 	nv_wr32(priv, 0x0010a1c4, desc->app_resident_code_size);
-	nv_debug(priv, "0x%08x\n", desc->app_resident_code_size);
+	nv_trace(priv, "0x%08x\n", desc->app_resident_code_size);
 	nv_wr32(priv, 0x0010a1c4, desc->app_imem_entry);
-	nv_debug(priv, "0x%08x\n", desc->app_imem_entry);
+	nv_trace(priv, "0x%08x\n", desc->app_imem_entry);
 	nv_wr32(priv, 0x0010a1c4,  (addr_data));
-	nv_debug(priv, "0x%08x\n", (addr_data));
+	nv_trace(priv, "0x%08x\n", (addr_data));
 	nv_wr32(priv, 0x0010a1c4, desc->app_resident_data_size);
-	nv_debug(priv, "0x%08x\n", desc->app_resident_data_size);
+	nv_trace(priv, "0x%08x\n", desc->app_resident_data_size);
 	nv_wr32(priv, 0x0010a1c4, (addr_code));
-	nv_debug(priv, "0x%08x\n", (addr_code));
+	nv_trace(priv, "0x%08x\n", (addr_code));
 	nv_wr32(priv, 0x0010a1c4, 0x1);
-	nv_debug(priv, "0x%08x\n", 1);
+	nv_trace(priv, "0x%08x\n", 1);
 	nv_wr32(priv, 0x0010a1c4, addr_args);
-	nv_debug(priv, "0x%08x\n", addr_args);
+	nv_trace(priv, "0x%08x\n", addr_args);
 
 	nv_wr32(priv, 0x0010a110,
 		(addr_load) - (desc->bootloader_imem_offset >> 8));
@@ -2362,7 +2362,7 @@ gk20a_pmu_intr(struct nvkm_subdev *subdev)
 
 	intr = nv_rd32(priv, 0x0010a008) & mask;
 
-	nv_debug(priv, "received falcon interrupt: 0x%08x\n", intr);
+	nv_trace(priv, "received falcon interrupt: 0x%08x\n", intr);
 	gk20a_pmu_enable_irq(priv, pmc, false);
 
 	if (!intr || priv->pmu_state == PMU_STATE_OFF) {
@@ -2380,13 +2380,13 @@ gk20a_pmu_intr(struct nvkm_subdev *subdev)
 	}
 
 	if (intr & 0x40) {
-		nv_debug(priv, "scheduling work\n");
+		nv_trace(priv, "scheduling work\n");
 		schedule_work(&priv->base.recv.work);
 		gk20a_pmu_enable_irq(priv, pmc, true);
 	}
 
 	nv_wr32(priv, 0x0010a004, intr);
-	nv_debug(priv, "irq handled\n");
+	nv_trace(priv, "irq handled\n");
 }
 
 static void

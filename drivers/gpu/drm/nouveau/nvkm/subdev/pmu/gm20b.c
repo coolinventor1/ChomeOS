@@ -482,7 +482,7 @@ gm20b_flcn_populate_bl_dmem_desc(struct nvkm_pmu *ppmu,
 
 	addr_base = lsfm->lsb_header.ucode_off;
 	addr_base += ioread32_native(mc + MC_SECURITY_CARVEOUT2_BOM_0);
-	nv_debug(ppmu, "gen loader cfg %x u32 addrbase %x ID\n", (u32)addr_base,
+	nv_trace(ppmu, "gen loader cfg %x u32 addrbase %x ID\n", (u32)addr_base,
 		lsfm->wpr_header.falcon_id);
 	addr_code = lower_32_bits((addr_base +
 				desc->app_start_offset +
@@ -491,7 +491,7 @@ gm20b_flcn_populate_bl_dmem_desc(struct nvkm_pmu *ppmu,
 				desc->app_start_offset +
 				desc->app_resident_data_offset) >> 8);
 
-	nv_debug(ppmu, "gen cfg %x u32 addrcode %x & data %x load offst %xID\n",
+	nv_trace(ppmu, "gen cfg %x u32 addrcode %x & data %x load offst %xID\n",
 		(u32)addr_code, (u32)addr_data, desc->bootloader_start_offset,
 		lsfm->wpr_header.falcon_id);
 
@@ -529,10 +529,10 @@ acr_ucode_patch_sig(struct nvkm_pmu *pmu,
 
 	if (!pmu_is_debug_mode_en(pmu)) {
 		p_sig = p_prod_sig;
-		nv_debug(pmu, "PRODUCTION MODE\n");
+		nv_trace(pmu, "PRODUCTION MODE\n");
 	} else {
 		p_sig = p_dbg_sig;
-		nv_debug(pmu, "DEBUG MODE\n");
+		nv_trace(pmu, "DEBUG MODE\n");
 	}
 
 	/*Patching logic:*/
@@ -640,24 +640,24 @@ gm20b_pmu_populate_loader_cfg(struct nvkm_pmu *ppmu,
 	desc = p_img->desc;
 	addr_base = lsfm->lsb_header.ucode_off;
 	addr_base += ioread32_native(mc + MC_SECURITY_CARVEOUT2_BOM_0);
-	nv_debug(ppmu, "pmu loader cfg u32 addrbase %x\n", (u32)addr_base);
+	nv_trace(ppmu, "pmu loader cfg u32 addrbase %x\n", (u32)addr_base);
 	addr_code = lower_32_bits((addr_base +
 				desc->app_start_offset +
 				desc->app_resident_code_offset) >> 8);
-	nv_debug(ppmu, "app start %d app res code off %d\n",
+	nv_trace(ppmu, "app start %d app res code off %d\n",
 		desc->app_start_offset, desc->app_resident_code_offset);
 	addr_data = lower_32_bits((addr_base +
 				desc->app_start_offset +
 				desc->app_resident_data_offset) >> 8);
-	nv_debug(ppmu, "app res data offset%d\n",
+	nv_trace(ppmu, "app res data offset%d\n",
 		desc->app_resident_data_offset);
-	nv_debug(ppmu, "bl start off %d\n", desc->bootloader_start_offset);
+	nv_trace(ppmu, "bl start off %d\n", desc->bootloader_start_offset);
 
 	addr_args = ((nv_rd32(ppmu, 0x0010a108) >> 9) & 0x1ff)
 						<< GK20A_PMU_DMEM_BLKSIZE2;
 	addr_args -= sizeof(cmdline_args);
 
-	nv_debug(ppmu, "addr_args %x\n", addr_args);
+	nv_trace(ppmu, "addr_args %x\n", addr_args);
 
 	ldr_cfg->dma_idx = GK20A_PMU_DMAIDX_UCODE;
 	ldr_cfg->code_dma_base = addr_code;
@@ -742,7 +742,7 @@ gm20b_pmu_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 	p_img->desc = pmu->desc;
 	p_img->data = pmu->ucode_image;
 	p_img->data_size = pmu->desc->image_size;
-	nv_debug(ppmu, "pmu ucode img loc %p & size %d\n", p_img->data,
+	nv_trace(ppmu, "pmu ucode img loc %p & size %d\n", p_img->data,
 							      p_img->data_size);
 	p_img->fw_ver = NULL;
 	p_img->header = NULL;
@@ -845,7 +845,6 @@ gm20b_lsfm_add_ucode_img(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 	pnode = kzalloc(sizeof(struct lsfm_managed_ucode_img), GFP_KERNEL);
 	if (pnode == NULL)
 		return -ENOMEM;
-	nv_debug(ppmu, "created pnode\n");
 	/*Keep a copy of the ucode image info locally*/
 	memcpy(&pnode->ucode_img, ucode_image, sizeof(struct flcn_ucode_img));
 
@@ -856,7 +855,6 @@ gm20b_lsfm_add_ucode_img(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 
 	/*Fill in static LSB header info elsewhere*/
 	gm20b_lsfm_fill_static_lsb_hdr(ppmu, falcon_id, pnode);
-	nv_debug(ppmu, "filled lsb header\n");
 	pnode->next = plsfm->ucode_img_list;
 	plsfm->ucode_img_list = pnode;
 
@@ -907,14 +905,12 @@ gm20b_fecs_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 		goto rel_fecs_sig;
 	}
 
-	nv_debug(ppmu, "fecs related fws loaded\n");
 	memcpy(lsf_desc, (void *)fecs_sig->data, sizeof(struct lsf_ucode_desc));
 	lsf_desc->falcon_id = LSF_FALCON_ID_FECS;
 	fecs_boot_desc = (void *)fecs_blfw->data;
 	fecs_boot_image = (void *)(fecs_blfw->data +
 				sizeof(struct gm20b_ctxsw_bootloader_desc));
 	ucode_size = 0;
-	nv_debug(ppmu, "fecs related size calculation\n");
 	gm20b_init_ctxsw_ucode_segments(&ucode_info->fecs, &ucode_size,
 				fecs_boot_desc, fecs_cfw->size, fecs_dfw->size);
 
@@ -933,7 +929,6 @@ gm20b_fecs_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 	gm20b_copy_ctxsw_ucode_segments(buf, &ucode_info->fecs,
 		fecs_boot_image, (u32 *)fecs_cfw->data, (u32 *)fecs_dfw->data);
 
-	nv_debug(ppmu, "fecs related p_img allocated\n");
 	p_img->desc->bootloader_start_offset =
 		pmu->ucode_info.fecs.boot.offset;
 	p_img->desc->bootloader_size =
@@ -963,12 +958,10 @@ gm20b_fecs_ucode_details(struct nvkm_pmu *ppmu, struct flcn_ucode_img *p_img)
 		pmu->ucode_info.fecs.data.size;
 	p_img->data = (u32 *)buf;
 	p_img->data_size = p_img->desc->image_size;
-	nv_debug(ppmu, "fecs ucode image location %p and size %d\n",
-						 p_img->data, p_img->data_size);
+
 	p_img->fw_ver = NULL;
 	p_img->header = NULL;
 	p_img->lsf_desc = (struct lsf_ucode_desc *)lsf_desc;
-	nv_debug(ppmu, "fecs fw loaded\n");
 	gk20a_release_firmware(ppmu, fecs_sig);
 	gk20a_release_firmware(ppmu, fecs_blfw);
 	gk20a_release_firmware(ppmu, fecs_cfw);
@@ -1076,13 +1069,13 @@ gm20b_lsfm_init_wpr_contents(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 		pnode = plsfm->ucode_img_list;
 		i = 0;
 
-		nv_debug(ppmu, "iterate all managed falcons\n");
+		nv_trace(ppmu, "iterate all managed falcons\n");
 		while (pnode) {
-			nv_debug(ppmu, "falconid :%d\n",
+			nv_trace(ppmu, "falconid :%d\n",
 				pnode->wpr_header.falcon_id);
-			nv_debug(ppmu, "lsb_offset :%x\n",
+			nv_trace(ppmu, "lsb_offset :%x\n",
 				pnode->wpr_header.lsb_offset);
-			nv_debug(ppmu, "bootstrap_owner : %d\n",
+			nv_trace(ppmu, "bootstrap_owner : %d\n",
 				pnode->wpr_header.bootstrap_owner);
 			gpu_obj_memwr(ucodebufobj,
 				0 + (i * sizeof(struct lsf_wpr_header)),
@@ -1092,24 +1085,24 @@ gm20b_lsfm_init_wpr_contents(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 			gpu_obj_memrd(ucodebufobj,
 				0 + i * sizeof(struct lsf_wpr_header),
 				&wpr_hdr, sizeof(struct lsf_wpr_header));
-			nv_debug(ppmu, "wpr header as in memory and pnode\n");
-			nv_debug(ppmu, "falconid :%d %d\n",
+			nv_trace(ppmu, "wpr header as in memory and pnode\n");
+			nv_trace(ppmu, "falconid :%d %d\n",
 					pnode->wpr_header.falcon_id,
 					wpr_hdr.falcon_id);
-			nv_debug(ppmu, "lsb_offset :%x %x\n",
+			nv_trace(ppmu, "lsb_offset :%x %x\n",
 					pnode->wpr_header.lsb_offset,
 					wpr_hdr.lsb_offset);
-			nv_debug(ppmu, "bootstrap_owner :%d %d\n",
+			nv_trace(ppmu, "bootstrap_owner :%d %d\n",
 					pnode->wpr_header.bootstrap_owner,
 					wpr_hdr.bootstrap_owner);
-			nv_debug(ppmu, "lazy_bootstrap :%d %d\n",
+			nv_trace(ppmu, "lazy_bootstrap :%d %d\n",
 					pnode->wpr_header.lazy_bootstrap,
 					wpr_hdr.lazy_bootstrap);
-			nv_debug(ppmu, "status :%d %d\n",
+			nv_trace(ppmu, "status :%d %d\n",
 				pnode->wpr_header.status, wpr_hdr.status);
 
 			offset = pnode->wpr_header.lsb_offset;
-			nv_debug(ppmu, "writing lsb header @ offset = %d\n",
+			nv_trace(ppmu, "writing lsb header @ offset = %d\n",
 									offset);
 			/*Copying of LSB header*/
 			gpu_obj_memwr(ucodebufobj, offset,
@@ -1118,45 +1111,45 @@ gm20b_lsfm_init_wpr_contents(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm,
 			gpu_obj_memrd(ucodebufobj, offset,
 					&lsb_hdr,
 					sizeof(struct lsf_lsb_header));
-			nv_debug(ppmu, "lsb header as in memory and pnode\n");
-			nv_debug(ppmu, "ucode_off :%x %x\n",
+			nv_trace(ppmu, "lsb header as in memory and pnode\n");
+			nv_trace(ppmu, "ucode_off :%x %x\n",
 					pnode->lsb_header.ucode_off,
 					lsb_hdr.ucode_off);
-			nv_debug(ppmu, "ucode_size :%x %x\n",
+			nv_trace(ppmu, "ucode_size :%x %x\n",
 					pnode->lsb_header.ucode_size,
 					lsb_hdr.ucode_size);
-			nv_debug(ppmu, "data_size :%x %x\n",
+			nv_trace(ppmu, "data_size :%x %x\n",
 					pnode->lsb_header.data_size,
 					lsb_hdr.data_size);
-			nv_debug(ppmu, "bl_code_size :%x %x\n",
+			nv_trace(ppmu, "bl_code_size :%x %x\n",
 					pnode->lsb_header.bl_code_size,
 					lsb_hdr.bl_code_size);
-			nv_debug(ppmu, "bl_imem_off :%x %x\n",
+			nv_trace(ppmu, "bl_imem_off :%x %x\n",
 					pnode->lsb_header.bl_imem_off,
 					lsb_hdr.bl_imem_off);
-			nv_debug(ppmu, "bl_data_off :%x %x\n",
+			nv_trace(ppmu, "bl_data_off :%x %x\n",
 					pnode->lsb_header.bl_data_off,
 					lsb_hdr.bl_data_off);
-			nv_debug(ppmu, "bl_data_size :%x %x\n",
+			nv_trace(ppmu, "bl_data_size :%x %x\n",
 					pnode->lsb_header.bl_data_size,
 					lsb_hdr.bl_data_size);
-			nv_debug(ppmu, "flags :%x %x\n",
+			nv_trace(ppmu, "flags :%x %x\n",
 					pnode->lsb_header.flags, lsb_hdr.flags);
 
 			if (!pnode->ucode_img.header) {
 				offset = pnode->lsb_header.bl_data_off;
 				/*Copying of generic bootloader*/
 				gm20b_lsfm_fill_flcn_bl_gen_desc(ppmu, pnode);
-				nv_debug(ppmu,
+				nv_trace(ppmu,
 				   "writing bl header @ offset = %d\n", offset);
 				gpu_obj_memwr(ucodebufobj, offset,
 					&pnode->bl_gen_desc,
 					pnode->bl_gen_desc_size);
 			}
 			offset = (pnode->lsb_header.ucode_off);
-			nv_debug(ppmu, "writing ucode @ offset = %d\n", offset);
+			nv_trace(ppmu, "writing ucode @ offset = %d\n", offset);
 			/*Copying of ucode*/
-			nv_debug(ppmu, "ucode start from loc %p & size = %d\n",
+			nv_trace(ppmu, "ucode start from loc %p & size = %d\n",
 			     pnode->ucode_img.data, pnode->ucode_img.data_size);
 			gpu_obj_memwr(ucodebufobj, offset,
 						pnode->ucode_img.data,
@@ -1208,14 +1201,14 @@ gm20b_lsfm_discover_ucode_images(struct nvkm_pmu *ppmu,
 
 				plsfm->managed_flcn_cnt++;
 			} else {
-				nv_debug(ppmu, "id not managed %d\n",
+				nv_trace(ppmu, "id not managed %d\n",
 					ucode_img.lsf_desc->falcon_id);
 			}
 		}
 
 		/*Free any ucode image resources if not managing this falcon*/
 		if (!(pmu->pmu_mode & PMU_LSFM_MANAGED)) {
-			nv_debug(ppmu, "pmu is not LSFM managed\n");
+			nv_trace(ppmu, "pmu is not LSFM managed\n");
 			gm20b_lsfm_free_ucode_img_res(&ucode_img);
 		}
 	}
@@ -1232,7 +1225,7 @@ gm20b_lsfm_discover_ucode_images(struct nvkm_pmu *ppmu,
 				is aware of the secure mode expectations
 				(ACR status)*/
 
-				nv_debug(ppmu, "iterated fecs ucode details\n");
+				nv_trace(ppmu, "iterated fecs ucode details\n");
 				/* falon_id is formed by grabbing the static
 				base falonId from the image and adding the
 				engine-designated falcon instance. */
@@ -1247,7 +1240,7 @@ gm20b_lsfm_discover_ucode_images(struct nvkm_pmu *ppmu,
 						== 0)
 						plsfm->managed_flcn_cnt++;
 				} else {
-					nv_debug(ppmu, "not managed %d\n",
+					nv_trace(ppmu, "not managed %d\n",
 						ucode_img.lsf_desc->falcon_id);
 					gm20b_lsfm_free_nonpmu_ucode_img_res(
 						&ucode_img);
@@ -1255,7 +1248,7 @@ gm20b_lsfm_discover_ucode_images(struct nvkm_pmu *ppmu,
 			}
 		} else {
 			/* Consumed all available falcon objects */
-			nv_debug(ppmu, "Done checking for ucodes %d\n", i);
+			nv_trace(ppmu, "Done checking for ucodes %d\n", i);
 			break;
 		}
 	}
@@ -1284,7 +1277,7 @@ gm20b_lsf_gen_wpr_requirements(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm)
 		/* Align, save off, and include an LSB header size */
 		wpr_offset = ALIGN(wpr_offset,
 			LSF_LSB_HEADER_ALIGNMENT);
-		nv_debug(ppmu, "LSB header offset %d\n", wpr_offset);
+		nv_trace(ppmu, "LSB header offset %d\n", wpr_offset);
 		pnode->wpr_header.lsb_offset = wpr_offset;
 		wpr_offset += sizeof(struct lsf_lsb_header);
 
@@ -1292,7 +1285,7 @@ gm20b_lsf_gen_wpr_requirements(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm)
 		ucode image size */
 		wpr_offset = ALIGN(wpr_offset, LSF_UCODE_DATA_ALIGNMENT);
 		pnode->lsb_header.ucode_off = wpr_offset;
-		nv_debug(ppmu, "UCODE offset %d and size %d\n",
+		nv_trace(ppmu, "UCODE offset %d and size %d\n",
 					wpr_offset, pnode->ucode_img.data_size);
 		wpr_offset += pnode->ucode_img.data_size;
 
@@ -1317,7 +1310,7 @@ gm20b_lsf_gen_wpr_requirements(struct nvkm_pmu *ppmu, struct ls_flcn_mgr *plsfm)
 			wpr_offset = ALIGN(wpr_offset,
 				LSF_BL_DATA_ALIGNMENT);
 			pnode->lsb_header.bl_data_off = wpr_offset;
-			nv_debug(ppmu, "BL desc offset %d\n", wpr_offset);
+			nv_trace(ppmu, "BL desc offset %d\n", wpr_offset);
 			wpr_offset += pnode->lsb_header.bl_data_size;
 		} else {
 			/* bl_data_off is already assigned in static
@@ -1376,14 +1369,14 @@ gm20b_prepare_ucode_blob(struct nvkm_pmu *ppmu)
 			return ret;
 		}
 
-		nv_debug(ppmu, "managed LS falcon %d, WPR size %d bytes.\n",
+		nv_trace(ppmu, "managed LS falcon %d, WPR size %d bytes.\n",
 				     plsfm->managed_flcn_cnt, plsfm->wpr_size);
 		gm20b_lsfm_init_wpr_contents(ppmu, plsfm, acr->ucode_blob.obj);
-		nv_debug(ppmu, "base reg carveout 2:%x\n",
+		nv_trace(ppmu, "base reg carveout 2:%x\n",
 		ioread32_native(mc + MC_SECURITY_CARVEOUT2_BOM_0));
-		nv_debug(ppmu, "base reg carveout 3:%x\n",
+		nv_trace(ppmu, "base reg carveout 3:%x\n",
 		ioread32_native(mc + MC_SECURITY_CARVEOUT3_BOM_0));
-		nv_debug(ppmu, "wpr init success\n");
+		nv_trace(ppmu, "wpr init success\n");
 
 		ret = nvkm_gpuobj_map_vm(nv_gpuobj(acr->ucode_blob.obj),
 					priv->pmuvm.vm,
@@ -1393,7 +1386,7 @@ gm20b_prepare_ucode_blob(struct nvkm_pmu *ppmu)
 			nv_error(ppmu, "mapping of ucode blob failed\n");
 			return ret;
 		}
-		nv_debug(ppmu, "acr->ucode_blob.vma.offset is: 0x%llx\n",
+		nv_trace(ppmu, "acr->ucode_blob.vma.offset is: 0x%llx\n",
 			acr->ucode_blob.vma.offset);
 		acr->ucode_blob_start = acr->ucode_blob.obj->addr;
 		acr->ucode_blob_size = plsfm->wpr_size;
@@ -1442,7 +1435,7 @@ int pmu_wait_for_halt(struct nvkm_pmu *pmu, unsigned int timeout)
 
 	udelay(10);
 	data = nv_rd32(pmu, 0x0010a100);
-	nv_debug(pmu, "cpuctl %x, timeout %d\n", data, timeout);
+	nv_trace(pmu, "cpuctl %x, timeout %d\n", data, timeout);
 	while (timeout != 0) {
 		data = nv_rd32(pmu, 0x0010a100);
 		if (data & (0x1 << 4))
@@ -1504,7 +1497,7 @@ static int bl_bootstrap(struct nvkm_pmu *ppmu,
 	}
 
 	nv_wr32(ppmu, 0x0010a188, (0 & 0xffff) << 0);
-	nv_debug(ppmu, "Before starting falcon with BL\n");
+	nv_trace(ppmu, "Before starting falcon with BL\n");
 	nv_wr32(ppmu, 0x0010a104, (virt_addr & 0xffffffff));
 	nv_wr32(ppmu, 0x0010a100, 0x2);
 
@@ -1666,7 +1659,7 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 		bl_sz = ALIGN(pmu_bl_gm10x_desc->bl_img_hdr.bl_code_size,
 				256);
 		acr->hsbl_ucode.size = bl_sz;
-		nv_debug(pmu, "Executing Generic Bootloader\n");
+		nv_trace(pmu, "Executing Generic Bootloader\n");
 
 		err = nvkm_gpuobj_new(nv_object(pmu), NULL, bl_sz, 0x1000, 0,
 				&acr->hsbl_ucode.obj);
@@ -1682,12 +1675,12 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 			nv_error(pmu, "acr bl ucode mapping to vm failed\n");
 			goto err_free_gpuobj;
 		}
-		nv_debug(pmu, "acr->hsbl_ucode.vma.offset is: 0x%llx\n",
+		nv_trace(pmu, "acr->hsbl_ucode.vma.offset is: 0x%llx\n",
 			acr->hsbl_ucode.vma.offset);
 
 		for (i = 0; i < (bl_sz) >> 2; i++)
 			nv_wo32(acr->hsbl_ucode.obj, i*4, pmu_bl_gm10x[i]);
-		nv_debug(pmu, "Copied HSBL ucode to iova\n");
+		nv_trace(pmu, "Copied HSBL ucode to iova\n");
 	}
 	/*
 	 * Disable interrupts to avoid kernel hitting breakpoint due
@@ -1697,10 +1690,10 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	if (clear_halt_interrupt_status(pmu, GK20A_IDLE_CHECK_DEFAULT))
 		goto err_unmap_bl;
 
-	nv_debug(pmu, "err reg :%x\n", ioread32_native(mc +
+	nv_trace(pmu, "err reg :%x\n", ioread32_native(mc +
 			MC_ERR_GENERALIZED_CARVEOUT_STATUS_0));
-	nv_debug(pmu, "phys sec reg %x\n", nv_rd32(pmu, 0x00100ce4));
-	nv_debug(pmu, "before ACR exec sctl %x\n", nv_rd32(pmu, 0x0010a240));
+	nv_trace(pmu, "phys sec reg %x\n", nv_rd32(pmu, 0x00100ce4));
+	nv_trace(pmu, "before ACR exec sctl %x\n", nv_rd32(pmu, 0x0010a240));
 
 	err = gm20b_init_pmu_setup_hw1(pmu, desc, acr->hsbl_ucode.size);
 	if (err) {
@@ -1720,15 +1713,15 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 			goto err_unmap_bl;
 	}
 
-	nv_debug(pmu, "after waiting for halt, err %x\n", err);
-	nv_debug(pmu, "MC_ERR_GENERALIZED_CARVEOUT_STATUS_0: 0x%X\n",
+	nv_trace(pmu, "after waiting for halt, err %x\n", err);
+	nv_trace(pmu, "MC_ERR_GENERALIZED_CARVEOUT_STATUS_0: 0x%X\n",
 		ioread32_native(mc + MC_ERR_GENERALIZED_CARVEOUT_STATUS_0));
-	nv_debug(pmu, "MC_ERR_GENERALIZED_CARVEOUT_ADR_0: 0x%X\n",
+	nv_trace(pmu, "MC_ERR_GENERALIZED_CARVEOUT_ADR_0: 0x%X\n",
 		ioread32_native(mc + 0xc04));
 
-	nv_debug(pmu, "phys sec reg %x\n", nv_rd32(pmu,
+	nv_trace(pmu, "phys sec reg %x\n", nv_rd32(pmu,
 		0x00100ce4));
-	nv_debug(pmu, "sctl reg %x\n", nv_rd32(pmu, 0x0010a240));
+	nv_trace(pmu, "sctl reg %x\n", nv_rd32(pmu, 0x0010a240));
 
 	priv->pmu_state = PMU_STATE_STARTING;
 	start_gm20b_pmu(pmu);
@@ -1810,7 +1803,7 @@ int gm20b_bootstrap_hs_flcn(struct nvkm_pmu *ppmu)
 			nv_error(ppmu, "alloc for acr ucode failed\n");
 			goto err_release_acr_fw;
 		}
-		nv_debug(ppmu, "acr_ucode.vma.offset is: 0x%llX\n",
+		nv_trace(ppmu, "acr_ucode.vma.offset is: 0x%llX\n",
 			acr->acr_ucode.vma.offset);
 
 		acr_dmem = (u64 *)
@@ -1871,7 +1864,7 @@ pmu_handle_acr_init_wpr_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
 	struct gk20a_pmu_priv *priv = param;
 
 	if (msg->msg.acr.acrmsg.error_code == PMU_ACR_SUCCESS) {
-		nv_debug(pmu, "reply PMU_ACR_CMD_ID_INIT_WPR_REGION done\n");
+		nv_trace(pmu, "reply PMU_ACR_CMD_ID_INIT_WPR_REGION done\n");
 		priv->lspmu_wpr_init_done = true;
 		complete(&priv->lspmu_completion);
 	}
@@ -1894,7 +1887,7 @@ gm20b_pmu_init_acr(struct nvkm_pmu *pmu)
 	cmd.cmd.acr.init_wpr.region_id = 0x01;
 	cmd.cmd.acr.init_wpr.wpr_offset = 0x00;
 
-	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_INIT_WPR_REGION");
+	nv_trace(pmu, "cmd post PMU_ACR_CMD_ID_INIT_WPR_REGION");
 
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
 			pmu_handle_acr_init_wpr_msg, priv, &seq, ~0);
@@ -1909,12 +1902,12 @@ pmu_handle_fecs_boot_acr_msg(struct nvkm_pmu *pmu,
 	struct gk20a_pmu_priv *priv = param;
 
 	if (msg->msg.acr.acrmsg.falcon_id == LSF_FALCON_ID_FECS) {
-		nv_debug(pmu, "reply PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
+		nv_trace(pmu, "reply PMU_ACR_CMD_ID_BOOTSTRAP_FALCON\n");
 		priv->recovery_in_progress = false;
 		complete(&priv->lspmu_completion);
 	}
 
-	nv_debug(pmu, "response code = %x\n", msg->msg.acr.acrmsg.falcon_id);
+	nv_trace(pmu, "response code = %x\n", msg->msg.acr.acrmsg.falcon_id);
 }
 
 int
@@ -1924,7 +1917,7 @@ gm20b_pmu_load_lsf(struct nvkm_pmu *pmu, u8 falcon_id)
 	struct pmu_cmd cmd;
 	u32 seq;
 
-	nv_debug(pmu, "wprinit status = %x\n", priv->lspmu_wpr_init_done);
+	nv_trace(pmu, "wprinit status = %x\n", priv->lspmu_wpr_init_done);
 
 	if (!priv->lspmu_wpr_init_done) {
 		nv_error(pmu, "lspmu WPR init not done\n");
@@ -1943,7 +1936,7 @@ gm20b_pmu_load_lsf(struct nvkm_pmu *pmu, u8 falcon_id)
 			PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_YES;
 	cmd.cmd.acr.bootstrap_falcon.falcon_id = falcon_id;
 
-	nv_debug(pmu, "cmd post PMU_ACR_CMD_ID_BOOTSTRAP_FALCON");
+	nv_trace(pmu, "cmd post PMU_ACR_CMD_ID_BOOTSTRAP_FALCON");
 
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
 			pmu_handle_fecs_boot_acr_msg, priv, &seq, ~0);

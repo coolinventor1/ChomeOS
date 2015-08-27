@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a47f9520_7ecee4a7",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "const",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_1e632010",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "I assume it\u0027s a requirement that the mutex was already locked when this function is called?  Otherwise we could be halfway through and some devices might be registered...",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_78e4a719",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "I would have expected this to move up like you did between patch 4 and 5 in the 3.14 version \u003chttps://chromium-review.googlesource.com/#/c/290980/4..5/drivers/cpuquiet/cpuquiet.c\u003e",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 19
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048f817d_cdd40eb9",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "Inline ifdefs are very ugly.  Instead, have a dummy function in the header that returns 0 and is a no-op if no \"#ifdef CONFIG_QPU_QUIET_STATS\".\n\nThe compiler will optimize away the \"goto\" in this case and should even optimize away the extra cpuquiet_unregister_devices(); call...\n\nSimilar for other uses of the stats ifdef...",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 29
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_b8f31fda",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "Ordering should match error case of probe (which should be reverse of order things were initted), but doesn\u0027t.",
+      "range": {
+        "startLine": 344,
+        "startChar": 1,
+        "endLine": 344,
+        "endChar": 31
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_3e029c4a",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "const struct",
+      "range": {
+        "startLine": 362,
+        "startChar": 18,
+        "endLine": 362,
+        "endChar": 25
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4700952_cf364b0d",
+        "filename": "drivers/cpuquiet/cpuquiet.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "No longer exists?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_98ed0302",
+        "filename": "drivers/cpuquiet/sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-27T17:28:52Z",
+      "side": 1,
+      "message": "Put:\n\n cpuquiet_cpu_devices[cpu] \u003d NULL;\n\nRight now in the other file you always remove devices upon an error.  That\u0027s not so good if you\u0027ve just freed it.\n\nAlso in 3.14 version if we\u0027re going to keep the two in sync.",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1739,6 +1739,30 @@
     },
     {
       "key": {
+        "uuid": "447fb94c_61f7f64d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-27T03:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_ef8e21b4",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_521154dc",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
         "patchSetId": 2
@@ -1750,6 +1774,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "remove this useless block",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_3fa9a3dc",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-27T03:37:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_521154dc",
       "range": {
         "startLine": 72,
         "startChar": 0,

@@ -3250,18 +3250,15 @@ static int tegra_xudc_probe(struct platform_device *pdev)
 		goto disable_regulator;
 	}
 
-	err = tegra_xudc_get_mc(xudc);
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
 	if (err < 0)
 		goto disable_regulator;
+	clk_prepare_enable(xudc->ss_clk);
 
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBA,
-						xudc->ss_clk, xudc->ss_rst);
-	if (err < 0)
-		goto disable_regulator;
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBB,
-						xudc->dev_clk, xudc->dev_rst);
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBB);
 	if (err < 0)
 		goto powergate_xusba;
+	clk_prepare_enable(xudc->dev_clk);
 
 	err = tegra_xudc_clk_enable(xudc);
 	if (err < 0)
@@ -3319,11 +3316,11 @@ disable_phy:
 disable_clk:
 	tegra_xudc_clk_disable(xudc);
 powergate_xusbb:
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBB,
-					    xudc->dev_clk, xudc->dev_rst);
+	clk_disable_unprepare(xudc->dev_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBB);
 powergate_xusba:
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    xudc->ss_clk, xudc->ss_rst);
+	clk_disable_unprepare(xudc->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 disable_regulator:
 	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
 	return err;
@@ -3342,10 +3339,10 @@ static int tegra_xudc_remove(struct platform_device *pdev)
 	tegra_xudc_free_event_ring(xudc);
 	tegra_xudc_phy_power_off(xudc);
 	tegra_xudc_clk_disable(xudc);
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBB,
-					    xudc->dev_clk, xudc->dev_rst);
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    xudc->ss_clk, xudc->ss_rst);
+	clk_disable_unprepare(xudc->dev_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBB);
+	clk_disable_unprepare(xudc->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 	regulator_bulk_disable(xudc->soc->num_supplies, xudc->supplies);
 
 	pm_runtime_disable(xudc->dev);
@@ -3371,12 +3368,10 @@ static int tegra_xudc_powergate(struct tegra_xudc *xudc)
 	phy_power_off(xudc->usb3_phy);
 	phy_power_off(xudc->utmi_phy);
 
-	tegra_mc_flush(xudc->mc, xudc->mc_flush, true);
-
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    xudc->ss_clk, xudc->ss_rst);
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBB,
-					    xudc->dev_clk, xudc->dev_rst);
+	clk_disable_unprepare(xudc->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
+	clk_disable_unprepare(xudc->dev_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBB);
 
 	phy_exit(xudc->usb3_phy);
 	phy_exit(xudc->utmi_phy);
@@ -3405,16 +3400,15 @@ static int tegra_xudc_unpowergate(struct tegra_xudc *xudc)
 	phy_init(xudc->usb3_phy);
 	phy_init(xudc->utmi_phy);
 
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBB,
-						xudc->dev_clk, xudc->dev_rst);
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBB);
 	if (err < 0)
 		return err;
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBA,
-						xudc->ss_clk, xudc->ss_rst);
-	if (err < 0)
-		return err;
+	clk_prepare_enable(xudc->dev_clk);
 
-	tegra_mc_flush(xudc->mc, xudc->mc_flush, false);
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
+	if (err < 0)
+		return err;
+	clk_prepare_enable(xudc->ss_clk);
 
 	err = phy_power_on(xudc->utmi_phy);
 	if (err < 0)

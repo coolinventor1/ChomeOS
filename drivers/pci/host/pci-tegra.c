@@ -1029,13 +1029,13 @@ static int tegra_pcie_power_on(struct tegra_pcie *pcie)
 	if (err < 0)
 		dev_err(pcie->dev, "failed to enable regulators: %d\n", err);
 
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_PCIE,
-						pcie->pex_clk,
-						pcie->pex_rst);
+	err = tegra_powergate_power_on(TEGRA_POWERGATE_PCIE);
 	if (err) {
 		dev_err(pcie->dev, "powerup sequence failed: %d\n", err);
 		return err;
 	}
+
+	clk_prepare_enable(pcie->pex_clk);
 
 	reset_control_deassert(pcie->afi_rst);
 

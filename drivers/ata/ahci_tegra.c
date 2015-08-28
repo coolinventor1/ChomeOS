@@ -118,11 +118,11 @@ static int tegra_ahci_power_on(struct ahci_host_priv *hpriv)
 	if (ret)
 		return ret;
 
-	ret = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_SATA,
-						tegra->sata_clk,
-						tegra->sata_rst);
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_SATA);
 	if (ret)
 		goto disable_regulators;
+
+	clk_prepare_enable(tegra->sata_clk);
 
 	reset_control_assert(tegra->sata_oob_rst);
 	reset_control_assert(tegra->sata_cold_rst);

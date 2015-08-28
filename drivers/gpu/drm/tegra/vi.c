@@ -88,10 +88,11 @@ static int vi_power_on(struct device *dev)
 	struct vi *vi = dev_get_drvdata(dev);
 	int err;
 
-	err = tegra_powergate_sequence_power_up(vi->config->powergate_id,
-						vi->clk, vi->rst);
+	err = tegra_powergate_power_on(vi->config->powergate_id);
 	if (err)
 		return err;
+
+	clk_prepare_enable(vi->clk);
 
 	err = regulator_enable(vi->reg);
 	if (err) {

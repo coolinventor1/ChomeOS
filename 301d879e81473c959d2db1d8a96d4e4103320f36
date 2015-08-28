@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "048f817d_d65d804c",
+        "filename": "drivers/cpuquiet/governors/runnable_threads.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:45:28Z",
+      "side": 1,
+      "message": "I put the prototype for cpuquiet_get_avg_hotplug_latency() in drivers/cpuquiet/cpuquiet.h\n\nhttps://chromium-review.googlesource.com/#/c/295394/2/drivers/cpuquiet/cpuquiet.h",
+      "parentUuid": "c4700952_61e170ba",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "301d879e81473c959d2db1d8a96d4e4103320f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e430ad80_eb48e034",
         "filename": "drivers/cpuquiet/sysfs.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-26T22:29:08Z",
       "side": 1,
       "message": "I would just set a boolean flag once all cpuquiet_cpu_devices are registered and just check that when registering a governor.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "301d879e81473c959d2db1d8a96d4e4103320f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046221c0_d72a3c02",
+        "filename": "drivers/cpuquiet/sysfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:45:28Z",
+      "side": 1,
+      "message": "Done\n\nChange in https://chromium-review.googlesource.com/#/c/295394/4/drivers/cpuquiet/cpuquiet.c",
+      "parentUuid": "e430ad80_eb48e034",
       "range": {
         "startLine": 35,
         "startChar": 0,

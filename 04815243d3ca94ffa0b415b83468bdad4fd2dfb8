@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e4750d3f_ac597b62",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:32:02Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "046221c0_fd063f29",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 11
+      },
+      "revId": "04815243d3ca94ffa0b415b83468bdad4fd2dfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4700952_a199984f",
         "filename": "drivers/cpufreq/cpufreq-rockchip.c",
         "patchSetId": 2
@@ -176,6 +200,30 @@
       "side": 1,
       "message": "I think that would be fine if cpufreq_boost_notifier() is running at the same time for any reason. It will either \n1) see an incorrect, old new_boost_state (before it is set to the new one here), but then we will set it to the new one and call for a cpufreq update, which will use the new, correct value\nOR\n2) it will see new_boost_state after we set it (which is fine because it\u0027s the correct one), and then we will do a cpufreq update",
       "parentUuid": "849451c2_01c54ed5",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 57
+      },
+      "revId": "04815243d3ca94ffa0b415b83468bdad4fd2dfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_2c66eb1c",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:32:02Z",
+      "side": 1,
+      "message": "I agree that I can\u0027t see any bugs, but it still makes me nervous.  Unless there\u0027s a strong reason not to, I like data accessed by two CPUs at the same time to be in some type of mutex.",
+      "parentUuid": "248c8586_765cc1f8",
       "range": {
         "startLine": 120,
         "startChar": 1,

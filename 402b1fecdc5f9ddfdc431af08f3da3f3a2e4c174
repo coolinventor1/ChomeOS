@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "048f817d_ce263f6a",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2015-08-28T20:51:36Z",
+      "side": 1,
+      "message": "PMC_SCRATCH202_BOOTREASON_THERMAL 0x4?",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 44
+      },
+      "revId": "402b1fecdc5f9ddfdc431af08f3da3f3a2e4c174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

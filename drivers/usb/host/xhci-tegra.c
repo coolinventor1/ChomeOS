@@ -1090,16 +1090,15 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 		goto put_hcd;
 	}
 
-	ret = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBA,
-						tegra->ss_clk,
-						tegra->ss_rst);
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
 	if (ret < 0)
 		goto put_hcd;
-	ret = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBC,
-						tegra->host_clk,
-						tegra->host_rst);
+	clk_prepare_enable(tegra->ss_clk);
+
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBC);
 	if (ret < 0)
 		goto powergate_xusba;
+	clk_prepare_enable(tegra->host_clk);
 
 	tegra->emc_clk = devm_clk_get(&pdev->dev, "emc");
 	if (IS_ERR(tegra->emc_clk)) {
@@ -1176,10 +1175,6 @@ static int tegra_xhci_probe(struct platform_device *pdev)
 		}
 	}
 
-	ret = tegra_xhci_get_mc(tegra);
-	if (ret < 0)
-		goto put_mbox;
-
 	tegra_xhci_ipfs_config(tegra);
 
 	ret = tegra_xhci_phy_enable(tegra);
@@ -1211,13 +1206,11 @@ unregister_extcon:
 disable_clk:
 	tegra_xhci_clk_disable(tegra);
 powergate_xusbc:
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBC,
-					    tegra->host_clk,
-					    tegra->host_rst);
+	clk_disable_unprepare(tegra->host_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBC);
 powergate_xusba:
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    tegra->ss_clk,
-					    tegra->ss_rst);
+	clk_disable_unprepare(tegra->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 put_hcd:
 	usb_put_hcd(hcd);
 	return ret;
@@ -1256,12 +1249,10 @@ static int tegra_xhci_remove(struct platform_device *pdev)
 	mbox_free_channel(tegra->mbox_chan);
 	tegra_xhci_phy_disable(tegra);
 	regulator_bulk_disable(tegra->soc->num_supplies, tegra->supplies);
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBC,
-					    tegra->host_clk,
-					    tegra->host_rst);
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    tegra->ss_clk,
-					    tegra->ss_rst);
+	clk_disable_unprepare(tegra->host_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBC);
+	clk_disable_unprepare(tegra->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 	tegra_xhci_clk_disable(tegra);
 
 	pm_runtime_disable(tegra->dev);
@@ -1427,13 +1418,9 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra, bool runtime)
 	for (i = 0; i < tegra->soc->num_phys[USB3_PHY]; i++)
 		phy_power_off(tegra->phys[USB3_PHY][i]);
 
-	/* Flush XUSB_HOST MC client. */
-	tegra_mc_flush(tegra->mc, tegra->mc_flush, true);
-
 	/* Power off XUSB_SS partition. */
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBA,
-					    tegra->ss_clk,
-					    tegra->ss_rst);
+	clk_disable_unprepare(tegra->ss_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBA);
 
 	/* Save FPCI and IPFS context. */
 	tegra_xhci_save_fpci_context(tegra);
@@ -1467,9 +1454,8 @@ static int tegra_xhci_powergate(struct tegra_xhci_hcd *tegra, bool runtime)
 	}
 
 	/* Power off XUSB_HOST partition. */
-	tegra_powergate_sequence_power_down(TEGRA_POWERGATE_XUSBC,
-					    tegra->host_clk,
-					    tegra->host_rst);
+	clk_disable_unprepare(tegra->host_clk);
+	tegra_powergate_power_off(TEGRA_POWERGATE_XUSBC);
 	clk_disable_unprepare(tegra->falc_clk);
 
 	/* Power off UTMI and HSIC PHYs. */
@@ -1541,11 +1527,10 @@ static int tegra_xhci_unpowergate(struct tegra_xhci_hcd *tegra)
 
 	/* Power on XUSB_HOST partition. */
 	clk_prepare_enable(tegra->falc_clk);
-	ret = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBC,
-						tegra->host_clk,
-						tegra->host_rst);
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBC);
 	if (ret < 0)
 		goto unlock;
+	clk_prepare_enable(tegra->host_clk);
 
 	/* Restore host context. */
 	tegra_xhci_ipfs_config(tegra);
@@ -1553,14 +1538,10 @@ static int tegra_xhci_unpowergate(struct tegra_xhci_hcd *tegra)
 	tegra_xhci_restore_ipfs_context(tegra);
 
 	/* Power on XUSB_SS partition. */
-	ret = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_XUSBA,
-						tegra->ss_clk,
-						tegra->ss_rst);
+	ret = tegra_powergate_power_on(TEGRA_POWERGATE_XUSBA);
 	if (ret < 0)
 		goto unlock;
-
-	/* Clear XUSB_HOST MC flush. */
-	tegra_mc_flush(tegra->mc, tegra->mc_flush, false);
+	clk_prepare_enable(tegra->ss_clk);
 
 	/* Power on USB3 PHYs. */
 	for (i = 0; i < tegra->soc->num_phys[USB3_PHY]; i++) {

@@ -105,16 +105,12 @@ static int nvdec_power_on(struct device *dev)
 	if (err)
 		goto err_emc_clk;
 
-	/* NVDEC needs NVJPG to be powered up first */
-	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_NVJPG,
-					 nvdec->nvjpg_clk, nvdec->nvjpg_rst);
+	err = tegra_powergate_power_on(nvdec->config->powergate_id);
 	if (err)
-		goto err_powergate_nvjpg;
+		goto err_unpowergate;
 
-	err = tegra_powergate_sequence_power_up(nvdec->config->powergate_id,
-						 nvdec->clk, nvdec->rst);
-	if (err)
-		goto err_powergate_nvdec;
+	clk_prepare_enable(nvdec->nvjpg_clk);
+	clk_prepare_enable(nvdec->clk);
 
 	err = clk_prepare_enable(nvdec->cbus_clk);
 	if (err)
@@ -123,9 +119,7 @@ static int nvdec_power_on(struct device *dev)
 
 err_nvdec_cbus_clk:
 	tegra_power_partition_power_off(nvdec->config->powergate_id);
-err_powergate_nvdec:
-	tegra_power_partition_power_off(TEGRA_POWERGATE_NVJPG);
-err_powergate_nvjpg:
+err_unpowergate:
 	clk_disable_unprepare(nvdec->emc_clk);
 err_emc_clk:
 	falcon_power_off(&nvdec->falcon);

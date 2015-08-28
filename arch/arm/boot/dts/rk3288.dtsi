@@ -749,6 +749,7 @@
 		clocks = <&cru  PCLK_HDMI_CTRL>, <&cru SCLK_HDMI_HDCP>;
 		clock-names = "iahb", "isfr";
 		power-domains = <&power RK3288_PD_VIO>;
+		snps,max-best-clock = <165000>;
 		status = "disabled";
 		ports {
 			hdmi_in: port {

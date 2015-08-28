@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64091ddd_0f5e3548",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-08-28T05:18:53Z",
+      "side": 1,
+      "message": "Or maybe put more simply:\n\nif (gpfifo_get \u003d\u003d chan-\u003etimeout.gpfifo_get)\n        chan-\u003etimeout.sum_ms \u003d 0\n\nchan-\u003etimeout.sum_ms +\u003d dt;",
+      "range": {
+        "startLine": 647,
+        "startChar": 1,
+        "endLine": 651,
+        "endChar": 2
+      },
+      "revId": "e805b0002b08df34b3e8e3baaf3e42e615399bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_210354ca",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-08-28T05:18:53Z",
+      "side": 1,
+      "message": "Could we use macros to be more explicit about what these numbers mean?",
+      "range": {
+        "startLine": 676,
+        "startChar": 14,
+        "endLine": 676,
+        "endChar": 38
+      },
+      "revId": "e805b0002b08df34b3e8e3baaf3e42e615399bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

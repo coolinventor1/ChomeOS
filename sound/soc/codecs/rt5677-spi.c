@@ -200,7 +200,7 @@ int rt5677_spi_write(u32 addr, const void *txbuf, size_t len)
 		spi_cmd = rt5677_spi_select_cmd(false, (addr + offset) & 7,
 				len_with_pad - offset, &t.len);
 
-		PK(2, "+%u 0x%08x(%u): %u ", offset, addr + offset, t.len, spi_cmd);
+//		PK(2, "+%u 0x%08x(%u): %u ", offset, addr + offset, t.len, spi_cmd);
 
 		/* Construct SPI message header */
 		buf[0] = spi_cmd;

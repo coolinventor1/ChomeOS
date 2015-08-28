@@ -1405,7 +1405,11 @@ static u32 edid_get_quirks(struct edid *edid)
 static void edid_fixup_preferred(struct drm_connector *connector,
 				 u32 quirks)
 {
-	struct drm_display_mode *t, *cur_mode, *preferred_mode;
+	unsigned int max_best_width = connector->max_best_width;
+	unsigned int max_best_height = connector->max_best_height;
+	unsigned int max_best_clock = connector->max_best_clock;
+	struct drm_display_mode *t, *cur_mode, *preferred_mode = NULL;
+	struct drm_display_mode *old_preferred_mode = NULL;
 	int target_refresh = 0;
 	int cur_vrefresh, preferred_vrefresh;
 
@@ -1417,14 +1421,49 @@ static void edid_fixup_preferred(struct drm_connector *connector,
 	if (quirks & EDID_QUIRK_PREFER_LARGE_75)
 		target_refresh = 75;
 
-	preferred_mode = list_first_entry(&connector->probed_modes,
+	old_preferred_mode = list_first_entry(&connector->probed_modes,
 					  struct drm_display_mode, head);
+	list_for_each_entry_safe(cur_mode, t, &connector->probed_modes, head) {
+		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
+			pr_info("DOUG: got preferred mode\n");
+			old_preferred_mode = cur_mode;
+			break;
+		}
+	}
+
+	if (max_best_width == 0)
+		max_best_width = UINT_MAX;
+	if (max_best_height == 0)
+		max_best_height = UINT_MAX;
+	if (max_best_clock == 0)
+		max_best_clock = UINT_MAX;
+
+	/*
+	* If no target_refresh and the preferred is already OK then we're done
+	* fixing things up.
+	*/
+	if (target_refresh == 0 &&
+	    old_preferred_mode->hdisplay <= max_best_width &&
+	    old_preferred_mode->vdisplay <= max_best_height &&
+	    old_preferred_mode->clock <= max_best_clock)
+		return;
+
+	/* If we're only here due to size too big; shoot for 60 Hz. */
+	if (target_refresh == 0)
+		target_refresh = 60;
 
 	list_for_each_entry_safe(cur_mode, t, &connector->probed_modes, head) {
 		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
 
-		if (cur_mode == preferred_mode)
+		if (cur_mode->hdisplay > max_best_width ||
+		    cur_mode->vdisplay > max_best_height ||
+		    cur_mode->clock > max_best_clock)
 			continue;
+
+		if (!preferred_mode) {
+			preferred_mode = cur_mode;
+			continue;
+		}
 
 		/* Largest mode is preferred */
 		if (MODE_SIZE(cur_mode) > MODE_SIZE(preferred_mode))
@@ -1441,6 +1480,9 @@ static void edid_fixup_preferred(struct drm_connector *connector,
 			preferred_mode = cur_mode;
 		}
 	}
+
+	if (!preferred_mode)
+		preferred_mode = old_preferred_mode;
 
 	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
 }
@@ -3634,7 +3676,10 @@ int drm_add_edid_modes(struct drm_connector *connector, struct edid *edid)
 	num_modes += add_cea_modes(connector, edid);
 	num_modes += add_alternate_cea_modes(connector, edid);
 
-	if (quirks & (EDID_QUIRK_PREFER_LARGE_60 | EDID_QUIRK_PREFER_LARGE_75))
+	if ((quirks & (EDID_QUIRK_PREFER_LARGE_60 |
+		       EDID_QUIRK_PREFER_LARGE_75)) ||
+	   connector->max_best_width || connector->max_best_height ||
+	   connector->max_best_clock)
 		edid_fixup_preferred(connector, quirks);
 
 	if (quirks & EDID_QUIRK_SHORT_BLANKING)

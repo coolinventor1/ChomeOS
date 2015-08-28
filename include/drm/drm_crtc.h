@@ -545,6 +545,9 @@ struct drm_encoder {
  * @video_latency: video latency info from ELD, if found
  * @audio_latency: audio latency info from ELD, if found
  * @null_edid_counter: track sinks that give us all zeros for the EDID
+ * @max_best_width: If non-zero, we'll try to keep preferred width <= this.
+ * @max_best_height: If non-zero, we'll try to keep preferred height <= this.
+ * @max_best_clock: If non-zero, we'll try to keep preferred clock <= this KHz.
  *
  * Each connector may be connected to one or more CRTCs, or may be clonable by
  * another connector if they can share a CRTC.  Each connector also has a specific
@@ -602,6 +605,10 @@ struct drm_connector {
 	int audio_latency[2];
 	int null_edid_counter; /* needed to workaround some HW bugs where we get all 0s */
 	unsigned bad_edid_counter;
+
+	unsigned int max_best_width;
+	unsigned int max_best_height;
+	unsigned int max_best_clock;
 };
 
 /**

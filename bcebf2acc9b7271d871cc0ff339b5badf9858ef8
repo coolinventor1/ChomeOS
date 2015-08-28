@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4750d3f_7ca03bee",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:49:49Z",
+      "side": 1,
+      "message": "Oops... I think I did some bad copy-pasting",
+      "parentUuid": "048f817d_ec3b22f2",
+      "range": {
+        "startLine": 2,
+        "startChar": 51,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "bcebf2acc9b7271d871cc0ff339b5badf9858ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_10079d59",
         "filename": "drivers/cpufreq/cpufreq-rockchip.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-24T22:13:48Z",
       "side": 1,
       "message": "I _think_ changing the user policy isn\u0027t legit.  It can be overridden by sysfs (and you\u0027ll also blow away the sysfs setting from the user, won\u0027t you?).\n\nI _think_ the way you will need to do this is similar to the way the thermal framework throttles things.  See cpufreq_thermal_notifier().",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "bcebf2acc9b7271d871cc0ff339b5badf9858ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_56e196b9",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4485f957_10079d59",
       "range": {
         "startLine": 71,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e4750d3f_3c83935e",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f9520_22a12f80",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "bcebf2acc9b7271d871cc0ff339b5badf9858ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4485f957_f0af79ca",
         "filename": "drivers/cpufreq/cpufreq-rockchip.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-08-24T22:13:48Z",
       "side": 1,
       "message": "Why was rcu_read_unlock() removed?  ...and pr_err?",
+      "range": {
+        "startLine": 171,
+        "startChar": 20,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "bcebf2acc9b7271d871cc0ff339b5badf9858ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4750d3f_5c7c5fd7",
+        "filename": "drivers/cpufreq/cpufreq-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-28T22:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4485f957_f0af79ca",
       "range": {
         "startLine": 171,
         "startChar": 20,

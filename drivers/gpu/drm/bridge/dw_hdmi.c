@@ -239,6 +239,7 @@ static void hdmi_mask_writeb(struct dw_hdmi *hdmi, u8 data, unsigned int reg,
 	hdmi_modb(hdmi, data << shift, mask, reg);
 }
 
+static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode);
 ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 		       const char *buf, ssize_t count)
 {
@@ -272,6 +273,8 @@ ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 				&connector->propvals, cp_prop,
 				DRM_MODE_CONTENT_PROTECTION_DESIRED,
 				NULL);
+
+	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
 
 	return count;
 }
@@ -1394,8 +1397,8 @@ static void hdmi_hdcp_write_key(struct dw_hdmi *hdmi)
 		return;
 
 	hdmi_writeb(hdmi, 1, HDMI_HDCPREG_RMCTL);
-	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_SEED0);
-	hdmi_writeb(hdmi, 0, HDMI_HDCPREG_SEED1);
+	hdmi_writeb(hdmi, 0xff, HDMI_HDCPREG_SEED0);
+	hdmi_writeb(hdmi, 0xff, HDMI_HDCPREG_SEED1);
 
 	/* write private key */
 	for (i = 0; i < HDMI_HDCP_DPK_LEN; i += 7) {
@@ -1445,9 +1448,7 @@ static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
 		  HDMI_A_HDCPCFG0_EN11FEATURE_MASK |
 		  HDMI_A_HDCPCFG0_SYNCRICHECK_MASK, HDMI_A_HDCPCFG0);
 
-	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE |
-		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_ENABLE,
-		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK |
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_PH2UPSHFTENC_ENABLE,
 		  HDMI_A_HDCPCFG1_PH2UPSHFTENC_MASK, HDMI_A_HDCPCFG1);
 
 	hdmi_modb(hdmi, HDMI_FC_INVIDCONF_HDCP_KEEPOUT_ACTIVE,

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a47f9520_c4baa2a4",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4700952_84ca65b1",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046221c0_1194bc96",
         "filename": "drivers/iio/common/cros_ec_sensors/Makefile",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-28T23:15:17Z",
       "side": 1,
       "message": "It does not match actual file name of the new module?",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_7d57abd7",
+        "filename": "drivers/iio/common/cros_ec_sensors/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "It does. I missed a PROXY in Kconfig.",
+      "parentUuid": "046221c0_1194bc96",
       "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_dd691f9a",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f9520_04698aeb",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42ba915_6052a9b8",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-08-28T23:15:17Z",
       "side": 1,
       "message": "Would prefer:\n\nif (!indio_dev)\n\nform.",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_84857aea",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c42ba915_6052a9b8",
       "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "84253145_3d5133e1",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f9520_0420aacf",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_e4fd5ea3",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_44c54083",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f9520_e4fd5ea3",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046221c0_f1b58839",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
         "patchSetId": 2
@@ -115,6 +223,24 @@
       "writtenOn": "2015-08-28T23:15:17Z",
       "side": 1,
       "message": "I am pretty sure we do not need to set owner explicitly anymore, it is done automatically.",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046221c0_0cd82362",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046221c0_f1b58839",
       "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -166,6 +292,24 @@
       "writtenOn": "2015-08-28T23:15:17Z",
       "side": 1,
       "message": "Should it be \"cros-ex-prox\" to match what is in cros_ec_light_proxy.c?",
+      "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "849451c2_78195804",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-28T23:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a47f9520_a442f666",
       "revId": "a23f1b59ac501780f2b257b38d372047cce86666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

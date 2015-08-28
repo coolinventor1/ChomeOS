@@ -2039,6 +2039,14 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 
 	of_property_read_u32(np, "reg-io-width", &val);
 
+	/* Read optional properties; ignore errors since they are optional */
+	of_property_read_u32(np, "snps,max-best-width",
+			     &hdmi->connector.max_best_width);
+	of_property_read_u32(np, "snps,max-best-height",
+			     &hdmi->connector.max_best_height);
+	of_property_read_u32(np, "snps,max-best-clock",
+			     &hdmi->connector.max_best_clock);
+
 	switch (val) {
 	case 4:
 		hdmi->write = dw_hdmi_writel;

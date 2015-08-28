@@ -156,7 +156,7 @@ static void rt5677_hotword_setup_audio_path(struct rt5677_priv *rt5677)
 
 	/* I2S pre divide 2 = /6 (clk_sys2) */
 	regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL1,
-		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_6);
+		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_3);
 
 	/* System Clock = MCLK1
 	 * Stereo ADC/DAC over sample rate = 128Fs (default)

@@ -24,6 +24,8 @@ Optional properties
 - hpd-ignore: ignore HPD pin (for broken boards with unpowered HDMI IO).
     Setting this allows dw_hdmi to probe, but it will always be "disconnected",
     even if the HPD pin is left floating.
+- snps,max-best-width: If present, we'll try to keep preferred width <= this.
+- snps,max-best-height: If present, we'll try to keep preferred height <= this.
 
 Example:
 	hdmi: hdmi@0120000 {
@@ -34,6 +36,8 @@ Example:
 		clocks = <&clks 123>, <&clks 124>;
 		clock-names = "iahb", "isfr";
 		ddc-i2c-bus = <&i2c2>;
+		snps,max-best-width = <1920>;
+		snps,max-best-height = <1200>;
 
 		port@0 {
 			reg = <0>;

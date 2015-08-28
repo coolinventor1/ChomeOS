@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c41729fa_9b729389",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-08-28T06:18:17Z",
+      "side": 1,
+      "message": "Maybe simply set a \"slice\" variable in this switch and call gk104_fifo_set_runlist_timeslice() after it to make the code more concise?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 3
+      },
+      "revId": "f6df7e875553a4dc3d827ee3a8450bd81feea650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

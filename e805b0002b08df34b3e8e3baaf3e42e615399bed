@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64e03d3d_4b994d4d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-08-28T07:42:06Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t think of that when blindly plagiarizing stuff from nvgpu.",
+      "parentUuid": "64091ddd_0f5e3548",
+      "range": {
+        "startLine": 647,
+        "startChar": 1,
+        "endLine": 651,
+        "endChar": 2
+      },
+      "revId": "e805b0002b08df34b3e8e3baaf3e42e615399bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2403a5c0_210354ca",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-28T05:18:53Z",
       "side": 1,
       "message": "Could we use macros to be more explicit about what these numbers mean?",
+      "range": {
+        "startLine": 676,
+        "startChar": 14,
+        "endLine": 676,
+        "endChar": 38
+      },
+      "revId": "e805b0002b08df34b3e8e3baaf3e42e615399bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c459e9e9_ce6df7ac",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-08-28T07:42:06Z",
+      "side": 1,
+      "message": "I\u0027d like that too. The general style just seems to just use numbers everywhere, so that didn\u0027t get much thought (and this is not much more than a proof of concept). I\u0027ll add #defines for these.",
+      "parentUuid": "2403a5c0_210354ca",
       "range": {
         "startLine": 676,
         "startChar": 14,

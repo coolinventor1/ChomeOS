@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "849451c2_9829c43c",
+        "filename": "drivers/cpuquiet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:28:07Z",
+      "side": 1,
+      "message": "I don\u0027t see this answering a question or asking a question, so I\u0027m a little confused...",
+      "parentUuid": "048f817d_1e56bad8",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_7ecee4a7",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 3
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_e19a26c5",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:28:07Z",
+      "side": 1,
+      "message": "Yeah, a comment would be nice.",
+      "parentUuid": "048f817d_7e1906ab",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42ba915_78e4a719",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 3
@@ -124,6 +160,30 @@
       "side": 1,
       "message": "Fix in \u003chttps://chromium-review.googlesource.com/#/c/295957/2\u003e",
       "parentUuid": "c42ba915_78e4a719",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 19
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a47f9520_64d96e1e",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:28:07Z",
+      "side": 1,
+      "message": "Since you\u0027re adding the code here, I probably would have merged at least this change here.  ...but it\u0027s not a huge deal and the other CL is up and looks good, so I think we\u0027re fine.  You fixed several other ordering problems there anyway...",
+      "parentUuid": "e4750d3f_9bf87b72",
       "range": {
         "startLine": 240,
         "startChar": 0,
@@ -324,6 +384,30 @@
     },
     {
       "key": {
+        "uuid": "046221c0_f160282d",
+        "filename": "drivers/cpuquiet/cpuquiet.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:28:07Z",
+      "side": 1,
+      "message": "Ah, right.  Does it need to move out of the CONFIG_CPU_QUIET_STATS then?",
+      "parentUuid": "e4750d3f_b2e1dcbc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42ba915_98ed0302",
         "filename": "drivers/cpuquiet/sysfs.c",
         "patchSetId": 3
@@ -353,6 +437,24 @@
       "side": 1,
       "message": "Should I do this fix in this patch, or a separate one?",
       "parentUuid": "c42ba915_98ed0302",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_803fc53b",
+        "filename": "drivers/cpuquiet/sysfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-08-28T23:28:07Z",
+      "side": 1,
+      "message": "I see it in a separate one.  That\u0027s good.",
+      "parentUuid": "248c8586_6994e649",
       "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

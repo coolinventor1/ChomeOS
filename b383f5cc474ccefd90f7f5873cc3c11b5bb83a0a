@@ -22,6 +22,29 @@
       "revId": "b383f5cc474ccefd90f7f5873cc3c11b5bb83a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c42ba915_051bc779",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-08-28T20:03:27Z",
+      "side": 1,
+      "message": "are you sure these are the only dynamic properties we use? seems a little fragile in that if we start using another property we have to add to this list. how about putting it in the default case of the next switch statement?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 49
+      },
+      "revId": "b383f5cc474ccefd90f7f5873cc3c11b5bb83a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

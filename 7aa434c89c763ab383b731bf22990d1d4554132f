@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "248c8586_c4029049",
+        "filename": "drivers/cpuquiet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-28T23:37:28Z",
+      "side": 1,
+      "message": "IMO having a separate config option for stats isn\u0027t really worth it - the potential code space saving by disabling it is negligible.  I think it\u0027s fine to just get rid of the  separate CPU_QUIET_STATS. (But that\u0027s unrelated to this patch).",
+      "parentUuid": "048f817d_1e56bad8",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_7ecee4a7",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 3

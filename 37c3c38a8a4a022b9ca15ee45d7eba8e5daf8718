@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4436d9c8_4993012e",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T05:38:23Z",
+      "side": 1,
+      "message": "CCF has functions to determine whether a clock is enabled. Like \"__clk_is_enabled\", or \"__clk_get_enable_count\". I didn\u0027t dig these functions, I just think that we don\u0027t need to maintain a variable to show whether dc clock is enabled.",
+      "revId": "37c3c38a8a4a022b9ca15ee45d7eba8e5daf8718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

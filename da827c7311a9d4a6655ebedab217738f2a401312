@@ -300,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "a4fdd5ea_42c01695",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T06:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_e7ed2a04",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_47105e88",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
         "patchSetId": 3
@@ -311,6 +329,24 @@
       "writtenOn": "2015-07-09T08:36:12Z",
       "side": 1,
       "message": "nit: Labels should not be named after error cause, but instead after the next clean-up step which needs to be done.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_3b5b7f80",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T06:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_47105e88",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -334,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "644afd43_32a71042",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T06:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_c7ea2eea",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_18064d8f",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
         "patchSetId": 3
@@ -345,6 +399,24 @@
       "writtenOn": "2015-07-09T08:36:12Z",
       "side": 1,
       "message": "Do you need to do this at creation time? Actually, do you need to store sgtable in GEM object? Could this be just called whenever an sgtable is needed? I can see that mediatek_drm_dmabuf.c (added in further CL) actually copies the table, so it could just call dma_get_sgtable_attrs() instead.",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c421e986_65a1c6a9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T06:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_18064d8f",
       "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

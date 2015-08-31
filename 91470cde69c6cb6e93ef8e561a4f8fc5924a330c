@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6424bead_b0d07656",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:57:38Z",
+      "side": 1,
+      "message": "This is a bit strange - having a \"lamc\" property is required (we return an error if it\u0027s not present), but that property being valid or the MC being present is not.  Instead we should probably be returning -ENODEV here.",
+      "range": {
+        "startLine": 2462,
+        "startChar": 2,
+        "endLine": 2462,
+        "endChar": 11
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6424bead_709a0eaf",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:57:38Z",
+      "side": 1,
+      "message": "And -EPROBE_DEFER here.",
+      "range": {
+        "startLine": 2468,
+        "startChar": 2,
+        "endLine": 2468,
+        "endChar": 11
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_048cb8b8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:57:38Z",
+      "side": 1,
+      "message": "BUG_ON is a bit extreme.  Just WARN_ON() and bail out.",
+      "range": {
+        "startLine": 2471,
+        "startChar": 1,
+        "endLine": 2471,
+        "endChar": 48
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "045f8228_8ddfa576",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:57:38Z",
+      "side": 1,
+      "message": "This is not the correct way to use DT specifiers.  See my comments in the previous patch.",
+      "range": {
+        "startLine": 2480,
+        "startChar": 0,
+        "endLine": 2481,
+        "endChar": 39
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84529221_0cdbbb07",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:57:38Z",
+      "side": 1,
+      "message": "Use \u0027unsigned int\u0027 (or u32 if we really care about width) in kernel code.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

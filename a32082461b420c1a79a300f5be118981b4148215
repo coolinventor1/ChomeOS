@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8429b287_ee205f63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-31T19:19:48Z",
+      "side": 1,
+      "message": "Please add to this change CQ-DEPEND\u003dCL:294847\n\nAlso, please add a Signed-off-by: to every patch with your name.",
+      "revId": "a32082461b420c1a79a300f5be118981b4148215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

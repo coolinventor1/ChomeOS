@@ -1669,6 +1669,30 @@
     },
     {
       "key": {
+        "uuid": "644afd43_92027c80",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T11:13:56Z",
+      "side": 1,
+      "message": "Why use mtk_fb? Exnynos use exynos_drm_fb. http://lxr.free-electrons.com/source/drivers/gpu/drm/exynos/exynos_drm_fb.c",
+      "parentUuid": "7819be71_3395a8c1",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8420e4b_0f9a85ef",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.h",
         "patchSetId": 2
@@ -2139,6 +2163,30 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_63d5565f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T11:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_d31c34f3",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_f24848e1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
         "patchSetId": 2
@@ -2267,6 +2315,30 @@
       "writtenOn": "2015-08-21T11:18:28Z",
       "side": 1,
       "message": "Remove this function, merge to mtk_plane_atomic_update",
+      "parentUuid": "5836badf_d24544c9",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 21
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c421e986_c5c99a23",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T11:13:56Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "5836badf_d24544c9",
       "range": {
         "startLine": 133,
@@ -2526,6 +2598,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "This does not belong to the plane",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_7e168556",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-08-31T11:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_322ff018",
       "range": {
         "startLine": 34,
         "startChar": 0,

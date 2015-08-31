@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "644d9e85_08ee0781",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-31T22:56:13Z",
+      "side": 1,
+      "message": "s/promity/proximity/",
+      "revId": "b062664d8354bea9a4fc6b162df10f82d8e1b5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "644d9e85_28e9c378",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-31T22:56:13Z",
+      "side": 1,
+      "message": "Paste form some other CL?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "b062664d8354bea9a4fc6b162df10f82d8e1b5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

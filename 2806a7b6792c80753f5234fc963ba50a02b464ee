@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8497f201_21bf6899",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-31T21:49:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right.  #lamc-cells \u003d \u003c3\u003e implies that each lamc specifier requires 3 cells, but it looks like you\u0027re just listing all the lamc clients in a single specifier.  So it should instead be #lamc-cells \u003d \u003c1\u003e and \n\nlamc \u003d \u003c\u0026mc TEGRA_CLIENT_DISPLAY0A\u003e, \u003c\u0026mc TEGRA_CLIENT_DISPLAY0B\u003e, ...\n\n(Also maybe \u0027mc-clients\u0027 is a better name for this property?)",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 80
+      },
+      "revId": "2806a7b6792c80753f5234fc963ba50a02b464ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

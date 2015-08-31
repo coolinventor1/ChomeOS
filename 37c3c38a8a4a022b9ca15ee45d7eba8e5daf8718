@@ -16,6 +16,24 @@
       "revId": "37c3c38a8a4a022b9ca15ee45d7eba8e5daf8718",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_034732f8",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T05:48:58Z",
+      "side": 1,
+      "message": "If \"__clk_is_enabled\" is better solution, I am happy to use it.",
+      "parentUuid": "4436d9c8_4993012e",
+      "revId": "37c3c38a8a4a022b9ca15ee45d7eba8e5daf8718",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

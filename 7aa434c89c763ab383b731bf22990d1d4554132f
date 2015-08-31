@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "e438aece_312c90c8",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-31T22:21:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "248c8586_e19a26c5",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c42ba915_78e4a719",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 3
@@ -414,6 +432,30 @@
       "side": 1,
       "message": "Ah, right.  Does it need to move out of the CONFIG_CPU_QUIET_STATS then?",
       "parentUuid": "e4750d3f_b2e1dcbc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 51
+      },
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "240006ef_5be163b7",
+        "filename": "drivers/cpuquiet/cpuquiet.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-08-31T22:21:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046221c0_f160282d",
       "range": {
         "startLine": 36,
         "startChar": 0,

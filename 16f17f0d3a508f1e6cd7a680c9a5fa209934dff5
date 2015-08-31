@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "441eda5a_17be16eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-31T18:05:36Z",
+      "side": 1,
+      "message": "There should be some minimal explanation why this needs to be reverted. Even more so considering the BUG\u003d has restricted access.",
+      "revId": "16f17f0d3a508f1e6cd7a680c9a5fa209934dff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "641f5e55_95dfc476",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-08-31T18:05:36Z",
+      "side": 1,
+      "message": "I think conflicts should have a short, one-line explanation of how they were resolved.",
+      "revId": "16f17f0d3a508f1e6cd7a680c9a5fa209934dff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e486eed4_9629dacb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-01T21:48:52Z",
+      "side": 1,
+      "message": "A little bit of text describing why you made the change would be nice.",
+      "revId": "660b665f694fc603d52195ed5aca251d7a5bbef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

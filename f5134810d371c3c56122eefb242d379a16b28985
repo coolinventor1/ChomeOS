@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4f1ea51_800c16b8",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "Can mtk_crtc-\u003eops ever be NULL?\n\nIf so: add the test everywhere it is used.\n\nIf not: drop the test.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4f1ea51_601112ce",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "Why are you ignoring the return value?",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4436d9c8_2c96db1e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "In code that uses these, you sometimes check if the pointers are NULL, you sometimes don\u0027t. (e.g. you do not check hw_init, but you check enable_vblank)\n\nCan you specify which of these are optional?",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_057f3859",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "Documentation does not match the content: many variables are missing.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64f67e4d_fd96e70b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "I think using for loop is a bit clearer, but up to you.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_de2fd90f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "Up to you, but you could use DIV_ROUND_UP(args-\u003ebpp, 8).",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_26bb5cbb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "min_pitch isn\u0027t very useful, do the computation here.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_46be68ab",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "Documentation does not match the content.\n\nAlso, see https://www.kernel.org/doc/Documentation/kernel-doc-nano-HOWTO.txt for the usual formatting.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_7e3fa53c",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T11:00:26Z",
+      "side": 1,
+      "message": "It appears that you mean \"visible \u003d false\" is its default value, so the code path where !state-\u003ecrtc will always return here.\n\nIn that case, I suggest moving \"mtk_plane-\u003edisp_size \u003d \" to the if block above.\n\nEven better, you could add, earlier in the function:\n\nif (!state-\u003ecrtc)\n    return 0;\n\nAnd remove the if block.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -31,6 +31,8 @@
 #include <linux/of_gpio.h>
 #include <linux/spinlock.h>
 
+#include <soc/tegra/pmc.h>
+
 struct gpio_button_data {
 	const struct gpio_keys_button *button;
 	struct input_dev *input;
@@ -322,6 +324,16 @@ static struct attribute *gpio_keys_attrs[] = {
 static struct attribute_group gpio_keys_attr_group = {
 	.attrs = gpio_keys_attrs,
 };
+
+static void gpio_keys_gpio_report_wake(struct gpio_button_data *bdata)
+{
+	const struct gpio_keys_button *button = bdata->button;
+	struct input_dev *input = bdata->input;
+	unsigned int type = button->type ?: EV_KEY;
+
+	input_event(input, type, button->code, 1);
+	input_sync(input);
+}
 
 static void gpio_keys_gpio_report_event(struct gpio_button_data *bdata)
 {
@@ -826,9 +838,37 @@ static int gpio_keys_resume(struct device *dev)
 	gpio_keys_report_state(ddata);
 	return 0;
 }
+
+static int gpio_keys_resume_noirq(struct device *dev)
+{
+	struct gpio_keys_drvdata *ddata = dev_get_drvdata(dev);
+	int wakeup_irq = -EINVAL;
+	int i;
+
+	if (IS_ENABLED(CONFIG_ARCH_TEGRA))
+		wakeup_irq = tegra_pmc_get_wakeup_irq();
+
+	if (device_may_wakeup(dev)) {
+		for (i = 0; i < ddata->pdata->nbuttons; i++) {
+			struct gpio_button_data *bdata = &ddata->data[i];
+			if (wakeup_irq == bdata->irq)
+				gpio_keys_gpio_report_wake(bdata);
+		}
+	}
+
+	return 0;
+}
+#else
+#define gpio_keys_suspend NULL
+#define gpio_keys_resume NULL
+#define gpio_keys_resume_noirq NULL
 #endif
 
-static SIMPLE_DEV_PM_OPS(gpio_keys_pm_ops, gpio_keys_suspend, gpio_keys_resume);
+static const struct dev_pm_ops gpio_keys_pm_ops = {
+	.suspend = gpio_keys_suspend,
+	.resume = gpio_keys_resume,
+	.resume_noirq = gpio_keys_resume_noirq,
+};
 
 static struct platform_driver gpio_keys_device_driver = {
 	.probe		= gpio_keys_probe,

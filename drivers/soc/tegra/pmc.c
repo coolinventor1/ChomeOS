@@ -1790,6 +1790,25 @@ static inline void clear_pmc_sw_wake_status(void)
 		tegra_pmc_writel(0, PMC_SW_WAKE2_STATUS);
 }
 
+int tegra_pmc_get_wakeup_irq(void)
+{
+	struct pmc_wakeup *wake;
+	struct irq_desc *desc;
+	u64 wake_status = read_pmc_wake_status();
+
+	list_for_each_entry(wake, &tegra_lp0_wakeup.wake_list, list) {
+		if (!(wake_status & BIT(wake->wake_mask_offset)))
+			continue;
+
+		desc = irq_to_desc(wake->irq_num);
+		if (!desc || !desc->action || !desc->action->name)
+			continue;
+		return wake->irq_num;
+	}
+
+	return -EINVAL;
+}
+
 /* translate lp0 wake sources back into irqs to catch edge triggered wakeups */
 static void tegra_pmc_wake_syscore_resume(void)
 {

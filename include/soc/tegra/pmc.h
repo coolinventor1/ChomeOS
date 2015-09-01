@@ -150,6 +150,7 @@ int tegra_pmc_hsic_sleep_exit(unsigned int port);
 int tegra_fuse_ps18_latch_set(void);
 int tegra_fuse_ps18_latch_clear(void);
 
+int tegra_pmc_get_wakeup_irq(void);
 #else
 static inline int tegra_powergate_is_powered(int id)
 {
@@ -225,6 +226,10 @@ static inline int tegra_fuse_ps18_latch_clear(void)
 	return -ENOSYS;
 }
 
+static inline int tegra_pmc_get_wakeup_irq(void)
+{
+	return -ENOSYS;
+}
 #endif /* CONFIG_ARCH_TEGRA */
 
 #endif /* __SOC_TEGRA_PMC_H__ */

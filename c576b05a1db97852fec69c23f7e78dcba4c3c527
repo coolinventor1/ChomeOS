@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8429b287_1d607fc9",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-09-01T21:09:30Z",
+      "side": 1,
+      "message": "Right, I actually added this because of getting NULL pointer dereferences during boot. Governors are registered to be sometimes initialized before cpuquiet_probe() is run, and as part of their initialization, some of them will call cpuquiet_get_avg_hotplug_latency()\n\n(See \u003chttps://chromium-review.googlesource.com/#/c/295394/5/drivers/cpuquiet/governors/runnable_threads.c\u003e for how runnables registers itself to be initialized on line 303, and it calls cpuquiet_get_avg_hotplug_latency() on line 259.)",
+      "parentUuid": "e4618eea_78e54d4d",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "c576b05a1db97852fec69c23f7e78dcba4c3c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8429b287_97520e74",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 5
@@ -53,6 +77,24 @@
       "writtenOn": "2015-09-01T20:40:34Z",
       "side": 1,
       "message": "Actually, since you return -EINVAL if the latency_ms is \u003d\u003d 0 then you also need that filled in...",
+      "revId": "c576b05a1db97852fec69c23f7e78dcba4c3c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6424bead_e7ef5e79",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-09-01T21:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "045f8228_59ce0ff0",
       "revId": "c576b05a1db97852fec69c23f7e78dcba4c3c527",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

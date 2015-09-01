@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8429b287_97520e74",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-01T17:44:58Z",
+      "side": 1,
+      "message": "nit: unnecessary newline",
+      "revId": "c576b05a1db97852fec69c23f7e78dcba4c3c527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

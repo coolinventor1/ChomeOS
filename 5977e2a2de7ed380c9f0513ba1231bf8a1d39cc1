@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "a4fdd5ea_857228d4",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-01T03:23:23Z",
+      "side": 1,
+      "message": "1. No, variables on the stack are not zeroed. So its value will be somewhat random.\n2. Okay.",
+      "parentUuid": "c4ee4936_06d3c04a",
+      "revId": "5977e2a2de7ed380c9f0513ba1231bf8a1d39cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee4936_fd4627fa",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.h",
         "patchSetId": 29

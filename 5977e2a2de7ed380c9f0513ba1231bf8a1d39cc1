@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_06d3c04a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-01T03:18:15Z",
+      "side": 1,
+      "message": "1. visible is default 0, isn\u0027t it?\n2. In the latest version, assign mtk_plane-\u003edisp_size after this statement.",
+      "parentUuid": "64091ddd_5d8aafa2",
+      "revId": "5977e2a2de7ed380c9f0513ba1231bf8a1d39cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee4936_fd4627fa",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.h",
         "patchSetId": 29

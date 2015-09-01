@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "045f8228_fefa497c",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-01T16:48:54Z",
+      "side": 1,
+      "message": "This is very unfortunate that we have arch-specific code in a generic driver. This will also give us \"uninitialized variable\" warning on non-tegra kernels.\n\nIs there a generic way of fetching the wakeup irq?",
+      "range": {
+        "startLine": 848,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 42
+      },
+      "revId": "c1ef13c0c5326212ee60617b7117eb71cad5c131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_9611dcd0",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-01T16:48:54Z",
+      "side": 1,
+      "message": "Do we really need to report the rest of the key\u0027s states here? We will also do it in gpio_keys_resume().",
+      "revId": "c1ef13c0c5326212ee60617b7117eb71cad5c131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0484e2ca_3f06a095",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-02T17:25:42Z",
+      "side": 1,
+      "message": "put_user() copies a simple variable to user space.\nHere we need to copy our command response. It consists of few hex bytes.\n\ncopy_to_user() internally takes care of error handling. It returns zero if data is successfully copied to userspace, otherwise an interger is returned which indicates number of bytes that weren\u0027t transferred.",
+      "parentUuid": "248c8586_f18c508a",
+      "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_feb41fed",
         "filename": "drivers/net/wireless/mwifiex/main.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-25T17:37:24Z",
       "side": 1,
       "message": "Why do you need this cast? It appears to me that mwifiex_iwpriv_handler_def already has proper type.",
+      "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4072a51_b0c2786c",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-02T17:25:42Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. We will remove this redundant typecasting in updated version.",
+      "parentUuid": "a47f9520_feb41fed",
       "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

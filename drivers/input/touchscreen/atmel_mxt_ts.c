@@ -1463,19 +1463,13 @@ static int mxt_enter_bl(struct mxt_data *data)
 	ret = mxt_check_device_present(data, false);
 	if (ret) {
 		dev_err(dev, "Failed to check device in BL mode %d.\n", ret);
+		enable_irq(data->irq);
 		goto err_enter_bl;
 	}
 
 	init_completion(&data->bl_completion);
 	enable_irq(data->irq);
 
-	/* Wait for CHG assert to indicate successful reset into bootloader */
-	ret = mxt_wait_for_chg(data, MXT_RESET_TIME);
-	if (ret) {
-		dev_err(dev, "Failed waiting for reset to bootloader %d.\n",
-			ret);
-		goto err_enter_bl;
-	}
 	return 0;
 
 err_enter_bl:

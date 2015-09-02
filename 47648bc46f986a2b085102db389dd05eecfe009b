@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e486eed4_03ea65e3",
+        "filename": "drivers/net/wireless-3.8/mwifiex/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-02T19:44:05Z",
+      "side": 1,
+      "message": "Whole page again :(",
+      "revId": "47648bc46f986a2b085102db389dd05eecfe009b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f1b2a4_ae74d710",
+        "filename": "drivers/net/wireless-3.8/mwifiex/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-02T19:44:05Z",
+      "side": 1,
+      "message": "Why do we need do day \"debug mask\u003d\" when we are reading from debug_mask attribute?",
+      "revId": "47648bc46f986a2b085102db389dd05eecfe009b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

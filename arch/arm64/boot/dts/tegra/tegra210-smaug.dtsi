@@ -483,6 +483,11 @@
 		logger = "enabled";
 		storage = "enabled";
 	};
+
+	ion-tegra {
+		compatible = "nvidia,tegra210-ion-heaps";
+		status = "okay";
+	};
 };
 
 // GEN1_I2C

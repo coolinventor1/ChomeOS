@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "644d9e85_b19abbd4",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-02T23:49:43Z",
+      "side": 1,
+      "message": "I\u0027d rather we did this only on transitioning from the system suspend state since it kills all debouching and other logic we have for normal case.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 2
+      },
+      "revId": "49f8e1063bbf23f5dab1189685407ff301cf5916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

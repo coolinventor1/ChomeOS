@@ -145,6 +145,11 @@ struct ion_heap_ops {
  * heap flags - flags between the heaps and core ion code
  */
 #define ION_HEAP_FLAG_DEFER_FREE (1 << 0)
+/*
+ * Heap memory should be mapped as device memory only. Among other things,
+ * this avoid any speculative accesses done in case of normal memory.
+ */
+#define ION_HEAP_FLAG_DEVICE_MEM (1 << 1)
 
 /**
  * private flags - flags internal to ion
@@ -199,6 +204,17 @@ struct ion_heap {
 
 	int (*debug_show)(struct ion_heap *heap, struct seq_file *, void *);
 };
+
+/**
+ * ion_pgprot_memorytype - determine protection bits based on given parameters
+ * @heap_flags:		heap flags
+ * @buffer_flags:	buffer flags
+ * @pgprot:		given protection bits
+ *
+ * returns protection bits based on heap flags, buffer flags and existing bits.
+ */
+pgprot_t ion_pgprot_memorytype(unsigned long heap_flags,
+			unsigned long buffer_flags, pgprot_t pgprot);
 
 /**
  * ion_buffer_cached - this ion buffer is cached

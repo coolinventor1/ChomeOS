@@ -1454,17 +1454,8 @@ static int mxt_enter_bl(struct mxt_data *data)
 		goto err_enter_bl;
 	}
 
-	/* Wait for bootloader mode ready */
-	msleep(MXT_RESET_TIME);
-
 	/* Change to slave address of bootloader */
 	client->addr = mxt_lookup_bootloader_address(data);
-
-	ret = mxt_check_device_present(data, false);
-	if (ret) {
-		dev_err(dev, "Failed to check device in BL mode %d.\n", ret);
-		goto err_enter_bl;
-	}
 
 	init_completion(&data->bl_completion);
 	enable_irq(data->irq);
@@ -1474,6 +1465,12 @@ static int mxt_enter_bl(struct mxt_data *data)
 	if (ret) {
 		dev_err(dev, "Failed waiting for reset to bootloader %d.\n",
 			ret);
+		goto err_enter_bl;
+	}
+
+	ret = mxt_check_device_present(data, false);
+	if (ret) {
+		dev_err(dev, "Failed to check device in BL mode %d.\n", ret);
 		goto err_enter_bl;
 	}
 	return 0;

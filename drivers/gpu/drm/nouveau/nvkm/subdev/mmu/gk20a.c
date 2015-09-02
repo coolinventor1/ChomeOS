@@ -99,11 +99,13 @@ gk20a_mapping_release(struct kref *ref)
 
 	WARN_ON(!mutex_is_locked(&priv->mapping_lock));
 
+#if 0
 	ret = iommu_unmap(plat->gpu->iommu.domain, mapping->iova,
 			mapping->length);
 	if (ret != mapping->length)
 		nv_error(mmu, "failed to unmap IOMMU address 0x%16llx\n",
 				mapping->iova);
+#endif
 
 	mutex_lock(&plat->gpu->iommu.mutex);
 	nvkm_mm_free(plat->gpu->iommu.mm, &mapping->node);

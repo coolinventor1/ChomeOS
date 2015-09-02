@@ -363,8 +363,11 @@ static irqreturn_t gpio_keys_gpio_isr(int irq, void *dev_id)
 
 	BUG_ON(irq != bdata->irq);
 
-	if (bdata->button->wakeup)
+	if (bdata->button->wakeup) {
 		pm_stay_awake(bdata->input->dev.parent);
+		input_event(bdata->input, EV_KEY, bdata->button->code, 1);
+		input_sync(bdata->input);
+	}
 	if (bdata->timer_debounce)
 		mod_timer(&bdata->timer,
 			jiffies + msecs_to_jiffies(bdata->timer_debounce));

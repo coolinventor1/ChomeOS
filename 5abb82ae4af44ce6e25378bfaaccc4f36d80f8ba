@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "84f1b2a4_b1471a16",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-02T21:26:49Z",
+      "side": 1,
+      "message": "Ah, right, wrq-\u003eu is not a user pointer... OK.\n\nYou are putting too much faith in copy_to_user though. It just validates that address is in user task, not that the user buffer is enough to receive everything. Try allocating a short buffer and see if it gets overwritten or not.",
+      "parentUuid": "0484e2ca_3f06a095",
+      "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_feb41fed",
         "filename": "drivers/net/wireless/mwifiex/main.c",
         "patchSetId": 2

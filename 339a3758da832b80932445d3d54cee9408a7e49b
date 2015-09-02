@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cac639_2b60b9c9",
+        "filename": "drivers/net/wireless-3.8/mwifiex/pcie.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-02T17:01:39Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nEarlier you asked about this extra skb_trim().\nIt is added so that we get correct skb-\u003elen in below change in cmdevt.c (in this patch).\n\nmwifiex_dbg_dump(adapter, EVT_D, \"Event Buf:\",\n\t\t\t\t skb-\u003edata, skb-\u003elen);",
+      "range": {
+        "startLine": 1707,
+        "startChar": 2,
+        "endLine": 1707,
+        "endChar": 10
+      },
+      "revId": "339a3758da832b80932445d3d54cee9408a7e49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1095,10 +1095,6 @@ static int elan_get_sm_version(struct elan_tp_data *data)
 				  ETP_I2C_SM_VERSION_CMD, val);
 	data->sm_version = val[0];
 	data->ic_type = val[1];
-
-	/* exception type, need reset from iap_version */
-	if (data->ic_type == 0xFF)
-		data->ic_type = data->iap_version;
 	return 0;
 }
 
@@ -1769,8 +1765,8 @@ static int elan_input_dev_create(struct elan_tp_data *data)
 
 	data->product_id = elan_get_product_id(data);
 	data->fw_version = elan_get_fw_version(data);
-	data->iap_version = elan_get_iap_version(data);
 	elan_get_sm_version(data);
+	data->iap_version = elan_get_iap_version(data);
 	data->pressure_adjustment = elan_get_pressure_adjustment(data);
 	data->max_x = elan_get_x_max(data);
 	data->max_y = elan_get_y_max(data);
@@ -1780,10 +1776,11 @@ static int elan_input_dev_create(struct elan_tp_data *data)
 	y_res = elan_get_y_resolution(data);
 	max_width = max(data->width_x, data->width_y);
 	min_width = min(data->width_x, data->width_y);
-	ret = elan_get_fwinfo(data->ic_type, &data->fw_vaildpage_count,
+	ret = elan_get_fwinfo(data->iap_version, &data->fw_vaildpage_count,
 			      &data->fw_signature_address);
 	if (ret) {
-		dev_err(&client->dev, "unknown ic type, %d\n", data->ic_type);
+		dev_err(&client->dev,
+			"unknown ic type, %d\n", data->iap_version);
 		goto err_free_device;
 	}
 

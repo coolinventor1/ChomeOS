@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643e7eee_fd3fc7e9",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-02T04:24:28Z",
+      "side": 1,
+      "message": "There is no \"default:\" switch case, which leads to lots of compile warnings.  See crbug.com/527303.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 49
+      },
+      "revId": "24344424bc63c8ec038091d38c2aeef38f0df511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

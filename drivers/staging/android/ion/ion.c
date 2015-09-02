@@ -123,6 +123,18 @@ struct ion_handle {
 	int id;
 };
 
+pgprot_t ion_pgprot_memorytype(unsigned long heap_flags,
+				unsigned long buffer_flags,
+				pgprot_t pgprot)
+{
+	if (heap_flags & ION_HEAP_FLAG_DEVICE_MEM)
+		pgprot = pgprot_device_writecombine(pgprot);
+	else if (!(buffer_flags & ION_FLAG_CACHED))
+		pgprot = pgprot_writecombine(pgprot);
+
+	return pgprot;
+}
+
 bool ion_buffer_fault_user_mappings(struct ion_buffer *buffer)
 {
 	return (buffer->flags & ION_FLAG_CACHED) &&
@@ -489,7 +501,7 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 	struct ion_device *dev = client->dev;
 	struct ion_buffer *buffer = NULL;
 	struct ion_heap *heap;
-	int ret;
+	int ret = 0;
 
 	pr_debug("%s: len %zu align %zu heap_id_mask %u flags %x\n", __func__,
 		 len, align, heap_id_mask, flags);
@@ -507,13 +519,25 @@ struct ion_handle *ion_alloc(struct ion_client *client, size_t len,
 	down_read(&dev->lock);
 	plist_for_each_entry(heap, &dev->heaps, node) {
 		/* if the caller didn't specify this heap id */
+
 		if (!((1 << heap->id) & heap_id_mask))
 			continue;
+
+		if ((heap->flags & ION_HEAP_FLAG_DEVICE_MEM) &&
+				(flags & (ION_FLAG_CACHED |
+						  ION_FLAG_CACHED_NEEDS_SYNC))) {
+			ret = -EINVAL;
+			break;
+		}
+
 		buffer = ion_buffer_create(heap, dev, len, align, flags);
 		if (!IS_ERR(buffer))
 			break;
 	}
 	up_read(&dev->lock);
+
+	if (ret)
+		return ERR_PTR(ret);
 
 	if (buffer == NULL)
 		return ERR_PTR(-ENODEV);
@@ -1038,7 +1062,8 @@ static void ion_buffer_sync_for_device(struct ion_buffer *buffer,
 	for (i = 0; i < pages; i++) {
 		struct page *page = buffer->pages[i];
 
-		if (ion_buffer_page_is_dirty(page))
+		if (ion_buffer_page_is_dirty(page) &&
+			    !(buffer->heap->flags & ION_HEAP_FLAG_DEVICE_MEM))
 			ion_pages_sync_for_device(dev, ion_buffer_page(page),
 							PAGE_SIZE, dir);
 
@@ -1131,8 +1156,8 @@ static int ion_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
 		return 0;
 	}
 
-	if (!(buffer->flags & ION_FLAG_CACHED))
-		vma->vm_page_prot = pgprot_writecombine(vma->vm_page_prot);
+	vma->vm_page_prot = ion_pgprot_memorytype(buffer->heap->flags,
+			buffer->flags, vma->vm_page_prot);
 
 	mutex_lock(&buffer->lock);
 	/* now map it to userspace */
@@ -1418,8 +1443,9 @@ static int ion_sync_for_device(struct ion_client *client, int fd)
 	}
 	buffer = dmabuf->priv;
 
-	dma_sync_sg_for_device(NULL, buffer->sg_table->sgl,
-			       buffer->sg_table->nents, DMA_BIDIRECTIONAL);
+	if (!(buffer->heap->flags & ION_HEAP_FLAG_DEVICE_MEM))
+		dma_sync_sg_for_device(NULL, buffer->sg_table->sgl,
+			           buffer->sg_table->nents, DMA_BIDIRECTIONAL);
 	dma_buf_put(dmabuf);
 	return 0;
 }

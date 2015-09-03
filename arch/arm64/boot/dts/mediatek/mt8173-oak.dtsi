@@ -107,6 +107,20 @@
 			};
 		};
 	};
+
+	spi_gpio1: dsp@0 {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+		gpio-sck = <&pio 69 GPIO_ACTIVE_HIGH>;
+		gpio-miso = <&pio 70 GPIO_ACTIVE_HIGH>;
+		gpio-mosi = <&pio 71 GPIO_ACTIVE_HIGH>;
+		cs-gpios = <&pio 72 GPIO_ACTIVE_HIGH>;
+		num-chipselects = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_pins_a>;
+		status = "okay";
+	};
 };
 
 &i2c0 {
@@ -424,10 +438,10 @@
 
 	spi_pins_a: spi0 {
 		pins_spi {
-			pinmux = <MT8173_PIN_69_SPI_CK__FUNC_SPI_CK_0_>,
-				<MT8173_PIN_70_SPI_MI__FUNC_SPI_MI_0_>,
-				<MT8173_PIN_71_SPI_MO__FUNC_SPI_MO_0_>,
-				<MT8173_PIN_72_SPI_CS__FUNC_SPI_CS_0_>;
+			pinmux = <MT8173_PIN_69_SPI_CK__FUNC_GPIO69>,
+				<MT8173_PIN_70_SPI_MI__FUNC_GPIO70>,
+				<MT8173_PIN_71_SPI_MO__FUNC_GPIO71>,
+				<MT8173_PIN_72_SPI_CS__FUNC_GPIO72>;
 		};
 	};
 };
@@ -652,12 +666,7 @@
 	};
 };
 
-&spi {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_a>;
-	mediatek,pad-select = <0>;
-	status = "okay";
-
+&spi_gpio1 {
 	rt5676_spi: audio-codec@0 {
 		compatible = "realtek,rt5676";
 		reg = <0>;

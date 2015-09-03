@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444dfaad_fc2a2940",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-03T02:13:05Z",
+      "side": 1,
+      "message": "As I understand GPU EDP should set the cap based on regulator capability and limit the GPU pstate. So the highest level below should never be reached on Smaug. We don\u0027t have to comment out this level, right?",
+      "revId": "268df91bd778d89012d8466cd6a328631c16969f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

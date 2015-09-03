@@ -16,6 +16,24 @@
       "revId": "745d755fbb22d7760b30fffa8b0048c20535778f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04d222e7_d25be493",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-03T07:08:44Z",
+      "side": 1,
+      "message": "nvif_unpack sets ret in error conditions here too.",
+      "parentUuid": "44141a88_87a58883",
+      "revId": "745d755fbb22d7760b30fffa8b0048c20535778f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

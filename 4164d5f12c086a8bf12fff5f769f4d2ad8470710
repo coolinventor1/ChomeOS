@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44141a88_a4a8825b",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-09-03T00:17:47Z",
+      "side": 1,
+      "message": "Needs a NULL check (I know this is pre-existing code so it\u0027s OK to put it in a subsequent commit)",
+      "revId": "4164d5f12c086a8bf12fff5f769f4d2ad8470710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141a88_84f74693",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-09-03T00:17:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this line is necessary",
+      "revId": "4164d5f12c086a8bf12fff5f769f4d2ad8470710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

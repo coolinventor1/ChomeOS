@@ -23,15 +23,10 @@
 #include <linux/notifier.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/usb/class-dual-role.h>
 #include <linux/wakelock.h>
 
 #define CROS_EC_USB_POLLING_DELAY msecs_to_jiffies(1000)
-
-enum cros_ec_data_role {
-	DATA_ROLE_DISCONNECTED = 0,
-	DATA_ROLE_UFP = 1,
-	DATA_ROLE_DFP = 2
-};
 
 struct cros_ec_extcon_info {
 	struct device *dev;
@@ -43,8 +38,11 @@ struct cros_ec_extcon_info {
 	struct wake_lock wakelock;
 	bool wakelock_held;
 
-	unsigned int role;
+	unsigned int dr; /* data role */
+	unsigned int pr; /* power role */
 	unsigned int power_type;
+
+	struct dual_role_phy_instance *drp_inst;
 };
 
 /* List of detectable cables */
@@ -143,15 +141,19 @@ static int cros_ec_usb_get_power_type(struct device *dev,
  * @dev: PD device
  * @ec_dev: pointer to cros_ec_device structure to talk to the physical device
  * @port: Port # on device
- * @role: Holds DATA_ROLE_DFP, DATA_ROLE_UFP, or DATA_ROLE_DISCONNECTED
- *	  on command success
+ * @dr: Holds DUAL_ROLE_PROP_DR_HOST, DUAL_ROLE_PROP_DR_DEVICE, or
+ *      DUAL_ROLE_PROP_DR_NONE on command success
+ * @pr: Holds DUAL_ROLE_PROP_PR_SRC, DUAL_ROLE_PROP_PR_SNK, or
+ *      DUAL_ROLE_PROP_PR_NONE on command success
+ *
  *
  * Return: 0 on success, <0 on failure.
  */
 static int cros_ec_usb_get_role(struct device *dev,
 				struct cros_ec_device *ec_dev,
 				unsigned int port,
-				unsigned int *role)
+				unsigned int *dr,
+				unsigned int *pr)
 {
 	struct ec_params_usb_pd_control pd_control;
 	struct ec_response_usb_pd_control_v1 resp;
@@ -166,10 +168,15 @@ static int cros_ec_usb_get_role(struct device *dev,
 	if (ret < 0)
 		return ret;
 
-	if (resp.enabled & (1 << 1))
-		*role = (resp.role & (1 << 1)) ? DATA_ROLE_DFP : DATA_ROLE_UFP;
-	else
-		*role = DATA_ROLE_DISCONNECTED;
+	if (resp.enabled & (1 << 1)) {
+		*dr = (resp.role & (1 << 1)) ? DUAL_ROLE_PROP_DR_HOST
+					     : DUAL_ROLE_PROP_DR_DEVICE;
+		*pr = (resp.role & (1 << 0)) ? DUAL_ROLE_PROP_PR_SRC
+					     : DUAL_ROLE_PROP_PR_SNK;
+	} else {
+		*dr = DUAL_ROLE_PROP_DR_NONE;
+		*pr = DUAL_ROLE_PROP_PR_NONE;
+	}
 
 	return ret;
 }
@@ -199,8 +206,8 @@ static int cros_ec_pd_get_num_ports(struct device *dev,
 
 static const char *cros_ec_usb_role_string(unsigned int role)
 {
-	return DATA_ROLE_DISCONNECTED == role ? "DISCONNECTED" :
-		(DATA_ROLE_DFP == role ? "DFP" : "UFP");
+	return DUAL_ROLE_PROP_DR_NONE == role ? "DISCONNECTED" :
+		(DUAL_ROLE_PROP_DR_HOST == role ? "DFP" : "UFP");
 }
 
 static const char *cros_ec_usb_power_type_string(unsigned int type)
@@ -271,7 +278,7 @@ static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 	struct device *dev = info->dev;
 	struct cros_ec_device *ec = info->ec;
 	int err;
-	unsigned int role, power_type;
+	unsigned int dr, pr, power_type;
 
 	err = cros_ec_usb_get_power_type(dev, ec, 0, &power_type);
 	if (err) {
@@ -279,25 +286,26 @@ static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 		return;
 	}
 
-	err = cros_ec_usb_get_role(dev, ec, 0, &role);
+	err = cros_ec_usb_get_role(dev, ec, 0, &dr, &pr);
 	if (err) {
 		dev_err(dev, "failed getting role err = %d\n", err);
 		return;
 	}
 
-	if (info->role != role || info->power_type != power_type) {
+	if (info->dr != dr || info->power_type != power_type) {
 		bool host_connected = false, device_connected = false;
 
 		dev_dbg(dev, "Type/Role switch! type = %s role = %s\n",
 			cros_ec_usb_power_type_string(power_type),
-			cros_ec_usb_role_string(role));
-		info->role = role;
+			cros_ec_usb_role_string(dr));
+		info->dr = dr;
+		info->pr = pr;
 		info->power_type = power_type;
 
-		if (role == DATA_ROLE_UFP &&
+		if (dr == DUAL_ROLE_PROP_DR_DEVICE &&
 		    !cros_ec_usb_power_type_is_wall_wart(power_type))
 			device_connected = true;
-		else if (role == DATA_ROLE_DFP)
+		else if (dr == DUAL_ROLE_PROP_DR_HOST)
 			host_connected = true;
 
 		/* Set a wakelock if device is connected, otherwise release */
@@ -315,6 +323,7 @@ static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 		extcon_set_cable_state(info->edev,
 				       usb_type_c_cable[EXTCON_CABLE_USB],
 				       device_connected);
+		dual_role_instance_changed(info->drp_inst);
 	}
 }
 
@@ -338,6 +347,116 @@ static int extcon_cros_ec_event(struct notifier_block *nb,
 		return NOTIFY_DONE;
 	}
 }
+
+static int extcon_cros_ec_force_power_role(struct cros_ec_extcon_info *info,
+					   unsigned int new_pr)
+{
+	struct device *dev = info->dev;
+	struct cros_ec_device *ec = info->ec;
+	struct ec_params_charge_port_override p;
+	int ret;
+
+	dev_info(dev, "Force Power Role to %d (from %d)\n", new_pr, info->pr);
+
+	if (new_pr == info->pr)
+		return 0;
+
+	switch (new_pr) {
+	case DUAL_ROLE_PROP_PR_SRC:
+		p.override_port = OVERRIDE_DONT_CHARGE;
+		break;
+	case DUAL_ROLE_PROP_PR_SNK:
+		p.override_port = 0;
+		break;
+	case DUAL_ROLE_PROP_PR_NONE:
+	default:
+		return -EINVAL;
+	}
+
+	ret = cros_ec_pd_command(dev, ec, EC_CMD_PD_CHARGE_PORT_OVERRIDE, 0,
+				 (uint8_t *)&p, sizeof(p), NULL, 0);
+	dev_dbg(dev, "EC charge port override to %d = %d\n",
+		p.override_port, ret);
+
+	return ret;
+}
+
+static int extcon_drp_get_prop(struct dual_role_phy_instance *inst,
+			enum dual_role_property prop,
+			unsigned int *val)
+{
+	struct cros_ec_extcon_info *info = dual_role_get_drvdata(inst);
+	int ret = 0;
+
+	if (!info)
+		return -EINVAL;
+
+	switch (prop) {
+	case DUAL_ROLE_PROP_MODE:
+		*val = info->pr == DUAL_ROLE_PROP_PR_SRC ?
+			DUAL_ROLE_PROP_MODE_DFP :
+			(info->pr == DUAL_ROLE_PROP_PR_SNK ?
+				DUAL_ROLE_PROP_MODE_UFP :
+				DUAL_ROLE_PROP_MODE_NONE);
+		break;
+	case DUAL_ROLE_PROP_PR:
+		*val = info->pr;
+		break;
+	case DUAL_ROLE_PROP_DR:
+		*val = info->dr;
+		break;
+	default:
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+static int extcon_drp_is_writeable(struct dual_role_phy_instance *inst,
+				enum dual_role_property prop)
+{
+	return prop == DUAL_ROLE_PROP_PR ? 1 : 0;
+}
+
+static int extcon_drp_set_prop(struct dual_role_phy_instance *inst,
+				enum dual_role_property prop,
+				const unsigned int *val)
+{
+	struct cros_ec_extcon_info *info = dual_role_get_drvdata(inst);
+	int ret = 0;
+
+	if (!info)
+		return -EINVAL;
+
+	switch (prop) {
+	case DUAL_ROLE_PROP_PR:
+		ret = extcon_cros_ec_force_power_role(info, *val);
+		break;
+	case DUAL_ROLE_PROP_MODE:
+	case DUAL_ROLE_PROP_DR:
+	default:
+		ret = -EINVAL;
+	}
+
+
+	return ret;
+}
+
+static enum dual_role_property extcon_drp_properties[] = {
+	DUAL_ROLE_PROP_MODE,
+	DUAL_ROLE_PROP_PR,
+	DUAL_ROLE_PROP_DR,
+};
+
+static struct dual_role_phy_desc extcon_drp_desc = {
+		.name = "otg_default",
+		.supported_modes = DUAL_ROLE_SUPPORTED_MODES_DFP_AND_UFP,
+		.properties = extcon_drp_properties,
+		.num_properties = ARRAY_SIZE(extcon_drp_properties),
+		.get_property = extcon_drp_get_prop,
+		.set_property = extcon_drp_set_prop,
+		.property_is_writeable = extcon_drp_is_writeable,
+};
 
 static int extcon_cros_ec_probe(struct platform_device *pdev)
 {
@@ -378,9 +497,18 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	info->role = DATA_ROLE_DISCONNECTED;
+	info->dr = DUAL_ROLE_PROP_DR_NONE;
+	info->pr = DUAL_ROLE_PROP_PR_NONE;
 
 	platform_set_drvdata(pdev, info);
+
+	if (IS_ENABLED(CONFIG_DUAL_ROLE_USB_INTF)) {
+		struct dual_role_phy_instance *inst;
+
+		inst = devm_dual_role_instance_register(dev, &extcon_drp_desc);
+		inst->drv_data = info;
+		info->drp_inst = inst;
+	}
 
 	/* Get PD events from the EC */
 	info->notifier.notifier_call = extcon_cros_ec_event;
@@ -404,6 +532,10 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 static int extcon_cros_ec_remove(struct platform_device *pdev)
 {
 	struct cros_ec_extcon_info *info = platform_get_drvdata(pdev);
+	struct device *dev = &pdev->dev;
+
+	if (IS_ENABLED(CONFIG_DUAL_ROLE_USB_INTF))
+		devm_dual_role_instance_unregister(dev, info->drp_inst);
 
 	blocking_notifier_chain_unregister(&info->ec->event_notifier,
 					   &info->notifier);

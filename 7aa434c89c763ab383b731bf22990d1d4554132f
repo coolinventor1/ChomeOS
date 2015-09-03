@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "0484e2ca_8e0e983e",
+        "filename": "drivers/cpuquiet/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1131119
+      },
+      "writtenOn": "2015-09-03T01:04:25Z",
+      "side": 1,
+      "message": "There\u0027s also a difference in performance though, so maybe it does still make sense to have the option of turning it off?",
+      "parentUuid": "248c8586_c4029049",
+      "revId": "7aa434c89c763ab383b731bf22990d1d4554132f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_7ecee4a7",
         "filename": "drivers/cpuquiet/cpuquiet.c",
         "patchSetId": 3

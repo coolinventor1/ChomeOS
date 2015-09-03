@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c452ca50_bb5b9394",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-09-03T18:17:45Z",
+      "side": 1,
+      "message": "Just making sure they won\u0027t be needing entries into the tegra_devclks array too?",
+      "range": {
+        "startLine": 2339,
+        "startChar": 94,
+        "endLine": 2339,
+        "endChar": 96
+      },
+      "revId": "b5b5cce2a6e16b7a30a14735a3aa812a87e2f0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

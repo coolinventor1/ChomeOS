@@ -28,8 +28,11 @@
 #include <linux/sysfs.h>
 #include <linux/clk.h>
 #include <linux/firmware.h>
+#include <linux/acpi.h>
 
+#include "rt5677.h"
 #include "rt5677-spi.h"
+#include "rt5677-hotword.h"
 
 #define RT5677_SPI_BURST_LEN	240
 #define RT5677_SPI_HEADER	5
@@ -226,15 +229,38 @@ EXPORT_SYMBOL_GPL(rt5677_spi_write_firmware);
 static int rt5677_spi_probe(struct spi_device *spi)
 {
 	g_spi = spi;
-	return 0;
+	return rt5677_hotword_init(&spi->dev);
 }
+
+static int rt5677_spi_remove(struct spi_device *spi)
+{
+	return rt5677_hotword_free(&spi->dev);
+}
+
+static const struct spi_device_id rt5677_spi_id[] = {
+	{ "rt5677", RT5677 },
+	{ "rt5676", RT5676 },
+	{ }
+};
+MODULE_DEVICE_TABLE(spi, rt5677_spi_id);
+
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id rt5677_spi_acpi_id[] = {
+	{ "RT5677AA", 0 },
+	{ }
+};
+MODULE_DEVICE_TABLE(acpi, rt5677_spi_acpi_id);
+#endif
 
 static struct spi_driver rt5677_spi_driver = {
 	.driver = {
-		.name = "rt5677",
+		.name = "rt5677spi",
 		.owner = THIS_MODULE,
+		.acpi_match_table = ACPI_PTR(rt5677_spi_acpi_id),
 	},
 	.probe = rt5677_spi_probe,
+	.remove = rt5677_spi_remove,
+	.id_table = rt5677_spi_id,
 };
 module_spi_driver(rt5677_spi_driver);
 

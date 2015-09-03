@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84ae1264_8c6f8b81",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-03T13:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244806a0_9e93191b",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "dfb71a2c1af9636357a402d8def5171a94ac8d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84ae1264_2c61b796",
         "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-03T13:07:00Z",
       "side": 1,
       "message": "not this",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "dfb71a2c1af9636357a402d8def5171a94ac8d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cac639_8bd0cd56",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-03T13:53:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84ae1264_2c61b796",
       "range": {
         "startLine": 75,
         "startChar": 0,

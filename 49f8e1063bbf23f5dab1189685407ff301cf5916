@@ -22,6 +22,30 @@
       "revId": "49f8e1063bbf23f5dab1189685407ff301cf5916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "244806a0_7e5bad1f",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-09-04T00:17:55Z",
+      "side": 1,
+      "message": "So I think we still need to go through here because the arch-specific code is not allowed in patch set 1 \u0026 3.\n\nCould you share me more about how does it kill all debouching and other logic for normal case? Or some better solution to handle this?",
+      "parentUuid": "644d9e85_b19abbd4",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 2
+      },
+      "revId": "49f8e1063bbf23f5dab1189685407ff301cf5916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "249c8629_a477089a",
+        "filename": "include/drm/drm_panel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T15:18:30Z",
+      "side": 1,
+      "message": "I don\u0027t like defining zero values. It requires the user of the flag to know whether it\u0027s 0 or 1. Let\u0027s just define the high and make low implicit.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "8c9f63004d8d3a1557afa25ffdc82df6ea8d0ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

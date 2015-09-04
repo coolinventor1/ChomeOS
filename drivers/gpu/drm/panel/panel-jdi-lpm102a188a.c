@@ -328,6 +328,8 @@ static int panel_jdi_get_modes(struct drm_panel *panel)
 
 	panel->connector->display_info.width_mm = 211;
 	panel->connector->display_info.height_mm = 148;
+	panel->connector->display_info.tearing_effect_pol = false;
+	panel->connector->display_info.supports_psr = true;
 
 	return 1;
 }

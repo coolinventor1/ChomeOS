@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8497f201_cc2d8260",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:57:06Z",
+      "side": 1,
+      "message": "Comments like this aren\u0027t that useful.",
+      "range": {
+        "startLine": 1661,
+        "startChar": 46,
+        "endLine": 1661,
+        "endChar": 56
+      },
+      "revId": "ca230d0d7ee910ea2de4a48a623217372c6c0eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

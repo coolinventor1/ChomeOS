@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8497f201_4c973209",
+        "filename": "drivers/ata/ahci_tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be converted to tegra_powergate_power_off() now?  Same goes for all the other drivers.",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 55
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_6b3c6092",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "Do we still need the nvjpg clock?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_8a92fd17",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "These dependencies could be expressed in DT.",
+      "range": {
+        "startLine": 751,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 2
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8497f201_acc4b62b",
+        "filename": "drivers/usb/gadget/udc/tegra_xudc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3256,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "This should be moved to tegra_xudc_clk_enable() along with dev_clk.",
+      "range": {
+        "startLine": 3256,
+        "startChar": 0,
+        "endLine": 3256,
+        "endChar": 34
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_69d30797",
+        "filename": "drivers/usb/gadget/udc/tegra_xudc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3323,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "And the clk_disable_unprepare()s here should be moved to tegra_xudc_clk_disable().",
+      "range": {
+        "startLine": 3319,
+        "startChar": 0,
+        "endLine": 3323,
+        "endChar": 50
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "644d9e85_f37ef2ee",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "clk_prepare_enable()s should get moved to tegra_xhci_clk_enable().",
+      "range": {
+        "startLine": 1096,
+        "startChar": 0,
+        "endLine": 1101,
+        "endChar": 37
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_cb41f400",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "And clk_disable_unprepare()s should get moved to tegra_xhci_clk_disable().",
+      "range": {
+        "startLine": 1209,
+        "startChar": 0,
+        "endLine": 1213,
+        "endChar": 50
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_89af6bfc",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "If the ordering of the clk_disable_unpreapre()s doesn\u0027t matter, could we just call tegra_xhci_clk_disable() at the end of this function?",
+      "range": {
+        "startLine": 1422,
+        "startChar": 1,
+        "endLine": 1422,
+        "endChar": 38
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141a88_0e69ac04",
+        "filename": "drivers/usb/host/xhci-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "Similar to my comment in tegra_xhci_powergate(), could we combine the clk_prepare_enable()s and just call tegra_xhci_clk_enable()?",
+      "range": {
+        "startLine": 1533,
+        "startChar": 1,
+        "endLine": 1533,
+        "endChar": 37
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cce27b_7f5b881f",
+        "filename": "include/soc/tegra/pmc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "We should no longer need to export these.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 44
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_cb6fb480",
+        "filename": "include/soc/tegra/pmc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T22:35:28Z",
+      "side": 1,
+      "message": "Or these.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "0d215b070ffb3f88365cfa2fa834c65ff2f36fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "644d9e85_76a310a1",
+        "filename": "sound/soc/tegra-alt/tegra210_i2s_alt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T23:03:36Z",
+      "side": 1,
+      "message": "Not sure these temporaries are all that useful.",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 35
+      },
+      "revId": "ef5350deac50cb7ebf49995d9ef4334c5ffdd874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

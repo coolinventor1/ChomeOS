@@ -540,6 +540,8 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 	u64 tmp;
 
 	clk_n = hdmi_compute_n(hdmi->sample_rate, pixel_clk);
+	pr_info("DOUG: freq=%u, pixel_clk=%lu, n=%u\n", hdmi->sample_rate, pixel_clk, clk_n);
+
 	/*
 	 * Compute the CTS value from the N value.  Note that CTS and N
 	 * can be up to 20 bits in total, so we need 64-bit math.  Also

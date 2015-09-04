@@ -1214,7 +1214,13 @@ retry:
 		if (err)
 			goto out;
 	}
+printk(KERN_ERR "mmc...discard_rq(%s) %s from %u cnt 0x%x (size %d MiB)\n",
+                mmc_hostname(card->host),
+		arg == MMC_DISCARD_ARG ? "DISCARD" :
+			arg == MMC_TRIM_ARG ? "TRIM" : "ERASE",
+		from, nr, nr/2048);
 	err = mmc_erase(card, from, nr, arg);
+printk(KERN_ERR "mmc...discard_rq(%s) err %d\n", mmc_hostname(card->host), err);
 out:
 	if (err == -EIO && !mmc_blk_reset(md, card->host, type))
 		goto retry;
@@ -1230,7 +1236,8 @@ static int mmc_blk_issue_secdiscard_rq(struct mmc_queue *mq,
 {
 	struct mmc_blk_data *md = mq->data;
 	struct mmc_card *card = md->queue.card;
-	unsigned int from, nr, arg;
+	sector_t from, nr;
+	unsigned int arg;
 	int err = 0, type = MMC_BLK_SECDISCARD;
 
 	if (!(mmc_can_secure_erase_trim(card))) {
@@ -1258,7 +1265,13 @@ retry:
 			goto out_retry;
 	}
 
+printk(KERN_ERR "mmc..._secdiscard_rq(%s) %s from %u cnt 0x%x (size %d MiB)\n",
+		mmc_hostname(card->host),
+		arg == MMC_SECURE_TRIM1_ARG ? "TRIM1" : "ERASE",
+		from, nr, nr/2048);
+
 	err = mmc_erase(card, from, nr, arg);
+printk(KERN_ERR "mmc..._secdiscard_rq(%s) err %d\n", mmc_hostname(card->host), err);
 	if (err == -EIO)
 		goto out_retry;
 	if (err)

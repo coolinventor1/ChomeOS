@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c48d6af4_a925a589",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T15:54:15Z",
+      "side": 1,
+      "message": "How does this work for the dpms path?",
+      "range": {
+        "startLine": 850,
+        "startChar": 1,
+        "endLine": 851,
+        "endChar": 9
+      },
+      "revId": "9074a2fdd1bdc392fb547f67aa56cbb3f9729a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4466da37_3adf79cf",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T15:54:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be stored in dc, we should try to minimize dc interaction as much as possible in this driver since it\u0027s a layer violation.\n\nIt probably belongs in tegra_output.",
+      "range": {
+        "startLine": 866,
+        "startChar": 5,
+        "endLine": 866,
+        "endChar": 34
+      },
+      "revId": "9074a2fdd1bdc392fb547f67aa56cbb3f9729a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "249c8629_243218d7",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T15:54:15Z",
+      "side": 1,
+      "message": "This isn\u0027t related to the change.",
+      "range": {
+        "startLine": 869,
+        "startChar": 1,
+        "endLine": 871,
+        "endChar": 53
+      },
+      "revId": "9074a2fdd1bdc392fb547f67aa56cbb3f9729a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

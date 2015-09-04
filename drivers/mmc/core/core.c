@@ -2205,6 +2205,10 @@ unsigned int mmc_calc_max_discard(struct mmc_card *card)
 	}
 	pr_debug("%s: calculated max. discard sectors %u for timeout %u ms\n",
 		 mmc_hostname(host), max_discard, host->max_busy_timeout);
+
+printk(KERN_ERR "%s: max_discard 0x%x max_trim 0x%x max_busy_timeout %u ms\n",
+		 mmc_hostname(host), max_discard, max_trim, host->max_busy_timeout);
+
 	return max_discard;
 }
 EXPORT_SYMBOL(mmc_calc_max_discard);

@@ -22,6 +22,30 @@
       "revId": "b5b5cce2a6e16b7a30a14735a3aa812a87e2f0a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04594273_bdbc2b42",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-04T02:19:54Z",
+      "side": 1,
+      "message": "Yes they don\u0027t need to be in tegra_devclks.",
+      "parentUuid": "c452ca50_bb5b9394",
+      "range": {
+        "startLine": 2339,
+        "startChar": 94,
+        "endLine": 2339,
+        "endChar": 96
+      },
+      "revId": "b5b5cce2a6e16b7a30a14735a3aa812a87e2f0a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

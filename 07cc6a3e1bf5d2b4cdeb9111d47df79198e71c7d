@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_e03b1cf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4fb1585_d8c0f375",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_4ccb9295",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "I only see ELCG_RUN being used... is there any intention to use the others?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 2
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_9f2557b6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "yes other options will be used as well.",
+      "parentUuid": "e4434d7f_4ccb9295",
       "range": {
         "startLine": 102,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "a4fdd5ea_ff1a9b73",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "yes , in later patches.",
+      "parentUuid": "a4a8755c_40f70100",
+      "range": {
+        "startLine": 1596,
+        "startChar": 38,
+        "endLine": 1596,
+        "endChar": 42
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84929164_ceb30380",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_61427014",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84929164_ceb30380",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4a9e95f_cda32bb2",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "Move masking out gate_ctrl[1:0] from the switch statement since it\u0027s done in each case.",
+      "range": {
+        "startLine": 1612,
+        "startChar": 2,
+        "endLine": 1612,
+        "endChar": 33
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4f34d19_c1bf0479",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1612,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a9e95f_cda32bb2",
       "range": {
         "startLine": 1612,
         "startChar": 2,
@@ -151,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "a4fdd5ea_1f32e7f6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "243ac5f6_ec71d003",
+      "range": {
+        "startLine": 1628,
+        "startChar": 28,
+        "endLine": 1628,
+        "endChar": 36
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_0cc18a77",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -162,6 +294,30 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "If we\u0027re just setting the register to 0, then what\u0027s the point of the read?",
+      "range": {
+        "startLine": 1630,
+        "startChar": 0,
+        "endLine": 1632,
+        "endChar": 30
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_77551048",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "e4434d7f_0cc18a77",
       "range": {
         "startLine": 1630,
         "startChar": 0,
@@ -197,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_83ba24a3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "a4fb1585_f867af17",
+      "range": {
+        "startLine": 1634,
+        "startChar": 0,
+        "endLine": 1636,
+        "endChar": 30
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c471e91c_642bff06",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
         "patchSetId": 2
@@ -208,6 +388,24 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "nit: Newline after this struct.",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_7f7deb8a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c471e91c_642bff06",
       "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -231,6 +429,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_c156e4da",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84929164_ce8ce3c0",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4aeed64_7a667348",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
         "patchSetId": 2
@@ -242,6 +458,30 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "Then maybe they should be declared static inline then? :)",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 29
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_582c8198",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4aeed64_7a667348",
       "range": {
         "startLine": 301,
         "startChar": 0,
@@ -277,6 +517,30 @@
     },
     {
       "key": {
+        "uuid": "0406a1cf_976b840f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a8755c_a017d5d3",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 305,
+        "endChar": 4
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4a8755c_6019dd03",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
         "patchSetId": 2
@@ -288,6 +552,30 @@
       "writtenOn": "2015-08-19T22:29:29Z",
       "side": 1,
       "message": "ARRAY_SIZE(gk20a_slcg_gr)?  Same goes for the functions below.",
+      "range": {
+        "startLine": 306,
+        "startChar": 12,
+        "endLine": 306,
+        "endChar": 62
+      },
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_b7668847",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4a8755c_6019dd03",
       "range": {
         "startLine": 306,
         "startChar": 12,
@@ -317,6 +605,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_43be4cab",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "removed.\nnot needed now.",
+      "parentUuid": "84929164_ee899fad",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_cb7f6a84",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
         "patchSetId": 2
@@ -328,6 +634,24 @@
       "writtenOn": "2015-08-20T08:00:18Z",
       "side": 1,
       "message": "Aren\u0027t all the functions identical, just the used array is different? Also I believe Andrew noticed that prod seems to be always true. This could be greatly simplified.",
+      "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_bff7739a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a_gating_reglist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-04T11:21:16Z",
+      "side": 1,
+      "message": "thanks for correction.\nusing a common function now.",
+      "parentUuid": "e48d0d46_cb7f6a84",
       "revId": "07cc6a3e1bf5d2b4cdeb9111d47df79198e71c7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

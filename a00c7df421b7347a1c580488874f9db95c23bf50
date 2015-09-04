@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04594273_40afe2b7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1129445
+      },
+      "writtenOn": "2015-09-04T11:36:57Z",
+      "side": 1,
+      "message": "Is ELCG programming missing for GM20B?",
+      "revId": "a00c7df421b7347a1c580488874f9db95c23bf50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

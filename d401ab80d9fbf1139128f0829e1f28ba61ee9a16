@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44141a88_de274576",
+        "filename": "drivers/input/keyboard/gpio_keys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-04T16:36:57Z",
+      "side": 1,
+      "message": "The \"button\" does not have to be a key. It can be a switch, or something emitting absolute events. I believe this workaround is only needed for buttons that are keys.\n\nAlso, the version you posted runs *always* instead of only simulating key press event while we consider the device suspended. That mean you do not engage debounce, if it is defined for the button (to let the key state settle).",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 2
+      },
+      "revId": "d401ab80d9fbf1139128f0829e1f28ba61ee9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

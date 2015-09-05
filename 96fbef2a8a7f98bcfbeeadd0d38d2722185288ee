@@ -22,6 +22,30 @@
       "revId": "96fbef2a8a7f98bcfbeeadd0d38d2722185288ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_ac4b6b47",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:13:47Z",
+      "side": 1,
+      "message": "Yes, I will fix this as \"_tegra_powergate_set(id, false)\" in previous patch.",
+      "parentUuid": "64159e82_ceff92d4",
+      "range": {
+        "startLine": 675,
+        "startChar": 1,
+        "endLine": 675,
+        "endChar": 37
+      },
+      "revId": "96fbef2a8a7f98bcfbeeadd0d38d2722185288ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44a89a5b_876d28fb",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T03:21:35Z",
+      "side": 1,
+      "message": "OK, I will do this.",
+      "parentUuid": "44141a88_8e4e3c34",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "8d43992c4a52c9283e5ac4d79de42086d644e4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "644d9e85_762c30c9",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-04T23:00:44Z",
       "side": 1,
       "message": "So is this a clk mux?  Can we represent it properly in the common clock framework?\n\nI\u0027d really like to avoid reaching directly into the clock registers from separate drivers...",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8d43992c4a52c9283e5ac4d79de42086d644e4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45b4e6b_7c3735af",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T03:21:35Z",
+      "side": 1,
+      "message": "CSI can be clocked by PLL_D (in SoC) or MIPI Brick but unfortunately MIPI Brick is not a clock in CCF, that\u0027s why we need to touch the bit directly.",
+      "parentUuid": "644d9e85_762c30c9",
       "range": {
         "startLine": 83,
         "startChar": 0,

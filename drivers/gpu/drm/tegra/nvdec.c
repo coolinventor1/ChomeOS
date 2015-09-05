@@ -29,11 +29,11 @@
 #include "drm.h"
 #include "falcon.h"
 
-#define NVDEC_MAX_CLK_RATE				716800000
-#define MC_SECURITY_CAREVEOUT1				0x70019c0c
-#define MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET		0x04
-#define MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET	0x08
-#define IOREMAP_COUNT					0x0c
+#define NVDEC_MAX_CLK_RATE			716800000
+#define MC_SECURITY_CAREVEOUT1			0x70019c0c
+#define MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET	  0x04
+#define MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET   0x08
+#define IOREMAP_COUNT				  0x0c
 
 struct nvdec_bl_shared_data {
 	u32 ls_fw_start_addr;
@@ -62,6 +62,8 @@ struct nvdec {
 	struct clk *cbus_clk;
 	struct clk *nvjpg_clk;
 	struct clk *emc_clk;
+	struct clk *fuse;
+	struct clk *kfuse;
 	struct reset_control *rst;
 	struct reset_control *nvjpg_rst;
 
@@ -121,6 +123,11 @@ static int nvdec_power_on(struct device *dev)
 	if (err)
 		return err;
 
+	err = clk_prepare_enable(nvdec->emc_clk);
+	if (err) {
+		printk("VVP : %s[%d]", __func__, __LINE__);
+		goto err_emc_clk;
+	}
 	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
 		err = falcon_power_on(&nvdec->falcon_ls);
 		if (err) {
@@ -129,9 +136,6 @@ static int nvdec_power_on(struct device *dev)
 		}
 	}
 
-	err = clk_prepare_enable(nvdec->emc_clk);
-	if (err)
-		goto err_emc_clk;
 
 	/* NVDEC needs NVJPG to be powered up first */
 	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_NVJPG,
@@ -147,8 +151,21 @@ static int nvdec_power_on(struct device *dev)
 	err = clk_prepare_enable(nvdec->cbus_clk);
 	if (err)
 		goto err_nvdec_cbus_clk;
+
+	err = clk_prepare_enable(nvdec->fuse);
+	if (err)
+		goto err_nvdec_fuse_clk;
+
+	err = clk_prepare_enable(nvdec->kfuse);
+	if (err)
+		goto err_nvdec_kfuse_clk;
+
 	return 0;
 
+err_nvdec_kfuse_clk:
+	clk_disable_unprepare(nvdec->fuse);
+err_nvdec_fuse_clk:
+	clk_disable_unprepare(nvdec->cbus_clk);
 err_nvdec_cbus_clk:
 	tegra_powergate_power_off(nvdec->config->powergate_id);
 err_powergate_nvdec:
@@ -288,7 +305,7 @@ static const struct host1x_client_ops nvdec_client_ops = {
 };
 
 static int nvdec_open_channel(struct tegra_drm_client *client,
-			      struct tegra_drm_context *context)
+				  struct tegra_drm_context *context)
 {
 	struct nvdec *nvdec = to_nvdec(client);
 	void __iomem *wpr;
@@ -313,7 +330,7 @@ static int nvdec_open_channel(struct tegra_drm_client *client,
 	}
 
 	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
-		size_t fb_data_offset;
+		size_t fb_data_offset = 0;
 		u32 wpr_addr_lo, wpr_addr_hi;
 		struct nvdec_bl_shared_data shared_data;
 
@@ -356,8 +373,10 @@ static int nvdec_open_channel(struct tegra_drm_client *client,
 	return 0;
 
 error_nvdec_channel_exit:
-	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER))
+	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)){
+		iounmap(wpr);
 		falcon_free_ucode(&nvdec->falcon_ls);
+	}
 error_nvdec_free_ucode_bl:
 	falcon_free_ucode(&nvdec->falcon_bl);
 error_host1x_module_idle:
@@ -401,7 +420,7 @@ static int nvdec_falcon_mem_alloc(struct nvdec *nvdec,
 
 	*bo = tegra_bo_create(dev, size, 0);
 	(*bo)->vaddr = vmap((*bo)->pages, (*bo)->num_pages, VM_MAP,
-			 pgprot_noncached(PAGE_KERNEL));
+			 pgprot_writecombine(PAGE_KERNEL));
 	if (!(*bo)->vaddr) {
 		dev_err(nvdec->dev, "dma memory allocation failed");
 		return -ENOMEM;
@@ -427,11 +446,10 @@ static void *nvdec_falcon_bl_alloc(struct falcon *falcon, size_t size,
 }
 
 static void nvdec_falcon_bl_free(struct falcon *falcon, size_t size,
-			      dma_addr_t paddr, void *vaddr)
+				  dma_addr_t paddr, void *vaddr)
 {
-	struct nvdec *nvdec = container_of(falcon, struct nvdec, falcon_bl);
+	struct nvdec *nvdec = (struct nvdec *)falcon;
 	DEFINE_DMA_ATTRS(attrs);
-
 	dma_free_attrs(nvdec->dev, size, vaddr, paddr, &attrs);
 }
 
@@ -454,7 +472,7 @@ static void *nvdec_falcon_ls_alloc(struct falcon *falcon, size_t size,
 static void nvdec_falcon_ls_free(struct falcon *falcon, size_t size,
 				dma_addr_t paddr, void *vaddr)
 {
-	struct nvdec *nvdec = container_of(falcon, struct nvdec, falcon_ls);
+	struct nvdec *nvdec = (struct nvdec *)falcon;
 	DEFINE_DMA_ATTRS(attrs);
 
 	dma_free_attrs(nvdec->dev, size, vaddr, paddr, &attrs);
@@ -538,6 +556,19 @@ static int nvdec_probe(struct platform_device *pdev)
 		dev_err(dev, "cannot get emc clock\n");
 		return PTR_ERR(nvdec->emc_clk);
 	}
+
+	nvdec->kfuse = devm_clk_get(dev, "kfuse");
+	if (IS_ERR(nvdec->kfuse)) {
+		dev_err(dev, "cannot get kfuse clock\n");
+		return PTR_ERR(nvdec->kfuse);
+	}
+
+	nvdec->fuse = devm_clk_get(dev, "fuse");
+	if (IS_ERR(nvdec->fuse)) {
+		dev_err(dev, "cannot get fuse clock\n");
+		return PTR_ERR(nvdec->fuse);
+	}
+
 	nvdec->rst = devm_reset_control_get(&pdev->dev, "nvdec");
 	if (IS_ERR(nvdec->rst)) {
 		dev_err(dev, "cannot get reset\n");
@@ -654,7 +685,7 @@ static int __maybe_unused nvdec_runtime_resume(struct device *dev)
 	if (err)
 		return err;
 
-	return falcon_boot(&nvdec->falcon_bl, nvdec->config->ucode_name);
+	return 0;
 }
 
 static int __maybe_unused nvdec_suspend(struct device *dev)
@@ -683,7 +714,7 @@ static int __maybe_unused nvdec_resume(struct device *dev)
 		return err;
 	}
 
-	return falcon_boot(&nvdec->falcon_bl, nvdec->config->ucode_name);
+	return 0;
 }
 
 static const struct dev_pm_ops nvdec_pm_ops = {

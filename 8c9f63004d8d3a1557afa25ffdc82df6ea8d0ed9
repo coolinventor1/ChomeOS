@@ -22,6 +22,30 @@
       "revId": "8c9f63004d8d3a1557afa25ffdc82df6ea8d0ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45b4e6b_bc20ad62",
+        "filename": "include/drm/drm_panel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-09-05T09:21:03Z",
+      "side": 1,
+      "message": "That\u0027s fine",
+      "parentUuid": "249c8629_a477089a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "8c9f63004d8d3a1557afa25ffdc82df6ea8d0ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

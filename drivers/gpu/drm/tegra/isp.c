@@ -312,6 +312,9 @@ static int isp_probe(struct platform_device *pdev)
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_set_autosuspend_delay(dev, 5000);
 
+	/* HACK: Keep the device active all the time. */
+	pm_runtime_get(dev);
+
 	dev_info(&pdev->dev, "initialized");
 
 	return 0;

@@ -151,6 +151,10 @@
 		cpu_on	      = <0x84000003>;
 	};
 
+	arm_pmu: arm-pmu {
+		compatible = "arm,armv8-pmuv3";
+	};
+
 	clk26m: oscillator@0 {
 		compatible = "fixed-clock";
 		#clock-cells = <0>;

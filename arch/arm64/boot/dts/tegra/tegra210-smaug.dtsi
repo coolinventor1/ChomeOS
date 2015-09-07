@@ -182,6 +182,7 @@
 			gpio-key,wakeup;
 			nvidia,pmc-wakeup = <&pmc
 				PMC_WAKE_TYPE_GPIO 24 PMC_TRIGGER_TYPE_NONE>;
+			nvidia,pmc-wakeup-report-gpio-key-pressed;
 		};
 
 		lid {

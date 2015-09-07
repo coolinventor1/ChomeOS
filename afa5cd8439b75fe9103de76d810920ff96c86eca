@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cac639_8e6f7b81",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T10:44:01Z",
+      "side": 0,
+      "message": "Why is the export being removed?",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e7eee_6005ccd6",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T10:44:01Z",
+      "side": 0,
+      "message": "Why is this check being removed? What prevents us from out of bound array access after that?",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_142d145f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T10:44:01Z",
+      "side": 0,
+      "message": "Why is this check being removed?",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

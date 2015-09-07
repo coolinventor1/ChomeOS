@@ -26,6 +26,7 @@
 #include <linux/export.h>
 #include <linux/firmware.h>
 #include <linux/gpio.h>
+#include <linux/gpio_keys.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
@@ -424,9 +425,11 @@ struct tegra_pmc {
 #define PMC_TRIGGER_TYPE_INDEX	2
 #define PMC_OF_ARGS_COUNT	3
 struct pmc_wakeup {
+	struct device *wakeup_dev;
 	u32 wake_type;
 	u32 wake_mask_offset;
 	u32 irq_num;
+	bool report_gpio_key_pressed;
 	struct list_head list;
 };
 
@@ -1603,6 +1606,7 @@ static void tegra_pmc_add_wakeup_event(struct of_phandle_args *ph_args,
 	struct irq_data *irq_data;
 	int pmc_wake_type, wake;
 	int irq, pmc_trigger_type;
+	bool report_gpio_key_pressed = false;
 
 	if (ph_args->np != tegra_lp0_wakeup.of_node)
 		return;
@@ -1626,6 +1630,8 @@ static void tegra_pmc_add_wakeup_event(struct of_phandle_args *ph_args,
 		irqd = irq_to_desc(irq);
 		irq_data = &irqd->irq_data;
 		pmc_trigger_type = irqd_get_trigger_type(irq_data);
+		report_gpio_key_pressed = of_property_read_bool(np,
+				"nvidia,pmc-wakeup-report-gpio-key-pressed");
 		break;
 	case PMC_WAKE_TYPE_EVENT:
 		pmc_trigger_type = ph_args->args[PMC_TRIGGER_TYPE_INDEX];
@@ -1638,8 +1644,10 @@ static void tegra_pmc_add_wakeup_event(struct of_phandle_args *ph_args,
 	if (!pmc_wake_source)
 		return;
 
+	pmc_wake_source->wakeup_dev = dev;
 	pmc_wake_source->wake_type = pmc_wake_type;
 	pmc_wake_source->irq_num = irq;
+	pmc_wake_source->report_gpio_key_pressed = report_gpio_key_pressed;
 	pmc_wake_source->wake_mask_offset = ph_args->args[PMC_WAKE_MASK_INDEX];
 	wake = pmc_wake_source->wake_mask_offset;
 
@@ -1818,6 +1826,12 @@ static void tegra_pmc_wake_syscore_resume(void)
 
 		pr_info("Resume caused by PMC WAKE%d, %s\n",
 			wake->wake_mask_offset, desc->action->name);
+
+		if (wake->wake_type == PMC_WAKE_TYPE_GPIO &&
+				wake->report_gpio_key_pressed)
+			gpio_keys_gpio_report_wakeup(wake->wakeup_dev,
+						     desc->irq_data.hwirq);
+
 		generic_handle_irq(wake->irq_num);
 	}
 }

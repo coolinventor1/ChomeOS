@@ -137,6 +137,12 @@ Required properties when nvidia,suspend-mode=<0>:
 		     found in header file <dt-bindings/soc/tegra-pmc.h>.
 - #nvidia,wake-cells : should be 3
 
+Optional preperties:
+- nvidia,pmc-wakeup-report-gpio-key-pressed : Boolean, report the gpio key
+					      pressed or wakeup event after the
+					      PMC catched the gpio key wakeup
+					      event
+
 Example:
 
 / SoC dts including file
@@ -169,6 +175,7 @@ pmc: pmc {
 			...
 			nvidia,pmc-wakeup = <&pmc
 				PMC_WAKE_TYPE_GPIO 16 PMC_TRIGGER_TYPE_NONE>;
+			nvidia,pmc-wakeup-report-gpio-key-pressed;
 			...
 		};
 	};

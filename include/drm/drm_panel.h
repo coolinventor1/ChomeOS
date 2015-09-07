@@ -74,6 +74,7 @@ struct drm_panel {
 	struct drm_device *drm;
 	struct drm_connector *connector;
 	struct device *dev;
+	int flags;
 
 	const struct drm_panel_funcs *funcs;
 

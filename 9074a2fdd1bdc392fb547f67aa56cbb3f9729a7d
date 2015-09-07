@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "04594273_a0423e73",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-09-07T01:32:52Z",
+      "side": 1,
+      "message": "Hmm... \nThe \"panel_self_refresh\" is not a feature for \"tegra_dc\" or \"tegra_output\". It is just used to determine whether the panel is needed to be turned off when I am going to disable dc/dsi. It is to used in dc.c/dsi.c, so I think putting it into dc may be the simplest because it avoids getting repeatedly \"tegra_ou\"tput in the dc.c.",
+      "parentUuid": "e4bd0e95_ac228b7d",
+      "range": {
+        "startLine": 866,
+        "startChar": 5,
+        "endLine": 866,
+        "endChar": 34
+      },
+      "revId": "9074a2fdd1bdc392fb547f67aa56cbb3f9729a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "249c8629_243218d7",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 10

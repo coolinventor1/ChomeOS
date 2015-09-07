@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "44c25a58_f422587e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-07T09:55:59Z",
+      "side": 1,
+      "message": "Yes, I should add clk_put for it. Thanks.",
+      "parentUuid": "24cac639_ce7d837e",
+      "revId": "8d43992c4a52c9283e5ac4d79de42086d644e4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "644d9e85_762c30c9",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 2

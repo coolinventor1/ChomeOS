@@ -134,6 +134,30 @@
       "revId": "8d43992c4a52c9283e5ac4d79de42086d644e4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e7eee_60db0c07",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-09-07T04:39:28Z",
+      "side": 1,
+      "message": "MIPI brick represents clock output of the external sensor, we don\u0027t know how to register it in CCF since it might depend on which model we chose and in addition to that we don\u0027t have CAR interface to get its rate.",
+      "parentUuid": "a4b156f3_b714687c",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "8d43992c4a52c9283e5ac4d79de42086d644e4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

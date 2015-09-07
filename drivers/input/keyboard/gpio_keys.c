@@ -323,6 +323,24 @@ static struct attribute_group gpio_keys_attr_group = {
 	.attrs = gpio_keys_attrs,
 };
 
+void gpio_keys_gpio_report_wakeup(struct device *dev, int gpio)
+{
+	struct gpio_keys_drvdata *ddata = dev_get_drvdata(dev);
+	int i;
+
+	if (device_may_wakeup(dev)) {
+		for (i = 0; i < ddata->pdata->nbuttons; i++) {
+			struct gpio_button_data *bdata = &ddata->data[i];
+			if (bdata->button->gpio == gpio) {
+				input_event(bdata->input, EV_KEY,
+					    bdata->button->code, 1);
+				input_sync(bdata->input);
+			}
+		}
+	}
+}
+EXPORT_SYMBOL(gpio_keys_gpio_report_wakeup);
+
 static void gpio_keys_gpio_report_event(struct gpio_button_data *bdata)
 {
 	const struct gpio_keys_button *button = bdata->button;

@@ -52,4 +52,6 @@ struct gpio_keys_platform_data {
 	const char *name;
 };
 
+void gpio_keys_gpio_report_wakeup(struct device *dev, int gpio);
+
 #endif

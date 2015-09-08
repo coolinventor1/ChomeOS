@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_fd3d4359",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-08T22:39:55Z",
+      "side": 1,
+      "message": "This can probably go away then.",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "5c881fa7de0097a3c75730f9ed680699ce436ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ef2afe_705cc563",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-08T22:39:55Z",
+      "side": 1,
+      "message": "Same applies for this one too, right?",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 28
+      },
+      "revId": "5c881fa7de0097a3c75730f9ed680699ce436ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

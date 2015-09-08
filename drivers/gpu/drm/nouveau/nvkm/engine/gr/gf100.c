@@ -210,6 +210,79 @@ gf100_fermi_mthd_zbc_depth(struct nvkm_object *object, void *data, u32 size)
 }
 
 static int
+gf100_fermi_mthd_zbc_query_color(struct nvkm_object *object, void *data,
+		u32 size)
+{
+	struct gf100_gr_priv *priv = (void *)object->engine;
+	union {
+		struct fermi_a_zbc_query_v0 v0;
+	} *args = data;
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
+	int ret = -EINVAL;
+
+	if (nvif_unpack(args->v0, 0, 0, false)) {
+		int i = args->v0.index;
+
+		if (i < ltc->zbc_min || i > ltc->zbc_max)
+			return -EINVAL;
+
+		args->v0.format = priv->zbc_color[i].format;
+		memcpy(args->v0.ds, priv->zbc_color[i].ds,
+				sizeof(priv->zbc_color[i].ds));
+		memcpy(args->v0.l2, priv->zbc_color[i].l2,
+				sizeof(priv->zbc_color[i].l2));
+		ret = 0;
+	}
+
+	return ret;
+}
+
+static int
+gf100_fermi_mthd_zbc_query_depth(struct nvkm_object *object, void *data,
+		u32 size)
+{
+	struct gf100_gr_priv *priv = (void *)object->engine;
+	union {
+		struct fermi_a_zbc_query_v0 v0;
+	} *args = data;
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
+	int ret = -EINVAL;
+
+	if (nvif_unpack(args->v0, 0, 0, false)) {
+		int i = args->v0.index;
+
+		if (i < ltc->zbc_min || i > ltc->zbc_max)
+			return -EINVAL;
+
+		args->v0.format = priv->zbc_depth[i].format;
+		args->v0.ds[0] = priv->zbc_depth[i].ds;
+		ret = 0;
+	}
+
+	return ret;
+}
+
+static int
+gf100_fermi_mthd_zbc_query_table_size(struct nvkm_object *object, void *data,
+		u32 size)
+{
+	struct gf100_gr_priv *priv = (void *)object->engine;
+	union {
+		struct fermi_a_zbc_query_v0 v0;
+	} *args = data;
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
+	int ret = -EINVAL;
+
+	if (nvif_unpack(args->v0, 0, 0, false)) {
+		args->v0.table_size = ltc->zbc_max;
+		pr_err("%s() size=%d\n", __func__, args->v0.table_size);
+		ret = 0;
+	}
+
+	return ret;
+}
+
+static int
 gf100_fermi_mthd(struct nvkm_object *object, u32 mthd, void *data, u32 size)
 {
 	switch (mthd) {
@@ -217,6 +290,12 @@ gf100_fermi_mthd(struct nvkm_object *object, u32 mthd, void *data, u32 size)
 		return gf100_fermi_mthd_zbc_color(object, data, size);
 	case FERMI_A_ZBC_DEPTH:
 		return gf100_fermi_mthd_zbc_depth(object, data, size);
+	case FERMI_A_ZBC_QUERY_COLOR:
+		return gf100_fermi_mthd_zbc_query_color(object, data, size);
+	case FERMI_A_ZBC_QUERY_DEPTH:
+		return gf100_fermi_mthd_zbc_query_depth(object, data, size);
+	case FERMI_A_ZBC_QUERY_TABLE_SIZE:
+		return gf100_fermi_mthd_zbc_query_table_size(object, data, size);
 	default:
 		break;
 	}
@@ -645,16 +724,26 @@ gf100_gr_zbc_init(struct gf100_gr_priv *priv)
 			      0x00000000, 0x00000000, 0x00000000, 0x00000000 };
 	const u32 f32_1[] = { 0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000,
 			      0x3f800000, 0x3f800000, 0x3f800000, 0x3f800000 };
+	const u32 a8b8g8r8[] = { 0x00000000, 0x00000000, 0x00000000, 0x3f800000,
+			      0xff000000, 0x00000000, 0x00000000, 0x00000000 };
 	struct nvkm_ltc *ltc = nvkm_ltc(priv);
 	int index;
 
 	if (!priv->zbc_color[0].format) {
+#if 0
 		gf100_gr_zbc_color_get(priv, 1,  & zero[0],   &zero[4]);
 		gf100_gr_zbc_color_get(priv, 2,  &  one[0],    &one[4]);
 		gf100_gr_zbc_color_get(priv, 4,  &f32_0[0],  &f32_0[4]);
 		gf100_gr_zbc_color_get(priv, 4,  &f32_1[0],  &f32_1[4]);
 		gf100_gr_zbc_depth_get(priv, 1, 0x00000000, 0x00000000);
 		gf100_gr_zbc_depth_get(priv, 1, 0x3f800000, 0x3f800000);
+#else
+		gf100_gr_zbc_color_get(priv, 0x28,  &a8b8g8r8[0], &a8b8g8r8[4]);
+		gf100_gr_zbc_color_get(priv, 0x1,  &zero[0], &zero[4]);
+		gf100_gr_zbc_color_get(priv, 0x2,  &one[0], &one[4]);
+		gf100_gr_zbc_depth_get(priv, 0x1, 0x3f800000, 0x3f800000);
+		gf100_gr_zbc_depth_get(priv, 0x1, 0x00000000, 0x00000000);
+#endif
 	}
 
 	for (index = ltc->zbc_min; index <= ltc->zbc_max; index++)

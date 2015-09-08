@@ -837,8 +837,12 @@ static void tegra_dsi_encoder_prepare(struct drm_encoder *encoder)
 	tegra_dsi_encoder_disable(encoder);
 }
 
-static void tegra_dsi_encoder_commit(struct drm_encoder *encoder)
+static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
 {
+	struct tegra_output *output = encoder_to_output(encoder);
+	struct tegra_dsi *dsi = to_dsi(output);
+
+	tegra_dsi_enable(dsi);
 }
 
 static int tegra_dsi_pad_calibrate(struct tegra_dsi *dsi)
@@ -920,7 +924,7 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 		dsi->slave->dc_active = true;
 
 	/* enable DSI controller */
-	tegra_dsi_enable(dsi);
+	tegra_dsi_encoder_enable(encoder);
 
 	mutex_unlock(&dsi->dcs_lock);
 
@@ -1015,7 +1019,7 @@ static const struct drm_encoder_helper_funcs tegra_dsi_encoder_helper_funcs = {
 	.dpms = tegra_dsi_encoder_dpms,
 	.disable = tegra_dsi_encoder_disable,
 	.prepare = tegra_dsi_encoder_prepare,
-	.commit = tegra_dsi_encoder_commit,
+	.enable = tegra_dsi_encoder_enable,
 	.mode_set = tegra_dsi_encoder_mode_set,
 	.atomic_check = tegra_dsi_encoder_atomic_check,
 };

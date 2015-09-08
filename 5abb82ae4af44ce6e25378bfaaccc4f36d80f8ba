@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "644d9e85_79bd410e",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-08T16:49:08Z",
+      "side": 1,
+      "message": "In this case can we do:\n\nif (adapter-\u003ehostcmd_resp_data.len \u003e hostcmd_buf-\u003elen) {\n    ret \u003d -EFBIG;\n    goto done;\n}",
+      "parentUuid": "e4bd0e95_af3cbdf6",
+      "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_feb41fed",
         "filename": "drivers/net/wireless/mwifiex/main.c",
         "patchSetId": 2

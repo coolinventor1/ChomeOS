@@ -101,6 +101,15 @@
 		gpio = <&pio 41 0>;
 	};
 
+	ps8640_fixed_1v2: regulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "PS8640_1V2";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		enable-active-high;
+		gpio = <&pio 30 0>;
+	};
+
 	sdio_fixed_3v3: fixedregulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "3V3";
@@ -291,10 +300,10 @@
 		reg = <0x18>;
 		edid_reg = <0x50>;
 		power-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
-		power-1v2-gpios = <&pio 30 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
 		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		disp-bdg-supply = <&mt6397_vgp2_reg>;
+		ps8640-1v2-supply = <&ps8640_fixed_1v2>;
+		ps8640-3v3-supply = <&mt6397_vgp2_reg>;
 		mediatek,panel = <&panel>;
 
 		port {

@@ -20,6 +20,7 @@
 
 #include <drm/drmP.h>
 #include <drm/drm_crtc.h>
+#include <drm/drm_crtc_helper.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_panel.h>
 
@@ -141,9 +142,6 @@ static int panel_jdi_disable(struct drm_panel *panel)
 	ret = mipi_dsi_dcs_set_display_off(jdi->slave);
 	if (ret < 0)
 		DRM_ERROR("failed to set display off: %d\n", ret);
-
-	/* Specified by JDI @ 50ms, subject to change */
-	msleep(50);
 
 	ret = mipi_dsi_dcs_enter_sleep_mode(jdi->dsi);
 	if (ret < 0)
@@ -592,6 +590,13 @@ static void panel_jdi_dsi_shutdown(struct mipi_dsi_device *dsi)
 
 	panel_jdi_debugfs_cleanup(jdi);
 	panel_jdi_disable(&jdi->base);
+	if (jdi->base.connector && jdi->base.connector->encoder) {
+		struct drm_encoder *encoder = jdi->base.connector->encoder;
+		struct drm_encoder_helper_funcs *h = encoder->helper_private;
+		if (h)
+			h->disable(encoder);
+	}
+	panel_jdi_dsi_remove(dsi);
 }
 
 static struct mipi_dsi_driver panel_jdi_dsi_driver = {

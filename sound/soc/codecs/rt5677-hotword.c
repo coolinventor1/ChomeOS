@@ -29,7 +29,7 @@
 #define RT5677_MIC_BUF_BYTES		((u32)(0x20000 - sizeof(u32)))
 #define RT5677_MIC_BUF_FIRST_READ_SIZE	0x10000
 #define RT5677_HOTWORD_START_DELAY_MS	500
-#define RT5677_HOTWORD_STREAM_DELAY_MS	5
+#define RT5677_HOTWORD_STREAM_DELAY_MS	10
 
 enum rt5677_hotword_state {
 	RT5677_HOTWORD_IDLE,
@@ -297,7 +297,7 @@ static void rt5677_hotword_setup_audio_path(struct rt5677_priv *rt5677)
 
 	/* I2S pre divide 2 = /6 (clk_sys2) */
 	regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL1,
-		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_3);
+		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_6);
 
 	/* System Clock = MCLK1
 	 * Stereo ADC/DAC over sample rate = 128Fs (default)

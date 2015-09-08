@@ -133,3 +133,7 @@
 &ps8640 {
 	status = "disabled";
 };
+
+&ps8640_fixed_1v2 {
+	status = "disabled";
+};

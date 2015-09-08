@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4bd0e95_ec71631f",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1000821
+      },
+      "writtenOn": "2015-09-08T04:37:55Z",
+      "side": 1,
+      "message": "rt_priority_gov_pol",
+      "range": {
+        "startLine": 1239,
+        "startChar": 2,
+        "endLine": 1239,
+        "endChar": 21
+      },
+      "revId": "03a1b33b1f65dbbb01cf838b0700ba5cea7aadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

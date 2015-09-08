@@ -13,6 +13,7 @@
 #define __LINUX_I2C_HID_H
 
 #include <linux/types.h>
+#include <linux/regulator/consumer.h>
 
 /**
  * struct i2chid_platform_data - used by hid over i2c implementation.
@@ -31,6 +32,7 @@
  */
 struct i2c_hid_platform_data {
 	u16 hid_descriptor_address;
+	struct regulator *supply;
 };
 
 #endif /* __LINUX_I2C_HID_H */

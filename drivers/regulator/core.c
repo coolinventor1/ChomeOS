@@ -1067,6 +1067,7 @@ static int set_supply(struct regulator_dev *rdev,
 	int err;
 
 	rdev_info(rdev, "supplied by %s\n", rdev_get_name(supply_rdev));
+printk("set_supply of %p(%s) to %p(%s)\n", rdev, rdev->desc->name, supply_rdev, supply_rdev->desc->name);
 
 	rdev->supply = create_regulator(supply_rdev, &rdev->dev, "SUPPLY");
 	if (rdev->supply == NULL) {
@@ -1408,6 +1409,7 @@ found:
 			rdev->use_count = 1;
 		else
 			rdev->use_count = 0;
+printk("_regulator_get exclusive rdev %p(%s), use_count %d\n", rdev, rdev->desc->name, rdev->use_count);
 	}
 
 out:
@@ -1839,6 +1841,7 @@ static int _regulator_do_enable(struct regulator_dev *rdev)
 	}
 
 	if (rdev->ena_pin) {
+printk("_regulator_do_enable: enabling gpio for %p(%s)\n", rdev, rdev->desc->name);
 		ret = regulator_ena_gpio_ctrl(rdev, true);
 		if (ret < 0)
 			return ret;
@@ -1892,6 +1895,7 @@ static int _regulator_enable(struct regulator_dev *rdev)
 	}
 
 	rdev->use_count++;
+printk("_regulator_enable rdev %p(%s), use_count now %d\n", rdev, rdev->desc->name, rdev->use_count);
 
 	return 0;
 }
@@ -1915,6 +1919,9 @@ int regulator_enable(struct regulator *regulator)
 	if (regulator->always_on)
 		return 0;
 
+	if (rdev->ena_pin) {
+		printk("regulator_enable: enable %p(%s)\n", rdev, rdev->desc->name);
+	}
 	if (rdev->supply) {
 		ret = regulator_enable(rdev->supply);
 		if (ret != 0)
@@ -1939,6 +1946,7 @@ static int _regulator_do_disable(struct regulator_dev *rdev)
 	trace_regulator_disable(rdev_get_name(rdev));
 
 	if (rdev->ena_pin) {
+printk("_regulator_do_disable: disabling gpio for %p(%s)\n", rdev, rdev->desc->name);
 		ret = regulator_ena_gpio_ctrl(rdev, false);
 		if (ret < 0)
 			return ret;
@@ -1966,6 +1974,9 @@ static int _regulator_disable(struct regulator_dev *rdev)
 {
 	int ret = 0;
 
+	if (rdev->ena_pin) {
+		printk("_regulator_disable: %p(%s) has use_count %d\n", rdev, rdev->desc->name, rdev->use_count);
+	}
 	if (WARN(rdev->use_count <= 0,
 		 "unbalanced disables for %s\n", rdev_get_name(rdev)))
 		return -EIO;
@@ -1996,6 +2007,7 @@ static int _regulator_disable(struct regulator_dev *rdev)
 		rdev->use_count--;
 	}
 
+printk("_regulator_disable returning: %p(%s) now has use_count %d\n", rdev, rdev->desc->name, rdev->use_count);
 	return ret;
 }
 
@@ -3774,6 +3786,7 @@ void regulator_unregister(struct regulator_dev *rdev)
 	if (rdev == NULL)
 		return;
 
+printk("regulator_unregister rdev %p(%s), use_count %d\n", rdev, rdev->desc->name, rdev->use_count);
 	if (rdev->supply) {
 		while (rdev->use_count--)
 			regulator_disable(rdev->supply);

@@ -42,9 +42,12 @@ struct panel_jdi {
 	const struct drm_display_mode *mode;
 
 	bool enabled;
+	bool starting_up;
 
 	struct dentry *debugfs_entry;
 	u8 current_register;
+
+	struct notifier_block nb;
 };
 
 static inline struct panel_jdi *to_panel_jdi(struct drm_panel *panel)
@@ -131,6 +134,8 @@ static int panel_jdi_disable(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 	int ret;
+printk("panel_jdi_disable: jdi->enabled %d\n", jdi->enabled);
+dump_stack();
 
 	if (!jdi->enabled)
 		return 0;
@@ -162,6 +167,8 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 
+printk("panel_jdi_unprepare: jdi->enabled %d\n", jdi->enabled);
+dump_stack();
 	if (!jdi->enabled)
 		return 0;
 
@@ -177,6 +184,8 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 	/* T5 = 2ms */
 	usleep_range(2000, 4000);
 
+	regulator_disable(jdi->ddi_supply);
+
 	jdi->enabled = false;
 
 	return 0;
@@ -186,14 +195,30 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 	int ret;
+printk("panel_jdi_prepare: jdi->enabled %d\n", jdi->enabled);
+dump_stack();
 
 	if (jdi->enabled)
 		return 0;
+	if (jdi->starting_up) {
+printk("panel_jdi_prepare: skipping the first prepare\n");
+		jdi->starting_up = false;
+		return 0;
+	}
+
+	ret = regulator_enable(jdi->ddi_supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
+		return ret;
+	}
+
+	/* T2 = 1ms */
+	usleep_range(1000, 3000);
 
 	gpio_set_value(jdi->enable_gpio,
 		(jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
 
-	/* T2 = 10ms */
+	/* T3 = 10ms */
 	usleep_range(10000, 15000);
 
 	gpio_set_value(jdi->reset_gpio,
@@ -282,6 +307,8 @@ static int panel_jdi_enable(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 	int ret;
+printk("panel_jdi_enable:\n");
+dump_stack();
 
 	ret = mipi_dsi_dcs_set_display_on(jdi->dsi);
 	if (ret < 0)
@@ -430,6 +457,14 @@ static const struct of_device_id jdi_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, jdi_of_match);
 
+static int jdi_notify(struct notifier_block *nb, unsigned long event,
+		      void *ignored)
+{
+	if (event == REGULATOR_EVENT_DISABLE)
+		usleep_range(10, 20); /* T6 = 10us */
+	return NOTIFY_DONE;
+}
+
 static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 			struct device_node *np)
 {
@@ -448,7 +483,9 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	if (!jdi)
 		return -ENOMEM;
 
+	printk("panel_jdi_setup_primary 1: mipi_dsi_get_drvdata(dsi) %p\n", mipi_dsi_get_drvdata(dsi));
 	mipi_dsi_set_drvdata(dsi, jdi);
+	printk("panel_jdi_setup_primary 2: mipi_dsi_get_drvdata(dsi) %p\n", mipi_dsi_get_drvdata(dsi));
 	jdi->mode = &default_mode;
 	jdi->slave = slave;
 	jdi->dsi = dsi;
@@ -460,6 +497,14 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	jdi->ddi_supply = devm_regulator_get(&dsi->dev, "ddi");
 	if (IS_ERR(jdi->ddi_supply))
 		return PTR_ERR(jdi->ddi_supply);
+
+	/* use regulator notification to implement T6 */
+	jdi->nb.notifier_call = &jdi_notify;
+	ret = regulator_register_notifier(jdi->ddi_supply, &jdi->nb);
+	if (ret) {
+		DRM_ERROR("unable to register notifier\n");
+		return ret;
+	}
 
 	jdi->enable_gpio = of_get_named_gpio_flags(dsi->dev.of_node,
 				"enable-gpio", 0, &gpio_flags);
@@ -493,20 +538,21 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		return ret;
 	}
 
-	ret = regulator_enable(jdi->supply);
-	if (ret < 0) {
-		DRM_ERROR("failed to enable supply: %d\n", ret);
-		return ret;
-	}
-
-	/* T1 = 2ms */
-	usleep_range(2000, 4000);
-
+	/* Fixup regulator use_count:
+	 * The regulator framework gives us 0 use_count to ddi_supply
+	 * even though it knows it is enabled.  Take ownership here.
+	 * It also gives us 1 use_count to supply because we use it as
+	 * the supply to ddi_supply, which it knows is enabled even though
+	 * it does not count that as a use_count.
+	 * To fix, make an initial enable to ddi_supply (which also
+	 * re-enables supply) and then disable supply to compensate.
+	 */
 	ret = regulator_enable(jdi->ddi_supply);
 	if (ret < 0) {
 		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
 		return ret;
 	}
+	regulator_disable(jdi->supply);
 
 	/* T2 = 1ms */
 	usleep_range(1000, 3000);
@@ -520,6 +566,13 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		DRM_ERROR("drm_panel_add failed: %d\n", ret);
 		return ret;
 	}
+
+#if 0
+	/* but skip this so the first unprepare is a NOP */
+	jdi->enabled = true; /* firmware boots with panel enabled */
+#endif
+	/* leave enabled false to skip the first unprepare */
+	jdi->starting_up = true; /* skip the first prepare */
 
 	panel_jdi_debugfs_init(jdi);
 
@@ -537,15 +590,18 @@ static int panel_jdi_dsi_probe(struct mipi_dsi_device *dsi)
 
 	/* if this device is the primary link, initialize the panel */
 	np = of_parse_phandle(dsi->dev.of_node, "slave", 0);
+printk("panel_jdi_dsi_probe: np %p\n", np);
 	if (np) {
 		ret = panel_jdi_setup_primary(dsi, np);
 		if (ret)
 			return ret;
 	}
 
+printk("panel_jdi_dsi_probe: before mipi_dsi_attach()\n");
 	ret = mipi_dsi_attach(dsi);
 	if (ret < 0)
 		return ret;
+printk("panel_jdi_dsi_probe: after mipi_dsi_attach()\n");
 
 	return 0;
 }
@@ -560,13 +616,6 @@ static int panel_jdi_dsi_remove(struct mipi_dsi_device *dsi)
 		return 0;
 
 	panel_jdi_disable(&jdi->base);
-
-	regulator_disable(jdi->supply);
-
-	/* T6 = 2ms */
-	usleep_range(2000, 4000);
-
-	regulator_disable(jdi->ddi_supply);
 
 	/* Specified by JDI @ 50ms, subject to change */
 	msleep(50);

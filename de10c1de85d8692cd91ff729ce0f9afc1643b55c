@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_773730c6",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:50:50Z",
+      "side": 1,
+      "message": "No, it only depends on SOR.",
+      "parentUuid": "44a89a5b_a7c384be",
+      "revId": "de10c1de85d8692cd91ff729ce0f9afc1643b55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4b156f3_77dbb006",
         "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-07T11:18:56Z",
       "side": 1,
       "message": "nit: Please keep blank lines between nodes.",
+      "revId": "de10c1de85d8692cd91ff729ce0f9afc1643b55c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_57322cd7",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:50:50Z",
+      "side": 1,
+      "message": "OK, I will do this.",
+      "parentUuid": "a4b156f3_77dbb006",
       "revId": "de10c1de85d8692cd91ff729ce0f9afc1643b55c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

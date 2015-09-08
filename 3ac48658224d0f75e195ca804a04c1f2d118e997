@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e486eed4_aea8307c",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1110034
+      },
+      "writtenOn": "2015-09-08T18:01:04Z",
+      "side": 1,
+      "message": "I would expect this to be \"\u0026\", not \"|\", to test if the bit is set rather than unconditionally doing the mmc_poweroff_notify",
+      "revId": "3ac48658224d0f75e195ca804a04c1f2d118e997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24c9e69c_19f80bb1",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-08T23:44:11Z",
+      "side": 1,
+      "message": "Hmm, why should it? pinctrl-tegra-xusb.c has build dependencies, one of them is MAILBOX.\n\nIt seems like it may be better to just avoid \u0027select\u0027 entirely, as it makes it hard to satisfy dependencies properly.\n\nTwo potential approaches:\n\n - make PINCTRL_TEGRA{124,210} depend on PINCTRL_TEGRA_XUSB, instead of select\n\n - just use \u0027select MAILBOX\u0027 on all the relevant symbols; that\u0027s done from a few other places as (possibly bad) precedent",
+      "parentUuid": "04c1426c_fd3d4359",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "5c881fa7de0097a3c75730f9ed680699ce436ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ef2afe_705cc563",
         "filename": "drivers/pinctrl/Kconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-08T22:39:55Z",
       "side": 1,
       "message": "Same applies for this one too, right?",
+      "range": {
+        "startLine": 164,
+        "startChar": 7,
+        "endLine": 164,
+        "endChar": 28
+      },
+      "revId": "5c881fa7de0097a3c75730f9ed680699ce436ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e8aef8_3442be05",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-08T23:44:11Z",
+      "side": 1,
+      "message": "True, this one does need fixing.\n\nBTW, both PINCTRL_TEGRA{124,210}_XUSB actually should depend on MAILBOX too, now that I look a bit closer. They use mbox_* APIs.",
+      "parentUuid": "c4ef2afe_705cc563",
       "range": {
         "startLine": 164,
         "startChar": 7,

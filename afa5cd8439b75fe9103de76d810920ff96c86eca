@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_0e6ebbf5",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 0,
+      "message": "This patch export new API to do powergate/unpowergate, and new API also deals with partition dependency and full sequence. We should only export the new API for other device driver using and remove the any other EXPORT_SYMBOL for the APIs which only set register directly.",
+      "parentUuid": "24cac639_8e6f7b81",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643e7eee_6005ccd6",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_4ee713e7",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 0,
+      "message": "This patch only export new powergate API for device driver using. And tegra_powergate_sequence_power_{up, down} are only called by new powergate API. The same check is existed in new API function. So I think we don\u0027t need to do this check again in this function.",
+      "parentUuid": "643e7eee_6005ccd6",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44c25a58_142d145f",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 0,
       "message": "Why is this check being removed?",
+      "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_aca4cbeb",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 0,
+      "message": "The reason is the same above.",
+      "parentUuid": "44c25a58_142d145f",
       "revId": "afa5cd8439b75fe9103de76d810920ff96c86eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

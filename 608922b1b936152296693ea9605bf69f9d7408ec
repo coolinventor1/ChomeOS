@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24cac639_2ef44700",
+        "filename": "drivers/ata/ahci_tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "84ae1264_b5188a7e",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444dfaad_625af26b",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Missing return value check.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_776010cb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2382,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "444dfaad_625af26b",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_0e699b04",
+        "filename": "drivers/gpu/drm/tegra/gr3d.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "44c25a58_545b0c1f",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643e7eee_40dff0cd",
         "filename": "drivers/gpu/drm/tegra/gr3d.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Shouldn\u0027t gr3d-\u003eclk be disabled and unprepared here?",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_b741c82a",
+        "filename": "drivers/gpu/drm/tegra/gr3d.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "Oh yes, I will add this.",
+      "parentUuid": "643e7eee_40dff0cd",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "643e7eee_80aa98eb",
+        "filename": "drivers/gpu/drm/tegra/gr3d.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will try to add them.",
+      "parentUuid": "04594273_a3a52883",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "643e7eee_20e464a0",
         "filename": "drivers/gpu/drm/tegra/isp.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "The preferred style is\n\n    if (error)\n        fail;",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_22baaaa8",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "OK, I will modify it.",
+      "parentUuid": "643e7eee_20e464a0",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "24cac639_8ee21b3f",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "643e7eee_80e9f87a",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44a89a5b_c7756055",
         "filename": "drivers/gpu/drm/tegra/nvdec.c",
         "patchSetId": 3
@@ -132,6 +258,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Missing return value check.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_d5a3c614",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "44a89a5b_c7756055",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_62c4b22b",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "Yes, I missed them, I will add it.",
+      "parentUuid": "44a89a5b_e772dc6a",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04594273_835bc41e",
         "filename": "drivers/gpu/drm/tegra/nvenc.c",
         "patchSetId": 3
@@ -166,6 +328,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Missing return value check.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_f5a0420a",
+        "filename": "drivers/gpu/drm/tegra/nvenc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "04594273_835bc41e",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_f74b4046",
+        "filename": "drivers/gpu/drm/tegra/nvjpg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "04594273_636030cb",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4b156f3_b7a54883",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 3
@@ -200,6 +398,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Missing return value check.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_1738b4b7",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "a4b156f3_b7a54883",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_c2a8265d",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "44c25a58_54006cc7",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04594273_233d98a8",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 3
@@ -234,6 +468,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "I believe this is unnecessary, because the driver already manages this clock in tegra_i2c_clock_enable/disable().",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_373db8a8",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "Thanks, I will remove it.",
+      "parentUuid": "04594273_233d98a8",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "643e7eee_60af8cfd",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "Yes, I will remove it, too.",
+      "parentUuid": "846c5216_3c8019e9",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444dfaad_c245c67f",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 3
@@ -268,6 +538,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "And this too.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_d52ae612",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "Yes, I will remove it, too.",
+      "parentUuid": "444dfaad_c245c67f",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "643e7eee_c0a30015",
+        "filename": "drivers/pci/host/pci-tegra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "I will add the check.",
+      "parentUuid": "643e7eee_8000d8c8",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444dfaad_a2423a73",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -308,6 +614,24 @@
     },
     {
       "key": {
+        "uuid": "84ae1264_553ef656",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "For tegra210, current depended partition is only one. But I think I can modify it as dpend_on_list to support more partitions.",
+      "parentUuid": "444dfaad_a2423a73",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "444dfaad_02404e6a",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 3
@@ -319,6 +643,24 @@
       "writtenOn": "2015-09-07T10:44:01Z",
       "side": 1,
       "message": "Could this and the value returned by tegra_powergate_get_id() on failure be replaced with -1? Then all the checks would be simply depend_on \u003e\u003d 0.",
+      "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04594273_2e857ff9",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2689,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-08T02:48:20Z",
+      "side": 1,
+      "message": "OK, I will do this.",
+      "parentUuid": "444dfaad_02404e6a",
       "revId": "608922b1b936152296693ea9605bf69f9d7408ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

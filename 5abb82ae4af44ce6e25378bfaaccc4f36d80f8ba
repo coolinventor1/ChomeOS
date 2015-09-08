@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e4bd0e95_af3cbdf6",
+        "filename": "drivers/net/wireless/mwifiex/cmdevt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-09-08T15:05:59Z",
+      "side": 1,
+      "message": "This code path will come into picture when manufacturing mode tests are run to get/set specific wireless configurations like channel, data rates using \"labtool\" utilities provided by Marvell. I confirmed that enough user space buffer is allocated by these utilities.\n\nThe user space buffer pointer \"wrq-\u003eu.data.pointer\" here is same as the one used in \"copy_from_user()\" API.\n\nGenerally command from user and response from device would have similar lengths.\n\nLet me know if there are any concerns here.",
+      "parentUuid": "84f1b2a4_b1471a16",
+      "revId": "5abb82ae4af44ce6e25378bfaaccc4f36d80f8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a47f9520_feb41fed",
         "filename": "drivers/net/wireless/mwifiex/main.c",
         "patchSetId": 2

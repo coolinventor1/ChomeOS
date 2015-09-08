@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cac639_11b96c02",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "This looks like verbose debug message. At least you should add a new line at the end of the message.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_d7255e89",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "This flag looks redundant.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a89a5b_2a60bbc9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "It\u0027s weird to see gk100_gr_priv is used outside the gr subdev.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_42b37644",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "The comment above says unit should be 7, but the code shows 9?",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_b728e262",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "This flag looks redundant.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04594273_e9df0175",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-08T12:20:13Z",
+      "side": 1,
+      "message": "ltc-\u003ezbc_max might be better.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

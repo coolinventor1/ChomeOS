@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cac639_91cc7ca2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-08T12:04:34Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v3.18/drivers/gpu/drm/mediatek/mediatek_drm_crtc.c:324:13: warning: \u0027mtk_crtc_ddp_dpms\u0027 defined but not used [-Wunused-function]\n static void mtk_crtc_ddp_dpms(struct mtk_drm_crtc *crtc, int mode)\n             ^",
+      "range": {
+        "startLine": 325,
+        "startChar": 12,
+        "endLine": 325,
+        "endChar": 29
+      },
+      "revId": "bb7c6d8f4f67e6f4331c730a0b5694176264d442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

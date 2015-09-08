@@ -1283,6 +1283,8 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	u32 value;
 
+	dc->power = TEGRA_DC_POWER_OFF;
+
 	if (!tegra_dc_idle(dc)) {
 		tegra_dc_stop(dc);
 
@@ -1317,8 +1319,6 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	}
 
 	drm_crtc_vblank_off(crtc);
-
-	dc->reg_initialized = false;
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -1436,9 +1436,6 @@ static void tegra_dc_init_hw(struct tegra_dc *dc)
 	u32 value;
 	struct tegra_dc_state *state = to_dc_state(dc->base.state);
 
-	if (dc->reg_initialized)
-		return;
-
 	/* initialize display controller */
 	if (dc->syncpt) {
 		u32 syncpt = host1x_syncpt_id(dc->syncpt);
@@ -1478,8 +1475,6 @@ static void tegra_dc_init_hw(struct tegra_dc *dc)
 
 	if (dc->soc->supports_border_color)
 		tegra_dc_writel(dc, 0, DC_DISP_BORDER_COLOR);
-
-	dc->reg_initialized = true;
 }
 
 static void tegra_crtc_get_display_info(struct drm_crtc *crtc)
@@ -1501,6 +1496,26 @@ static void tegra_crtc_get_display_info(struct drm_crtc *crtc)
 	}
 }
 
+static void tegra_crtc_enable(struct drm_crtc *crtc)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	u32 value;
+
+	if (dc->power == TEGRA_DC_POWER_ON)
+		return;
+
+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
+	value |= PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
+		 PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
+
+	tegra_dc_commit(dc);
+
+	dc->power = TEGRA_DC_POWER_ON;
+
+	drm_crtc_vblank_on(crtc);
+}
+
 static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
 	struct drm_display_mode *mode = &crtc->state->adjusted_mode;
@@ -1510,7 +1525,12 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 
 	tegra_crtc_get_display_info(crtc);
 
-	tegra_dc_init_hw(dc);
+	/*
+	 * If we're already initialized, don't re-initialize the hardware. This
+	 * will disable our vblank interrupt, making hw out-of-sync with sw.
+	 */
+	if (dc->power == TEGRA_DC_POWER_OFF)
+		tegra_dc_init_hw(dc);
 
 	tegra_dc_commit_state(dc, state);
 
@@ -1540,22 +1560,12 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 		value |= DISP_CTRL_MODE_C_DISPLAY;
 	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
 
-	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
-	value |= PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
-		 PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
-	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
-
-	tegra_dc_commit(dc);
+	tegra_crtc_enable(crtc);
 }
 
 static void tegra_crtc_prepare(struct drm_crtc *crtc)
 {
 	tegra_crtc_disable(crtc);
-}
-
-static void tegra_crtc_commit(struct drm_crtc *crtc)
-{
-	drm_crtc_vblank_on(crtc);
 }
 
 static int tegra_crtc_atomic_check(struct drm_crtc *crtc,
@@ -1663,11 +1673,11 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 }
 
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
+	.enable = tegra_crtc_enable,
 	.disable = tegra_crtc_disable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set_nofb = tegra_crtc_mode_set_nofb,
 	.prepare = tegra_crtc_prepare,
-	.commit = tegra_crtc_commit,
 	.atomic_check = tegra_crtc_atomic_check,
 	.atomic_begin = tegra_crtc_atomic_begin,
 	.atomic_flush = tegra_crtc_atomic_flush,
@@ -2409,6 +2419,7 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	INIT_LIST_HEAD(&dc->list);
 	dc->dev = &pdev->dev;
 	dc->soc = id->data;
+	dc->power = TEGRA_DC_POWER_OFF;
 
 	err = tegra_dc_parse_dt(dc);
 	if (err < 0)

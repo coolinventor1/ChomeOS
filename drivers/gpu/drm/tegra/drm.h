@@ -138,6 +138,11 @@ int tegra_drm_exit(struct tegra_drm *tegra);
 struct tegra_dc_soc_info;
 struct tegra_output;
 
+enum tegra_dc_power_state {
+	TEGRA_DC_POWER_ON,
+	TEGRA_DC_POWER_OFF,
+};
+
 struct tegra_dc {
 	struct host1x_client client;
 	struct host1x_syncpt *syncpt;
@@ -169,7 +174,7 @@ struct tegra_dc {
 
 	struct iommu_domain *domain;
 
-	bool reg_initialized;
+	enum tegra_dc_power_state power;
 };
 
 static inline struct tegra_dc *

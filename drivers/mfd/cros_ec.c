@@ -426,15 +426,18 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 		     struct cros_ec_command *msg)
 {
 	int ret;
+	unsigned int flags = current->flags;
 
 	mutex_lock(&ec_dev->lock);
 
+	current->flags |= PF_NOFREEZE;
 	if (ec_dev->proto_version == EC_PROTO_VERSION_UNKNOWN) {
 		ret = cros_ec_probe_all(ec_dev);
 		if (ret) {
 			dev_err(ec_dev->dev,
 				"EC version unknown and probe failed; aborting command\n");
 			mutex_unlock(&ec_dev->lock);
+			current->flags = flags;
 			return ret;
 		}
 	}
@@ -451,6 +454,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 				msg->outsize,
 				ec_dev->max_request);
 			mutex_unlock(&ec_dev->lock);
+			current->flags = flags;
 			return -EMSGSIZE;
 		}
 	} else {
@@ -460,12 +464,14 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev,
 				msg->outsize,
 				ec_dev->max_passthru);
 			mutex_unlock(&ec_dev->lock);
+			current->flags = flags;
 			return -EMSGSIZE;
 		}
 	}
 
 	ret = send_command(ec_dev, msg);
 	mutex_unlock(&ec_dev->lock);
+	current->flags = flags;
 
 	return ret;
 }

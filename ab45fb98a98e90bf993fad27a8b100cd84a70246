@@ -139,6 +139,30 @@
       "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44cedaa4_faae61ba",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-09-09T01:32:15Z",
+      "side": 1,
+      "message": "But, in the absence of PD, the PROP_PR and PROP_DR roles are also accurate. This PROP_MODE is just confusing in the PD case and doesn\u0027t seem necessary.\n\nI thought we wanted this to be used in order to set our mode (ie before a connection we could put the port into try.src mode, or put it into sink only mode). Is there a different property we plan to use for that?",
+      "parentUuid": "64cf5e9f_bbbc6f13",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -187,6 +187,30 @@
       "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_e30a40ea",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-09-09T14:23:01Z",
+      "side": 1,
+      "message": "Ok, I understand this mode property now. Depending on if it is writeable or not, then userspace knows if we support PD and what kind of swaps are supported.\n\nNo, upon further thought userspace does not need to be aware of the different state machine options, that should be handled at a lower level.",
+      "parentUuid": "64cf5e9f_1e191182",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -285,6 +285,7 @@ void sp_tx_rst_aux(void);
 void edid_read(unchar offset, unchar *pblock_buf);
 bool sp_tx_edid_read(unchar *pBuf);
 void check_edid_data(unchar *pblock_buf);
+unchar parse_edid_to_get_bandwidth(void);
 #endif
 
 bool slimport_chip_detect(void);
@@ -310,6 +311,7 @@ unchar slimport_hdcp_cap_check(void);
 void sp_tx_initialization(void);
 unchar sp_tx_cur_bw(void);
 void sp_tx_set_bw(unchar bw);
+void sp_tx_get_rx_bw(unsigned char *bw);
 
 /* ***************************************************************** */
 /* Functions protoype for slimport_rx anx7730 */

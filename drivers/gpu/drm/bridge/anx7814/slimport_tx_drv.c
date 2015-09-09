@@ -873,7 +873,7 @@ static unchar get_edid_detail(unchar *data_buf)
 	else
 		return LINK_6P75G;
 }
-static unchar parse_edid_to_get_bandwidth(void)
+unchar parse_edid_to_get_bandwidth(void)
 {
 	unchar desc_offset = 0;
 	unchar i, bandwidth, temp;

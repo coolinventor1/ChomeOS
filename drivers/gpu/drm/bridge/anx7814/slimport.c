@@ -1117,7 +1117,15 @@ bool is_slimport_dp(void)
 EXPORT_SYMBOL(is_slimport_dp);
 unchar sp_get_link_bw(void)
 {
-	return sp_tx_cur_bw();
+	unchar dongle_bw_per_line, max_edid_bw;
+
+	sp_tx_get_rx_bw(&dongle_bw_per_line);
+	max_edid_bw = parse_edid_to_get_bandwidth();
+
+	if(dongle_bw_per_line > max_edid_bw)
+		return max_edid_bw;
+
+	return dongle_bw_per_line;
 }
 EXPORT_SYMBOL(sp_get_link_bw);
 void sp_set_link_bw(unchar link_bw)

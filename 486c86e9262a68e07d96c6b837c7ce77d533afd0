@@ -22,6 +22,30 @@
       "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4bdd6e7_66a1a00c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T21:03:31Z",
+      "side": 1,
+      "message": "Ah, actually, for me the old code works fine w/ your new HDCP patch.  Mute the whole dang thing, but don\u0027t touch the intr_stat.\n\nDropping this patch from the series unless you can say why it\u0027s needed.",
+      "parentUuid": "24c9e69c_3cc735ce",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

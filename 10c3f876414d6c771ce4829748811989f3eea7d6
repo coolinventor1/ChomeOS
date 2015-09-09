@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "24cac639_11bf2c99",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:18:55Z",
+      "side": 1,
+      "message": "using cancel_work_sync.\n\nIs that okay ?",
+      "parentUuid": "44cedaa4_3a1cd971",
+      "revId": "10c3f876414d6c771ce4829748811989f3eea7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ef2afe_50a66c8e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_2f9e1959",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:18:55Z",
+      "side": 1,
+      "message": "i remember u pointed this earlier as well.\nI will push it in a separate patch.",
+      "parentUuid": "c4ef2afe_50a66c8e",
+      "revId": "10c3f876414d6c771ce4829748811989f3eea7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24c9e69c_93c3dc23",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-08T20:19:33Z",
       "side": 1,
       "message": "This seems redundant - you have same code in gk20a.c and here?",
+      "revId": "10c3f876414d6c771ce4829748811989f3eea7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_ef1dd528",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2172,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:18:55Z",
+      "side": 1,
+      "message": "oclasses \u0026 thus their ofuncs are different for gk20a \u0026 gm20b chip.\n\ni dnt know,if i got you right here ??",
+      "parentUuid": "24c9e69c_93c3dc23",
       "revId": "10c3f876414d6c771ce4829748811989f3eea7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

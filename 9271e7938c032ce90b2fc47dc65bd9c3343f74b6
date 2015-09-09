@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_ee4fc7a8",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-09T17:05:56Z",
+      "side": 1,
+      "message": "devm_kcalloc()?",
+      "range": {
+        "startLine": 2673,
+        "startChar": 20,
+        "endLine": 2673,
+        "endChar": 27
+      },
+      "revId": "9271e7938c032ce90b2fc47dc65bd9c3343f74b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ecf63c_1fcdc345",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-09T17:05:56Z",
+      "side": 1,
+      "message": "-ENOMEM",
+      "range": {
+        "startLine": 2677,
+        "startChar": 10,
+        "endLine": 2677,
+        "endChar": 11
+      },
+      "revId": "9271e7938c032ce90b2fc47dc65bd9c3343f74b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

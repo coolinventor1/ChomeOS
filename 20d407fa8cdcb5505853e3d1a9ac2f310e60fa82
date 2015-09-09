@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "244c8613_db5073fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T04:27:31Z",
+      "side": 1,
+      "message": "Prefix this line with \"Hynix\" and you have much better Subject line than the current one. This patch knows nothing about powerd_dbus_suspend.",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e8aef8_d70a54ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T04:27:31Z",
+      "side": 1,
+      "message": "The patch adds a Hynix-specific quirk, yet neither \"quirk\" nor \"Hynix\" can be found in the commit message.",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c34e74_e2b91cb5",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T04:27:31Z",
+      "side": 1,
+      "message": "The name of this new QUIRK is basically the same than \"mmc_can_poweroff_notify()\" 4 lines above, even though it guards a different thing: very confusing. Suggested name instead: MMC_QUIRK_NOTIFY_POWEROFF_ON_SLEEP",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44cedaa4_1a947d2f",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T04:27:31Z",
+      "side": 1,
+      "message": "Unless you\u0027re working with upstream (https://www.chromium.org/chromium-os/chromiumos-design-docs/upstream-first), please change this to (1\u003c\u003c31) to simplify  a bit future conflicts. You can also skip a blank line and add a comment stating this quirk is ChromeOS-specific and not upstream code (yet)",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

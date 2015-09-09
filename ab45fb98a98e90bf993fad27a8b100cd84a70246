@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "a4bdd6e7_7d212f65",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-09-09T00:47:00Z",
+      "side": 1,
+      "message": "is this supposed to block until the role swap has finished (either successfully or unsuccessfully)?",
+      "range": {
+        "startLine": 351,
+        "startChar": 11,
+        "endLine": 351,
+        "endChar": 42
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04e6a228_5572de24",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 2
@@ -41,6 +64,29 @@
         "startChar": 1,
         "endLine": 377,
         "endChar": 40
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24c9e69c_b9ffd726",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1103909
+      },
+      "writtenOn": "2015-09-09T00:47:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand this property. According to design doc, this is supposed to change to \u0027connect\u0027, to reflect our type-C mode: only a source, try.src, true dual-role, try.snk, or only a sink. As written it seems kind of misleading, it seems to return a data role type based solely on the power role, which doesn\u0027t always match.",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 25
       },
       "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

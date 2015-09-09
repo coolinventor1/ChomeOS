@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444dfaad_a57084d3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_hdmi_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-09T07:05:36Z",
+      "side": 1,
+      "message": "Thanks. That\u0027s a first step.\n\nHowever, the issue here is that:\n 1. CONFIG_SLIMPORT_COLORADO3 being enabled does not mean the bridge device is actually present.\n 2. Even if the device is present, there is not good way to check that it is actually attached to this specific HDMI output.\n\nI don\u0027t know the solution, but is there a way to indicate in the device tree that the bridge is connected to this HDMI device, and then provide a mode_valid function in the bridge driver itself?",
+      "revId": "7b7223a43f1ebbade18a53567cb6ac02f41d32ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

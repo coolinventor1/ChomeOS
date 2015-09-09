@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_ef4fc1a8",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-09T23:31:31Z",
+      "side": 1,
+      "message": "Did we ask Realtek about it?",
+      "revId": "208beab86ff8e134f010e1df6724dceb84ee7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

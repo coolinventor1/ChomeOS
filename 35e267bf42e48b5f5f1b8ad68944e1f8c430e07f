@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_a5bfe4e3",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-09T03:26:44Z",
+      "side": 1,
+      "message": "Since this isn\u0027t supposed to be a generic binding anyway (there is already a binding for generic PM domains), I don\u0027t think we should complicate DT structure and parsing code. I think just referencing respective nodes should be fine.",
+      "parentUuid": "44c25a58_778acaa1",
+      "range": {
+        "startLine": 2671,
+        "startChar": 41,
+        "endLine": 2671,
+        "endChar": 50
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04e6a228_5543fe79",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4

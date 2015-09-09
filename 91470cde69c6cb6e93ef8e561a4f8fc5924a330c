@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_65379cc6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T09:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6424bead_b0d07656",
+      "range": {
+        "startLine": 2462,
+        "startChar": 2,
+        "endLine": 2462,
+        "endChar": 11
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6424bead_709a0eaf",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-08-31T21:57:38Z",
       "side": 1,
       "message": "And -EPROBE_DEFER here.",
+      "range": {
+        "startLine": 2468,
+        "startChar": 2,
+        "endLine": 2468,
+        "endChar": 11
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_5ad09531",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T09:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6424bead_709a0eaf",
       "range": {
         "startLine": 2468,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_baaa8db8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T09:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e486eed4_048cb8b8",
+      "range": {
+        "startLine": 2471,
+        "startChar": 1,
+        "endLine": 2471,
+        "endChar": 48
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "045f8228_8ddfa576",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "846c5216_bfa37b15",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T09:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "045f8228_8ddfa576",
+      "range": {
+        "startLine": 2480,
+        "startChar": 0,
+        "endLine": 2481,
+        "endChar": 39
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84529221_0cdbbb07",
         "filename": "drivers/gpu/drm/tegra/drm.h",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2015-08-31T21:57:38Z",
       "side": 1,
       "message": "Use \u0027unsigned int\u0027 (or u32 if we really care about width) in kernel code.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "91470cde69c6cb6e93ef8e561a4f8fc5924a330c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_4f1741dd",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000271
+      },
+      "writtenOn": "2015-09-09T09:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84529221_0cdbbb07",
       "range": {
         "startLine": 176,
         "startChar": 1,

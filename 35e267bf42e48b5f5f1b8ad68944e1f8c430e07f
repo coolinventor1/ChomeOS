@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_1adc5900",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T06:19:47Z",
+      "side": 1,
+      "message": "tegra_powergate_get_id may return -1, so I think the list type should keep as int.",
+      "parentUuid": "e4bd0e95_af183d7e",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 18
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c34e74_5c4f91fe",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4

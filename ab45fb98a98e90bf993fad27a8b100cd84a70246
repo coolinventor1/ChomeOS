@@ -163,6 +163,30 @@
       "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cf5e9f_1e191182",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-09-09T01:50:43Z",
+      "side": 1,
+      "message": "\u003e\u003eBut, in the absence of PD, the PROP_PR and PROP_DR roles \u003e\u003eare also accurate. This PROP_MODE is just confusing in the \u003e\u003ePD case and doesn\u0027t seem necessary.\nYes the power_role and the data_role info would be, but, it would be hard to infer whether the port has implemented Type-C PD or not.. I would be the happiest person in the world if some could mandate saying all Type-C ports should implement Type-C PD, but, since that is not the case, We want some way for userspace to infer Type-C PD is implemented or not.. Then userspace would know whether changing the power_role would cause the data_role to swap as well. So, only if \"mode\" node is writable, userspace knows that, it cannot change the power_role without touching the data_role. If \"power_role\" is writable userspace knows whether it can change power_role independently without touching the other. That\u0027s the need for the \"mode\" node here. Even, if Type-C PD is implemented and if \"mode\" node is writable userspace can go ahead and trigger \"mode\" swap thereby changing both the data as well as the power roles.\n\n\u003e\u003eI thought we wanted this to be used in order to set our \u003e\u003emode (ie before a connection we could put the port into \u003e\u003etry.src mode, or put it into sink only mode). Is there a \u003e\u003edifferent property we plan to use for that?\nUserspace is completely unaware of the different state machines.. Switching the state machine form Try.SRC to DRP or Sink only etc is all handled in the kernel. Currently, a node that changes the state machine is not consumed by the userspace.. I can go and add that if there is a need.. Do you see a need here ?",
+      "parentUuid": "44cedaa4_faae61ba",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

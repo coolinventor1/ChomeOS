@@ -1720,6 +1720,7 @@ EXPORT_SYMBOL(input_reset_device);
 static int input_inhibit(struct input_dev *dev)
 {
 	int rv = 0;
+	unsigned long flags;
 
 	mutex_lock(&dev->mutex);
 
@@ -1732,8 +1733,10 @@ static int input_inhibit(struct input_dev *dev)
 			goto out;
 	}
 
+	spin_lock_irqsave(&dev->event_lock, flags);
 	input_dev_release_keys(dev);
 	input_dev_toggle(dev, false);
+	spin_unlock_irqrestore(&dev->event_lock, flags);
 
 	dev->inhibited = true;
 
@@ -1745,18 +1748,23 @@ out:
 static int input_uninhibit(struct input_dev *dev)
 {
 	int rv = 0;
+	unsigned long flags;
 
 	mutex_lock(&dev->mutex);
 
 	if (!dev->inhibited)
 		goto out;
 
+	spin_lock_irq(&dev->event_lock);
 	input_dev_toggle(dev, true);
+	spin_unlock_irqrestore(&dev->event_lock, flags);
 
 	if (dev->uninhibit) {
 		rv = dev->uninhibit(dev);
 		if (rv != 0) {
+			spin_lock_irq(&dev->event_lock);
 			input_dev_toggle(dev, false);
+			spin_unlock_irqrestore(&dev->event_lock, flags);
 			goto out;
 		}
 	}

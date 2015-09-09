@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "24c9e69c_f9530fdf",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-09-09T01:14:00Z",
+      "side": 1,
+      "message": "Yes.. userspace waits till the call returns and checks to see if the power_role switch is successful or not.",
+      "parentUuid": "a4bdd6e7_7d212f65",
+      "range": {
+        "startLine": 351,
+        "startChar": 11,
+        "endLine": 351,
+        "endChar": 42
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04e6a228_5572de24",
         "filename": "drivers/extcon/extcon-cros_ec.c",
         "patchSetId": 2
@@ -82,6 +106,30 @@
       "writtenOn": "2015-09-09T00:47:00Z",
       "side": 1,
       "message": "I don\u0027t understand this property. According to design doc, this is supposed to change to \u0027connect\u0027, to reflect our type-C mode: only a source, try.src, true dual-role, try.snk, or only a sink. As written it seems kind of misleading, it seems to return a data role type based solely on the power role, which doesn\u0027t always match.",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cf5e9f_bbbc6f13",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-09-09T01:14:00Z",
+      "side": 1,
+      "message": "Yeah.. I was planning to rename it to initial_connect_type.. But folfs said that wasnt too intuitive either... So we decided to stick with \"mode\".. It does not reflect the state machine.. i.e. DRP, Try.SRC, Try.SNK etc... All we want to know is whether the port is resolved as Attached.SRC or Attahced.SNK.. Similar to the TYPE register of 0x12h of the fusb301.. I will rename it in the future once we have enough consensus.. In absence of PD, power_role cannot be changed independently without changing the data_role.. We have this node to serve this purpose.",
+      "parentUuid": "24c9e69c_b9ffd726",
       "range": {
         "startLine": 395,
         "startChar": 6,

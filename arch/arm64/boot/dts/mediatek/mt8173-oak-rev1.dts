@@ -93,7 +93,8 @@
 		power-gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
 		reset-gpio = <&pio 115 GPIO_ACTIVE_HIGH>;
 		disp-bdg-supply = <&mt6397_vgp2_reg>;
-		mediatek,panel = <&panel>;
+		#address-cells = <1>;
+		#size-cells = <0>;
 
 		edid = [00 ff ff ff ff ff ff 00 0d ae 32 11 00 00 00 00
 			13 17 01 04 95 1a 0e 78 02 14 35 92 55 53 95 29
@@ -104,9 +105,19 @@
 			4d 4e 0a 20 20 20 20 20 20 20 20 20 00 00 00 fe
 			00 4e 31 31 36 42 47 45 2d 45 41 32 0a 20 00 48];
 
-		port {
+		port@0 {
+			reg = <0>;
+
 			ite6151_in: endpoint {
 				remote-endpoint = <&dsi_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			ite6151_out: endpoint {
+				remote-endpoint = <&panel_in>;
 			};
 		};
 	};
@@ -124,6 +135,12 @@
 &panel {
 	/delete-property/ power-supply; /* Not used on oak-rev1 */
 	/delete-property/ ddc-i2c-bus; /* Not used on oak-rev1 */
+
+	port {
+		panel_in: endpoint {
+			remote-endpoint = <&ite6151_out>;
+		};
+	};
 };
 
 &panel_fixed_3v3 {

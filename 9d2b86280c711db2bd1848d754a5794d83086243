@@ -67,6 +67,29 @@
       "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "642bde17_f58458fe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:58:30Z",
+      "side": 1,
+      "message": "Hi , this issue was present earlier.\nWhen acess from PMU to host register was taking time due to some clock issue, so thats why they increased a timeout here.\n\nNow they have fixed the issue.\nhttps://nvbugswb.nvidia.com/nvbugs5/HWBug.aspx?bugid\u003d1351758\u0026cmtNo\u003d\nhttps://nvbugswb.nvidia.com/nvbugs5/HWBug.aspx?bugid\u003d1422940\u0026cmtNo\u003d",
+      "range": {
+        "startLine": 1763,
+        "startChar": 0,
+        "endLine": 1763,
+        "endChar": 3
+      },
+      "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

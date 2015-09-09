@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_da96613a",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T02:06:43Z",
+      "side": 1,
+      "message": "OK, I will change this.",
+      "parentUuid": "e4e8aef8_947e0aa9",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "00d0c194fd572cf2fa2e2a54ef56d77f43bf3a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e8aef8_b4790ec5",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-08T22:31:16Z",
       "side": 1,
       "message": "If we really can\u0027t represent this mux in the common clock framework, I\u0027d prefer we expose an API from the clock driver instead of reaching into the clock registers directly from the VI driver.  See what I did for XUSB, for example.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 39
+      },
+      "revId": "00d0c194fd572cf2fa2e2a54ef56d77f43bf3a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44a89a5b_8a41af01",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T02:06:43Z",
+      "side": 1,
+      "message": "Yes, I saw it. I will move this into clock driver.",
+      "parentUuid": "e4e8aef8_b4790ec5",
       "range": {
         "startLine": 83,
         "startChar": 0,

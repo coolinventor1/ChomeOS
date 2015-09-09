@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24c9e69c_3cc735ce",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T16:18:40Z",
+      "side": 1,
+      "message": "Unlike PHY_STAT0 which is a \"write clear\" register, IH_MUTE_PHY_STAT0 needs to be \"ORed\" in.\n\nI\u0027m also a little confused why you\u0027d need to mute it here.  For me this wasn\u0027t the source of endless interrupts.",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e6a228_959846b3",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-09-09T00:09:11Z",
+      "side": 1,
+      "message": "Does this function get called if the opposite device switches roles by issuing a PR_SWAP ? Or does the function only run during initial cable connect ?",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e6a228_5572de24",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1123729
+      },
+      "writtenOn": "2015-09-09T00:09:11Z",
+      "side": 1,
+      "message": "Is this a synchronous call ?? i.e. when the function returns , do we know whether the power_role switch succeeded or not ? Is there an upperbound for the amount of time it will take  for the cros_ec_pd_command to return ?",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 40
+      },
+      "revId": "ab45fb98a98e90bf993fad27a8b100cd84a70246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

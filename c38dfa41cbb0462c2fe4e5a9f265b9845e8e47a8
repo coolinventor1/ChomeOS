@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44a89a5b_ea162313",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-09T01:38:06Z",
+      "side": 1,
+      "message": "Do you mean use \u0027BUG_ON()\u0027? I\u0027ve reference to exynos\u0027 implementation. http://lists.freedesktop.org/archives/dri-devel/2015-February/076942.html. I think we don\u0027t need use BUG_ON() because this would cause system hang up.",
+      "parentUuid": "04df81f3_0f5145e0",
+      "revId": "c38dfa41cbb0462c2fe4e5a9f265b9845e8e47a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64d2fde8_92dd5cda",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 19

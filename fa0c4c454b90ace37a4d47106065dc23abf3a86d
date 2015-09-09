@@ -138,6 +138,30 @@
       "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cf5e9f_7e8c80b9",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-09T23:01:09Z",
+      "side": 1,
+      "message": "Yes, figuring out the VIC means that we are sending the VIC in the infoframe which is useful (helps with the sound!) or even required for some TVs. That said I haven\u0027t verified that the VIC is added to the infoframe, I\u0027m just assuming here :)",
+      "parentUuid": "a4ecf63c_c5054edb",
+      "range": {
+        "startLine": 1483,
+        "startChar": 1,
+        "endLine": 1486,
+        "endChar": 59
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

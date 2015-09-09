@@ -24,6 +24,7 @@ struct tegra_smmu_as;
 struct tegra_smmu {
 	void __iomem *regs;
 	struct device *dev;
+	struct iommu_ops ops;
 
 	struct tegra_mc *mc;
 	const struct tegra_smmu_soc *soc;
@@ -45,8 +46,10 @@ struct tegra_smmu_as {
 	struct iommu_domain *domain;
 	struct tegra_smmu *smmu;
 	unsigned int use_count;
-	struct page *count;
-	struct page *pd;
+	u32 *count;
+	dma_addr_t pd;
+	u32 *pd_cpu;
+	u32 **pt_cpu;
 	unsigned id;
 	u32 attr;
 };
@@ -79,9 +82,9 @@ static inline u32 smmu_readl(struct tegra_smmu *smmu, unsigned long offset)
 #define  SMMU_PTB_ASID_VALUE(x) ((x) & 0x7f)
 
 #define SMMU_PTB_DATA 0x020
-#define  SMMU_PTB_DATA_VALUE(page, attr) (page_to_phys(page) >> 12 | (attr))
+#define  SMMU_PTB_DATA_VALUE(phys, attr) ((phys) >> 12 | (attr))
 
-#define SMMU_MK_PDE(page, attr) (page_to_phys(page) >> SMMU_PTE_SHIFT | (attr))
+#define SMMU_MK_PDE(phys, attr) ((phys) >> SMMU_PTE_SHIFT | (attr))
 
 #define SMMU_TLB_FLUSH 0x030
 #define  SMMU_TLB_FLUSH_VA_MATCH_ALL     (0 << 0)
@@ -134,13 +137,14 @@ static inline u32 smmu_readl(struct tegra_smmu *smmu, unsigned long offset)
 #define SMMU_PTE_ATTR		(SMMU_PTE_READABLE | SMMU_PTE_WRITABLE | \
 				 SMMU_PTE_NONSECURE)
 
-static inline void smmu_flush_ptc(struct tegra_smmu *smmu, struct page *page,
+static inline void smmu_flush_ptc(struct tegra_smmu *smmu, dma_addr_t dma,
 				  unsigned long offset)
 {
-	phys_addr_t phys = page ? page_to_phys(page) : 0;
+	/* Here we rely on the fact that on Tegra we do not have RAM at 0x0. */
+	phys_addr_t phys = dma ? dma_to_phys(smmu->dev, dma) : 0;
 	u32 value;
 
-	if (page) {
+	if (dma) {
 		offset &= ~(smmu->mc->soc->atom_size - 1);
 
 		if (smmu->mc->soc->num_address_bits > 32) {
@@ -235,9 +239,10 @@ static bool tegra_smmu_capable(enum iommu_cap cap)
 
 static int tegra_smmu_domain_init(struct iommu_domain *domain)
 {
+	struct tegra_smmu *smmu = container_of(domain->ops,
+						struct tegra_smmu, ops);
 	struct tegra_smmu_as *as;
 	unsigned int i;
-	uint32_t *pd;
 
 	as = kzalloc(sizeof(*as), GFP_KERNEL);
 	if (!as)
@@ -246,32 +251,34 @@ static int tegra_smmu_domain_init(struct iommu_domain *domain)
 	as->attr = SMMU_PD_READABLE | SMMU_PD_WRITABLE | SMMU_PD_NONSECURE;
 	as->domain = domain;
 
-	as->pd = alloc_page(GFP_KERNEL | __GFP_DMA);
-	if (!as->pd) {
+	as->pt_cpu = kcalloc(SMMU_NUM_PDE, sizeof(*as->pt_cpu), GFP_KERNEL);
+	if (!as->pt_cpu) {
 		kfree(as);
 		return -ENOMEM;
 	}
 
-	as->count = alloc_page(GFP_KERNEL);
+	as->pd_cpu = dma_alloc_coherent(smmu->dev, SZ_4K, &as->pd, GFP_KERNEL);
+	if (!as->pd_cpu) {
+		kfree(as->pt_cpu);
+		kfree(as);
+		return -ENOMEM;
+	}
+
+	as->count = kcalloc(SMMU_NUM_PDE, sizeof(*as->count), GFP_KERNEL);
 	if (!as->count) {
-		__free_page(as->pd);
+		dma_free_coherent(smmu->dev, SZ_4K, as->pd_cpu, as->pd);
+		kfree(as->pt_cpu);
 		kfree(as);
 		return -ENOMEM;
 	}
 
 	/* clear PDEs */
-	pd = page_address(as->pd);
-	SetPageReserved(as->pd);
-
 	for (i = 0; i < SMMU_NUM_PDE; i++)
-		pd[i] = 0;
+		as->pd_cpu[i] = 0;
 
 	/* clear PDE usage counters */
-	pd = page_address(as->count);
-	SetPageReserved(as->count);
-
 	for (i = 0; i < SMMU_NUM_PDE; i++)
-		pd[i] = 0;
+		as->count[i] = 0;
 
 	domain->priv = as;
 
@@ -285,11 +292,14 @@ static int tegra_smmu_domain_init(struct iommu_domain *domain)
 
 static void tegra_smmu_domain_destroy(struct iommu_domain *domain)
 {
+	struct tegra_smmu *smmu = container_of(domain->ops,
+						struct tegra_smmu, ops);
 	struct tegra_smmu_as *as = domain->priv;
 
-	/* TODO: free page directory and page tables */
-	ClearPageReserved(as->pd);
-
+	/* TODO: free page tables(?) */
+	dma_free_coherent(smmu->dev, SZ_4K, as->pd_cpu, as->pd);
+	kfree(as->count);
+	kfree(as->pt_cpu);
 	kfree(as);
 }
 
@@ -380,7 +390,6 @@ static int tegra_smmu_as_prepare(struct tegra_smmu *smmu,
 	if (err < 0)
 		return err;
 
-	smmu->soc->ops->flush_dcache(as->pd, 0, SMMU_SIZE_PD);
 	smmu_flush_ptc(smmu, as->pd, 0);
 	smmu_flush_tlb_asid(smmu, as->id);
 
@@ -468,43 +477,39 @@ static void tegra_smmu_detach_dev(struct iommu_domain *domain, struct device *de
 }
 
 static u32 *as_get_pte(struct tegra_smmu_as *as, dma_addr_t iova,
-		       struct page **pagep)
+		       dma_addr_t *pt_dma_p)
 {
-	u32 *pd = page_address(as->pd), *pt, *count;
+	u32 *pd = as->pd_cpu, *pt, *count;
 	u32 pde = (iova >> SMMU_PDE_SHIFT) & 0x3ff;
 	u32 pte = (iova >> SMMU_PTE_SHIFT) & 0x3ff;
 	struct tegra_smmu *smmu = as->smmu;
-	struct page *page;
+	dma_addr_t pt_dma;
 	unsigned int i;
 
-	if (pd[pde] == 0) {
-		page = alloc_page(GFP_KERNEL | __GFP_DMA);
-		if (!page)
+	if (!as->pt_cpu[pde]) {
+		pt = dma_alloc_coherent(smmu->dev, SZ_4K, &pt_dma,
+					GFP_KERNEL | __GFP_DMA);
+		if (!pt)
 			return NULL;
-
-		pt = page_address(page);
-		SetPageReserved(page);
 
 		for (i = 0; i < SMMU_NUM_PTE; i++)
 			pt[i] = 0;
 
-		smmu->soc->ops->flush_dcache(page, 0, SMMU_SIZE_PT);
+		pd[pde] = SMMU_MK_PDE(pt_dma, SMMU_PDE_ATTR | SMMU_PDE_NEXT);
+		as->pt_cpu[pde] = pt;
 
-		pd[pde] = SMMU_MK_PDE(page, SMMU_PDE_ATTR | SMMU_PDE_NEXT);
-
-		smmu->soc->ops->flush_dcache(as->pd, pde << 2, 4);
 		smmu_flush_ptc(smmu, as->pd, pde << 2);
 		smmu_flush_tlb_section(smmu, as->id, iova);
 		smmu_flush(smmu);
 	} else {
-		page = pfn_to_page(pd[pde] & smmu->pfn_mask);
-		pt = page_address(page);
+		pt_dma = (pd[pde] & smmu->pfn_mask) << SMMU_PTE_SHIFT;
+		pt = as->pt_cpu[pde];
 	}
 
-	*pagep = page;
+	*pt_dma_p = pt_dma;
 
 	/* Keep track of entries in this page table. */
-	count = page_address(as->count);
+	count = as->count;
 	if (pt[pte] == 0)
 		count[pde]++;
 
@@ -515,25 +520,26 @@ static void as_put_pte(struct tegra_smmu_as *as, dma_addr_t iova)
 {
 	u32 pde = (iova >> SMMU_PDE_SHIFT) & 0x3ff;
 	u32 pte = (iova >> SMMU_PTE_SHIFT) & 0x3ff;
-	u32 *count = page_address(as->count);
-	u32 *pd = page_address(as->pd), *pt;
-	struct page *page;
+	struct tegra_smmu *smmu = as->smmu;
+	u32 *count = as->count;
+	u32 *pd = as->pd_cpu, *pt;
+	dma_addr_t pt_dma;
 
-	page = pfn_to_page(pd[pde] & as->smmu->pfn_mask);
-	pt = page_address(page);
+	pt_dma = (pd[pde] & as->smmu->pfn_mask) << SMMU_PTE_SHIFT;
+	pt = as->pt_cpu[pde];
 
 	/*
 	 * When no entries in this page table are used anymore, return the
 	 * memory page to the system.
 	 */
 	if (pt[pte] != 0) {
-		if (--count[pde] == 0) {
-			ClearPageReserved(page);
-			__free_page(page);
-			pd[pde] = 0;
-		}
-
 		pt[pte] = 0;
+
+		if (--count[pde] == 0) {
+			dma_free_coherent(smmu->dev, SZ_4K, pt, pt_dma);
+			pd[pde] = 0;
+			as->pt_cpu[pde] = NULL;
+		}
 	}
 }
 
@@ -543,18 +549,17 @@ static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
 	struct tegra_smmu_as *as = domain->priv;
 	struct tegra_smmu *smmu = as->smmu;
 	unsigned long offset;
-	struct page *page;
+	dma_addr_t pt_dma;
 	u32 *pte;
 
-	pte = as_get_pte(as, iova, &page);
+	pte = as_get_pte(as, iova, &pt_dma);
 	if (!pte)
 		return -ENOMEM;
 
 	*pte = __phys_to_pfn(paddr) | SMMU_PTE_ATTR;
 	offset = offset_in_page(pte);
 
-	smmu->soc->ops->flush_dcache(page, offset, 4);
-	smmu_flush_ptc(smmu, page, offset);
+	smmu_flush_ptc(smmu, pt_dma, offset);
 	smmu_flush_tlb_group(smmu, as->id, iova);
 	smmu_flush(smmu);
 
@@ -567,18 +572,17 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 	struct tegra_smmu_as *as = domain->priv;
 	struct tegra_smmu *smmu = as->smmu;
 	unsigned long offset;
-	struct page *page;
+	dma_addr_t pt_dma;
 	u32 *pte;
 
-	pte = as_get_pte(as, iova, &page);
+	pte = as_get_pte(as, iova, &pt_dma);
 	if (!pte)
 		return 0;
 
 	offset = offset_in_page(pte);
 	as_put_pte(as, iova);
 
-	smmu->soc->ops->flush_dcache(page, offset, 4);
-	smmu_flush_ptc(smmu, page, offset);
+	smmu_flush_ptc(smmu, pt_dma, offset);
 	smmu_flush_tlb_group(smmu, as->id, iova);
 	smmu_flush(smmu);
 
@@ -589,11 +593,11 @@ static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
 					   dma_addr_t iova)
 {
 	struct tegra_smmu_as *as = domain->priv;
-	struct page *page;
 	unsigned long pfn;
+	dma_addr_t pt_dma;
 	u32 *pte;
 
-	pte = as_get_pte(as, iova, &page);
+	pte = as_get_pte(as, iova, &pt_dma);
 	pfn = *pte & as->smmu->pfn_mask;
 
 	return PFN_PHYS(pfn);
@@ -793,7 +797,6 @@ void tegra_smmu_resume(struct tegra_smmu *smmu)
 
 	for_each_set_bit(bit, smmu->asids, smmu->soc->num_asids) {
 		as = smmu->as[bit];
-		smmu->soc->ops->flush_dcache(as->pd, 0, SMMU_SIZE_PD);
 
 		smmu_writel(smmu, as->id & 0x7f, SMMU_PTB_ASID);
 		value = SMMU_PTB_DATA_VALUE(as->pd, as->attr);
@@ -819,7 +822,7 @@ void tegra_smmu_resume(struct tegra_smmu *smmu)
 
 	smmu_writel(smmu, value, SMMU_TLB_CONFIG);
 
-	smmu_flush_ptc(smmu, NULL, 0);
+	smmu_flush_ptc(smmu, 0, 0);
 	smmu_flush_tlb(smmu);
 	smmu_writel(smmu, SMMU_CONFIG_ENABLE, SMMU_CONFIG);
 	smmu_flush(smmu);
@@ -897,14 +900,15 @@ struct tegra_smmu *tegra_smmu_probe(struct device *dev,
 
 	smmu_writel(smmu, value, SMMU_TLB_CONFIG);
 
-	smmu_flush_ptc(smmu, NULL, 0);
+	smmu_flush_ptc(smmu, 0, 0);
 	smmu_flush_tlb(smmu);
 	smmu_writel(smmu, SMMU_CONFIG_ENABLE, SMMU_CONFIG);
 	smmu_flush(smmu);
 
 	tegra_smmu_ahb_enable();
 
-	err = bus_set_iommu(&platform_bus_type, &tegra_smmu_ops);
+	smmu->ops = tegra_smmu_ops;
+	err = bus_set_iommu(&platform_bus_type, &smmu->ops);
 	if (err < 0)
 		return ERR_PTR(err);
 

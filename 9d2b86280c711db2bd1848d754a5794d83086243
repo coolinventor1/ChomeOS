@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "84ae1264_6d0ec641",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/engine/gr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:09:39Z",
+      "side": 1,
+      "message": "gr_engine_wait_idle",
+      "parentUuid": "444dfaad_853748ae",
+      "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "642bde17_558d0c25",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-09T10:53:13Z",
       "side": 1,
       "message": "Where is the function defined and called?",
+      "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_455420c8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:09:39Z",
+      "side": 1,
+      "message": "corrected",
+      "parentUuid": "642bde17_558d0c25",
       "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e46d0e7f_e9b31522",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642bde17_758a8810",
+      "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4b156f3_5a8b3155",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2015-09-09T10:53:13Z",
       "side": 1,
       "message": "struct gf100_gr_priv *priv \u003d (void *)gr;",
+      "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_aabd0fef",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T11:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b156f3_5a8b3155",
       "revId": "9d2b86280c711db2bd1848d754a5794d83086243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

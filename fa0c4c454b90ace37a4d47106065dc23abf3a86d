@@ -115,6 +115,29 @@
       "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ecf63c_c5054edb",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T22:58:21Z",
+      "side": 1,
+      "message": "Is this part beneficial?",
+      "range": {
+        "startLine": 1483,
+        "startChar": 1,
+        "endLine": 1486,
+        "endChar": 59
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

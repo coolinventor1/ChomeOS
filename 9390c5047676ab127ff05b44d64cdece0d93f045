@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_49e46d13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T19:07:04Z",
+      "side": 1,
+      "message": "In revision #2 I meant: replace the commit\u0027s Subject: with this line. It\u0027s a much better one-line summary that the current Subject: line, which can IMHO go away.\n\n(reminder: for single patches like this the web editor lets you edit the commit message without using git)",
+      "revId": "9390c5047676ab127ff05b44d64cdece0d93f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c34e74_28f813b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-09-09T19:07:04Z",
+      "side": 1,
+      "message": "I think this line can go too.",
+      "revId": "9390c5047676ab127ff05b44d64cdece0d93f045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -42,11 +42,22 @@
 	/delete-node/ power;
 };
 
+&hdmi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&hdmi_ddc>;
+
+	/delete-property/ ddc-i2c-bus;
+};
+
 &i2c2 {
 	status = "disabled";
 };
 
 &i2c4 {
+	status = "disabled";
+};
+
+&i2c5 {
 	status = "disabled";
 };
 

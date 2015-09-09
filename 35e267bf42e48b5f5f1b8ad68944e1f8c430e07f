@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a4b156f3_9a8ce92c",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T01:52:21Z",
+      "side": 1,
+      "message": "Thanks, I will change it.",
+      "parentUuid": "a4bdd6e7_fa82e5c9",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 29
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4bdd6e7_ba8c6dfd",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-08T22:12:23Z",
       "side": 1,
       "message": "\"dependency_list\" maybe?  Also should be unsigned int *.",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 18
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4bd0e95_af183d7e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T01:52:21Z",
+      "side": 1,
+      "message": "OK, I will change it.",
+      "parentUuid": "a4bdd6e7_ba8c6dfd",
       "range": {
         "startLine": 377,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "44c25a58_778acaa1",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2671,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T01:52:21Z",
+      "side": 1,
+      "message": "Currently, the powergate IDs are only defined in include/soc/tegra/pmc.h and not under dt-bindings/soc/. So I use powergate node phandle to express this. Should I move the powergate IDs from pmc.h to dt-bindings/soc/tegra-pmc.h ?",
+      "parentUuid": "e4c34e74_5c4f91fe",
+      "range": {
+        "startLine": 2671,
+        "startChar": 41,
+        "endLine": 2671,
+        "endChar": 50
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04e6a228_5543fe79",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2015-09-08T22:12:23Z",
       "side": 1,
       "message": "kcalloc",
+      "range": {
+        "startLine": 2673,
+        "startChar": 16,
+        "endLine": 2673,
+        "endChar": 23
+      },
+      "revId": "35e267bf42e48b5f5f1b8ad68944e1f8c430e07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b156f3_ba89ad1b",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2673,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T01:52:21Z",
+      "side": 1,
+      "message": "OK, I will fix it.",
+      "parentUuid": "04e6a228_5543fe79",
       "range": {
         "startLine": 2673,
         "startChar": 16,

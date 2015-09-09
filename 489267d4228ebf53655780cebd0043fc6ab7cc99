@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4bd0e95_6f3d65a7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4bdd6e7_4097a436",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24cac639_11b96c02",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-08T12:20:13Z",
       "side": 1,
       "message": "This looks like verbose debug message. At least you should add a new line at the end of the message.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "444dfaad_05e4d812",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cac639_11b96c02",
       "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "04594273_346790af",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1695,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c25a58_d7255e89",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44a89a5b_2a60bbc9",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-09-08T12:20:13Z",
       "side": 1,
       "message": "It\u0027s weird to see gk100_gr_priv is used outside the gr subdev.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04594273_2fdbb959",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "got it.\n\n\nDefined one public method in struct nvkm_gr like i have done in struct nvkm_pmu.\nInvoking the public method from here.",
+      "parentUuid": "44a89a5b_2a60bbc9",
       "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_a5e6c41b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "agree.\n\nAtleast for now, it is redundant, as gk20a_pmu_save_zbc()\nis being called from here only.",
+      "parentUuid": "44c25a58_b728e262",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04594273_e9df0175",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -115,6 +205,24 @@
       "writtenOn": "2015-09-08T12:20:13Z",
       "side": 1,
       "message": "ltc-\u003ezbc_max might be better.",
+      "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846c5216_ff685302",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-09T10:26:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04594273_e9df0175",
       "revId": "489267d4228ebf53655780cebd0043fc6ab7cc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

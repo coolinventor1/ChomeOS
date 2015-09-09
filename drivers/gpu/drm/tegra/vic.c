@@ -129,6 +129,8 @@ static int vic_power_off(struct device *dev)
 	struct vic *vic = dev_get_drvdata(dev);
 	int err;
 
+	host1x_actmon_disable(&vic->client.base);
+
 	err = falcon_power_off(&vic->falcon);
 	if (err)
 		return err;
@@ -163,6 +165,8 @@ static int vic_power_on(struct device *dev)
 	err = clk_prepare_enable(vic->clk);
 	if (err)
 		goto err_vic_clk;
+
+	host1x_actmon_enable(&vic->client.base);
 
 	return 0;
 
@@ -444,6 +448,12 @@ static const struct of_device_id vic_match[] = {
 	{ },
 };
 
+static struct host1x_actmon_data vic_actmon_data = {
+	.actmon_regs = 0x00002040,
+	.actmon_irq = 13,
+	.devfreq_governor = "wmark_active",
+};
+
 static int vic_probe(struct platform_device *pdev)
 {
 	const struct of_device_id *match;
@@ -540,6 +550,13 @@ static int vic_probe(struct platform_device *pdev)
 		goto error_client_unregister;
 	}
 
+	vic_actmon_data.clk = vic->cbus_clk;
+	err = host1x_actmon_init(&vic->client.base, &vic_actmon_data);
+	if (err) {
+		dev_err(dev, "failed to init actmon: %d\n", err);
+		goto error_vic_power_off;
+	}
+
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_use_autosuspend(dev);
@@ -549,6 +566,8 @@ static int vic_probe(struct platform_device *pdev)
 
 	return 0;
 
+error_vic_power_off:
+	vic_power_off(&pdev->dev);
 error_client_unregister:
 	host1x_client_unregister(&vic->client.base);
 error_slcg:
@@ -562,6 +581,8 @@ static int vic_remove(struct platform_device *pdev)
 {
 	struct vic *vic = platform_get_drvdata(pdev);
 	int err;
+
+	host1x_actmon_deinit(&vic->client.base);
 
 	vic_power_off(&pdev->dev);
 

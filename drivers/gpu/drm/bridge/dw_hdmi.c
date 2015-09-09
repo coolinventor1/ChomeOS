@@ -109,6 +109,7 @@ struct hdmi_vmode {
 	bool mdataenablepolarity;
 
 	unsigned int mpixelclock;
+	unsigned int mpixelclock_adj;
 	unsigned int mpixelrepetitioninput;
 	unsigned int mpixelrepetitionoutput;
 };
@@ -159,6 +160,7 @@ struct dw_hdmi {
 
 	bool phy_enabled;
 	struct drm_display_mode previous_mode;
+	struct drm_display_mode previous_adjusted_mode;
 
 	struct regmap *regmap;
 	struct i2c_adapter *ddc;
@@ -1025,7 +1027,7 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 
 	/* PLL/MPLL Cfg - always match on final entry */
 	for (i = 0; mpll_config[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
+		if (hdmi->hdmi_data.video_mode.mpixelclock_adj <=
 		    mpll_config[i].mpixelclock)
 			break;
 
@@ -1033,13 +1035,13 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	hdmi_phy_i2c_write(hdmi, mpll_config[i].res[res_idx].gmp, 0x15);
 
 	for (i = 0; curr_ctrl[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
+		if (hdmi->hdmi_data.video_mode.mpixelclock_adj <=
 		    curr_ctrl[i].mpixelclock)
 			break;
 
 	if (curr_ctrl[i].mpixelclock == (~0UL)) {
 		dev_err(hdmi->dev, "Pixel clock %d - unsupported by HDMI\n",
-			hdmi->hdmi_data.video_mode.mpixelclock);
+			hdmi->hdmi_data.video_mode.mpixelclock_adj);
 		return -EINVAL;
 	}
 
@@ -1050,7 +1052,7 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	hdmi_phy_i2c_write(hdmi, 0x0006, 0x17);
 
 	for (i = 0; phy_config[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
+		if (hdmi->hdmi_data.video_mode.mpixelclock_adj <=
 		    phy_config[i].mpixelclock)
 			break;
 
@@ -1243,18 +1245,20 @@ static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 }
 
 static void hdmi_av_composer(struct dw_hdmi *hdmi,
-			     const struct drm_display_mode *mode)
+			     const struct drm_display_mode *mode,
+			     const struct drm_display_mode *adjusted_mode)
 {
 	u8 inv_val;
 	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
 	int hblank, vblank, h_de_hs, v_de_vs, hsync_len, vsync_len;
 
-	vmode->mhsyncpolarity = !!(mode->flags & DRM_MODE_FLAG_PHSYNC);
-	vmode->mvsyncpolarity = !!(mode->flags & DRM_MODE_FLAG_PVSYNC);
-	vmode->minterlaced = !!(mode->flags & DRM_MODE_FLAG_INTERLACE);
+	vmode->mhsyncpolarity = !!(adjusted_mode->flags & DRM_MODE_FLAG_PHSYNC);
+	vmode->mvsyncpolarity = !!(adjusted_mode->flags & DRM_MODE_FLAG_PVSYNC);
+	vmode->minterlaced = !!(adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE);
+	vmode->mpixelclock_adj = adjusted_mode->clock * 1000;
 	vmode->mpixelclock = mode->clock * 1000;
 
-	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
+	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock_adj);
 
 	/* Set up HDMI_FC_INVIDCONF */
 	inv_val = (hdmi->hdmi_data.hdcp_enable ?
@@ -1291,38 +1295,38 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	hdmi_writeb(hdmi, inv_val, HDMI_FC_INVIDCONF);
 
 	/* Set up horizontal active pixel width */
-	hdmi_writeb(hdmi, mode->hdisplay >> 8, HDMI_FC_INHACTV1);
-	hdmi_writeb(hdmi, mode->hdisplay, HDMI_FC_INHACTV0);
+	hdmi_writeb(hdmi, adjusted_mode->hdisplay >> 8, HDMI_FC_INHACTV1);
+	hdmi_writeb(hdmi, adjusted_mode->hdisplay, HDMI_FC_INHACTV0);
 
 	/* Set up vertical active lines */
-	hdmi_writeb(hdmi, mode->vdisplay >> 8, HDMI_FC_INVACTV1);
-	hdmi_writeb(hdmi, mode->vdisplay, HDMI_FC_INVACTV0);
+	hdmi_writeb(hdmi, adjusted_mode->vdisplay >> 8, HDMI_FC_INVACTV1);
+	hdmi_writeb(hdmi, adjusted_mode->vdisplay, HDMI_FC_INVACTV0);
 
 	/* Set up horizontal blanking pixel region width */
-	hblank = mode->htotal - mode->hdisplay;
+	hblank = adjusted_mode->htotal - adjusted_mode->hdisplay;
 	hdmi_writeb(hdmi, hblank >> 8, HDMI_FC_INHBLANK1);
 	hdmi_writeb(hdmi, hblank, HDMI_FC_INHBLANK0);
 
 	/* Set up vertical blanking pixel region width */
-	vblank = mode->vtotal - mode->vdisplay;
+	vblank = adjusted_mode->vtotal - adjusted_mode->vdisplay;
 	hdmi_writeb(hdmi, vblank, HDMI_FC_INVBLANK);
 
 	/* Set up HSYNC active edge delay width (in pixel clks) */
-	h_de_hs = mode->hsync_start - mode->hdisplay;
+	h_de_hs = adjusted_mode->hsync_start - adjusted_mode->hdisplay;
 	hdmi_writeb(hdmi, h_de_hs >> 8, HDMI_FC_HSYNCINDELAY1);
 	hdmi_writeb(hdmi, h_de_hs, HDMI_FC_HSYNCINDELAY0);
 
 	/* Set up VSYNC active edge delay (in lines) */
-	v_de_vs = mode->vsync_start - mode->vdisplay;
+	v_de_vs = adjusted_mode->vsync_start - adjusted_mode->vdisplay;
 	hdmi_writeb(hdmi, v_de_vs, HDMI_FC_VSYNCINDELAY);
 
 	/* Set up HSYNC active pulse width (in pixel clks) */
-	hsync_len = mode->hsync_end - mode->hsync_start;
+	hsync_len = adjusted_mode->hsync_end - adjusted_mode->hsync_start;
 	hdmi_writeb(hdmi, hsync_len >> 8, HDMI_FC_HSYNCINWIDTH1);
 	hdmi_writeb(hdmi, hsync_len, HDMI_FC_HSYNCINWIDTH0);
 
 	/* Set up VSYNC active edge delay (in lines) */
-	vsync_len = mode->vsync_end - mode->vsync_start;
+	vsync_len = adjusted_mode->vsync_end - adjusted_mode->vsync_start;
 	hdmi_writeb(hdmi, vsync_len, HDMI_FC_VSYNCINWIDTH);
 }
 
@@ -1465,7 +1469,8 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, 0x00, HDMI_AUD_INT1);
 }
 
-static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
+static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode,
+			 struct drm_display_mode *adjusted_mode)
 {
 	int ret;
 
@@ -1476,9 +1481,9 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 	hdmi->vic = drm_match_cea_mode(mode);
 
 	if (!hdmi->vic)
-		dev_dbg(hdmi->dev, "Non-CEA mode used in HDMI\n");
+		dev_info(hdmi->dev, "Non-CEA mode used in HDMI\n");
 	else
-		dev_dbg(hdmi->dev, "CEA mode used vic=%d\n", hdmi->vic);
+		dev_info(hdmi->dev, "CEA mode used vic=%d\n", hdmi->vic);
 
 	if ((hdmi->vic == 6) || (hdmi->vic == 7) ||
 	    (hdmi->vic == 21) || (hdmi->vic == 22) ||
@@ -1513,7 +1518,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 	hdmi->hdmi_data.video_mode.mdataenablepolarity = true;
 
 	/* HDMI Initialization Step B.1 */
-	hdmi_av_composer(hdmi, mode);
+	hdmi_av_composer(hdmi, mode, adjusted_mode);
 
 	/* HDMI Initializateion Step B.2 */
 	ret = dw_hdmi_phy_init(hdmi);
@@ -1542,7 +1547,7 @@ static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 		hdmi_clk_regenerator_update_pixel_clock(hdmi);
 
 		/* HDMI Initialization Step F - Configure AVI InfoFrame */
-		hdmi_config_AVI(hdmi, mode);
+		hdmi_config_AVI(hdmi, adjusted_mode);
 	}
 
 	hdmi_video_packetize(hdmi);
@@ -1696,7 +1701,7 @@ static void hdmi_unmute_interrupts(struct dw_hdmi *hdmi)
 
 static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 {
-	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
+	dw_hdmi_setup(hdmi, &hdmi->previous_mode, &hdmi->previous_adjusted_mode);
 }
 
 static void dw_hdmi_poweroff(struct dw_hdmi *hdmi)
@@ -1710,10 +1715,12 @@ static void dw_hdmi_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct dw_hdmi *hdmi = bridge->driver_private;
 
-	dw_hdmi_setup(hdmi, adjusted_mode);
+	dw_hdmi_setup(hdmi, mode, adjusted_mode);
 
 	/* Store the display mode for plugin/DKMS poweron events */
-	memcpy(&hdmi->previous_mode, adjusted_mode, sizeof(*adjusted_mode));
+	memcpy(&hdmi->previous_mode, mode, sizeof(*mode));
+	memcpy(&hdmi->previous_adjusted_mode, adjusted_mode,
+	       sizeof(*adjusted_mode));
 }
 
 static bool dw_hdmi_bridge_mode_fixup(struct drm_bridge *bridge,

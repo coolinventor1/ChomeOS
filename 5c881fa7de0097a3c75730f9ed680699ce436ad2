@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e4c34e74_3fe3af46",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-09T00:52:46Z",
+      "side": 1,
+      "message": "I went with the latter in version 2, since that\u0027s more straightforward for making a simple fix. I\u0027d probably structure this differently if I did it all over again, but it\u0027s not worth too much effort right now IMO.",
+      "parentUuid": "24c9e69c_19f80bb1",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "5c881fa7de0097a3c75730f9ed680699ce436ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ef2afe_705cc563",
         "filename": "drivers/pinctrl/Kconfig",
         "patchSetId": 1

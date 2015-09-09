@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4ecf63c_7ffa0fe5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1125004
+      },
+      "writtenOn": "2015-09-09T18:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244c8613_db5073fe",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e8aef8_d70a54ea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-09T04:27:31Z",
       "side": 1,
       "message": "The patch adds a Hynix-specific quirk, yet neither \"quirk\" nor \"Hynix\" can be found in the commit message.",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cf5e9f_84003077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1125004
+      },
+      "writtenOn": "2015-09-09T18:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e8aef8_d70a54ea",
       "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a4bdd6e7_2b32518a",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1125004
+      },
+      "writtenOn": "2015-09-09T18:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c34e74_e2b91cb5",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44cedaa4_1a947d2f",
         "filename": "include/linux/mmc/card.h",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2015-09-09T04:27:31Z",
       "side": 1,
       "message": "Unless you\u0027re working with upstream (https://www.chromium.org/chromium-os/chromiumos-design-docs/upstream-first), please change this to (1\u003c\u003c31) to simplify  a bit future conflicts. You can also skip a blank line and add a comment stating this quirk is ChromeOS-specific and not upstream code (yet)",
+      "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24c9e69c_072d465e",
+        "filename": "include/linux/mmc/card.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1125004
+      },
+      "writtenOn": "2015-09-09T18:54:15Z",
+      "side": 1,
+      "message": "Adding the comment. Not taking in the 31 bit change. This should be done if we decide to upstream the patch. Otherwise it will be out of sync with current code.",
+      "parentUuid": "44cedaa4_1a947d2f",
       "revId": "20d407fa8cdcb5505853e3d1a9ac2f310e60fa82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

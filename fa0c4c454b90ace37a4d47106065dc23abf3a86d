@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84d4522f_9fd4ff25",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T04:05:43Z",
+      "side": 1,
+      "message": "If Russell is right, this needs to be the theoretical clock, not the adjusted one, since dw_hdmi_rockchip_encoder_mode_fixup() will adjust the mode away from the special clocks needed by this function.\n\n...that\u0027s the main reason for this CL.  We need to get the theoretical clock here.",
+      "range": {
+        "startLine": 561,
+        "startChar": 43,
+        "endLine": 561,
+        "endChar": 52
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04c1426c_63f87084",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T04:05:43Z",
+      "side": 1,
+      "message": "See, not using the \"adjusted\" clock here.",
+      "range": {
+        "startLine": 588,
+        "startChar": 32,
+        "endLine": 588,
+        "endChar": 70
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64cf5e9f_3ee3ad46",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T04:05:43Z",
+      "side": 1,
+      "message": "Nor here",
+      "range": {
+        "startLine": 594,
+        "startChar": 32,
+        "endLine": 594,
+        "endChar": 70
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c34e74_621f4c69",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-09T04:05:43Z",
+      "side": 1,
+      "message": "A side effect of this change is that we now actually make it here sometimes.  Is that good?  Probably so...\n\nMaybe out to split that part of the change into its own CL?",
+      "range": {
+        "startLine": 1486,
+        "startChar": 2,
+        "endLine": 1486,
+        "endChar": 59
+      },
+      "revId": "fa0c4c454b90ace37a4d47106065dc23abf3a86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44c25a58_b793821a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-09T01:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f1ea51_800c16b8",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4f1ea51_601112ce",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 42
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-01T11:00:26Z",
       "side": 1,
       "message": "In code that uses these, you sometimes check if the pointers are NULL, you sometimes don\u0027t. (e.g. you do not check hw_init, but you check enable_vblank)\n\nCan you specify which of these are optional?",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e7eee_8062984a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-09T01:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4436d9c8_2c96db1e",
       "revId": "f5134810d371c3c56122eefb242d379a16b28985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

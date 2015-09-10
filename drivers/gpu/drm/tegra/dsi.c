@@ -693,11 +693,6 @@ static void tegra_dsi_disable(struct tegra_dsi *dsi)
 {
 	u32 value;
 
-	if (dsi->slave) {
-		tegra_dsi_ganged_disable(dsi->slave);
-		tegra_dsi_ganged_disable(dsi);
-	}
-
 	mutex_lock(&dsi->dcs_lock);
 
 	value = tegra_dsi_readl(dsi, DSI_POWER_CONTROL);
@@ -801,31 +796,44 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 	u32 value;
 	int err;
 
-	if (output->panel)
-		drm_panel_disable(output->panel);
-
-	tegra_dsi_video_disable(dsi);
-
 	/*
-	 * The following accesses registers of the display controller, so make
-	 * sure it's only executed when the output is attached to one.
+	 * If the attached dc is in idle off mode, we don't want to teardown the
+	 * panel or gang settings. Only do this if the dc in dpms/modeset
+	 * situations. This allows us to support non-continuous mode.
 	 */
-	if (dc) {
-		value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-		value &= ~DSI_ENABLE;
-		tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	if (dc && dc->power != TEGRA_DC_POWER_IDLE_OFF) {
+		if (output->panel)
+			drm_panel_disable(output->panel);
 
-		tegra_dc_commit(dc);
+		tegra_dsi_video_disable(dsi);
+
+		/*
+		 * The following accesses registers of the display controller,
+		 * so make sure it's only executed when the output is attached
+		 * to one.
+		 */
+		if (dc) {
+			value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+			value &= ~DSI_ENABLE;
+			tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+
+			tegra_dc_commit(dc);
+		}
+
+		err = tegra_dsi_wait_idle(dsi, 100);
+		if (err < 0)
+			dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
+
+		tegra_dsi_soft_reset(dsi);
+
+		if (output->panel)
+			drm_panel_unprepare(output->panel);
+
+		if (dsi->slave) {
+			tegra_dsi_ganged_disable(dsi->slave);
+			tegra_dsi_ganged_disable(dsi);
+		}
 	}
-
-	err = tegra_dsi_wait_idle(dsi, 100);
-	if (err < 0)
-		dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
-
-	tegra_dsi_soft_reset(dsi);
-
-	if (output->panel)
-		drm_panel_unprepare(output->panel);
 
 	tegra_dsi_disable(dsi);
 
@@ -930,8 +938,6 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 
 	if (output->panel)
 		drm_panel_enable(output->panel);
-
-	return;
 }
 
 static int

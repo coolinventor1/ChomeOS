@@ -16,6 +16,24 @@
       "revId": "b968f783e05fe8d8fd68bdcf9ac64385f3d381bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_84be069a",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-10T01:56:03Z",
+      "side": 1,
+      "message": "Thanks for removing this and reviewing all the patches! :)",
+      "parentUuid": "64cf5e9f_4fc7d1cc",
+      "revId": "b968f783e05fe8d8fd68bdcf9ac64385f3d381bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

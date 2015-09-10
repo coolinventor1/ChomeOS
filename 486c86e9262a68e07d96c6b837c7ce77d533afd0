@@ -94,6 +94,30 @@
       "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_243f127c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-10T07:17:30Z",
+      "side": 1,
+      "message": "Hmmm... yeah, just a remind, with this change I see the endless hardirq when system bootup is gone. So if don\u0027t make sense. but it does work rightly.\n\nI\u0027d past the log and reply to your question later  :)\n\nNOTE: I have delete the HDCP \u0026 I2C debug message.\n\nI pickup the new hdcp series which contain your TEST-ONLY debug info, without this change, here are the log(pretty amazing irq happened):\n\nlocalhost ~ # dmesg|grep -E \"DOUG|YAKIR\"\n[    2.615757] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3e)\n[    2.621599] YAKIR: dw_hdmi_irq thread wakeup\n[    2.622577] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3f)\n[    2.623009] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3f)\n....[repeat]....\n[    2.729127] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3f)\n[    2.729544] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3f)\n[    4.222222] YAKIR: dw_hdmi_irq thread wakeup\n[    4.399602] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    4.399779] YAKIR: dw_hdmi_irq thread wakeup\n[    5.292317] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    5.370921] YAKIR: dw_hdmi_irq thread wakeup\n\n\n[    5.464801] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    5.472994] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n....[repeat]....\n[    5.581107] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    5.643848] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    5.643852] YAKIR: dw_hdmi_irq thread wakeup\n[    6.498560] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    7.449060] YAKIR: dw_hdmi_irq thread wakeup\n\n[    7.486649] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    7.493940] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n....[repeat]....\n[    7.644819] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    9.339504] YAKIR: dw_hdmi_irq thread wakeup\n[   18.424724] YAKIR: Write hdcp_key\n\n\n\n\n\n\nSo, if I add this change, \n@@ -2210,6 +2210,7 @@ static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)\n                        pr_info(\"DOUG: %s intr_stat: %#04x, (muted)\\n\", __func__, intr_stat);\n                else\n                        pr_info(\"DOUG: %s intr_stat: %#04x, (mute\u003d%#04x)\\n\", __func__, intr_stat, mute);\n+               hdmi_writeb(hdmi, intr_stat, HDMI_IH_PHY_STAT0);\n                hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);\n                return IRQ_WAKE_THREAD;\n\nWe can see no more repeat irq happened, so anyway this change do work the right thing.\n\nlocalhost ~ # dmesg|grep -E \"DOUG|YAKIR\"\n[    2.288889] DOUG: dw_hdmi_hardirq intr_stat: 0x3d, (mute\u003d0x3e)\n[    2.288900] YAKIR: dw_hdmi_irq thread wakeup\n[    2.305487] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    2.413820] YAKIR: dw_hdmi_irq thread wakeup\n[    3.794510] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    3.802312] YAKIR: dw_hdmi_irq thread wakeup\n[    4.675567] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    4.685143] YAKIR: dw_hdmi_irq thread wakeup\n[    4.730900] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3f)\n[    4.981407] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    4.990782] YAKIR: dw_hdmi_irq thread wakeup\n[    5.885326] DOUG: dw_hdmi_hardirq intr_stat: 0x01, (mute\u003d0x3e)\n[    5.894670] YAKIR: dw_hdmi_irq thread wakeup\n[   12.214622] YAKIR: Write hdcp_key",
+      "parentUuid": "64d4be37_cd1089cd",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

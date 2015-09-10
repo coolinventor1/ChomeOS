@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4c34e74_825c9b64",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-09-10T16:32:18Z",
+      "side": 1,
+      "message": "Typically debug levels are defined as enum (VERBOSE,INFO, WARN,ERR). It would be good to define a similar enum for the level. you can even define multiple VERBOSITY levels.",
+      "revId": "3ef6eccf654c1f9e253bbed962715d6b43d160fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

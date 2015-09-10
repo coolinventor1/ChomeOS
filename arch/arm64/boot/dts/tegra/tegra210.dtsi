@@ -884,11 +884,11 @@
 					 <&tegra_car TEGRA210_CLK_MC_CBPA>,
 					 <&tegra_car TEGRA210_CLK_MC_CCPA>,
 					 <&tegra_car TEGRA210_CLK_MC_CDPA>,
-					 <&tegra_car TEGRA210_CLK_MSENC_SLCG_OVR>;
-				clock-names = "msenc", "slcg_mc_capa", "slcg_mc_cbpa",
+					 <&tegra_car TEGRA210_CLK_NVENC_SLCG_OVR>;
+				clock-names = "nvenc", "slcg_mc_capa", "slcg_mc_cbpa",
 					"slcg_mc_ccpa", "slcg_mc_cdpa", "slcg_msenc_slcg_ovr";
 				resets = <&tegra_car TEGRA210_CLK_NVENC>;
-				reset-names = "msenc";
+				reset-names = "nvenc";
 				swgroups = <&mc TEGRA_SWGROUP_NVENC>;
 				swgroup-names = "nvenc";
 			};

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "44589ae5_247cf2f4",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/engine/gr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-10T12:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a467969e_07fd3632",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_895a991a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
         "patchSetId": 5
@@ -48,6 +66,24 @@
       "writtenOn": "2015-09-10T09:44:59Z",
       "side": 1,
       "message": "If all this does is calling gf100_gr_wait_idle(), is there are reason why you couldn\u0027t just use it directly as the wait_idle callback?",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_6ef88b84",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-10T12:03:34Z",
+      "side": 1,
+      "message": "gf100_gr_wait_idle(), has gf100_gr_priv as its argument.\n\nwhich is supposed to be used inside GR files only.\nNot from PMU code.\n\nIf i just pass the object as it is from PMU code,\nthen i get a compile warning of argument mismatch.\n\nWe can use nvkm_gr only, for public interfaces.\n\n*priv is local to subdev/engine.",
+      "parentUuid": "e46d0e7f_895a991a",
       "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "845e12ce_691f2169",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-10T12:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a467969e_27faba3b",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64591ee8_a560de93",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 5
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "e4e26e45_81a85ac2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-10T12:03:34Z",
+      "side": 1,
+      "message": "This is the reply from PMU side.(through interrupt). \nTo know that ZBC table has been saved/updated.\n\nWe need to have call back function, for every command that we send to PMU.\n\nIn this way, we can know which command it has replied(for debug) as well as other decisions.\n\nAlthough this is making no decisions, but still good to have it for debug or for future.",
+      "parentUuid": "64591ee8_a560de93",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_49458134",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 5
@@ -99,6 +171,24 @@
       "writtenOn": "2015-09-10T09:44:59Z",
       "side": 1,
       "message": "Unnecessary blank line.",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_873606b1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-10T12:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d0e7f_49458134",
       "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

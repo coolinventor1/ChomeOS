@@ -16,6 +16,92 @@
       "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_07fd3632",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/engine/gr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:44:59Z",
+      "side": 1,
+      "message": "Just wait_idle alone sounds good enough.",
+      "parentUuid": "046b026b_4ac33373",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_895a991a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:44:59Z",
+      "side": 1,
+      "message": "If all this does is calling gf100_gr_wait_idle(), is there are reason why you couldn\u0027t just use it directly as the wait_idle callback?",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_27faba3b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:44:59Z",
+      "side": 1,
+      "message": "gk20a_ prefix?",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_a560de93",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1674,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:44:59Z",
+      "side": 1,
+      "message": "What is the reason for this function to exist if it\u0027s empty?",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_49458134",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:44:59Z",
+      "side": 1,
+      "message": "Unnecessary blank line.",
+      "revId": "1c6db0cc631ab1214112abce8be0a6e257650b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

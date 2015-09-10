@@ -1143,7 +1143,7 @@ static void tegra_dc_finish_page_flip(struct tegra_dc *dc)
 
 	spin_lock_irqsave(&drm->event_lock, flags);
 
-	if (!fb)
+	if (!fb || !crtc->state->event)
 		goto out;
 
 	bo = tegra_fb_get_plane(fb, 0);
@@ -1165,6 +1165,7 @@ static void tegra_dc_finish_page_flip(struct tegra_dc *dc)
 			dc->event = NULL;
 		}
 		crtc->state->event = NULL;
+		schedule_delayed_work(&dc->idle_work, msecs_to_jiffies(50));
 	} else {
 		DRM_ERROR("FB not latched\n");
 	}
@@ -1187,6 +1188,7 @@ void tegra_dc_cancel_page_flip(struct drm_crtc *crtc, struct drm_file *file)
 		dc->event = NULL;
 	}
 	crtc->state->event = NULL;
+	schedule_delayed_work(&dc->idle_work, msecs_to_jiffies(50));
 
 	spin_unlock_irqrestore(&drm->event_lock, flags);
 }
@@ -1278,12 +1280,29 @@ static int tegra_dc_wait_idle(struct tegra_dc *dc, unsigned long timeout)
 	return wait_for(tegra_dc_idle(dc), timeout);
 }
 
+static void tegra_dc_power_control(struct tegra_dc *dc, bool enable)
+{
+	u32 value, enable_flags;
+
+	enable_flags = PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
+			PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
+
+	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
+	if (enable)
+		value |= enable_flags;
+	else
+		value &= ~enable_flags;
+	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
+}
+
 static void tegra_crtc_disable(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
-	u32 value;
+	unsigned long flags;
 
+	spin_lock_irqsave(&dc->lock, flags);
 	dc->power = TEGRA_DC_POWER_OFF;
+	spin_unlock_irqrestore(&dc->lock, flags);
 
 	if (!tegra_dc_idle(dc)) {
 		tegra_dc_stop(dc);
@@ -1311,14 +1330,28 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	 * this point anyway maybe clearing these bits isn't even useful for
 	 * the RGB encoder?
 	 */
-	if (dc->rgb) {
-		value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
-		value &= ~(PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
-			   PW4_ENABLE | PM0_ENABLE | PM1_ENABLE);
-		tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
-	}
+	if (dc->rgb)
+		tegra_dc_power_control(dc, false);
 
 	drm_crtc_vblank_off(crtc);
+}
+
+static void tegra_dc_idle_work(struct work_struct *work)
+{
+	struct tegra_dc *dc = container_of(to_delayed_work(work),
+					struct tegra_dc, idle_work);
+	struct tegra_dc_state *state;
+	unsigned long flags;
+
+	state =	to_dc_state(dc->base.state);
+	if (!state->nc_mode)
+		return;
+
+	spin_lock_irqsave(&dc->lock, flags);
+	dc->power = TEGRA_DC_POWER_IDLE_OFF;
+	spin_unlock_irqrestore(&dc->lock, flags);
+
+	tegra_dc_power_control(dc, false);
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -1499,19 +1532,22 @@ static void tegra_crtc_get_display_info(struct drm_crtc *crtc)
 static void tegra_crtc_enable(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
-	u32 value;
+	unsigned long flags;
 
-	if (dc->power == TEGRA_DC_POWER_ON)
+	spin_lock_irqsave(&dc->lock, flags);
+
+	if (dc->power == TEGRA_DC_POWER_ON) {
+		spin_unlock_irqrestore(&dc->lock, flags);
 		return;
+	}
 
-	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
-	value |= PW0_ENABLE | PW1_ENABLE | PW2_ENABLE | PW3_ENABLE |
-		 PW4_ENABLE | PM0_ENABLE | PM1_ENABLE;
-	tegra_dc_writel(dc, value, DC_CMD_DISPLAY_POWER_CONTROL);
+	tegra_dc_power_control(dc, true);
 
 	tegra_dc_commit(dc);
 
 	dc->power = TEGRA_DC_POWER_ON;
+
+	spin_unlock_irqrestore(&dc->lock, flags);
 
 	drm_crtc_vblank_on(crtc);
 }
@@ -1521,9 +1557,12 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	struct drm_display_mode *mode = &crtc->state->adjusted_mode;
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
+	unsigned long flags;
 	u32 value;
 
 	tegra_crtc_get_display_info(crtc);
+
+	spin_lock_irqsave(&dc->lock, flags);
 
 	/*
 	 * If we're already initialized, don't re-initialize the hardware. This
@@ -1531,6 +1570,8 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	 */
 	if (dc->power == TEGRA_DC_POWER_OFF)
 		tegra_dc_init_hw(dc);
+
+	spin_unlock_irqrestore(&dc->lock, flags);
 
 	tegra_dc_commit_state(dc, state);
 
@@ -1598,6 +1639,21 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 		crtc->state->event = ERR_PTR(-EINVAL);
 	}
 	spin_unlock_irqrestore(&drm->event_lock, flags);
+
+	cancel_delayed_work_sync(&dc->idle_work);
+
+	spin_lock_irqsave(&dc->lock, flags);
+
+	/* Only do the following if we're in idle off power mode */
+	if (dc->power != TEGRA_DC_POWER_IDLE_OFF) {
+		spin_unlock_irqrestore(&dc->lock, flags);
+		return;
+	}
+
+	tegra_dc_power_control(dc, true);
+	dc->power = TEGRA_DC_POWER_ON;
+
+	spin_unlock_irqrestore(&dc->lock, flags);
 }
 
 static int tegra_dc_program_bandwidth(struct tegra_dc *dc,
@@ -1716,7 +1772,22 @@ static irqreturn_t tegra_dc_irq(int irq, void *data)
 
 void tegra_dc_force_update(struct drm_crtc *crtc)
 {
-	return tegra_crtc_atomic_flush(crtc);
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	unsigned long flags;
+
+	spin_lock_irqsave(&dc->lock, flags);
+
+	/* Only do the following if we're in idle off power mode */
+	if (dc->power != TEGRA_DC_POWER_ON) {
+		tegra_dc_power_control(dc, true);
+		dc->power = TEGRA_DC_POWER_ON;
+	}
+
+	spin_unlock_irqrestore(&dc->lock, flags);
+
+	tegra_crtc_atomic_flush(crtc);
+
+	schedule_delayed_work(&dc->idle_work, msecs_to_jiffies(50));
 }
 
 static int tegra_dc_show_regs(struct seq_file *s, void *data)
@@ -2504,6 +2575,8 @@ static int tegra_dc_probe(struct platform_device *pdev)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
 
 	platform_set_drvdata(pdev, dc);
+
+	INIT_DELAYED_WORK(&dc->idle_work, tegra_dc_idle_work);
 
 	return 0;
 }

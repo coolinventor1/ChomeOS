@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44589ae5_c4995eba",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "CodingStyle: Missing spaces after opening brace and before closing brace.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e26e45_e104c6dc",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Please split this into separate enable and disable functions.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_89a29d9b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "This idle_filter variable doesn\u0027t seem to be ever assigned in this function...",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_a9a759aa",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "According to the comment above, shouldn\u0027t it just write a constant 0?",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_498d8525",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_43d006e0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Please split this into separate enable and disable functions.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_294ccd5e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Please explain the purpose of this mutex.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_ce317725",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Please explain the purpose of reference counting here.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_e93c75ad",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "CodingStyle: Incorrect line break after static const.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_ca82c3ca",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "CodingStyle: Missing space after opening and before closing braces.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_84936696",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:52:51Z",
+      "side": 1,
+      "message": "Identical comments as for similar function in gk20a.c.",
+      "revId": "aeeec04485ccb70384572eb0f7b5145dc310d488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

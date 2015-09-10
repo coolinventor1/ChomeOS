@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a467969e_47a9ee5d",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "mtk_crtc-\u003eops-\u003eenable_vblank(mtk_crtc) return void.",
+      "parentUuid": "c4f1ea51_601112ce",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4436d9c8_2c96db1e",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
         "patchSetId": 42
@@ -106,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "845e12ce_a698e6b2",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4fdd5ea_057f3859",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64f67e4d_fd96e70b",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
         "patchSetId": 42
@@ -117,6 +153,24 @@
       "writtenOn": "2015-09-01T11:00:26Z",
       "side": 1,
       "message": "I think using for loop is a bit clearer, but up to you.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_e7b902b5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_fb.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "OK, up to me.",
+      "parentUuid": "64f67e4d_fd96e70b",
       "revId": "f5134810d371c3c56122eefb242d379a16b28985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -140,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "e46d0e7f_49a9015e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41729fa_de2fd90f",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ee4936_26bb5cbb",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
         "patchSetId": 42
@@ -151,6 +223,24 @@
       "writtenOn": "2015-09-01T11:00:26Z",
       "side": 1,
       "message": "min_pitch isn\u0027t very useful, do the computation here.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_67943203",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ee4936_26bb5cbb",
       "revId": "f5134810d371c3c56122eefb242d379a16b28985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -174,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "04e0623b_221fce69",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_gem.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ee4936_46be68ab",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41729fa_7e3fa53c",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
         "patchSetId": 42
@@ -185,6 +293,24 @@
       "writtenOn": "2015-09-01T11:00:26Z",
       "side": 1,
       "message": "It appears that you mean \"visible \u003d false\" is its default value, so the code path where !state-\u003ecrtc will always return here.\n\nIn that case, I suggest moving \"mtk_plane-\u003edisp_size \u003d \" to the if block above.\n\nEven better, you could add, earlier in the function:\n\nif (!state-\u003ecrtc)\n    return 0;\n\nAnd remove the if block.",
+      "revId": "f5134810d371c3c56122eefb242d379a16b28985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_e38492fe",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_plane.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-10T06:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c41729fa_7e3fa53c",
       "revId": "f5134810d371c3c56122eefb242d379a16b28985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

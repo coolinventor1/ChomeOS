@@ -1341,6 +1341,11 @@ static void tegra_dc_idle_work(struct work_struct *work)
 	struct tegra_dc *dc = container_of(to_delayed_work(work),
 					struct tegra_dc, idle_work);
 	struct tegra_dc_state *state;
+	struct drm_crtc *crtc = &dc->base;
+	struct drm_mode_config *config = &crtc->dev->mode_config;
+	struct drm_connector *connector;
+	struct drm_encoder *encoder;
+	struct drm_encoder_helper_funcs *funcs;
 	unsigned long flags;
 
 	state =	to_dc_state(dc->base.state);
@@ -1350,6 +1355,17 @@ static void tegra_dc_idle_work(struct work_struct *work)
 	spin_lock_irqsave(&dc->lock, flags);
 	dc->power = TEGRA_DC_POWER_IDLE_OFF;
 	spin_unlock_irqrestore(&dc->lock, flags);
+
+	list_for_each_entry(connector, &config->connector_list, head) {
+		if (connector->state->crtc != crtc)
+			continue;
+
+		encoder = connector->state->best_encoder;
+		funcs = encoder->helper_private;
+
+		if (funcs->disable)
+			funcs->disable(encoder);
+	}
 
 	tegra_dc_power_control(dc, false);
 }
@@ -1623,6 +1639,10 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	struct drm_device *drm = dc->base.dev;
+	struct drm_mode_config *config = &crtc->dev->mode_config;
+	struct drm_connector *connector;
+	struct drm_encoder *encoder;
+	struct drm_encoder_helper_funcs *funcs;
 	unsigned long flags;
 
 	spin_lock_irqsave(&drm->event_lock, flags);
@@ -1651,6 +1671,18 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 	}
 
 	tegra_dc_power_control(dc, true);
+
+	list_for_each_entry(connector, &config->connector_list, head) {
+		if (connector->state->crtc != crtc)
+			continue;
+
+		encoder = connector->state->best_encoder;
+		funcs = encoder->helper_private;
+
+		if (funcs->enable)
+			funcs->enable(encoder);
+	}
+
 	dc->power = TEGRA_DC_POWER_ON;
 
 	spin_unlock_irqrestore(&dc->lock, flags);

@@ -1,0 +1,385 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e26e45_01e9ea78",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "I\u0027d at least rename this function to gk20a_pmu_elpg_ctrl_locked(), so that its name doesn\u0027t suggest that it\u0027s always enabling elpg.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_6943a17a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "gk20a_pmu_",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_27239a85",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "I\u0027d like to hear what this mutex protects and from what.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_29660934",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Why is elpg reference counted? (Not saying that it\u0027s wrong, but I\u0027d like to have it explained.)",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_23b06ac0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Is this supposed to be just a simple test whether something is not trying to enable elpg twice? If yes, then what about just a boolean called elpg_enabled?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_87e84676",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "This looks like yet another field holding elpg status, next to reference count. Please explain the logic here.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_47f32e69",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "gk20a_pmu_",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_64fd0adb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "This code doesn\u0027t seem to cancel anything, just changes some status variable.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_2975ad90",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "CodingStyle: else if should be on the same line as the brace ending previous block.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_855b62e7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Busy waiting for 100 msecs is not a good idea. Please use proper non-busy waiting primitives, such as completion or wait_event.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_c3db9608",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "If this is supposed to cover just PMU_ELPG_STAT_OFF value, then why not make the condition check for it for clarity?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_a7ed4a85",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Both labels pointing to the same place?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_8ad5abd3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Is there really a need for this function? Couldn\u0027t the enable and disable functions above be called directly?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_aadaef00",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "This looks like pmu_disable_elpg(), just the initial elpg_stat should be set to PMU_ELPG_STAT_ON before calling it. By the way, you\u0027re calling the _locked function here, but I don\u0027t see respective mutex being held.",
+      "range": {
+        "startLine": 1961,
+        "startChar": 0,
+        "endLine": 1967,
+        "endChar": 29
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_4ad013e0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Why is gk20a_pmu_setup_hw() moved to a work?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_6acdd744",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "CodingStyle: unnecessary line break after static struct.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e26e45_c10542db",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "CodingStyle: Missing space between last number and closing brace.",
+      "range": {
+        "startLine": 350,
+        "startChar": 21,
+        "endLine": 350,
+        "endChar": 23
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_83d59ed3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "CodingStyle: Too much indentation.",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 1
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_293da9f1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Please be consistent with using 0 or 0x00000000. I don\u0027t care which one you use, just always the same in the same array.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_c269c2c4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "Isn\u0027t it ARRAY_SIZE(pg_init_seq_gm20b)?",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 455,
+        "endChar": 37
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_c95091fe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T09:40:43Z",
+      "side": 1,
+      "message": "CodingStyle: Unnecessary braces for single statement.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

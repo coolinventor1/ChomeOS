@@ -118,6 +118,30 @@
       "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_8a07eb1f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-10T07:39:31Z",
+      "side": 1,
+      "message": "1. If I mute the hpd interrupt, then I don\u0027t need to clear it in hardirq.... I don\u0027t agree with this point. One HPD interrupt happened, then the stat register would mark hpd flag. And originally we mute hpd interrupt here, so before the irq thread wakeup to handler the HPD event and clear the HPD interrupt flag, we don\u0027t want any hpd irq happened.  \n\nBut something wrong, irq thread just not wakeup immediately. But the same time we just mute the HPD interrupt, but HPD interrupt flag still exist. I guess it\u0027s the unclear HPD interrupt flag that trigger the interrupt over and over again. And that\u0027s why if we clear hpd interrupt flag here, we won\u0027t get repeat hardirq anymore.\n\nBesides the irq thread just look up the HPD polarity to decide whether monitor is connected. So there are no other bad influence that we clear the HPD interrupt flag in hardirq, and actually we can avoid the hpd interrupt flag trigger the hardirq over and over again.\n\n\n2.  Also note that the HDCP interrupt is level sensitive, so clearing it shouldn\u0027t affect its value.  There\u0027re no HDCP here, I guess you want to say that HPD interrupt is level sensitive.  If so I think it\u0027s also not relate to here, IH_PHY_STAT0 only indicate the HPD signal is changing, and PHY_POL0 is the one which indicate that monitor is connected or disconnected. But I guess PHY_POL0 would not trigger the irq, it only indicate some status (we can know this from my previous log).\n\n\n3. You believe my \"clear\" isn\u0027t clearing anything and the interrupt will still be asserted after I \"clear\" it. My clear just clear the hpd interrupt flag, so no more hpd irq repeatedly. And I do not clear the PHY_POL0 status which I leave to irq thread to device whether monitor is connected or disconnected.",
+      "parentUuid": "64d4be37_cd1089cd",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

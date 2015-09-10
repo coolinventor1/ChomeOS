@@ -141,6 +141,7 @@ struct tegra_output;
 enum tegra_dc_power_state {
 	TEGRA_DC_POWER_ON,
 	TEGRA_DC_POWER_OFF,
+	TEGRA_DC_POWER_IDLE_OFF,
 };
 
 struct tegra_dc {
@@ -175,6 +176,7 @@ struct tegra_dc {
 	struct iommu_domain *domain;
 
 	enum tegra_dc_power_state power;
+	struct delayed_work idle_work;
 };
 
 static inline struct tegra_dc *

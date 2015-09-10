@@ -70,6 +70,30 @@
       "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d4be37_cd1089cd",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-10T01:38:33Z",
+      "side": 1,
+      "message": "Sorry, nothing actually fails, but I don\u0027t think we want this patch and marked -1 Verified to make sure it didn\u0027t get sent in.\n\nIf you\u0027ve muted the hpd interrupt, there\u0027s no reason to clear it here.  You might see that it\u0027s still set if you happen to get into this interrupt handler for unrelated reasons, but it shouldn\u0027t cause any extra problems.\n\nAlso note that the HDCP interrupt is level sensitive, so clearing it shouldn\u0027t affect its value.  It will just be re-asserted.  Try putting a read of the interrupt right after you clear it.  I\u0027d bet it will still be asserted (can\u0027t check right now, though).  Also: if it ISN\u0027T still asserted after you \"clear\" it you have a bug.  The dw_hdmi_irq() function is assuming it can read the HPD status and see whether the IRQ was asserted.\n\nTo summarize:\n* I believe your \"clear\" isn\u0027t clearing anything and the interrupt will still be asserted after you \"clear\" it.\n* The only interrupt we ever enable in this register is HPD, so the old \"mute everything\" should have the same effect as the new code but be clearer.",
+      "parentUuid": "a467969e_47180eb1",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

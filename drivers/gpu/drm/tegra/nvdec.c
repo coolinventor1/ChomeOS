@@ -23,6 +23,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
+#include <linux/of_address.h>
 #include <soc/tegra/pmc.h>
 #include <linux/iommu.h>
 
@@ -30,11 +31,10 @@
 #include "falcon.h"
 
 #define NVDEC_MAX_CLK_RATE			716800000
-#define MC_SECURITY_CAREVEOUT1			0x70019c0c
-#define MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET	  0x04
-#define MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET   0x08
+#define MC_SECURITY_CARVEOUT1_BOM_LO_0_OFFSET	  0x00000c0c
+#define MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET	  (MC_SECURITY_CARVEOUT1_BOM_LO_0_OFFSET + 0x04)
+#define MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET (MC_SECURITY_CARVEOUT1_BOM_LO_0_OFFSET + 0x08)
 #define WPR_SIZE (128 * 1024)
-#define IOREMAP_COUNT				  0x0c
 
 struct nvdec_bl_shared_data {
 	u32 ls_fw_start_addr;
@@ -69,6 +69,7 @@ struct nvdec {
 	struct reset_control *nvjpg_rst;
 
 	struct iommu_domain *domain;
+	void __iomem *mc_reg_base;
 
 	/* Platform configuration */
 	struct nvdec_config *config;
@@ -308,7 +309,6 @@ static const struct host1x_client_ops nvdec_client_ops = {
 
 static int nvdec_read_ucode(struct nvdec* nvdec)
 {
-	void __iomem *wpr;
 	int err;
 
 	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER)) {
@@ -336,28 +336,20 @@ static int nvdec_read_ucode(struct nvdec* nvdec)
 		shared_data.ls_fw_start_addr = nvdec->falcon_ls.ucode_paddr >> 8;
 		shared_data.ls_fw_size = nvdec->falcon_ls.ucode_size;
 
-		wpr = ioremap(MC_SECURITY_CAREVEOUT1, IOREMAP_COUNT);
-		if(!wpr)
-			goto error_nvdec_channel_exit;
 
-		wpr_addr_lo = readl(wpr);
-		wpr_addr_hi = readl(wpr + MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET);
+		wpr_addr_lo = readl(nvdec->mc_reg_base + MC_SECURITY_CARVEOUT1_BOM_LO_0_OFFSET);
+		wpr_addr_hi = readl(nvdec->mc_reg_base + MC_SECURITY_CARVEOUT1_BOM_HI_0_OFFSET);
 
 		shared_data.wpr_addr = ((wpr_addr_hi << 24) & 0xff000000)
 					| ((wpr_addr_lo  >> 8) & 0xffffff);
-		shared_data.wpr_size = readl(wpr + MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET);
+		shared_data.wpr_size = readl(nvdec->mc_reg_base + MC_SECURITY_CARVEOUT1_SIZE_128KB_0_OFFSET);
 		shared_data.wpr_size *= WPR_SIZE;
-		iounmap(wpr);
-
 		memcpy(nvdec->falcon_bl.ucode_vaddr + fb_data_offset,
 				&shared_data, sizeof(shared_data));
 	}
 
 	return 0;
 
-error_nvdec_channel_exit:
-	if (IS_ENABLED(CONFIG_NVDEC_BOOTLOADER))
-		falcon_free_ucode(&nvdec->falcon_ls);
 error_nvdec_free_ucode_bl:
 	falcon_free_ucode(&nvdec->falcon_bl);
 
@@ -521,6 +513,11 @@ static struct of_device_id nvdec_match[] = {
 	{ },
 };
 
+static const struct of_device_id mc_match[] = {
+	{ .compatible = "nvidia,tegra210-mc" },
+	{},
+};
+
 static int nvdec_probe(struct platform_device *pdev)
 {
 	const struct of_device_id *match;
@@ -528,6 +525,7 @@ static int nvdec_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct host1x_syncpt **syncpts;
 	struct resource *regs;
+	struct device_node *node;
 	struct nvdec *nvdec;
 	int err;
 
@@ -554,6 +552,14 @@ static int nvdec_probe(struct platform_device *pdev)
 	nvdec->falcon_bl.regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(nvdec->falcon_bl.regs))
 		return PTR_ERR(nvdec->falcon_bl.regs);
+
+	node = of_find_matching_node(NULL, mc_match);
+	if (!node)
+		return -EINVAL;
+
+	nvdec->mc_reg_base = of_iomap(node, 0);
+	if (!nvdec->mc_reg_base)
+		return -EINVAL;
 
 	nvdec->clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(nvdec->clk)) {

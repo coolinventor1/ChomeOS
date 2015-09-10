@@ -46,6 +46,30 @@
       "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_47180eb1",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2019,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-10T01:03:42Z",
+      "side": 1,
+      "message": "First, why you verify failed, could you please post something that you think this patch doesn\u0027t work.\n\n\nAnother things, the reason why I post this patch is I want to clear the HPD interrupt in dw_hdmi_hardirq(), not leave this job to dw_hdmi_irq() thread. I write the PHY_STAT0 to clear the hpd interrupt, so that if the dw_hdmi_irq() thread doesn\u0027t come up, we wouldn\u0027t sink into dw_hdmi_hardirq().\n\n\nBesides, IH_MUTE_PHY_STAT0 is \"access write/read\", not \"only read\", this is used for mute phy interrupt. IH_PHY_STAT0 is \"clear on write/read\", this is used for clear HPD interrupt.\n\n\nI think the kernel log that I past in commit message could help here:\n[    3.087886] YAKIR: HDMI: ------ dw_hdmi_hardirq\n[    3.088448] YAKIR: HDMI: ------ dw_hdmi_hardirq\n...[repeat]...\n[    3.218368] YAKIR: HDMI: ------ dw_hdmi_hardirq\n[    3.218880] YAKIR: HDMI: ------ dw_hdmi_hardirq\n[    3.225099] rockchip-vop ff930000.vop: start latency exceeded, new value 33833 ns\n[    3.225147] rockchip-vop ff930000.vop: state restore latency exceeded, new value 3792 ns\n[    3.225262] rockchip-vop ff930000.vop: Attached to iommu domain\n[    3.225325] rk3288-dmc ff610000.dmc: suspending DVFS and going to max freq\n[    3.277038] YAKIR: HDMI: ------ dw_hdmi_irq",
+      "parentUuid": "a4bdd6e7_66a1a00c",
+      "range": {
+        "startLine": 2019,
+        "startChar": 2,
+        "endLine": 2019,
+        "endChar": 55
+      },
+      "revId": "486c86e9262a68e07d96c6b837c7ce77d533afd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

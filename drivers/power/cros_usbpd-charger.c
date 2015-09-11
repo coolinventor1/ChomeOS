@@ -241,6 +241,8 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	port->psy_power_max = resp.max_power;
 
 	switch (resp.type) {
+	case USB_CHG_TYPE_BC12_SDP:
+	case USB_CHG_TYPE_VBUS:
 	case USB_CHG_TYPE_NONE:
 		port->psy_type = POWER_SUPPLY_TYPE_USB;
 		break;
@@ -249,8 +251,6 @@ static int get_ec_usb_pd_power_info(struct port_data *port)
 	case USB_CHG_TYPE_C:
 	case USB_CHG_TYPE_BC12_DCP:
 	case USB_CHG_TYPE_BC12_CDP:
-	case USB_CHG_TYPE_BC12_SDP:
-	case USB_CHG_TYPE_VBUS:
 		if (resp.dualrole)
 			port->psy_type = POWER_SUPPLY_TYPE_USB;
 		else

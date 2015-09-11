@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e4e26e45_4474a0c7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_0fc165c5",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 34
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_13c18cc5",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -153,6 +177,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "Let\u0027s be consistent and name these all like:\n\n mtk_crtc_ ...()",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_e35812fe",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_13c18cc5",
       "range": {
         "startLine": 39,
         "startChar": 12,
@@ -188,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "44589ae5_876368e0",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_57a7eec8",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_92ac5c26",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -199,6 +271,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "no need to cast any of these.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_0956ad6a",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_92ac5c26",
       "range": {
         "startLine": 95,
         "startChar": 2,
@@ -234,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "e4e26e45_24719cd7",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_37ac72a9",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_729b38f7",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -257,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "046b026b_2a3fdf7b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_729b38f7",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_b2af601a",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -268,6 +412,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "mtk_crtc",
+      "range": {
+        "startLine": 158,
+        "startChar": 35,
+        "endLine": 158,
+        "endChar": 48
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_ccae63bb",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_b2af601a",
       "range": {
         "startLine": 158,
         "startChar": 35,
@@ -326,6 +494,54 @@
     },
     {
       "key": {
+        "uuid": "04e0623b_c261c29b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_efa5013e",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 13
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_27e07a36",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8420e4b_cfa23d34",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_f3a5f03d",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -337,6 +553,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "Can you use devm_kzalloc",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 19
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_f1da1a54",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7819be71_f3a5f03d",
       "range": {
         "startLine": 187,
         "startChar": 11,
@@ -372,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_c823afe9",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_77a2eaba",
+      "range": {
+        "startLine": 199,
+        "startChar": 7,
+        "endLine": 199,
+        "endChar": 32
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_d2a2e433",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -395,6 +659,30 @@
     },
     {
       "key": {
+        "uuid": "046b026b_ca7ac351",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_d2a2e433",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 24
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5836badf_f2a5e83d",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 2
@@ -406,6 +694,24 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "remove extra line",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_c70b9e9e",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_f2a5e83d",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -452,6 +758,30 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_28f843b1",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_f74cba95",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_b7464272",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
         "patchSetId": 2
@@ -463,6 +793,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "mtk_crtc",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_03420e05",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Exynos use \u0027exynos_drm_crtc\u0027.",
+      "parentUuid": "981e7258_b7464272",
       "range": {
         "startLine": 19,
         "startChar": 7,
@@ -498,6 +852,30 @@
     },
     {
       "key": {
+        "uuid": "e4e26e45_44fb0082",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "981e7258_d749be83",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "383906d1_977a0c2e",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
         "patchSetId": 2
@@ -509,6 +887,30 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "To open a function block, kernel-doc uses:\n\n/**\n\nhttps://www.kernel.org/doc/Documentation/kernel-doc-nano-HOWTO.txt",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_025c4add",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383906d1_977a0c2e",
       "range": {
         "startLine": 33,
         "startChar": 0,

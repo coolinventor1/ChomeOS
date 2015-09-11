@@ -253,8 +253,8 @@
 		compatible = "simple-bus";
 		ranges;
 
-		drm0: drm {
-			compatible = "mediatek,mt8173-drm";
+		display-subsystem {
+			compatible = "mediatek,mt8173-disp";
 			larb = <&larb0>, <&larb4>;
 			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0>,
 				 <&iommu M4U_LARB0_ID M4U_PORT_DISP_RDMA0>,
@@ -477,7 +477,7 @@
 				      "aud_bclk",
 				      "aud_spdif";
 			prenode = <&hdmidpi0>;
-			i2cnode = <&hdmiddc0>;
+			ddc-i2c-bus = <&hdmiddc0>;
 			min_clock = <27000>;
 			max_clock = <297000>;
 			max_hdisplay = <0x1fff>;
@@ -499,7 +499,7 @@
 			      <0 0x10215000 0 0x1000>;  /* MIPITX */
 			clocks = <&mmsys CLK_MM_DSI0_ENGINE>,
 				 <&mmsys CLK_MM_DSI0_DIGITAL>;
-			clock-names = "dsi0_engine_disp_ck", "dsi0_digital_disp_ck";
+			clock-names = "engine", "digital";
 		};
 
 		gic: interrupt-controller@10220000 {
@@ -653,9 +653,7 @@
 		};
 
 		hdmiddc0: hdmiddc@11012000 {
-			compatible = "mediatek,8173-hdmi-ddc";
-			gpios = <&pio 19 GPIO_ACTIVE_HIGH>, /* hdmi sck */
-				<&pio 20 GPIO_ACTIVE_HIGH>; /* hdmi sd  */
+			compatible = "mediatek,mt8173-hdmi-ddc";
 			reg = <0 0x11012000 0 0x1C>;
 			clocks = <&pericfg CLK_PERI_I2C5>;
 			clock-names = "ddc-i2c";
@@ -840,8 +838,7 @@
 
 		crtc_main: crtc0@1400c000 {
 			compatible = "mediatek,mt8173-crtc-ddp";
-			interrupts = <GIC_SPI 180 IRQ_TYPE_LEVEL_LOW>,
-				     <GIC_SPI 181 IRQ_TYPE_LEVEL_LOW>;
+			interrupts = <GIC_SPI 180 IRQ_TYPE_LEVEL_LOW>;
 			reg = <0 0x1400c000 0 0x1000>,	/* OVL0 */
 			      <0 0x14013000 0 0x1000>,	/* COLOR0 */
 			      <0 0x14015000 0 0x1000>,	/* AAL */
@@ -861,7 +858,6 @@
 				      "rdma0_disp",
 				      "ufoe_disp";
 			ddp = <&ddp>;
-			ddp-comp-nr = <8>;
 			ddp-comp-names = "OVL0",
 				"COLOR0",
 				"AAL",
@@ -888,7 +884,6 @@
 				      "gamma_disp",
 				      "rdma1_disp";
 			ddp = <&ddp>;
-			ddp-comp-nr = <5>;
 			ddp-comp-names = "OVL1",
 				"COLOR1",
 				"GAMMA",

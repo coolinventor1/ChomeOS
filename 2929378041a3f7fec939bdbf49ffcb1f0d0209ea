@@ -735,6 +735,24 @@
     },
     {
       "key": {
+        "uuid": "845e12ce_ac0be763",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:03:52Z",
+      "side": 1,
+      "message": "I think this is up to Philipp.",
+      "parentUuid": "f8420e4b_2fbc2957",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "981e7258_f74cba95",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
         "patchSetId": 2
@@ -934,6 +952,24 @@
       "writtenOn": "2015-07-07T14:33:51Z",
       "side": 1,
       "message": "Remove extra blank line from all of these files.",
+      "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_ca61639b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T06:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_12c18cc5",
       "revId": "2929378041a3f7fec939bdbf49ffcb1f0d0209ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,452 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a467969e_a798eab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "arm64: dts: mt8173: Add nodes for Mediatek Video Codec",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_438fa6af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This patch does need a commit message body, but this doesn\u0027t sound right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_e7557ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This patch needs a Signed-off-by",
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_e84f8ba8",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "Processor or Process? The title and first sentence should match.",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_518d2625",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This is not very useful.  How about you explain what it actually does, and what is its role in the video pipeline.  For example, which Codecs does it implement?",
+      "range": {
+        "startLine": 3,
+        "startChar": 47,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_82705a63",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "To make this clear, consider using the reg-names property to specify which address block is for which purpose (sram or register).  See:\n\nhttp://lxr.free-electrons.com/source/Documentation/devicetree/bindings/resource-names.txt",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_6742ec2f",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "Can you please rewrite this?  Perhaps:\n\niommus : phandle and IOMMU specifier for the IOMMU that serves the VPU.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_e94235d9",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "There are tabs sprinkled throughout the text.  Please replace them all with a spaces.",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_485fbf59",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 3,
+        "startChar": 43,
+        "endLine": 3,
+        "endChar": 44
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_f1ebfab0",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "which",
+      "range": {
+        "startLine": 3,
+        "startChar": 69,
+        "endLine": 3,
+        "endChar": 74
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_b1f5828e",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This is linux specific and does not belong in a device tree binding.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_074f7856",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "no tab",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_28660334",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "clock-names must contain the exact strings that describe the clocks required for the binding.\n\nFor example, (from Documentation/devicetree/bindings/media/samsung-fimc.txt):\n\n- clocks: list of clock specifiers, corresponding to entries in\n  the clock-names property;\n- clock-names : must contain \"sclk_cam0\", \"sclk_cam1\", \"pxl_async0\",\n  \"pxl_async1\" entries, matching entries in the clocks property.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_51fbe681",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "see previous comment",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_a93c3d5a",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "this doesn\u0027t match the node you have implemented.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_4cf113cf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This is not a good name for this clock.  The name should match how it is used by the vpu, not its source.",
+      "range": {
+        "startLine": 424,
+        "startChar": 18,
+        "endLine": 424,
+        "endChar": 28
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_ea66a7b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "space between \u0027:\u0027 and vcodec",
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_c75080fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "This looks very strange, and highly suggests you really need to split the \"v4l2codec\" node into two nodes, one for the VENC_SYS \u0026 another for VENC_LT_SYS into two separate nodes, each with their own reg base, power-domain (and larb? and interrupt?).",
+      "range": {
+        "startLine": 1017,
+        "startChar": 2,
+        "endLine": 1020,
+        "endChar": 4
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_a822f3e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "Not 0x here",
+      "range": {
+        "startLine": 1027,
+        "startChar": 23,
+        "endLine": 1027,
+        "endChar": 25
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4e26e45_64b0c4c1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T06:26:55Z",
+      "side": 1,
+      "message": "v4l2 is linux specific, so it is definitely not the correct name for a generic dt binding name.  This will need to change before the bindings land upstream, but I don\u0027t know what else to suggest.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 13,
+        "endLine": 1027,
+        "endChar": 22
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

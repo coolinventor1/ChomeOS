@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "648afea0_e0be9c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-11T21:56:27Z",
+      "side": 1,
+      "message": "not sure where this commit hash comes from. This doesn\u0027t seem to be from the chromeos-3.x kernels.",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "dbb872f67e42af7f3a7966921a47c6a969275661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

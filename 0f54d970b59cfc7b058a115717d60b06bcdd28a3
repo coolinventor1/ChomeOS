@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44ab3af0_2c97d309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-11T16:34:32Z",
+      "side": 1,
+      "message": "16KB isn\u0027t that big and kmalloc() handles allocations like this just fine, especially if they\u0027re a multiple of the page size.  I suppose an argument could be made for using __get_free_pages() though.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "0f54d970b59cfc7b058a115717d60b06bcdd28a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44ab3af0_0c949701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-11T16:34:32Z",
+      "side": 1,
+      "message": "No need to do the DMA mapping in the function driver, the UDC core already does that for us.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "0f54d970b59cfc7b058a115717d60b06bcdd28a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

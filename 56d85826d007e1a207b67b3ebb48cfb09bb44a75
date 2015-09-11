@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44589ae5_87a2889b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T00:59:25Z",
+      "side": 1,
+      "message": "yes, MSF_SOURCE has 3 options: \"0 \u003d MSF_LSPI, 1 \u003d MSF_LDC, 2 \u003d MSF_LSDI\", but if I remember correctly, for now only MSF_LSPI is allowed, MSF_LDC and MSF_LSDI are defined for legacy chips(like Tegra30). So I think you don\u0027t need to worry about it.\nI will confirm this with our display HW guy(unfortunately he\u0027s OOTO today) later.",
+      "revId": "56d85826d007e1a207b67b3ebb48cfb09bb44a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_a7a784aa",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T00:59:25Z",
+      "side": 1,
+      "message": "Hm... can we set MSF_POLARITY_HIGH explicitly? I know the POR(power on reset) value of MSF_POLARITY is high so basically the code is right here, but I think setting it explicitly is able to avoid confusions.",
+      "revId": "56d85826d007e1a207b67b3ebb48cfb09bb44a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

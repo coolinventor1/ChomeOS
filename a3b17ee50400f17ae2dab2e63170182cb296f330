@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e46d0e7f_a9367dc7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e26e45_01e9ea78",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "845e12ce_6943a17a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "gk20a_pmu_",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a467969e_67175210",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1782,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845e12ce_6943a17a",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2453a6cb_c35396df",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1787,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "this is to protect the refcnt or we can say disable counter.",
+      "parentUuid": "a467969e_27239a85",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "845e12ce_29660934",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c4648a9c_4e75870a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "As discussed, from outside PMU there can be multiple enable/disable requests.\n\nSo to keep a record of every request made, we are keeping a counter.",
+      "parentUuid": "845e12ce_29660934",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2453a6cb_23b06ac0",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -81,6 +153,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "Is this supposed to be just a simple test whether something is not trying to enable elpg twice? If yes, then what about just a boolean called elpg_enabled?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_82997afd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1794,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "it can be called multiple times.\n\nSo a boolean value will not suffice.",
+      "parentUuid": "2453a6cb_23b06ac0",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "c4648a9c_4e74a7c7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a467969e_47f32e69",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44589ae5_64fd0adb",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "a467969e_07145608",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "cancel here means that elpg_stat \u003d OFF.\n\nit means ELPG is disabled.\nIt means if it is in transition state from ON_TO_OFF.",
+      "parentUuid": "44589ae5_64fd0adb",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_2975ad90",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -149,6 +275,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "CodingStyle: else if should be on the same line as the brace ending previous block.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_0926a994",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d0e7f_2975ad90",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_e8da2b54",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453a6cb_c3db9608",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a467969e_a7ed4a85",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -206,6 +368,24 @@
     },
     {
       "key": {
+        "uuid": "2453a6cb_838cbefd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a467969e_a7ed4a85",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046b026b_8ad5abd3",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -217,6 +397,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "Is there really a need for this function? Couldn\u0027t the enable and disable functions above be called directly?",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_c250a2fe",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Defined separate funcs for enabling/disabling ELPG.",
+      "parentUuid": "046b026b_8ad5abd3",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -263,6 +461,24 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_65a1860c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "I have moved this to a work Queue as i need to use wait_for_completion for some tasks in this. \nEarlier this functions was part of the interrupt work queue, which made it difficult to use wait_for_events/completions.\n\nSituation was like waiting_for_event in a thread(interrupt work queue), where that thread will only trigger the events.\n\nSo i separated it from the main work queue so that we can use wait_for_event/completion ...",
+      "parentUuid": "046b026b_4ad013e0",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046b026b_6acdd744",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -274,6 +490,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "CodingStyle: unnecessary line break after static struct.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_02644ae6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046b026b_6acdd744",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -326,6 +560,54 @@
     },
     {
       "key": {
+        "uuid": "64591ee8_6573c670",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e26e45_c10542db",
+      "range": {
+        "startLine": 350,
+        "startChar": 21,
+        "endLine": 350,
+        "endChar": 23
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04e0623b_e26846be",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453a6cb_83d59ed3",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 1
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "845e12ce_293da9f1",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -337,6 +619,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "Please be consistent with using 0 or 0x00000000. I don\u0027t care which one you use, just always the same in the same array.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4648a9c_ee36bb1a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845e12ce_293da9f1",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -366,6 +666,30 @@
     },
     {
       "key": {
+        "uuid": "e46d0e7f_c93731c7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e0623b_c269c2c4",
+      "range": {
+        "startLine": 454,
+        "startChar": 14,
+        "endLine": 455,
+        "endChar": 37
+      },
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_c95091fe",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -377,6 +701,24 @@
       "writtenOn": "2015-09-10T09:40:43Z",
       "side": 1,
       "message": "CodingStyle: Unnecessary braces for single statement.",
+      "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845e12ce_698ac110",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-11T11:17:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d0e7f_c95091fe",
       "revId": "a3b17ee50400f17ae2dab2e63170182cb296f330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

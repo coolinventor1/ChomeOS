@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e46d0e7f_4976e161",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T02:07:32Z",
+      "side": 1,
+      "message": "Can we add a check here to not schedule the work when dc is on contiguous mode? Otherwise the work is scheduled 60 times per second.",
+      "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_071c5871",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T02:07:32Z",
+      "side": 1,
+      "message": "I feel there is something not right here. Consider this sequence:\n- Modeset happens so \"tegra_crtc_disable\" gets called.\n- \"tegra_dc_idle_work\" starts running because it\u0027s delayed work, so it is possible that it\u0027s schedule before modeset happens.\n- \"tegra_crtc_atomic_begin\" starts running, it waits for the \"tegra_dc_idle_work\" finishes(because we have \"cancel_delay_work_sync\") and now the dc-\u003epower is IDLE_OFF. So \"tegra_crtc_atomic_begin\" turns on the dc power and set the dc-\u003epower to ON.\n- Finally \"tegra_crtc_enable\" gets called and returned immediately. So we end up with \"drm_crtc_vblank_on\"(the last line of this function) fails to be called.\n\nHonestly I\u0027m not feeling good to maintain such a dc power status variable, writting dc PM registers is not a big deal so just write it when necessary.",
+      "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_0970e960",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1781,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-11T02:07:32Z",
+      "side": 1,
+      "message": "The code here doesn\u0027t match the comment above.",
+      "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

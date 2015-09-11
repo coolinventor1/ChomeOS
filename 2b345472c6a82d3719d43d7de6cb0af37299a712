@@ -16,6 +16,24 @@
       "revId": "2b345472c6a82d3719d43d7de6cb0af37299a712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6442fedf_fd852741",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-11T07:33:24Z",
+      "side": 1,
+      "message": "hmm, yeah, this would probably be better left as nv_error() and moved to the default: in the switch below.",
+      "parentUuid": "44589ae5_87d5a8d3",
+      "revId": "2b345472c6a82d3719d43d7de6cb0af37299a712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

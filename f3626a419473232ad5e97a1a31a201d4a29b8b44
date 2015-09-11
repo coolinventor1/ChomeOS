@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8478d270_d6f084a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-09-11T20:44:57Z",
+      "side": 1,
+      "message": "where is this commit from? I can\u0027t seem to find it in the chromeos-3.x kernel repository.",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "f3626a419473232ad5e97a1a31a201d4a29b8b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

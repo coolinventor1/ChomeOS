@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "845e12ce_6c172f10",
+        "filename": "sound/soc/codecs/rt5677-spi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-11T21:39:45Z",
+      "side": 1,
+      "message": "max98090_of_match -\u003e rt5677_spi_of_match",
+      "revId": "4be353f2873655c2fe040683d50a79ea38acfeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

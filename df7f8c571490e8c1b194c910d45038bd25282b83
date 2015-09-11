@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046b026b_aaed0f85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T01:40:25Z",
+      "side": 1,
+      "message": "WIP: arm64: dts: mt8173: Add node for ARM Performance Monitor Unit\n\nThis patch just adds the node, which makes it available for the kernel to find.  Whether it is \"enabled\" or not is probably handled elsewhere?  Like via a CONFIG option and/or driver support?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591ee8_e5857641",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T01:40:25Z",
+      "side": 1,
+      "message": "You need a commit message body, too if you want this patch accepted upstream.",
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2453a6cb_a3ed3a85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-11T01:40:25Z",
+      "side": 1,
+      "message": "How can one tell if this patch actually enables the PMU?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

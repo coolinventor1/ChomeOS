@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "c4648a9c_f19e9a9f",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T09:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5836badf_f84829e1",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44589ae5_47481027",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-09-11T09:14:41Z",
+      "side": 1,
+      "message": "The caller of this function has holding dev-\u003eevent_lock.",
+      "parentUuid": "c4dac934_40b51019",
+      "revId": "da827c7311a9d4a6655ebedab217738f2a401312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_79c41f09",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_crtc.c",
         "patchSetId": 3

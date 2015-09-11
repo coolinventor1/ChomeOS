@@ -16,6 +16,23 @@
       "revId": "d9479aaf5ccd23ecc64aedce591c26312e412f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44cedaa4_7e5c7e63",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-11T03:23:57Z",
+      "side": 1,
+      "message": "also I realize that I don\u0027t know what a boolean for polarity means (true is +?). We could switch to u8 and 0/1 maybe?",
+      "revId": "d9479aaf5ccd23ecc64aedce591c26312e412f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1294,7 +1294,6 @@ static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
 		hdmi_disable_hdcp_encry(hdmi);
 		hdmi_close_hdcp_auth(hdmi);
 	}
-
 }
 
 static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
@@ -2100,14 +2099,22 @@ static irqreturn_t dw_hdmi_i2c_irq(struct dw_hdmi *hdmi)
 static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 {
 	struct dw_hdmi *hdmi = dev_id;
-	u8 intr_stat;
+	u8 intr_stat, hdcp_stat;
 	irqreturn_t ret = IRQ_NONE;
 
 	if (hdmi->i2c)
 		ret |= dw_hdmi_i2c_irq(hdmi);
 
+	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
+	if (hdcp_stat) {
+		printk("YAKIR: %s: -------- hdcp_stat = %x\n", __func__, hdcp_stat);
+		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
+		ret |= IRQ_HANDLED;
+	}
+
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat) {
+		printk("YAKIR: %s: -------- intr_stat = %x\n", __func__, intr_stat);
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
 		return IRQ_WAKE_THREAD;
 	}
@@ -2127,7 +2134,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 	if (intr_stat & HDMI_IH_PHY_STAT0_HPD) {
 		if (phy_int_pol & HDMI_PHY_HPD) {
-			dev_dbg(hdmi->dev, "EVENT=plugin\n");
+			dev_info(hdmi->dev, "EVENT=plugin\n");
 
 			mutex_lock(&hdmi->plugged_mutex);
 			hdmi->plugged = true;
@@ -2136,7 +2143,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 			dw_hdmi_poweron(hdmi);
 		} else {
-			dev_dbg(hdmi->dev, "EVENT=plugout\n");
+			dev_info(hdmi->dev, "EVENT=plugout\n");
 
 			mutex_lock(&hdmi->plugged_mutex);
 			hdmi->plugged = false;
@@ -2210,10 +2217,26 @@ static ssize_t hdcp_state_control(struct device *dev,
 	if (sscanf(buf, "%d", &enable) != 1)
 		return -EINVAL;
 
-	if (enable)
+	if (enable) {
+		hdmi_start_hdcp_auth(hdmi);
+		/*
+		 * At this moment HDMI video signal is already translating,
+		 * so if we want to enable and don't want break the video
+		 * signal flip the screen, we need wait until the HDMI HDCP
+		 * authentication process is over, that's why driver need a
+		 * sleep here.
+		 *
+		 * And the 150ms just come from test data, with this delay
+		 * monitor could switch HDCP status without any flip.
+		 */
+		msleep(150);
 		hdmi_enable_hdcp_encry(hdmi);
-	else
+	} else {
 		hdmi_disable_hdcp_encry(hdmi);
+		/* Same reason to the HDCP enable method */
+		msleep(150);
+		hdmi_close_hdcp_auth(hdmi);
+	}
 
 	return count;
 }
@@ -2260,6 +2283,16 @@ static ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 	mutex_unlock(&hdmi->hdcp_key_mutex);
 
 	hdmi_write_hdcp_key(hdmi);
+
+	{
+		char *test= (char *)key;
+
+		for (i = 0; i < sizeof(*key); i++) {
+			if (i && (i%16 == 0))
+				printk("\n");
+			printk("%x, ", test[i]);
+		}
+	}
 
 	return sizeof(struct hdcp_keys) * 3;
 }
@@ -2335,7 +2368,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 
 	hdmi->rst = devm_reset_control_get(hdmi->dev, "hdmi");
 	if (IS_ERR(hdmi->rst)) {
-		dev_dbg(hdmi->dev, "failed to find reset-controller\n");
+		dev_info(hdmi->dev, "failed to find reset-controller\n");
 		hdmi->rst = NULL;
 	}
 

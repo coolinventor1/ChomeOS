@@ -17,6 +17,9 @@ Required properties:
 - interrupt-parent: the phandle for the interrupt controller
 - interrupts: interrupt line
 
+Optional properties:
+- power-supply: power supply for the device
+
 Example:
 
 	i2c-hid-dev@2c {
@@ -25,4 +28,5 @@ Example:
 		hid-descr-addr = <0x0020>;
 		interrupt-parent = <&gpx3>;
 		interrupts = <3 2>;
+		power-supply = <&pp1800_rail>;
 	};

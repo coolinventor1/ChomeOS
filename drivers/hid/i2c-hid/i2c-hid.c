@@ -39,6 +39,7 @@
 #include <linux/of.h>
 
 #include <linux/i2c/i2c-hid.h>
+#include <linux/regulator/consumer.h>
 
 /* flags */
 #define I2C_HID_STARTED		(1 << 0)
@@ -145,6 +146,7 @@ struct i2c_hid {
 	wait_queue_head_t	wait;		/* For waiting the interrupt */
 
 	struct i2c_hid_platform_data pdata;
+	struct regulator *supply;
 };
 
 static int __i2c_hid_command(struct i2c_client *client,
@@ -970,16 +972,28 @@ static int i2c_hid_probe(struct i2c_client *client,
 	if (!ihid)
 		return -ENOMEM;
 
+	ihid->supply = regulator_get(&client->dev, "power");
+	if (IS_ERR(ihid->supply)) {
+		ret = PTR_ERR(ihid->supply);
+		goto err;
+	}
+
+	ret = regulator_enable(ihid->supply);
+	if (ret) {
+		dev_err(&client->dev, "Unable to enable regulator\n");
+		goto err_supply;
+	}
+
 	if (client->dev.of_node) {
 		ret = i2c_hid_of_probe(client, &ihid->pdata);
 		if (ret)
-			goto err;
+			goto err_disable;
 	} else if (!platform_data) {
 		ret = i2c_hid_acpi_pdata(client, &ihid->pdata);
 		if (ret) {
 			dev_err(&client->dev,
 				"HID register address not provided\n");
-			goto err;
+			goto err_disable;
 		}
 	} else {
 		ihid->pdata = *platform_data;
@@ -999,7 +1013,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	 * real computation later. */
 	ret = i2c_hid_alloc_buffers(ihid, HID_MIN_BUFFER_SIZE);
 	if (ret < 0)
-		goto err;
+		goto err_disable;
 
 	pm_runtime_get_noresume(&client->dev);
 	pm_runtime_set_active(&client->dev);
@@ -1052,6 +1066,12 @@ err_pm:
 	pm_runtime_put_noidle(&client->dev);
 	pm_runtime_disable(&client->dev);
 
+err_disable:
+	regulator_disable(ihid->supply);
+
+err_supply:
+	regulator_put(ihid->supply);
+
 err:
 	i2c_hid_free_buffers(ihid);
 	kfree(ihid);
@@ -1067,6 +1087,9 @@ static int i2c_hid_remove(struct i2c_client *client)
 	pm_runtime_disable(&client->dev);
 	pm_runtime_set_suspended(&client->dev);
 	pm_runtime_put_noidle(&client->dev);
+
+	regulator_disable(ihid->supply);
+	regulator_put(ihid->supply);
 
 	hid = ihid->hid;
 	hid_destroy_device(hid);
@@ -1101,6 +1124,8 @@ static int i2c_hid_suspend(struct device *dev)
 
 	if (device_may_wakeup(&client->dev))
 		enable_irq_wake(client->irq);
+	else
+		regulator_disable(ihid->supply);
 
 	return ret;
 }
@@ -1111,6 +1136,12 @@ static int i2c_hid_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
+
+	if (!device_may_wakeup(&client->dev)) {
+		ret = regulator_enable(ihid->supply);
+		if (ret)
+			return ret;
+	}
 
 	/* We'll resume to full power */
 	pm_runtime_disable(dev);

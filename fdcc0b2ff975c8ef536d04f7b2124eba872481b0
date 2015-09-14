@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a90daf2d_f774c0ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a467969e_a798eab2",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2453a6cb_438fa6af",
         "filename": "/COMMIT_MSG",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "This patch does need a commit message body, but this doesn\u0027t sound right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42f966f_e7c30222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453a6cb_438fa6af",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -226,6 +274,30 @@
     },
     {
       "key": {
+        "uuid": "69f6574d_1d5f530b",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d0e7f_e94235d9",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4648a9c_b1f5828e",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 25
@@ -237,6 +309,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "This is linux specific and does not belong in a device tree binding.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426129b_e67e9ea9",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4648a9c_b1f5828e",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -272,6 +368,30 @@
     },
     {
       "key": {
+        "uuid": "e4350ebc_89317926",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44589ae5_074f7856",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64591ee8_28660334",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 25
@@ -283,6 +403,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "clock-names must contain the exact strings that describe the clocks required for the binding.\n\nFor example, (from Documentation/devicetree/bindings/media/samsung-fimc.txt):\n\n- clocks: list of clock specifiers, corresponding to entries in\n  the clock-names property;\n- clock-names : must contain \"sclk_cam0\", \"sclk_cam1\", \"pxl_async0\",\n  \"pxl_async1\" entries, matching entries in the clocks property.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a90daf2d_d771bcd8",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64591ee8_28660334",
       "range": {
         "startLine": 15,
         "startChar": 1,
@@ -318,6 +462,30 @@
     },
     {
       "key": {
+        "uuid": "e4350ebc_a9363d19",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4648a9c_51fbe681",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_a93c3d5a",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 25
@@ -329,6 +497,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "this doesn\u0027t match the node you have implemented.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f10352_605a32f5",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d0e7f_a93c3d5a",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -375,6 +567,24 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "space between \u0027:\u0027 and vcodec",
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_73e680ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046b026b_ea66a7b0",
       "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -438,6 +648,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "v4l2 is linux specific, so it is definitely not the correct name for a generic dt binding name.  This will need to change before the bindings land upstream, but I don\u0027t know what else to suggest.",
+      "range": {
+        "startLine": 1027,
+        "startChar": 13,
+        "endLine": 1027,
+        "endChar": 22
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4350ebc_69660535",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-09-14T05:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e26e45_64b0c4c1",
       "range": {
         "startLine": 1027,
         "startChar": 13,

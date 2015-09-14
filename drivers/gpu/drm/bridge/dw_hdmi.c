@@ -21,6 +21,7 @@
 #include <linux/hdmi.h>
 #include <linux/mutex.h>
 #include <linux/of_device.h>
+#include <linux/reset.h>
 
 #include <drm/drm_of.h>
 #include <drm/drmP.h>
@@ -160,6 +161,7 @@ struct dw_hdmi {
 	bool phy_enabled;
 	struct drm_display_mode previous_mode;
 
+	struct reset_control *rst;
 	struct regmap *regmap;
 	struct i2c_adapter *ddc;
 	void __iomem *regs;
@@ -1677,8 +1679,40 @@ static void hdmi_unmute_interrupts(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, ~HDMI_IH_PHY_STAT0_HPD, HDMI_IH_MUTE_PHY_STAT0);
 }
 
+static int hdmi_controller_reset(struct dw_hdmi *hdmi)
+{
+	if (!hdmi->rst)
+		return -EINVAL;
+
+	/*
+	 * The whole chip reset would only cost 256 cycles (10.6us),
+	 * so this delay time would be enough for the controller reset.
+	 */
+	reset_control_assert(hdmi->rst);
+	usleep_range(10, 20);
+	reset_control_deassert(hdmi->rst);
+
+	/*
+	 * After the HDMI controller have been reseted, interrupt
+	 * registers reset default to mute, so we need to need to
+	 * reconfigure the interrupt, otherwise driver would no
+	 * longer trigger the interrupt again.
+	 *
+	 * Same reason to HDMI DDC controller.
+	 */
+	hdmi_unmute_interrupts(hdmi);
+
+	if (hdmi->i2c)
+		dw_hdmi_i2c_init(hdmi);
+
+	return 0;
+}
+
 static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 {
+	/* Resetting a peripheral at plug in time is good practice */
+	hdmi_controller_reset(hdmi);
+
 	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
 }
 
@@ -1884,15 +1918,11 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			dev_dbg(hdmi->dev, "EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
-
-			dw_hdmi_poweron(hdmi);
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
-
-			dw_hdmi_poweroff(hdmi);
 		}
 		drm_helper_hpd_irq_event(hdmi->connector.dev);
 	}
@@ -1997,6 +2027,12 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	if (of_find_property(np, "hpd-ignore", NULL)) {
 		dev_info(hdmi->dev, "Ignoring HPD\n");
 		hdmi->hpd_ignore = true;
+	}
+
+	hdmi->rst = devm_reset_control_get(hdmi->dev, "hdmi");
+	if (IS_ERR(hdmi->rst)) {
+		dev_dbg(hdmi->dev, "failed to find reset-controller\n");
+		hdmi->rst = NULL;
 	}
 
 	ret = devm_request_threaded_irq(dev, irq, dw_hdmi_hardirq,

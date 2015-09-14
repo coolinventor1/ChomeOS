@@ -3830,8 +3830,8 @@ static int mxt_probe(struct i2c_client *client,
 	if (error)
 		dev_warn(&client->dev, "error making device report status.\n");
 
-	/* Default to falling edge if no platform data provided */
-	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_FALLING;
+	/* Default to level trigger if no platform data provided */
+	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_LOW;
 	error = devm_request_threaded_irq(&client->dev, client->irq,
 					  NULL, mxt_interrupt,
 					  irqflags | IRQF_ONESHOT,

@@ -16,6 +16,24 @@
       "revId": "9419d5e0e2477da6a9e895d1a9588f426acce238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f6574d_9d4a4342",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-09-14T05:40:49Z",
+      "side": 1,
+      "message": "Yes, will fix it.",
+      "parentUuid": "8478d270_5ffba7af",
+      "revId": "9419d5e0e2477da6a9e895d1a9588f426acce238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

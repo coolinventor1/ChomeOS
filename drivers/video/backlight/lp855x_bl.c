@@ -482,6 +482,39 @@ static int lp855x_remove(struct i2c_client *cl)
 	return 0;
 }
 
+static int lp855x_suspend(struct device *dev)
+{
+	struct lp855x *lp = dev_get_drvdata(dev);
+
+	if (lp->pdata->supply)
+		regulator_disable(lp->pdata->supply);
+	return 0;
+}
+
+static int lp855x_resume(struct device *dev)
+{
+	struct lp855x *lp = dev_get_drvdata(dev);
+	int ret;
+
+	if (!lp->pdata->supply)
+		return 0;
+	ret = regulator_enable(lp->pdata->supply);
+	if (ret < 0) {
+		dev_err(lp->dev, "failed to enable supply: %d\n", ret);
+		return ret;
+	}
+
+	ret = lp855x_configure(lp);
+	if (ret) {
+		dev_err(lp->dev, "device config err: %d", ret);
+		return ret;
+	}
+	backlight_update_status(lp->bl);
+	return 0;
+}
+
+static SIMPLE_DEV_PM_OPS(lp855x_ops, lp855x_suspend, lp855x_resume);
+
 static const struct of_device_id lp855x_dt_ids[] = {
 	{ .compatible = "ti,lp8550", },
 	{ .compatible = "ti,lp8551", },
@@ -509,6 +542,7 @@ MODULE_DEVICE_TABLE(i2c, lp855x_ids);
 static struct i2c_driver lp855x_driver = {
 	.driver = {
 		   .name = "lp855x",
+		   .pm = &lp855x_ops,
 		   .of_match_table = of_match_ptr(lp855x_dt_ids),
 		   },
 	.probe = lp855x_probe,

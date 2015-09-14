@@ -39,6 +39,7 @@
 #include <linux/of.h>
 
 #include <linux/i2c/i2c-hid.h>
+#include <linux/regulator/consumer.h>
 
 /* flags */
 #define I2C_HID_STARTED		(1 << 0)
@@ -915,6 +916,19 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 	}
 	pdata->hid_descriptor_address = val;
 
+	pdata->supply = regulator_get(dev, "power");
+	if (IS_ERR(pdata->supply)) {
+		pdata->supply = NULL;
+	} else {
+		ret = regulator_enable(pdata->supply);
+		if (ret) {
+			dev_err(&client->dev, "Unable to enable regulator\n");
+			regulator_put(pdata->supply);
+			pdata->supply = NULL;
+			return ret;
+		}
+	}
+
 	/*
 	 * Unfortunately vendors like to interchange touchpad parts
 	 * between factory runs, but keep the same DTS, so we can't
@@ -973,7 +987,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	if (client->dev.of_node) {
 		ret = i2c_hid_of_probe(client, &ihid->pdata);
 		if (ret)
-			goto err;
+			goto err_supply;
 	} else if (!platform_data) {
 		ret = i2c_hid_acpi_pdata(client, &ihid->pdata);
 		if (ret) {
@@ -999,7 +1013,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	 * real computation later. */
 	ret = i2c_hid_alloc_buffers(ihid, HID_MIN_BUFFER_SIZE);
 	if (ret < 0)
-		goto err;
+		goto err_supply;
 
 	pm_runtime_get_noresume(&client->dev);
 	pm_runtime_set_active(&client->dev);
@@ -1052,6 +1066,12 @@ err_pm:
 	pm_runtime_put_noidle(&client->dev);
 	pm_runtime_disable(&client->dev);
 
+err_supply:
+	if (ihid->pdata.supply) {
+		regulator_disable(ihid->pdata.supply);
+		regulator_put(ihid->pdata.supply);
+	}
+
 err:
 	i2c_hid_free_buffers(ihid);
 	kfree(ihid);
@@ -1067,6 +1087,11 @@ static int i2c_hid_remove(struct i2c_client *client)
 	pm_runtime_disable(&client->dev);
 	pm_runtime_set_suspended(&client->dev);
 	pm_runtime_put_noidle(&client->dev);
+
+	if (ihid->pdata.supply) {
+		regulator_disable(ihid->pdata.supply);
+		regulator_put(ihid->pdata.supply);
+	}
 
 	hid = ihid->hid;
 	hid_destroy_device(hid);
@@ -1101,6 +1126,8 @@ static int i2c_hid_suspend(struct device *dev)
 
 	if (device_may_wakeup(&client->dev))
 		enable_irq_wake(client->irq);
+	else if (ihid->pdata.supply)
+		regulator_disable(ihid->pdata.supply);
 
 	return ret;
 }
@@ -1111,6 +1138,12 @@ static int i2c_hid_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
+
+	if (!device_may_wakeup(&client->dev) && ihid->pdata.supply) {
+		ret = regulator_enable(ihid->pdata.supply);
+		if (ret)
+			return ret;
+	}
 
 	/* We'll resume to full power */
 	pm_runtime_disable(dev);

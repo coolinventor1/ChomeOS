@@ -16,6 +16,24 @@
       "revId": "de6f94f2b04cb0853137f4a20822357172510491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a46156bd_869ed420",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1120944
+      },
+      "writtenOn": "2015-09-14T23:07:30Z",
+      "side": 1,
+      "message": "FWIW I typically run: \"repo upload\"; carefully inspect all the checkpatch warnings on... upstream code (!); and then use: \"repo upload --no-verify\" to force.\nI hope repo --verify does not abort and drops the other, following checks once it hits checkpatch warnings.",
+      "parentUuid": "c45e4afd_02946b7c",
+      "revId": "de6f94f2b04cb0853137f4a20822357172510491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

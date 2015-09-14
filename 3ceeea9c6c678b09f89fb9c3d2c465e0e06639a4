@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "848ff2ac_073c7c90",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-14T16:48:42Z",
+      "side": 1,
+      "message": "Do we care if this write gets interleaved with the ones in smmu_flush_ptc()?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "3ceeea9c6c678b09f89fb9c3d2c465e0e06639a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

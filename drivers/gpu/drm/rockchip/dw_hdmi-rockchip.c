@@ -387,6 +387,16 @@ static ssize_t hdcp_key_store(struct device *dev, struct device_attribute *attr,
 	if (retval)
 		goto err_key_format;
 
+	{
+		char *test= (char *)key;
+
+		for (i = 0; i < sizeof(struct dw_hdmi_hdcp_key_1x); i++) {
+			if (i && (i%16 == 0))
+				printk("\n");
+			printk("%x, ", test[i]);
+		}
+	}
+
 	kfree(key);
 
 	return (DW_HDMI_HDCP_KEY_LEN * 2);

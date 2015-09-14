@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f10352_e0408227",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be\n\n    if (--priv-\u003eelpg_disable_depth \u003e 0)\n\nso that if after decrementing it\u0027s 0 then we should enable?",
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426129b_86988a6e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1817,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "I think EFAULT could be better, as it\u0027s usually used to report hardware errors.",
+      "range": {
+        "startLine": 1817,
+        "startChar": 10,
+        "endLine": 1817,
+        "endChar": 15
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f10352_8039b6bd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1822,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "Don\u0027t we need to check return value and handle errors?",
+      "range": {
+        "startLine": 1822,
+        "startChar": 1,
+        "endLine": 1822,
+        "endChar": 4
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_c336f6b1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "For symmetry with enable, I would make this\n\n    if (priv-\u003eelpg_disable_depth++ \u003e 0)\n\nnote the post-incrementation, as opposed to pre-decrementation in enable.",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1842,
+        "endChar": 29
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426129b_a69d865d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "EFAULT",
+      "range": {
+        "startLine": 1862,
+        "startChar": 10,
+        "endLine": 1862,
+        "endChar": 15
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f10352_4033aedb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "This won\u0027t be needed after changing the if at the top.",
+      "range": {
+        "startLine": 1867,
+        "startChar": 0,
+        "endLine": 1867,
+        "endChar": 28
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4350ebc_894a599a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "Missing error handling.",
+      "range": {
+        "startLine": 1868,
+        "startChar": 1,
+        "endLine": 1868,
+        "endChar": 4
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_f38bb010",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "nit: Unnecessary blank line.",
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e913274a_b9951f31",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t gk20a_pmu_disable_elpg() already wait for the completion?",
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426129b_c6a2829c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-14T03:57:23Z",
+      "side": 1,
+      "message": "CodingStyle: Too big indentation. Should be just one tab.",
+      "range": {
+        "startLine": 349,
+        "startChar": 1,
+        "endLine": 349,
+        "endChar": 2
+      },
+      "revId": "a8d59033ac1b0bcb966b445006c8f6d81d578873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

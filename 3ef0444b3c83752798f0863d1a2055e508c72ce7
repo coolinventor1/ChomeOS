@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a46156bd_401f4468",
+        "filename": "drivers/usb/gadget/function/f_mtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-14T16:56:56Z",
+      "side": 1,
+      "message": "EINVAL I guess? That\u0027s what they changed configfs to return in this case.",
+      "parentUuid": "44725a92_88942732",
+      "range": {
+        "startLine": 1515,
+        "startChar": 2,
+        "endLine": 1515,
+        "endChar": 14
+      },
+      "revId": "3ef0444b3c83752798f0863d1a2055e508c72ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45e4afd_47abd8be",
         "filename": "drivers/usb/gadget/functions.c",
         "patchSetId": 1

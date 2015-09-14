@@ -21,6 +21,7 @@
 #include <linux/hdmi.h>
 #include <linux/mutex.h>
 #include <linux/of_device.h>
+#include <linux/reset.h>
 
 #include <drm/drm_of.h>
 #include <drm/drmP.h>
@@ -160,6 +161,7 @@ struct dw_hdmi {
 	bool phy_enabled;
 	struct drm_display_mode previous_mode;
 
+	struct reset_control *rst;
 	struct regmap *regmap;
 	struct i2c_adapter *ddc;
 	void __iomem *regs;
@@ -1448,6 +1450,14 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, 0x00, HDMI_AUD_INT1);
 }
 
+static void hdmi_controller_reset(struct dw_hdmi *hdmi)
+{
+	/* It's better to reset HDMI module by CRU */
+	reset_control_assert(hdmi->rst);
+	usleep_range(10, 20);
+	reset_control_deassert(hdmi->rst);
+}
+
 static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 {
 	int ret;
@@ -1679,6 +1689,9 @@ static void hdmi_unmute_interrupts(struct dw_hdmi *hdmi)
 
 static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 {
+	hdmi_controller_reset(hdmi);
+	hdmi_unmute_interrupts(hdmi);
+
 	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
 }
 
@@ -1884,15 +1897,11 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			dev_dbg(hdmi->dev, "EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
-
-			dw_hdmi_poweron(hdmi);
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
-
-			dw_hdmi_poweroff(hdmi);
 		}
 		drm_helper_hpd_irq_event(hdmi->connector.dev);
 	}
@@ -2033,6 +2042,12 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	if (ret) {
 		dev_err(hdmi->dev, "Cannot enable HDMI iahb clock: %d\n", ret);
 		goto err_isfr;
+	}
+
+	hdmi->rst = devm_reset_control_get(hdmi->dev, "hdmi");
+	if (IS_ERR(hdmi->rst)) {
+		dev_err(hdmi->dev, "failed to get reset\n");
+		goto err_iahb;
 	}
 
 	/* Product and revision IDs */

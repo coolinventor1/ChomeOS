@@ -88,6 +88,24 @@
       "revId": "36187a349dc6f22f563eff8619c55760042e9307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a46156bd_d1e32498",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-15T03:57:35Z",
+      "side": 0,
+      "message": "Hmm but we know the phys address (in increases linearly), so we could just expose all the pgsize_bitmap bits and then fake it in -\u003emap().",
+      "parentUuid": "a46156bd_b1deb0cf",
+      "revId": "36187a349dc6f22f563eff8619c55760042e9307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

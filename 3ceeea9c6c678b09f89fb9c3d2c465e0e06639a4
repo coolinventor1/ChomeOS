@@ -22,6 +22,30 @@
       "revId": "3ceeea9c6c678b09f89fb9c3d2c465e0e06639a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f10352_0396d00d",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-15T01:27:24Z",
+      "side": 1,
+      "message": "No. The flush_all doesn\u0027t care the addr_hi register.",
+      "parentUuid": "848ff2ac_073c7c90",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "3ceeea9c6c678b09f89fb9c3d2c465e0e06639a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1284,6 +1284,8 @@ gf100_gr_init_ctxctl(struct gf100_gr_priv *priv)
 		nvkm_mc(priv)->unk260(nvkm_mc(priv), 0);
 		/* load fuc microcode if not done securely*/
 		if (pmu->fecs_secure_boot && pmu->cold_boot) {
+			if (pmu->disable_elpg)
+				pmu->disable_elpg(pmu);
 			nv_debug(priv, "secure boot FECS and PMU\n");
 			pmu->secure_bootstrap(pmu);
 		} else if (pmu->fecs_secure_boot && !pmu->cold_boot) {

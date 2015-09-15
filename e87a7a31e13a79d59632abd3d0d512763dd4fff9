@@ -138,6 +138,23 @@
       "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8478d270_00f1c7a1",
+        "filename": "include/linux/mmc/sdhci.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T15:49:49Z",
+      "side": 1,
+      "message": "Since you\u0027ve established this quirk is due to chipset specific errata, please document which chipset and errata # (even if the errata details are not public) in a comment here. This is important for the next person who has to look at this code (bug fixes or forward porting.)",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2919bf72_d3b8b44c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f6574d_e0151c79",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8426129b_667c6ef6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 7
@@ -54,6 +72,42 @@
     },
     {
       "key": {
+        "uuid": "69f6574d_804ad898",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "The flags are meant for selective enable/disable of the each of the clock gating type.\n\nAlso,\npmu-\u003eelcg_enabled should be set to true, before calling clk_gaiting_enable.\nWill be done in a separate patch.",
+      "parentUuid": "8426129b_667c6ef6",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_93c23cbb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "oops i am using a wrong variable here.\ni will correct it.\n\nThese flag values need to specified before calling enable/disable clock gating.",
+      "parentUuid": "a42f966f_0d8d9526",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a42f966f_4d978d36",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 7
@@ -65,6 +119,30 @@
       "writtenOn": "2015-09-15T10:41:23Z",
       "side": 1,
       "message": "What happens if pmu-\u003eelcg_enabled was false?",
+      "range": {
+        "startLine": 1974,
+        "startChar": 0,
+        "endLine": 1975,
+        "endChar": 54
+      },
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42f966f_0d74b5c6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "hmm..\n\nWill put the flags here as well.",
+      "parentUuid": "a42f966f_4d978d36",
       "range": {
         "startLine": 1974,
         "startChar": 0,
@@ -94,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "a42f966f_8d7fc5a8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "Enabling of Clock gating will be done in a separate patch.\nAfter support for all clock gating types is merged.\n\nINITIALIZE fixed .....",
+      "parentUuid": "2919bf72_33d24894",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69f6574d_202424ef",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2015-09-15T10:36:23Z",
       "side": 1,
       "message": "nit: Above tab is used for spacing, but here only spaces. Tabs are preferred.\n\n(Note: It\u0027s OK to fix things like this while moving chunks of code between files, as long as the change doesn\u0027t introduce additional changes.)",
+      "range": {
+        "startLine": 739,
+        "startChar": 17,
+        "endLine": 739,
+        "endChar": 21
+      },
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_66c71024",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f6574d_202424ef",
       "range": {
         "startLine": 739,
         "startChar": 17,
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "e4350ebc_a9cd5df3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89246ba5_b6708863",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89246ba5_56cdb4ef",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 7
@@ -151,6 +289,24 @@
     },
     {
       "key": {
+        "uuid": "e4350ebc_89c899e4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "yes it needs to be duplicated as the following patches will add different clock gating types and the these will be different for both GK20a \u0026 GM20b.",
+      "parentUuid": "89246ba5_56cdb4ef",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2919bf72_53cdc4ef",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 7
@@ -162,6 +318,24 @@
       "writtenOn": "2015-09-15T10:36:23Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a90daf2d_976d8489",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-09-15T11:44:30Z",
+      "side": 1,
+      "message": "same as above reason.:)",
+      "parentUuid": "2919bf72_53cdc4ef",
       "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

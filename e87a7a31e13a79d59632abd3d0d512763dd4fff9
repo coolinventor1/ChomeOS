@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c45e4afd_b84a0e9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T00:17:12Z",
+      "side": 1,
+      "message": "Is the udelay(1) HW specific or required by a spec?\n\nEither way a comment in the code is really important to justify adding this delay.",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a46156bd_86325488",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1883,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T00:17:12Z",
+      "side": 1,
+      "message": "Make clk local to the scope it\u0027s needed in.",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0465c2c3_8ff7c5f8",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T00:17:12Z",
+      "side": 1,
+      "message": "Can this clock always be turned off?\nIn other words, does this need to be a quirk?\nSending this upstream might answer that question.",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "848ff2ac_d83c35ae",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T00:17:12Z",
+      "side": 1,
+      "message": "Please add comment which explains why udelay(1) is needed here. The explanation is very likely HW specific and the udelay() is in fairly generic code.",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9420f4a_03f25e65",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2004,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T00:17:12Z",
+      "side": 1,
+      "message": "The quirk might to only do this reset during tuning for host controllers that set that quirk.",
+      "revId": "e87a7a31e13a79d59632abd3d0d512763dd4fff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "revId": "36187a349dc6f22f563eff8619c55760042e9307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a90daf2d_d729bc65",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-15T03:51:02Z",
+      "side": 0,
+      "message": "Hmmm could you elaborate? It seems the current iommu_map() doesn\u0027t allow us to cheat without breaking the the support to other platforms?",
+      "parentUuid": "0465c2c3_21d88db1",
+      "revId": "36187a349dc6f22f563eff8619c55760042e9307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -106,6 +106,24 @@
       "revId": "36187a349dc6f22f563eff8619c55760042e9307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_b314180c",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-15T04:24:39Z",
+      "side": 0,
+      "message": "The downstream driver reverted the commit bd13969b952491149e641d3dab24fa59b98f82e9, and it does support 4MB pages mapping although the usage is quite low. But we have map_sg() support in downstream. :)\nThe enhanced tegra_smmu_unmap() I posted yesterday stole the idea of saving PTC/TLB flushes by cache line from downstream. That\u0027s also one of the reason why our downstream has better unmap performance:\n\n* revert commit bd13969b9\n* batch unmap requests into one unmap call to save flush calls",
+      "parentUuid": "a46156bd_d1e32498",
+      "revId": "36187a349dc6f22f563eff8619c55760042e9307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

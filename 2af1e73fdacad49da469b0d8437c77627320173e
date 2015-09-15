@@ -36,6 +36,47 @@
     },
     {
       "key": {
+        "uuid": "a42f966f_0d8d9526",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:41:23Z",
+      "side": 1,
+      "message": "Aha, looking at other patches I found that it is the way to bypass particular clock gating level for some purposes, isn\u0027t it?\n\nHowever what happens if something changes the value of \nelcg_enabled when elpg_disable_depth is already 0?",
+      "parentUuid": "8426129b_667c6ef6",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a42f966f_4d978d36",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:41:23Z",
+      "side": 1,
+      "message": "What happens if pmu-\u003eelcg_enabled was false?",
+      "range": {
+        "startLine": 1974,
+        "startChar": 0,
+        "endLine": 1975,
+        "endChar": 54
+      },
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2919bf72_33d24894",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 7

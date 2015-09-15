@@ -69,10 +69,13 @@ struct panel_jdi {
 
 	struct mutex lock;
 	bool enabled;
+	bool starting_up;
 	int brightness;
 
 	struct dentry *debugfs_entry;
 	u8 current_register;
+
+	struct notifier_block nb;
 };
 
 static inline struct panel_jdi *to_panel_jdi(struct drm_panel *panel)
@@ -237,6 +240,8 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 	/* T5 = 2ms */
 	usleep_range(2000, 4000);
 
+	regulator_disable(jdi->ddi_supply);
+
 	jdi->enabled = false;
 
 out:
@@ -304,11 +309,24 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	mutex_lock(&jdi->lock);
 	if (jdi->enabled)
 		goto out;
+	if (jdi->starting_up) {
+		jdi->starting_up = false;
+		goto out;
+	}
+
+	ret = regulator_enable(jdi->ddi_supply);
+	if (ret < 0) {
+		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
+		goto out;
+	}
+
+	/* T2 = 1ms */
+	usleep_range(1000, 3000);
 
 	gpio_set_value(jdi->enable_gpio,
 		(jdi->enable_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
 
-	/* T2 = 10ms */
+	/* T3 = 10ms */
 	usleep_range(10000, 15000);
 
 	gpio_set_value(jdi->reset_gpio,
@@ -571,6 +589,15 @@ static const struct of_device_id jdi_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, jdi_of_match);
 
+static int jdi_notify(struct notifier_block *nb, unsigned long event,
+		      void *ignored)
+{
+	if (event == REGULATOR_EVENT_DISABLE)
+		usleep_range(5000, 6000); /* T6 = 10us, but sleep 5ms due */
+					  /* to highly capacitive supplies */
+	return NOTIFY_DONE;
+}
+
 static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 				   struct device_node *np)
 {
@@ -608,6 +635,14 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	if (IS_ERR(jdi->ddi_supply)) {
 		ret = PTR_ERR(jdi->ddi_supply);
 		goto out_slave;
+	}
+
+	/* use regulator notification to implement T6 */
+	jdi->nb.notifier_call = &jdi_notify;
+	ret = regulator_register_notifier(jdi->ddi_supply, &jdi->nb);
+	if (ret) {
+		DRM_ERROR("unable to register notifier\n");
+		return ret;
 	}
 
 	jdi->enable_gpio = of_get_named_gpio_flags(dsi->dev.of_node,
@@ -655,19 +690,28 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		}
 	}
 
-	ret = regulator_enable(jdi->supply);
-	if (ret < 0) {
-		DRM_ERROR("failed to enable supply: %d\n", ret);
-		goto out_client;
-	}
-
-	/* T1 = 2ms */
-	usleep_range(2000, 4000);
-
+	/* If display-boot-on, fixup regulator use_count:
+	 * The regulator framework gives us ddi_supply use_count 0
+	 * (even though it knows it is enabled) and supply use_count 1
+	 * (because it is the supply to ddi_supply).
+	 * We need these counts to be 1 and 1, so enable ddi_supply
+	 * (which iomplicitly enables supply again) and then explicitly
+	 * disable supply.
+	 * We also want to skip the first unprepare/prepare sequence to
+	 * give a glitch-free experience on boot.  Do this by keeping
+	 * enabled false and setting starting_up true.
+	 *
+	 * If not display-boot-on, the rails were disabled, so use_counts
+	 * are both initially 0.
+	 */
 	ret = regulator_enable(jdi->ddi_supply);
 	if (ret < 0) {
 		DRM_ERROR("failed to enable ddi_supply: %d\n", ret);
-		goto out_supply;
+		goto out_client;
+	}
+	if (of_property_read_bool(dsi->dev.of_node, "display-boot-on")) {
+		regulator_disable(jdi->supply);
+		jdi->starting_up = true;
 	}
 
 	/* T2 = 1ms */
@@ -700,8 +744,6 @@ out_panel:
 	drm_panel_detach(&jdi->base);
 out_ddi_supply:
 	regulator_disable(jdi->ddi_supply);
-out_supply:
-	regulator_disable(jdi->supply);
 out_client:
 	if (jdi->client)
 		put_device(&jdi->client->dev);
@@ -745,13 +787,6 @@ static int panel_jdi_dsi_remove(struct mipi_dsi_device *dsi)
 		return 0;
 
 	panel_jdi_disable(&jdi->base);
-
-	regulator_disable(jdi->supply);
-
-	/* T6 = 2ms */
-	usleep_range(2000, 4000);
-
-	regulator_disable(jdi->ddi_supply);
 
 	/* Specified by JDI @ 50ms, subject to change */
 	msleep(50);

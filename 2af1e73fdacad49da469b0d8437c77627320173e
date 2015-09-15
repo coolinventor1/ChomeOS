@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69f6574d_e0151c79",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "These 2 lines are very cryptic. Could you split them into a series of pairs like below for each bitfield?\n\n    gate_ctrl \u0026\u003d ~(0x1f \u003c\u003c 8);\n    gate_ctrl |\u003d 0x9 \u003c\u003c 8;\n\n(Btw. no need for extra \u0026 of constants).",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426129b_667c6ef6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1953,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "I don\u0027t see any code setting pmu-\u003eelcg_enabled to true. Do we actually need this check here if we already have disable counter?",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_33d24894",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2005,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "Why \"INITIALIZE\" with capital letters?\n\nAlso if we initialize it as disabled, where do we enable it back?",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f6574d_202424ef",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "nit: Above tab is used for spacing, but here only spaces. Tabs are preferred.\n\n(Note: It\u0027s OK to fix things like this while moving chunks of code between files, as long as the change doesn\u0027t introduce additional changes.)",
+      "range": {
+        "startLine": 739,
+        "startChar": 17,
+        "endLine": 739,
+        "endChar": 21
+      },
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_b6708863",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "nit: Blank line here would be nice.",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_56cdb4ef",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "This code looks the same as in gk20a.c, does it need to be duplicated?",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2919bf72_53cdc4ef",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-15T10:36:23Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "2af1e73fdacad49da469b0d8437c77627320173e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

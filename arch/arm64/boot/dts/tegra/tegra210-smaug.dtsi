@@ -59,6 +59,7 @@
 				enable-gpio = <&gpio TEGRA_GPIO(V, 1) GPIO_ACTIVE_HIGH>;
 				reset-gpio = <&gpio TEGRA_GPIO(V, 2) GPIO_ACTIVE_LOW>;
 				slave = <&secondary_panel>;
+				display-boot-on;
 			};
 		};
 	};
@@ -238,6 +239,7 @@
 			regulator-name = "PPLCD_VDD";
 			regulator-min-microvolt = <4400000>;
 			regulator-max-microvolt = <4400000>;
+			regulator-enable-ramp-delay = <3000>;
 			gpio = <&gpio TEGRA_GPIO(V, 4) 0>;
 			enable-active-high;
 			regulator-boot-on;
@@ -281,6 +283,7 @@
 			regulator-max-microvolt = <1800000>;
 			gpio = <&gpio TEGRA_GPIO(V, 3) 0>;
 			enable-active-high;
+			vin-supply = <&pplcd_vdd>;
 			regulator-boot-on;
 		};
 
@@ -523,6 +526,7 @@
 		reg = <0x20>;
 		status = "okay";
 		hid-descr-addr = <0x0020>;
+		power-supply = <&pp1800_lcdio>;
 		interrupt-parent = <&gpio>;
 		interrupts = <TEGRA_GPIO(X, 1) IRQ_TYPE_EDGE_FALLING>;
 	};
@@ -910,7 +914,7 @@
 		compatible = "ti,lp8557";
 		reg = <0x2c>;
 
-		power-supply = <&pplcd_vdd>;
+		power-supply = <&pp1800_lcdio>;
 
 		bl-name = "lp8557-backlight";
 		dev-ctrl = /bits/ 8 <0x02>;

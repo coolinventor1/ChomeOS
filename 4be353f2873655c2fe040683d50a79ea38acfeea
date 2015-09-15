@@ -16,6 +16,24 @@
       "revId": "4be353f2873655c2fe040683d50a79ea38acfeea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8478d270_d6932495",
+        "filename": "sound/soc/codecs/rt5677-spi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-09-15T17:54:48Z",
+      "side": 1,
+      "message": "Thanks for catching that, done!",
+      "parentUuid": "845e12ce_6c172f10",
+      "revId": "4be353f2873655c2fe040683d50a79ea38acfeea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

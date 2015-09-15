@@ -16,6 +16,24 @@
       "revId": "36187a349dc6f22f563eff8619c55760042e9307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a90daf2d_f743a031",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1403,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-15T01:42:30Z",
+      "side": 0,
+      "message": "Oh.. I neglected other platforms in this branch. my bad. Using pgsize_bitmap doesn\u0027t make sence to iommu_map() because the tegra-smmu driver can\u0027t handle page size except 4KB now. Let me think more about this... :)",
+      "parentUuid": "a46156bd_662b8046",
+      "revId": "36187a349dc6f22f563eff8619c55760042e9307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

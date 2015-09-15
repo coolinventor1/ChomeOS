@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e467cecb_f3375074",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-15T18:18:19Z",
+      "side": 1,
+      "message": "I think you only need of.h (and the #include should go above with the other linux/*.h ones)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 30
+      },
+      "revId": "5aec01d59c1aca63476f1a546a5f3dcd8d6f26ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "848ff2ac_8597a135",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2481,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-15T18:18:19Z",
+      "side": 1,
+      "message": "nit: unnecessary parenthesis.",
+      "range": {
+        "startLine": 2481,
+        "startChar": 6,
+        "endLine": 2481,
+        "endChar": 14
+      },
+      "revId": "5aec01d59c1aca63476f1a546a5f3dcd8d6f26ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "848ff2ac_e584e5fe",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-15T18:18:19Z",
+      "side": 1,
+      "message": "nit: put a newline before this #include",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "5aec01d59c1aca63476f1a546a5f3dcd8d6f26ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

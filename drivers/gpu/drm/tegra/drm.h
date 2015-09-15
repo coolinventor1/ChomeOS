@@ -173,7 +173,7 @@ struct tegra_dc {
 
 	struct iommu_domain *domain;
 
-	bool reg_initialized;
+	int dpms;
 };
 
 static inline struct tegra_dc *

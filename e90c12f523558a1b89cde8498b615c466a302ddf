@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e913274a_7c0f753b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 62
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T07:55:56Z",
+      "side": 1,
+      "message": "Build warning:\ndrivers/gpu/drm/mediatek/mtk_drm_plane.c: In function \u0027mtk_plane_atomic_disable\u0027:\ndrivers/gpu/drm/mediatek/mtk_drm_plane.c:223:15: warning: unused variable \u0027i\u0027 [-Wunused-variable]\n  unsigned int i;\n               ^",
+      "range": {
+        "startLine": 133,
+        "startChar": 19,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "e90c12f523558a1b89cde8498b615c466a302ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e467cecb_f8a2c89b",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T22:18:01Z",
+      "side": 1,
+      "message": "I _think_ we need the mutex covering here too.",
+      "range": {
+        "startLine": 1908,
+        "startChar": 1,
+        "endLine": 1908,
+        "endChar": 47
+      },
+      "revId": "2a09a0f1b7fa6116ef8b7be6a96e87c3b4d412b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

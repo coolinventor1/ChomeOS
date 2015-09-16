@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "69f6574d_e0719cd8",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-16T01:22:00Z",
+      "side": 1,
+      "message": "Hmm... I also want to put those into setup, but I just don\u0027t want to reset controller many times in one hpd event.\n\nFor now, if we keep this in poweron,\n--\u003edrm_bridge_disable\n--\u003edrm_bridge_mode_set(setup)\n--\u003edrm_bridge_enable(poweron, reset controller)",
+      "parentUuid": "0465c2c3_f56c8f43",
+      "range": {
+        "startLine": 1813,
+        "startChar": 1,
+        "endLine": 1816,
+        "endChar": 25
+      },
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a46156bd_96a51de9",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -93,6 +117,24 @@
       "writtenOn": "2015-09-16T00:38:15Z",
       "side": 1,
       "message": "Mutex (at least) makes sure that \"plugged\" is consistent with the state of the polarity.  Needs a better name.",
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_969b4cd9",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-16T01:22:00Z",
+      "side": 1,
+      "message": "I would try this method, see whether thing works.",
+      "parentUuid": "a46156bd_96a51de9",
       "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

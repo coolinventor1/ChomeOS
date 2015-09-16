@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44725a92_cf945733",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T00:38:15Z",
+      "side": 1,
+      "message": "Keep track of this so we can reinit HPD polarity correctly.",
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648afea0_5546278b",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1785,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T00:38:15Z",
+      "side": 1,
+      "message": "Still want to look at all this.",
+      "range": {
+        "startLine": 1785,
+        "startChar": 1,
+        "endLine": 1785,
+        "endChar": 32
+      },
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6473de94_347e097a",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T00:38:15Z",
+      "side": 1,
+      "message": "Note: folded in dw_hdmi_fb_registered() here since this was the only caller and it didn\u0027t make any sense to have a separate function.  Then we can reorder, avoid duplication, and put all the HPD stuff together.",
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0465c2c3_f56c8f43",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T00:38:15Z",
+      "side": 1,
+      "message": "Should all of this stuff just go into setup???  Not sure...",
+      "range": {
+        "startLine": 1813,
+        "startChar": 1,
+        "endLine": 1816,
+        "endChar": 25
+      },
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a46156bd_96a51de9",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2080,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-16T00:38:15Z",
+      "side": 1,
+      "message": "Mutex (at least) makes sure that \"plugged\" is consistent with the state of the polarity.  Needs a better name.",
+      "revId": "9d3d02f9bb6974e0b6e97b128199a9052938b48b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

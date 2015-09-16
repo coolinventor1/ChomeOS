@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2919bf72_13c18c8b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "Use inline functions instead of \"function like macros\".",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 74
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_4614d409",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "This is the name of the source; what you really want is a name to describe how it is used by this device.",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 11
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "292e1f91_cb435579",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be: \"ipi_mutex\" ?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 8
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "493353f5_0c3857b3",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "You probably shouldn\u0027t need any of these",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 56
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_3607d893",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "need a blank line above",
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "493353f5_ec2ceb77",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "If these are just enabling/disabling a single clock, then remove them and just directly call the clk_*() apis.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 1
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_160cdcb1",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "How do you know the clock is still running here?",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 48
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "292e1f91_eb46118b",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "These labels are all named incorrectly.  They should specify the action to take, not what operation just failed.\n\nActually, in this case (and all above, the action is just return, since there is no need to devm_kfree() the driver struct when exiting probe() with an error.",
+      "range": {
+        "startLine": 697,
+        "startChar": 7,
+        "endLine": 697,
+        "endChar": 18
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_2617d810",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 26
+      },
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89246ba5_561254d5",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-16T04:49:35Z",
+      "side": 1,
+      "message": "This looks like a step in the wrong direction:\n\nIf the VPU needs a clock, its driver should be enabling/disabling it itself, not relying on another driver to enable/disable it.",
+      "revId": "3c6644c214d2e4b8a311858e3d05721afbaf0290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

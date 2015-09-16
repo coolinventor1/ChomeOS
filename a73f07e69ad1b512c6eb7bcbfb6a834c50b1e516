@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "843d32a1_d8018246",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-16T21:45:28Z",
+      "side": 1,
+      "message": "Would you prefer the args to be lined up? I usually just 3-tab argument lists (see panel_jdi_setup_primary() on line 555).",
+      "parentUuid": "e467cecb_db841eff",
+      "revId": "a73f07e69ad1b512c6eb7bcbfb6a834c50b1e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a46156bd_cf1618e0",
         "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-16T19:49:36Z",
       "side": 1,
       "message": "I don\u0027t like that this is doing this unlocked (especially when another call is  locked). I suspect it will create races, in particular between user space updating the backlight level and -\u003edisable.",
+      "revId": "a73f07e69ad1b512c6eb7bcbfb6a834c50b1e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "246d66b4_5912e38f",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-16T21:45:28Z",
+      "side": 1,
+      "message": "Seems reasonable to me, I\u0027m not sure why I decided not to lock this.",
+      "parentUuid": "a46156bd_cf1618e0",
       "revId": "a73f07e69ad1b512c6eb7bcbfb6a834c50b1e516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

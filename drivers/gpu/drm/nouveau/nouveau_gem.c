@@ -238,6 +238,10 @@ static void gem_unmap_work(struct work_struct *__work)
 	struct reservation_object_list *fobj;
 	struct fence *fence = NULL;
 
+	/* Check that we ain't leapfrogging any deferred mappings */
+	if (atomic_read(&nvbo->bo.kref.refcount) > 1)
+		msleep(100);
+
 	if (mapped)
 		WARN_ON(nvkm_vm_wait(vma->vm));
 

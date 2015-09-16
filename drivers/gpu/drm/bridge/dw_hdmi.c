@@ -172,6 +172,13 @@ struct dw_hdmi {
 	struct mutex audio_mutex;
 	bool audio_enable;
 
+	/*
+	 * this mutex is used to ensure "plugged" is consistent
+	 * with the state of the polarity.
+	 */
+	struct mutex plugged_mutex;
+	bool plugged;
+
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
 	u8 (*read)(struct dw_hdmi *hdmi, int offset);
 };
@@ -1574,25 +1581,6 @@ static void hdmi_parse_id(struct dw_hdmi *hdmi)
 	hdmi->id.revision = hdmi_readb(hdmi, HDMI_REVISION_ID);
 }
 
-/* Wait until we are registered to enable interrupts */
-static int dw_hdmi_fb_registered(struct dw_hdmi *hdmi)
-{
-	hdmi_writeb(hdmi, HDMI_PHY_I2CM_INT_ADDR_DONE_POL,
-		    HDMI_PHY_I2CM_INT_ADDR);
-
-	hdmi_writeb(hdmi, HDMI_PHY_I2CM_CTLINT_ADDR_NAC_POL |
-		    HDMI_PHY_I2CM_CTLINT_ADDR_ARBITRATION_POL,
-		    HDMI_PHY_I2CM_CTLINT_ADDR);
-
-	/* enable cable hot plug irq */
-	hdmi_writeb(hdmi, (u8)~HDMI_PHY_HPD, HDMI_PHY_MASK0);
-
-	/* Clear Hotplug interrupts */
-	hdmi_writeb(hdmi, HDMI_IH_PHY_STAT0_HPD, HDMI_IH_PHY_STAT0);
-
-	return 0;
-}
-
 static void initialize_hdmi_ih_mutes(struct dw_hdmi *hdmi)
 {
 	u8 ih_mute;
@@ -1664,18 +1652,24 @@ static void hdmi_unmute_interrupts(struct dw_hdmi *hdmi)
 {
 	initialize_hdmi_ih_mutes(hdmi);
 
-	/*
-	 * Configure registers related to HDMI interrupt
-	 * generation before registering IRQ.
-	 */
-	hdmi_writeb(hdmi, HDMI_PHY_HPD, HDMI_PHY_POL0);
+	hdmi_writeb(hdmi, HDMI_PHY_I2CM_INT_ADDR_DONE_POL,
+		    HDMI_PHY_I2CM_INT_ADDR);
 
-	/* Clear Hotplug interrupts */
+	hdmi_writeb(hdmi, HDMI_PHY_I2CM_CTLINT_ADDR_NAC_POL |
+		    HDMI_PHY_I2CM_CTLINT_ADDR_ARBITRATION_POL,
+		    HDMI_PHY_I2CM_CTLINT_ADDR);
+
+	mutex_lock(&hdmi->plugged_mutex);
+	/* Set polarity based on whether we think cable is inserted */
+	if (!hdmi->plugged)
+		hdmi_writeb(hdmi, HDMI_PHY_HPD, HDMI_PHY_POL0);
+	else
+		hdmi_writeb(hdmi, 0, HDMI_PHY_POL0);
+	mutex_unlock(&hdmi->plugged_mutex);
+
+	/* Unmask and clear any transitory interrupts; then unmute */
+	hdmi_writeb(hdmi, (u8)~HDMI_PHY_HPD, HDMI_PHY_MASK0);
 	hdmi_writeb(hdmi, HDMI_IH_PHY_STAT0_HPD, HDMI_IH_PHY_STAT0);
-
-	dw_hdmi_fb_registered(hdmi);
-
-	/* Unmute interrupts */
 	hdmi_writeb(hdmi, ~HDMI_IH_PHY_STAT0_HPD, HDMI_IH_MUTE_PHY_STAT0);
 }
 
@@ -1917,12 +1911,22 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 		if (phy_int_pol & HDMI_PHY_HPD) {
 			dev_dbg(hdmi->dev, "EVENT=plugin\n");
 
+			mutex_lock(&hdmi->plugged_mutex);
+			hdmi->plugged = true;
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
+			mutex_unlock(&hdmi->plugged_mutex);
+
+			dw_hdmi_poweron(hdmi);
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 
+			mutex_lock(&hdmi->plugged_mutex);
+			hdmi->plugged = false;
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
+			mutex_unlock(&hdmi->plugged_mutex);
+
+			dw_hdmi_poweroff(hdmi);
 		}
 		drm_helper_hpd_irq_event(hdmi->connector.dev);
 	}
@@ -1992,8 +1996,12 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	hdmi->dev_type = plat_data->dev_type;
 	hdmi->sample_rate = 48000;
 	hdmi->encoder = encoder;
+
 	hdmi->audio_enable = false;
 	mutex_init(&hdmi->audio_mutex);
+
+	hdmi->plugged = false;
+	mutex_init(&hdmi->plugged_mutex);
 
 	of_property_read_u32(np, "reg-io-width", &val);
 

@@ -547,8 +547,6 @@ static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
 			  phys_addr_t paddr, size_t size, int prot)
 {
 	struct tegra_smmu_as *as = domain->priv;
-	struct tegra_smmu *smmu = as->smmu;
-	unsigned long offset;
 	dma_addr_t pt_dma;
 	u32 *pte;
 
@@ -557,11 +555,6 @@ static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
 		return -ENOMEM;
 
 	*pte = __phys_to_pfn(paddr) | SMMU_PTE_ATTR;
-	offset = offset_in_page(pte);
-
-	smmu_flush_ptc(smmu, pt_dma, offset);
-	smmu_flush_tlb_group(smmu, as->id, iova);
-	smmu_flush(smmu);
 
 	return 0;
 }
@@ -570,8 +563,6 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 			       size_t size)
 {
 	struct tegra_smmu_as *as = domain->priv;
-	struct tegra_smmu *smmu = as->smmu;
-	unsigned long offset;
 	dma_addr_t pt_dma;
 	u32 *pte;
 
@@ -579,14 +570,20 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 	if (!pte)
 		return 0;
 
-	offset = offset_in_page(pte);
 	as_put_pte(as, iova);
 
-	smmu_flush_ptc(smmu, pt_dma, offset);
-	smmu_flush_tlb_group(smmu, as->id, iova);
-	smmu_flush(smmu);
-
 	return size;
+}
+
+static void tegra_smmu_flush(struct iommu_domain *domain, unsigned long iova,
+			     size_t size)
+{
+	struct tegra_smmu_as *as = domain->priv;
+	struct tegra_smmu *smmu = as->smmu;
+
+	smmu_flush_ptc(smmu, 0, 0);
+	smmu_flush_tlb_asid(smmu, as->id);
+	smmu_flush(smmu);
 }
 
 static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
@@ -662,6 +659,7 @@ static const struct iommu_ops tegra_smmu_ops = {
 	.map = tegra_smmu_map,
 	.unmap = tegra_smmu_unmap,
 	.map_sg = default_iommu_map_sg,
+	.flush = tegra_smmu_flush,
 	.iova_to_phys = tegra_smmu_iova_to_phys,
 
 	.pgsize_bitmap = SZ_4K,

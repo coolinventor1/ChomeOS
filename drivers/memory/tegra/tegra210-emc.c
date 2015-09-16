@@ -873,7 +873,7 @@ static int emc_read_mrr(int dev, int addr)
 	return val;
 }
 
-static int emc_get_dram_temp(void *dev, long *temp)
+static int emc_get_dram_temp(void *dev, int *temp)
 {
 	int mr4 = 0;
 	unsigned long flags;

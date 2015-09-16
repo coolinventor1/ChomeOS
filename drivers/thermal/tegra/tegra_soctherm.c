@@ -443,8 +443,8 @@ struct tegra_thermctl_zone {
 	struct tegra_soctherm *tegra;
 	const struct tegra_tsensor_group *sensor_group;
 	struct thermal_zone_device *tz;
-	long cur_low_trip;
-	long cur_high_trip;
+	int cur_low_trip;
+	int cur_high_trip;
 };
 
 /**
@@ -585,9 +585,9 @@ static long temp_convert(int cap, int a, int b)
  * H denotes an addition of 0.5 Celsius and N denotes negation
  * of the final value.
  */
-static long translate_temp(u16 val)
+static int translate_temp(u16 val)
 {
-	long t;
+	int t;
 
 	t = ((val & READBACK_VALUE_MASK) >> READBACK_VALUE_SHIFT) * 1000;
 	if (val & READBACK_ADD_HALF)
@@ -598,7 +598,7 @@ static long translate_temp(u16 val)
 	return t;
 }
 
-static int tegra_thermctl_get_temp(void *data, long *out_temp)
+static int tegra_thermctl_get_temp(void *data, int *out_temp)
 {
 	struct tegra_thermctl_zone *zone = data;
 	u32 val;
@@ -612,7 +612,7 @@ static int tegra_thermctl_get_temp(void *data, long *out_temp)
 	return 0;
 }
 
-static int tegra_thermctl_set_trips(void *data, long low, long high)
+static int tegra_thermctl_set_trips(void *data, int low, int high)
 {
 	struct tegra_thermctl_zone *zone = data;
 	u32 val;
@@ -2040,7 +2040,7 @@ static int regs_show(struct seq_file *s, void *data)
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP_VALID);
 		seq_printf(s, "Temp(%d/", state);
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP);
-		seq_printf(s, "%ld) ", translate_temp(state));
+		seq_printf(s, "%d) ", translate_temp(state));
 
 		r = soctherm_readl(ts,
 				TS_TSENSE_REG_OFFSET(TS_CPU0_STATUS0, i));
@@ -2080,14 +2080,14 @@ static int regs_show(struct seq_file *s, void *data)
 
 	r = soctherm_readl(ts, TS_TEMP1);
 	state = REG_GET(r, TS_TEMP1_CPU_TEMP);
-	seq_printf(s, "Temperatures: CPU(%ld) ", translate_temp(state));
+	seq_printf(s, "Temperatures: CPU(%d) ", translate_temp(state));
 	state = REG_GET(r, TS_TEMP1_GPU_TEMP);
-	seq_printf(s, " GPU(%ld) ", translate_temp(state));
+	seq_printf(s, " GPU(%d) ", translate_temp(state));
 	r = soctherm_readl(ts, TS_TEMP2);
 	state = REG_GET(r, TS_TEMP2_PLLX_TEMP);
-	seq_printf(s, " PLLX(%ld) ", translate_temp(state));
+	seq_printf(s, " PLLX(%d) ", translate_temp(state));
 	state = REG_GET(r, TS_TEMP2_MEM_TEMP);
-	seq_printf(s, " MEM(%ld)\n", translate_temp(state));
+	seq_printf(s, " MEM(%d)\n", translate_temp(state));
 
 	for (i = 0; tsensor_groups[i]; i++) {
 		seq_printf(s, "%s:\n", tsensor_groups[i]->name);
@@ -2344,7 +2344,7 @@ static int temp_log_show(struct seq_file *s, void *data)
 		}
 
 		state = REG_GET(r, TS_CPU0_STATUS1_TEMP);
-		seq_printf(s, "\t%ld", translate_temp(state));
+		seq_printf(s, "\t%d", translate_temp(state));
 	}
 	seq_puts(s, "\n");
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89246ba5_56a014dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-16T06:13:58Z",
+      "side": 1,
+      "message": "Is that true? What is the maximum SPI speed that was measured?",
+      "revId": "890f300360fcb2cf895cd7824162a932f99f313e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "241ba65c_46421406",
+        "filename": "drivers/spi/spi-gpio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-16T06:13:58Z",
+      "side": 1,
+      "message": "This comment then needs to be updated.",
+      "revId": "890f300360fcb2cf895cd7824162a932f99f313e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e93887ce_85dd32fe",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-16T23:07:51Z",
+      "side": 1,
+      "message": "I think that\u0027s the kernel style in general? But I don\u0027t strongly care.",
+      "parentUuid": "843d32a1_d8018246",
+      "revId": "a73f07e69ad1b512c6eb7bcbfb6a834c50b1e516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a46156bd_cf1618e0",
         "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
         "patchSetId": 1

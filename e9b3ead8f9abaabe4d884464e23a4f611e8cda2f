@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "648afea0_2b7a17b8",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-16T19:58:04Z",
+      "side": 1,
+      "message": "nit: It probably doesn\u0027t matter, but it\u0027s nice to use the reverse order for disabling as you did for enabling (e.g. disable vi-\u003eclk first and vi-\u003ecilab last).",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 33
+      },
+      "revId": "e9b3ead8f9abaabe4d884464e23a4f611e8cda2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0465c2c3_a67cabf6",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-16T19:58:04Z",
+      "side": 1,
+      "message": "Need to disable all the other clocks as well (just add another goto label below).",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 13
+      },
+      "revId": "e9b3ead8f9abaabe4d884464e23a4f611e8cda2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

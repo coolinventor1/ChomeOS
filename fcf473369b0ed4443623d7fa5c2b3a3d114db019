@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9420f4a_ece4e216",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-16T19:59:18Z",
+      "side": 1,
+      "message": "These lines can be removed now.",
+      "range": {
+        "startLine": 2965,
+        "startChar": 0,
+        "endLine": 2967,
+        "endChar": 48
+      },
+      "revId": "fcf473369b0ed4443623d7fa5c2b3a3d114db019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

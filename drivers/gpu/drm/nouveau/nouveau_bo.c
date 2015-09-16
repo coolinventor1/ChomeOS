@@ -1723,8 +1723,6 @@ nouveau_cancel_defer_vm_map(struct nvkm_vma *vma, struct nouveau_bo *nvbo)
 	struct nvkm_vm *vm = vma->vm;
 	struct nvkm_dirty_vma *dirty_vma;
 
-	mutex_lock(&vm->dirty_vma_lock);
-
 	list_for_each_entry(dirty_vma, &vm->dirty_vma_list, entry) {
 		if (dirty_vma->vma == vma) {
 			struct nouveau_bo *nvbo = dirty_vma->bo;
@@ -1737,8 +1735,14 @@ nouveau_cancel_defer_vm_map(struct nvkm_vma *vma, struct nouveau_bo *nvbo)
 			break;
 		}
 	}
+}
 
-	mutex_unlock(&vm->dirty_vma_lock);
+void nouveau_cancel_defer_vm_map_locked(struct nvkm_vma *vma,
+					struct nouveau_bo *nvbo)
+{
+	mutex_lock(&vma->vm->dirty_vma_lock);
+	nouveau_cancel_defer_vm_map(vma, nvbo);
+	mutex_unlock(&vma->vm->dirty_vma_lock);
 }
 
 static bool

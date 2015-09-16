@@ -238,6 +238,12 @@ static void gem_unmap_work(struct work_struct *__work)
 	struct reservation_object_list *fobj;
 	struct fence *fence = NULL;
 
+	mutex_lock(&vma->vm->dirty_vma_lock);
+	/* Check that we ain't leapfrogging any deferred mappings */
+	if (atomic_read(&nvbo->bo.kref.refcount) > 1)
+		nouveau_cancel_defer_vm_map(vma, nvbo);
+	mutex_unlock(&vma->vm->dirty_vma_lock);
+
 	if (mapped)
 		WARN_ON(nvkm_vm_wait(vma->vm));
 
@@ -523,7 +529,7 @@ nouveau_gem_ioctl_set_info(struct drm_device *dev, void *data,
 			struct nvkm_as *as;
 			unsigned old_page_shift = nvbo->page_shift;
 
-			nouveau_cancel_defer_vm_map(vma, nvbo);
+			nouveau_cancel_defer_vm_map_locked(vma, nvbo);
 			nouveau_bo_vma_del(nvbo, vma);
 
 			/*

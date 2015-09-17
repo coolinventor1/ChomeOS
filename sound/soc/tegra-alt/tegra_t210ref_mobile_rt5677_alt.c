@@ -86,7 +86,7 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	case 44100:
 	case 88200:
 	case 176000:
-		clk_out_rate = 11289600; /* Codec rate */
+		clk_out_rate = 11289600 * 2; /* Codec rate */
 		mclk = 11289600 * 2; /* PLL_A rate */
 		break;
 	case 8000:
@@ -97,7 +97,7 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	case 96000:
 	case 192000:
 	default:
-		clk_out_rate = 12288000;
+		clk_out_rate = 12288000 * 2;
 		mclk = 12288000 * 2;
 		break;
 	}
@@ -406,15 +406,27 @@ static struct snd_soc_dai_link tegra_rt5677_dai[] = {
 			SND_SOC_DAIFMT_CBS_CFS,
 		.params = &tegra_rt5677_stream_params,
 		.init = tegra_rt5677_headset_init,
-	}
+	},
+
+	/* Hotwording PCM */
+	{
+		.name = "Codec DSP",
+		.stream_name = "Wake on Voice",
+		.cpu_name = "spi32766.0",
+		.cpu_dai_name = "spi32766.0",
+		.codec_name = "rt5677.5-002d",
+		.codec_dai_name = "rt5677-dspbuffer",
+		.platform_name = "spi32766.0",
+		.ignore_suspend = 1,
+	},
 };
 
 static int tegra_t210ref_set_mclk(struct tegra_t210ref *machine, struct device *dev)
 {
 	int err;
 	int rate = 48000;
-	int clk_out_rate = rate * 256; /* Codec rate */
-	int mclk = clk_out_rate * 2; /* PLL_A rate */
+	int clk_out_rate = rate * 512; /* Codec rate */
+	int mclk = clk_out_rate; /* PLL_A rate */
 
 	pr_info("Setting pll_a = %d Hz clk_out = %d Hz\n",
 			mclk, clk_out_rate);

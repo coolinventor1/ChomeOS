@@ -1080,6 +1080,9 @@ void sdhci_send_command(struct sdhci_host *host, struct mmc_command *cmd)
 		flags |= SDHCI_CMD_DATA;
 
 	sdhci_writew(host, SDHCI_MAKE_CMD(cmd->opcode, flags), SDHCI_COMMAND);
+
+printk(KERN_ERR "sdhci cmd: %2d/0x%x arg 0x%x\n",
+		 cmd->opcode, flags, cmd->arg);
 }
 EXPORT_SYMBOL_GPL(sdhci_send_command);
 

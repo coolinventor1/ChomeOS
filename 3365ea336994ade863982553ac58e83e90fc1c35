@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89c54b26_2ed6872f",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-17T05:59:56Z",
+      "side": 1,
+      "message": "Is there a way to distinguish error case and sysedp not available case with return value of this function? It would be important to see that this actually failed in case of some regression.",
+      "range": {
+        "startLine": 704,
+        "startChar": 1,
+        "endLine": 704,
+        "endChar": 14
+      },
+      "revId": "3365ea336994ade863982553ac58e83e90fc1c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49cfd347_acf603c5",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-17T05:59:56Z",
+      "side": 1,
+      "message": "info is being freed after this function returns. No need to set this to NULL.",
+      "revId": "3365ea336994ade863982553ac58e83e90fc1c35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

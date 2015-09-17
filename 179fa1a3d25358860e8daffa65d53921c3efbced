@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9b4a3b2_48817fed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T13:02:16Z",
+      "side": 1,
+      "message": "I thought we are using the CPU big core thermal zone temp sensor as our system temperature.\n\nWhile these patches may be useful to allow the system to read PMIC \u0026 battery temperature through the EC I2C bridge, they should not be needed to fix video_PlaybackPerf, which should instead be fixed to read the system temperature in a consistent manner from:\n\n/sys/class/thermal/thermal_zone0/temp",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "179fa1a3d25358860e8daffa65d53921c3efbced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "f9f24f83d4a8ef95aa162786b45db072363fa884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49a1935d_a21cda72",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:31:14Z",
+      "side": 1,
+      "message": "hmm, yeah, i suppose it\u0027s possible that some weird sequencing could happen without a shared lock.\n\ni can\u0027t think of any display artifacts this could cause, but you may see the break when toggling power.",
+      "parentUuid": "29753fb9_f345d00e",
+      "revId": "f9f24f83d4a8ef95aa162786b45db072363fa884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9666312_b8f739fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T02:54:06Z",
+      "side": 1,
+      "message": "I hope you tested on oak-rev2 \u0026 oak-rev3",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "80438cf587b141a3152ef6441db4b55e23cb0267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299c5f29_5eb4d1bc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T02:54:06Z",
+      "side": 1,
+      "message": "This line will not be necessary, as it is in mt8173-oak.dtsi",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 17
+      },
+      "revId": "80438cf587b141a3152ef6441db4b55e23cb0267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "096ddbec_1d06575e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T02:54:06Z",
+      "side": 1,
+      "message": "This line will not be necessary, as it is in mt8173-oak.dtsi",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 17
+      },
+      "revId": "80438cf587b141a3152ef6441db4b55e23cb0267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9692fe6_9729e44d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T02:54:06Z",
+      "side": 1,
+      "message": "This should all be specified in mt8173-oak.dtsi.  As the most recent board, oak-rev3 *is* oak; its properties should all be described in oak.dtsi.\n\nOlder boards can then override mt8173-oak.dtsi default properties in their own board-specific .dts.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "80438cf587b141a3152ef6441db4b55e23cb0267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29753fb9_f392b017",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-17T02:54:06Z",
+      "side": 1,
+      "message": "Don\u0027t remove this blob, just add the oak-rev3 OPP table here.",
+      "revId": "80438cf587b141a3152ef6441db4b55e23cb0267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

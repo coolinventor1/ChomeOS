@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6992d715_5d829bcc",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-17T01:38:06Z",
+      "side": 1,
+      "message": "Tiny suggest: I wonder if we can put this \"mutex_init(\u0026hdmi-\u003ehpd_mutex)\" after \"mutex_init(\u0026hdmi-\u003eaudio_mutex)\", just looks more tidy.",
+      "range": {
+        "startLine": 2001,
+        "startChar": 1,
+        "endLine": 2001,
+        "endChar": 30
+      },
+      "revId": "4b27f837a85e6c3add747d9890f4d9d634c957f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

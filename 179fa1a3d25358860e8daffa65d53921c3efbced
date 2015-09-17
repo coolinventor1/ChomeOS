@@ -22,6 +22,30 @@
       "revId": "179fa1a3d25358860e8daffa65d53921c3efbced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9b4a3b2_8814570c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-09-17T15:12:10Z",
+      "side": 1,
+      "message": "I have fixed this at the autotest side by searching thermal_zones for system temperature as well. Please repo sync to get the latest tree and see if you still encounter issue with running video_PlaybackPerf.",
+      "parentUuid": "c9b4a3b2_48817fed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "179fa1a3d25358860e8daffa65d53921c3efbced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

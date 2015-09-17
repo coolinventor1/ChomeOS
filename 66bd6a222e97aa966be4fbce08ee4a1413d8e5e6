@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6992d715_1d95f37a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-17T05:27:11Z",
+      "side": 1,
+      "message": "same here, I don\u0027t know intuitively what true/false means for the polarity.",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "66bd6a222e97aa966be4fbce08ee4a1413d8e5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

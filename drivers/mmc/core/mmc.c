@@ -119,6 +119,11 @@ static void mmc_set_erase_size(struct mmc_card *card)
 	else
 		card->erase_size = card->csd.erase_size;
 
+printk(KERN_ERR "eg_def %d erase_size 0x%x hc_es 0x%x\n",
+		card->ext_csd.erase_group_def,
+		card->csd.erase_size,
+		card->ext_csd.hc_erase_size);
+
 	mmc_init_erase(card);
 }
 

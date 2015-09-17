@@ -237,6 +237,7 @@ static int rt5677_spi_remove(struct spi_device *spi)
 
 #ifdef CONFIG_OF
 static const struct of_device_id rt5677_spi_of_match[] = {
+	{ .compatible = "realtek,rt5676-spi", },
 	{ .compatible = "realtek,rt5677-spi", },
 	{ }
 };

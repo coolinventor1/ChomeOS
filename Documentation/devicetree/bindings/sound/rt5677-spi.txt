@@ -5,7 +5,7 @@ with the on-chip DSP.
 
 Required properties:
 
-- compatible : "realtek,rt5677-spi".
+- compatible : "realtek,rt5677-spi" or "realtek,rt5676-spi".
 
 - reg : Chip select line if applicable or <0>.
 

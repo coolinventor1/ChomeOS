@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49a1935d_3c91d115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-09-17T01:41:51Z",
+      "side": 1,
+      "message": "Issue:37263 would be better.\n\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d37263\u0026q\u003dhdmi\u0026colspec\u003dID%20Pri%20M%20ReleaseBlock%20Cr%20Status%20Owner%20Summary",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "8a3d9ec96217b4f2cd1e60a2eecd256e30b8d78f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

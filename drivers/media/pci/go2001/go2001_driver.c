@@ -1071,7 +1071,7 @@ static int go2001_handle_empty_buffer_reply(struct go2001_ctx *ctx,
 
 		go2001_handle_new_info(ctx, &dec_reply->info);
 		memset(&ev, 0, sizeof(struct v4l2_event));
-		ev.type = V4L2_EVENT_RESOLUTION_CHANGE;
+		ev.type = V4L2_EVENT_SOURCE_CHANGE;
 		v4l2_event_queue_fh(&ctx->v4l2_fh, &ev);
 		ctx->state = RES_CHANGE;
 		/* Fallthrough */
@@ -2011,7 +2011,7 @@ int go2001_subscribe_event(struct v4l2_fh *fh,
 	switch (sub->type) {
 	case V4L2_EVENT_EOS:
 		return v4l2_event_subscribe(fh, sub, 2, NULL);
-	case V4L2_EVENT_RESOLUTION_CHANGE:
+	case V4L2_EVENT_SOURCE_CHANGE:
 		return v4l2_event_subscribe(fh, sub, 2, NULL);
 	default:
 		return -EINVAL;

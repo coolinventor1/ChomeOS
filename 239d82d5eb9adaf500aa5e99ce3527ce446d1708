@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9a3c3b1_592d17c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-18T17:54:03Z",
+      "side": 1,
+      "message": "if it\u0027s FROMLIST, it\u0027s not a backport. BACKPORT means it\u0027s been accepted upstream and in that case, you could pull it from upstream (instead of FROMLIST).",
+      "revId": "239d82d5eb9adaf500aa5e99ce3527ce446d1708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "099a3b78_1b6387a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-18T17:54:03Z",
+      "side": 1,
+      "message": "lines 9-16 should be below the original patch comments. Preserve the Change-Id by moving right above your S-o-b (which should now be the last line of the commit message.)",
+      "revId": "239d82d5eb9adaf500aa5e99ce3527ce446d1708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

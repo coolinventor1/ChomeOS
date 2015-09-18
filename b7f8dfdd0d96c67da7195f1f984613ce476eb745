@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b7a7e1_6dbe7d9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-09-18T19:45:59Z",
+      "side": 1,
+      "message": "chrome-os-partner:43037 is the audio bug",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "b7f8dfdd0d96c67da7195f1f984613ce476eb745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9b7a7e1_0dafc160",
+        "filename": "sound/soc/intel/sst-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-09-18T19:45:59Z",
+      "side": 1,
+      "message": "I think a null entry {} is needed here to end the for-loop in sst_acpi_find_machine in case nothing is matched.",
+      "revId": "b7f8dfdd0d96c67da7195f1f984613ce476eb745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

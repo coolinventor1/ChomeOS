@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c91663dc_1879058e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-18T17:16:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure this really adds to the patch. It\u0027s just explaining exactly what the code change does...\n\nWhat you *are* missing is a description of what the real problem is. This doesn\u0027t mention how the original timeout was designed for a 2MB flash, and that isn\u0027t sufficient for a 16MB Winbond part (insert part name here). If you take my suggestion, you might explain why scaling the timeout with the flash size makes sense too.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "7d0d98a48a71d1e5b964fc2a885cfbbf4b2d24ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9ae6393_618cccfc",
+        "filename": "drivers/mtd/spi-nor/spi-nor.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-18T17:16:16Z",
+      "side": 1,
+      "message": "We already support flash that are much larger (up to 1Gbit). I presume nobody else really tests this case, but larger cases are still most likely still broken. For instance, the datasheet I checked listed a 128Mbit and 256Mbit flash, which need ~256 and 512 seconds respectively.\n\nI think it makes sense to (try to) fix this once and for all, by scaling this timeout according to the size of the flash. Maybe rather than increasing the fixed timeout, we should do something like:\n\n  timeout \u003d max(40 seconds * mtd-\u003esize / 2MB, 40 seconds)\n\nThat would:\n(a) scale linearly with the size of the flash\n(b) never be *smaller* than the current (semi-)tested driver timeout\n(c) yield a timeout of 320 seconds for this case",
+      "range": {
+        "startLine": 339,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 41
+      },
+      "revId": "7d0d98a48a71d1e5b964fc2a885cfbbf4b2d24ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

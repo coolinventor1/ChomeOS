@@ -24,7 +24,8 @@
 #include <linux/mtd/spi-nor.h>
 
 /* Define max times to check status register before we give up. */
-#define	MAX_READY_WAIT_JIFFIES	(40 * HZ) /* M25P16 specs 40s max chip erase */
+#define	DEFAULT_READY_WAIT_JIFFIES	(40 * HZ)
+#define	CHIP_ERASE_READY_WAIT_JIFFIES	(200 * HZ)
 
 #define SPI_NOR_MAX_ID_LEN	6
 
@@ -233,12 +234,13 @@ static int spi_nor_ready(struct spi_nor *nor)
  * Service routine to read status register until ready, or timeout occurs.
  * Returns non-zero if error.
  */
-static int spi_nor_wait_till_ready(struct spi_nor *nor)
+static int spi_nor_wait_till_ready(struct spi_nor *nor,
+				   unsigned long timeout_jiffies)
 {
 	unsigned long deadline;
 	int timeout = 0, ret;
 
-	deadline = jiffies + MAX_READY_WAIT_JIFFIES;
+	deadline = jiffies + timeout_jiffies;
 
 	while (!timeout) {
 		if (time_after_eq(jiffies, deadline))
@@ -328,7 +330,8 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
 			goto erase_err;
 		}
 
-		ret = spi_nor_wait_till_ready(nor);
+		ret = spi_nor_wait_till_ready(nor,
+					      CHIP_ERASE_READY_WAIT_JIFFIES);
 		if (ret)
 			goto erase_err;
 
@@ -350,7 +353,8 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
 			addr += mtd->erasesize;
 			len -= mtd->erasesize;
 
-			ret = spi_nor_wait_till_ready(nor);
+			ret = spi_nor_wait_till_ready(nor,
+						   DEFAULT_READY_WAIT_JIFFIES);
 			if (ret)
 				goto erase_err;
 		}
@@ -769,7 +773,7 @@ static int sst_write(struct mtd_info *mtd, loff_t to, size_t len,
 
 		/* write one byte. */
 		nor->write(nor, to, 1, retlen, buf);
-		ret = spi_nor_wait_till_ready(nor);
+		ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 		if (ret)
 			goto time_out;
 	}
@@ -781,7 +785,7 @@ static int sst_write(struct mtd_info *mtd, loff_t to, size_t len,
 
 		/* write two bytes. */
 		nor->write(nor, to, 2, retlen, buf + actual);
-		ret = spi_nor_wait_till_ready(nor);
+		ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 		if (ret)
 			goto time_out;
 		to += 2;
@@ -790,7 +794,7 @@ static int sst_write(struct mtd_info *mtd, loff_t to, size_t len,
 	nor->sst_write_second = false;
 
 	write_disable(nor);
-	ret = spi_nor_wait_till_ready(nor);
+	ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 	if (ret)
 		goto time_out;
 
@@ -801,7 +805,7 @@ static int sst_write(struct mtd_info *mtd, loff_t to, size_t len,
 		nor->program_opcode = SPINOR_OP_BP;
 		nor->write(nor, to, 1, retlen, buf + actual);
 
-		ret = spi_nor_wait_till_ready(nor);
+		ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 		if (ret)
 			goto time_out;
 		write_disable(nor);
@@ -847,7 +851,8 @@ static int spi_nor_write(struct mtd_info *mtd, loff_t to, size_t len,
 			if (page_size > nor->page_size)
 				page_size = nor->page_size;
 
-			ret = spi_nor_wait_till_ready(nor);
+			ret = spi_nor_wait_till_ready(nor,
+						   DEFAULT_READY_WAIT_JIFFIES);
 			if (ret)
 				goto write_err;
 
@@ -857,7 +862,7 @@ static int spi_nor_write(struct mtd_info *mtd, loff_t to, size_t len,
 		}
 	}
 
-	ret = spi_nor_wait_till_ready(nor);
+	ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 write_err:
 	spi_nor_unlock_and_unprep(nor, SPI_NOR_OPS_WRITE);
 	return ret;
@@ -873,7 +878,7 @@ static int macronix_quad_enable(struct spi_nor *nor)
 	nor->cmd_buf[0] = val | SR_QUAD_EN_MX;
 	nor->write_reg(nor, SPINOR_OP_WRSR, nor->cmd_buf, 1, 0);
 
-	if (spi_nor_wait_till_ready(nor))
+	if (spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES))
 		return 1;
 
 	ret = read_sr(nor);
@@ -944,7 +949,7 @@ static int micron_quad_enable(struct spi_nor *nor)
 		return ret;
 	}
 
-	ret = spi_nor_wait_till_ready(nor);
+	ret = spi_nor_wait_till_ready(nor, DEFAULT_READY_WAIT_JIFFIES);
 	if (ret)
 		return ret;
 

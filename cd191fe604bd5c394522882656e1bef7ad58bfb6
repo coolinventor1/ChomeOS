@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b7a7e1_f3cfd0b2",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-19T13:41:03Z",
+      "side": 1,
+      "message": "the includes are supposed to be sorted alphabetically",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "cd191fe604bd5c394522882656e1bef7ad58bfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

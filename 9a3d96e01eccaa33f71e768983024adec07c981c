@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c91663dc_01b6705c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10388,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-19T04:43:09Z",
+      "side": 1,
+      "message": "So why not return early like in v1?\n\nIt seems like the rest of the function is a noop at this point. The side effect of calling intel_modeset_update_staged_output_state() is that the new state matches the current one, which means that intel_modeset_affected_pipes() will tell us that this modeset is a noop.",
+      "revId": "9a3d96e01eccaa33f71e768983024adec07c981c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

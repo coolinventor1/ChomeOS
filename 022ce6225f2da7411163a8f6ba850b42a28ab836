@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9bdafe7_5a41d128",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-21T18:20:47Z",
+      "side": 0,
+      "message": "Instead of deleting this, please set it to 0 explicitly",
+      "range": {
+        "startLine": 859,
+        "startChar": 1,
+        "endLine": 862,
+        "endChar": 49
+      },
+      "revId": "022ce6225f2da7411163a8f6ba850b42a28ab836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

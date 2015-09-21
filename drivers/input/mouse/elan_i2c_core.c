@@ -40,8 +40,12 @@
 #include "elan_i2c.h"
 
 #define DRIVER_NAME		"elan_i2c"
+<<<<<<< HEAD   (d75f03 CHROMIUM: arm64: dts: mt8173-hana: add g2 hid-over-i2c touch)
 #define ELAN_DRIVER_VERSION	"1.6.0"
 #define ELAN_VENDOR_ID		0x04f3
+=======
+#define ELAN_DRIVER_VERSION	"1.6.1"
+>>>>>>> CHANGE (05ebdf UPSTREAM: Input: elan_i2c - expand maximum product_id form 0)
 #define ETP_MAX_PRESSURE	255
 #define ETP_FWIDTH_REDUCE	90
 #define ETP_FINGER_WIDTH	15
@@ -77,7 +81,7 @@ struct elan_tp_data {
 	unsigned int		x_res;
 	unsigned int		y_res;
 
-	u8			product_id;
+	u16			product_id;
 	u8			fw_version;
 	u8			sm_version;
 	u8			iap_version;

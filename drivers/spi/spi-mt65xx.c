@@ -65,8 +65,6 @@
 #define SPI_CMD_FINISH_IE            BIT(16)
 #define SPI_CMD_PAUSE_IE             BIT(17)
 
-#define MT8173_SPI_MAX_PAD_SEL 3
-
 #define MTK_SPI_PAUSE_INT_STATUS 0x2
 
 #define MTK_SPI_IDLE 0
@@ -84,13 +82,16 @@ struct mtk_spi_compatible {
 struct mtk_spi {
 	void __iomem *base;
 	u32 state;
-	u32 pad_sel;
+	int last_cs;
+	u32 *pad_sel;
 	struct clk *parent_clk, *sel_clk, *spi_clk;
 	struct spi_transfer *cur_transfer;
 	u32 xfer_len;
 	struct scatterlist *tx_sgl, *rx_sgl;
 	u32 tx_sgl_len, rx_sgl_len;
 	const struct mtk_spi_compatible *dev_comp;
+	struct pinctrl *pinctrl;
+	struct pinctrl_state **pins_spi, **pins_gpio;
 };
 
 static const struct mtk_spi_compatible mt6589_compat;
@@ -131,10 +132,34 @@ static void mtk_spi_reset(struct mtk_spi *mdata)
 	writel(reg_val, mdata->base + SPI_CMD_REG);
 }
 
-static void mtk_spi_config(struct mtk_spi *mdata,
-			   struct mtk_chip_config *chip_config)
+static int mtk_spi_prepare_message(struct spi_master *master,
+				   struct spi_message *msg)
 {
+	u16 cpha, cpol;
 	u32 reg_val;
+	struct mtk_chip_config *chip_config;
+	struct spi_device *spi = msg->spi;
+	struct mtk_spi *mdata = spi_master_get_devdata(master);
+
+	chip_config = spi->controller_data;
+	if (!chip_config) {
+		chip_config = (void *)&mtk_default_chip_info;
+		spi->controller_data = chip_config;
+	}
+
+	cpha = spi->mode & SPI_CPHA ? 1 : 0;
+	cpol = spi->mode & SPI_CPOL ? 1 : 0;
+
+	reg_val = readl(mdata->base + SPI_CMD_REG);
+	if (cpha)
+		reg_val |= SPI_CMD_CPHA;
+	else
+		reg_val &= ~SPI_CMD_CPHA;
+	if (cpol)
+		reg_val |= SPI_CMD_CPOL;
+	else
+		reg_val &= ~SPI_CMD_CPOL;
+	writel(reg_val, mdata->base + SPI_CMD_REG);
 
 	reg_val = readl(mdata->base + SPI_CMD_REG);
 
@@ -169,39 +194,17 @@ static void mtk_spi_config(struct mtk_spi *mdata,
 	writel(reg_val, mdata->base + SPI_CMD_REG);
 
 	/* pad select */
-	if (mdata->dev_comp->need_pad_sel)
-		writel(mdata->pad_sel, mdata->base + SPI_PAD_SEL_REG);
-}
-
-static int mtk_spi_prepare_message(struct spi_master *master,
-				   struct spi_message *msg)
-{
-	u32 reg_val;
-	u8 cpha, cpol;
-	struct mtk_chip_config *chip_config;
-	struct spi_device *spi = msg->spi;
-	struct mtk_spi *mdata = spi_master_get_devdata(master);
-
-	cpha = spi->mode & SPI_CPHA ? 1 : 0;
-	cpol = spi->mode & SPI_CPOL ? 1 : 0;
-
-	reg_val = readl(mdata->base + SPI_CMD_REG);
-	if (cpha)
-		reg_val |= SPI_CMD_CPHA;
-	else
-		reg_val &= ~SPI_CMD_CPHA;
-	if (cpol)
-		reg_val |= SPI_CMD_CPOL;
-	else
-		reg_val &= ~SPI_CMD_CPOL;
-	writel(reg_val, mdata->base + SPI_CMD_REG);
-
-	chip_config = spi->controller_data;
-	if (!chip_config) {
-		chip_config = (void *)&mtk_default_chip_info;
-		spi->controller_data = chip_config;
+	if (mdata->dev_comp->need_pad_sel &&
+	    (mdata->last_cs != spi->chip_select)) {
+		if (mdata->last_cs >= 0)
+			pinctrl_select_state(mdata->pinctrl,
+					     mdata->pins_gpio[mdata->last_cs]);
+		mdata->last_cs = spi->chip_select;
+		writel(mdata->pad_sel[spi->chip_select],
+		       mdata->base + SPI_PAD_SEL_REG);
+		pinctrl_select_state(mdata->pinctrl,
+				     mdata->pins_spi[spi->chip_select]);
 	}
-	mtk_spi_config(mdata, chip_config);
 
 	return 0;
 }
@@ -484,22 +487,14 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	struct mtk_spi *mdata;
 	const struct of_device_id *of_id;
 	struct resource *res;
-	int irq, ret;
+	int i, irq, ret;
+	char pins_name[16];
 
 	master = spi_alloc_master(&pdev->dev, sizeof(*mdata));
 	if (!master) {
 		dev_err(&pdev->dev, "failed to alloc spi master\n");
 		return -ENOMEM;
 	}
-
-	master->auto_runtime_pm = true;
-	master->dev.of_node = pdev->dev.of_node;
-	master->mode_bits = SPI_CPOL | SPI_CPHA;
-
-	master->set_cs = mtk_spi_set_cs;
-	master->prepare_message = mtk_spi_prepare_message;
-	master->transfer_one = mtk_spi_transfer_one;
-	master->can_dma = mtk_spi_can_dma;
 
 	of_id = of_match_node(mtk_spi_of_match, pdev->dev.of_node);
 	if (!of_id) {
@@ -513,21 +508,91 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	if (mdata->dev_comp->must_tx)
 		master->flags = SPI_MASTER_MUST_TX;
 
+	master->auto_runtime_pm = true;
+	master->dev.of_node = pdev->dev.of_node;
+	master->mode_bits = SPI_CPOL | SPI_CPHA;
+	master->set_cs = mtk_spi_set_cs;
+	master->prepare_message = mtk_spi_prepare_message;
+	master->transfer_one = mtk_spi_transfer_one;
+	master->can_dma = mtk_spi_can_dma;
+
 	if (mdata->dev_comp->need_pad_sel) {
-		ret = of_property_read_u32(pdev->dev.of_node,
-					   "mediatek,pad-select",
-					   &mdata->pad_sel);
-		if (ret) {
-			dev_err(&pdev->dev, "failed to read pad select: %d\n",
-				ret);
+		mdata->last_cs = -1;
+		master->num_chipselect = of_property_count_u32_elems(
+			pdev->dev.of_node,
+			"mediatek,pad-select");
+		if (master->num_chipselect < 0) {
+			dev_err(&pdev->dev,
+				"No 'mediatek,pad-select' property\n");
+			ret = -EINVAL;
+			goto err_put_master;
+		}
+		mdata->pad_sel = devm_kzalloc(&pdev->dev,
+					      sizeof(u32)
+					      * master->num_chipselect,
+					      GFP_KERNEL);
+		if (!mdata->pad_sel) {
+			dev_err(&pdev->dev,
+				"failed to allocate pad_sel memory\n");
+			ret = -EINVAL;
+			goto err_put_master;
+		}
+		for (i = 0; i < master->num_chipselect; i++)
+			of_property_read_u32_index(pdev->dev.of_node,
+						   "mediatek,pad-select",
+						   i, &mdata->pad_sel[i]);
+
+		mdata->pinctrl = devm_pinctrl_get(&pdev->dev);
+		if (IS_ERR(mdata->pinctrl)) {
+			dev_err(&pdev->dev, "cannot find pinctrl!\n");
+			ret = PTR_ERR(mdata->pinctrl);
 			goto err_put_master;
 		}
 
-		if (mdata->pad_sel > MT8173_SPI_MAX_PAD_SEL) {
-			dev_err(&pdev->dev, "wrong pad-select: %u\n",
-				mdata->pad_sel);
-			ret = -EINVAL;
+		mdata->pins_spi = devm_kzalloc(&pdev->dev,
+					       sizeof(*mdata->pins_spi)
+					       * master->num_chipselect,
+					       GFP_KERNEL);
+		if (!mdata->pins_spi) {
+			dev_err(&pdev->dev,
+				"failed to allocate pins_spi memory\n");
+			ret = -ENOMEM;
 			goto err_put_master;
+		}
+		for (i = 0; i < master->num_chipselect; i++) {
+			sprintf(pins_name, "pins_cs%d_spi", i);
+			mdata->pins_spi[i] = pinctrl_lookup_state(
+						mdata->pinctrl, pins_name);
+			if (IS_ERR(mdata->pins_spi[i])) {
+				dev_err(&pdev->dev, "Cannot find pinctrl %s\n",
+					pins_name);
+				ret = PTR_ERR(mdata->pins_spi[i]);
+				goto err_put_master;
+			}
+		}
+
+		mdata->pins_gpio = devm_kzalloc(&pdev->dev,
+						sizeof(*mdata->pins_gpio)
+						* master->num_chipselect,
+						GFP_KERNEL);
+		if (!mdata->pins_gpio) {
+			dev_err(&pdev->dev,
+				"failed to allocate pins_gpio memory\n");
+			ret = -ENOMEM;
+			goto err_put_master;
+		}
+		for (i = 0; i < master->num_chipselect; i++) {
+			sprintf(pins_name, "pins_cs%d_gpio", i);
+			mdata->pins_gpio[i] = pinctrl_lookup_state(
+						mdata->pinctrl, pins_name);
+			if (IS_ERR(mdata->pins_gpio[i])) {
+				dev_err(&pdev->dev,
+					"Cannot find pinctrl %s\n", pins_name);
+				ret = PTR_ERR(mdata->pins_spi[i]);
+				goto err_put_master;
+			}
+			pinctrl_select_state(mdata->pinctrl,
+					     mdata->pins_gpio[i]);
 		}
 	}
 

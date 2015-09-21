@@ -1960,6 +1960,12 @@ static int tegra_dc_program_bandwidth(struct drm_crtc *crtc,
 
 	freq = tegra_emc_bw_to_freq_req(dc_state->emc_bandwidth) * 1000;
 
+	/*
+	 * HACK: Double the bandwidth request since 1x is apparently
+	 * not enough.
+	 */
+	freq *= 2;
+
 	err = clk_set_rate(dc->emc_clk, freq);
 	if (err) {
 		dev_err(dc->dev, "Set DC emc clock to %lu failed: %d\n",

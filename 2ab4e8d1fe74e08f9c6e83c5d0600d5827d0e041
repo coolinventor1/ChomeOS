@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6942d7df_206fe4f1",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-21T12:16:46Z",
+      "side": 1,
+      "message": "That really does not look right.\n\nIf pad-select is really a different feature compared to chip-select, then you should move that to the SPI core, instead of having to modify every single device that uses your SPI controller.",
+      "revId": "2ab4e8d1fe74e08f9c6e83c5d0600d5827d0e041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

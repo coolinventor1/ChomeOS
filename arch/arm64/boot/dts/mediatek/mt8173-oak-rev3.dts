@@ -198,6 +198,8 @@
 
 /delete-node/&rt5514_irq;
 
+/delete-node/&rt5514_spi;
+
 &scpsys {
 	mfg_async-supply = <&mt6397_vgpu_reg>;
 };

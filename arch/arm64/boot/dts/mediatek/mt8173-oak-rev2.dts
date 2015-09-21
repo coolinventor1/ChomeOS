@@ -169,6 +169,8 @@
 
 /delete-node/&rt5514_irq;
 
+/delete-node/&rt5514_spi;
+
 &sdio_fixed_3v3 {
 	gpio = <&pio 100 GPIO_ACTIVE_HIGH>;
 	enable-active-high;

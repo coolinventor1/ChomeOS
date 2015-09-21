@@ -678,7 +678,7 @@
 		};
 	};
 
-	spi_pins_a: spi1 {
+	spi_pins_a: spi0 {
 		pins1 {
 			pinmux = <MT8173_PIN_0_EINT0__FUNC_GPIO0>;
 			bias-pull-up;
@@ -691,6 +691,16 @@
 				 <MT8173_PIN_105_MSDC2_CMD__FUNC_GPIO105>;
 			bias-disable;
 		};
+	};
+
+	spi_pins_b: spi1 {
+		pins_spi {
+			pinmux = <MT8173_PIN_69_SPI_CK__FUNC_SPI_CK_0_>,
+				 <MT8173_PIN_70_SPI_MI__FUNC_SPI_MI_0_>,
+				 <MT8173_PIN_71_SPI_MO__FUNC_SPI_MO_0_>,
+				 <MT8173_PIN_72_SPI_CS__FUNC_GPIO72>;
+			bias-disable;
+		}
 	};
 
 	trackpad_irq: trackpad_irq {
@@ -938,9 +948,9 @@
 
 &spi {
 	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_a>;
-	cs-gpios = <&pio 105 GPIO_ACTIVE_LOW>;
-	mediatek,pad-select = <1>;
+	pinctrl-0 = <&spi_pins_a>, <&spi_pins_b>;
+	cs-gpios = <&pio 105 GPIO_ACTIVE_LOW>, <&pio 72 GPIO_ACTIVE_LOW>;
+	mediatek,pad-select = <1>, <0>;
 	status = "okay";
 	/* clients */
 	cros_ec: ec@0 {
@@ -969,6 +979,12 @@
 				reg = <0x4c>;
 			};
 		};
+	};
+
+	rt5514_spi: audio-codec@1 {
+		compatible = "realtek,rt5514-spi";
+		reg = <0x1>;
+		spi-max-frequency = <6000000>;
 	};
 };
 

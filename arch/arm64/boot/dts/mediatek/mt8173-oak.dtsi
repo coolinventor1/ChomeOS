@@ -417,7 +417,7 @@
 		};
 	};
 
-	spi_pins_a: spi1 {
+	spi_pins_a: spi0 {
 		pins1 {
 			pinmux = <MT8173_PIN_0_EINT0__FUNC_GPIO0>;
 			bias-pull-up;
@@ -427,7 +427,17 @@
 			pinmux = <MT8173_PIN_102_MSDC2_DAT2__FUNC_SPI_CK_1_>,
 				 <MT8173_PIN_103_MSDC2_DAT3__FUNC_SPI_MI_1_>,
 				 <MT8173_PIN_104_MSDC2_CLK__FUNC_SPI_MO_1_>,
-				 <MT8173_PIN_105_MSDC2_CMD__FUNC_SPI_CS_1_>;
+				 <MT8173_PIN_105_MSDC2_CMD__FUNC_GPIO105>;
+			bias-disable;
+		};
+	};
+
+	spi_pins_b: spi1 {
+		pins_spi {
+			pinmux = <MT8173_PIN_69_SPI_CK__FUNC_SPI_CK_0_>,
+				 <MT8173_PIN_70_SPI_MI__FUNC_SPI_MI_0_>,
+				 <MT8173_PIN_71_SPI_MO__FUNC_SPI_MO_0_>,
+				 <MT8173_PIN_72_SPI_CS__FUNC_GPIO72>;
 			bias-disable;
 		};
 	};
@@ -657,14 +667,16 @@
 };
 
 &spi {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_a>;
-	mediatek,pad-select = <1>;
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi_pins_a>, <&spi_pins_b>;
+	cs-gpios = <&pio 105 GPIO_ACTIVE_LOW>, <&pio 72 GPIO_ACTIVE_LOW>;
+	mediatek,pad-select = <1>, <0>;
+
 	/* clients */
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
-		reg = <0x0>;
+		reg = <0>;
 		spi-max-frequency = <12000000>;
 		interrupt-parent = <&pio>;
 		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
@@ -688,6 +700,12 @@
 				reg = <0x4c>;
 			};
 		};
+	};
+
+	rt5676_spi: audio-codec@1 {
+		compatible = "realtek,rt5676-spi";
+		reg = <1>;
+		spi-max-frequency = <6000000>;
 	};
 };
 

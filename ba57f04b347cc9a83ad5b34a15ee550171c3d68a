@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09e6bb28_d2b5c450",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-21T10:49:21Z",
+      "side": 1,
+      "message": "TEST\u003d all of the configs affected",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "ba57f04b347cc9a83ad5b34a15ee550171c3d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9192f10_d70cbcb7",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-21T10:49:21Z",
+      "side": 1,
+      "message": "Hmm. doesn\u0027t look normalized (shouldn\u0027t it be alphabetized?)",
+      "range": {
+        "startLine": 1831,
+        "startChar": 0,
+        "endLine": 1831,
+        "endChar": 25
+      },
+      "revId": "ba57f04b347cc9a83ad5b34a15ee550171c3d68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

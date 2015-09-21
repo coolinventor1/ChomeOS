@@ -515,7 +515,7 @@ static int tegra_powergate_power_on(int id)
  * tegra_powergate_power_off() - power off partition
  * @id: partition ID
  */
-static int tegra_powergate_power_off(int id)
+static __maybe_unused int tegra_powergate_power_off(int id)
 {
 	int ret = 0;
 

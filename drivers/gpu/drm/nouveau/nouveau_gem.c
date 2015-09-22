@@ -316,6 +316,16 @@ nouveau_gem_object_close(struct drm_gem_object *gem, struct drm_file *file_priv)
 		if (--vma->refcount == 0) {
 			ret = pm_runtime_get_sync(dev);
 			if (!WARN_ON(ret < 0 && ret != -EACCES)) {
+				/*
+				 * If the vma mapping is still deferred,
+				 * and we close the gem object without
+				 * submitting the pushbuffer that uses this
+				 * buffer object (which is what normally
+				 * flushes the mapping deferrals), we need to
+				 * pull the vma off of the deferred mapping
+				 * list, because we are going to free the vma.
+				 */
+                                nouveau_cancel_defer_vm_map(vma, nvbo);
 				nouveau_gem_object_unmap(nvbo, vma);
 				pm_runtime_mark_last_busy(dev);
 				pm_runtime_put_autosuspend(dev);

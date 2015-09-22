@@ -195,6 +195,7 @@ enum {
 	IRQD_IRQ_MASKED			= (1 << 17),
 	IRQD_IRQ_INPROGRESS		= (1 << 18),
 	IRQD_WAKEUP_ARMED		= (1 << 19),
+	IRQD_CHAINED			= (1 << 21),
 };
 
 static inline bool irqd_is_setaffinity_pending(struct irq_data *d)
@@ -285,6 +286,21 @@ static inline void irqd_set_chained_irq_inprogress(struct irq_data *d)
 static inline void irqd_clr_chained_irq_inprogress(struct irq_data *d)
 {
 	d->state_use_accessors &= ~IRQD_IRQ_INPROGRESS;
+}
+
+static inline bool irqd_is_chained(struct irq_data *d)
+{
+	return d->state_use_accessors & IRQD_CHAINED;
+}
+
+static inline void irqd_clr_chained(struct irq_data *d)
+{
+	d->state_use_accessors &= ~IRQD_CHAINED;
+}
+
+static inline void irqd_set_chained(struct irq_data *d)
+{
+	d->state_use_accessors |= IRQD_CHAINED;
 }
 
 static inline irq_hw_number_t irqd_to_hwirq(struct irq_data *d)

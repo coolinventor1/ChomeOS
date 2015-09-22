@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6942d7df_8074b858",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-22T05:50:58Z",
+      "side": 1,
+      "message": "We can use \"dc-\u003edpms\" to check whether dc has been powered.",
+      "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

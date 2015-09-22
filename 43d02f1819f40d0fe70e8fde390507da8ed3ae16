@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9404fd4_a259c027",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-22T09:03:43Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:44187\n\nYou could reuse some of the description in #6:\n\nANX7814 only supports 1-lane DP. This means:\n - In DP 1.1 mode (most older monitors): 720p maximum (2.7 Ghz bandwidth).\n - In DP 1.2 (new monitors): 1080p (5.4 Ghz bandwidth).\n\nHowever, the MT8173 HDMI driver is not aware of which DP version is being used, and still tries to output 1080p even in DP 1.1, leading to a blank screen and \"Over bandwidth\" errors.",
+      "revId": "43d02f1819f40d0fe70e8fde390507da8ed3ae16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

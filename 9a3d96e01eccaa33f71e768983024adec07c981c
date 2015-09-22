@@ -16,6 +16,24 @@
       "revId": "9a3d96e01eccaa33f71e768983024adec07c981c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e984075f_da97f93b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10388,
+      "author": {
+        "id": 1112701
+      },
+      "writtenOn": "2015-09-22T18:33:26Z",
+      "side": 1,
+      "message": "Good point... we don\u0027t even need to call intel_modeset_update_staged_output_state() in that case.  Guess I was still hung up on calling it after doing it in v1 context.  Thanks.",
+      "parentUuid": "c91663dc_01b6705c",
+      "revId": "9a3d96e01eccaa33f71e768983024adec07c981c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1480,6 +1480,13 @@ static void dev_cache_fw_image(struct device *dev, void *data)
 	struct fw_cache_entry *fce;
 	struct fw_cache_entry *fce_next;
 	struct firmware_cache *fwc = &fw_cache;
+	char stack_name[32] = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+	const char *name;
+
+	/* Copy the name onto the stack to help with crash analysis */
+	name = dev_name(dev);
+	if (name)
+		strlcpy(stack_name, name, sizeof(stack_name));
 
 	devres_for_each_res(dev, fw_name_devm_release,
 			    devm_name_match, &fw_cache,

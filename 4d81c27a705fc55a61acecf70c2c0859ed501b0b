@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c98bc36e_4a4017fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-22T18:08:01Z",
+      "side": 1,
+      "message": "Missing a colon (\":\")",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "4d81c27a705fc55a61acecf70c2c0859ed501b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e984075f_fa9c3d60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-09-22T18:08:01Z",
+      "side": 1,
+      "message": "You need to tag a BUG. Why not chromium-os:45111?\n\nAlso, doesn\u0027t it make sense to put the upstream info all first, followed by any Chromium details, in their usual order? So it\u0027d look like:\n\nSigned-off-by: ...upstream sign-offs...\n\n(am from ...)\n\nBUG\u003d...\nTEST\u003d...\n\nChange-Id: ...\nSigned-off-by: ...downstream sign-offs...\n\nSame comment for all the rest of the patches.\n\nFor most of these cleanup FROMLIST patches, I can just merge them upstream soon, if that helps. Or leaving them as \u0027FROMLIST\u0027 references is fine with me as well, as long as we\u0027re reasonably certain they are stable.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "4d81c27a705fc55a61acecf70c2c0859ed501b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

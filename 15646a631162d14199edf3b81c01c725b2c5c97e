@@ -39,6 +39,30 @@
       "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9a3c3b1_5a38a206",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-22T20:06:24Z",
+      "side": 1,
+      "message": "Neither NVIDIA nor I have noticed any issues during testing.  Where would you suggest this be placed instead?",
+      "parentUuid": "89d46b2f_7feb63e7",
+      "range": {
+        "startLine": 1533,
+        "startChar": 1,
+        "endLine": 1536,
+        "endChar": 2
+      },
+      "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

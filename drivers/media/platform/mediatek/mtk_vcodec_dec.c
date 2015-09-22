@@ -1072,8 +1072,6 @@ static int vb2ops_vdec_queue_setup(struct vb2_queue *vq,
 		*nplanes = 2;
 		if (*nbuffers < ctx->dpb_count)
 			*nbuffers = ctx->dpb_count;
-		if (*nbuffers > ctx->dpb_count + MTK_VCODEC_MAX_EXTRA_DPB)
-			*nbuffers = ctx->dpb_count + MTK_VCODEC_MAX_EXTRA_DPB;
 		if (*nbuffers > MTK_VIDEO_MAX_FRAME)
 			*nbuffers = MTK_VIDEO_MAX_FRAME;
 

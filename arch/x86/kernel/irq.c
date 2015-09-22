@@ -371,6 +371,7 @@ void fixup_irqs(void)
 		int break_affinity = 0;
 		int set_affinity = 1;
 		const struct cpumask *affinity;
+		bool action_or_chained;
 
 		if (!desc)
 			continue;
@@ -381,8 +382,10 @@ void fixup_irqs(void)
 		raw_spin_lock(&desc->lock);
 
 		data = irq_desc_get_irq_data(desc);
+		action_or_chained = irq_has_action(irq) || irqd_is_chained(data);
+
 		affinity = data->affinity;
-		if (!irq_has_action(irq) || irqd_is_per_cpu(data) ||
+		if (!action_or_chained || irqd_is_per_cpu(data) ||
 		    cpumask_subset(affinity, cpu_online_mask)) {
 			raw_spin_unlock(&desc->lock);
 			continue;
@@ -428,6 +431,8 @@ void fixup_irqs(void)
 			pr_notice("Broke affinity for irq %i\n", irq);
 		else if (!set_affinity)
 			pr_notice("Cannot set affinity for irq %i\n", irq);
+		else
+			pr_notice("Affinity set for irq %i\n", irq);
 	}
 
 	/*

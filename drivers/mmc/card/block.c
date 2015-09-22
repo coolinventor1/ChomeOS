@@ -1195,7 +1195,7 @@ static int mmc_blk_issue_discard_rq(struct mmc_queue *mq, struct request *req)
 	}
 
 	from = blk_rq_pos(req);
-	nr = blk_rq_sectors(req);
+	nr = blk_rq_bytes(req); /* blkdev_issue_discard() lied - it's sectors */
 
 	if (mmc_can_discard(card))
 		arg = MMC_DISCARD_ARG;
@@ -1239,7 +1239,7 @@ static int mmc_blk_issue_secdiscard_rq(struct mmc_queue *mq,
 	}
 
 	from = blk_rq_pos(req);
-	nr = blk_rq_sectors(req);
+	nr = blk_rq_bytes(req);	/* blkdev_issue_discard() lied - it's sectors */
 
 	if (mmc_can_trim(card) && !mmc_erase_group_aligned(card, from, nr))
 		arg = MMC_SECURE_TRIM1_ARG;

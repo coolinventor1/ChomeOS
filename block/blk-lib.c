@@ -126,7 +126,7 @@ int blkdev_issue_discard(struct block_device *bdev, sector_t sector,
 		bio->bi_bdev = bdev;
 		bio->bi_private = &bb;
 
-		bio->bi_iter.bi_size = req_sects << 9;
+		bio->bi_iter.bi_size = req_sects;  /* Lie: 32-bit fields. */
 		nr_sects -= req_sects;
 		sector = end_sect;
 

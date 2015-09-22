@@ -1393,7 +1393,8 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 			goto out;
 		}
 
-		drm_crtc_vblank_get(state->base.crtc);
+		if (state->base.crtc)
+			drm_crtc_vblank_get(state->base.crtc);
 
 	/* If dc is inactive, setup the dsi block to transmit a message */
 	} else {
@@ -1458,7 +1459,7 @@ static ssize_t tegra_dsi_host_transfer(struct mipi_dsi_host *host,
 	}
 
 out_vblank:
-	if (dsi->dc_active)
+	if (dsi->dc_active && state->base.crtc)
 		drm_crtc_vblank_put(state->base.crtc);
 
 out:

@@ -69,10 +69,8 @@ static int
 vbi_prepare(struct videobuf_queue *q, struct videobuf_buffer *vb,
 	    enum v4l2_field field)
 {
-	struct au0828_fh     *fh  = q->priv_data;
-	struct au0828_dev    *dev = fh->dev;
-	struct au0828_buffer *buf = container_of(vb, struct au0828_buffer, vb);
-	int                  rc = 0;
+	struct au0828_dev *dev = vb2_get_drv_priv(vb->vb2_queue);
+	unsigned long size;
 
 	buf->vb.size = dev->vbi_width * dev->vbi_height * 2;
 
@@ -89,6 +87,8 @@ vbi_prepare(struct videobuf_queue *q, struct videobuf_buffer *vb,
 			goto fail;
 	}
 
+	vb2_set_plane_payload(vb, 0, size);
+
 	buf->vb.state = VIDEOBUF_PREPARED;
 	return 0;
 
@@ -100,15 +100,15 @@ fail:
 static void
 vbi_queue(struct videobuf_queue *vq, struct videobuf_buffer *vb)
 {
-	struct au0828_buffer    *buf     = container_of(vb,
-							struct au0828_buffer,
-							vb);
-	struct au0828_fh        *fh      = vq->priv_data;
-	struct au0828_dev       *dev     = fh->dev;
-	struct au0828_dmaqueue  *vbiq    = &dev->vbiq;
+	struct au0828_dev *dev = vb2_get_drv_priv(vb->vb2_queue);
+	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
+	struct au0828_buffer *buf =
+			container_of(vbuf, struct au0828_buffer, vb);
+	struct au0828_dmaqueue *vbiq = &dev->vbiq;
+	unsigned long flags = 0;
 
-	buf->vb.state = VIDEOBUF_QUEUED;
-	list_add_tail(&buf->vb.queue, &vbiq->active);
+	buf->mem = vb2_plane_vaddr(vb, 0);
+	buf->length = vb2_plane_size(vb, 0);
 }
 
 static void vbi_release(struct videobuf_queue *q, struct videobuf_buffer *vb)

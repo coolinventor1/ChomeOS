@@ -362,9 +362,6 @@ static int arm_short_map(struct io_pgtable_ops *ops, unsigned long iova,
 	struct arm_short_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	arm_short_iopte pgdprot = 0, pteprot = 0;
 	bool large;
-	int ret;
-	struct io_pgtable_cfg *cfg = &data->iop.cfg;
-	void *cookie = data->iop.cookie; 
 
 	/* If no access, then nothing to do */
 	if (!(prot & (IOMMU_READ | IOMMU_WRITE)))
@@ -390,12 +387,7 @@ static int arm_short_map(struct io_pgtable_ops *ops, unsigned long iova,
 		return -EINVAL;
 	}
 
-	ret = _arm_short_map(data, iova, paddr, pgdprot, pteprot, large);
-	cfg->tlb->tlb_add_flush(iova, size, true, cookie);
-	cfg->tlb->tlb_sync(cookie);
-	/* pr_info("map-tlb flush iova 0x%x size 0x%x \n", iova, size); */
-	return ret;
-
+	return _arm_short_map(data, iova, paddr, pgdprot, pteprot, large);
 }
 
 static phys_addr_t arm_short_iova_to_phys(struct io_pgtable_ops *ops,

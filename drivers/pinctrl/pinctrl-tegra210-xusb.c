@@ -37,6 +37,9 @@
 #include "pinctrl-tegra-xusb.h"
 #include "pinctrl-utils.h"
 
+/* Override USB2 OTG HS current level. This must be inside range 0x00~0x3f. */
+#define FACTORY_HS_CURR_LEVEL_OVERRIDE (0x3f)
+
 #define FUSE_SKU_CALIB_HS_CURR_LEVEL_PADX_SHIFT(x) \
 					((x) ? (11 + ((x) - 1) * 6) : 0)
 #define FUSE_SKU_CALIB_HS_CURR_LEVEL_PAD_MASK 0x3f
@@ -1138,9 +1141,14 @@ static int tegra210_utmi_phy_power_on(struct phy *phy)
 		   XUSB_PADCTL_USB2_OTG_PAD_CTL0_PD |
 		   XUSB_PADCTL_USB2_OTG_PAD_CTL0_PD2 |
 		   XUSB_PADCTL_USB2_OTG_PAD_CTL0_PD_ZI);
+#ifdef FACTORY_HS_CURR_LEVEL_OVERRIDE
+	value |= FACTORY_HS_CURR_LEVEL_OFFSET <<
+		 XUSB_PADCTL_USB2_OTG_PAD_CTL0_HS_CURR_LEVEL_SHIFT;
+#else
 	value |= (priv->fuse.hs_curr_level[port] +
 		  utmi->hs_curr_level_offset) <<
 		 XUSB_PADCTL_USB2_OTG_PAD_CTL0_HS_CURR_LEVEL_SHIFT;
+#endif
 	padctl_writel(padctl, value, XUSB_PADCTL_USB2_OTG_PADX_CTL0(port));
 
 	value = padctl_readl(padctl, XUSB_PADCTL_USB2_OTG_PADX_CTL1(port));

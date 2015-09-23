@@ -93,6 +93,30 @@
       "revId": "4d81c27a705fc55a61acecf70c2c0859ed501b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e936c76e_e48114c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-23T02:43:56Z",
+      "side": 1,
+      "message": "You mean chrome-os-partner:45111 .",
+      "parentUuid": "a9192f10_1ac6d9d1",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "4d81c27a705fc55a61acecf70c2c0859ed501b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

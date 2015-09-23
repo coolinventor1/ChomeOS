@@ -784,6 +784,68 @@ static const struct drm_encoder_funcs tegra_dsi_encoder_funcs = {
 	.destroy = tegra_output_encoder_destroy,
 };
 
+static void tegra_dsi_host_enter_ulpm(struct tegra_dsi *dsi)
+{
+	u32 value;
+
+	value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
+	value &= ~DSI_HOST_CONTROL_HS;
+	value &= ~DSI_HOST_CONTROL_ULPM_MASK;
+	value |= DSI_HOST_CONTROL_ULPM_ENTER;
+	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+
+	mdelay(10);
+
+	if (dsi->slave)
+		tegra_dsi_host_enter_ulpm(dsi->slave);
+}
+
+static void tegra_dsi_host_exit_ulpm(struct tegra_dsi *dsi)
+{
+	u32 value;
+
+	value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
+	value &= ~DSI_HOST_CONTROL_ULPM_MASK;
+	value |= DSI_HOST_CONTROL_ULPM_EXIT;
+	value |= DSI_HOST_CONTROL_HS;
+	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+
+	mdelay(10);
+
+	value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
+	value &= ~DSI_HOST_CONTROL_ULPM_MASK;
+	value |= DSI_HOST_CONTROL_ULPM_NORMAL;
+	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
+
+	if (dsi->slave)
+		tegra_dsi_host_exit_ulpm(dsi->slave);
+}
+
+static void tegra_dsi_stop_dc(struct drm_encoder *encoder)
+{
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	u32 value;
+
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value &= ~DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	tegra_dc_stop(dc);
+
+	udelay(500);
+}
+
+static void tegra_dsi_start_dc(struct drm_encoder *encoder)
+{
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	u32 value;
+
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value |= DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+	tegra_dc_start(dc);
+
+	udelay(500);
+}
 static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
@@ -793,10 +855,18 @@ static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	case DRM_MODE_DPMS_OFF:
+		tegra_dsi_stop_dc(encoder);
+		if (output->connector.display_info.supports_ulpm)
+			tegra_dsi_host_enter_ulpm(dsi);
 		tegra_dsi_disable(dsi);
 		break;
 	case DRM_MODE_DPMS_ON:
 		tegra_dsi_enable(dsi);
+		if (output->connector.display_info.supports_ulpm) {
+			tegra_dsi_host_enter_ulpm(dsi);
+			tegra_dsi_host_exit_ulpm(dsi);
+		}
+		tegra_dsi_start_dc(encoder);
 		break;
 	}
 }
@@ -933,7 +1003,7 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 		dsi->slave->dc_active = true;
 
 	/* enable DSI controller */
-	tegra_dsi_encoder_dpms(encoder, DRM_MODE_DPMS_ON);
+	tegra_dsi_enable(dsi);
 
 	mutex_unlock(&dsi->dcs_lock);
 
@@ -1458,18 +1528,6 @@ out:
 	return err;
 }
 
-static void tegra_dsi_host_force_lp00(struct tegra_dsi *dsi)
-{
-	u32 value = tegra_dsi_readl(dsi, DSI_HOST_CONTROL);
-	value &= ~DSI_HOST_CONTROL_HS;
-	value &= ~DSI_HOST_CONTROL_ULPM_MASK;
-	value |= DSI_HOST_CONTROL_ULPM_ENTER;
-	tegra_dsi_writel(dsi, value, DSI_HOST_CONTROL);
-
-	if (dsi->slave)
-		tegra_dsi_host_force_lp00(dsi->slave);
-}
-
 static int tegra_dsi_ganged_setup(struct tegra_dsi *dsi)
 {
 	struct clk *parent;
@@ -1749,7 +1807,7 @@ static void tegra_dsi_shutdown(struct platform_device *pdev)
 	/* stop sending data on MIPI link */
 	tegra_dsi_video_disable(dsi);
 	/* turn off the MIPI link (LP0-0 mode) */
-	tegra_dsi_host_force_lp00(dsi);
+	tegra_dsi_host_enter_ulpm(dsi);
 	msleep(1);
 	/* Put the panel under reset and disable it */
 	if (output->panel)

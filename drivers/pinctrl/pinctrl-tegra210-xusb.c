@@ -99,6 +99,10 @@
 #define XUSB_PADCTL_USB2_OTG_PAD_CTL0_HS_CURR_LEVEL_SHIFT 0
 #define XUSB_PADCTL_USB2_OTG_PAD_CTL0_HS_CURR_LEVEL_MASK 0x3f
 
+/* This should be ranged from 0x00~0x2e, so after being added to default (0x11)
+ * the final level will fit into range 0x00~0x3f. */
+#define FACTORY_HS_CURR_LEVEL_OFFSET (0x2e)
+
 #define XUSB_PADCTL_USB2_OTG_PADX_CTL1(x) (0x08c + (x) * 0x40)
 #define XUSB_PADCTL_USB2_OTG_PAD_CTL1_RPD_CTRL_SHIFT 26
 #define XUSB_PADCTL_USB2_OTG_PAD_CTL1_RPD_CTRL_MASK 0x1f
@@ -1139,7 +1143,7 @@ static int tegra210_utmi_phy_power_on(struct phy *phy)
 		   XUSB_PADCTL_USB2_OTG_PAD_CTL0_PD2 |
 		   XUSB_PADCTL_USB2_OTG_PAD_CTL0_PD_ZI);
 	value |= (priv->fuse.hs_curr_level[port] +
-		  utmi->hs_curr_level_offset) <<
+		  utmi->hs_curr_level_offset + FACTORY_HS_CURR_LEVEL_OFFSET) <<
 		 XUSB_PADCTL_USB2_OTG_PAD_CTL0_HS_CURR_LEVEL_SHIFT;
 	padctl_writel(padctl, value, XUSB_PADCTL_USB2_OTG_PADX_CTL0(port));
 

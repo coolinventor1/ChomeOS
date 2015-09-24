@@ -995,6 +995,7 @@
 
 &uartd {
 	compatible = "nvidia,tegra124-hsuart", "nvidia,tegra30-hsuart";
+	nvidia,enable-rx-buffer-throttling;
 	status = "okay";
 };
 

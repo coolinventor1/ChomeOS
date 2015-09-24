@@ -44,6 +44,7 @@
 #include <linux/termios.h>
 #include <linux/tty.h>
 #include <linux/tty_flip.h>
+#include <linux/timer.h>
 
 #define TEGRA_UART_TYPE				"TEGRA_UART"
 #define TX_EMPTY_STATUS				(UART_LSR_TEMT | UART_LSR_THRE)
@@ -133,6 +134,10 @@ struct tegra_uart_port {
 	dma_cookie_t				rx_cookie;
 	unsigned int				tx_bytes_requested;
 	unsigned int				rx_bytes_requested;
+	bool				use_rx_pio;
+	struct timer_list           timer;
+	int                 timer_timeout_jiffies;
+	bool                enable_rx_buffer_throttle;
 };
 
 static void tegra_uart_start_next_tx(struct tegra_uart_port *tup);
@@ -550,6 +555,31 @@ static void tegra_uart_handle_rx_pio(struct tegra_uart_port *tup,
 	return;
 }
 
+static void tegra_uart_rx_buffer_throttle_timer(unsigned long _data)
+{
+	struct tegra_uart_port *tup = (struct tegra_uart_port *)_data;
+	struct uart_port *u = &tup->uport;
+	struct tty_struct *tty = tty_port_tty_get(&tup->uport.state->port);
+	struct tty_port *port = &tup->uport.state->port;
+	int rx_level;
+	unsigned long flags;
+
+	spin_lock_irqsave(&u->lock, flags);
+
+	rx_level = tty_buffer_get_level(port);
+	if (rx_level < 30) {
+		if (tup->rts_active)
+			set_rts(tup, true);
+	} else {
+		mod_timer(&tup->timer, jiffies + tup->timer_timeout_jiffies);
+	}
+
+	if (tty)
+		tty_kref_put(tty);
+
+	spin_unlock_irqrestore(&u->lock, flags);
+}
+
 static void tegra_uart_copy_rx_to_tty(struct tegra_uart_port *tup,
 				      struct tty_port *tty,
 				      unsigned int count)
@@ -587,6 +617,7 @@ static void tegra_uart_rx_dma_complete(void *args)
 	unsigned long flags;
 	struct dma_tx_state state;
 	enum dma_status status;
+	int rx_level = 0;
 
 	spin_lock_irqsave(&u->lock, flags);
 
@@ -607,10 +638,23 @@ static void tegra_uart_rx_dma_complete(void *args)
 	tegra_uart_copy_rx_to_tty(tup, port, count);
 
 	tegra_uart_handle_rx_pio(tup, port);
+
+	if (tup->enable_rx_buffer_throttle) {
+		rx_level = tty_buffer_get_level(port);
+		if (rx_level > 70)
+			mod_timer(&tup->timer,
+					jiffies + tup->timer_timeout_jiffies);
+	}
+
 	tegra_uart_start_rx_dma(tup);
 
 	/* Activate flow control to start transfer */
-	if (tup->rts_active)
+	if (tup->enable_rx_buffer_throttle) {
+		if ((rx_level <= 70) && tup->rts_active)
+			set_rts(tup, true);
+		else
+			dev_err(tup->uport.dev, "buffer level > 70.. throttling\n");
+	} else if (tup->rts_active)
 		set_rts(tup, true);
 
 done:
@@ -629,6 +673,7 @@ static void tegra_uart_handle_rx_dma(struct tegra_uart_port *tup,
 	struct tty_port *port = &tup->uport.state->port;
 	struct uart_port *u = &tup->uport;
 	unsigned int count;
+	int rx_level = 0;
 
 	/* Deactivate flow control to stop sender */
 	if (tup->rts_active)
@@ -643,9 +688,22 @@ static void tegra_uart_handle_rx_dma(struct tegra_uart_port *tup,
 	tegra_uart_copy_rx_to_tty(tup, port, count);
 
 	tegra_uart_handle_rx_pio(tup, port);
+
+	if (tup->enable_rx_buffer_throttle) {
+		rx_level = tty_buffer_get_level(port);
+		if (rx_level > 70)
+			mod_timer(&tup->timer,
+					jiffies + tup->timer_timeout_jiffies);
+	}
+
 	tegra_uart_start_rx_dma(tup);
 
-	if (tup->rts_active)
+	if (tup->enable_rx_buffer_throttle) {
+		if ((rx_level <= 70) && tup->rts_active)
+			set_rts(tup, true);
+		else
+			dev_err(tup->uport.dev, "buffer level > 70.. throttling\n");
+	} else if (tup->rts_active)
 		set_rts(tup, true);
 
 	if (tty) {
@@ -1277,6 +1335,12 @@ static int tegra_uart_parse_dt(struct platform_device *pdev,
 
 	tup->enable_modem_interrupt = of_property_read_bool(np,
 					"nvidia,enable-modem-interrupt");
+
+	tup->enable_rx_buffer_throttle = of_property_read_bool(np,
+			"nvidia,enable-rx-buffer-throttling");
+	if (tup->enable_rx_buffer_throttle)
+		dev_info(&pdev->dev, "Rx buffer throttling enabled\n");
+
 	return 0;
 }
 
@@ -1368,6 +1432,12 @@ static int tegra_uart_probe(struct platform_device *pdev)
 	if (ret < 0) {
 		dev_err(&pdev->dev, "Failed to add uart port, err %d\n", ret);
 		return ret;
+	}
+
+	if (tup->enable_rx_buffer_throttle) {
+		setup_timer(&tup->timer, tegra_uart_rx_buffer_throttle_timer,
+				(unsigned long)tup);
+		tup->timer_timeout_jiffies = msecs_to_jiffies(10);
 	}
 	return ret;
 }

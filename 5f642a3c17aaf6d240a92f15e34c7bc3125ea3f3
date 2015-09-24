@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ea38581_03204edc",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-24T03:06:42Z",
+      "side": 1,
+      "message": "as we use nau8825_ prefix everywhere in this file I suggest to use\n\nnau88xx_ for the given FLL functions/structs.",
+      "revId": "5f642a3c17aaf6d240a92f15e34c7bc3125ea3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ec55126_2e2527ed",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-24T03:06:42Z",
+      "side": 1,
+      "message": "deb_debug is better here I think",
+      "revId": "5f642a3c17aaf6d240a92f15e34c7bc3125ea3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

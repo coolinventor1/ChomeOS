@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4c398b_d373fe23",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-09-24T23:57:53Z",
+      "side": 1,
+      "message": "after iova range is unmapped, pte entries may not exist for some of the sections(if the full section is free) and can be returned as NULL. The last section can have pte\u0027s if some of the IOVA in it is in use for other map requests.  when pte is NULL, This function should continue to with IOVA incremented to flush out all the stale entries in TLB/PTC so that any illegal accesses after  unmap are caught.\n\nreturning from here can leave PTE\u0027s in last 4MB section not flushed out.",
+      "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

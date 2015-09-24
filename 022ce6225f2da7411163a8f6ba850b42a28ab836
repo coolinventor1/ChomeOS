@@ -22,6 +22,30 @@
       "revId": "022ce6225f2da7411163a8f6ba850b42a28ab836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e971102_3e0b0930",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1133064
+      },
+      "writtenOn": "2015-09-24T05:43:16Z",
+      "side": 0,
+      "message": "It already set 0 at line 851 explicitly",
+      "parentUuid": "a9bdafe7_5a41d128",
+      "range": {
+        "startLine": 859,
+        "startChar": 1,
+        "endLine": 862,
+        "endChar": 49
+      },
+      "revId": "022ce6225f2da7411163a8f6ba850b42a28ab836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

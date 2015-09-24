@@ -64,6 +64,7 @@ struct panel_jdi {
 	unsigned long enable_gpio_flags;
 	int reset_gpio;
 	unsigned long reset_gpio_flags;
+	int reset_gpio2;
 
 	const struct drm_display_mode *mode;
 
@@ -230,6 +231,7 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 
 	gpio_set_value(jdi->reset_gpio,
 		(jdi->reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
+	gpio_set_value(jdi->reset_gpio2, 0);
 
 	/* T4 = 1ms */
 	usleep_range(1000, 3000);
@@ -334,6 +336,8 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 
 	/* Specified by JDI @ 3ms, subject to change */
 	usleep_range(3000, 5000);
+
+	gpio_set_value(jdi->reset_gpio2, 1);
 
 	if (jdi->bl) {
 		ret = backlight_jdi_prepare(jdi);
@@ -664,6 +668,8 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 
 	jdi->reset_gpio = of_get_named_gpio_flags(dsi->dev.of_node,
 				"reset-gpio", 0, &gpio_flags);
+	jdi->reset_gpio2 = of_get_named_gpio_flags(dsi->dev.of_node,
+				"reset-gpio2", 0, &gpio_flags);
 	if (!gpio_is_valid(jdi->reset_gpio)) {
 		DRM_ERROR("reset gpio not found: %d\n", ret);
 		ret = -ENODEV;
@@ -674,6 +680,7 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		jdi->reset_gpio_flags |= GPIO_ACTIVE_LOW;
 
 	ret = devm_gpio_request(&dsi->dev, jdi->reset_gpio, "jdi-reset");
+	ret = devm_gpio_request(&dsi->dev, jdi->reset_gpio2, "jdi-reset2");
 	if (ret < 0) {
 		DRM_ERROR("Request reset gpio failed: %d\n", ret);
 		goto out_slave;

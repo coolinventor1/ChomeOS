@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae5bf53d_aa500ff4",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-24T01:02:22Z",
+      "side": 1,
+      "message": "so you only lock the master but operate on both master and slave. If you do an dsi_host_transfer at the same time on the slave, you can race, correct?\n\nTo me this seems to imply that we really want -\u003edcs_lock and -\u003edc_active to exist outside the dsi, and in a single instance.",
+      "revId": "3bfc36fe5db1e4fa1b7d4ae0dbb4befbc3f3a1e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

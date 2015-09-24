@@ -46,6 +46,30 @@
       "revId": "3ceeea9c6c678b09f89fb9c3d2c465e0e06639a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_f0e7161b",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-09-24T16:52:21Z",
+      "side": 1,
+      "message": "thats right. flush_all doesn\u0027t care addr_hi register. writes to SMMU_PTC_FLUSH are atomic in hw. When SMMU_PTC_FLUSH needs addr_hi reg,  the value of addr_hi must be the correct value. shouldn\u0027t be overwritten by other map/unmap requests going on.",
+      "parentUuid": "c9f10352_0396d00d",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "3ceeea9c6c678b09f89fb9c3d2c465e0e06639a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2e470569_f7ab88bf",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-24T20:49:43Z",
+      "side": 1,
+      "message": "Yeah, I went back and looked at nvenc and this is consistent with it does.  nvdec does this differently though, which is unfortunate.",
+      "parentUuid": "ee86cdd4_e7be7637",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 8
+      },
+      "revId": "1c9833107089c585545762f38ce802636eaa595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2e2591_f45cae64",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1

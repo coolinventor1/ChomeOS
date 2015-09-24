@@ -16,6 +16,24 @@
       "revId": "97fd480bf21204c3f27250ed2b6550637fc8461e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e52b121_2c92f790",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-09-24T20:47:17Z",
+      "side": 0,
+      "message": "Ugh, yeah.  I must have fixed it on reflex.  Let\u0027s leave it be...I\u0027m gonna add my actmon init call at that very spot, so it\u0027ll be fixed at that time.",
+      "parentUuid": "ae5bf53d_16dd02f8",
+      "revId": "97fd480bf21204c3f27250ed2b6550637fc8461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee86cdd4_e7be7637",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-09-24T20:47:17Z",
+      "side": 1,
+      "message": "Sure seems like it.\n\nI modelled this after the same change in nvenc (87af244d4a015aa51fcbd0734cf62df87f05ea63).  If you don\u0027t mind, let\u0027s take it as it is, and ask Shivdas about it...and if this is really wrong (I don\u0027t think anything\u0027s functionally wrong per se...though I bet we really are using just HZ here, in which case we probably want to change the macro DRM_TEGRA_REQ_TYPE_CLK_KHZ to DRM_TEGRA_REQ_TYPE_CLK_HZ if we want to take the easy way out...or do the multiply before calling clk_set_rate(), and change userspace to pass KHZ instead, which is more work).",
+      "parentUuid": "ee86cdd4_c70ed2fa",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 8
+      },
+      "revId": "1c9833107089c585545762f38ce802636eaa595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2e2591_f45cae64",
         "filename": "drivers/gpu/drm/tegra/vic.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-24T20:09:05Z",
       "side": 1,
       "message": "Is userspace passing in (and expecting back in get_clk_rate) Hz rather than kHz here?",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 42
+      },
+      "revId": "1c9833107089c585545762f38ce802636eaa595b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4d7d85_99f92bb6",
+        "filename": "drivers/gpu/drm/tegra/vic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-09-24T20:47:17Z",
+      "side": 1,
+      "message": "See previous comment.",
+      "parentUuid": "2e2e2591_f45cae64",
       "range": {
         "startLine": 307,
         "startChar": 0,

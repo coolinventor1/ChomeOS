@@ -135,6 +135,30 @@
       "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_8ec8bb36",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-24T03:02:07Z",
+      "side": 1,
+      "message": "Actually, markz@ said to ignore that comment, but if you think we should be using -\u003edpms, then I can uprev tomorrow.",
+      "parentUuid": "6e3e5dee_5d251bec",
+      "range": {
+        "startLine": 1533,
+        "startChar": 1,
+        "endLine": 1536,
+        "endChar": 2
+      },
+      "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

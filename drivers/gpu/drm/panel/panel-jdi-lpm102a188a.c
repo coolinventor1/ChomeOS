@@ -68,6 +68,8 @@ struct panel_jdi {
 	unsigned long enable_gpio_flags;
 	int reset_gpio;
 	unsigned long reset_gpio_flags;
+	int ts_reset_gpio;
+	unsigned long ts_reset_gpio_flags;
 
 	const struct drm_display_mode *mode;
 
@@ -269,6 +271,8 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 
 	gpio_set_value(jdi->reset_gpio,
 		(jdi->reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
+	gpio_set_value(jdi->ts_reset_gpio,
+		(jdi->ts_reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
 
 	/* T4 = 1ms */
 	usleep_range(1000, 3000);
@@ -358,6 +362,9 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 
 	/* Specified by JDI @ 3ms, subject to change */
 	usleep_range(3000, 5000);
+
+	gpio_set_value(jdi->ts_reset_gpio,
+		(jdi->ts_reset_gpio_flags & GPIO_ACTIVE_LOW) ? 1 : 0);
 
 	if (jdi->bl) {
 		ret = backlight_jdi_prepare(jdi);
@@ -706,6 +713,23 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	ret = devm_gpio_request(&dsi->dev, jdi->reset_gpio, "jdi-reset");
 	if (ret < 0) {
 		DRM_ERROR("Request reset gpio failed: %d\n", ret);
+		goto out_slave;
+	}
+
+	jdi->ts_reset_gpio = of_get_named_gpio_flags(dsi->dev.of_node,
+				"ts-reset-gpio", 0, &gpio_flags);
+	if (!gpio_is_valid(jdi->ts_reset_gpio)) {
+		DRM_ERROR("ts reset gpio not found: %d\n", ret);
+		ret = -ENODEV;
+		goto out_slave;
+	}
+
+	if (gpio_flags & OF_GPIO_ACTIVE_LOW)
+		jdi->ts_reset_gpio_flags |= GPIO_ACTIVE_LOW;
+
+	ret = devm_gpio_request(&dsi->dev, jdi->ts_reset_gpio, "jdi-ts-reset");
+	if (ret < 0) {
+		DRM_ERROR("Request ts reset gpio failed: %d\n", ret);
 		goto out_slave;
 	}
 

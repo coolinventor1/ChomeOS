@@ -111,6 +111,30 @@
       "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e3e5dee_5d251bec",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1536,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-24T02:31:20Z",
+      "side": 1,
+      "message": "Still needs to address markz\u0027s comment about using dc-\u003edpms instead of dc-\u003eis_powered.\n\nI can rev it tomorrow if kary doesn\u0027t get to it tonight.",
+      "parentUuid": "e9b08755_97b52c52",
+      "range": {
+        "startLine": 1533,
+        "startChar": 1,
+        "endLine": 1536,
+        "endChar": 2
+      },
+      "revId": "15646a631162d14199edf3b81c01c725b2c5c97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -185,8 +185,9 @@ struct dw_hdmi {
 	bool is_hdcp_key_present;
 
 	struct mutex hdcp_enable_mutex;
-	struct timer_list hdcp_enable_timer;
 	bool hdcp_enable;
+	struct work_struct hdcp_work;
+	struct workqueue_struct *workq;
 
 	spinlock_t reg_lock;
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
@@ -1284,6 +1285,55 @@ static void hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
 		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
 }
 
+static int hdmi_set_hdcp_drm_property(struct dw_hdmi *hdmi, uint64_t val)
+{
+	struct drm_connector *connector = &hdmi->connector;
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+	bool mc_mutex_enter_lock_status;
+	int ret;
+
+	mc_mutex_enter_lock_status = mutex_is_locked(&mc->mutex);
+
+	if (!mc_mutex_enter_lock_status)
+		mutex_lock(&mc->mutex);
+
+	ret = drm_object_property_set_value(&connector->base,
+					    &connector->propvals,
+					    mc->content_protection_property,
+					    val, NULL);
+	if (!mc_mutex_enter_lock_status)
+		mutex_unlock(&mc->mutex);
+
+	return ret;
+}
+
+static int hdmi_check_hdcp_auth_status(struct dw_hdmi *hdmi)
+{
+	unsigned long timeout;
+	u8 hdcp_stat;
+
+	/*
+	 * At this moment HDMI video signal is already translating,
+	 * so if we want to enable and don't want break the video
+	 * signal flip the screen, we need wait until the HDMI HDCP
+	 * authentication process is over, that's why driver need a
+	 * sleep here.
+	 *
+	 * And the 200ms just come from test data, with this delay
+	 * monitor could switch HDCP status without any flip.
+	 */
+	timeout = jiffies + msecs_to_jiffies(200);
+	while (!((hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT)) & 0x80)) {
+		if (time_after(jiffies, timeout))
+			return -EBUSY;
+		usleep_range(10, 15);
+	}
+
+	hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
+
+	return 0;
+}
+
 static void hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
 {
 	/* Enable hdcp encryption */
@@ -1350,13 +1400,8 @@ static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
 	/* enable hdcp clock */
 	hdmi_modb(hdmi, 0x00, HDMI_MC_CLKDIS_HDCPCLK_DISABLE, HDMI_MC_CLKDIS);
 
-	if (hdmi->hdcp_enable) {
-		hdmi_start_hdcp_auth(hdmi);
-		hdmi_enable_hdcp_encry(hdmi);
-	} else {
-		hdmi_disable_hdcp_encry(hdmi);
-		hdmi_close_hdcp_auth(hdmi);
-	}
+	if (hdmi->hdcp_enable)
+		queue_work(hdmi->workq, &hdmi->hdcp_work);
 }
 
 static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
@@ -1544,34 +1589,10 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	hdmi_writeb(hdmi, vsync_len, HDMI_FC_VSYNCINWIDTH);
 }
 
-static void _dw_hdmi_kill_hdcp_enable_timer(struct dw_hdmi *hdmi)
-{
-	/* Delete the timer just in case it's running */
-	del_timer_sync(&hdmi->hdcp_enable_timer);
-
-	/*
-	 * Sync up the hardware state; OK to call again even if we've
-	 * already done it.
-	 */
-	if (hdmi->hdcp_enable)
-		hdmi_enable_hdcp_encry(hdmi);
-	else
-		hdmi_close_hdcp_auth(hdmi);
-}
-
-static void dw_hdmi_kill_hdcp_enable_timer(struct dw_hdmi *hdmi)
-{
-	mutex_lock(&hdmi->hdcp_enable_mutex);
-	_dw_hdmi_kill_hdcp_enable_timer(hdmi);
-	mutex_unlock(&hdmi->hdcp_enable_mutex);
-}
-
 static void dw_hdmi_phy_disable(struct dw_hdmi *hdmi)
 {
 	if (!hdmi->phy_enabled)
 		return;
-
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
 
 	dw_hdmi_phy_enable_tmds(hdmi, 0);
 	dw_hdmi_phy_enable_power(hdmi, 0);
@@ -1710,8 +1731,6 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 {
 	int ret;
-
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
 
 	hdmi_set_avmute(hdmi);
 
@@ -1935,8 +1954,16 @@ static void dw_hdmi_poweroff(struct dw_hdmi *hdmi)
 {
 	dw_hdmi_phy_disable(hdmi);
 
-	hdmi_disable_hdcp_encry(hdmi);
-	hdmi_close_hdcp_auth(hdmi);
+	if (hdmi->hdcp_enable) {
+		/*
+		 * It's possible hotplug happened when HDCP is enabled,
+		 * so we need to maintain the HDCP desiredness.
+		 */
+		hdmi_disable_hdcp_encry(hdmi);
+		hdmi_close_hdcp_auth(hdmi);
+		hdmi_set_hdcp_drm_property(hdmi,
+				DRM_MODE_CONTENT_PROTECTION_DESIRED);
+	}
 }
 
 static void dw_hdmi_bridge_mode_set(struct drm_bridge *bridge,
@@ -2056,32 +2083,35 @@ static struct drm_encoder *dw_hdmi_connector_best_encoder(struct drm_connector
 	return hdmi->encoder;
 }
 
-static void dw_hdmi_connector_destroy(struct drm_connector *connector)
+static void dw_hdmi_hdcp_state_control(struct work_struct *work)
 {
-	drm_connector_unregister(connector);
-	drm_connector_cleanup(connector);
-}
+	struct dw_hdmi *hdmi = container_of(work, struct dw_hdmi, hdcp_work);
 
-static void dw_hdmi_hdcp_enable_timer(unsigned long arg)
-{
-	struct dw_hdmi *hdmi = (struct dw_hdmi *)arg;
+	int ret;
 
-	/*
-	 * We'll try to grab the mutex.  If we fail then we know for sure
-	 * that dw_hdmi_set_content_protection() is currently running (and just
-	 * about to delete this timer) and it will reschedule us soon.
-	 *
-	 * ...or dw_hdmi_kill_hdcp_enable_timer() is running and it will do
-	 * the work.
-	 */
-	if (mutex_trylock(&hdmi->hdcp_enable_mutex)) {
-		if (hdmi->hdcp_enable)
-			hdmi_enable_hdcp_encry(hdmi);
-		else
-			hdmi_close_hdcp_auth(hdmi);
+	mutex_lock(&hdmi->hdcp_enable_mutex);
 
-		mutex_unlock(&hdmi->hdcp_enable_mutex);
+	if (hdmi->hdcp_enable) {
+		hdmi_start_hdcp_auth(hdmi);
+		ret = hdmi_check_hdcp_auth_status(hdmi);
+		hdmi_enable_hdcp_encry(hdmi);
+
+		/*
+		 * ChromeOS would query the "Content Property" whether this
+		 * property is "Enabled", if property have been set by driver
+		 * correctly, then OS would regard that HDCP have been enable
+		 * fully, that's why we need to set property to "Enabled" here.
+		 */
+		if (!ret)
+			hdmi_set_hdcp_drm_property(hdmi,
+					DRM_MODE_CONTENT_PROTECTION_ENABLED);
+	} else {
+		hdmi_disable_hdcp_encry(hdmi);
+		hdmi_check_hdcp_auth_status(hdmi);
+		hdmi_close_hdcp_auth(hdmi);
 	}
+
+	mutex_unlock(&hdmi->hdcp_enable_mutex);
 }
 
 static void dw_hdmi_set_content_protection(struct dw_hdmi *hdmi,
@@ -2089,30 +2119,13 @@ static void dw_hdmi_set_content_protection(struct dw_hdmi *hdmi,
 					   struct drm_property *property,
 					   uint64_t val)
 {
-	/*
-	 * At this moment HDMI video signal is already translating, so if we
-	 * want to enable and don't want break the video signal flip the
-	 * screen, we need wait until the HDMI HDCP authentication process is
-	 * over before taking the last step.  We solve this by setting a timer
-	 * for 150ms from now to take the last step.
-	 *
-	 * The 150ms just come from test data, with this delay monitor could
-	 * switch HDCP status without any flip.
-	 */
-
 	mutex_lock(&hdmi->hdcp_enable_mutex);
 
-	_dw_hdmi_kill_hdcp_enable_timer(hdmi);
 	hdmi->hdcp_enable = (val == DRM_MODE_CONTENT_PROTECTION_DESIRED);
-
-	if (hdmi->hdcp_enable)
-		hdmi_start_hdcp_auth(hdmi);
-	else
-		hdmi_disable_hdcp_encry(hdmi);
 
 	mutex_unlock(&hdmi->hdcp_enable_mutex);
 
-	mod_timer(&hdmi->hdcp_enable_timer, jiffies + msecs_to_jiffies(150));
+	queue_work(hdmi->workq, &hdmi->hdcp_work);
 }
 
 static int dw_hdmi_connector_set_property(struct drm_connector *connector,
@@ -2133,6 +2146,12 @@ static int dw_hdmi_connector_set_property(struct drm_connector *connector,
 	mutex_unlock(&mc->mutex);
 
 	return 0;
+}
+
+static void dw_hdmi_connector_destroy(struct drm_connector *connector)
+{
+	drm_connector_unregister(connector);
+	drm_connector_cleanup(connector);
 }
 
 static struct drm_connector_funcs dw_hdmi_connector_funcs = {
@@ -2314,6 +2333,13 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	return 0;
 }
 
+static void devm_hdmi_release_workq(struct device *dev, void *res)
+{
+	struct workqueue_struct *workq = *(struct workqueue_struct **)res;
+
+	destroy_workqueue(workq);
+}
+
 int dw_hdmi_config_hdcp_key(struct device *dev,
 			    const struct dw_hdmi_hdcp_key_1x *keys)
 {
@@ -2364,6 +2390,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 		 const struct dw_hdmi_plat_data *plat_data)
 {
 	struct platform_device_info pdevinfo;
+	struct workqueue_struct **workq_ptr;
 	struct dw_hdmi_audio_data audio;
 	struct drm_device *drm = data;
 	struct device_node *np = dev->of_node;
@@ -2376,6 +2403,22 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	if (!hdmi)
 		return -ENOMEM;
 
+	workq_ptr = devres_alloc(devm_hdmi_release_workq, sizeof(*workq_ptr),
+				 GFP_KERNEL);
+	if (IS_ERR(workq_ptr))
+		return -ENOMEM;
+
+	/* HDMI HDCP resource init */
+	hdmi->workq = alloc_ordered_workqueue("dw_hdmi", 0);
+	if (IS_ERR(hdmi->workq)) {
+		DRM_ERROR("Failed to create our workqueue.\n");
+		return -ENOMEM;
+	}
+	*workq_ptr = hdmi->workq;
+	devres_add(dev, workq_ptr);
+
+	INIT_WORK(&hdmi->hdcp_work, dw_hdmi_hdcp_state_control);
+
 	hdmi->plat_data = plat_data;
 	hdmi->dev = dev;
 	hdmi->dev_type = plat_data->dev_type;
@@ -2386,8 +2429,6 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	mutex_init(&hdmi->hpd_mutex);
 	mutex_init(&hdmi->hdcp_key_mutex);
 	mutex_init(&hdmi->hdcp_enable_mutex);
-	setup_timer(&hdmi->hdcp_enable_timer, dw_hdmi_hdcp_enable_timer,
-		    (unsigned long)hdmi);
 
 	spin_lock_init(&hdmi->reg_lock);
 
@@ -2555,9 +2596,6 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
 
-	/* Just in case someone set content protection just before unbind */
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
-
 	if (!IS_ERR(hdmi->audio_pdev))
 		platform_device_unregister(hdmi->audio_pdev);
 
@@ -2587,8 +2625,6 @@ int dw_hdmi_suspend(struct device *dev)
 	if (!hdmi)
 		return 0;
 
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
-
 	hdmi_mute_interrupts(hdmi);
 
 	return 0;
@@ -2613,8 +2649,8 @@ int dw_hdmi_resume(struct device *dev)
 	 * cleared, so we need to need to reconfigure the interrupt and
 	 * re-write HDCP key.
 	 */
-	hdmi_init_interrupts(hdmi);
 	hdmi_write_hdcp_key(hdmi);
+	hdmi_init_interrupts(hdmi);
 
 	return 0;
 }

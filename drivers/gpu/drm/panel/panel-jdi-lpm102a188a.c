@@ -457,6 +457,7 @@ static int panel_jdi_get_modes(struct drm_panel *panel)
 	info->height_mm = 148;
 	info->tearing_effect = DRM_TEARING_EFFECT_ACTIVE_LOW;
 	info->supports_psr = true;
+	info->supports_ulpm = true;
 
 	return 1;
 }

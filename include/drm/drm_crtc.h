@@ -150,6 +150,7 @@ struct drm_display_info {
 
 	u8 tearing_effect;
 	bool supports_psr;
+	bool supports_ulpm;
 };
 
 struct drm_framebuffer_funcs {

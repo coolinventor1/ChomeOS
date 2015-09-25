@@ -631,10 +631,19 @@ static void tegra_uart_handle_rx_dma(struct tegra_uart_port *tup,
 	struct tty_port *port = &tup->uport.state->port;
 	struct uart_port *u = &tup->uport;
 	unsigned int count;
+	enum dma_status status;
 
 	/* Deactivate flow control to stop sender */
 	if (tup->rts_active)
 		set_rts(tup, false);
+
+	status = dmaengine_tx_status(tup->rx_dma_chan, tup->rx_cookie, &state);
+
+	if (status == DMA_COMPLETE) {
+		dev_err(tup->uport.dev, "DMA was complete\n");
+		tty_kref_put(tty);
+		return;
+}
 
 	dmaengine_terminate_all(tup->rx_dma_chan);
 	dmaengine_tx_status(tup->rx_dma_chan,  tup->rx_cookie, &state);

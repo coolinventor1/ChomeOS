@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6de1ec_1ae73da8",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-25T02:07:46Z",
+      "side": 1,
+      "message": "Sean reverted the patch: \"Disable dsi block in non-continuous mode\", which means this function will never get called. So how did you test this patch?",
+      "revId": "8cb8ca4a282ba7e3ada72aa9b9479cc951637d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

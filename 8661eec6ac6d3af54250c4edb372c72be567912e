@@ -16,6 +16,24 @@
       "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4d7d85_df91c311",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1107724
+      },
+      "writtenOn": "2015-09-25T00:14:46Z",
+      "side": 1,
+      "message": "When PTE\u0027s are NULL, TLB/PTC would still need to be flushed out for PDE entry to avoid illegal accesses go unnoticed with invalid data.\n\nAnother possible optimization here is based on the size of IOVA here. Downstream kernel driver flushes entire TLB/PTC at once, if the size is \u003e 2MB. It skips traversing page table for sizes \u003e 2MB. This optimization can be added and verified as a separate patch, if map/unmap overhead is still high.",
+      "parentUuid": "4e4c398b_d373fe23",
+      "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

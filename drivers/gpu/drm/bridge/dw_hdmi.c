@@ -135,6 +135,13 @@ struct dw_hdmi_i2c {
 	bool			is_regaddr;
 };
 
+enum dw_hdmi_hdcp_state {
+	DW_HDMI_HDCP_STATE_DISABLED,
+	DW_HDMI_HDCP_STATE_AUTH_START,
+	DW_HDMI_HDCP_STATE_AUTH_DONE,
+	DW_HDMI_HDCP_STATE_ENCRY_EN,
+};
+
 struct dw_hdmi {
 	struct drm_connector connector;
 	struct drm_encoder *encoder;
@@ -184,9 +191,8 @@ struct dw_hdmi {
 	struct dw_hdmi_hdcp_key_1x hdcp_key;
 	bool is_hdcp_key_present;
 
-	struct mutex hdcp_enable_mutex;
-	struct timer_list hdcp_enable_timer;
-	bool hdcp_enable;
+	/* Protected by i2c mutex; see below */
+	enum dw_hdmi_hdcp_state hdcp_state;
 
 	spinlock_t reg_lock;
 	void (*write)(struct dw_hdmi *hdmi, u8 val, int offset);
@@ -1208,7 +1214,7 @@ static int hdmi_hdcp_wait_rmsts_ok(struct dw_hdmi *hdmi)
 	return 0;
 }
 
-static int _hdmi_hdcp_write_key(struct dw_hdmi *hdmi)
+static int _hdmi_write_hdcp_key(struct dw_hdmi *hdmi)
 {
 	struct dw_hdmi_hdcp_key_1x *key = &hdmi->hdcp_key;
 	int i, j;
@@ -1257,7 +1263,7 @@ static int hdmi_write_hdcp_key(struct dw_hdmi *hdmi)
 		return -EINVAL;
 	}
 
-	ret = _hdmi_hdcp_write_key(hdmi);
+	ret = _hdmi_write_hdcp_key(hdmi);
 	if (ret)
 		dev_err(hdmi->dev, "Failed to write key to HDCP module.\n");
 
@@ -1266,61 +1272,134 @@ static int hdmi_write_hdcp_key(struct dw_hdmi *hdmi)
 	return ret;
 }
 
-static inline void hdmi_start_hdcp_auth(struct dw_hdmi *hdmi)
+static void hdmi_lock_hdcp_state(struct dw_hdmi *hdmi)
 {
+	/*
+	 * It appears that trying to do i2c transfers while authing is a
+	 * recipe for disaster.  I've seen the bus wedge a little bit (where
+	 * the unwedge works) and I've seen it get totally stuck.
+	 *
+	 * To solve that, we need to hold the i2c lock when we're doing auth,
+	 * but that gets a bit tricky because we don't want to deadlock.
+	 * The normal i2c_xfer is called often times with the mode_config
+	 * lock held and we often do things where we have mode_config and
+	 * hdcp_state mutexes held (mode config is always grabbed before
+	 * hdcp_state).
+	 *
+	 * To avoid deadlocks, we (ick) use the i2c lock as the mode config
+	 * lock.
+	 */
+
+	mutex_lock(&hdmi->i2c->lock);
+}
+
+static void hdmi_unlock_hdcp_state(struct dw_hdmi *hdmi)
+{
+	/* If we just started auth, hold onto the mutex */
+	if (hdmi->hdcp_state != DW_HDMI_HDCP_STATE_AUTH_START)
+		mutex_unlock(&hdmi->i2c->lock);
+}
+
+static bool hdmi_is_hdcp_state_locked(struct dw_hdmi *hdmi)
+{
+	return mutex_is_locked(&hdmi->i2c->lock);
+}
+
+static void _hdmi_start_hdcp_auth(struct dw_hdmi *hdmi)
+{
+	WARN_ON(!hdmi_is_hdcp_state_locked(hdmi));
+
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
+	/* Make sure RX detect is off before we start */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_DISABLE,
+		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+
 	/* Disable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
 
-	/* Enable the RX detect */
+	/* Enable the RX detect; expect an interrupt after this */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_ENABLE,
 		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+
+	hdmi->hdcp_state = DW_HDMI_HDCP_STATE_AUTH_START;
 }
 
-static inline void hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
+static void _hdmi_close_hdcp_auth(struct dw_hdmi *hdmi)
 {
+	WARN_ON(!hdmi_is_hdcp_state_locked(hdmi));
+
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
+	/* Disable hdcp encryption */
+	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
+		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
+
 	/* Disable the RX detect */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG0_RXDETECT_DISABLE,
 		  HDMI_A_HDCPCFG0_RXDETECT_MASK, HDMI_A_HDCPCFG0);
+
+	if (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_AUTH_START)
+		mutex_unlock(&hdmi->i2c->lock);
+
+	hdmi->hdcp_state = DW_HDMI_HDCP_STATE_DISABLED;
 }
 
-static inline void hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
+static void _hdmi_enable_hdcp_encry(struct dw_hdmi *hdmi)
 {
+	WARN_ON(!hdmi_is_hdcp_state_locked(hdmi));
+
+	WARN_ON(hdmi->hdcp_state != DW_HDMI_HDCP_STATE_AUTH_DONE);
+
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
+	hdmi->hdcp_state = DW_HDMI_HDCP_STATE_ENCRY_EN;
+
 	/* Enable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_ENABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
 }
 
-static inline void hdmi_disable_hdcp_encry(struct dw_hdmi *hdmi)
+static void hdmi_disable_hdcp_encry(struct dw_hdmi *hdmi)
 {
+	hdmi_lock_hdcp_state(hdmi);
+
+	dev_info(hdmi->dev, "DOUG: %s %d (state was %d)\n",
+		 __func__, __LINE__, hdmi->hdcp_state);
+
+	/*
+	 * Leaving things authed, so keep track of state; note that if we turn
+	 * off auth here we blink the screen.
+	 */
+	if (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_ENCRY_EN)
+		hdmi->hdcp_state = DW_HDMI_HDCP_STATE_AUTH_DONE;
+
 	/* Disable hdcp encryption */
 	hdmi_modb(hdmi, HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_DISABLE,
 		  HDMI_A_HDCPCFG1_ENCRYPTIONDISABLE_MASK, HDMI_A_HDCPCFG1);
+
+	hdmi_unlock_hdcp_state(hdmi);
 }
 
 static int _hdmi_set_hdcp_drm_property(struct dw_hdmi *hdmi, uint64_t val)
 {
 	struct drm_connector *connector = &hdmi->connector;
 	struct drm_mode_config *mc = &connector->dev->mode_config;
+	int ret;
 
 	WARN_ON(!mutex_is_locked(&mc->mutex));
 
-	return drm_object_property_set_value(&connector->base,
+	dev_info(hdmi->dev, "DOUG: %s %d val = %d\n",
+		 __func__, __LINE__, (int)val);
+
+	ret = drm_object_property_set_value(&connector->base,
 					     &connector->propvals,
 					     mc->content_protection_property,
 					     val, NULL);
-}
-
-static int hdmi_set_hdcp_drm_property(struct dw_hdmi *hdmi, uint64_t val)
-{
-	struct drm_connector *connector = &hdmi->connector;
-	struct drm_mode_config *mc = &connector->dev->mode_config;
-	int ret;
-
-	mutex_lock(&mc->mutex);
-	ret = _hdmi_set_hdcp_drm_property(hdmi, val);
-	mutex_unlock(&mc->mutex);
-
 	return ret;
 }
 
@@ -1376,16 +1455,12 @@ static void hdmi_tx_hdcp_config(struct dw_hdmi *hdmi)
 	/* enable hdcp clock */
 	hdmi_modb(hdmi, 0x00, HDMI_MC_CLKDIS_HDCPCLK_DISABLE, HDMI_MC_CLKDIS);
 
-	/* unmask all HDCP interrupt */
-	hdmi_writeb(hdmi, 0x00, HDMI_A_APIINTMSK);
-
-	if (hdmi->hdcp_enable) {
-		hdmi_start_hdcp_auth(hdmi);
-		hdmi_enable_hdcp_encry(hdmi);
-	} else {
-		hdmi_disable_hdcp_encry(hdmi);
-		hdmi_close_hdcp_auth(hdmi);
-	}
+	hdmi_lock_hdcp_state(hdmi);
+	if (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_DISABLED)
+		_hdmi_close_hdcp_auth(hdmi);
+	else
+		_hdmi_start_hdcp_auth(hdmi);
+	hdmi_unlock_hdcp_state(hdmi);
 }
 
 static void hdmi_config_AVI(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
@@ -1503,8 +1578,17 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 
 	dev_dbg(hdmi->dev, "final pixclk = %d\n", vmode->mpixelclock);
 
+	/*
+	 * TODO: Seems like we're not guaranteed to get here after
+	 * encryption is turned on.  We probably need to do this
+	 * elsewhere, too???
+	 */
+	dev_info(hdmi->dev, "DOUG: %s %d: encrypted = %d\n",
+		 __func__, __LINE__,
+		 (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_ENCRY_EN));
+
 	/* Set up HDMI_FC_INVIDCONF */
-	inv_val = (hdmi->hdcp_enable ?
+	inv_val = ((hdmi->hdcp_state == DW_HDMI_HDCP_STATE_ENCRY_EN) ?
 		HDMI_FC_INVIDCONF_HDCP_KEEPOUT_ACTIVE :
 		HDMI_FC_INVIDCONF_HDCP_KEEPOUT_INACTIVE);
 
@@ -1573,34 +1657,10 @@ static void hdmi_av_composer(struct dw_hdmi *hdmi,
 	hdmi_writeb(hdmi, vsync_len, HDMI_FC_VSYNCINWIDTH);
 }
 
-static void _dw_hdmi_kill_hdcp_enable_timer(struct dw_hdmi *hdmi)
-{
-	/* Delete the timer just in case it's running */
-	del_timer_sync(&hdmi->hdcp_enable_timer);
-
-	/*
-	 * Sync up the hardware state; OK to call again even if we've
-	 * already done it.
-	 */
-	if (hdmi->hdcp_enable)
-		hdmi_enable_hdcp_encry(hdmi);
-	else
-		hdmi_close_hdcp_auth(hdmi);
-}
-
-static void dw_hdmi_kill_hdcp_enable_timer(struct dw_hdmi *hdmi)
-{
-	mutex_lock(&hdmi->hdcp_enable_mutex);
-	_dw_hdmi_kill_hdcp_enable_timer(hdmi);
-	mutex_unlock(&hdmi->hdcp_enable_mutex);
-}
-
 static void dw_hdmi_phy_disable(struct dw_hdmi *hdmi)
 {
 	if (!hdmi->phy_enabled)
 		return;
-
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
 
 	dw_hdmi_phy_enable_tmds(hdmi, 0);
 	dw_hdmi_phy_enable_power(hdmi, 0);
@@ -1739,8 +1799,6 @@ static void hdmi_audio_fifo_reset(struct dw_hdmi *hdmi)
 static int dw_hdmi_setup(struct dw_hdmi *hdmi, struct drm_display_mode *mode)
 {
 	int ret;
-
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
 
 	hdmi_set_avmute(hdmi);
 
@@ -1953,6 +2011,9 @@ static void hdmi_init_interrupts(struct dw_hdmi *hdmi)
 	hdmi_writeb(hdmi, ~HDMI_IH_PHY_STAT0_HPD, HDMI_IH_MUTE_PHY_STAT0);
 
 	mutex_unlock(&hdmi->hpd_mutex);
+
+	/* Unmask HDCP interrupts */
+	hdmi_writeb(hdmi, 0, HDMI_A_APIINTMSK);
 }
 
 static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
@@ -1990,18 +2051,20 @@ static void dw_hdmi_bridge_disable(struct drm_bridge *bridge)
 
 	dw_hdmi_poweroff(hdmi);
 
-	if (hdmi->hdcp_enable) {
+	hdmi_lock_hdcp_state(hdmi);
+	if (hdmi->hdcp_state != DW_HDMI_HDCP_STATE_DISABLED) {
 		/*
 		 * We can ensure each time HDMI unplug/suspend, bridge
 		 * disable would be called by the drm framework with mode
 		 * config locked, so we just need to maintain the HDCP
 		 * desiredness here.
 		 */
-		hdmi_disable_hdcp_encry(hdmi);
-		hdmi_close_hdcp_auth(hdmi);
-		_hdmi_set_hdcp_drm_property(hdmi,
+		if (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_ENCRY_EN)
+			_hdmi_set_hdcp_drm_property(hdmi,
 				DRM_MODE_CONTENT_PROTECTION_DESIRED);
+		_hdmi_close_hdcp_auth(hdmi);
 	}
+	hdmi_unlock_hdcp_state(hdmi);
 }
 
 static void dw_hdmi_bridge_enable(struct drm_bridge *bridge)
@@ -2101,57 +2164,45 @@ static void dw_hdmi_connector_destroy(struct drm_connector *connector)
 	drm_connector_cleanup(connector);
 }
 
-static void dw_hdmi_hdcp_enable_timer(unsigned long arg)
-{
-	struct dw_hdmi *hdmi = (struct dw_hdmi *)arg;
-
-	/*
-	 * We'll try to grab the mutex.  If we fail then we know for sure
-	 * that dw_hdmi_set_content_protection() is currently running (and just
-	 * about to delete this timer) and it will reschedule us soon.
-	 *
-	 * ...or dw_hdmi_kill_hdcp_enable_timer() is running and it will do
-	 * the work.
-	 */
-	if (mutex_trylock(&hdmi->hdcp_enable_mutex)) {
-		if (hdmi->hdcp_enable)
-			hdmi_enable_hdcp_encry(hdmi);
-		else
-			hdmi_close_hdcp_auth(hdmi);
-
-		mutex_unlock(&hdmi->hdcp_enable_mutex);
-	}
-}
-
 static void dw_hdmi_set_content_protection(struct dw_hdmi *hdmi,
 					   struct drm_mode_object *obj,
 					   struct drm_property *property,
 					   uint64_t val)
 {
 	/*
-	 * At this moment HDMI video signal is already translating, so if we
-	 * want to enable and don't want break the video signal flip the
-	 * screen, we need wait until the HDMI HDCP authentication process is
-	 * over before taking the last step.  We solve this by setting a timer
-	 * for 150ms from now to take the last step.
+	 * For enable: we start authentication.  When that finishes we'll
+	 * get an interrupt and turn on encryption.
 	 *
-	 * The 150ms just come from test data, with this delay monitor could
-	 * switch HDCP status without any flip.
+	 * For disable: we just turn off encryption.  There's no need to
+	 * undo the HDCP auth.
 	 */
 
-	mutex_lock(&hdmi->hdcp_enable_mutex);
+	dev_info(hdmi->dev, "DOUG: HDCP %s = %d\n", __func__, (int)val);
 
-	_dw_hdmi_kill_hdcp_enable_timer(hdmi);
-	hdmi->hdcp_enable = (val == DRM_MODE_CONTENT_PROTECTION_DESIRED);
-
-	if (hdmi->hdcp_enable)
-		hdmi_start_hdcp_auth(hdmi);
-	else
+	switch (val) {
+	case DRM_MODE_CONTENT_PROTECTION_UNDESIRED:
 		hdmi_disable_hdcp_encry(hdmi);
+		break;
+	case DRM_MODE_CONTENT_PROTECTION_DESIRED:
+		hdmi_lock_hdcp_state(hdmi);
+		if (hdmi->hdcp_state == DW_HDMI_HDCP_STATE_AUTH_DONE)
+			_hdmi_enable_hdcp_encry(hdmi);
+		else
+			_hdmi_start_hdcp_auth(hdmi);
+		hdmi_unlock_hdcp_state(hdmi);
 
-	mutex_unlock(&hdmi->hdcp_enable_mutex);
-
-	mod_timer(&hdmi->hdcp_enable_timer, jiffies + msecs_to_jiffies(150));
+		break;
+	case DRM_MODE_CONTENT_PROTECTION_ENABLED:
+		/*
+		 * Don't expect to get here.  Userspace will just set to
+		 * desired and expects us to set to enabled.  When we set
+		 * to enabled we don't end up here.
+		 */
+		WARN_ON(1);
+		break;
+	default:
+		WARN_ON(1);
+	}
 }
 
 static int dw_hdmi_connector_set_property(struct drm_connector *connector,
@@ -2225,28 +2276,32 @@ static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 	if (hdmi->i2c)
 		ret = dw_hdmi_i2c_irq(hdmi);
 
+	/*
+	 * Handle things that will wake the thread below by:
+	 * 1. Mask them (they'll be unmasked by the thread)
+	 * 2. Make sure we return IRQ_WAKE_THREAD.  Even if we handled an
+	 *    I2C interrupt we need to override here.
+	 *
+	 * We always process all things that might wake the thread.  We don't
+	 * worry about locking around writing the mask/unmask registers
+	 * because (at the moment) we always enable "all the interrupts we
+	 * care about" or "none of the interrupts".  With an 8-bit write this
+	 * should always be atomic.  Whenever we write we'll return
+	 * IRQ_WAKE_THREAD so we're guaranteed to run our thread.  If
+	 * someone else unmutes, worst case is that we'll end up right back
+	 * here and mute again (and run our thread an extra time).
+	 */
+
 	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
 	if (hdcp_stat) {
 		hdmi_writeb(hdmi, ~0, HDMI_A_APIINTMSK);
-		return IRQ_WAKE_THREAD;
+		ret = IRQ_WAKE_THREAD;
 	}
 
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat) {
-		/*
-		 * We don't protect the mute register though there are possible
-		 * races with other people setting this.  There should be no
-		 * problem because:
-		 * - It's an 8-bit write, so impossible for it to not be atomic.
-		 * - This is the only place we mute and we'll return
-		 *   IRQ_WAKE_THREAD here, so we're guaranteed to run our
-		 *   threaded interrupt handler later and unmute.  If the thread
-		 *   is already running when we're here it will run again.
-		 * - If some other call unmutes, worst case is that we'll just
-		 *   end up right back here and mute again.
-		 */
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
-		return IRQ_WAKE_THREAD;
+		ret = IRQ_WAKE_THREAD;
 	}
 
 	return ret;
@@ -2311,26 +2366,63 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 	}
 
 	/*
-	 * Clear any other interrupts just to be nice.  They should always
-	 * be muted anyway, though.
+	 * Clear any other PHY_STAT0 interrupts just to be nice.
+	 * They should always be muted anyway, though.
 	 */
 	if (intr_stat)
 		hdmi_writeb(hdmi, intr_stat, HDMI_IH_PHY_STAT0);
-
-	/* Clear all HDCP interrupts */
-	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
-	if (hdcp_stat)
-		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
 
 	/*
 	 * If HDCP auth successfully, then set "Content protection"
 	 * to "Enabled"
 	 */
-	if (hdcp_stat & HDMI_A_APIINTSTAT_HDCP_ENGAGED)
-		hdmi_set_hdcp_drm_property(hdmi,
-				DRM_MODE_CONTENT_PROTECTION_ENABLED);
+	hdcp_stat = hdmi_readb(hdmi, HDMI_A_APIINTSTAT);
+	if (hdcp_stat & HDMI_A_APIINTSTAT_HDCP_ENGAGED) {
+		dev_info(hdmi->dev, "DOUG: %s %d: HDCP Engaged\n",
+			 __func__, __LINE__);
 
-	/* Unmute interrupts */
+		hdmi_writeb(hdmi, HDMI_A_APIINTSTAT_HDCP_ENGAGED,
+			    HDMI_A_APIINTCLR);
+		hdcp_stat &= ~HDMI_A_APIINTSTAT_HDCP_ENGAGED;
+
+		WARN_ON(!hdmi_is_hdcp_state_locked(hdmi));
+		hdmi->hdcp_state = DW_HDMI_HDCP_STATE_AUTH_DONE;
+		hdmi_unlock_hdcp_state(hdmi);
+
+		/* Always grab mode config mutex before state mutex */
+		mutex_lock(&hdmi->connector.dev->mode_config.mutex);
+		hdmi_lock_hdcp_state(hdmi);
+		hdmi->hdcp_state = DW_HDMI_HDCP_STATE_AUTH_DONE;
+		_hdmi_enable_hdcp_encry(hdmi);
+		_hdmi_set_hdcp_drm_property(hdmi,
+			DRM_MODE_CONTENT_PROTECTION_ENABLED);
+		hdmi_unlock_hdcp_state(hdmi);
+		mutex_unlock(&hdmi->connector.dev->mode_config.mutex);
+	}
+
+	/* We seem to get this if we had a bad key */
+	if (hdcp_stat & HDMI_A_APIINTSTAT_HDCP_FAILED) {
+		dev_info(hdmi->dev, "DOUG: %s %d: HDCP Failed\n",
+			 __func__, __LINE__);
+
+		hdmi_writeb(hdmi, HDMI_A_APIINTSTAT_HDCP_FAILED,
+			    HDMI_A_APIINTCLR);
+		hdcp_stat &= ~HDMI_A_APIINTSTAT_HDCP_FAILED;
+
+		dev_warn(hdmi->dev, "Problem enabling HDCP\n");
+
+		/* Stop trying to do auth so we can do i2c again */
+		WARN_ON(!hdmi_is_hdcp_state_locked(hdmi));
+		_hdmi_close_hdcp_auth(hdmi);
+		hdmi_unlock_hdcp_state(hdmi);
+	}
+
+	if (hdcp_stat) {
+		dev_warn(hdmi->dev, "Unexpected HDCP irq %#x\n", hdcp_stat);
+		hdmi_writeb(hdmi, hdcp_stat, HDMI_A_APIINTCLR);
+	}
+
+	/* Unmute/unmask interrupts */
 	hdmi_writeb(hdmi, ~HDMI_IH_PHY_STAT0_HPD, HDMI_IH_MUTE_PHY_STAT0);
 	hdmi_writeb(hdmi, 0, HDMI_A_APIINTMSK);
 
@@ -2340,6 +2432,7 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 {
 	struct drm_encoder *encoder = hdmi->encoder;
+	struct drm_mode_config *mode_config;
 	struct drm_bridge *bridge;
 	int ret;
 
@@ -2366,6 +2459,11 @@ static int dw_hdmi_register(struct drm_device *drm, struct dw_hdmi *hdmi)
 	drm_connector_init(drm, &hdmi->connector, &dw_hdmi_connector_funcs,
 			   DRM_MODE_CONNECTOR_HDMIA);
 
+	mode_config = &hdmi->connector.dev->mode_config;
+	drm_object_attach_property(&hdmi->connector.base,
+				   mode_config->content_protection_property,
+				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
+
 	hdmi->connector.encoder = encoder;
 
 	drm_mode_connector_attach_encoder(&hdmi->connector, encoder);
@@ -2377,8 +2475,6 @@ int dw_hdmi_config_hdcp_key(struct device *dev,
 			    const struct dw_hdmi_hdcp_key_1x *keys)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
-	struct drm_connector *connector = &hdmi->connector;
-	struct drm_mode_config *mode_config = &connector->dev->mode_config;
 	int ret;
 
 	if (!keys)
@@ -2394,24 +2490,12 @@ int dw_hdmi_config_hdcp_key(struct device *dev,
 	hdmi->is_hdcp_key_present = true;
 	hdmi->hdcp_key = *keys;
 
+	ret = _hdmi_write_hdcp_key(hdmi);
 	mutex_unlock(&hdmi->hdcp_key_mutex);
-
-	ret = hdmi_write_hdcp_key(hdmi);
 	if (ret) {
 		dev_err(dev, "Failed to write HDCP key to HDMI IP\n");
 		return ret;
 	}
-
-	/*
-	 * Init the content protection property after HDCP key is
-	 * presented, and we can avoid that user space tries to
-	 * enabled HDCP encryption when the HDCP key isn't presented,
-	 * caused "Content Protection" drm property would only be
-	 * found after property attached.
-	 */
-	drm_object_attach_property(&hdmi->connector.base,
-				   mode_config->content_protection_property,
-				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
 
 	return 0;
 }
@@ -2444,9 +2528,6 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	mutex_init(&hdmi->audio_mutex);
 	mutex_init(&hdmi->hpd_mutex);
 	mutex_init(&hdmi->hdcp_key_mutex);
-	mutex_init(&hdmi->hdcp_enable_mutex);
-	setup_timer(&hdmi->hdcp_enable_timer, dw_hdmi_hdcp_enable_timer,
-		    (unsigned long)hdmi);
 
 	spin_lock_init(&hdmi->reg_lock);
 
@@ -2614,9 +2695,6 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data)
 {
 	struct dw_hdmi *hdmi = dev_get_drvdata(dev);
 
-	/* Just in case someone set content protection just before unbind */
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
-
 	if (!IS_ERR(hdmi->audio_pdev))
 		platform_device_unregister(hdmi->audio_pdev);
 
@@ -2646,8 +2724,6 @@ int dw_hdmi_suspend(struct device *dev)
 	if (!hdmi)
 		return 0;
 
-	dw_hdmi_kill_hdcp_enable_timer(hdmi);
-
 	hdmi_mute_interrupts(hdmi);
 
 	return 0;
@@ -2671,6 +2747,9 @@ int dw_hdmi_resume(struct device *dev)
 	 * interrupt registers reset default to mute, and HDCP key be
 	 * cleared, so we need to need to reconfigure the interrupt and
 	 * re-write HDCP key.
+	 *
+	 * We must write the key before the interrupt since the interrupt
+	 * might result in us needing the HDCP key.
 	 */
 	hdmi_write_hdcp_key(hdmi);
 	hdmi_init_interrupts(hdmi);

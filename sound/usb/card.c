@@ -34,6 +34,8 @@
 
 
 #include <linux/bitops.h>
+#include <linux/cpu.h>
+#include <linux/cpufreq.h>
 #include <linux/init.h>
 #include <linux/list.h>
 #include <linux/slab.h>
@@ -45,6 +47,8 @@
 #include <linux/usb/audio.h>
 #include <linux/usb/audio-v2.h>
 #include <linux/module.h>
+
+#include <soc/rockchip/dmc-sync.h>
 
 #include <sound/control.h>
 #include <sound/core.h>
@@ -455,6 +459,48 @@ static int snd_usb_audio_create(struct usb_device *dev, int idx,
 	return 0;
 }
 
+#if defined(CONFIG_CPU_FREQ)
+
+static unsigned int usb_snd_min_fre;
+static unsigned int usb_snd_freq_count;
+extern unsigned int get_cpufreq_force_min_freq(unsigned int cpu);
+
+/**
+ * edp_cpufreq_policy_notifier - Notifier callback for cpufreq policy change.
+ * @nb:	struct notifier_block * with callback info.
+ * @event: value showing cpufreq event for which this function invoked.
+ * @data: callback-specific data
+ *
+ * Callback to highjack the notification on cpufreq policy transition.
+ * Every time there is a change in policy, we will intercept and
+ * update the cpufreq policy with edp constraints.
+ *
+ * Return: 0 (success)
+ */
+static int usb_snd_policy_notifier_block(struct notifier_block *nb,
+				       unsigned long event, void *data)
+{
+	struct cpufreq_policy *policy = data;
+
+	if (event != CPUFREQ_ADJUST)
+		return 0;
+
+	/* Limit min freq for usb pcm. */
+	cpufreq_verify_within_limits(policy, usb_snd_min_fre, UINT_MAX);
+
+	return 0;
+}
+
+/* Notifier for cpufreq policy change */
+static struct notifier_block usb_snd_cpufreq_notifier_block = {
+	.notifier_call = usb_snd_policy_notifier_block,
+};
+#endif
+
+#if defined(CONFIG_ARM_RK3288_DMC_DEVFREQ)
+bool usb_audio_dmc_disabled;
+#endif
+
 /*
  * probe the active usb device
  *
@@ -585,6 +631,27 @@ static void snd_usb_audio_disconnect(struct usb_device *dev,
 	if (chip == (void *)-1L)
 		return;
 
+	/* when unplug usb audio,
+	 * recovery cpu min frequency,
+	 * and enable dmc
+	 */
+	#if defined(CONFIG_CPU_FREQ)
+		usb_snd_freq_count--;
+		if (usb_snd_min_fre && usb_snd_freq_count == 0) {
+			usb_snd_min_fre = 0;
+			cpufreq_update_policy(0);
+			cpufreq_unregister_notifier(
+				&usb_snd_cpufreq_notifier_block,
+					CPUFREQ_POLICY_NOTIFIER);
+		}
+	#endif
+	#if defined(CONFIG_ARM_RK3288_DMC_DEVFREQ)
+		if (usb_audio_dmc_disabled) {
+			rockchip_dmc_enable();
+			usb_audio_dmc_disabled = false;
+		}
+	#endif
+
 	card = chip->card;
 	down_write(&chip->shutdown_rwsem);
 	chip->shutdown = 1;
@@ -625,8 +692,31 @@ static int usb_audio_probe(struct usb_interface *intf,
 			   const struct usb_device_id *id)
 {
 	struct snd_usb_audio *chip;
+
 	chip = snd_usb_audio_probe(interface_to_usbdev(intf), intf, id);
 	if (chip) {
+
+	/*
+	 * when plug in usb audio device,
+	 * set the cpu min frequency define in dts
+	 * disable dmc
+	 */
+	#ifdef CONFIG_CPU_FREQ
+		usb_snd_min_fre = get_cpufreq_force_min_freq(0);
+		if (usb_snd_min_fre && usb_snd_freq_count == 0) {
+			cpufreq_register_notifier(
+				&usb_snd_cpufreq_notifier_block,
+					CPUFREQ_POLICY_NOTIFIER);
+				cpufreq_update_policy(0);
+		}
+		usb_snd_freq_count++;
+	#endif
+	#ifdef CONFIG_ARM_RK3288_DMC_DEVFREQ
+		if (!usb_audio_dmc_disabled) {
+			rockchip_dmc_disable();
+			usb_audio_dmc_disabled = true;
+		}
+	#endif
 		usb_set_intfdata(intf, chip);
 		return 0;
 	} else

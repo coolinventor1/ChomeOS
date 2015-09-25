@@ -16,6 +16,24 @@
       "revId": "166e58c66395a7334a8ac87b817de5442f2ebd11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_9b3fc39e",
+        "filename": "block/blk-lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-25T18:33:26Z",
+      "side": 1,
+      "message": "You are right -this comment is true when MMC_CAP2_HC_ERASE_SZ is set and https://chromium-review.googlesource.com/#/c/301461/ did that before (I\u0027ve dropped that CL).\n\n\nGwendal and I talked at length about the role of pref_erase_size and I see now the role of three distinct fields:\nerase_size: minimum size for Secure Erase (DISCARD/TRIM operate at LBA size granularity). Usually the erase group size if the device supplies that information.\n\npref_erase_size: maximum chunk size selected by kernel (and is usually the erase group size also in our case.)\n\nmax_discard_size: use pref_erase_size if set. Gwendal and I agree this needs to be much bigger for SECURE_ERASE though he thinks there maybe other workloads/configurations that will cause 4GB to be unacceptable to upstream. I\u0027ll test with 16MB or bigger to see what the performance impact might be.",
+      "parentUuid": "ce582944_bd13b38f",
+      "revId": "166e58c66395a7334a8ac87b817de5442f2ebd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

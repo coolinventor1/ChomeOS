@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e4c398b_39a593a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-09-25T06:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9dbc304_f07140d8",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9dbc304_906eb4f3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2015-09-17T16:51:56Z",
       "side": 1,
       "message": "Does this also apply to rear sensor? We can unplug rear sensor too.",
+      "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_9af7d14f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-09-25T06:05:39Z",
+      "side": 1,
+      "message": "it doesn\u0027t matter which sensor it is. /dev/imx*** won\u0027t be generated. But I didn\u0027t test the back sensor.",
+      "parentUuid": "c9dbc304_906eb4f3",
       "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "ee616dea_52b7050d",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-09-25T06:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ca9f39_4b98a56b",
+      "range": {
+        "startLine": 704,
+        "startChar": 11,
+        "endLine": 704,
+        "endChar": 27
+      },
+      "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9de8ff4_6feb31b2",
         "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2015-09-17T16:51:56Z",
       "side": 1,
       "message": "A minor issue here. If err \u003d 0, but module_id[0] !\u003d 0x02 || module_id[1] !\u003d 0x08, this method will still return 0, although the misc device is not registered.\n\nThis can be rewritten like \n\nerr \u003d imx208_read_reg(...);\nerr |\u003d imx208_read_reg(...);\nif (!err \u0026\u0026 (module_id[0] !\u003d 0x02 || ...)) {\n   err \u003d ....;\n}\n\nerr |\u003d imx208_power_off(pw);\n\nif (err) {\n   dev_err(...);\n   return err;\n}\n\nThen you only need to have one imx208_power_off() here.",
+      "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_d0952a2c",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-09-25T06:05:39Z",
+      "side": 1,
+      "message": "fixed. also fixed similar logic in IMX219",
+      "parentUuid": "a9de8ff4_6feb31b2",
       "revId": "d76dae70645d55d61ed41cd2185a2770ce015b67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

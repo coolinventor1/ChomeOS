@@ -12,3 +12,4 @@ config DRM_PTN3460
 	select DRM_KMS_HELPER
 	---help---
 
+source "drivers/gpu/drm/bridge/anx78xx/Kconfig"

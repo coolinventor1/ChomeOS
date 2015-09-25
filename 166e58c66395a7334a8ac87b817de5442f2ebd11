@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce582944_bd13b38f",
+        "filename": "block/blk-lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-09-25T08:43:28Z",
+      "side": 1,
+      "message": "not true. Instrumenting the kernel. max_discard is set to 1024 sectors: [512k], card-\u003epref_erase.\nin mmc_init_erase: \ncard-\u003epref_erase \u003d card-\u003eext_csd.hc_erase_size,\nwhich is ext_csd[HC_ERASE_GRP_SIZE] \u003c\u003c 10, \n\nIf we go the timeout route, the calculation is too conservative: the mmc host max_busy_timeout is set to 672ms, given the advertise timeout for an erase sector [512k] is 300ms, we can not erase at all.\n\nEven if we had a busy timeout at 30s, we could not erase more than ~150MB, so it is still not great.\n\nI would push limits.max_discard_sectors in the mmc layer. The current calculation is too conservative.\n\nWe could change card-\u003epref_erase in mmc_init_erase:\n- do not use hc_erase_size when not use\n- if we go the non hc path, currently, everything over 1GB is 4MB erase size. How much do you need :-).",
+      "revId": "166e58c66395a7334a8ac87b817de5442f2ebd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

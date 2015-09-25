@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e80f1c5_f9a29312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-25T07:54:56Z",
+      "side": 1,
+      "message": "CONFIG_THERMAL_DEFAULT_GOV_POWER_ALLOCATOR",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "6e62c4f6371a3678b520f1a9788fd48be0aec4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

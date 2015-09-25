@@ -16,6 +16,24 @@
       "revId": "8cb8ca4a282ba7e3ada72aa9b9479cc951637d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e80f1c5_d9f8f784",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-09-25T02:58:16Z",
+      "side": 1,
+      "message": "I restored the patch that Sean reverted and tested it.",
+      "parentUuid": "0e6de1ec_1ae73da8",
+      "revId": "8cb8ca4a282ba7e3ada72aa9b9479cc951637d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

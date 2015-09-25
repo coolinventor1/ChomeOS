@@ -159,6 +159,9 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 	struct device_node *smi_node;
 	struct platform_device *smi_pdev;
 
+	if (!dev->pm_domain)
+		return -EPROBE_DEFER;
+
 	larbpriv = devm_kzalloc(dev, sizeof(*larbpriv), GFP_KERNEL);
 	if (!larbpriv)
 		return -ENOMEM;
@@ -223,6 +226,9 @@ static int mtk_smi_probe(struct platform_device *pdev)
 	struct mtk_smi_common *smipriv;
 	int ret;
 
+	if (!dev->pm_domain)
+		return -EPROBE_DEFER;
+
 	smipriv = devm_kzalloc(dev, sizeof(*smipriv), GFP_KERNEL);
 	if (!smipriv)
 		return -ENOMEM;
@@ -281,5 +287,4 @@ err_unreg_smi:
 	platform_driver_unregister(&mtk_smi_driver);
 	return ret;
 }
-
-subsys_initcall(mtk_smi_init);
+module_init(mtk_smi_init);

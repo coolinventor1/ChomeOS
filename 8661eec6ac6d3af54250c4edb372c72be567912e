@@ -34,6 +34,42 @@
       "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aede95f4_cf733d6d",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-25T03:08:15Z",
+      "side": 1,
+      "message": "That sounds pretty cool! I will prepare follow up patch according to your suggestion and invite you to review. Thanks! :)",
+      "parentUuid": "6e4d7d85_df91c311",
+      "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aede95f4_2f5f69d2",
+        "filename": "drivers/iommu/tegra-smmu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-09-25T03:08:15Z",
+      "side": 1,
+      "message": "The section is freed below (tegra_smmu_pte_put_use_range). So we should be fine here? And yes, it\u0027s better to continue the next section even the current one is freed. Will fix it.",
+      "parentUuid": "4e4c398b_d373fe23",
+      "revId": "8661eec6ac6d3af54250c4edb372c72be567912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

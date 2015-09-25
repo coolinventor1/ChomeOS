@@ -34,6 +34,8 @@
 
 
 #include <linux/bitops.h>
+#include <linux/cpu.h>
+#include <linux/cpufreq.h>
 #include <linux/init.h>
 #include <linux/list.h>
 #include <linux/slab.h>
@@ -45,6 +47,8 @@
 #include <linux/usb/audio.h>
 #include <linux/usb/audio-v2.h>
 #include <linux/module.h>
+
+#include <soc/rockchip/dmc-sync.h>
 
 #include <sound/control.h>
 #include <sound/core.h>
@@ -618,6 +622,84 @@ static void snd_usb_audio_disconnect(struct usb_device *dev,
 	}
 }
 
+#if defined(CONFIG_CPU_FREQ_GOV_INTERACTIVE) && defined(CONFIG_ARCH_ROCKCHIP)
+
+static unsigned int usb_snd_min_fre;
+
+/* Get the supported maximum cpu frequency */
+static unsigned int usb_snd_get_max_cpu_freq(void)
+{
+	struct cpufreq_frequency_table *table = cpufreq_frequency_get_table(0);
+	unsigned int freq = 0;
+	int i;
+
+	for (i = 0; table[i].frequency != CPUFREQ_TABLE_END; i++) {
+		if (table[i].frequency == CPUFREQ_ENTRY_INVALID)
+			continue;
+
+		if (table[i].frequency > freq)
+			freq = table[i].frequency;
+	}
+
+	return freq;
+}
+
+/* Get the support minmum cpu frequency */
+static unsigned int usb_snd_get_min_cpu_freq(void)
+{
+	struct cpufreq_frequency_table *table = cpufreq_frequency_get_table(0);
+	int i = 0;
+	unsigned int freq = table[i].frequency;
+
+	for (i = 0; table[i].frequency != CPUFREQ_TABLE_END; i++) {
+		if (table[i].frequency == CPUFREQ_ENTRY_INVALID)
+			continue;
+
+		if (table[i].frequency < freq)
+			freq = table[i].frequency;
+	}
+
+	return freq;
+}
+
+/**
+ * edp_cpufreq_policy_notifier - Notifier callback for cpufreq policy change.
+ * @nb:	struct notifier_block * with callback info.
+ * @event: value showing cpufreq event for which this function invoked.
+ * @data: callback-specific data
+ *
+ * Callback to highjack the notification on cpufreq policy transition.
+ * Every time there is a change in policy, we will intercept and
+ * update the cpufreq policy with edp constraints.
+ *
+ * Return: 0 (success)
+ */
+static int usb_snd_policy_notifier_block(struct notifier_block *nb,
+				       unsigned long event, void *data)
+{
+	struct cpufreq_policy *policy = data;
+	unsigned int max_freq;
+
+	if (event != CPUFREQ_ADJUST)
+		return 0;
+
+	max_freq = usb_snd_get_max_cpu_freq();
+
+	/* Limit min freq for usb pcm. */
+	cpufreq_verify_within_limits(policy, usb_snd_min_fre, max_freq);
+
+	return 0;
+}
+
+/* Notifier for cpufreq policy change */
+static struct notifier_block usb_snd_cpufreq_notifier_block = {
+	.notifier_call = usb_snd_policy_notifier_block,
+};
+#endif
+
+#ifdef CONFIG_ARM_RK3288_DMC_DEVFREQ
+bool usb_audio_dmc_disabled;
+#endif
 /*
  * new 2.5 USB kernel API
  */
@@ -625,8 +707,28 @@ static int usb_audio_probe(struct usb_interface *intf,
 			   const struct usb_device_id *id)
 {
 	struct snd_usb_audio *chip;
+
 	chip = snd_usb_audio_probe(interface_to_usbdev(intf), intf, id);
 	if (chip) {
+	#ifdef CONFIG_ARCH_ROCKCHIP
+
+	/* when plug in usb speaker,
+	 * set the cpu min frequency to 816M
+	 * disable dmc
+	 */
+	#ifdef CONFIG_CPU_FREQ_GOV_INTERACTIVE
+		cpufreq_register_notifier(&usb_snd_cpufreq_notifier_block,
+						CPUFREQ_POLICY_NOTIFIER);
+		usb_snd_min_fre = 816000;
+		cpufreq_update_policy(0);
+	#endif
+	#ifdef CONFIG_ARM_RK3288_DMC_DEVFREQ
+		if (!usb_audio_dmc_disabled && rockchip_dmc_enabled()) {
+			rockchip_dmc_disable();
+			usb_audio_dmc_disabled = true;
+		}
+	#endif
+	#endif
 		usb_set_intfdata(intf, chip);
 		return 0;
 	} else
@@ -635,6 +737,25 @@ static int usb_audio_probe(struct usb_interface *intf,
 
 static void usb_audio_disconnect(struct usb_interface *intf)
 {
+	#ifdef CONFIG_ARCH_ROCKCHIP
+
+	/* when unplug usb speaker,
+	 * recovery cpu min frequency,
+	 * and enable dmc
+	 */
+	#ifdef CONFIG_CPU_FREQ_GOV_INTERACTIVE
+		usb_snd_min_fre = usb_snd_get_min_cpu_freq();
+		cpufreq_update_policy(0);
+		cpufreq_unregister_notifier(&usb_snd_cpufreq_notifier_block,
+					CPUFREQ_POLICY_NOTIFIER);
+	#endif
+	#ifdef CONFIG_ARM_RK3288_DMC_DEVFREQ
+		if (usb_audio_dmc_disabled) {
+			rockchip_dmc_enable();
+			usb_audio_dmc_disabled = false;
+		}
+	#endif
+	#endif
 	snd_usb_audio_disconnect(interface_to_usbdev(intf),
 				 usb_get_intfdata(intf));
 }

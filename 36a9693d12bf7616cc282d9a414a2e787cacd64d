@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d385368b_c0b0be18",
+        "filename": "sound/soc/intel/bdw-rt5650.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-09-26T05:58:05Z",
+      "side": 1,
+      "message": "remote and local re confusing.  at least worthy of a comment",
+      "revId": "36a9693d12bf7616cc282d9a414a2e787cacd64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

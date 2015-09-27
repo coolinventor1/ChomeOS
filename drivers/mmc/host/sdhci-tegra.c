@@ -215,11 +215,11 @@ static int sdhci_tegra_get_max_tuning_iterations(struct sdhci_host *sdhci)
 
 	switch (sdhci->mmc->ios.timing) {
 	case MMC_TIMING_UHS_SDR50:
+	case MMC_TIMING_UHS_SDR104:
+	case MMC_TIMING_MMC_HS200:
 		hw_tuning_iterations = SDHCI_VNDR_TUN_CTRL0_TUN_ITERATIONS_256;
 		ret = 256;
 		break;
-	case MMC_TIMING_UHS_SDR104:
-	case MMC_TIMING_MMC_HS200:
 	case MMC_TIMING_MMC_HS400:
 	default:
 		hw_tuning_iterations = SDHCI_VNDR_TUN_CTRL0_TUN_ITERATIONS_128;

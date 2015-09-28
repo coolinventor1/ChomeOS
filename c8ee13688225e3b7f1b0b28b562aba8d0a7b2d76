@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce582944_43929588",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-09-28T16:15:11Z",
+      "side": 1,
+      "message": "Can we make this change separate from the bdw-specific changes?  Also this should be a layup to upsteam with the TDM support",
+      "revId": "c8ee13688225e3b7f1b0b28b562aba8d0a7b2d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

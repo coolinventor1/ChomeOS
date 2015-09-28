@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eececd75_e4b474b6",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/class.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:35Z",
+      "side": 1,
+      "message": "Oh, missed that style.",
+      "parentUuid": "aede95f4_322fcec0",
+      "range": {
+        "startLine": 599,
+        "startChar": 5,
+        "endLine": 599,
+        "endChar": 6
+      },
+      "revId": "4f355fea6f933d58a0aea5315872c8bf79f08d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ed241e7_35257aed",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-28T10:17:49Z",
       "side": 1,
       "message": "Not sure if we need this at info level? Maybe debug?",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 8
+      },
+      "revId": "4f355fea6f933d58a0aea5315872c8bf79f08d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb5e1d9_7ddd53f7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:35Z",
+      "side": 1,
+      "message": "Yeah, debug would be enough, I\u0027ll change it.",
+      "parentUuid": "0ed241e7_35257aed",
       "range": {
         "startLine": 327,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0eb5e1d9_9dd147e4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:35Z",
+      "side": 1,
+      "message": "Refactor leftovers probably, thanks",
+      "parentUuid": "aede95f4_d243e27a",
+      "range": {
+        "startLine": 329,
+        "startChar": 1,
+        "endLine": 329,
+        "endChar": 10
+      },
+      "revId": "4f355fea6f933d58a0aea5315872c8bf79f08d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6fade4_a2270492",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 12
@@ -82,6 +154,30 @@
       "writtenOn": "2015-09-28T10:17:49Z",
       "side": 1,
       "message": "What is the reason to have this union?",
+      "range": {
+        "startLine": 337,
+        "startChar": 1,
+        "endLine": 339,
+        "endChar": 2
+      },
+      "revId": "4f355fea6f933d58a0aea5315872c8bf79f08d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec27958_d7139e8e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:35Z",
+      "side": 1,
+      "message": "Consistency. This style is everywhere.\n\nTry \"grep \u0027\\*args \u003d data\u0027 * -R -B2\"",
+      "parentUuid": "ee6fade4_a2270492",
       "range": {
         "startLine": 337,
         "startChar": 1,

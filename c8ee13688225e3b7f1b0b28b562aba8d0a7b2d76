@@ -16,6 +16,24 @@
       "revId": "c8ee13688225e3b7f1b0b28b562aba8d0a7b2d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_bf6a7d27",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3144,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-09-28T20:42:51Z",
+      "side": 1,
+      "message": "Done. Separated out this change to https://chromium-review.googlesource.com/#/c/302677 and sent to upstream.",
+      "parentUuid": "ce582944_43929588",
+      "revId": "c8ee13688225e3b7f1b0b28b562aba8d0a7b2d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

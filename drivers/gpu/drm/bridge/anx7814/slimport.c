@@ -11,6 +11,7 @@
  * GNU General Public License for more details.
  *
  */
+#include <drm/drm_crtc.h>
 #include "slimport.h"
 
 /* Enable or Disable HDCP by default */
@@ -64,6 +65,7 @@ struct anx7816_platform_data {
 };
 
 struct anx7816_data {
+	struct drm_bridge bridge;
 	struct anx7816_platform_data *pdata;
 	struct delayed_work work;
 	struct workqueue_struct *workqueue;
@@ -936,6 +938,54 @@ static int anx7816_parse_dt(struct device *dev,
 }
 #endif
 
+static int anx7816_attach(struct drm_bridge *bridge)
+{
+	return 0;
+}
+
+static bool anx7816_mode_fixup(struct drm_bridge *bridge,
+			       const struct drm_display_mode *mode,
+			       struct drm_display_mode *adjusted_mode)
+{
+	if ((sp_get_link_bw() == 0xa && mode->clock > 74250) ||
+	    (mode->flags & DRM_MODE_FLAG_INTERLACE))
+		return false;
+
+	return true;
+}
+
+static void anx7816_disable(struct drm_bridge *bridge)
+{
+}
+
+static void anx7816_post_disable(struct drm_bridge *bridge)
+{
+}
+
+static void anx7816_mode_set(struct drm_bridge *bridge,
+			     struct drm_display_mode *mode,
+			     struct drm_display_mode *adjusted_mode)
+{
+}
+
+static void anx7816_pre_enable(struct drm_bridge *bridge)
+{
+}
+
+static void anx7816_enable(struct drm_bridge *bridge)
+{
+}
+
+static const struct drm_bridge_funcs anx7816_bridge_funcs = {
+	.attach = anx7816_attach,
+	.mode_fixup = anx7816_mode_fixup,
+	.disable = anx7816_disable,
+	.post_disable = anx7816_post_disable,
+	.mode_set = anx7816_mode_set,
+	.pre_enable = anx7816_pre_enable,
+	.enable = anx7816_enable,
+};
+
 static int anx7816_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -1062,6 +1112,14 @@ static int anx7816_i2c_probe(struct i2c_client *client,
 	}
 	#endif
 
+	anx7816->bridge.of_node = client->dev.of_node;
+	anx7816->bridge.funcs = &anx7816_bridge_funcs;
+	ret = drm_bridge_add(&anx7816->bridge);
+	if (ret < 0) {
+		pr_err("%s : drm_bridge_add failed\n", __func__);
+		goto err3;
+	}
+
 	ret = create_sysfs_interfaces(&client->dev);
 	if (ret < 0) {
 		pr_err("%s : sysfs register failed", __func__);
@@ -1117,7 +1175,15 @@ bool is_slimport_dp(void)
 EXPORT_SYMBOL(is_slimport_dp);
 unchar sp_get_link_bw(void)
 {
-	return sp_tx_cur_bw();
+	unchar dongle_bw_per_line, max_edid_bw;
+
+	sp_tx_get_rx_bw(&dongle_bw_per_line);
+	max_edid_bw = parse_edid_to_get_bandwidth();
+
+	if(dongle_bw_per_line > max_edid_bw)
+		return max_edid_bw;
+
+	return dongle_bw_per_line;
 }
 EXPORT_SYMBOL(sp_get_link_bw);
 void sp_set_link_bw(unchar link_bw)

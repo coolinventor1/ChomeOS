@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce666912_f8737123",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "nit: Could we have the values aligned (using tabs)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e6de1ec_7d11935b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "nit: Alignment of values.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e6de1ec_1d065727",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "Why union?",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 2
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e80f1c5_9c9fcdc5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "Do we need this to be nv_info() or should rather be a debugging message?",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 9
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e7bbdad_b895f52c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "nit: Need blank line after variable declarations.",
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ed241e7_d5198eb3",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-28T10:30:51Z",
+      "side": 1,
+      "message": "Do we need to change name of this variable in this patch? In introduces a lot of unrelated changes.",
+      "range": {
+        "startLine": 649,
+        "startChar": 6,
+        "endLine": 649,
+        "endChar": 13
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

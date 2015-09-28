@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ec27958_f7109a84",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:54Z",
+      "side": 1,
+      "message": "Ah. I don\u0027t usually care that much about alignment, don\u0027t know what is nouveau\u0027s general style",
+      "parentUuid": "ce666912_f8737123",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e6de1ec_7d11935b",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 16
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0e9a4178_d5c8eee0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:54Z",
+      "side": 1,
+      "message": "Consistency. This style is everywhere.\n\nTry \"grep \u0027\\*args \u003d data\u0027 * -R -B2\"",
+      "parentUuid": "0e6de1ec_1d065727",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 2
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e80f1c5_9c9fcdc5",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 16
@@ -82,6 +130,30 @@
       "writtenOn": "2015-09-28T10:30:51Z",
       "side": 1,
       "message": "Do we need this to be nv_info() or should rather be a debugging message?",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 9
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce074951_93893eae",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:54Z",
+      "side": 1,
+      "message": "debug would be fine, thanks",
+      "parentUuid": "8e80f1c5_9c9fcdc5",
       "range": {
         "startLine": 391,
         "startChar": 2,
@@ -122,6 +194,30 @@
       "writtenOn": "2015-09-28T10:30:51Z",
       "side": 1,
       "message": "Do we need to change name of this variable in this patch? In introduces a lot of unrelated changes.",
+      "range": {
+        "startLine": 649,
+        "startChar": 6,
+        "endLine": 649,
+        "endChar": 13
+      },
+      "revId": "c0911b86b52cb759f65163cac572c2b75372e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec3bd5a_182629fd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-09-28T10:46:54Z",
+      "side": 1,
+      "message": "\"ctxstat\" is added, and IMO a more explicit name for this too would be clearer now that there are two stat\u0027s. I can change it back though.",
+      "parentUuid": "0ed241e7_d5198eb3",
       "range": {
         "startLine": 649,
         "startChar": 6,

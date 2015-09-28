@@ -16,6 +16,24 @@
       "revId": "36a9693d12bf7616cc282d9a414a2e787cacd64d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_96b20a1c",
+        "filename": "sound/soc/intel/bdw-rt5650.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-09-28T20:41:21Z",
+      "side": 1,
+      "message": "Done. Changed the names and added more comments.\n\n\"Local\" and \"Remote\" were used on samus since one of the pair is on the main board, the other pair is on the camera module. It doesn\u0027t apply to buddy.",
+      "parentUuid": "d385368b_c0b0be18",
+      "revId": "36a9693d12bf7616cc282d9a414a2e787cacd64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

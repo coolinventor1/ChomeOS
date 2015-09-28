@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e4d7d85_1d299e20",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-09-28T13:47:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be !crtc\n\nfollowed by !fb",
+      "range": {
+        "startLine": 726,
+        "startChar": 5,
+        "endLine": 726,
+        "endChar": 24
+      },
+      "revId": "988036ff76d3508705b12d92ce0adbe8632f79aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_59da81a9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-09-28T13:47:10Z",
+      "side": 1,
+      "message": "Same nit here !crtc",
+      "range": {
+        "startLine": 919,
+        "startChar": 26,
+        "endLine": 919,
+        "endChar": 45
+      },
+      "revId": "988036ff76d3508705b12d92ce0adbe8632f79aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

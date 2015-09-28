@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee86cdd4_8360b598",
+        "filename": "Documentation/devicetree/bindings/vendor-prefixes.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "tab instead of space",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee616dea_f7cee2ba",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "As this describes driver implementation rather than device registers, I think AP3223_DEFAULT_CAL should be in the .c file.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_02a01208",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Insert an empty line to separate comment from first register constants.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_1644da39",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "nit: Tab align with column above.\nAlso, it appears this bit is in the same REG_SYS_INT register above.  Please combine (ie, update name and remove blank line separation).",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_e39c21d2",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Remove space.  Tab align with column above.\nReally \"INTCLEAR\"?",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_c39f9dc4",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Remove space.  Tab align with column.\nAlso, I see it documented as \"ALS Gain Register\", so the comment is more accurate than the name.  Please update the name to \"AP3223_REG_ALS_GAIN\" so we can remove the comment.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_e3a2e1e0",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "nit: Please rename PERSIS to PERSIST.  It seems a more natural word cutoff.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4d7d85_936a1f28",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "I recommend either uncommenting or removing.\nI do not see it documented, so I lean more toward removing.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_a326e5fa",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Change CONF to GAIN and remove comment.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_425e0a85",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Remove space and tab align the following.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_761af503",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Insert an empty line to separate the previous registers without field descriptions from the next register with field description.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_02581293",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Insert blank line.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_79ce6199",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "blank line.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_edfccfa6",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "These sections should each be moved adjacent to their register sections above.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_e8e4ca4f",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Remove space.  Tab align with column.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_4d819beb",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "INT CLEAR?\nLooks like bit 0 of the INT CLEAR register (0x02) above.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e470569_14cbab8c",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "Remove space.  Tab align with column.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e470569_9409db70",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "\"resolution\"",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_165e1984",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-09-28T22:25:52Z",
+      "side": 1,
+      "message": "What is the \"puls\" unit?  If unknown, stick with what is documented.\nWhat is \"DEIVER\"?\nLooks like the first four are for PS_GAIN (0x20), and the last four are for PS_LEDD (0x21).",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

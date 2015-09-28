@@ -238,9 +238,6 @@ static void hdmi_mask_writeb(struct dw_hdmi *hdmi, u8 data, unsigned int reg,
 
 static void dw_hdmi_i2c_init(struct dw_hdmi *hdmi)
 {
-	/* Software reset */
-	hdmi_writeb(hdmi, 0x00, HDMI_I2CM_SOFTRSTZ);
-
 	/* Set Standard Mode speed */
 	hdmi_writeb(hdmi, 0x03, HDMI_I2CM_DIV);
 
@@ -311,6 +308,9 @@ static int dw_hdmi_i2c_wait(struct dw_hdmi *hdmi)
 
 	stat = wait_for_completion_timeout(&i2c->cmp, HZ / 10);
 	if (!stat) {
+		/* Software reset I2CM */
+		hdmi_writeb(hdmi, 0x00, HDMI_I2CM_SOFTRSTZ);
+
 		/* If we can't unwedge, return timeout */
 		if (!dw_hdmi_i2c_unwedge(hdmi))
 			return -EAGAIN;

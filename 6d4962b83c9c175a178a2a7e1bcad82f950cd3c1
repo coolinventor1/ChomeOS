@@ -22,6 +22,30 @@
       "revId": "6d4962b83c9c175a178a2a7e1bcad82f950cd3c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f86a1765_d3091e3c",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-29T23:15:37Z",
+      "side": 1,
+      "message": "If dc_active if false, then I think this should already have been done by tegra_dsi_encoder_disable().",
+      "parentUuid": "ae5bf53d_7b977080",
+      "range": {
+        "startLine": 1796,
+        "startChar": 2,
+        "endLine": 1796,
+        "endChar": 36
+      },
+      "revId": "6d4962b83c9c175a178a2a7e1bcad82f950cd3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -61,6 +61,7 @@
 				reset-gpio2 = <&gpio TEGRA_GPIO(V, 6) GPIO_ACTIVE_LOW>;
 				backlight = <&backlight>;
 				slave = <&secondary_panel>;
+				touch = <&touchscreen>;
 			};
 		};
 	};

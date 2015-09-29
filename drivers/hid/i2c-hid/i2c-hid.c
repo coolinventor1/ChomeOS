@@ -144,6 +144,8 @@ struct i2c_hid {
 
 	wait_queue_head_t	wait;		/* For waiting the interrupt */
 
+	bool			reset;		/* held in reset by panel */
+
 	struct i2c_hid_platform_data pdata;
 };
 
@@ -335,6 +337,10 @@ static int i2c_hid_set_power(struct i2c_client *client, int power_state)
 
 	i2c_hid_dbg(ihid, "%s\n", __func__);
 
+	/* skip this when reset */
+	if (ihid->reset)
+		return 0;
+
 	ret = __i2c_hid_command(client, &hid_set_power_cmd, power_state,
 		0, NULL, 0, NULL, 0);
 	if (ret)
@@ -349,6 +355,10 @@ static int i2c_hid_hwreset(struct i2c_client *client)
 	int ret;
 
 	i2c_hid_dbg(ihid, "%s\n", __func__);
+
+	/* skip this when reset */
+	if (ihid->reset)
+		return 0;
 
 	ret = i2c_hid_set_power(client, I2C_HID_PWR_ON);
 	if (ret)
@@ -408,6 +418,9 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 static irqreturn_t i2c_hid_irq(int irq, void *dev_id)
 {
 	struct i2c_hid *ihid = dev_id;
+
+	if (ihid->reset)
+		return IRQ_HANDLED;
 
 	if (test_bit(I2C_HID_READ_PENDING, &ihid->flags))
 		return IRQ_HANDLED;
@@ -778,6 +791,24 @@ static struct hid_ll_driver i2c_hid_ll_driver = {
 	.raw_request = i2c_hid_raw_request,
 };
 
+int hid_reset_notify(struct i2c_client *client, int released)
+{
+	struct i2c_hid *ihid = i2c_get_clientdata(client);
+	struct hid_device *hid = ihid->hid;
+	int ret;
+
+	if (!released) {
+		ihid->reset = true;
+		return 0;
+	}
+	ihid->reset = false;
+	ret = i2c_hid_hwreset(client);
+	if (!ret && hid->driver && hid->driver->reset_resume)
+		ret = hid->driver->reset_resume(hid);
+	return ret;
+}
+EXPORT_SYMBOL(hid_reset_notify);
+
 static int i2c_hid_init_irq(struct i2c_client *client)
 {
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
@@ -1125,7 +1156,7 @@ static int i2c_hid_resume(struct device *dev)
 	if (device_may_wakeup(&client->dev))
 		disable_irq_wake(client->irq);
 
-	if (hid->driver && hid->driver->reset_resume) {
+	if (!ihid->reset && hid->driver && hid->driver->reset_resume) {
 		ret = hid->driver->reset_resume(hid);
 		return ret;
 	}

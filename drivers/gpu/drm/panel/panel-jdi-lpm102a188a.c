@@ -61,6 +61,7 @@ struct panel_jdi {
 	struct mipi_dsi_device *slave;
 	struct backlight_device *bl;
 	struct i2c_client *client;
+	struct i2c_client *touch;
 
 	struct regulator *supply;
 	struct regulator *ddi_supply;
@@ -255,6 +256,7 @@ out:
 	return ret;
 }
 
+extern int hid_reset_notify(struct i2c_client *client, int released);
 static int panel_jdi_unprepare(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
@@ -265,6 +267,8 @@ static int panel_jdi_unprepare(struct drm_panel *panel)
 
 	gpio_set_value(jdi->reset_gpio,
 		(jdi->reset_gpio_flags & GPIO_ACTIVE_LOW) ? 0 : 1);
+
+	hid_reset_notify(jdi->touch, 0);
 	gpio_set_value(jdi->reset_gpio2, 0);
 
 	/* T4 = 1ms */
@@ -385,8 +389,6 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	/* Specified by JDI @ 3ms, subject to change */
 	usleep_range(3000, 5000);
 
-	gpio_set_value(jdi->reset_gpio2, 1);
-
 	if (jdi->bl) {
 		ret = backlight_jdi_prepare(jdi);
 		if (ret)
@@ -456,11 +458,21 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	ret = mipi_dsi_dcs_exit_sleep_mode(jdi->slave);
 	if (ret < 0)
 		DRM_ERROR("failed to exit sleep mode: %d\n", ret);
+	/* then = jiffies + msecs_to_jiffies(150); */
+
+	/* 67ms between SleepOUT and deasserting touch reset */
+	msleep(70);
+	gpio_set_value(jdi->reset_gpio2, 1);
+
+	/* 60ms between deasserting touch reset and touch I2C */
+	msleep(70);
+	hid_reset_notify(jdi->touch, 1);
+
 	/*
 	 * We need to wait 150ms between mipi_dsi_dcs_exit_sleep_mode() and
 	 * mipi_dsi_dcs_set_display_on().
 	 */
-	msleep(150);
+	msleep(20);
 
 out:
 	mutex_unlock(&jdi->lock);
@@ -664,7 +676,7 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 	struct panel_jdi *jdi;
 	struct mipi_dsi_device *slave;
 	enum of_gpio_flags gpio_flags;
-	struct device_node *i2c_np;
+	struct device_node *i2c_np, *touch_np;
 	int ret;
 
 	slave = of_find_mipi_dsi_device_by_node(np);
@@ -739,7 +751,18 @@ static int panel_jdi_setup_primary(struct mipi_dsi_device *dsi,
 		jdi->client = of_find_i2c_device_by_node(i2c_np);
 		of_node_put(i2c_np);
 		if (!jdi->client) {
-			DRM_ERROR("Could not find i2c client\n");
+			DRM_ERROR("Could not find backlight i2c client\n");
+			ret = -ENODEV;
+			goto out_slave;
+		}
+	}
+
+	touch_np = of_parse_phandle(dsi->dev.of_node, "touch", 0);
+	if (touch_np) {
+		jdi->touch = of_find_i2c_device_by_node(touch_np);
+		of_node_put(touch_np);
+		if (!jdi->touch) {
+			DRM_ERROR("Could not find touch i2c client\n");
 			ret = -ENODEV;
 			goto out_slave;
 		}

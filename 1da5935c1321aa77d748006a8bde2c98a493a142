@@ -34,6 +34,24 @@
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_79ec428a",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-09-29T02:08:55Z",
+      "side": 1,
+      "message": "I meant that if we test this, and let\u0027s say we figure out that the sound is fine at 816KHz but broken at 696KHz in our case, then we should maybe go with something a little higher than 816KHz (e.g. maybe 1200KHz) just to be on the safe side. We can\u0027t be sure that all speakers will react exactly the same for this, and there may be other factors like system load affecting it... so I think having a little \"safety margin\" would be a good idea.\n\nAbout DMC, do we need to disable DMC entirely (I presume that means locking it at 666MHz/533MHz), or can we find a slightly lower frequency (e.g. 300MHz) that is still enough (even with safety margin)? Then we should also implement something that just disables a few of the lowest frequencies but still leaves the kernel a little bit of room to scale, similar to the CPU frequency one.",
+      "parentUuid": "ce666912_dbf227d2",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

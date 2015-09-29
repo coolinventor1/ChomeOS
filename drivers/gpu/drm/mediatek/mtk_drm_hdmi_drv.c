@@ -16,6 +16,7 @@
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_atomic_helper.h>
 #include <linux/clk.h>
+#include <linux/debugfs.h>
 #include <linux/i2c.h>
 #include <linux/kernel.h>
 #include <linux/mfd/syscon.h>
@@ -478,6 +479,12 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, hdmi);
 
+	ret = mtk_drm_hdmi_debugfs_init(hdmi);
+	if (ret) {
+		dev_err(dev, "Failed to initialize hdmi debugfs\n");
+		return ret;
+	}
+
 	ret = mtk_hdmi_output_init(hdmi);
 	if (ret) {
 		dev_err(dev, "Failed to initialize hdmi output\n");
@@ -489,7 +496,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	ret = drm_bridge_add(&hdmi->bridge);
 	if (ret) {
 		dev_err(dev, "failed to add bridge, ret = %d\n", ret);
-		return ret;
+		goto err_debugfs_exit;
 	}
 
 	ret = mtk_hdmi_clk_enable_audio(hdmi);
@@ -503,6 +510,8 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 
 err_bridge_remove:
 	drm_bridge_remove(&hdmi->bridge);
+err_debugfs_exit:
+	mtk_drm_hdmi_debugfs_exit(hdmi);
 	return ret;
 }
 
@@ -513,6 +522,7 @@ static int mtk_drm_hdmi_remove(struct platform_device *pdev)
 	drm_bridge_remove(&hdmi->bridge);
 	platform_device_unregister(hdmi->audio_pdev);
 	platform_set_drvdata(pdev, NULL);
+	mtk_drm_hdmi_debugfs_exit(hdmi);
 	mtk_hdmi_clk_disable_audio(hdmi);
 	return 0;
 }

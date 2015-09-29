@@ -52,6 +52,24 @@
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ceae6993_a11984b4",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T02:33:31Z",
+      "side": 1,
+      "message": "yes, you are right, i just test 1080p@60fps, the 816Mhz seem not enough, it seem need to be set to 1.2Ghz, i will test more(but consider the thermal, we can not raise the minimum cpu frequency too high). And about the dmc, ddr frequency not affect the usb speaker, it is about the scaling frequency flow, it will lock the cpu about 400us when do ddr frequency scaling, so even i set the ddr frequency to 300Mhz, and do not do the ddr frequency scaling, the usb speaker can work normally.",
+      "parentUuid": "ee86cdd4_79ec428a",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f86a1765_adef6927",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/class.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-09-29T20:53:32Z",
+      "side": 1,
+      "message": "nitpick: two spaces between \"__u8\" and \"priority\" so that \"priority\" aligns with \"version\" and \"pad03\".",
+      "revId": "c0c68974100db00deea55365914b8e409100dcbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

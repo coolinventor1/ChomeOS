@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee86cdd4_d4fbd5e3",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T19:34:19Z",
+      "side": 1,
+      "message": "ifdefs inside functions are highly discouraged in the kernel.  If you have to use ifdefs, you should make a function and provide a \"inline / noop\" function if the ifdef isn\u0027t defined.",
+      "range": {
+        "startLine": 692,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 28
+      },
+      "revId": "42a12bf3d0851d20f496b7d9a61ce1b65a5c77cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_0aa94dc7",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T19:34:19Z",
+      "side": 1,
+      "message": "DMC enable / disable function should be refcounted.  If it\u0027s not, submit a patch to do that.  ...then you shouldn\u0027t be checking rockchip_dmc_enabled().",
+      "range": {
+        "startLine": 705,
+        "startChar": 33,
+        "endLine": 705,
+        "endChar": 55
+      },
+      "revId": "42a12bf3d0851d20f496b7d9a61ce1b65a5c77cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_2171d264",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T19:34:19Z",
+      "side": 1,
+      "message": "Can\u0027t you just set this to 0?",
+      "revId": "42a12bf3d0851d20f496b7d9a61ce1b65a5c77cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,149 @@
   "comments": [
     {
       "key": {
+        "uuid": "6e4d7d85_39f1095e",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "If you put in dts no need for ARCH Rockchip.",
+      "range": {
+        "startLine": 625,
+        "startChar": 48,
+        "endLine": 625,
+        "endChar": 77
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_b9b172c4",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "Just use UINT_MAX",
+      "range": {
+        "startLine": 689,
+        "startChar": 55,
+        "endLine": 689,
+        "endChar": 63
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_7b641d5a",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "Can\u0027t you just put \"usb_snd_min_freq\"?",
+      "range": {
+        "startLine": 689,
+        "startChar": 38,
+        "endLine": 689,
+        "endChar": 53
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_2ed2dde6",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "There can be more than one audio device, right?  Needs a mutex.",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5bf53d_8ee309c3",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "Don\u0027t key off interactive.  Key off CPU Freq in general...",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce582944_ddc53dc6",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "There can be more than one USB audio device, so this isn\u0027t good.  Need a list like \"drivers/thermal/cpu_cooling.c\"",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 721,
+        "endChar": 31
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_db7d49f1",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "Can we make this specified in the device tree?",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee86cdd4_405063cf",
         "filename": "sound/usb/card.c",
         "patchSetId": 1
@@ -103,6 +246,24 @@
       "side": 1,
       "message": "rockchip_dmc_disable() will make ddr go to the highest DDR frequency first.",
       "parentUuid": "4e4c398b_ff023115",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce582944_bd604998",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T04:38:42Z",
+      "side": 1,
+      "message": "IMHO we should add a custom device tree property for DDR Freq that says what freq to set things to when you \"disable\".  On Mickey we should set that to 433.  On everyone else we should set that to max.\n\nWe never throttle DDR down past 433 anyway since it\u0027s actually hard to throttle DDR when the system is hot (long story).  ...and 433 is sufficient for pretty good performance.  We actually go to 433 anyway on Mickey when the system gets even remotely hot and then we stay there forever.  We only go up to 533 if the system is super duper cool (like if you point a fan at it).",
+      "parentUuid": "b8efbffe_f0aa00a3",
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

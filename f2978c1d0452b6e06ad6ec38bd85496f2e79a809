@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "4e4c398b_f99ed120",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee616dea_f7cee2ba",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_02a01208",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "Insert an empty line to separate comment from first register constants.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee616dea_daf7834e",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_02a01208",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "ee616dea_fa2c8760",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "The datasheet (page 9 and 15) has both the names \"INT control Register\" and \"INT clear manner\". Looking at what the register does, I guess control register is a better suit.",
+      "parentUuid": "ee86cdd4_e39c21d2",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee86cdd4_c39f9dc4",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -98,6 +152,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "Remove space.  Tab align with column.\nAlso, I see it documented as \"ALS Gain Register\", so the comment is more accurate than the name.  Please update the name to \"AP3223_REG_ALS_GAIN\" so we can remove the comment.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2e2591_83b64930",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee86cdd4_c39f9dc4",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "0e5fa128_d8b1cfc3",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee86cdd4_e3a2e1e0",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e4d7d85_936a1f28",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -132,6 +222,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "I recommend either uncommenting or removing.\nI do not see it documented, so I lean more toward removing.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee86cdd4_decbf431",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4d7d85_936a1f28",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "6e4d7d85_73f1e20e",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2e2591_a326e5fa",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_425e0a85",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -166,6 +292,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "Remove space and tab align the following.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee616dea_9ad0eb89",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_425e0a85",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "ce582944_1a175b7f",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5fa128_761af503",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_02581293",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -200,6 +362,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "Insert blank line.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4d7d85_b30e3ab0",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_02581293",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "6e4d7d85_7308c2a2",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4c398b_79ce6199",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_edfccfa6",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -234,6 +432,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "These sections should each be moved adjacent to their register sections above.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e470569_b7b2991b",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_edfccfa6",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +473,24 @@
     },
     {
       "key": {
+        "uuid": "ae5bf53d_68c1ed1c",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2e2591_e8e4ca4f",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_4d819beb",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -268,6 +502,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "INT CLEAR?\nLooks like bit 0 of the INT CLEAR register (0x02) above.",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e470569_b7e3b9c2",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_4d819beb",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +543,24 @@
     },
     {
       "key": {
+        "uuid": "2e470569_77dd41f7",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e470569_14cbab8c",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e470569_9409db70",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -308,6 +578,24 @@
     },
     {
       "key": {
+        "uuid": "ee616dea_7db7710d",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e470569_9409db70",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e5fa128_165e1984",
         "filename": "drivers/iio/light/ap3223.h",
         "patchSetId": 3
@@ -319,6 +607,24 @@
       "writtenOn": "2015-09-28T22:25:52Z",
       "side": 1,
       "message": "What is the \"puls\" unit?  If unknown, stick with what is documented.\nWhat is \"DEIVER\"?\nLooks like the first four are for PS_GAIN (0x20), and the last four are for PS_LEDD (0x21).",
+      "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee616dea_5d582d6f",
+        "filename": "drivers/iio/light/ap3223.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-09-29T00:26:21Z",
+      "side": 1,
+      "message": "puls - is pulses. These values were redundant. There are already macro\u0027s for the values of 0x20 (AP3223_PS_GAIN_[1..4]). I am removing these.\n\nAlso DEIVER is probably a typo, which I carried forward from the old driver. The actual value they represent is the peak current of the LED driver (in percentage). Changing macro\u0027s to reflect that.",
+      "parentUuid": "0e5fa128_165e1984",
       "revId": "f2978c1d0452b6e06ad6ec38bd85496f2e79a809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

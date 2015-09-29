@@ -148,6 +148,17 @@ static int rk3288_dmcfreq_target(struct device *dev, unsigned long *freq,
 	return dmcfreq.err;
 }
 
+static int rk3288_get_dmc_rate(struct device *dev, unsigned long *freq)
+
+{
+	struct dev_pm_opp *opp;
+
+	*freq = clk_get_rate(dmcfreq.dmc_clk);
+	opp = devfreq_recommended_opp(dev, freq, 0);
+	*freq = dev_pm_opp_get_freq(opp);
+	return 0;
+}
+
 static void rk3288_dmc_start_hardware_counter(void)
 {
 	int i;
@@ -237,6 +248,7 @@ static struct devfreq_dev_profile rk3288_devfreq_dmc_profile = {
 	.get_dev_status	= rk3288_dmcfreq_get_dev_status,
 	.exit		= rk3288_dmcfreq_exit,
 	.freq_table	= rk3288_dmc_rates,
+	.get_cur_freq	= rk3288_get_dmc_rate,
 	.max_state	= ARRAY_SIZE(rk3288_dmc_rates),
 };
 

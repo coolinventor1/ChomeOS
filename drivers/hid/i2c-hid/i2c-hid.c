@@ -780,6 +780,22 @@ static struct hid_ll_driver i2c_hid_ll_driver = {
 	.raw_request = i2c_hid_raw_request,
 };
 
+static struct device *gdev;
+int hid_reset_notify(int released)
+{
+	struct i2c_client *client = to_i2c_client(gdev);
+	struct i2c_hid *ihid = i2c_get_clientdata(client);
+	struct hid_device *hid = ihid->hid;
+	int ret;
+
+	ret = i2c_hid_hwreset(client);
+	if (!ret && hid->driver && hid->driver->reset_resume)
+		ret = hid->driver->reset_resume(hid);
+	printk("hid_reset_notify returning %d\n", ret);
+	return ret;
+}
+EXPORT_SYMBOL(hid_reset_notify);
+
 static int i2c_hid_init_irq(struct i2c_client *client)
 {
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
@@ -935,6 +951,12 @@ static int i2c_hid_of_probe(struct i2c_client *client,
 		return (inited) ? -ENXIO : -EPROBE_DEFER;
 	}
 
+	if (!gdev) {
+		printk("Setting gdev just once\n");
+		gdev = dev;
+	} else {
+		printk("Skipping resetting gdev\n");
+	}
 	return 0;
 }
 

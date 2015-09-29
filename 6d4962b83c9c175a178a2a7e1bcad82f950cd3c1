@@ -46,6 +46,30 @@
       "revId": "6d4962b83c9c175a178a2a7e1bcad82f950cd3c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e52b121_14417672",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-09-29T23:24:01Z",
+      "side": 1,
+      "message": "Ok fine,\nwe can scope it afterwards to verify the sequence in this case.",
+      "parentUuid": "f86a1765_d3091e3c",
+      "range": {
+        "startLine": 1796,
+        "startChar": 2,
+        "endLine": 1796,
+        "endChar": 36
+      },
+      "revId": "6d4962b83c9c175a178a2a7e1bcad82f950cd3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

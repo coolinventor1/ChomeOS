@@ -960,6 +960,9 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 
 	tegra_dsi_configure(dsi, dc->pipe, mode);
 
+	tegra_dc_writel(dc, DITHER_CONTROL_DISABLE | BASE_COLOR_SIZE888,
+			DC_DISP_DISP_COLOR_CONTROL);
+
 	/* enable display controller */
 	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
 	value |= DSI_ENABLE;

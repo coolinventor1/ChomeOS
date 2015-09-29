@@ -16,6 +16,24 @@
       "revId": "2bc4729249b2156e5d0ee9f8b9595a8ff5151a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e5fa128_ccf7cd4e",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/class.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-09-29T21:22:44Z",
+      "side": 1,
+      "message": "I noticed that this nit actually belongs to the other CL, so LGTM.",
+      "parentUuid": "4e4c398b_f0981e66",
+      "revId": "2bc4729249b2156e5d0ee9f8b9595a8ff5151a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

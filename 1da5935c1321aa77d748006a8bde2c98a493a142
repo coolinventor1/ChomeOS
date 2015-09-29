@@ -194,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "ae5bf53d_42716563",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T19:34:19Z",
+      "side": 1,
+      "message": "Yes, it should consider more than one USB audio device.  You might have headphones and a speaker plugged in and want to switch between the two of them.  It may not be common, be we should handle it properly.\n\nThere _must_ be some place to put this.\n\nNOTE: in my testing I did see probe and disconnect called:\n\n [  366.301281] usb 3-1: DOUG: snd_usb_audio_create\n [  366.529104] usb 3-1: DOUG: usb_audio_probe\n [  375.617994] usb 2-1.2: DOUG: snd_usb_audio_create\n [  375.701874] usb 2-1.2: DOUG: usb_audio_probe\n [  397.521877] usb 3-1: DOUG: usb_audio_disconnect\n [  400.589331] usb 2-1.2: DOUG: usb_audio_disconnect",
+      "parentUuid": "d8e8f3f8_d1a14496",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 721,
+        "endChar": 31
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e5fa128_db7d49f1",
         "filename": "sound/usb/card.c",
         "patchSetId": 1
@@ -223,6 +247,24 @@
       "side": 1,
       "message": "i am not sure where put this property, any suggestion?",
       "parentUuid": "0e5fa128_db7d49f1",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_0ac26d8f",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T19:34:19Z",
+      "side": 1,
+      "message": "Hrm, I\u0027m not sure. \n\nProbably the right answer for our tree is to add an API to cpufreq, kinda like tegra did.  Maybe add: cpufreq_enable_usb_qos().  That could do the simple thing of enforcing a min frequency (though it should allow going below that min for thermal throttling).  cpufreq shouldn\u0027t have too hard of a time reaching into the \"cpu\" node in the device tree.\n\nUpstream this should probably be pm_qos, but that seems extreme for here since it would involve too much backporting at this point in time.",
+      "parentUuid": "18536bcb_83b4be06",
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

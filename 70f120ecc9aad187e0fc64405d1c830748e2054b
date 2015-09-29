@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38202f82_84aa46a2",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-29T19:23:59Z",
+      "side": 1,
+      "message": "This will introduce a backlight blip on boot, since we\u0027ll need to reconfigure the backlight controller (ie: turn it on/off).\n\nDo you know if we can program this register on the fly?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "70f120ecc9aad187e0fc64405d1c830748e2054b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

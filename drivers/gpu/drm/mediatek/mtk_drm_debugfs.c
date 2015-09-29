@@ -269,6 +269,10 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 	mtkdrm_dbgfs = debugfs_create_file("mtkdrm", S_IFREG | S_IRUGO |
 			S_IWUSR | S_IWGRP, NULL, (void *)0, &debug_fops);
 
+	mutex_regs = of_iomap(priv->mutex_node, 0);
+	of_address_to_resource(priv->mutex_node, 0, &res);
+	mutex_phys = res.start;
+
 	for (i = 0; gdrm_disp_table[i].comp_id >= 0; i++) {
 		np = priv->comp_node[gdrm_disp_table[i].comp_id];
 		gdrm_disp_base[i] = of_iomap(np, 0);
@@ -276,11 +280,8 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 		gdrm_disp_table[i].reg_base = res.start;
 	}
 	gdrm_disp_base[i++] = priv->config_regs;
-	mutex_regs = of_iomap(priv->mutex_node, 0);
-	of_address_to_resource(priv->mutex_node, 0, &res);
-	mutex_phys = res.start;
 	gdrm_disp_base[i] = mutex_regs;
-	gdrm_disp_table[i++].reg_base = mutex_phys;
+	gdrm_disp_table[i].reg_base = mutex_phys;
 
 	for (i = 0; gdrm_hdmi_table[i].comp_id >= 0; i++) {
 		np = priv->comp_node[gdrm_hdmi_table[i].comp_id];
@@ -290,7 +291,7 @@ void mtk_drm_debugfs_init(struct drm_device *dev,
 	}
 	gdrm_hdmi_base[i++] = priv->config_regs;
 	gdrm_hdmi_base[i] = mutex_regs;
-	gdrm_disp_table[i].reg_base = mutex_phys;
+	gdrm_hdmi_table[i].reg_base = mutex_phys;
 
 	DRM_DEBUG_DRIVER("%s..done\n", __func__);
 }

@@ -287,6 +287,8 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
 
+	ltc->flush(ltc);
+
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 
@@ -305,7 +307,7 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 		}
 	}
 
-	ltc->flush(ltc);
+	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 

@@ -22,6 +22,47 @@
       "revId": "452e6a3350980e870c6fefed0ee0c7012ef07482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ec3bd5a_db666b36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2015-09-29T16:45:14Z",
+      "side": 1,
+      "message": "Wrong commit message, I\u0027ll drop this.",
+      "parentUuid": "ee6fade4_e8287b1e",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "452e6a3350980e870c6fefed0ee0c7012ef07482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eececd75_a7198eb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2015-09-29T16:45:14Z",
+      "side": 1,
+      "message": "This patch was \"am\"ed as this line indicates.",
+      "revId": "452e6a3350980e870c6fefed0ee0c7012ef07482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

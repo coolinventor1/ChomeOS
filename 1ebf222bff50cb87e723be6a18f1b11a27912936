@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee86cdd4_54aca50a",
+        "filename": "Documentation/devicetree/bindings/clock/rockchip,rk3288-dmc.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-29T17:48:37Z",
+      "side": 1,
+      "message": "Should be marked as optional.",
+      "revId": "1ebf222bff50cb87e723be6a18f1b11a27912936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

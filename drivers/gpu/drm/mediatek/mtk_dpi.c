@@ -68,6 +68,11 @@ struct mtk_dpi {
 	struct clk *engine_clk;
 	struct clk *pixel_clk;
 	struct clk *tvd_clk;
+	struct clk *tvdpll_d2;
+	struct clk *tvdpll_d4;
+	struct clk *tvdpll_d8;
+	struct clk *tvdpll_d16;
+	struct clk *tvdpll_mux;
 	int irq;
 	struct drm_display_mode mode;
 	enum mtk_dpi_out_color_format color_format;
@@ -78,7 +83,7 @@ struct mtk_dpi {
 	u8 power_ctl;
 };
 
-static inline struct mtk_dpi *mtk_dpi_from_encoder(struct drm_encoder *e)
+struct mtk_dpi *mtk_dpi_from_encoder(struct drm_encoder *e)
 {
 	return container_of(e, struct mtk_dpi, encoder);
 }
@@ -114,12 +119,20 @@ struct mtk_dpi_yc_limit {
 	u16 c_bottom;
 };
 
+
 static void mtk_dpi_mask(struct mtk_dpi *dpi, u32 offset, u32 val, u32 mask)
 {
 	u32 tmp = readl(dpi->regs + offset) & ~mask;
 
 	tmp |= (val & mask);
 	writel(tmp, dpi->regs + offset);
+}
+
+
+void mtk_dpi_colorbar(struct mtk_dpi *dpi, bool enable)
+{
+	mtk_dpi_mask(dpi, DPI_PATTERN, DPI_COLORBAR, DPI_PAT_SEL);
+	mtk_dpi_mask(dpi, DPI_PATTERN, enable, DPI_PAT_EN);
 }
 
 static void mtk_dpi_sw_reset(struct mtk_dpi *dpi, bool reset)
@@ -418,7 +431,7 @@ err_eng:
 	return ret;
 }
 
-static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
+int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 				    struct drm_display_mode *mode)
 {
 	struct mtk_dpi_yc_limit limit;
@@ -428,33 +441,69 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	struct mtk_dpi_sync_param vsync_leven = { 0 };
 	struct mtk_dpi_sync_param vsync_rodd = { 0 };
 	struct mtk_dpi_sync_param vsync_reven = { 0 };
+	struct clk *parent;
 	unsigned long pix_rate;
 	unsigned long pll_rate;
 	unsigned int factor;
+	int ret;
 
 	if (!dpi) {
 		dev_err(dpi->dev, "invalid argument\n");
 		return -EINVAL;
 	}
 
+	if (mode->clock <= 27000) {		
+			pr_err("27MHz case\n");
+			factor = 16 * 3;
+			parent = dpi->tvdpll_d16;
+		} else if (mode->clock <= 74250) {		
+			pr_err("74MHz case\n");
+			factor = 8 * 3;
+			parent = dpi->tvdpll_d8;
+		} else if (mode->clock <= 148500) {
+			pr_err("148Mhz case\n");
+			factor = 4 * 3;			
+			parent = dpi->tvdpll_d4;
+		} else if (mode->clock <= 297000) {	
+			pr_err("297MHz case\n");
+			factor = 2 * 3;			
+			parent = dpi->tvdpll_d2;	
+		}
+		
 	pix_rate = 1000UL * mode->clock;
-	if (mode->clock <= 74000)
-		factor = 8 * 3;
-	else
-		factor = 4 * 3;
 	pll_rate = pix_rate * factor;
-
-	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
+	
+	dev_err(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, pix_rate);
 
-	clk_set_rate(dpi->tvd_clk, pll_rate);
+	ret = clk_prepare_enable(dpi->tvdpll_mux);
+	if (ret) {
+		pr_err(">>>clk_prepare_enable fail\n");
+		return ret;
+	}
+	ret = clk_set_parent(dpi->tvdpll_mux, parent);
+	if (ret) {
+		pr_err(">>>clk set parent fail\n");
+		return ret;
+	}
+	clk_disable_unprepare(dpi->tvdpll_mux); 
+	
+	ret = clk_prepare_enable(dpi->pixel_clk);
+	if (ret) {
+		pr_err(">>>clk_prepare_enable fail\n");
+		return ret;
+	}
+	
+	ret = clk_set_rate(dpi->tvd_clk, pll_rate);
+	if (ret) {
+		pr_err(">>>clk_set_rate fail\n");
+		return ret;
+	}
+
+	
 	pll_rate = clk_get_rate(dpi->tvd_clk);
-
-	pix_rate = pll_rate / factor;
-	clk_set_rate(dpi->pixel_clk, pix_rate);
 	pix_rate = clk_get_rate(dpi->pixel_clk);
-
-	dev_dbg(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+	dev_err(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, pix_rate);
 
 	limit.c_bottom = 0x0010;
@@ -700,6 +749,41 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	dpi->tvdpll_d2 = devm_clk_get(dev, "tvdpll_d2");
+	if (IS_ERR(dpi->tvdpll_d2)) {
+		ret = PTR_ERR(dpi->tvdpll_d2);
+		dev_err(dev, "Failed to get tvdpll_d2 clock: %d\n", ret);
+		return ret;
+	}
+
+	dpi->tvdpll_d4 = devm_clk_get(dev, "tvdpll_d4");
+	if (IS_ERR(dpi->tvdpll_d4)) {
+		ret = PTR_ERR(dpi->tvdpll_d4);
+		dev_err(dev, "Failed to get tvdpll_d4 clock: %d\n", ret);
+		return ret;
+	}
+
+	dpi->tvdpll_d8 = devm_clk_get(dev, "tvdpll_d8");
+	if (IS_ERR(dpi->tvdpll_d8)) {
+		ret = PTR_ERR(dpi->tvdpll_d8);
+		dev_err(dev, "Failed to get tvdpll_d8 clock: %d\n", ret);
+		return ret;
+	}
+
+	dpi->tvdpll_d16 = devm_clk_get(dev, "tvdpll_d16");
+	if (IS_ERR(dpi->tvdpll_d16)) {
+		ret = PTR_ERR(dpi->tvdpll_d16);
+		dev_err(dev, "Failed to get tvdpll_d16 clock: %d\n", ret);
+		return ret;
+	}
+
+	dpi->tvdpll_mux = devm_clk_get(dev,"tvdpll_mux");
+	if (IS_ERR(dpi->tvdpll_mux)) {
+		ret = PTR_ERR(dpi->tvdpll_mux);
+		dev_err(dev, "Failed to get tvdpll_mux clock: %d\n", ret);
+		return ret;
+	}
+	
 	dpi->irq = platform_get_irq(pdev, 0);
 	if (dpi->irq <= 0) {
 		dev_err(dev, "Failed to get irq: %d\n", dpi->irq);

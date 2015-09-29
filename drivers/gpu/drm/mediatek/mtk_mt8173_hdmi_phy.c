@@ -318,13 +318,16 @@ static int mtk_hdmi_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 			  (hdmi_phy->drv_imp_d0 << DRV_IMP_D0_SHIFT),
 			  RG_HDMITX_DRV_IMP_CLK | RG_HDMITX_DRV_IMP_D2 |
 			  RG_HDMITX_DRV_IMP_D1 | RG_HDMITX_DRV_IMP_D0);
+
+	pr_err(">>set ibias_up\n");
 	mtk_hdmi_phy_mask(hdmi_phy, HDMI_CON5,
-			  (hdmi_phy->ibias << DRV_IBIAS_CLK_SHIFT) |
-			  (hdmi_phy->ibias << DRV_IBIAS_D2_SHIFT) |
-			  (hdmi_phy->ibias << DRV_IBIAS_D1_SHIFT) |
-			  (hdmi_phy->ibias << DRV_IBIAS_D0_SHIFT),
+			  (hdmi_phy->ibias_up << DRV_IBIAS_CLK_SHIFT) |
+			  (hdmi_phy->ibias_up << DRV_IBIAS_D2_SHIFT) |
+			  (hdmi_phy->ibias_up << DRV_IBIAS_D1_SHIFT) |
+			  (hdmi_phy->ibias_up << DRV_IBIAS_D0_SHIFT),
 			  RG_HDMITX_DRV_IBIAS_CLK | RG_HDMITX_DRV_IBIAS_D2 |
-			  RG_HDMITX_DRV_IBIAS_D1 | RG_HDMITX_DRV_IBIAS_D0);
+			  RG_HDMITX_DRV_IBIAS_D1 | RG_HDMITX_DRV_IBIAS_D0);	
+	pr_err("<<set ibias_up\n");
 	return 0;
 }
 

@@ -63,6 +63,8 @@ struct mtk_cec {
 	spinlock_t lock;
 };
 
+struct mtk_cec *cec;
+
 static void mtk_cec_clear_bits(struct mtk_cec *cec, unsigned int offset,
 			       unsigned int bits)
 {
@@ -127,12 +129,12 @@ static void mtk_cec_htplg_irq_init(struct mtk_cec *cec)
 		     RX_INT_32K_EN | HDMI_HTPLG_INT_32K_EN);
 }
 
-static void mtk_cec_htplg_irq_enable(struct mtk_cec *cec)
+void mtk_cec_htplg_irq_enable(struct mtk_cec *cec)
 {
 	mtk_cec_set_bits(cec, RX_EVENT, HDMI_PORD_INT_EN | HDMI_HTPLG_INT_EN);
 }
 
-static void mtk_cec_htplg_irq_disable(struct mtk_cec *cec)
+void mtk_cec_htplg_irq_disable(struct mtk_cec *cec)
 {
 	mtk_cec_clear_bits(cec, RX_EVENT, HDMI_PORD_INT_EN | HDMI_HTPLG_INT_EN);
 }
@@ -188,7 +190,7 @@ static irqreturn_t mtk_cec_htplg_isr_thread(int irq, void *arg)
 static int mtk_cec_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct mtk_cec *cec;
+	//struct mtk_cec *cec;
 	struct resource *res;
 	int ret;
 

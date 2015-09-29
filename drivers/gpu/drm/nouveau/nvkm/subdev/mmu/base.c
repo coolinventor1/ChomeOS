@@ -89,7 +89,6 @@ nvkm_vm_map_sg_table(struct nvkm_vma *vma, u64 delta, u64 length,
 {
 	struct nvkm_vm *vm = vma->vm;
 	struct nvkm_mmu *mmu = vm->mmu;
-	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
 	int big = vma->node->type != mmu->spg_shift;
 	u32 offset = vma->node->offset + (delta >> 12);
 	u32 bits = vma->node->type - 12;
@@ -143,7 +142,6 @@ next_pde:
 		}
 	}
 finish:
-	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
@@ -153,7 +151,6 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 {
 	struct nvkm_vm *vm = vma->vm;
 	struct nvkm_mmu *mmu = vm->mmu;
-	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
 	u32 offset = vma->node->offset + (delta >> 12);
 	u32 bits = vma->node->type - 12;
 	u32 num  = length >> vma->node->type;
@@ -210,7 +207,6 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 
 	kfree(addr_list);
 
-	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
@@ -221,7 +217,6 @@ nvkm_vm_map_sg(struct nvkm_vma *vma, u64 delta, u64 length,
 	struct nvkm_vm *vm = vma->vm;
 	struct nvkm_mmu *mmu = vm->mmu;
 	dma_addr_t *list = mem->pages;
-	struct nvkm_ltc *ltc = nvkm_ltc(mmu);
 	int big = vma->node->type != mmu->spg_shift;
 	u32 offset = vma->node->offset + (delta >> 12);
 	u32 bits = vma->node->type - 12;
@@ -250,7 +245,6 @@ nvkm_vm_map_sg(struct nvkm_vma *vma, u64 delta, u64 length,
 		}
 	}
 
-	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 
@@ -287,6 +281,8 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 	u32 max  = 1 << (mmu->pgt_bits - bits);
 	u32 end, len;
 
+	ltc->flush(ltc);
+
 	while (num) {
 		struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[big];
 
@@ -305,7 +301,7 @@ nvkm_vm_unmap_at(struct nvkm_vma *vma, u64 delta, u64 length)
 		}
 	}
 
-	ltc->flush(ltc);
+	ltc->invalidate(ltc);
 	mmu->flush(vm);
 }
 

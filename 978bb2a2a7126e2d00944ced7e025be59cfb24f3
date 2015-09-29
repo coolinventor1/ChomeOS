@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce666912_bbc89336",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 76
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-29T14:52:34Z",
+      "side": 1,
+      "message": "Please describe what this patch does.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ea38581_460414e0",
+        "filename": "drivers/media/platform/mediatek/Kconfig",
+        "patchSetId": 76
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-29T14:52:34Z",
+      "side": 1,
+      "message": "Is it even possible to build/use the rest of the codecs without the VPU?\n\nIf not, then this probably does not need a separate config option.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 26
+      },
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ed241e7_15e716a8",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
         "patchSetId": 76
@@ -13,6 +59,52 @@
       "writtenOn": "2015-09-29T14:25:22Z",
       "side": 1,
       "message": "should be mode 644",
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ec55126_d11f6666",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-29T14:52:34Z",
+      "side": 1,
+      "message": "Your driver should not need helper functions like these to convert from a void * to a mtk_vcodec_ctx.\n\nAnd, furthermore, these helpers should not be hiding (!ctx) errors.\n\nThis indicates to me that the codecs should be include a properly typed \"struct mtk_vcodec_ctx\" member.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee6fade4_48240749",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-09-29T14:52:34Z",
+      "side": 1,
+      "message": "Hmm...  you friver really shouldn\u0027t its own way of doing this.  I think anywhere that you will need this, you can probably used the description field of a v4l2_fmtdesc.",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 23
+      },
       "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

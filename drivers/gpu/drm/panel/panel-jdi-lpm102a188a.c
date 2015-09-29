@@ -310,6 +310,7 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 {
 	struct panel_jdi *jdi = to_panel_jdi(panel);
 	int ret = 0;
+	extern int hid_reset_notify(int released);
 
 	mutex_lock(&jdi->lock);
 	if (jdi->enabled)
@@ -348,8 +349,6 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 
 	/* Specified by JDI @ 3ms, subject to change */
 	usleep_range(3000, 5000);
-
-	gpio_set_value(jdi->reset_gpio2, 1);
 
 	if (jdi->bl) {
 		ret = backlight_jdi_prepare(jdi);
@@ -425,6 +424,9 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	 * mipi_dsi_dcs_set_display_on().
 	 */
 	msleep(150);
+
+	gpio_set_value(jdi->reset_gpio2, 1);
+	hid_reset_notify(1);
 
 out:
 	mutex_unlock(&jdi->lock);

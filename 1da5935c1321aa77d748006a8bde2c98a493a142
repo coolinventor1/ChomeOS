@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "585963e7_85b4c206",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T13:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2e2591_b9b172c4",
+      "range": {
+        "startLine": 689,
+        "startChar": 55,
+        "endLine": 689,
+        "endChar": 63
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_2ed2dde6",
         "filename": "sound/usb/card.c",
         "patchSetId": 1
@@ -105,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "7875473d_2ec60784",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T13:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5bf53d_8ee309c3",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce582944_ddc53dc6",
         "filename": "sound/usb/card.c",
         "patchSetId": 1
@@ -128,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "d8e8f3f8_d1a14496",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T13:08:53Z",
+      "side": 1,
+      "message": "Should we need to consider more than one USB audio device? It seem the usb_audio_probe and sub_audio_disconnect do not appear pair, if we unplug the usb speaker, it will call usb_audio_disconnect() twice, and only call one time usb_audio_probe() if we plug in the usb speaker, so we can not use cpu_cooling.c method.",
+      "parentUuid": "ce582944_ddc53dc6",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 721,
+        "endChar": 31
+      },
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e5fa128_db7d49f1",
         "filename": "sound/usb/card.c",
         "patchSetId": 1
@@ -139,6 +205,24 @@
       "writtenOn": "2015-09-29T04:38:42Z",
       "side": 1,
       "message": "Can we make this specified in the device tree?",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18536bcb_83b4be06",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T13:08:53Z",
+      "side": 1,
+      "message": "i am not sure where put this property, any suggestion?",
+      "parentUuid": "0e5fa128_db7d49f1",
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -264,6 +348,24 @@
       "side": 1,
       "message": "IMHO we should add a custom device tree property for DDR Freq that says what freq to set things to when you \"disable\".  On Mickey we should set that to 433.  On everyone else we should set that to max.\n\nWe never throttle DDR down past 433 anyway since it\u0027s actually hard to throttle DDR when the system is hot (long story).  ...and 433 is sufficient for pretty good performance.  We actually go to 433 anyway on Mickey when the system gets even remotely hot and then we stay there forever.  We only go up to 533 if the system is super duper cool (like if you point a fan at it).",
       "parentUuid": "b8efbffe_f0aa00a3",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8e8f3f8_b1a6c0aa",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T13:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce582944_bd604998",
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

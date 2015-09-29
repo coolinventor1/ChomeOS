@@ -16,6 +16,24 @@
       "revId": "24ab0c8baa57929ebe195706ccb45f27513c7fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e7bbdad_b84df55f",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1128947
+      },
+      "writtenOn": "2015-09-29T05:50:48Z",
+      "side": 1,
+      "message": "OK, I will remove chip_config.\n\nYes, controller_data maybe isn\u0027t NULL. If not, is it a bug?",
+      "parentUuid": "ae5bf53d_d92f9121",
+      "revId": "24ab0c8baa57929ebe195706ccb45f27513c7fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

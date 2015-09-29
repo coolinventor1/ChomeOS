@@ -517,7 +517,7 @@ static int mtk_disp_ovl_bind(struct device *dev, struct device *master,
 				(zpos == 1) ? DRM_PLANE_TYPE_CURSOR :
 						DRM_PLANE_TYPE_OVERLAY;
 		ret = mtk_plane_init(drm_dev, &mtk_crtc->planes[zpos],
-				     BIT(pipe), type, zpos);
+				     BIT(pipe), type, zpos, OVL_LAYER_NR);
 		if (ret)
 			goto unprepare;
 	}

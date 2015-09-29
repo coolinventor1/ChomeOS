@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8ec55126_b195fa2c",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-29T08:17:06Z",
+      "side": 1,
+      "message": "Also to allow solving the above issue cleanly, I\u0027d suggest moving this to a separate function and using goto to jump to power off in case of error.",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 2
+      },
+      "revId": "91f4e6a8be3fa8d5cf9b15d25ff49cf45773cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e971102_c1c564c6",
         "filename": "drivers/gpu/drm/tegra/camera/imx219.c",
         "patchSetId": 4

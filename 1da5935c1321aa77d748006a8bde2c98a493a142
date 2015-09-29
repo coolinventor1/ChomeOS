@@ -70,6 +70,24 @@
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e4c398b_ff023115",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-09-29T03:01:38Z",
+      "side": 1,
+      "message": "For the thermals, I think ideally thermal throttling should just always override the minimum we\u0027re enforcing here. It\u0027s better to have stuttering sound than a rebooting machine. Can we code it in a way that we set a high minimum, but if it\u0027s trying to throttle for thermal (as opposed to power/load) reasons it ignores that?\n\nUnderstood your point about DMC. (BTW, does rockchip_dmc_disable() also make it go to the highest DDR frequency first? Because we should probably do that... we don\u0027t just want to lock it when it\u0027s at 200MHz.)",
+      "parentUuid": "ceae6993_a11984b4",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

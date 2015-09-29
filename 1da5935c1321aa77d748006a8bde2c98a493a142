@@ -16,6 +16,24 @@
       "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce666912_dbf227d2",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-09-29T01:46:49Z",
+      "side": 1,
+      "message": "ddr scaling frequency will affect the usb speaker, even you bump up cpu frequency to 1.8G, there still have chance broken the music when ddr scaling frequency. And i am sorry, i do not get what you mean about \"shouldn\u0027t be cutting this too close\" :)",
+      "parentUuid": "ee86cdd4_405063cf",
+      "revId": "1da5935c1321aa77d748006a8bde2c98a493a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

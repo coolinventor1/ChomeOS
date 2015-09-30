@@ -16,6 +16,24 @@
       "revId": "e08c91bc13b952d7bab4b517575a6948a8c13e9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e80f1c5_2ab7470e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-30T03:12:18Z",
+      "side": 1,
+      "message": "That makes sense but how about the non-IOMMU case?",
+      "parentUuid": "0ed241e7_f5bb7244",
+      "revId": "e08c91bc13b952d7bab4b517575a6948a8c13e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

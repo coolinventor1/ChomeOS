@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d55b5e6b_c225b840",
+        "filename": "drivers/usb/dwc2/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-30T21:57:45Z",
+      "side": 1,
+      "message": "Nit: add closing parenthesis.",
+      "revId": "14aacde12c3b36fa01391841e2d3b5d9bb2960dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

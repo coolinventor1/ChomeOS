@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "953c86f3_df6f5bea",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-30T04:23:15Z",
+      "side": 1,
+      "message": "That\u0027s right Sean, I just verified this as well.",
+      "parentUuid": "d5327e1b_81cd7a9e",
+      "range": {
+        "startLine": 963,
+        "startChar": 44,
+        "endLine": 963,
+        "endChar": 64
+      },
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6fade4_68830b41",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
@@ -108,6 +132,24 @@
       "side": 1,
       "message": "I don\u0027t think depth belongs in dts, it\u0027s not configurable for the panel, so hardcoding is the correct thing to do.\n\nWe should be reading this information from the bpc member of drm_display_info struct within drm_connector.\n\nSee sor.c:910 for an example.",
       "parentUuid": "1548969f_bbeb87d9",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1548969f_5bd8830c",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-30T04:23:15Z",
+      "side": 1,
+      "message": "Sean,\nDone using bpc, had to set bpc in panel first (https://chromium-review.googlesource.com/#/c/303163). Have not added any mechanism to use dither control though, maybe later for panels less 8-bits per color support. Thanks for your inputs.",
+      "parentUuid": "756c7215_16affcb2",
       "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

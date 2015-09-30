@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e7bbdad_b8f895e8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-30T04:46:54Z",
+      "side": 0,
+      "message": "Why is this removed? (Same question for other removed invalidations.)",
+      "revId": "b556df89df8400b4fa2e14f4de88e6d744ed4bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

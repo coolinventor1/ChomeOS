@@ -49,6 +49,4 @@ obj-$(CONFIG_VIDEO_RENESAS_VSP1)	+= vsp1/
 
 obj-y	+= omap/
 
-obj-$(CONFIG_ARCH_MEDIATEK)		+= mediatek/
-
 ccflags-y += -I$(srctree)/drivers/media/i2c

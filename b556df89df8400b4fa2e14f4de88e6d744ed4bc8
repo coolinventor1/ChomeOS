@@ -52,6 +52,24 @@
       "revId": "b556df89df8400b4fa2e14f4de88e6d744ed4bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ea38581_06d5bc77",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-30T05:16:47Z",
+      "side": 0,
+      "message": "My understanding is, L2 doesn\u0027t cache page table stuffs. TLB does. So here we do \"mmu-\u003eflush\" which invalidates TLB and that should be enough.",
+      "parentUuid": "ee6fade4_73b780bf",
+      "revId": "b556df89df8400b4fa2e14f4de88e6d744ed4bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

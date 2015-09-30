@@ -34,6 +34,24 @@
       "revId": "b556df89df8400b4fa2e14f4de88e6d744ed4bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee6fade4_73b780bf",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-30T05:14:49Z",
+      "side": 0,
+      "message": "What about PTEs of two different mappings inside of GPU cache line? GPU might have some of the PTEs being modified in this function already prefetched to the cache...",
+      "parentUuid": "aede95f4_f2738623",
+      "revId": "b556df89df8400b4fa2e14f4de88e6d744ed4bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -482,7 +482,6 @@ static int skl_first_init(struct hdac_ext_bus *ebus)
 	/* codec detection */
 	if (!bus->codec_mask) {
 		dev_err(bus->dev, "no codecs found!\n");
-		return -ENODEV;
 	}
 
 	return 0;

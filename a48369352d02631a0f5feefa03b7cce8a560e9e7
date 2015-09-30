@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee6fade4_68830b41",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-30T02:02:26Z",
+      "side": 1,
+      "message": "Why add this in dsi\u0027s modeset function? Can\u0027t we add it in dc\u0027s?",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

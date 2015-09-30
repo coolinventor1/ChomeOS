@@ -34,6 +34,24 @@
       "revId": "e08c91bc13b952d7bab4b517575a6948a8c13e9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ea38581_2688f8a8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-30T03:28:57Z",
+      "side": 1,
+      "message": "Good point. Actually for safety there is a need to flush after unmapping from GMMU even in non-IOMMU case indeed. (So that we avoid data in cache hitting already freed buffers.)\n\nIn this case it should be called after mmu-\u003eflush() in this function. After, because only then it is guaranteed that the GPU will not be able to access this physical address anymore (at least through this particular mapping).",
+      "parentUuid": "8e80f1c5_2ab7470e",
+      "revId": "e08c91bc13b952d7bab4b517575a6948a8c13e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

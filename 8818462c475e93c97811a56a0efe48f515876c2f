@@ -16,6 +16,24 @@
       "revId": "8818462c475e93c97811a56a0efe48f515876c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a33681_896bfdf7",
+        "filename": "drivers/usb/dwc2/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-30T20:44:24Z",
+      "side": 1,
+      "message": "Done.\n\n...actually, now initial_setup is exactly equal to select_phy in all 3 callers.  I guess that\u0027s OK, though?",
+      "parentUuid": "354d9aaf_df2c7f29",
+      "revId": "8818462c475e93c97811a56a0efe48f515876c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

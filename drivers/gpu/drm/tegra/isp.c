@@ -33,6 +33,7 @@
 struct isp_config {
 	u32 class_id;
 	int powergate_id;
+	const struct host1x_client_clock *clocks;
 };
 
 struct isp {
@@ -66,6 +67,7 @@ static int isp_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(isp->clk);
+	host1x_module_disable_clocks(&isp->client.base);
 
 	return tegra_pmc_powergate(isp->config->powergate_id);
 }
@@ -75,15 +77,26 @@ static int isp_power_on(struct device *dev)
 	int ret;
 	struct isp *isp = dev_get_drvdata(dev);
 
-	ret = tegra_pmc_unpowergate(isp->config->powergate_id);
+	ret = host1x_module_enable_clocks(&isp->client.base);
 	if (ret)
 		return ret;
 
+	ret = tegra_pmc_unpowergate(isp->config->powergate_id);
+	if (ret)
+		goto err_unpowergate;
+
 	ret = clk_prepare_enable(isp->clk);
 	if (ret < 0) {
-		dev_err(dev, "failed to enable clock\n");
-		tegra_pmc_powergate(isp->config->powergate_id);
+		dev_err(dev, "failed to enable clk\n");
+		goto isp_enable_fail;
 	}
+
+	return ret;
+
+isp_enable_fail:
+	tegra_pmc_powergate(isp->config->powergate_id);
+err_unpowergate:
+	host1x_module_disable_clocks(&isp->client.base);
 
 	return ret;
 }
@@ -215,14 +228,31 @@ static const struct tegra_drm_client_ops isp_ops = {
 	.reset = isp_reset,
 };
 
+static const struct host1x_client_clock isp_t210_clocks[] = {
+	{
+		.clk_name = "isp_cbus",
+		.default_rate = UINT_MAX,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ),
+	}, {
+		.clk_name = "emc",
+		.default_rate = 204000000,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ) |
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_BW_KBPS),
+	},
+};
+
 static const struct isp_config ispa_t210_config = {
 	.class_id = HOST1X_CLASS_ISPA,
 	.powergate_id = TEGRA_POWERGATE_VENC,
+	.clocks = isp_t210_clocks,
 };
 
 static const struct isp_config ispb_t210_config = {
 	.class_id = HOST1X_CLASS_ISPB,
 	.powergate_id = TEGRA_POWERGATE_VE2,
+	.clocks = isp_t210_clocks,
 };
 
 static const struct of_device_id ispa_match[] = {
@@ -274,7 +304,7 @@ static int isp_probe(struct platform_device *pdev)
 	if (IS_ERR(isp->regs))
 		return PTR_ERR(isp->regs);
 
-	isp->clk = devm_clk_get(dev, NULL);
+	isp->clk = devm_clk_get(dev, "isp");
 	if (IS_ERR(isp->clk))
 		return PTR_ERR(isp->clk);
 
@@ -290,6 +320,8 @@ static int isp_probe(struct platform_device *pdev)
 	isp->client.base.class = isp_config->class_id;
 	isp->client.base.syncpts = syncpts;
 	isp->client.base.num_syncpts = ISP_NUM_SYNCPTS;
+	memcpy(&isp->client.base.clocks, isp_config->clocks,
+	       sizeof(isp_t210_clocks));
 	isp->dev = dev;
 	isp->config = isp_config;
 

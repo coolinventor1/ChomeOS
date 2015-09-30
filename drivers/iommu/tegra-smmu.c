@@ -685,6 +685,13 @@ static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
 	dma_addr_t pte_dma;
 	u32 *pte;
 
+	iova = iova & 0xffffffff;
+	if (as->id == 0 && iova <= 0x7000000 && (iova + size >= 0x7000000)) {
+		printk("MARKZ: MAP: 0x%lx, size: 0x%x, paddr: 0x%llx\n",
+			iova, size, paddr);
+		dump_stack();
+	}
+
 	might_sleep();
 	mutex_lock(&as->lock);
 
@@ -712,6 +719,12 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 	struct tegra_smmu_as *as = to_smmu_as(domain);
 	dma_addr_t pte_dma;
 	u32 *pte;
+
+	iova = iova & 0xffffffff;
+	if (as->id == 0 && iova <= 0x7000000 && (iova + size >= 0x7000000)) {
+		printk("MARKZ: UNMAP: 0x%lx, size: 0x%x\n", iova, size);
+		dump_stack();
+	}
 
 	pte = tegra_smmu_pte_lookup(as, iova, &pte_dma);
 	if (!pte || !*pte)

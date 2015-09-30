@@ -34,6 +34,24 @@
       "revId": "8818462c475e93c97811a56a0efe48f515876c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a33681_c91ed570",
+        "filename": "drivers/usb/dwc2/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-09-30T21:01:56Z",
+      "side": 1,
+      "message": "That\u0027s why I said we should rename \"select_phy\" and drop \"irq\" argument altogether...",
+      "parentUuid": "15a33681_896bfdf7",
+      "revId": "8818462c475e93c97811a56a0efe48f515876c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

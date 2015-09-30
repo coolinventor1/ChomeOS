@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e971102_e1abc0bf",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-30T01:58:32Z",
+      "side": 1,
+      "message": "This constant is not used in this patch set. Remove it?",
+      "revId": "cd527087e0a82f3c3ea35fae7f8a6fe1e5796715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

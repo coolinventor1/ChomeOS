@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5526a4f_7e1ba9b2",
+        "filename": "drivers/usb/dwc2/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-09-30T21:33:22Z",
+      "side": 1,
+      "message": "Wow, I must be out of it.  I also swapped this.  :( :(",
+      "range": {
+        "startLine": 795,
+        "startChar": 5,
+        "endLine": 795,
+        "endChar": 18
+      },
+      "revId": "4489715156db197a12d2be96474d237148f0275d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

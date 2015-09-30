@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5526a4f_982df56f",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-30T15:21:40Z",
+      "side": 1,
+      "message": "Remove void* cast.",
+      "revId": "7acd0bb8dbfcab473fc2ce3e0a8143dd9325496f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

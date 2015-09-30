@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ed241e7_f5bb7244",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-30T03:08:12Z",
+      "side": 1,
+      "message": "I would suggest moving this to nvkm_vm_unmap_iommu() before calling mmu-\u003eunmap_iommu(). It doesn\u0027t have to be before GMMU unmap, because L2 cache is SMMU VA tagged.",
+      "revId": "e08c91bc13b952d7bab4b517575a6948a8c13e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce666912_1be73fa8",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-30T02:13:19Z",
+      "side": 1,
+      "message": "Okay.. if this setting is different between different encoders, like dsi/dp/hdmi, then putting it here makes sense. Otherwise we should put it in dc, like \"tegra_dc_init_hw\".",
+      "parentUuid": "f5586271_1aaf1db3",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

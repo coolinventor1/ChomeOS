@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "55884e36_6db935fc",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_dec_drv.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-30T06:13:03Z",
+      "side": 1,
+      "message": "This is not decoder specific. Move mtk_v4l2_dbg_level to mtk_vcodec_util.c.",
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ed241e7_15e716a8",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
         "patchSetId": 76
@@ -59,6 +76,40 @@
       "writtenOn": "2015-09-29T14:25:22Z",
       "side": 1,
       "message": "should be mode 644",
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35c2fa57_d4c71c80",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_enc_drv.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-30T06:13:03Z",
+      "side": 1,
+      "message": "Not used. Please remove.",
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59c3e76_51b41407",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-30T06:13:03Z",
+      "side": 1,
+      "message": "s/mtk_vcodec_dbg/mtk_vcodec_dbg_level/ to be consistent with mtk_v4l2_dbg_level.",
       "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -16,6 +16,24 @@
       "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5586271_1aaf1db3",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-30T02:09:28Z",
+      "side": 1,
+      "message": "We can, I will if you still think so. The only reason was to keep compatibility with way it is set in drivers/gpu/drm/tegra/hdmi.c",
+      "parentUuid": "ee6fade4_68830b41",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

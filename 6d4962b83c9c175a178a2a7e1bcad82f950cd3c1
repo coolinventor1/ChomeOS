@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1548969f_7ba61faf",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-30T02:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a92e5d_454e4ab4",
+      "range": {
+        "startLine": 1783,
+        "startChar": 0,
+        "endLine": 1783,
+        "endChar": 31
+      },
+      "revId": "6d4962b83c9c175a178a2a7e1bcad82f950cd3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae5bf53d_7b977080",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1

@@ -52,6 +52,24 @@
       "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1548969f_bbeb87d9",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-09-30T02:17:57Z",
+      "side": 1,
+      "message": "True, so ideally how this should have been done is read color depth from panel dts file and do accordingly but currently the value is hard-coded in panel-jdi-lpm102a188a.c so I had to fix color depth to 8-bit which makes thing very pretty as it was earlier set to 0 which means 6-bit. Thanks.",
+      "parentUuid": "ce666912_1be73fa8",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5327e1b_81cd7a9e",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-30T02:56:10Z",
+      "side": 1,
+      "message": "The TRM states that BASE_COLOR_SIZE is applied \"after dither\", so this is redundant.",
+      "range": {
+        "startLine": 963,
+        "startChar": 44,
+        "endLine": 963,
+        "endChar": 64
+      },
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6fade4_68830b41",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
@@ -67,6 +90,24 @@
       "side": 1,
       "message": "True, so ideally how this should have been done is read color depth from panel dts file and do accordingly but currently the value is hard-coded in panel-jdi-lpm102a188a.c so I had to fix color depth to 8-bit which makes thing very pretty as it was earlier set to 0 which means 6-bit. Thanks.",
       "parentUuid": "ce666912_1be73fa8",
+      "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "756c7215_16affcb2",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-30T02:56:10Z",
+      "side": 1,
+      "message": "I don\u0027t think depth belongs in dts, it\u0027s not configurable for the panel, so hardcoding is the correct thing to do.\n\nWe should be reading this information from the bpc member of drm_display_info struct within drm_connector.\n\nSee sor.c:910 for an example.",
+      "parentUuid": "1548969f_bbeb87d9",
       "revId": "a48369352d02631a0f5feefa03b7cce8a560e9e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

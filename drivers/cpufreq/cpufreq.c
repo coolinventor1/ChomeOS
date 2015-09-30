@@ -25,6 +25,7 @@
 #include <linux/kernel_stat.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
 #include <linux/syscore_ops.h>
@@ -1568,6 +1569,21 @@ unsigned int cpufreq_get(unsigned int cpu)
 	return ret_freq;
 }
 EXPORT_SYMBOL(cpufreq_get);
+
+/**
+ * get_cpufreq_force_min_freq - get cpu force min frequency
+ * @cpu: CPU number
+ */
+unsigned int get_cpufreq_force_min_freq(unsigned int cpu)
+{
+	struct device *dev = get_cpu_device(cpu);
+	unsigned int min_freq;
+
+	if (of_property_read_u32(dev->of_node, "force_min_frequency", &min_freq))
+		return 0;
+	return min_freq;
+}
+EXPORT_SYMBOL(get_cpufreq_force_min_freq);
 
 static struct subsys_interface cpufreq_interface = {
 	.name		= "cpufreq",

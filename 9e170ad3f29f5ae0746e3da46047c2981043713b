@@ -16,6 +16,24 @@
       "revId": "9e170ad3f29f5ae0746e3da46047c2981043713b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eac87477_b619c8b0",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4266,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-09-30T15:29:26Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure anymore... I think I saw some other drivers doing something similar. Probably it\u0027s not needed.",
+      "parentUuid": "0d57a2ea_f862c52e",
+      "revId": "9e170ad3f29f5ae0746e3da46047c2981043713b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

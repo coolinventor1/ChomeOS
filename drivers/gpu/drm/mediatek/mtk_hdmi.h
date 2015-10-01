@@ -55,7 +55,6 @@ struct mtk_hdmi {
 #endif
 	struct platform_device *audio_pdev;
 	struct drm_display_mode mode;
-	bool mode_changed;
 	bool dvi_mode;
 	int flt_n_5v_gpio;
 	int flt_n_5v_irq;

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "b5526a4f_41b6c832",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:19:15Z",
+      "side": 1,
+      "message": "Include in tests that if you get it hot that thermal throttling still happens.  Better to make the music choppy than let the hardware shut down suddenly.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5586271_a9418907",
         "filename": "sound/usb/card.c",
         "patchSetId": 3

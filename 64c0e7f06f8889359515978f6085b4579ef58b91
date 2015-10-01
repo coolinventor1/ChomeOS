@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953c86f3_340826f4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-01T20:19:12Z",
+      "side": 0,
+      "message": "When the issue happens, the last channel irq is always fired right here but does not trigger the uevent_handler.  I went through the code once and haven\u0027t figured out what is corrupted by this timing yet.\n\nMoving the spin_lock_irq() is more like disabling the irq earlier to drastically decrease the chance this problematic timing happens.  Theoretically if the irq comes in early and went out very slow due to some reason, the issue could still occur.",
+      "revId": "64c0e7f06f8889359515978f6085b4579ef58b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

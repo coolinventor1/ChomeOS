@@ -22,6 +22,30 @@
       "revId": "f82b59290b5686fec7d5290b8e8eb2900b9196ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5586271_e93b8187",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:18:22Z",
+      "side": 1,
+      "message": "Also: this is not very descriptive.  Really this is the minimum freq needed for servicing complex USB stuff in time, so it should include \"usb\" somewhere in the name.  If we need a min freq for something else, it might not be the same freq.  \n\nYeah, it\u0027s not great to have that in the cpufreq driver, but this is a bit of a hack anyway.  We want the code to be clean enough that it won\u0027t interfere with anyone else using this kernel but it doesn\u0027t need to be totally perfect.\n\nI\u0027d just call this \"complex-usb-min-frequency\".  As I\u0027ve mentioned elsewhere, I\u0027d expect cpufreq to enforce this and provide an API to USB that\u0027s something like \"cpufreq_start_complex_usb()\" / \"cpufreq_end_complex_usb()\" that would start/stop enforcement of this property.\n\nIf you really hate having \"USB\" in the name, you could also call this the \"lowlatency-irq-min-frequency\" or something like that.",
+      "parentUuid": "9555663b_861bd4b1",
+      "range": {
+        "startLine": 1582,
+        "startChar": 41,
+        "endLine": 1582,
+        "endChar": 60
+      },
+      "revId": "f82b59290b5686fec7d5290b8e8eb2900b9196ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

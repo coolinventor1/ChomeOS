@@ -90,6 +90,7 @@
 		compatible = "innolux,n116bge";
 		power-supply = <&panel_fixed_3v3>;
 		ddc-i2c-bus = <&i2c4>;
+		backlight = <&backlight_lcd>;
 
 		port {
 			panel_in: endpoint {
@@ -188,7 +189,7 @@
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
-&dsi {
+&dsi0 {
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -196,7 +197,7 @@
 		port@1 {
 			reg = <1>;
 
-			dsi_out: endpoint {
+			dsi0_out: endpoint {
 				remote-endpoint = <&ps8640_in>;
 			};
 		};
@@ -214,12 +215,23 @@
 	status = "okay";
 };
 
-&hdmi0 {
-	max_hdisplay = <1920>;
-	max_vdisplay = <1200>;
+&hdmi_phy {
 	ibias = <0x2e>;
+};
+
+&hdmi0 {
 	flt_n_5v-gpios = <&pio 42 GPIO_ACTIVE_HIGH>;  /* flt_n_5v */
 	status = "okay";
+
+	ports {
+		port@1 {
+			reg = <1>;
+
+			hdmi0_out: endpoint {
+				remote-endpoint = <&anx7816_in>;
+			};
+		};
+	};
 };
 
 &i2c0 {
@@ -293,6 +305,12 @@
 		analogix,cbl-det-gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7816_pins>;
+
+		port {
+			anx7816_in: endpoint {
+				remote-endpoint = <&hdmi0_out>;
+			};
+		};
 	};
 };
 
@@ -324,7 +342,7 @@
 			reg = <0>;
 
 			ps8640_in: endpoint {
-				remote-endpoint = <&dsi_out>;
+				remote-endpoint = <&dsi0_out>;
 			};
 		};
 

@@ -52,7 +52,7 @@
 	>;
 };
 
-&dsi_out {
+&dsi0_out {
 	remote-endpoint = <&ite6151_in>;
 };
 
@@ -119,7 +119,7 @@
 			reg = <0>;
 
 			ite6151_in: endpoint {
-				remote-endpoint = <&dsi_out>;
+				remote-endpoint = <&dsi0_out>;
 			};
 		};
 

@@ -172,11 +172,6 @@ static void mtk_dpi_config_channel_limit(struct mtk_dpi *dpi,
 		     C_LIMIT_TOP_MASK);
 }
 
-static void mtk_dpi_config_bit_swap(struct mtk_dpi *dpi, bool swap)
-{
-	mtk_dpi_mask(dpi, DPI_OUTPUT_SETTING, swap ? BIT_SWAP : 0, BIT_SWAP);
-}
-
 static void mtk_dpi_config_bit_num(struct mtk_dpi *dpi,
 				   enum mtk_dpi_out_bit_num num)
 {

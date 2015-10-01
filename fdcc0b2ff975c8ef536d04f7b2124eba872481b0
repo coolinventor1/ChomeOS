@@ -652,6 +652,30 @@
     },
     {
       "key": {
+        "uuid": "d59c3e76_b1a0e06e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-01T03:30:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845e12ce_4cf113cf",
+      "range": {
+        "startLine": 424,
+        "startChar": 18,
+        "endLine": 424,
+        "endChar": 28
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046b026b_ea66a7b0",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 25

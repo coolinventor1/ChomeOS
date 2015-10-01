@@ -451,7 +451,6 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 	dsi_lane0_ulp_mode_enter(dsi);
 	dsi_clk_ulp_mode_enter(dsi);
 	mtk_dsi_poweroff(dsi);
-	phy_power_off(dsi->phy);
 
 	dsi->enabled = false;
 }
@@ -793,5 +792,3 @@ struct platform_driver mtk_dsi_driver = {
 		.pm = &mtk_dsi_pm_ops,
 	},
 };
-
-module_platform_driver(mtk_dsi_driver);

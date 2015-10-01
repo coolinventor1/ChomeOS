@@ -164,8 +164,14 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *crtc)
 {
 	struct mtk_crtc_ddp_context *ctx = crtc->ctx;
 	struct drm_device *drm = crtc->base.dev;
+	struct mtk_ddp_comp *ovl = &ctx->ddp_comp[0];
+	int i;
 
 	DRM_INFO("mtk_crtc_ddp_hw_fini\n");
+	for (i=0; i<OVL_LAYER_NR; i++) {
+		ctx->pending_ovl_enable[i] = false;
+		ovl->funcs->comp_layer_off(ovl->regs, i);
+	}
 	mtk_crtc_ddp_power_off(ctx);
 	mtk_ddp_clock_off(ctx->mutex_dev);
 
@@ -204,8 +210,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mtk_crtc->enabled = false;
 }
 
-static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
+static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc)
 {
 	struct drm_crtc_state *state = crtc->state;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -240,8 +245,7 @@ void mtk_drm_crtc_check_flush(struct mtk_drm_crtc *mtk_crtc)
 	}
 }
 
-static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
+static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 

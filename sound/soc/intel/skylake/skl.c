@@ -242,16 +242,59 @@ static int skl_free(struct hdac_ext_bus *ebus)
 	return 0;
 }
 
+struct skl_machines {
+	char *mach_name;
+	int num_codec_id;
+	char *codec_id[2];
+};
+
+static struct skl_machines skl_acpi_mach[] = {
+	{"skl_nau88l25_ssm4567_i2s", 2, {"INT343B", "10508825"} },
+	{"skl_alc286s_i2s", 1, {"INT343A", NULL} },
+};
+
+static acpi_status snd_acpi_codec_match(acpi_handle handle, u32 level,
+	void *context, void **ret)
+{
+	*(bool *)context = true;
+	return AE_OK;
+}
+
+static void skl_find_machine(char **mach_name)
+{
+	int i;
+	int j;
+	bool found = false;
+	acpi_status status;
+
+	for (i = 0; i < (sizeof(skl_acpi_mach) / sizeof(struct skl_machines)); i++) {
+		for (j = 0; j < skl_acpi_mach[i].num_codec_id; j++) {
+			status = acpi_get_devices(skl_acpi_mach[i].codec_id[j],
+				snd_acpi_codec_match, &found, NULL);
+			if (ACPI_FAILURE(status) || !found)
+				break;
+		}
+		if (found) {
+			*mach_name = skl_acpi_mach[i].mach_name;
+			break;
+		}
+	}
+}
+
 static int skl_machine_device_register(struct skl *skl)
 {
 	struct hdac_bus *bus = ebus_to_hbus(&skl->ebus);
 	struct platform_device *pdev;
-	char *mach_name;
+	char *mach_name = NULL;
 	int ret;
 
-	if (skl->pci->device == 0x9d70)
-			mach_name = "skl_alc286s_i2s";
-	else {
+	if (skl->pci->device == 0x9d70) {
+		skl_find_machine(&mach_name);
+		if (mach_name == NULL) {
+			dev_err(bus->dev, "invalid machine name %s\n", __func__);
+			return -EINVAL;
+		}
+	} else {
 		dev_err(bus->dev, "invalid pci id %s\n", __func__);
 		return -EINVAL;
 	}

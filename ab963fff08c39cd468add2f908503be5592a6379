@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5586271_a9418907",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:09:31Z",
+      "side": 1,
+      "message": "similar comment for this block as below.  See there.",
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953c86f3_ee6f0fea",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:09:31Z",
+      "side": 1,
+      "message": "No ifdefs in functions, please.  Add a local function and provide a \"no-op\" version if the ifdef is off.",
+      "range": {
+        "startLine": 704,
+        "startChar": 1,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d9aaf_055b3897",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:09:31Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to keep registering and registering.  I think you should find a place to register once.\n\n...or just make this a core feature of cpufreq and don\u0027t do the registering here, which I think is better.",
+      "range": {
+        "startLine": 707,
+        "startChar": 3,
+        "endLine": 710,
+        "endChar": 29
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d55b5e6b_e8f41b4c",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:09:31Z",
+      "side": 1,
+      "message": "Need a mutex protecting this.",
+      "range": {
+        "startLine": 712,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1548969f_ca8f9b21",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-01T04:09:31Z",
+      "side": 1,
+      "message": "Get rid of all tests / keeping track.  It\u0027s refcounted, so just call rockchip_dmc_disable() for each audio device.\n\nGet rid of #ifdef and change \"include/soc/rockchip/dmc-sync.h\" to include a no-op function if the config is off.",
+      "range": {
+        "startLine": 715,
+        "startChar": 2,
+        "endLine": 718,
+        "endChar": 3
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

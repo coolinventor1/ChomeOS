@@ -182,6 +182,7 @@
 			resets = <&tegra_car TEGRA210_CLK_ISP>;
 			reset-names = "isp";
 			iommus = <&mc TEGRA_SWGROUP_ISP2>;
+			mc-clients = <&mc TEGRA_CLIENT_ISPWA>;
 		};
 
 		ispb: ispb@54680000 {
@@ -195,6 +196,7 @@
 			resets = <&tegra_car TEGRA210_CLK_ISPB>;
 			reset-names = "isp";
 			iommus = <&mc TEGRA_SWGROUP_ISP2B>;
+			mc-clients = <&mc TEGRA_CLIENT_ISPWAB>;
 		};
 	};
 

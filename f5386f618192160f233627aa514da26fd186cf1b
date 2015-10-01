@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5994284_150996a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-10-01T07:34:24Z",
+      "side": 1,
+      "message": "Here is the BUG and TEST part of my patch:\n\n    BUG\u003dchrome-os-partner:42023\n    TEST\u003drun a simple stress test with the following setting\n      0. connect servo to DUT\n      1. start four \u0027yes\u0027 processes\n      2. run several busy loop of power_supply_info for talking to EC via\n         hardware SPI\n      3. prepare another EC image and execute\n          flashrom -p ec /tmp/ec.bin\n          as well as flashrom -p ec\n      4. There should not be any \"SPI rx bad data\" on EC console\n         nor \"spi32766.0: EC failed to respond in time\" printed in\n         /var/log/messages",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "f5386f618192160f233627aa514da26fd186cf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5851e22_893019ca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1001126
+      },
+      "writtenOn": "2015-10-01T07:34:24Z",
+      "side": 1,
+      "message": "I tried 12MHz which works well on my unit.",
+      "range": {
+        "startLine": 791,
+        "startChar": 23,
+        "endLine": 791,
+        "endChar": 31
+      },
+      "revId": "f5386f618192160f233627aa514da26fd186cf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

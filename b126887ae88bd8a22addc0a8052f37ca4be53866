@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9555663b_ccedeb7f",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4596,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-10-01T19:48:09Z",
+      "side": 1,
+      "message": "nit: why no else-if here if you are going to use it elsewhere in this function?",
+      "range": {
+        "startLine": 4596,
+        "startChar": 1,
+        "endLine": 4596,
+        "endChar": 3
+      },
+      "revId": "b126887ae88bd8a22addc0a8052f37ca4be53866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

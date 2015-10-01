@@ -34,6 +34,24 @@
       "revId": "7edf68818a063a6cba431ac45adb66bae7eb0499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5586271_642153de",
+        "filename": "drivers/usb/core/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-01T21:55:06Z",
+      "side": 1,
+      "message": "Oops, yeah, good point. Guess we could only match the vendor alone but that would be a little too heavy-handed.\n\nI have a feeling this will happen again, though. Does the CfM team have a camera qualification process? Could we just tell them to give us the product ID every time they add a new Logitech one?",
+      "parentUuid": "9555663b_26892861",
+      "revId": "7edf68818a063a6cba431ac45adb66bae7eb0499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

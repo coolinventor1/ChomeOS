@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5994284_f5da5288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-01T07:29:47Z",
+      "side": 1,
+      "message": "How does the problem manifest? Could you share what you know about this race condition at the moment?",
+      "revId": "af2cc53071a11c3fcc26875ace508a6747ede170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

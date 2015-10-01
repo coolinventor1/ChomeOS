@@ -512,6 +512,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	memset(&audio_data, 0, sizeof(audio_data));
 	audio_data.irq = hdmi->irq;
 	audio_data.mtk_hdmi = hdmi;
 	audio_data.enable = mtk_hdmi_audio_enable;
@@ -520,6 +521,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	audio_data.hpd_detect = mtk_hdmi_hpd_high;
 	audio_data.detect_dvi_monitor = mtk_hdmi_detect_dvi_monitor;
 
+	memset(&audio_pdev_info, 0, sizeof(audio_pdev_info));
 	audio_pdev_info.parent = dev;
 	audio_pdev_info.id = PLATFORM_DEVID_NONE;
 	audio_pdev_info.name = "mtk-hdmi-codec";
@@ -527,6 +529,8 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	audio_pdev_info.data = &audio_data;
 	audio_pdev_info.size_data = sizeof(audio_data);
 	hdmi->audio_pdev = platform_device_register_full(&audio_pdev_info);
+	if (IS_ERR(hdmi->audio_pdev))
+		dev_err(dev, "Failed to register audio device: %ld\n", PTR_ERR(hdmi->audio_pdev));
 
 	hdmi->bridge.funcs = &mtk_hdmi_bridge_funcs;
 	hdmi->bridge.of_node = pdev->dev.of_node;

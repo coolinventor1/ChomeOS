@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "35c2fa57_746e48c5",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-01T03:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64591ee8_e84f8ba8",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4648a9c_518d2625",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
         "patchSetId": 25
@@ -147,6 +171,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "This is not very useful.  How about you explain what it actually does, and what is its role in the video pipeline.  For example, which Codecs does it implement?",
+      "range": {
+        "startLine": 3,
+        "startChar": 47,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35c2fa57_948204c2",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-01T03:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4648a9c_518d2625",
       "range": {
         "startLine": 3,
         "startChar": 47,
@@ -182,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "758d5244_4ebab3a3",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-01T03:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e0623b_82705a63",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44589ae5_6742ec2f",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
         "patchSetId": 25
@@ -193,6 +265,30 @@
       "writtenOn": "2015-09-11T06:26:55Z",
       "side": 1,
       "message": "Can you please rewrite this?  Perhaps:\n\niommus : phandle and IOMMU specifier for the IOMMU that serves the VPU.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "fdcc0b2ff975c8ef536d04f7b2124eba872481b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5994284_55379ec3",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-01T03:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44589ae5_6742ec2f",
       "range": {
         "startLine": 13,
         "startChar": 0,

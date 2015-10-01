@@ -204,8 +204,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mtk_crtc->enabled = false;
 }
 
-static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
+static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc)
 {
 	struct drm_crtc_state *state = crtc->state;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -240,8 +239,7 @@ void mtk_drm_crtc_check_flush(struct mtk_drm_crtc *mtk_crtc)
 	}
 }
 
-static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
+static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 

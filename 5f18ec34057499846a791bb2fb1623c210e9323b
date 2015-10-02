@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "354d9aaf_59da44e1",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T23:27:59Z",
+      "side": 1,
+      "message": "I am actually removing the calibration part from the code. Looks like the way the calibration values are being programmed is very specific to the product (its a combination of string and int). I will get more information about it before exposing an interface for it.",
+      "parentUuid": "b5526a4f_828d7bbd",
+      "revId": "5f18ec34057499846a791bb2fb1623c210e9323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "354d9aaf_c674b30e",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-02T21:37:12Z",
       "side": 1,
       "message": "Using IIO_VAL_INT_PLUS_MICRO, calib \u003d val * 100 + val2 / 1000;",
+      "revId": "5f18ec34057499846a791bb2fb1623c210e9323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d55b5e6b_51532f5c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T23:27:59Z",
+      "side": 1,
+      "message": "I am actually removing the calibration part from the code. Looks like the way the calibration values are being programmed is very specific to the product (its a combination of string and int). I will get more information about it before exposing an interface for it.",
+      "parentUuid": "354d9aaf_c674b30e",
       "revId": "5f18ec34057499846a791bb2fb1623c210e9323b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

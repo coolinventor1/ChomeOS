@@ -45,6 +45,30 @@
       "revId": "f5386f618192160f233627aa514da26fd186cf1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35975a56_6f8dadba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2015-10-02T03:07:29Z",
+      "side": 1,
+      "message": "Me, too. I will increase it.",
+      "parentUuid": "d5851e22_893019ca",
+      "range": {
+        "startLine": 791,
+        "startChar": 23,
+        "endLine": 791,
+        "endChar": 31
+      },
+      "revId": "f5386f618192160f233627aa514da26fd186cf1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

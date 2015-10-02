@@ -61,6 +61,7 @@ enum tegra_xusb_padctl_param {
 	TEGRA_XUSB_PADCTL_HSIC_TX_RSLEWP,
 	TEGRA_XUSB_PADCTL_HSIC_AUTO_TERM,
 	TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_OFFSET,
+	TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_NEG_OFFSET,
 };
 
 static const struct tegra_xusb_padctl_property {
@@ -78,6 +79,8 @@ static const struct tegra_xusb_padctl_property {
 	{ "nvidia,hsic-auto-term", TEGRA_XUSB_PADCTL_HSIC_AUTO_TERM },
 	{ "nvidia,otg-hs-curr-level-offset",
 	  TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_OFFSET },
+	{ "nvidia,otg-hs-curr-level-neg-offset",
+	  TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_NEG_OFFSET },
 };
 
 #define TEGRA_XUSB_PADCTL_PACK(param, value) ((param) << 16 | (value))
@@ -377,6 +380,16 @@ static int tegra_xusb_padctl_pinconf_group_get(struct pinctrl_dev *pinctrl,
 		value = utmi->hs_curr_level_offset;
 		break;
 
+	case TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_NEG_OFFSET:
+		utmi = lane_to_utmi_phy(padctl, group);
+		if (!utmi) {
+			dev_err(padctl->dev, "Pin %d is not an OTG pad\n",
+				group);
+			return -EINVAL;
+		}
+
+		value = utmi->hs_curr_level_neg_offset;
+		break;
 	default:
 		dev_err(padctl->dev, "invalid configuration parameter: %04x\n",
 			param);
@@ -520,6 +533,17 @@ static int tegra_xusb_padctl_pinconf_group_set(struct pinctrl_dev *pinctrl,
 			}
 
 			utmi->hs_curr_level_offset = value;
+			break;
+
+		case TEGRA_XUSB_PADCTL_OTG_HS_CURR_LEVEL_NEG_OFFSET:
+			utmi = lane_to_utmi_phy(padctl, group);
+			if (!utmi) {
+				dev_err(padctl->dev,
+					"Pin %d is not an OTG pad\n", group);
+				return -EINVAL;
+			}
+
+			utmi->hs_curr_level_neg_offset = value;
 			break;
 
 		default:

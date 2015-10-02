@@ -117,6 +117,7 @@ struct tegra_xusb_utmi_phy {
 	unsigned int index;
 
 	u32 hs_curr_level_offset;
+	u32 hs_curr_level_neg_offset;
 	struct regulator *supply;
 	enum usb_dr_mode dr_mode;
 };

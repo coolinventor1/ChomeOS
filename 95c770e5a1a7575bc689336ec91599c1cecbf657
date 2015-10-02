@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "354d9aaf_c65dd38c",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T23:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953c86f3_7cf8d0b3",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5398a03_551206f2",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "The shift and mast values are just down below.  Aren\u0027t they?",
       "parentUuid": "9555663b_398b02eb",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953c86f3_dcf2bc9f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T23:27:59Z",
+      "side": 1,
+      "message": "My bad. You are right. I forgot to notice that. I have replaced it.",
+      "parentUuid": "d55b5e6b_16a1ad5f",
       "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

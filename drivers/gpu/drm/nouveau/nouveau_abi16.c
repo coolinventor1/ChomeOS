@@ -21,6 +21,8 @@
  *
  */
 
+#include <linux/kthread.h>
+
 #include <nvif/client.h>
 #include <nvif/driver.h>
 #include <nvif/ioctl.h>
@@ -136,7 +138,6 @@ nouveau_abi16_chan_fini(struct nouveau_abi16 *abi16,
 		nouveau_channel_del(&chan->chan);
 	}
 
-	list_del(&chan->head);
 	kfree(chan);
 }
 
@@ -148,6 +149,7 @@ nouveau_abi16_fini(struct nouveau_abi16 *abi16)
 
 	/* cleanup channels */
 	list_for_each_entry_safe(chan, temp, &abi16->channels, head) {
+		list_del_init(&chan->head);
 		nouveau_abi16_chan_fini(abi16, chan);
 	}
 
@@ -326,8 +328,10 @@ nouveau_abi16_ioctl_channel_alloc(ABI16_IOCTL_ARGS)
 
 	ret = nvkm_mm_init(&chan->heap, 0, PAGE_SIZE, 1);
 done:
-	if (ret)
+	if (ret) {
+		list_del_init(&chan->head);
 		nouveau_abi16_chan_fini(abi16, chan);
+	}
 	return nouveau_abi16_put(abi16, ret);
 }
 
@@ -349,6 +353,7 @@ nouveau_abi16_ioctl_channel_free(ABI16_IOCTL_ARGS)
 {
 	struct drm_nouveau_channel_free *req = data;
 	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv, dev);
+	struct nouveau_cli *cli = (void *)nvif_client(&abi16->device.base);
 	struct nouveau_abi16_chan *chan;
 
 	if (unlikely(!abi16))
@@ -357,12 +362,17 @@ nouveau_abi16_ioctl_channel_free(ABI16_IOCTL_ARGS)
 	chan = nouveau_abi16_chan(abi16, req->channel);
 	if (!chan)
 		return nouveau_abi16_put(abi16, -ENOENT);
-	nouveau_abi16_put(abi16, 0);
 
-	if (chan->chan && chan->chan->pushbuf_wq)
-		flush_workqueue(chan->chan->pushbuf_wq);
+	list_del_init(&chan->head);
+	mutex_unlock(&cli->mutex);
 
-	nouveau_abi16_get(file_priv, dev);
+	if (chan->chan->pushbuf_thread) {
+	        kthread_stop(chan->chan->pushbuf_thread);
+	        chan->chan->pushbuf_thread = NULL;
+	        nouveau_channel_idle(chan->chan);
+	}
+
+	mutex_lock(&cli->mutex);
 	nouveau_abi16_chan_fini(abi16, chan);
 	return nouveau_abi16_put(abi16, 0);
 }

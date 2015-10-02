@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9555663b_7963bad4",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "Removed the unnecessary headers",
+      "parentUuid": "1548969f_bda53218",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "354d9aaf_46af03b2",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-02T18:48:01Z",
       "side": 1,
       "message": "Why does the rest of the driver make use of both ap3223_read_reg() and regmap_read() directly?\nIs it because mask and shift values do not apply to some registers?",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9555663b_19739edc",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "Yes. Where I need the mask and shift, I have used the ap3223_read_reg. To make it uniform, I can replace all the occurance of regmap_read to ap3223_read_reg with mask to 0xff and shift to 0. Let me know if thats preferred",
+      "parentUuid": "354d9aaf_46af03b2",
       "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1548969f_339af362",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "I have added read_raw",
+      "parentUuid": "b5398a03_551206f2",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5586271_55fddba1",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2015-10-02T18:48:01Z",
       "side": 1,
       "message": "This looks like a good candidate for ap3223_read_reg().",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9555663b_398b02eb",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "Since there is no shift values, I have used regmap_read. In case we decide we should just use regmap_read everywhere with shift\u003d0 and mask\u003d0xff, then I will change this as well.",
+      "parentUuid": "f5586271_55fddba1",
       "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1548969f_f38feb20",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "Added the read_raw",
+      "parentUuid": "1548969f_9d031689",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75439281_5b123cf2",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -98,6 +188,24 @@
       "writtenOn": "2015-10-02T18:48:01Z",
       "side": 1,
       "message": "regmap_write() looks more appropriate here.",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5526a4f_024fab58",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1127930
+      },
+      "writtenOn": "2015-10-02T21:16:19Z",
+      "side": 1,
+      "message": "Fixed it.",
+      "parentUuid": "75439281_5b123cf2",
       "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -758,6 +758,7 @@ __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
 			mask_ack_irq(desc);
 		irq_state_set_disabled(desc);
 		desc->depth = 1;
+		irq_settings_clr_chained(desc);
 	}
 	desc->handle_irq = handle;
 	desc->name = name;
@@ -766,6 +767,7 @@ __irq_do_set_handler(struct irq_desc *desc, irq_flow_handler_t handle,
 		irq_settings_set_noprobe(desc);
 		irq_settings_set_norequest(desc);
 		irq_settings_set_nothread(desc);
+		irq_settings_set_chained(desc);
 		irq_startup(desc, true);
 	}
 }
@@ -801,6 +803,15 @@ irq_set_chained_handler_and_data(unsigned int irq, irq_flow_handler_t handle,
 	irq_put_desc_busunlock(desc, flags);
 }
 EXPORT_SYMBOL_GPL(irq_set_chained_handler_and_data);
+
+bool irq_has_chained_handler(unsigned int irq)
+{
+	struct irq_desc *desc = irq_to_desc(irq);
+
+	if (!desc)
+		return false;
+	return irq_settings_is_chained(desc);
+}
 
 void
 irq_set_chip_and_handler_name(unsigned int irq, struct irq_chip *chip,

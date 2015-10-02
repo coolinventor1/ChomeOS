@@ -172,12 +172,14 @@ struct drm_tegra_gem_get_flags {
 enum request_type {
 	DRM_TEGRA_REQ_TYPE_CLK_HZ = 0,
 	DRM_TEGRA_REQ_TYPE_BW_KBPS,
+	DRM_TEGRA_REQ_TYPE_HARDISO_LA_BW,
+	DRM_TEGRA_REQ_TYPE_SOFTISO_LA_BW,
 };
 
 struct drm_tegra_get_clk_rate {
 	/* class ID*/
 	__u32 id;
-	/* request type: KBps or KHz */
+	/* request type */
 	__u32 type;
 	/* numeric value for type */
 	__u64 data;

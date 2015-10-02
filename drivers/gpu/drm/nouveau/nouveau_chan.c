@@ -22,6 +22,8 @@
  * Authors: Ben Skeggs
  */
 
+#include <linux/kthread.h>
+
 #include <nvif/os.h>
 #include <nvif/class.h>
 #include <nvif/event.h>
@@ -31,6 +33,7 @@
 #include <core/client.h>
 
 #include "nouveau_drm.h"
+#include "nouveau_gem.h"
 #include "nouveau_dma.h"
 #include "nouveau_bo.h"
 #include "nouveau_chan.h"
@@ -129,10 +132,11 @@ nouveau_channel_del(struct nouveau_channel **pchan)
 {
 	struct nouveau_channel *chan = *pchan;
 	if (chan) {
-		if (chan->pushbuf_wq) {
-			while (!list_empty(&chan->pushbuf_queue))
-				nouveau_channel_idle(chan);
-			destroy_workqueue(chan->pushbuf_wq);
+		if (chan->pushbuf_thread) {
+			nouveau_channel_idle(chan);
+			send_sig(SIGQUIT, chan->pushbuf_thread, 1);
+			kthread_stop(chan->pushbuf_thread);
+			chan->pushbuf_thread = NULL;
 		}
 		if (chan->fence) {
 			nouveau_channel_idle(chan);
@@ -497,6 +501,7 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 		    struct nouveau_channel **pchan)
 {
 	struct nouveau_cli *cli = (void *)nvif_client(&device->base);
+	struct nouveau_channel *chan = *pchan;
 	bool super;
 	int ret;
 
@@ -520,9 +525,19 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 		nouveau_channel_del(pchan);
 	}
 
-	spin_lock_init(&(*pchan)->pushbuf_lock);
-	INIT_LIST_HEAD(&(*pchan)->pushbuf_queue);
-	(*pchan)->pushbuf_wq = create_singlethread_workqueue("nouveau_channel pushbuf workqueue");
+	spin_lock_init(&chan->pushbuf_lock);
+	INIT_LIST_HEAD(&chan->pushbuf_queue);
+
+	init_waitqueue_head(&chan->pushbuf_waitqueue);
+	chan->pushbuf_thread = kthread_run(
+			nouveau_gem_pushbuf_queue_kthread_fn, (void *)chan,
+			"nouveau_pushbuf_%s[%08X]",
+			nvxx_client(&cli->base)->name,
+			chan->object->handle);
+
+	if (IS_ERR(chan->pushbuf_thread))
+		NV_ERROR(drm, "create thead for channel %s [0x%08X] failed\n",
+			nvxx_client(&cli->base)->name, chan->object->handle);
 
 done:
 	cli->base.super = super;

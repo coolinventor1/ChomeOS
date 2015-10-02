@@ -25,7 +25,8 @@
  */
 
 #include <linux/dma-buf.h>
-#include <linux/workqueue.h>
+#include <linux/kthread.h>
+#include <linux/wait.h>
 #include <sync.h>
 
 #include "nouveau_drm.h"
@@ -1140,107 +1141,90 @@ out:
 	return nouveau_abi16_put(abi16, ret);
 }
 
-
-static void
-nouveau_gem_pushbuf_queue_on_awaken(struct sync_fence *fence,
-				    struct sync_fence_waiter *waiter);
-
-static int
-nouveau_gem_pushbuf_queue_process(struct nouveau_channel *chan)
+static bool nouveau_gem_pushbuf_queue_empty(struct nouveau_channel *chan)
 {
-	struct nouveau_pushbuf_data *pb_data;
-	struct nouveau_pushbuf_data *next;
 	unsigned long flags;
-	int ret = 0;
-
-	if (!chan)
-		return -EINVAL;
+	bool ret;
 
 	spin_lock_irqsave(&chan->pushbuf_lock, flags);
-	pb_data = list_first_entry(&chan->pushbuf_queue,
-				   struct nouveau_pushbuf_data, queue),
+	ret = list_empty(&chan->pushbuf_queue);
 	spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
-
-	if (!pb_data)
-		return -EINVAL;
-
-	for (;;) {
-		int fence_status = pb_data->input_fence ?
-				atomic_read(&pb_data->input_fence->status) : 0;
-		if (fence_status <= 0) {
-			if (!ret && fence_status == 0) {
-				ret = nouveau_gem_do_pushbuf(pb_data);
-			}
-
-			spin_lock_irqsave(&chan->pushbuf_lock, flags);
-			next = list_next_entry(pb_data, queue);
-			list_del(&pb_data->queue);
-			next = list_empty(&chan->pushbuf_queue) ? NULL : next;
-			spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
-
-			nouveau_free_pushbuf_data(pb_data);
-			if (ret)
-				return ret;
-		} else {
-			struct nouveau_chan_waiter *waiter;
-
-			waiter = kzalloc(sizeof(*waiter), GFP_KERNEL);
-			if (!waiter)
-				return -ENOMEM;
-
-			waiter->chan = chan;
-			sync_fence_waiter_init(&waiter->base,
-					nouveau_gem_pushbuf_queue_on_awaken);
-			ret = sync_fence_wait_async(pb_data->input_fence,
-						    &waiter->base);
-			if (ret == 1) {
-				ret = 0;
-				kfree(waiter);
-				continue;
-			}
-			ret = 0;
-			break;
-		}
-		pb_data = next;
-		if (pb_data == NULL)
-			break;
-	}
 
 	return ret;
 }
 
-static void
-nouveau_gem_pushbuf_queue_process_work(struct work_struct *work)
+int
+nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 {
-	struct nouveau_channel *chan = container_of(work,
-			struct nouveau_channel,  pushbuf_work);
+	struct nouveau_channel *chan = (struct nouveau_channel *)data;
 	struct device *dev = chan->drm->dev->dev;
-	int ret;
+	struct nouveau_pushbuf_data *pb_data = NULL;
+	struct sync_fence *fence;
+	unsigned long flags;
+	bool quit = false;
+	int ret = 0;
 
-	ret = pm_runtime_get_sync(dev);
-	if (WARN_ON(ret < 0 && ret != -EACCES))
-		return;
+	allow_signal(SIGQUIT);
 
-	ret = nouveau_gem_pushbuf_queue_process(chan);
-	if (ret)
-		printk(KERN_ERR "nouveau pushbuf_2 failed: %d", ret);
+	NV_INFO(chan->drm, "PB thread started on channel %s [0x%08X]\n",
+		nvxx_client(chan)->name,
+		chan->object->handle);
 
-	pm_runtime_mark_last_busy(dev);
-	pm_runtime_put_autosuspend(dev);
-}
+	for (;;) {
+		spin_lock_irqsave(&chan->pushbuf_lock, flags);
+		if (list_empty(&chan->pushbuf_queue)) {
+			spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
 
-static void
-nouveau_gem_pushbuf_queue_on_awaken(struct sync_fence *fence,
-				    struct sync_fence_waiter *waiter)
-{
-	struct nouveau_chan_waiter *chan_waiter = container_of(waiter,
-			struct nouveau_chan_waiter, base);
-	struct nouveau_channel *chan = chan_waiter->chan;
+			if (unlikely(quit || kthread_should_stop()))
+				break;
 
-	INIT_WORK(&chan->pushbuf_work, nouveau_gem_pushbuf_queue_process_work);
-	queue_work(chan->pushbuf_wq, &chan->pushbuf_work);
+			ret = wait_event_interruptible(chan->pushbuf_waitqueue,
+					!nouveau_gem_pushbuf_queue_empty(chan));
 
-	kfree(chan_waiter);
+			if (unlikely(ret)) {
+				quit = true;
+				continue;
+			}
+
+			spin_lock_irqsave(&chan->pushbuf_lock, flags);
+		}
+
+		pb_data = list_first_entry(&chan->pushbuf_queue,
+					   struct nouveau_pushbuf_data, queue),
+		spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
+
+		fence = pb_data->input_fence;
+		if (fence && (ret = sync_fence_wait(fence, 500))) {
+			NV_ERROR(chan->drm, "fence %s [%p] timeout on channel"
+				" %s [0x%08X]\n", fence->name, fence,
+				nvxx_client(chan)->name, chan->object->handle);
+		}
+
+		ret = pm_runtime_get_sync(dev);
+		if (unlikely(ret < 0 && ret != -EACCES)) {
+			NV_ERROR(chan->drm, "failed to get nouveau device.\n");
+			cond_resched();
+			continue;
+		}
+
+		ret = nouveau_gem_do_pushbuf(pb_data);
+		if (ret)
+			NV_ERROR(chan->drm, "do_pushbuf() err=%d\n", ret);
+
+		pm_runtime_mark_last_busy(dev);
+		pm_runtime_put_autosuspend(dev);
+
+		spin_lock_irqsave(&chan->pushbuf_lock, flags);
+		list_del(&pb_data->queue);
+		spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
+		nouveau_free_pushbuf_data(pb_data);
+	}
+
+	NV_INFO(chan->drm, "PB thread exiting on channel %s [0x%08X]\n",
+		nvxx_client(chan)->name,
+		chan->object->handle);
+
+	do_exit(0);
 }
 
 int
@@ -1259,7 +1243,6 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	uint32_t *push = NULL;
 	struct nouveau_pushbuf_data *pb_data = NULL;
 	unsigned long flags;
-	int run_queue = 0;
 	int ret = 0;
 
 	if (unlikely(!abi16))
@@ -1363,12 +1346,10 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	ret = nouveau_abi16_put(abi16, ret);
 
 	spin_lock_irqsave(&chan->pushbuf_lock, flags);
-	run_queue = list_empty(&chan->pushbuf_queue);
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
 	spin_unlock_irqrestore(&chan->pushbuf_lock, flags);
 
-	if (run_queue)
-		ret = nouveau_gem_pushbuf_queue_process(chan);
+	wake_up_interruptible(&chan->pushbuf_waitqueue);
 
 	return ret;
 

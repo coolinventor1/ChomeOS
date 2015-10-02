@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5526a4f_828d7bbd",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T21:37:12Z",
+      "side": 1,
+      "message": "It is fine to keep calibration normalized at 100.\nBut the interface supports IIO_VAL_INT_PLUS_MICRO, so we should use that.\nUser space would echo \"1.000000\" \u003e in_illuminance0_calibscale, and the IIO framework gives you val (the \"1\" part in ones) and val2 (the \".000000\" part in millionths).\nSo val\u003dcalib/100, and val2\u003d(calib%100)*10000.\n\ndrivers/staging/iio/light/isl29018.c keeps the values separate, but you do not have to do that.",
+      "revId": "5f18ec34057499846a791bb2fb1623c210e9323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d9aaf_c674b30e",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T21:37:12Z",
+      "side": 1,
+      "message": "Using IIO_VAL_INT_PLUS_MICRO, calib \u003d val * 100 + val2 / 1000;",
+      "revId": "5f18ec34057499846a791bb2fb1623c210e9323b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

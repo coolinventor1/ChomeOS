@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "953c86f3_7cf8d0b3",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T21:37:12Z",
+      "side": 1,
+      "message": "I think it is fine to use ap3223_read_reg when shift/mask fields apply.  I just wanted clarification.",
+      "parentUuid": "9555663b_19739edc",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5398a03_551206f2",
         "filename": "drivers/iio/light/ap3223.c",
         "patchSetId": 6
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Since there is no shift values, I have used regmap_read. In case we decide we should just use regmap_read everywhere with shift\u003d0 and mask\u003d0xff, then I will change this as well.",
       "parentUuid": "f5586271_55fddba1",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d55b5e6b_16a1ad5f",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T21:37:12Z",
+      "side": 1,
+      "message": "The shift and mast values are just down below.  Aren\u0027t they?",
+      "parentUuid": "9555663b_398b02eb",
       "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

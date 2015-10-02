@@ -95,8 +95,10 @@ Optional properties:
 - nvidia,hsic-tx-slew-n: HSIC TX SLEWN value. (0 - 7)
 - nvidia,hsic-tx-slew-p: HSIC TX SLEWP value. (0 - 7)
 - nvidia,hsic-auto-term: Enables HSIC AUTO_TERM. (0: no, 1: yes)
-- nvidia,otg-hs-curr-level-offset: Offset to be applied to the pad's fused
-  HS_CURR_LEVEL value. (0 - 63)
+- nvidia,otg-hs-curr-level-offset: Positive offset to be applied to the pad's
+  fused HS_CURR_LEVEL value. (0 - 63)
+- nvidia,otg-hs-curr-level-neg-offset: Negative offset to be applied to the
+  pad's fused HS_CURR_LEVEL value. (0 - 63)
 
 Note that not all of these properties are valid for all lanes. Lanes can be
 divided into four groups:

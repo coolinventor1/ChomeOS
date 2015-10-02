@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1548969f_bda53218",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "I see a couple of gpio headers included.  Are they necessary?  I see no gpio manipulation in this driver.\nSame thing for timer.h.  Please remove if unneeded.",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d9aaf_46af03b2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "Why does the rest of the driver make use of both ap3223_read_reg() and regmap_read() directly?\nIs it because mask and shift values do not apply to some registers?",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5398a03_551206f2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "You provide no means to change data-\u003ecali, so it is currently meaningless.\nI recommend either removing or adding write_raw.",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5586271_55fddba1",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "This looks like a good candidate for ap3223_read_reg().",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1548969f_9d031689",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "The old driver had ap3223_store_calibration_state which would update the \"cali\" field to allow user space to adjust calibration.  The write_raw() function would let you do that here, though it is optional.",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75439281_5b123cf2",
+        "filename": "drivers/iio/light/ap3223.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-02T18:48:01Z",
+      "side": 1,
+      "message": "regmap_write() looks more appropriate here.",
+      "revId": "95c770e5a1a7575bc689336ec91599c1cecbf657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

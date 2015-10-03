@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953c86f3_17235f69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-03T00:11:05Z",
+      "side": 1,
+      "message": "Is there no faster way to reproduce this issue and accelerate the +1 verify of this fix? (Reboot tests will eventually be run anyway since they\u0027re part of the validation plan).",
+      "revId": "a226895d8b8a4fda7bb3010122ca486c6ab367ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d9aaf_b9af08c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-03T00:11:05Z",
+      "side": 1,
+      "message": "At least one very short line to describe what other code or commit the conflict was with.",
+      "revId": "a226895d8b8a4fda7bb3010122ca486c6ab367ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15a33681_2531c51e",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-10-03T00:11:05Z",
+      "side": 1,
+      "message": "Leave quirks before quirks2 just like in the original commit to avoid differences with upstream code and minimize future conflicts.",
+      "revId": "a226895d8b8a4fda7bb3010122ca486c6ab367ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

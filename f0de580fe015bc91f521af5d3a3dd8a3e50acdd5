@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5398a03_bd2d386f",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131599
+      },
+      "writtenOn": "2015-10-03T01:46:52Z",
+      "side": 1,
+      "message": "Clock can be turned off in the reverse order of clock on sequence.",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 22
+      },
+      "revId": "f0de580fe015bc91f521af5d3a3dd8a3e50acdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5586271_e6160319",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1131599
+      },
+      "writtenOn": "2015-10-03T01:46:52Z",
+      "side": 1,
+      "message": "clock freq will be capped in clk_set_rate. I don\u0027t think we need this logic.",
+      "range": {
+        "startLine": 230,
+        "startChar": 16,
+        "endLine": 230,
+        "endChar": 32
+      },
+      "revId": "f0de580fe015bc91f521af5d3a3dd8a3e50acdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

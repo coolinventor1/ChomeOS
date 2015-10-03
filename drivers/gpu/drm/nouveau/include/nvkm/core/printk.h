@@ -17,7 +17,8 @@ nv_printk_(struct nvkm_object *, int, const char *, ...);
 #define nv_warn(o,f,a...) nv_printk((o), WARN, f, ##a)
 #define nv_info(o,f,a...) nv_printk((o), INFO, f, ##a)
 #define nv_debug(o,f,a...) nv_printk((o), DEBUG, f, ##a)
-#define nv_trace(o,f,a...) nv_printk((o), TRACE, f, ##a)
+//#define nv_trace(o,f,a...) nv_printk((o), TRACE, f, ##a)
+#define nv_trace(o,f,a...) trace_printk(f, ##a)
 #define nv_spam(o,f,a...) nv_printk((o), SPAM, f, ##a)
 #define nv_ioctl(o,f,a...) nv_trace(nvkm_client(o), "ioctl: "f, ##a)
 

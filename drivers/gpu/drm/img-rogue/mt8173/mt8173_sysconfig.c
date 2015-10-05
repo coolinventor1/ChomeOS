@@ -114,65 +114,8 @@ void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
 }
 
 #if defined(PVR_DVFS)
-void SetFrequency(IMG_UINT32 ui64Freq)
-{
-	if (gsDevices[0].hSysData)
-		MTKSysSetFreq((struct mtk_mfg_base *)gsDevices[0].hSysData,
-			      ui64Freq);
-}
-
-void SetVoltage(IMG_UINT32 ui64Volt)
-{
-	if (gsDevices[0].hSysData)
-		MTKSysSetVolt((struct mtk_mfg_base *)gsDevices[0].hSysData,
-			      ui64Volt);
-}
-
-void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
-{
-	struct platform_device *pDevice = (struct platform_device *)hDevice;
-	struct mtk_mfg_base *mfg_base;
-	IMG_OPP *opp_table;
-	IMG_DVFS_DEVICE_CFG *img_dvfs_cfg;
-	int i;
-
-	mfg_base = (struct mtk_mfg_base *)pDevice->dev.platform_data;
-
-	if (!mfg_base || !mfg_base->fv_table)
-		return;
-
-	opp_table = devm_kcalloc(&pDevice->dev,
-				 mfg_base->fv_table_length,
-				 sizeof(*opp_table),
-				 GFP_KERNEL);
-
-	if (!opp_table)
-		return;
-
-	img_dvfs_cfg = &hDVFS->sDVFSDeviceCfg;
-
-	for (i = 0; i < mfg_base->fv_table_length; ++i) {
-		opp_table[i].ui32Freq = mfg_base->fv_table[i].freq;
-		opp_table[i].ui32Volt = mfg_base->fv_table[i].volt;
-	}
-
-	img_dvfs_cfg->bIdleReq = IMG_FALSE;
-	img_dvfs_cfg->pasOPPTable = (IMG_OPP_TABLE)opp_table;
-	img_dvfs_cfg->ui32OPPTableSize = mfg_base->fv_table_length;
-	img_dvfs_cfg->ui32FreqMin = opp_table[0].ui32Freq;
-	img_dvfs_cfg->ui32FreqMax = opp_table[mfg_base->fv_table_length - 1].ui32Freq;
-	img_dvfs_cfg->pfnSetFrequency = SetFrequency;
-	img_dvfs_cfg->pfnSetVoltage = SetVoltage;
-	img_dvfs_cfg->ui32PollMs = MTK_DVFS_SWITCH_INTERVAL;
-
-	hDVFS->sDVFSGovernorCfg.ui32UpThreshold = 90;
-	hDVFS->sDVFSGovernorCfg.ui32DownDifferential = 10;
-	gsDevices[0].hSysData = mfg_base;
-}
-#endif
-
-#if defined(MTK_POWER_ACTOR)
-IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
+#if defined(CONFIG_DEVFREQ_THERMAL)
+static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 {
 	#define	NUM_RANGE 5
 	int t_range[NUM_RANGE] = {25, 45, 65, 85, 105};
@@ -209,9 +152,107 @@ IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 
 	PVR_TRACE(("voltage = %d, T = %d, power = %d [%d, %d]\n",
 		  voltage, temperature, power, low_idx, high_idx));
+
 	return power;
+	#undef NUM_RANGE
+}
+
+static IMG_UINT32 GetMaxDynamicPower(IMG_UINT32 freq, IMG_UINT32 voltage)
+{
+	#define NUM_RANGE (4)
+	/** Frequency and Power in Khz and mW respectively */
+	int f_range[NUM_RANGE] = {253500, 299000, 396500, 455000};
+	IMG_UINT32 lookup_table_pwr[NUM_RANGE] = {612, 722, 957, 1100};
+	IMG_INT32 i, low_idx = 0, high_idx = NUM_RANGE-1;
+	IMG_UINT32 power;
+
+	for (i = 0; i < NUM_RANGE; i++)	{
+		if (freq <= f_range[NUM_RANGE - 1 - i])
+			high_idx = NUM_RANGE - 1 - i;
+
+		if (freq >= f_range[i])
+			low_idx = i;
+	}
+
+	if (low_idx == high_idx) {
+		power =  lookup_table_pwr[low_idx];
+	} else {
+		IMG_UINT32 f_interval = f_range[high_idx] - f_range[low_idx];
+		IMG_UINT32 p_interval = lookup_table_pwr[high_idx] - lookup_table_pwr[low_idx];
+
+		power = p_interval * (freq - f_range[low_idx]) / f_interval;
+		power += lookup_table_pwr[low_idx];
+	}
+
+	power = (IMG_UINT32)(((IMG_UINT64)power * voltage * voltage)/1000000);
+
+	return power;
+	#undef NUM_RANGE
 }
 #endif
+
+static void SetFrequency(IMG_UINT32 freq)
+{
+	if (gsDevices[0].hSysData)
+		MTKSysSetFreq((struct mtk_mfg_base *)gsDevices[0].hSysData,
+			      freq);
+}
+
+static void SetVoltage(IMG_UINT32 volt)
+{
+	if (gsDevices[0].hSysData)
+		MTKSysSetVolt((struct mtk_mfg_base *)gsDevices[0].hSysData,
+			      volt);
+}
+
+static void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
+{
+	struct platform_device *pDevice = (struct platform_device *)hDevice;
+	struct mtk_mfg_base *mfg_base;
+	IMG_OPP *opp_table;
+	IMG_DVFS_DEVICE_CFG *img_dvfs_cfg;
+	int i;
+
+	mfg_base = (struct mtk_mfg_base *)pDevice->dev.platform_data;
+
+	if (!mfg_base || !mfg_base->fv_table)
+		return;
+
+	opp_table = devm_kcalloc(&pDevice->dev,
+				 mfg_base->fv_table_length,
+				 sizeof(*opp_table),
+				 GFP_KERNEL);
+
+	if (!opp_table)
+		return;
+
+	img_dvfs_cfg = &hDVFS->sDVFSDeviceCfg;
+
+	for (i = 0; i < mfg_base->fv_table_length; ++i) {
+		opp_table[i].ui32Freq = mfg_base->fv_table[i].freq;
+		opp_table[i].ui32Volt = mfg_base->fv_table[i].volt;
+	}
+
+	img_dvfs_cfg->bIdleReq = IMG_FALSE;
+	img_dvfs_cfg->pasOPPTable = (IMG_OPP_TABLE)opp_table;
+	img_dvfs_cfg->ui32OPPTableSize = mfg_base->fv_table_length;
+	img_dvfs_cfg->ui32FreqMin = opp_table[0].ui32Freq;
+	img_dvfs_cfg->ui32FreqMax = opp_table[mfg_base->fv_table_length - 1].ui32Freq;
+	img_dvfs_cfg->pfnSetFrequency = SetFrequency;
+	img_dvfs_cfg->pfnSetVoltage = SetVoltage;
+	img_dvfs_cfg->ui32PollMs = MTK_DVFS_SWITCH_INTERVAL;
+
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	img_dvfs_cfg->pfnGetStaticPower = GetStaticPower;
+	img_dvfs_cfg->pfnGetMaxDynamicPower = GetMaxDynamicPower;
+#endif
+	hDVFS->sDVFSGovernorCfg.ui32UpThreshold = 90;
+	hDVFS->sDVFSGovernorCfg.ui32DownDifferential = 10;
+	gsDevices[0].hSysData = mfg_base;
+}
+#endif
+
+
 
 /*
 	SysCreateConfigData
@@ -221,6 +262,9 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	struct platform_device *pDevice = (struct platform_device *)hDevice;
 	struct resource *irq_res;
 	struct resource *reg_res;
+
+	/* Make sure everything we don't care about is set to 0 */
+	memset(&gsSysConfig,0,sizeof(gsSysConfig));
 
 	if (!pDevice) {
 		PVR_DPF((PVR_DBG_ERROR, "pDevice = NULL!"));
@@ -361,14 +405,6 @@ add for new DDK 1.1.2550513
 	#else
 	gsSysConfig.pfnSysPrePowerState = NULL;
 	gsSysConfig.pfnSysPostPowerState =NULL;
-	#endif
-
-	/*  cache snooping */
-	//gsSysConfig.bHasCacheSnooping = IMG_FALSE; // new DDK has new variable
-    gsSysConfig.eCacheSnoopingMode = 0;
-
-	#if 1 //chenzhu add 
-	gsSysConfig.uiSysFlags = 0;
 	#endif
 
 	/* Setup other system specific stuff */

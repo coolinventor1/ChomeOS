@@ -345,10 +345,10 @@ static const struct ddi_buf_trans *skl_get_buf_trans_dp(struct drm_device *dev,
 		is_095v = spr1 & SKL_VCCIO_MASK;
 	}
 
-	if (IS_SKL_ULX(dev) && !is_095v) {
+	if ((IS_SKL_ULX(dev) || IS_KBL_ULX(dev)) && !is_095v) {
 		ddi_translations = skl_y_085v_ddi_translations_dp;
 		*n_entries = ARRAY_SIZE(skl_y_085v_ddi_translations_dp);
-	} else if (IS_SKL_ULT(dev)) {
+	} else if (IS_SKL_ULT(dev) || IS_KBL_ULX(dev)) {
 		ddi_translations = skl_u_ddi_translations_dp;
 		*n_entries = ARRAY_SIZE(skl_u_ddi_translations_dp);
 	} else {
@@ -372,7 +372,7 @@ static const struct ddi_buf_trans *skl_get_buf_trans_edp(struct drm_device *dev,
 		is_095v = spr1 & SKL_VCCIO_MASK;
 	}
 
-	if (IS_SKL_ULX(dev) && !is_095v) {
+	if ((IS_SKL_ULX(dev) || IS_KBL_ULX(dev)) && !is_095v) {
 		if (dev_priv->edp_low_vswing) {
 			ddi_translations = skl_y_085v_ddi_translations_edp;
 			*n_entries =
@@ -382,7 +382,7 @@ static const struct ddi_buf_trans *skl_get_buf_trans_edp(struct drm_device *dev,
 			*n_entries =
 				ARRAY_SIZE(skl_y_085v_ddi_translations_dp);
 		}
-	} else if (IS_SKL_ULT(dev)) {
+	} else if (IS_SKL_ULT(dev) || IS_KBL_ULT(dev)) {
 		if (dev_priv->edp_low_vswing) {
 			ddi_translations = skl_u_ddi_translations_edp;
 			*n_entries = ARRAY_SIZE(skl_u_ddi_translations_edp);
@@ -417,7 +417,7 @@ skl_get_buf_trans_hdmi(struct drm_device *dev,
 		is_095v = spr1 & SKL_VCCIO_MASK;
 	}
 
-	if (IS_SKL_ULX(dev) && !is_095v) {
+	if ((IS_SKL_ULX(dev) || IS_KBL_ULX(dev)) && !is_095v) {
 		ddi_translations = skl_y_085v_ddi_translations_hdmi;
 		*n_entries = ARRAY_SIZE(skl_y_085v_ddi_translations_hdmi);
 	} else {

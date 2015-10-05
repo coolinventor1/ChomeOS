@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5851e22_0c8517ff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-10-05T10:06:46Z",
+      "side": 1,
+      "message": "M4U_LARB4_ID",
+      "range": {
+        "startLine": 829,
+        "startChar": 4,
+        "endLine": 829,
+        "endChar": 54
+      },
+      "revId": "3fee92dcc2731f3f99e7e536d68f481ab487ea96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5994284_a1f5e88a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-10-05T10:06:46Z",
+      "side": 1,
+      "message": "M4U_LARB4_ID",
+      "range": {
+        "startLine": 846,
+        "startChar": 4,
+        "endLine": 846,
+        "endChar": 55
+      },
+      "revId": "3fee92dcc2731f3f99e7e536d68f481ab487ea96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758d5244_d1c72680",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-10-05T10:06:46Z",
+      "side": 1,
+      "message": "M4U_LARB4_ID",
+      "range": {
+        "startLine": 854,
+        "startChar": 4,
+        "endLine": 854,
+        "endChar": 55
+      },
+      "revId": "3fee92dcc2731f3f99e7e536d68f481ab487ea96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5822218_4dd38df3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-10-05T10:06:46Z",
+      "side": 1,
+      "message": "should be consistent, 14018000?",
+      "range": {
+        "startLine": 907,
+        "startChar": 0,
+        "endLine": 909,
+        "endChar": 34
+      },
+      "revId": "3fee92dcc2731f3f99e7e536d68f481ab487ea96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55884e36_f0f41e4c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-10-05T10:06:46Z",
+      "side": 1,
+      "message": "should be consistent, 14019000?",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 915,
+        "endChar": 34
+      },
+      "revId": "3fee92dcc2731f3f99e7e536d68f481ab487ea96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

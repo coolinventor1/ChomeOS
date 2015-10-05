@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15925666_eef27fcd",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2582,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-05T04:40:05Z",
+      "side": 1,
+      "message": "nit: Unnecessary braces.",
+      "range": {
+        "startLine": 2577,
+        "startChar": 0,
+        "endLine": 2582,
+        "endChar": 2
+      },
+      "revId": "5b1c208c192df880d56cadc9c12e7e842759049f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

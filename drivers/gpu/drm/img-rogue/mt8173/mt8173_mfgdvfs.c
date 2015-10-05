@@ -324,7 +324,7 @@ static int mtk_mfg_create_sysfs(struct mtk_mfg_base *mfg_base)
 	return ret;
 }
 
-void mtk_mfg_remove_sysfs(struct mtk_mfg_base *mfg_base)
+static void mtk_mfg_remove_sysfs(struct mtk_mfg_base *mfg_base)
 {
 	struct device *dev = &mfg_base->pdev->dev;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35703a18_87a808ef",
+        "filename": "sound/soc/samsung/daisy_max98095.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-10-05T12:57:32Z",
+      "side": 1,
+      "message": "TX/RX, analog, or none.",
+      "range": {
+        "startLine": 584,
+        "startChar": 19,
+        "endLine": 584,
+        "endChar": 21
+      },
+      "revId": "72259cf2fefa78c5c4767085d9c5e307da2c9556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

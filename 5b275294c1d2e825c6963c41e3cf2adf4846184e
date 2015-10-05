@@ -22,6 +22,30 @@
       "revId": "5b275294c1d2e825c6963c41e3cf2adf4846184e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab976c01_81ac3ccb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-10-05T18:14:16Z",
+      "side": 1,
+      "message": "SHA1 is from android-tegra-flounder-3.10. https://partner-android-review.googlesource.com/#/c/205783/.\n\nyes, this change should be upstreamed too.",
+      "parentUuid": "ab804cc5_36ca58a1",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 68
+      },
+      "revId": "5b275294c1d2e825c6963c41e3cf2adf4846184e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

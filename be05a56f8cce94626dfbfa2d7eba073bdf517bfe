@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "156b3632_a92dd96e",
+        "filename": "drivers/media/platform/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-10-06T13:36:30Z",
+      "side": 1,
+      "message": "You need to also add \n-I$(srctree)/drivers/media/platform/mediatek\nif you want it to build with e.g., Linaro compiler.",
+      "revId": "be05a56f8cce94626dfbfa2d7eba073bdf517bfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

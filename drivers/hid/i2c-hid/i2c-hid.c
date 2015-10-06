@@ -1089,7 +1089,7 @@ static int i2c_hid_suspend(struct device *dev)
 	struct hid_device *hid = ihid->hid;
 	int ret = 0;
 
-	if (!pm_runtime_suspended(dev)) {
+	if (!pm_runtime_status_suspended(dev)) {
 		/* Save some power */
 		i2c_hid_set_power(client, I2C_HID_PWR_SLEEP);
 
@@ -1112,15 +1112,17 @@ static int i2c_hid_resume(struct device *dev)
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
 
-	/* We'll resume to full power */
-	pm_runtime_disable(dev);
-	pm_runtime_set_active(dev);
-	pm_runtime_enable(dev);
+	if (!pm_runtime_status_suspended(dev)) {
+		/* We'll resume to full power */
+		pm_runtime_disable(dev);
+		pm_runtime_set_active(dev);
+		pm_runtime_enable(dev);
 
-	enable_irq(client->irq);
-	ret = i2c_hid_hwreset(client);
-	if (ret)
-		return ret;
+		enable_irq(client->irq);
+		ret = i2c_hid_hwreset(client);
+		if (ret)
+			return ret;
+	}
 
 	if (device_may_wakeup(&client->dev))
 		disable_irq_wake(client->irq);

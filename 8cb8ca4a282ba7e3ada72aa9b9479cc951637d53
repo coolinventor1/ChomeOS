@@ -34,6 +34,29 @@
       "revId": "8cb8ca4a282ba7e3ada72aa9b9479cc951637d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b026fd9a_e6b4de13",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-10-07T15:38:31Z",
+      "side": 1,
+      "message": "Can you just call stop/start from the dpms function in dc, as opposed to the layer violation here?",
+      "range": {
+        "startLine": 858,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 29
+      },
+      "revId": "8cb8ca4a282ba7e3ada72aa9b9479cc951637d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

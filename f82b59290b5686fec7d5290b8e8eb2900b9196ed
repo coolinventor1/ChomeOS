@@ -46,6 +46,54 @@
       "revId": "f82b59290b5686fec7d5290b8e8eb2900b9196ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0dfdd22_7e4c7133",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5586271_e93b8187",
+      "range": {
+        "startLine": 1582,
+        "startChar": 41,
+        "endLine": 1582,
+        "endChar": 60
+      },
+      "revId": "f82b59290b5686fec7d5290b8e8eb2900b9196ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0a315b1_70e4b0c0",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9555663b_861bd4b1",
+      "range": {
+        "startLine": 1582,
+        "startChar": 41,
+        "endLine": 1582,
+        "endChar": 60
+      },
+      "revId": "f82b59290b5686fec7d5290b8e8eb2900b9196ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

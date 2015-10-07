@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504861a0_6a1c87ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-07T20:03:42Z",
+      "side": 1,
+      "message": "If this is an upstream commit, please cherry-pick with \u0027git cherry-pick -xs\u0027 so that we get the SHA1 in the commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5106b026d5228aba6ad8f9caff87238c06aef38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_ef525df5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-07T20:03:42Z",
+      "side": 1,
+      "message": "chrome-os-partner",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "5106b026d5228aba6ad8f9caff87238c06aef38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

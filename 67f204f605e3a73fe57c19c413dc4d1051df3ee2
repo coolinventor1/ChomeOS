@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105c2963_7f7c4742",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:12:47Z",
+      "side": 1,
+      "message": "Do we need a mutex around this?  Only caller is rk3288_dmc_enable_notify() and there\u0027s a mutex there so that can\u0027t be running twice at the same time.\n\n...variable is used by rockchip_dmc_wait().  That could possibly be called by someone else.  ...so I guess worry is that the other person will end up getting a stale value?  Would it hurt to put a mutex around this just to keep it cleaner?\n\nSince this isn\u0027t refcounted, it wouldn\u0027t hurt to add a warning if the timeout was already disabled.  Could be WARN_ON() since it\u0027s not really expected and is a logic error.",
+      "revId": "67f204f605e3a73fe57c19c413dc4d1051df3ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_d7ff34c8",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:12:47Z",
+      "side": 1,
+      "message": "Caller is expected to hold the mutex, right?  Could put a: \n\n  WARN_ON(!mutex_is_locked(\u0026sync_lock));",
+      "revId": "67f204f605e3a73fe57c19c413dc4d1051df3ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

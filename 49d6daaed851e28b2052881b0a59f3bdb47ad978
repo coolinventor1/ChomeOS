@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d03c51f4_68fbf7e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T17:00:37Z",
+      "side": 1,
+      "message": "nit: add \"HACK\"\n\n  CHROMIUM: HACK: sound: usb: fix rk3288 usbspeaker play music staccato issue\n\n...this is a relatively clean hack, but it\u0027s still a hack.  Maybe mention that long term we\u0027d like to move to a QoS mechanism.",
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_8428ec24",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T17:00:37Z",
+      "side": 1,
+      "message": "Do you need cpu.h?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_642de032",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T17:00:37Z",
+      "side": 1,
+      "message": "nit: cleanup comment style.\n\nnit: put this at the end to match idea that \"doing\" and \"undoing\" should be in reverse order.",
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_67467ae6",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T17:00:37Z",
+      "side": 1,
+      "message": "As per \u003chttps://chromium-review.googlesource.com/#/c/303300/\u003e, probably can remove 0.",
+      "range": {
+        "startLine": 596,
+        "startChar": 25,
+        "endLine": 596,
+        "endChar": 26
+      },
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

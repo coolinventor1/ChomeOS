@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_e0e6ec4b",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-10-07T23:36:20Z",
+      "side": 1,
+      "message": "shouldn\u0027t we also update this ?\nin order to avoid https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d45430",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "16b0d7a92acb903f9fbd1366d86eb135dadd0f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

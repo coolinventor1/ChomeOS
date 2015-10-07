@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0435d80_e7657099",
+        "filename": "arch/arm/boot/dts/rk3288-mickey-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T17:04:24Z",
+      "side": 1,
+      "message": "nit: if we were keeping this in Mickey, could you put it up here?  Items (other than dmc) are in alphabetical order and it\u0027s be nice to keep it that way.",
+      "revId": "2c2886a597533ce8cd5e21d16bf36a176b0d8ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

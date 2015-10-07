@@ -24,10 +24,13 @@
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
 #include <soc/tegra/pmc.h>
+#include <soc/tegra/tegra_emc.h>
 #include <linux/iommu.h>
 
 #include "drm.h"
 #include "falcon.h"
+
+#define NVJPG_MAX_CLK_RATE	627200000
 
 struct nvjpg_config {
 	const char *ucode_name;
@@ -43,6 +46,8 @@ struct nvjpg {
 	struct host1x_channel *channel;
 	struct device *dev;
 	struct clk *clk;
+	struct clk *cbus_clk;
+	struct clk *emc_clk;
 	struct reset_control *rst;
 
 	struct iommu_domain *domain;
@@ -70,6 +75,8 @@ static int nvjpg_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(nvjpg->clk);
+	clk_disable_unprepare(nvjpg->cbus_clk);
+	clk_disable_unprepare(nvjpg->emc_clk);
 
 	return tegra_pmc_powergate(nvjpg->config->powergate_id);
 }
@@ -83,14 +90,32 @@ static int nvjpg_power_on(struct device *dev)
 	if (err)
 		return err;
 
+	err = clk_prepare_enable(nvjpg->emc_clk);
+	if (err)
+		goto err_emc_clk;
+
+	err = clk_prepare_enable(nvjpg->cbus_clk);
+	if (err)
+		goto err_cbus_clk;
+
 	err = tegra_pmc_unpowergate(nvjpg->config->powergate_id);
 	if (err)
-		return err;
+		goto err_unpowergate;
 
 	err = clk_prepare_enable(nvjpg->clk);
 	if (err)
-		tegra_pmc_powergate(nvjpg->config->powergate_id);
+		goto err_nvjpg_clk;
 
+	return 0;
+
+err_nvjpg_clk:
+	tegra_pmc_powergate(nvjpg->config->powergate_id);
+err_unpowergate:
+	clk_disable_unprepare(nvjpg->cbus_clk);
+err_cbus_clk:
+	clk_disable_unprepare(nvjpg->emc_clk);
+err_emc_clk:
+	falcon_power_off(&nvjpg->falcon);
 	return err;
 }
 
@@ -172,9 +197,49 @@ static int nvjpg_exit(struct host1x_client *client)
 	return err;
 }
 
+static int nvjpg_get_clk_rate(struct host1x_client *client, u64 *data, u32 type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvjpg *nvjpg = to_nvjpg(drm);
+
+	switch (type) {
+	case DRM_TEGRA_REQ_TYPE_CLK_HZ:
+		*data = clk_get_rate(nvjpg->cbus_clk);
+		break;
+	case DRM_TEGRA_REQ_TYPE_BW_KBPS:
+		*data = clk_get_rate(nvjpg->emc_clk);
+		break;
+	default:
+		dev_err(nvjpg->dev, "Unknown Clock request type\n");
+		return -EINVAL;
+	}
+	return 0;
+}
+
+static int nvjpg_set_clk_rate(struct host1x_client *client, u64 data, u32 type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct nvjpg *nvjpg = to_nvjpg(drm);
+
+	switch (type) {
+	case DRM_TEGRA_REQ_TYPE_CLK_HZ:
+		if (data > NVJPG_MAX_CLK_RATE)
+			data = NVJPG_MAX_CLK_RATE;
+		return clk_set_rate(nvjpg->cbus_clk, data);
+	case DRM_TEGRA_REQ_TYPE_BW_KBPS:
+		return clk_set_rate(nvjpg->emc_clk,
+				tegra_emc_bw_to_freq_req(data) * 1000);
+	default:
+		dev_err(nvjpg->dev, "Unknown Clock request type\n");
+		return -EINVAL;
+	}
+}
+
 static const struct host1x_client_ops nvjpg_client_ops = {
 	.init = nvjpg_init,
 	.exit = nvjpg_exit,
+	.get_clk_rate = nvjpg_get_clk_rate,
+	.set_clk_rate = nvjpg_set_clk_rate,
 };
 
 static int nvjpg_open_channel(struct tegra_drm_client *client,
@@ -313,6 +378,16 @@ static int nvjpg_probe(struct platform_device *pdev)
 	if (IS_ERR(nvjpg->clk)) {
 		dev_err(&pdev->dev, "cannot get clock\n");
 		return PTR_ERR(nvjpg->clk);
+	}
+	nvjpg->cbus_clk = devm_clk_get(dev, "nvjpg_cbus");
+	if (IS_ERR(nvjpg->cbus_clk)) {
+		dev_err(&pdev->dev, "cannot get nvjpg cbus clock\n");
+		return PTR_ERR(nvjpg->cbus_clk);
+	}
+	nvjpg->emc_clk = devm_clk_get(dev, "emc");
+	if (IS_ERR(nvjpg->emc_clk)) {
+		dev_err(&pdev->dev, "cannot get emc clock\n");
+		return PTR_ERR(nvjpg->emc_clk);
 	}
 	nvjpg->rst = devm_reset_control_get(&pdev->dev, "nvjpg");
 	if (IS_ERR(nvjpg->rst)) {

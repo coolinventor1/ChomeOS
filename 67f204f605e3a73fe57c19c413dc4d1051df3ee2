@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d03c51f4_ce3e8bf8",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-10-07T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105c2963_7f7c4742",
+      "revId": "67f204f605e3a73fe57c19c413dc4d1051df3ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_d7ff34c8",
         "filename": "drivers/clk/rockchip/dmc-sync.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-07T16:12:47Z",
       "side": 1,
       "message": "Caller is expected to hold the mutex, right?  Could put a: \n\n  WARN_ON(!mutex_is_locked(\u0026sync_lock));",
+      "revId": "67f204f605e3a73fe57c19c413dc4d1051df3ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5061411e_48738bad",
+        "filename": "drivers/clk/rockchip/dmc-sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-10-07T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1001893d_d7ff34c8",
       "revId": "67f204f605e3a73fe57c19c413dc4d1051df3ee2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504861a0_84caacce",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2041,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:52:06Z",
+      "side": 1,
+      "message": "What about if you put your code right here.  You could do something like:\n\n  cpufreq_verify_within_limits(new_policy, complex_usb_min, UINT_MAX);",
+      "revId": "bd6af62524381beb28b3389fd77ec05095c75b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_4390a64c",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:52:06Z",
+      "side": 1,
+      "message": "Why not store count in \"struct cpufreq_policy\"?  Then protected by rwsem so no need for mutex.",
+      "range": {
+        "startLine": 2174,
+        "startChar": 0,
+        "endLine": 2175,
+        "endChar": 45
+      },
+      "revId": "bd6af62524381beb28b3389fd77ec05095c75b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504861a0_847c6c43",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:52:06Z",
+      "side": 1,
+      "message": "Read this once (__cpufreq_add_dev), not on every call.  Store in struct cpufreq_policy ?",
+      "range": {
+        "startLine": 2200,
+        "startChar": 5,
+        "endLine": 2201,
+        "endChar": 42
+      },
+      "revId": "bd6af62524381beb28b3389fd77ec05095c75b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_88cabbce",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-07T16:52:06Z",
+      "side": 1,
+      "message": "See suggestion in cpufreq_set_policy()",
+      "range": {
+        "startLine": 2206,
+        "startChar": 1,
+        "endLine": 2212,
+        "endChar": 41
+      },
+      "revId": "bd6af62524381beb28b3389fd77ec05095c75b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

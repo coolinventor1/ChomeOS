@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a315b1_90d83401",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:05:31Z",
+      "side": 1,
+      "message": "Oh, no. I see if other driver call cpufreq_update_policy(), it will set the policy.min to 126Mhz again. So it is not right, need keep dig in. Doug\u0026Dmitry, do you know some ways to set the policy.min directly?",
+      "revId": "72f096088948800274bb2fa537531a80faec094a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "50bdc1c8_338f88fb",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5586271_a9418907",
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "953c86f3_ee6f0fea",
         "filename": "sound/usb/card.c",
         "patchSetId": 3
@@ -53,6 +71,30 @@
       "writtenOn": "2015-10-01T04:09:31Z",
       "side": 1,
       "message": "No ifdefs in functions, please.  Add a local function and provide a \"no-op\" version if the ifdef is off.",
+      "range": {
+        "startLine": 704,
+        "startChar": 1,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0dfdd22_5e47b511",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953c86f3_ee6f0fea",
       "range": {
         "startLine": 704,
         "startChar": 1,
@@ -111,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "f0aeb592_3e1cb17e",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d55b5e6b_e8f41b4c",
+      "range": {
+        "startLine": 712,
+        "startChar": 2,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1548969f_ca8f9b21",
         "filename": "sound/usb/card.c",
         "patchSetId": 3
@@ -122,6 +188,30 @@
       "writtenOn": "2015-10-01T04:09:31Z",
       "side": 1,
       "message": "Get rid of all tests / keeping track.  It\u0027s refcounted, so just call rockchip_dmc_disable() for each audio device.\n\nGet rid of #ifdef and change \"include/soc/rockchip/dmc-sync.h\" to include a no-op function if the config is off.",
+      "range": {
+        "startLine": 715,
+        "startChar": 2,
+        "endLine": 718,
+        "endChar": 3
+      },
+      "revId": "ab963fff08c39cd468add2f908503be5592a6379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0a315b1_50dfacea",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-07T11:00:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1548969f_ca8f9b21",
       "range": {
         "startLine": 715,
         "startChar": 2,

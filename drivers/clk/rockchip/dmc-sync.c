@@ -22,6 +22,26 @@ static DEFINE_MUTEX(sync_lock);
 static DEFINE_MUTEX(en_lock);
 static int num_wait;
 static int num_disable;
+static bool timeout_disabled;
+
+/**
+ * rockchip_dmc_disable_timeout - Quit observing timeouts given by the notifiers
+ * in the sync chain.
+ */
+void rockchip_dmc_disable_timeout(void)
+{
+	timeout_disabled = true;
+}
+
+/**
+ * rockchip_dmc_enable_timeout - Start observing timeouts given by the notifiers
+ * in the sync chain. Should be used after a call to
+ * rockchip_dmc_disable_timeout.
+ */
+void rockchip_dmc_enable_timeout(void)
+{
+	timeout_disabled = false;
+}
 
 /**
  * rockchip_dmc_lock - Lock the sync notifiers.
@@ -39,7 +59,8 @@ void rockchip_dmc_wait(ktime_t *timeout)
 {
 	/* Set a default timeout. */
 	*timeout = ktime_add_ns(ktime_get(), DMC_DEFAULT_TIMEOUT_NS);
-	raw_notifier_call_chain(&sync_chain, 0, timeout);
+	if (!timeout_disabled)
+		raw_notifier_call_chain(&sync_chain, 0, timeout);
 }
 EXPORT_SYMBOL_GPL(rockchip_dmc_wait);
 

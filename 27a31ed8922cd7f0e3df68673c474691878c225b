@@ -22,6 +22,30 @@
       "revId": "27a31ed8922cd7f0e3df68673c474691878c225b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_210c6d4f",
+        "filename": "drivers/thermal/tegra/tegra_soctherm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-10-07T21:46:28Z",
+      "side": 1,
+      "message": "yes, I will do it.",
+      "parentUuid": "d00a915c_fe216d6d",
+      "range": {
+        "startLine": 2388,
+        "startChar": 2,
+        "endLine": 2388,
+        "endChar": 17
+      },
+      "revId": "27a31ed8922cd7f0e3df68673c474691878c225b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

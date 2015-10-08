@@ -22,6 +22,30 @@
       "revId": "16b0d7a92acb903f9fbd1366d86eb135dadd0f96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_b7b39f3f",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-10-08T03:48:29Z",
+      "side": 1,
+      "message": "I\u0027m not super clear how this should be updated with the new types. Could you elaborate?",
+      "parentUuid": "1001893d_e0e6ec4b",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "16b0d7a92acb903f9fbd1366d86eb135dadd0f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

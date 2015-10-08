@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "70972555_0feee9ba",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-08T08:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504861a0_8428ec24",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "504861a0_642de032",
         "filename": "sound/usb/card.c",
         "patchSetId": 5
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "d0b1b1f2_f7e6e04b",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-08T08:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504861a0_642de032",
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5061411e_67467ae6",
         "filename": "sound/usb/card.c",
         "patchSetId": 5
@@ -70,6 +112,30 @@
       "writtenOn": "2015-10-07T17:00:37Z",
       "side": 1,
       "message": "As per \u003chttps://chromium-review.googlesource.com/#/c/303300/\u003e, probably can remove 0.",
+      "range": {
+        "startLine": 596,
+        "startChar": 25,
+        "endLine": 596,
+        "endChar": 26
+      },
+      "revId": "49d6daaed851e28b2052881b0a59f3bdb47ad978",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0a611c3_721cb6ad",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-08T08:54:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5061411e_67467ae6",
       "range": {
         "startLine": 596,
         "startChar": 25,

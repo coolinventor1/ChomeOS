@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "300f6db3_4a835393",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1133064
+      },
+      "writtenOn": "2015-10-08T10:51:22Z",
+      "side": 1,
+      "message": "This is need for this driver not just for T210\nThese register didn\u0027t set to default value, it just keep its reset value.",
+      "parentUuid": "50922167_eb8a7112",
+      "revId": "4f382e35a61af167ea4f477ffaafb6956992c18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90a659d4_1d5d9354",
         "filename": "drivers/gpu/drm/tegra/dc.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-07T06:43:37Z",
       "side": 1,
       "message": "The name is not very clear. Default step of what?\n\nAlso maybe the macro could be made into a generic one taking a value to set as step and the default value could be opencoded. See DC_WINBUF_SURFACE_KIND_BLOCK_HEIGHT() for an example.",
+      "revId": "4f382e35a61af167ea4f477ffaafb6956992c18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90881938_f69336c8",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1133064
+      },
+      "writtenOn": "2015-10-08T10:51:22Z",
+      "side": 1,
+      "message": "I update change this default macro to a generic one and give it a more meaningful name",
+      "parentUuid": "90a659d4_1d5d9354",
       "revId": "4f382e35a61af167ea4f477ffaafb6956992c18f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

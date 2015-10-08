@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45426131_ab22a9ed",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-08T21:51:08Z",
+      "side": 1,
+      "message": "No need for debug flag in production kernel. Ditto tracing flag below.",
+      "revId": "d0708cbb5432a63423adb33023ae8a7f2da3cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

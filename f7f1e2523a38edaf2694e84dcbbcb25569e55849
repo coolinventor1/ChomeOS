@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105c2963_7333e0ca",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-08T16:29:31Z",
+      "side": 1,
+      "message": "This enables debug for fmac. It is good for development but I do not think we need it in the production kernel.",
+      "revId": "f7f1e2523a38edaf2694e84dcbbcb25569e55849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_947c9d43",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-08T16:29:31Z",
+      "side": 1,
+      "message": "It differs from what used to be (CONFIG_BRCMFMAC_USB\u003dy). This means it disables USB wifi dongle support. Is it intentionally?",
+      "revId": "f7f1e2523a38edaf2694e84dcbbcb25569e55849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

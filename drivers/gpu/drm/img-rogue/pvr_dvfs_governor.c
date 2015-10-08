@@ -414,6 +414,12 @@ static IMG_INT32 GetTargetFreq(struct devfreq *df, unsigned long *freq)
 	stat.private_data = &ui32Energy;
 #endif
 
+	err = devfreq_update_stats(df);
+	if (err)
+	{
+		return 0;
+	}
+
 	err = psDVFSDevice->psDevFreq->profile->get_dev_status(psDVFSDevice->psDevFreq->dev.parent, &stat);
 	if (err)
 	{

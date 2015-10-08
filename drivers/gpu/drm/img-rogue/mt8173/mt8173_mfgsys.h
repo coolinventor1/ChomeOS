@@ -14,11 +14,12 @@
 
 #ifndef MT8173_MFGSYS_H
 #define MT8173_MFGSYS_H
-
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/thermal.h>
+#endif
+#include <linux/platform_device.h>
 #include "servicesext.h"
 #include "rgxdevice.h"
-
-#include <linux/platform_device.h>
 
 /* control APM is enabled or not  */
 #define MTK_PM_SUPPORT 1
@@ -74,6 +75,9 @@ struct mtk_mfg_base {
 
 	u32 curr_freq; /* kHz */
 	u32 curr_volt; /* uV  */
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	struct thermal_zone_device *tz;
+#endif
 #if !defined(PVR_DVFS)
 	/* for dvfs control*/
 	bool dvfs_enable;

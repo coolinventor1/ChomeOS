@@ -388,7 +388,13 @@ int MTKMFGBaseInit(struct platform_device *pdev)
 #if !defined(PVR_DVFS) && !defined(MTK_MFG_DVFS)
 	mtk_mfg_gpu_dvfs_init(mfg_base);
 #endif
-
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	mfg_base->tz = thermal_zone_get_zone_by_name("cpu_thermal");
+	if (IS_ERR(mfg_base->tz)) {
+		pr_err("Failed to get thermal zone\n");
+		mfg_base->tz = NULL;
+	}
+#endif
 	/* attach mfg_base to pdev->dev.platform_data */
 	pdev->dev.platform_data = mfg_base;
 	sPVRLDMDev = pdev;

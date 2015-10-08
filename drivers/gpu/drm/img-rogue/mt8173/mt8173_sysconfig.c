@@ -115,6 +115,7 @@ void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
 
 #if defined(PVR_DVFS)
 #if defined(CONFIG_DEVFREQ_THERMAL)
+#define FALLBACK_STATIC_TEMPERATURE 65000
 static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 {
 	#define	NUM_RANGE 5
@@ -127,10 +128,25 @@ static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 	int low_idx = 0, high_idx = NUM_RANGE - 1;
 	int i;
 
-	if (voltage < 1000000)
+	if (voltage < 1000)
 		lookup = &lookup_table_0p_9v[0];
-	else if (voltage > 1100000)
+	else if (voltage > 1100)
 		lookup = &lookup_table_1p_1v[0];
+
+	if (temperature == INT_MAX) {
+		int ret = -EINVAL;
+		struct mtk_mfg_base *mfg_base =	gsDevices[0].hSysData;
+
+		if ( mfg_base && mfg_base->tz ) {
+			ret = mfg_base->tz->ops->get_temp(mfg_base->tz,
+							  &temperature);
+		}
+		if (ret) {
+			pr_err("Failed to reading temperature %d", ret);
+			temperature = FALLBACK_STATIC_TEMPERATURE;
+		}
+		do_div(temperature, 1000);
+	}
 
 	for (i = 0; i < NUM_RANGE; i++)	{
 		if (temperature <= t_range[NUM_RANGE - 1 - i])
@@ -150,9 +166,10 @@ static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 		power += lookup[low_idx];
 	}
 
-	PVR_TRACE(("voltage = %d, T = %d, power = %d [%d, %d]\n",
-		  voltage, temperature, power, low_idx, high_idx));
+	/*convert to mw*/
+	do_div(power, 1000);
 
+	pr_info("GetStaticPower %d, Temperature %d\n", power, temperature);
 	return power;
 	#undef NUM_RANGE
 }

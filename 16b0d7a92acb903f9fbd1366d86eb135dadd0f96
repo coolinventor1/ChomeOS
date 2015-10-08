@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d03c51f4_54420a7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-10-08T15:52:36Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "16b0d7a92acb903f9fbd1366d86eb135dadd0f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1001893d_e0e6ec4b",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -61,6 +84,30 @@
       "side": 1,
       "message": "When we are the power source, I think we should always set psy_online to 0 (we are not receiving power and we don\u0027t want the charging icon on Android).\nwe can now check whether the type is USB_PD_DRP to decide if the other party can supply power\n(but we might need to modify powerd for this new method)",
       "parentUuid": "30592d74_b7b39f3f",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "16b0d7a92acb903f9fbd1366d86eb135dadd0f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_f407de52",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-10-08T15:52:36Z",
+      "side": 1,
+      "message": "Agree with Vincent here.",
+      "parentUuid": "5061411e_b2528946",
       "range": {
         "startLine": 212,
         "startChar": 0,

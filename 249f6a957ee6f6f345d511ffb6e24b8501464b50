@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "704d65ae_6317915e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:15:48Z",
+      "side": 1,
+      "message": "Repeat from patch set #5:\n\nnit: add \"HACK\"\n\n  CHROMIUM: HACK: sound: usb: fix rk3288 usbspeaker play music staccato issue\n\n...this is a relatively clean hack, but it\u0027s still a hack.  Maybe mention that long term we\u0027d like to move to a QoS mechanism.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "249f6a957ee6f6f345d511ffb6e24b8501464b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

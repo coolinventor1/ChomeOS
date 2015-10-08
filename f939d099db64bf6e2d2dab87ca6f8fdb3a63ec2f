@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_c69dc031",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "Why needed?  It\u0027s in the policy, we don\u0027t need a global.",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_85a8e1fb",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "Any reason you couldn\u0027t use the exact call I suggested?\n\n  cpufreq_verify_within_limits(new_policy, complex_usb_min, UINT_MAX);\n\nI think that handles everything you need including making sure min \u003c\u003d max.   ...or, since you shouldn\u0027t need the global:\n\n  cpufreq_verify_within_limits(new_policy, policy-\u003ecomplex_usb_min, UINT_MAX);\n\n...and since you only want this when complex USB is enabled:\n\n  if (policy-\u003ecomplexusb_cnt)\n    cpufreq_verify_within_limits(new_policy, \n                                 policy-\u003ecomplex_usb_min, UINT_MAX);",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2057,
+        "endChar": 36
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_1456c2eb",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "nit, instead:\n\n  policy-\u003ecomplexusb_cnt++;\n  if (policy-\u003ecomplexusb_cnt \u003e 1) {\n    up_write(\u0026policy-\u003erwsem);\n    cpufreq_cpu_put(policy);\n    return;\n  }\n\n...this avoids duplicating the \"cnt++\".  It also adds the cpufreq_cpu_put(policy) which you were mssing.",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "704d65ae_8378ddb5",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "Totally remove.  I think we should make use of cpufreq_update_policy() instead.  See below.",
+      "range": {
+        "startLine": 2212,
+        "startChar": 1,
+        "endLine": 2219,
+        "endChar": 41
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_b5943710",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "Add:\n\n cpufreq_update_policy(0);",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_65a315f4",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-08T17:14:17Z",
+      "side": 1,
+      "message": "Similar comments as for the start routine.",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

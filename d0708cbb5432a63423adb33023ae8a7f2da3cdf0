@@ -16,6 +16,24 @@
       "revId": "d0708cbb5432a63423adb33023ae8a7f2da3cdf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45426131_ab970940",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-10-08T21:56:23Z",
+      "side": 1,
+      "message": "Oh, bah. I missed this in my re-upload. Sorry.",
+      "parentUuid": "45426131_ab22a9ed",
+      "revId": "d0708cbb5432a63423adb33023ae8a7f2da3cdf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

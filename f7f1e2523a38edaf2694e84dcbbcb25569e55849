@@ -33,6 +33,24 @@
       "revId": "f7f1e2523a38edaf2694e84dcbbcb25569e55849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d03c51f4_d4b3ba77",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-10-08T17:45:47Z",
+      "side": 1,
+      "message": "Ah, no. I turned this off when I was trying to debug a unit that had a bad wifi card in it. I\u0027ll turn this back on.\n\nShould we also turn on _SDIO? I don\u0027t think we\u0027ll ever need it, but I don\u0027t think it hurts to have.",
+      "parentUuid": "90673931_947c9d43",
+      "revId": "f7f1e2523a38edaf2694e84dcbbcb25569e55849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

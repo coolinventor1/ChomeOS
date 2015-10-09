@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "8521b987_a821d344",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-09T01:52:49Z",
+      "side": 1,
+      "message": "Ah, I see.  So we might have max \u003d 800 and min \u003d 1.2.  We want to go to 800 in this case.\n\nHmm, but this looks right, so I\u0027m confused:\n\n        if (policy-\u003emin \u003e policy-\u003emax)\n                policy-\u003emin \u003d policy-\u003emax;\n\nLet\u0027s see.  We\u0027d have the existing policy as:\n  policy-\u003emin \u003d 0\n  policy-\u003emax \u003d 800\n\n...then we\u0027d apply a new min\u003d1.2 and max\u003dUINT_MAX\n\n...so:\n\n        if (policy-\u003emin \u003c min)\n                policy-\u003emin \u003d min;\n\n\u003d\u003e policy-\u003emin \u003d 1.2\n\n        if (policy-\u003emax \u003c min)\n                policy-\u003emax \u003d min;\n\n\u003d\u003e policy-\u003emax \u003d 1.2\n\n        if (policy-\u003emin \u003e max)\n                policy-\u003emin \u003d max;\n\n\u003d\u003e nothing\n\n        if (policy-\u003emax \u003e max)\n                policy-\u003emax \u003d max;\n\n\u003d\u003e nothing\n\n        if (policy-\u003emin \u003e policy-\u003emax)\n                policy-\u003emin \u003d policy-\u003emax;\n\n\u003d\u003e nothing\n\n...yup, so not good.\n\nWhat if you pass \"newpolicy-\u003emax\" as the 2nd parameter, so:\n\n    cpufreq_verify_within_limits(new_policy, \n                                 new_policy-\u003ecomplex_usb_min,\n                                 new_policy-\u003emax);",
+      "parentUuid": "ca5bbe3d_c7dd7e3e",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2057,
+        "endChar": 36
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03c51f4_1456c2eb",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4

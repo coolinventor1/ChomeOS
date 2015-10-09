@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ca5bbe3d_c7dd7e3e",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T00:53:38Z",
+      "side": 1,
+      "message": "in cpufreq_verify_within_limits() there is:\nif (policy-\u003emax \u003c min)\n\tpolicy-\u003emax \u003d min;\nso it recovery the max frequency as 1.2Ghz if thermal throttling,",
+      "parentUuid": "b0435d80_85a8e1fb",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2057,
+        "endChar": 36
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03c51f4_1456c2eb",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4

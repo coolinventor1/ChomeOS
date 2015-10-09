@@ -175,6 +175,13 @@ err:
 	return NULL;
 }
 
+static void sync_fence_free(struct kref *kref)
+{
+	struct sync_fence *fence = container_of(kref, struct sync_fence, kref);
+
+	kfree(fence);
+}
+
 static void fence_check_cb_func(struct fence *f, struct fence_cb *cb)
 {
 	struct sync_fence_cb *check;
@@ -185,6 +192,8 @@ static void fence_check_cb_func(struct fence *f, struct fence_cb *cb)
 
 	if (atomic_dec_and_test(&fence->status))
 		wake_up_all(&fence->wq);
+
+	kref_put(&fence->kref, sync_fence_free);
 }
 
 /* TODO: implement a create which takes more that one pt */
@@ -204,6 +213,8 @@ struct sync_fence *sync_fence_create(const char *name, struct fence *pt)
 	if (fence_add_callback(pt, &fence->cbs[0].cb,
 				fence_check_cb_func))
 		atomic_dec(&fence->status);
+	else
+		kref_get(&fence->kref);
 
 	sync_fence_debug_add(fence);
 
@@ -254,6 +265,7 @@ static void sync_fence_add_pt(struct sync_fence *fence,
 	fence->cbs[*i].fence = fence;
 
 	if (!fence_add_callback(pt, &fence->cbs[*i].cb, fence_check_cb_func)) {
+		kref_get(&fence->kref);
 		fence_get(pt);
 		(*i)++;
 	}
@@ -530,26 +542,21 @@ static const struct fence_ops android_fence_ops = {
 	.timeline_value_str = android_fence_timeline_value_str,
 };
 
-static void sync_fence_free(struct kref *kref)
-{
-	struct sync_fence *fence = container_of(kref, struct sync_fence, kref);
-	int i, status = atomic_read(&fence->status);
-
-	for (i = 0; i < fence->num_fences; ++i) {
-		if (status)
-			fence_remove_callback(fence->cbs[i].sync_pt,
-					      &fence->cbs[i].cb);
-		fence_put(fence->cbs[i].sync_pt);
-	}
-
-	kfree(fence);
-}
-
 static int sync_fence_release(struct inode *inode, struct file *file)
 {
 	struct sync_fence *fence = file->private_data;
+	int i, status = atomic_read(&fence->status);
 
 	sync_fence_debug_remove(fence);
+
+	for (i = 0; i < fence->num_fences; ++i) {
+		if (status) {
+			if (fence_remove_callback(fence->cbs[i].sync_pt,
+						  &fence->cbs[i].cb))
+				kref_put(&fence->kref, sync_fence_free);
+		}
+		fence_put(fence->cbs[i].sync_pt);
+	}
 
 	kref_put(&fence->kref, sync_fence_free);
 	return 0;

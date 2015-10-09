@@ -16,6 +16,24 @@
       "revId": "7acd0bb8dbfcab473fc2ce3e0a8143dd9325496f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ac0e616_8d5d4156",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1128947
+      },
+      "writtenOn": "2015-10-09T07:52:03Z",
+      "side": 1,
+      "message": "\"void *\" cast can\u0027t be removed, because mtk_default_chip_info is const struct.",
+      "parentUuid": "b5526a4f_982df56f",
+      "revId": "7acd0bb8dbfcab473fc2ce3e0a8143dd9325496f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea588243_284aeb92",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1001893d_c69dc031",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0435d80_85a8e1fb",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4
@@ -90,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "6a33b2f5_2c2313e5",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "it should moidfy  many calls, i prefer now way, more directly. Of course, if you want me modify like that, let me know, i will do it",
+      "parentUuid": "8521b987_a821d344",
+      "range": {
+        "startLine": 2054,
+        "startChar": 1,
+        "endLine": 2057,
+        "endChar": 36
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d03c51f4_1456c2eb",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4
@@ -101,6 +143,24 @@
       "writtenOn": "2015-10-08T17:14:17Z",
       "side": 1,
       "message": "nit, instead:\n\n  policy-\u003ecomplexusb_cnt++;\n  if (policy-\u003ecomplexusb_cnt \u003e 1) {\n    up_write(\u0026policy-\u003erwsem);\n    cpufreq_cpu_put(policy);\n    return;\n  }\n\n...this avoids duplicating the \"cnt++\".  It also adds the cpufreq_cpu_put(policy) which you were mssing.",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2eee91_6b1fc1a3",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03c51f4_1456c2eb",
       "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -130,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "ca5bbe3d_4724eefb",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "more concise, thank you",
+      "parentUuid": "704d65ae_8378ddb5",
+      "range": {
+        "startLine": 2212,
+        "startChar": 1,
+        "endLine": 2219,
+        "endChar": 41
+      },
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30592d74_b5943710",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4
@@ -147,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "0a3956d0_3175b0bd",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30592d74_b5943710",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0435d80_65a315f4",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 4
@@ -158,6 +260,24 @@
       "writtenOn": "2015-10-08T17:14:17Z",
       "side": 1,
       "message": "Similar comments as for the start routine.",
+      "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca42de4b_4f5e4dcf",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T02:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0435d80_65a315f4",
       "revId": "f939d099db64bf6e2d2dab87ca6f8fdb3a63ec2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

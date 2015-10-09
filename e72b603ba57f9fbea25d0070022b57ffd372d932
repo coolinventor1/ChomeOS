@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "054dc959_14103a1d",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-09T03:35:09Z",
+      "side": 1,
+      "message": "s/ajust/adjust/",
+      "range": {
+        "startLine": 2048,
+        "startChar": 4,
+        "endLine": 2048,
+        "endChar": 9
+      },
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55355fb_f62658f0",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 5

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaf16251_430f3843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-10-09T01:57:17Z",
+      "side": 1,
+      "message": "I\u0027m a little confused. I could do a clean cherry-pick of 0b24becc810 on ToT, no conflicts at all.",
+      "revId": "3ef5c30dafabddbb9801a2f7914791330a553fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45426131_d1a32421",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2015-10-09T01:57:17Z",
+      "side": 1,
+      "message": "Please keep config changes separate (CHROMIUM: config: \u003cfoo\u003e as prefix on them).\n\nThis also didn\u0027t come from upstream, given that this file doesn\u0027t exist there.\n\nI also don\u0027t see this symbol introduced (for x86) in this patch.",
+      "revId": "3ef5c30dafabddbb9801a2f7914791330a553fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

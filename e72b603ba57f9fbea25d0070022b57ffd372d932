@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ca42de4b_6feeb12e",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T03:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "054dc959_14103a1d",
+      "range": {
+        "startLine": 2048,
+        "startChar": 4,
+        "endLine": 2048,
+        "endChar": 9
+      },
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55355fb_f62658f0",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "aa24caa4_f653a049",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T03:56:16Z",
+      "side": 1,
+      "message": "yes, i think so ,thank you",
+      "parentUuid": "e55355fb_f62658f0",
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8521b987_0bebc1da",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2015-10-09T03:34:40Z",
       "side": 1,
       "message": "I would probably prefer using cpufreq_verify_within_limits(), but I won\u0027t force the issue (in other words keep it your way if you really like it much better).  I would ask that you document in comments that you thought about cpufreq_verify_within_limits() and didn\u0027t use it for a reason.  AKA:\n\n  This code doesn\u0027t use cpufreq_verify_within_limits()\n  because we don\u0027t want to override someone else\u0027s max\n  (if the device is thermally throttled we\u0027d rather just\n  sacrifice the quality of USB instead of going over our\n  thermal budget).",
+      "range": {
+        "startLine": 2054,
+        "startChar": 2,
+        "endLine": 2057,
+        "endChar": 37
+      },
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5bbe3d_e753e249",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T03:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8521b987_0bebc1da",
       "range": {
         "startLine": 2054,
         "startChar": 2,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "ca5bbe3d_c750de3f",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T03:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0536a9c7_ccc8df3d",
+      "range": {
+        "startLine": 2214,
+        "startChar": 1,
+        "endLine": 2214,
+        "endChar": 8
+      },
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55355fb_7633482c",
         "filename": "drivers/cpufreq/cpufreq.c",
         "patchSetId": 5
@@ -99,6 +189,24 @@
       "writtenOn": "2015-10-09T03:34:40Z",
       "side": 1,
       "message": "remove useless return.",
+      "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa43ea7f_5e051559",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-10-09T03:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55355fb_7633482c",
       "revId": "e72b603ba57f9fbea25d0070022b57ffd372d932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acf3248_cc534f4a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2949,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-10-09T06:41:24Z",
+      "side": 1,
+      "message": "static void",
+      "revId": "019fd591386ab42c0de92f5e955571d3a4d8b34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eadb2204_b009786a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2950,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-10-09T06:41:24Z",
+      "side": 1,
+      "message": "Please prefix \"gk20a\".",
+      "revId": "019fd591386ab42c0de92f5e955571d3a4d8b34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cab73eb4_2728fabb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3012,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-10-09T06:41:24Z",
+      "side": 1,
+      "message": "Don\u0027t we need to call Runtime PM API to ensure the GPU is on?",
+      "revId": "019fd591386ab42c0de92f5e955571d3a4d8b34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cab73eb4_c73c7e00",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-10-09T06:41:24Z",
+      "side": 1,
+      "message": "Why don\u0027t we just dump the stats in this function?",
+      "revId": "019fd591386ab42c0de92f5e955571d3a4d8b34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

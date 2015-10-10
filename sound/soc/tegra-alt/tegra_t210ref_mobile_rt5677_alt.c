@@ -341,6 +341,9 @@ static int tegra_rt5677_headset_init(struct snd_soc_pcm_runtime *runtime)
 	struct snd_soc_jack *jack;
 	int ret;
 
+	snd_soc_codec_set_sysclk(codec, NAU8825_CLK_MCLK, 0, 0,
+				 SND_SOC_CLOCK_IN);
+
 	/* Enable Headset and 4 Buttons Jack detection */
 	ret = snd_soc_card_jack_new(card, "Headset Jack",
 	                            SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |

@@ -12,6 +12,7 @@ struct nouveau_channel {
 	struct nouveau_drm *drm;
 
 	int chid;
+	bool is_active;
 
 	struct nvif_object vram;
 	struct nvif_object gart;

@@ -21,6 +21,8 @@
  *
  */
 
+#include <linux/kthread.h>
+
 #include <nvif/client.h>
 #include <nvif/driver.h>
 #include <nvif/ioctl.h>
@@ -350,6 +352,7 @@ nouveau_abi16_ioctl_channel_free(ABI16_IOCTL_ARGS)
 	struct drm_nouveau_channel_free *req = data;
 	struct nouveau_abi16 *abi16 = nouveau_abi16_get(file_priv, dev);
 	struct nouveau_abi16_chan *chan;
+	struct nouveau_channel *channel;
 
 	if (unlikely(!abi16))
 		return -ENOMEM;
@@ -357,6 +360,19 @@ nouveau_abi16_ioctl_channel_free(ABI16_IOCTL_ARGS)
 	chan = nouveau_abi16_chan(abi16, req->channel);
 	if (!chan)
 		return nouveau_abi16_put(abi16, -ENOENT);
+	nouveau_abi16_put(abi16, 0);
+
+	channel = chan->chan;
+	if (channel) {
+		spin_lock(&channel->pushbuf_lock);
+		channel->is_active = false;
+		spin_unlock(&channel->pushbuf_lock);
+
+		if (channel->pushbuf_thread)
+			kthread_stop(channel->pushbuf_thread);
+	}
+
+	nouveau_abi16_get(file_priv, dev);
 	nouveau_abi16_chan_fini(abi16, chan);
 	return nouveau_abi16_put(abi16, 0);
 }

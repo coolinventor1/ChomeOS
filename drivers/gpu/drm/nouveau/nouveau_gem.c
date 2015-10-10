@@ -25,6 +25,7 @@
  */
 
 #include <linux/dma-buf.h>
+#include <linux/fdtable.h>
 #include <linux/kthread.h>
 #include <linux/wait.h>
 #include <sync.h>
@@ -1233,6 +1234,7 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	struct nouveau_fence *fence = NULL;
 	uint32_t *push = NULL;
 	struct nouveau_pushbuf_data *pb_data = NULL;
+	bool skip_abi16_put = false;
 	int ret = 0;
 
 	if (unlikely(!abi16))
@@ -1336,13 +1338,27 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	ret = nouveau_abi16_put(abi16, ret);
 
 	spin_lock(&chan->pushbuf_lock);
-	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
+	if (chan->is_active)
+		list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
+	else
+		ret = -ENOENT;
 	spin_unlock(&chan->pushbuf_lock);
+	if (ret)
+		goto out_fence_noput;
 
 	wake_up(&chan->pushbuf_waitqueue);
 
 	return ret;
 
+out_fence_noput:
+	skip_abi16_put = true;
+	__close_fd(current->files, req->fence);
+	fence = NULL;
+	/*
+	 * __close_fd() does fence_put as part of invoking sync_fence_release(),
+	 * so skipping call to nouveau_fence_unref() below.
+	 */
+	goto out_input_fence;
 out_fence:
 	nouveau_fence_unref(&fence);
 out_input_fence:
@@ -1357,6 +1373,8 @@ out_push_bo:
 	u_free(push);
 	u_free(bo);
 
+	if (skip_abi16_put)
+		return ret;
 	return nouveau_abi16_put(abi16, ret);
 }
 

@@ -526,6 +526,7 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 	}
 
 	chan = *pchan;
+	chan->is_active = true;
 	spin_lock_init(&chan->pushbuf_lock);
 	INIT_LIST_HEAD(&chan->pushbuf_queue);
 

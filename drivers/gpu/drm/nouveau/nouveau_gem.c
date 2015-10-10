@@ -25,6 +25,7 @@
  */
 
 #include <linux/dma-buf.h>
+#include <linux/fdtable.h>
 #include <linux/kthread.h>
 #include <linux/wait.h>
 #include <sync.h>
@@ -1178,8 +1179,26 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 		 * only if kthread_should_stop() is true. Otherwise we need
 		 * to loop until there are no more pushbuffers in the queue.
 		 */
-		if (unlikely(!pb_data))
-			break;
+		if (unlikely(!pb_data)) {
+			/*
+			 * Just to prevent any chance future change
+			 * mess up above condition.
+			 */
+			BUG_ON(!kthread_should_stop());
+
+			/* Only break out if ref_enq == 1 which means no one is
+			 * currently working on enqueue.  Otherwise, continue
+			 * loop as enqueue should be done shortly.
+			 */
+			smp_rmb();
+			if (atomic_cmpxchg(&chan->ref_enq, 1, 0)) {
+				smp_wmb();
+				break;
+			} else {
+				cond_resched();
+				continue;
+			}
+		}
 
 		fence = pb_data->input_fence;
 		if (fence) {
@@ -1245,10 +1264,16 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 		}
 	}
 
-	if (!chan)
+	if (unlikely(!chan))
 		return nouveau_abi16_put(abi16, -ENOENT);
 
-	if (!chan->dma.ib_max)
+	/* As long as queue refcount is not zero, go ahead and enqueue */
+	smp_rmb();
+	if (unlikely(!atomic_inc_not_zero(&chan->ref_enq)))
+		return nouveau_abi16_put(abi16, -ENOENT);
+	smp_wmb();
+
+	if (unlikely(!chan->dma.ib_max))
 		return nouveau_abi16_put(abi16, -ENODEV);
 
 	req->vram_available = drm->gem.vram_available;
@@ -1268,13 +1293,13 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 
 	if (req->nr_push) {
 		push = u_memcpya(req->push, req->nr_push, 8);
-		if (IS_ERR(push))
+		if (unlikely(IS_ERR(push)))
 			return nouveau_abi16_put(abi16, PTR_ERR(push));
 	}
 
 	if (req->nr_buffers) {
 		bo = u_memcpya(req->buffers, req->nr_buffers, sizeof(*bo));
-		if (IS_ERR(bo)) {
+		if (unlikely(IS_ERR(bo))) {
 			u_free(push);
 			return nouveau_abi16_put(abi16, PTR_ERR(bo));
 		}
@@ -1289,7 +1314,7 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 	/* Validate buffer list */
 	ret = nouveau_gem_pushbuf_validate(chan, file_priv, bo, req->buffers,
 					   req->nr_buffers, &pb_data->op, NULL);
-	if (ret) {
+	if (unlikely(ret)) {
 		if (ret != -ERESTARTSYS)
 			NV_PRINTK(error, cli, "validate: %d\n", ret);
 
@@ -1298,14 +1323,14 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 
 	if (req->flags & NOUVEAU_GEM_PUSHBUF_2_FENCE_WAIT) {
 		input_fence = sync_fence_fdget(req->fence);
-		if (!input_fence) {
+		if (unlikely(!input_fence)) {
 			ret = -EINVAL;
 			goto out_validate;
 		}
 	}
 
 	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
-	if (!fence) {
+	if (unlikely(!fence)) {
 		ret = -ENOMEM;
 		goto out_input_fence;
 	}
@@ -1316,7 +1341,7 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 		struct fence *f = fence_get(&fence->base);
 		ret = nouveau_fence_install(f, "nv-pushbuf", &req->fence);
 
-		if (ret) {
+		if (unlikely(ret)) {
 			NV_PRINTK(error, cli, "fence install: %d\n", ret);
 			WIND_RING(chan);
 			goto out_fence;
@@ -1337,6 +1362,8 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 
 	spin_lock(&chan->pushbuf_lock);
 	list_add_tail(&pb_data->queue, &chan->pushbuf_queue);
+	atomic_dec(&chan->ref_enq);
+	smp_wmb();
 	spin_unlock(&chan->pushbuf_lock);
 
 	wake_up(&chan->pushbuf_waitqueue);
@@ -1354,6 +1381,8 @@ out_validate:
 out_pb_data:
 	kfree(pb_data);
 out_push_bo:
+	atomic_dec(&chan->ref_enq);
+	smp_wmb();
 	u_free(push);
 	u_free(bo);
 

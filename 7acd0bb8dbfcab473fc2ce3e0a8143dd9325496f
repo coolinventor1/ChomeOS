@@ -34,6 +34,24 @@
       "revId": "7acd0bb8dbfcab473fc2ce3e0a8143dd9325496f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff3846ce_b1640021",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-12T09:31:29Z",
+      "side": 1,
+      "message": "Oh, I see. Since you original code already did that, I guess that\u0027s fine, but casting away const is generally not a good idea...",
+      "parentUuid": "8ac0e616_8d5d4156",
+      "revId": "7acd0bb8dbfcab473fc2ce3e0a8143dd9325496f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

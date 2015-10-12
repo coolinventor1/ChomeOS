@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac5aa25_b11f3a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-12T10:02:03Z",
+      "side": 1,
+      "message": "TEST-ONLY:\n\nTo make it clear that this is not something we want to upstream or commit to chromeos-3.18.",
+      "revId": "a0f58cfa82c6fbfed66414322b8e49e70e8029e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ac0e616_cde7c99c",
+        "filename": "drivers/gpu/drm/bridge/ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-12T10:02:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you use ps8640_pm_ops in the driver struct below?",
+      "revId": "a0f58cfa82c6fbfed66414322b8e49e70e8029e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

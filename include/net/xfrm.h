@@ -128,7 +128,7 @@ struct xfrm_state_walk {
 /* Full description of state of transformer. */
 struct xfrm_state {
 #ifdef CONFIG_NET_NS
-	struct net		*xs_net;
+	struct possible_net_t	xs_net;
 #endif
 	union {
 		struct hlist_node	gclist;

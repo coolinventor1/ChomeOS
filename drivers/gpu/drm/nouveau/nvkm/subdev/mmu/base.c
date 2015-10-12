@@ -684,6 +684,7 @@ int nvkm_vm_fence(struct nvkm_vm *vm, struct fence *fence)
 		if (tmp) {
 			sync_fence_put(vm->fence);
 			vm->fence = tmp;
+			kref_get(&vm->fence->kref);
 		} else
 			ret = -ENOMEM;
 	}

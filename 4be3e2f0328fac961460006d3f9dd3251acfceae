@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff3846ce_91021c46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-12T07:21:12Z",
+      "side": 1,
+      "message": "Note for next time: please use a celes tracking bug for these. (I\u0027m fine if you use that oak bug for generic rt5645 upstream patches, but this one clearly has nothing to do with oak).",
+      "revId": "4be3e2f0328fac961460006d3f9dd3251acfceae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

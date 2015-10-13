@@ -2306,6 +2306,12 @@ static void mwifiex_sdio_fw_dump_worker(struct mwifiex_adapter *adapter)
 
 		if (memory_size == 0) {
 			mwifiex_dbg(adapter, MSG, "Firmware dump Finished!\n");
+			sdio_writeb(card->func, DEBUG_FW_READ_DONE,
+				    DEBUG_SDIO_CTRL_REG, &ret);
+			if (ret) {
+				mwifiex_dbg(adapter, ERROR, "SDIO write err\n");
+				return;
+			}
 			break;
 		} else {
 			mwifiex_dbg(adapter, MSG, "%s_SIZE=0x%x\n",

@@ -442,6 +442,7 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8897 = {
 
 #define DEBUG_HOST_READY                0xEE
 #define DEBUG_FW_DONE                   0xFF
+#define DEBUG_FW_READ_DONE              0xFE
 #define MAX_POLL_TRIES                  100
 #define DEBUG_SDIO_CTRL_REG               0xE2
 #define DEBUG_SDIO_START_REG              0xE3

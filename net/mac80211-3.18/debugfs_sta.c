@@ -522,6 +522,46 @@ static ssize_t sta_tx_latency_stat_reset_write(struct file *file,
 }
 STA_OPS_W(tx_latency_stat_reset);
 
+#ifdef CONFIG_MAC80211_MESH
+
+static ssize_t sta_mesh_link_metric_read(struct file *file,
+					char __user *userbuf,
+					size_t count, loff_t *ppos)
+{
+	struct sta_info *sta = file->private_data;
+	char buf[10], *p = buf;
+
+	p += scnprintf(p, sizeof(buf)+buf-p, "%d", sta->plink_fixed_air_time_metric);
+	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);
+
+}
+
+static ssize_t sta_mesh_link_metric_write(struct file *file,
+					       const char __user *userbuf,
+					       size_t count, loff_t *ppos)
+{
+	char _buf[12] = {}, *buf = _buf;
+	struct sta_info *sta = file->private_data;
+    unsigned long link_metric;
+    int ret;
+
+	if (count > sizeof(_buf))
+		return -EINVAL;
+
+	if (copy_from_user(buf, userbuf, count))
+		return -EFAULT;
+
+	buf[sizeof(_buf) - 1] = '\0';
+	ret = kstrtoul(buf, 0, &link_metric);
+    sta->plink_fixed_air_time_metric = link_metric;
+	return ret ?: count;
+}
+
+STA_OPS_RW(mesh_link_metric);
+
+#endif
+
+
 #define DEBUGFS_ADD(name) \
 	debugfs_create_file(#name, 0400, \
 		sta->debugfs.dir, sta, &sta_ ##name## _ops);
@@ -577,6 +617,9 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 	DEBUGFS_ADD(last_rx_rate);
 	DEBUGFS_ADD(tx_latency_stat);
 	DEBUGFS_ADD(tx_latency_stat_reset);
+#ifdef CONFIG_MAC80211_MESH
+	DEBUGFS_ADD(mesh_link_metric);
+#endif
 
 	DEBUGFS_ADD_COUNTER(rx_packets, rx_packets);
 	DEBUGFS_ADD_COUNTER(tx_packets, tx_packets);

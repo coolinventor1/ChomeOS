@@ -434,6 +434,7 @@ struct sta_info {
 	enum nl80211_mesh_power_mode local_pm;
 	enum nl80211_mesh_power_mode peer_pm;
 	enum nl80211_mesh_power_mode nonpeer_pm;
+	u32 plink_fixed_air_time_metric;
 #endif
 
 #ifdef CONFIG_MAC80211_DEBUGFS

@@ -333,6 +333,9 @@ static u32 airtime_link_metric_get(struct ieee80211_local *local,
 	u32 tx_time, estimated_retx;
 	u64 result;
 
+    if (sta->plink_fixed_air_time_metric) 
+		return sta->plink_fixed_air_time_metric; 
+
 	if (sta->fail_avg >= 100)
 		return MAX_METRIC;
 

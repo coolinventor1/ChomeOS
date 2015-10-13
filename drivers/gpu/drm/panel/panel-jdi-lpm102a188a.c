@@ -525,7 +525,7 @@ out:
 }
 
 static const struct drm_display_mode default_mode = {
-	.clock = 304416,
+	.clock = 321384,
 	.hdisplay = 2560,
 	.hsync_start = 2560 + 80,
 	.hsync_end = 2560 + 80 + 80,
@@ -533,7 +533,7 @@ static const struct drm_display_mode default_mode = {
 	.vdisplay = 1800,
 	.vsync_start = 1800 + 4,
 	.vsync_end = 1800 + 4 + 4,
-	.vtotal = 1800 + 4 + 4 + 4,
+	.vtotal = 1800 + 4 + 4 + 105,
 
 	.vrefresh = 60,
 };

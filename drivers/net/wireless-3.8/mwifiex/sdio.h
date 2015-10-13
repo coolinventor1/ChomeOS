@@ -20,6 +20,15 @@
 #ifndef	_MWIFIEX_SDIO_H
 #define	_MWIFIEX_SDIO_H
 
+#define REG_DBG_MAX_NUM 16
+struct sdio_read_regs {
+	char name[REG_DBG_MAX_NUM];
+	u8 fn;
+	int delay;
+	int num_regs;
+	u32 reg[REG_DBG_MAX_NUM];
+	u8 val[REG_DBG_MAX_NUM];
+};
 
 #include <linux/mmc/sdio.h>
 #include <linux/mmc/sdio_ids.h>
@@ -256,9 +265,13 @@ struct mwifiex_sdio_card_reg {
 	u8 base_1_reg;
 	u8 poll_reg;
 	u8 host_int_enable;
+	u8 host_int_rsr_reg;
+	u8 host_int_status_reg;
+	u8 host_int_mask_reg;
 	u8 status_reg_0;
 	u8 status_reg_1;
 	u8 sdio_int_mask;
+	u8 host_int_mask;
 	u32 data_port_mask;
 	u8 max_mp_regs;
 	u8 rd_bitmap_l;
@@ -272,6 +285,9 @@ struct mwifiex_sdio_card_reg {
 	u8 rd_len_p0_l;
 	u8 rd_len_p0_u;
 	u8 card_misc_cfg_reg;
+	u8 card_int_status;
+	u8 card_int_rsr;
+	u8 card_fw_status0;
 };
 
 struct sdio_mmc_card {
@@ -322,9 +338,13 @@ static const struct mwifiex_sdio_card_reg mwifiex_reg_sd87xx = {
 	.base_1_reg = 0x0041,
 	.poll_reg = 0x30,
 	.host_int_enable = UP_LD_HOST_INT_MASK | DN_LD_HOST_INT_MASK,
+	.host_int_rsr_reg = 0x1,
+	.host_int_mask_reg = 0x02,
+	.host_int_status_reg = 0x03,
 	.status_reg_0 = 0x60,
 	.status_reg_1 = 0x61,
 	.sdio_int_mask = 0x3f,
+	.host_int_mask = 0x34,
 	.data_port_mask = 0x0000fffe,
 	.max_mp_regs = 64,
 	.rd_bitmap_l = 0x04,
@@ -334,6 +354,9 @@ static const struct mwifiex_sdio_card_reg mwifiex_reg_sd87xx = {
 	.rd_len_p0_l = 0x08,
 	.rd_len_p0_u = 0x09,
 	.card_misc_cfg_reg = 0x6c,
+	.card_int_status = 0x38,
+	.card_int_rsr = 0x3c,
+	.card_fw_status0 = 0x60,
 };
 
 static const struct mwifiex_sdio_card_reg mwifiex_reg_sd8897 = {
@@ -344,9 +367,13 @@ static const struct mwifiex_sdio_card_reg mwifiex_reg_sd8897 = {
 	.poll_reg = 0x50,
 	.host_int_enable = UP_LD_HOST_INT_MASK | DN_LD_HOST_INT_MASK |
 			CMD_PORT_UPLD_INT_MASK | CMD_PORT_DNLD_INT_MASK,
+	.host_int_rsr_reg = 0x1,
+	.host_int_status_reg = 0x03,
+	.host_int_mask_reg = 0x02,
 	.status_reg_0 = 0xc0,
 	.status_reg_1 = 0xc1,
 	.sdio_int_mask = 0xff,
+	.host_int_mask = 0x54,
 	.data_port_mask = 0xffffffff,
 	.max_mp_regs = 184,
 	.rd_bitmap_l = 0x04,
@@ -360,6 +387,9 @@ static const struct mwifiex_sdio_card_reg mwifiex_reg_sd8897 = {
 	.rd_len_p0_l = 0x0c,
 	.rd_len_p0_u = 0x0d,
 	.card_misc_cfg_reg = 0xcc,
+	.card_int_status = 0x58,
+	.card_int_rsr = 0x5c,
+	.card_fw_status0 = 0xc0,
 };
 
 static const struct mwifiex_sdio_device mwifiex_sdio_sd8786 = {
@@ -503,4 +533,9 @@ static inline void mp_rx_aggr_setup(struct sdio_mmc_card *card,
 	card->mpa_rx.len_arr[card->mpa_rx.pkt_cnt] = rx_len;
 	card->mpa_rx.pkt_cnt++;
 }
+
+enum mwifiex_sdio_work_flags {
+	MWIFIEX_SDIO_WORK_RESET,
+};
+
 #endif /* _MWIFIEX_SDIO_H */

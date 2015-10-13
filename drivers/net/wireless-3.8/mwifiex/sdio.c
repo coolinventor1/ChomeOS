@@ -54,6 +54,12 @@ static struct semaphore add_remove_card_sem;
 static int mwifiex_sdio_resume(struct device *dev);
 static void mwifiex_sdio_interrupt(struct sdio_func *func);
 
+/* enum mwifiex_sdio_work_flags bitmap */
+static unsigned long sdio_work_flags;
+
+static struct mwifiex_adapter *saved_adapter;
+
+
 /*
  * SDIO probe.
  *
@@ -2077,9 +2083,11 @@ mwifiex_update_mp_end_port(struct mwifiex_adapter *adapter, u16 port)
 		    port, card->mp_data_port_mask);
 }
 
-static struct mmc_host *reset_host;
-static void sdio_card_reset_worker(struct work_struct *work)
+static void mwifiex_sdio_card_reset_worker(struct mwifiex_adapter *adapter)
 {
+	struct sdio_mmc_card *card = adapter->card;
+	struct mmc_host *target = card->func->card->host;
+
 	/* The actual reset operation must be run outside of driver thread.
 	 * This is because mmc_remove_host() will cause the device to be
 	 * instantly destroyed, and the driver then needs to end its thread,
@@ -2089,26 +2097,123 @@ static void sdio_card_reset_worker(struct work_struct *work)
 	 */
 
 	pr_err("Resetting card...\n");
-	mmc_remove_host(reset_host);
+	mmc_remove_host(target);
 	/* 200ms delay is based on experiment with sdhci controller */
 	mdelay(200);
-	reset_host->rescan_entered = 0;
-	mmc_add_host(reset_host);
+	target->rescan_entered = 0;
+	mmc_add_host(target);
 }
-static DECLARE_WORK(card_reset_work, sdio_card_reset_worker);
+
+/* This function reads and displays SDIO registers for debugging. */
+static int
+mwifiex_sdio_read_regs(struct mwifiex_adapter *adapter, char *drv_buf)
+{
+	struct sdio_mmc_card *card = adapter->card;
+
+	struct sdio_func *func = card->func;
+	struct sdio_read_regs cccr = {
+		"CCCR", 0, 0, 10,
+		 {0, 1, 2, 3, 4, 5, 6, 7, 8, 9},
+	};
+	struct sdio_read_regs fn1 = {
+		"FN1", 1, 0, 10,
+		 {0, 1, 2, 3, 4, 5, 6, 7, 8, 9},
+	};
+	struct sdio_read_regs fn1_status = {
+		"FN1 Status", 1, 0, 5, {
+			card->reg->host_int_status_reg,
+			card->reg->poll_reg,
+			card->reg->host_int_mask,
+			card->reg->card_int_status,
+			card->reg->card_int_rsr,
+		},
+	};
+	struct sdio_read_regs fn1_scratch = {
+		"FN1 Scratch", 1, 100, 11, {
+			card->reg->card_fw_status0,
+			card->reg->card_fw_status0 + 1,
+			card->reg->card_fw_status0 + 2,
+			card->reg->card_fw_status0 + 3,
+			card->reg->card_fw_status0 + 4,
+			card->reg->card_fw_status0 + 5,
+			card->reg->card_fw_status0 + 6,
+			card->reg->card_fw_status0 + 7,
+			card->reg->card_fw_status0 + 8,
+			card->reg->card_fw_status0 + 9,
+			card->reg->card_fw_status0 + 10,
+		},
+	};
+	struct sdio_read_regs *regs[] = {
+		&cccr,
+		&fn1,
+		&fn1_status,
+		&fn1_scratch,
+		/* read fn1_scratch again for any changes */
+		&fn1_scratch,
+		NULL
+	};
+	int n, i, ret = 0;
+	u32 reg;
+	char buf[256], *ptr;
+	char *p = drv_buf;
+
+	sdio_claim_host(func);
+
+	for (n = 0; regs[n]; n++) {
+		mdelay(regs[n]->delay);
+		memset(buf, 0, sizeof(buf));
+		ptr = buf;
+
+		for (i = 0; i < regs[n]->num_regs; i++)
+			ptr += sprintf(ptr, "%04X ", regs[n]->reg[i]);
+		ptr += sprintf(ptr, "\n");
+
+		mwifiex_dbg(adapter, MSG, "%s: %s", regs[n]->name, buf);
+		if (p)
+			p += sprintf(p, "%s: %s", regs[n]->name, buf);
+
+		memset(buf, 0, sizeof(buf));
+		ptr = buf;
+		for (i = 0; i < regs[n]->num_regs; i++) {
+			reg = regs[n]->reg[i];
+			regs[n]->val[i] = regs[n]->fn ?
+					  sdio_readb(func, reg, &ret) :
+					  sdio_f0_readb(func, reg, &ret);
+			if (!ret)
+				ptr += sprintf(ptr, "%04X ", regs[n]->val[i]);
+			else
+				ptr += sprintf(ptr, "ERR  ");
+		}
+		ptr += sprintf(ptr, "\n");
+		mwifiex_dbg(adapter, MSG, "%s: %s", regs[n]->name, buf);
+		if (p)
+			p += sprintf(p, "%s: %s", regs[n]->name, buf);
+	}
+
+	sdio_release_host(func);
+
+	return p - drv_buf;
+}
+
+static void sdio_work_worker(struct work_struct *work)
+{
+	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags))
+		mwifiex_sdio_card_reset_worker(saved_adapter);
+}
+static DECLARE_WORK(sdio_work, sdio_work_worker);
+
 
 /* This function resets the card */
 static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
 {
-	struct sdio_mmc_card *card = adapter->card;
-
-	if (work_pending(&card_reset_work))
+	if (test_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags))
 		return;
 
 	WARN_ON(1);
 
-	reset_host = card->func->card->host;
-	schedule_work(&card_reset_work);
+	saved_adapter = adapter;
+	set_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags);
+	schedule_work(&sdio_work);
 }
 
 static struct mwifiex_if_ops sdio_ops = {
@@ -2131,6 +2236,7 @@ static struct mwifiex_if_ops sdio_ops = {
 	.cmdrsp_complete = mwifiex_sdio_cmdrsp_complete,
 	.event_complete = mwifiex_sdio_event_complete,
 	.card_reset = mwifiex_sdio_card_reset,
+	.read_regs = mwifiex_sdio_read_regs,
 	.deaggr_pkt = mwifiex_deaggr_sdio_pkt,
 };
 
@@ -2169,7 +2275,7 @@ mwifiex_sdio_cleanup_module(void)
 	/* Set the flag as user is removing this module. */
 	user_rmmod = 1;
 
-	cancel_work_sync(&card_reset_work);
+	cancel_work_sync(&sdio_work);
 	sdio_unregister_driver(&mwifiex_sdio);
 }
 

@@ -40,14 +40,7 @@ static char *bss_modes[] = {
 #define adapter_item_size(n)	(FIELD_SIZEOF(struct mwifiex_adapter, n))
 #define adapter_item_addr(n)	(offsetof(struct mwifiex_adapter, n))
 
-struct mwifiex_debug_data {
-	char name[32];		/* variable/array name */
-	u32 size;		/* size of the variable/array */
-	size_t addr;		/* address of the variable/array */
-	int num;		/* number of variables in an array */
-};
-
-static struct mwifiex_debug_data items[] = {
+struct mwifiex_debug_data items[] = {
 	{"debug_mask", item_size(debug_mask),
 	 item_addr(debug_mask), 1},
 	{"int_counter", item_size(int_counter),
@@ -137,7 +130,7 @@ static struct mwifiex_debug_data items[] = {
 	 adapter_item_addr(rx_pending), 1},
 };
 
-static int num_of_items = ARRAY_SIZE(items);
+int num_of_items = ARRAY_SIZE(items);
 
 /*
  * Proc info file read handler.

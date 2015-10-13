@@ -16,6 +16,24 @@
       "revId": "02d7ae4d48ce9ad6cdf97581235969f7ae5bc9bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aac5aa25_54ecc4c3",
+        "filename": "drivers/media/platform/mt81xx-image-proc/mtk_imgproc_core.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-10-13T13:43:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadb2204_3044a8dd",
+      "revId": "02d7ae4d48ce9ad6cdf97581235969f7ae5bc9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

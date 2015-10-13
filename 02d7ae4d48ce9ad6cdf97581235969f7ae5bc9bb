@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eadb2204_3044a8dd",
+        "filename": "drivers/media/platform/mt81xx-image-proc/mtk_imgproc_core.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-13T09:27:36Z",
+      "side": 1,
+      "message": "Is this udev name attribute? Please change it to \"mt81xx-image-proc\". So the device node /dev/image-proc will be created at boot. See third_party/chromiumos-overlay/media-libs/media-rules/files/udev-trigger-codec.conf for reference.",
+      "revId": "02d7ae4d48ce9ad6cdf97581235969f7ae5bc9bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,7 @@
 
 #include <linux/bug.h>
 #include <linux/firmware.h>
+#include <linux/vmalloc.h>
 
 #include "decl.h"
 #include "ioctl.h"
@@ -2195,8 +2196,225 @@ mwifiex_sdio_read_regs(struct mwifiex_adapter *adapter, char *drv_buf)
 	return p - drv_buf;
 }
 
+/* This function read/write firmware via cmd52 */
+static enum
+sdio_status mwifiex_cmd52_rdwr_firmware(struct mwifiex_adapter *adapter,
+					u8 doneflag)
+{
+	struct sdio_mmc_card *card = adapter->card;
+	int ret, tries;
+	u8 ctrl_data = 0;
+
+	sdio_writeb(card->func, DEBUG_HOST_READY, DEBUG_SDIO_CTRL_REG, &ret);
+	if (ret) {
+		mwifiex_dbg(adapter, ERROR, "SDIO Write ERR\n");
+		return SDIO_STATUS_FAILURE;
+	}
+	for (tries = 0; tries < MAX_POLL_TRIES; tries++) {
+		ctrl_data = sdio_readb(card->func, DEBUG_SDIO_CTRL_REG, &ret);
+		if (ret) {
+			mwifiex_dbg(adapter, ERROR, "SDIO read err\n");
+			return SDIO_STATUS_FAILURE;
+		}
+		if (ctrl_data == DEBUG_FW_DONE)
+			break;
+		if (doneflag && ctrl_data == doneflag)
+			return SDIO_STATUS_DONE;
+		if (ctrl_data != DEBUG_HOST_READY) {
+			mwifiex_dbg(adapter, INFO,
+				    "The ctrl reg was changed, re-try again!\n");
+			sdio_writeb(card->func, DEBUG_HOST_READY,
+				    DEBUG_SDIO_CTRL_REG, &ret);
+			if (ret) {
+				mwifiex_dbg(adapter, ERROR, "SDIO write err\n");
+				return SDIO_STATUS_FAILURE;
+			}
+		}
+		usleep_range(100, 200);
+	}
+	if (ctrl_data == DEBUG_HOST_READY) {
+		mwifiex_dbg(adapter, ERROR, "Fail to pull ctrl_data\n");
+		return SDIO_STATUS_FAILURE;
+	}
+
+	return SDIO_STATUS_SUCCESS;
+}
+
+/* This function dump firmware memory to file */
+static void mwifiex_sdio_fw_dump_worker(struct mwifiex_adapter *adapter)
+{
+	struct sdio_mmc_card *card = adapter->card;
+	int ret = 0;
+	unsigned int reg, reg_start, reg_end;
+	u8 *dbg_ptr = NULL;
+	struct timeval t;
+	u8 dump_num = 0;
+	u8 idx = 0;
+	u8 doneflag = 0;
+	enum sdio_status stat;
+	u8 i = 0;
+	u8 read_reg = 0;
+	u32 memory_size = 0;
+	u8  filename[MAX_FULL_NAME_LEN];
+	mm_segment_t fs;
+	loff_t pos;
+	u8 *end_ptr = NULL;
+
+	if (!adapter) {
+		mwifiex_dbg(adapter, ERROR, "Could not dump firmwware info\n");
+		return;
+	}
+
+	mwifiex_pm_wakeup_card(adapter);
+	sdio_claim_host(card->func);
+
+	do_gettimeofday(&t);
+	mwifiex_dbg(adapter, MSG, "== mwifiex firmware dump start: %u.%06u ==\n",
+		    (u32)t.tv_sec, (u32)t.tv_usec);
+
+	/* Read the number of the memories which will dump */
+	stat = mwifiex_cmd52_rdwr_firmware(adapter, doneflag);
+	if (stat == SDIO_STATUS_FAILURE)
+		goto done;
+
+	reg = DEBUG_SDIO_START_REG;
+	dump_num = sdio_readb(card->func, reg, &ret);
+	if (ret) {
+		mwifiex_dbg(adapter, ERROR, "SDIO read memory length err\n");
+		goto done;
+	}
+
+	/* Read the length of every memory which will dump */
+	for (idx = 0; idx < dump_num; idx++) {
+		struct memory_sdio_mapping *entry = &mem_type_mapping_tbl[idx];
+
+		stat = mwifiex_cmd52_rdwr_firmware(adapter, doneflag);
+		if (stat == SDIO_STATUS_FAILURE)
+			goto done;
+
+		memory_size = 0;
+		reg = DEBUG_SDIO_START_REG;
+		for (i = 0; i < 4; i++) {
+			read_reg = sdio_readb(card->func, reg, &ret);
+			if (ret) {
+				mwifiex_dbg(adapter, ERROR, "SDIO read err\n");
+				goto done;
+			}
+			memory_size |= (read_reg << i*8);
+			reg++;
+		}
+
+		if (memory_size == 0) {
+			mwifiex_dbg(adapter, MSG, "Firmware dump Finished!\n");
+			break;
+		} else {
+			mwifiex_dbg(adapter, MSG, "%s_SIZE=0x%x\n",
+				    entry->mem_name, memory_size);
+				entry->mem_ptr = vmalloc(memory_size + 1);
+			if (!entry->mem_ptr) {
+				mwifiex_dbg(adapter, ERROR, "Vmalloc %s failed\n",
+					    entry->mem_name);
+				ret = -1;
+				goto done;
+			}
+			dbg_ptr = entry->mem_ptr;
+			end_ptr = dbg_ptr + memory_size;
+		}
+
+		doneflag = entry->done_flag;
+		do_gettimeofday(&t);
+		mwifiex_dbg(adapter, MSG, "Start %s output %u.%06u, please wait...\n",
+			    entry->mem_name, (u32)t.tv_sec, (u32)t.tv_usec);
+
+		do {
+			stat = mwifiex_cmd52_rdwr_firmware(adapter, doneflag);
+			if (stat == SDIO_STATUS_FAILURE)
+				goto done;
+
+			reg_start = DEBUG_SDIO_START_REG;
+			reg_end = DEBUG_SDIO_END_REG;
+			for (reg = reg_start; reg <= reg_end; reg++) {
+				*dbg_ptr = sdio_readb(card->func, reg, &ret);
+				if (ret) {
+					mwifiex_dbg(adapter, ERROR,
+						    "SDIO READ ERR\n");
+					goto done;
+				}
+				if (dbg_ptr < end_ptr)
+					dbg_ptr++;
+				else
+					mwifiex_dbg(adapter, ERROR,
+						    "Allocated buf not enough\n");
+			}
+
+			if (stat != SDIO_STATUS_DONE)
+				continue;
+
+			mwifiex_dbg(adapter, MSG, "%s done: size=0x%x\n",
+				    entry->mem_name, dbg_ptr - entry->mem_ptr);
+			memset(filename, 0, sizeof(filename));
+			memcpy(filename, name_prefix, strlen(name_prefix));
+			strcat(filename, entry->mem_name);
+			do_gettimeofday(&t);
+			entry->file_mem = filp_open(filename, O_CREAT | O_RDWR,
+						    0644);
+			if (IS_ERR(entry->file_mem)) {
+				mwifiex_dbg(adapter, MSG,
+					    "Create %s file failed at %s, opening another dir /var\n",
+					 entry->mem_name, filename);
+				memset(filename, 0, sizeof(filename));
+				sprintf(filename, "%s%s", "/var/file_",
+					entry->mem_name);
+				entry->file_mem =
+					filp_open(filename,
+						  O_CREAT | O_RDWR, 0644);
+			}
+			if (!IS_ERR(entry->file_mem)) {
+				mwifiex_dbg(adapter, MSG,
+					    "Start to save the output : %u.%06u, please wait...\n",
+					    (u32)t.tv_sec, (u32)t.tv_usec);
+				fs = get_fs();
+				set_fs(KERNEL_DS);
+				pos = 0;
+				vfs_write(entry->file_mem,
+					  (char __user *)entry->mem_ptr,
+					  memory_size, &pos);
+				filp_close(entry->file_mem, NULL);
+				set_fs(fs);
+				mwifiex_dbg(adapter, MSG,
+					    "The output %s have been saved to file successfully!\n",
+					    entry->mem_name);
+			} else {
+				mwifiex_dbg(adapter, ERROR,
+					    "Failed to create file %s\n",
+					    filename);
+			}
+			vfree(entry->mem_ptr);
+			entry->mem_ptr = NULL;
+			break;
+		} while (1);
+	}
+	do_gettimeofday(&t);
+	mwifiex_dbg(adapter, MSG, "== mwifiex firmware dump end: %u.%06u ==\n",
+		    (u32)t.tv_sec, (u32)t.tv_usec);
+
+done:
+	sdio_release_host(card->func);
+	for (idx = 0; idx < dump_num; idx++) {
+		struct memory_sdio_mapping *entry = &mem_type_mapping_tbl[idx];
+		if (entry->mem_ptr) {
+			vfree(entry->mem_ptr);
+			entry->mem_ptr = NULL;
+		}
+	}
+
+	return;
+}
+
 static void sdio_work_worker(struct work_struct *work)
 {
+	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags))
+		mwifiex_sdio_fw_dump_worker(saved_adapter);
 	if (test_and_clear_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags))
 		mwifiex_sdio_card_reset_worker(saved_adapter);
 }
@@ -2213,6 +2431,17 @@ static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
 
 	saved_adapter = adapter;
 	set_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags);
+	schedule_work(&sdio_work);
+}
+
+/* This function dumps FW information */
+static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
+{
+	if (test_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags))
+		return;
+
+	saved_adapter = adapter;
+	set_bit(MWIFIEX_SDIO_WORK_FW_DUMP, &sdio_work_flags);
 	schedule_work(&sdio_work);
 }
 
@@ -2237,6 +2466,7 @@ static struct mwifiex_if_ops sdio_ops = {
 	.event_complete = mwifiex_sdio_event_complete,
 	.card_reset = mwifiex_sdio_card_reset,
 	.read_regs = mwifiex_sdio_read_regs,
+	.fw_dump = mwifiex_sdio_fw_dump,
 	.deaggr_pkt = mwifiex_deaggr_sdio_pkt,
 };
 

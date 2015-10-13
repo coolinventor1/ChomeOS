@@ -440,6 +440,48 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8897 = {
 	.mp_rx_agg_buf_size = MWIFIEX_MP_AGGR_BUF_SIZE_MAX,
 };
 
+#define DEBUG_HOST_READY                0xEE
+#define DEBUG_FW_DONE                   0xFF
+#define MAX_POLL_TRIES                  100
+#define DEBUG_SDIO_CTRL_REG               0xE2
+#define DEBUG_SDIO_START_REG              0xE3
+#define DEBUG_SDIO_END_REG                0xEA
+
+#define MAX_NAME_LEN			8
+#define MAX_FULL_NAME_LEN		32
+static u8 *name_prefix = "/data/file_";
+
+struct memory_sdio_mapping {
+	u8 mem_name[MAX_NAME_LEN];
+	u8 *mem_ptr;
+	struct file *file_mem;
+	u8 done_flag;
+};
+
+static struct memory_sdio_mapping mem_type_mapping_tbl[] = {
+	{"ITCM", NULL, NULL, 0xF0},
+	{"DTCM", NULL, NULL, 0xF1},
+	{"SQRAM", NULL, NULL, 0xF2},
+	{"APU", NULL, NULL, 0xF3},
+	{"CIU", NULL, NULL, 0xF4},
+	{"ICU", NULL, NULL, 0xF5},
+	{"MAC", NULL, NULL, 0xF6},
+	{"EXT7", NULL, NULL, 0xF7},
+	{"EXT8", NULL, NULL, 0xF8},
+	{"EXT9", NULL, NULL, 0xF9},
+	{"EXT10", NULL, NULL, 0xFA},
+	{"EXT11", NULL, NULL, 0xFB},
+	{"EXT12", NULL, NULL, 0xFC},
+	{"EXT13", NULL, NULL, 0xFD},
+	{"EXTLAST", NULL, NULL, 0xFE},
+};
+
+enum sdio_status {
+	SDIO_STATUS_SUCCESS = 0,
+	SDIO_STATUS_FAILURE = 1,
+	SDIO_STATUS_DONE = 2
+};
+
 /*
  * .cmdrsp_complete handler
  */
@@ -536,6 +578,7 @@ static inline void mp_rx_aggr_setup(struct sdio_mmc_card *card,
 
 enum mwifiex_sdio_work_flags {
 	MWIFIEX_SDIO_WORK_RESET,
+	MWIFIEX_SDIO_WORK_FW_DUMP,
 };
 
 #endif /* _MWIFIEX_SDIO_H */

@@ -450,7 +450,7 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8897 = {
 
 #define MAX_NAME_LEN			8
 #define MAX_FULL_NAME_LEN		32
-static u8 *name_prefix = "/data/file_";
+u8 *name_prefix = "/data/file_";
 
 struct memory_sdio_mapping {
 	u8 mem_name[MAX_NAME_LEN];
@@ -459,7 +459,7 @@ struct memory_sdio_mapping {
 	u8 done_flag;
 };
 
-static struct memory_sdio_mapping mem_type_mapping_tbl[] = {
+struct memory_sdio_mapping mem_type_mapping_tbl[] = {
 	{"ITCM", NULL, NULL, 0xF0},
 	{"DTCM", NULL, NULL, 0xF1},
 	{"SQRAM", NULL, NULL, 0xF2},

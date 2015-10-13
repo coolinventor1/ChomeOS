@@ -35,6 +35,7 @@
 #include <linux/of.h>
 #include <linux/wireless.h>
 #include <net/iw_handler.h>
+#include <linux/vmalloc.h>
 
 #include "decl.h"
 #include "ioctl.h"
@@ -197,6 +198,8 @@ do {								\
 			       buf, len, false);		\
 } while (0)
 
+#define DEBUG_DRV_INFO_SIZE_MAX 0x40000
+
 struct mwifiex_dbg {
 	u32 num_cmd_host_to_card_failure;
 	u32 num_cmd_sleep_cfm_host_to_card_failure;
@@ -219,6 +222,17 @@ struct mwifiex_dbg {
 	u16 last_event[DBG_CMD_NUM];
 	u16 last_event_index;
 };
+
+struct mwifiex_debug_data {
+	char name[32];		/* variable/array name */
+	u32 size;		/* size of the variable/array */
+	size_t addr;		/* address of the variable/array */
+	int num;		/* number of variables in an array */
+};
+
+extern struct mwifiex_debug_data items[];
+
+extern int num_of_items;
 
 enum MWIFIEX_HARDWARE_STATUS {
 	MWIFIEX_HW_STATUS_READY,
@@ -898,6 +912,8 @@ struct mwifiex_adapter {
 	u8 fw_api_ver;
 	struct work_struct iface_work;
 	u8 key_api_major_ver, key_api_minor_ver;
+	void *drv_info_dump;
+	u32 drv_info_size;
 	bool scan_chan_gap_enabled;
 	struct sk_buff_head rx_data_q;
 	struct semaphore *card_sem;
@@ -1353,6 +1369,7 @@ u8 mwifiex_get_center_freq_index(struct mwifiex_private *priv, u8 band,
 void mwifiex_uap_del_sta_data(struct mwifiex_private *priv,
 			      struct mwifiex_sta_node *node);
 int mwifiex_init_channel_scan_gap(struct mwifiex_adapter *adapter);
+void mwifiex_dump_drv_info(struct mwifiex_adapter *adapter);
 void *mwifiex_alloc_dma_align_buf(int rx_len, gfp_t flags);
 void mwifiex_queue_main_work(struct mwifiex_adapter *adapter);
 int mwifiex_process_host_command(struct mwifiex_private *priv,

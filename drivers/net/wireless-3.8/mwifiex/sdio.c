@@ -2260,6 +2260,8 @@ static void mwifiex_sdio_fw_dump_worker(struct mwifiex_adapter *adapter)
 	loff_t pos;
 	u8 *end_ptr = NULL;
 
+	mwifiex_dump_drv_info(adapter);
+
 	if (!adapter) {
 		mwifiex_dbg(adapter, ERROR, "Could not dump firmwware info\n");
 		return;

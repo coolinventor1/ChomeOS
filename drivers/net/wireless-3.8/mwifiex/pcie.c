@@ -2316,10 +2316,10 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 	u8 *end_ptr;
 	u8 *name_prefix = "/var/log/fw_dump_";
 	struct memory_type_mapping mem_type_mapping_tbl[] = {
-		{"ITCM", NULL, NULL, 0xF0},
-		{"DTCM", NULL, NULL, 0xF1},
-		{"SQRAM", NULL, NULL, 0xF2},
-		{"IRAM", NULL, NULL, 0xF3},
+		{"ITCM", NULL, NULL, 0, 0xF0},
+		{"DTCM", NULL, NULL, 0, 0xF1},
+		{"SQRAM", NULL, NULL, 0, 0xF2},
+		{"IRAM", NULL, NULL, 0, 0xF3},
 	};
 
 	if (!adapter) {
@@ -2332,7 +2332,7 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 	/* Read the number of the memories which will dump */
 	stat = mwifiex_pcie_rdwr_firmware(adapter, doneflag);
 	if (stat == RDWR_STATUS_FAILURE)
-		goto done;
+		return;
 
 	reg = DEBUG_DUMP_START_REG;
 	mwifiex_read_reg_byte(adapter, reg, &dump_num);
@@ -2343,7 +2343,7 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 
 		stat = mwifiex_pcie_rdwr_firmware(adapter, doneflag);
 		if (stat == RDWR_STATUS_FAILURE)
-			goto done;
+			return;
 
 		memory_size = 0;
 		reg = DEBUG_DUMP_START_REG;
@@ -2365,7 +2365,7 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 		if (!entry->mem_ptr) {
 			mwifiex_dbg(adapter, ERROR,
 				    "Vmalloc %s failed\n", entry->mem_name);
-			goto done;
+			return;
 		}
 		dbg_ptr = entry->mem_ptr;
 		end_ptr = dbg_ptr + memory_size;
@@ -2378,7 +2378,7 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 		do {
 			stat = mwifiex_pcie_rdwr_firmware(adapter, doneflag);
 			if (RDWR_STATUS_FAILURE == stat)
-				goto done;
+				return;
 
 			reg_start = DEBUG_DUMP_START_REG;
 			reg_end = DEBUG_DUMP_END_REG;
@@ -2442,16 +2442,6 @@ static void mwifiex_pcie_fw_dump(struct work_struct *work)
 	}
 	mwifiex_dbg(adapter, MSG, "== mwifiex firmware dump end ==\n");
 
-done:
-	for (idx = 0; idx < ARRAY_SIZE(mem_type_mapping_tbl); idx++) {
-		struct memory_type_mapping *entry = &mem_type_mapping_tbl[idx];
-
-		if (entry->mem_ptr) {
-			vfree(entry->mem_ptr);
-			entry->mem_ptr = NULL;
-		}
-	}
-
 	return;
 }
 
@@ -2459,6 +2449,7 @@ static void mwifiex_pcie_device_dump_work(struct mwifiex_adapter *adapter)
 {
 	mwifiex_drv_info_dump(adapter);
 	mwifiex_pcie_fw_dump(adapter);
+	mwifiex_upload_device_dump(adapter);
 }
 
 static void mwifiex_pcie_work(struct work_struct *work)

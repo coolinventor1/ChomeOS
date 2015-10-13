@@ -110,13 +110,6 @@
 #define MAX_NAME_LEN					8
 #define MAX_FULL_NAME_LEN				32
 
-struct memory_type_mapping {
-	u8 mem_name[MAX_NAME_LEN];
-	u8 *mem_ptr;
-	struct file *file_mem;
-	u8 done_flag;
-};
-
 enum rdwr_status {
 	RDWR_STATUS_SUCCESS = 0,
 	RDWR_STATUS_FAILURE = 1,

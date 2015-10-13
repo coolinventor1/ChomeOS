@@ -452,29 +452,22 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8897 = {
 #define MAX_FULL_NAME_LEN		32
 u8 *name_prefix = "/data/file_";
 
-struct memory_sdio_mapping {
-	u8 mem_name[MAX_NAME_LEN];
-	u8 *mem_ptr;
-	struct file *file_mem;
-	u8 done_flag;
-};
-
-struct memory_sdio_mapping mem_type_mapping_tbl[] = {
-	{"ITCM", NULL, NULL, 0xF0},
-	{"DTCM", NULL, NULL, 0xF1},
-	{"SQRAM", NULL, NULL, 0xF2},
-	{"APU", NULL, NULL, 0xF3},
-	{"CIU", NULL, NULL, 0xF4},
-	{"ICU", NULL, NULL, 0xF5},
-	{"MAC", NULL, NULL, 0xF6},
-	{"EXT7", NULL, NULL, 0xF7},
-	{"EXT8", NULL, NULL, 0xF8},
-	{"EXT9", NULL, NULL, 0xF9},
-	{"EXT10", NULL, NULL, 0xFA},
-	{"EXT11", NULL, NULL, 0xFB},
-	{"EXT12", NULL, NULL, 0xFC},
-	{"EXT13", NULL, NULL, 0xFD},
-	{"EXTLAST", NULL, NULL, 0xFE},
+struct memory_type_mapping mem_type_mapping_tbl[] = {
+	{"ITCM", NULL, NULL, 0, 0xF0},
+	{"DTCM", NULL, NULL, 0, 0xF1},
+	{"SQRAM", NULL, NULL, 0, 0xF2},
+	{"APU", NULL, NULL, 0, 0xF3},
+	{"CIU", NULL, NULL, 0, 0xF4},
+	{"ICU", NULL, NULL, 0, 0xF5},
+	{"MAC", NULL, NULL, 0, 0xF6},
+	{"EXT7", NULL, NULL, 0, 0xF7},
+	{"EXT8", NULL, NULL, 0, 0xF8},
+	{"EXT9", NULL, NULL, 0, 0xF9},
+	{"EXT10", NULL, NULL, 0, 0xFA},
+	{"EXT11", NULL, NULL, 0, 0xFB},
+	{"EXT12", NULL, NULL, 0, 0xFC},
+	{"EXT13", NULL, NULL, 0, 0xFD},
+	{"EXTLAST", NULL, NULL, 0, 0xFE},
 };
 
 enum sdio_status {

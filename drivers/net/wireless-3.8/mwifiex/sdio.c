@@ -1949,7 +1949,8 @@ static int mwifiex_register_dev(struct mwifiex_adapter *adapter)
 	adapter->dev = &func->dev;
 
 	strcpy(adapter->fw_name, card->firmware);
-
+	adapter->mem_type_mapping_tbl = mem_type_mapping_tbl;
+	adapter->num_mem_types = ARRAY_SIZE(mem_type_mapping_tbl);
 	return 0;
 }
 
@@ -2286,7 +2287,7 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
 
 	/* Read the length of every memory which will dump */
 	for (idx = 0; idx < dump_num; idx++) {
-		struct memory_sdio_mapping *entry = &mem_type_mapping_tbl[idx];
+		struct memory_type_mapping *entry = &mem_type_mapping_tbl[idx];
 
 		stat = mwifiex_cmd52_rdwr_firmware(adapter, doneflag);
 		if (stat == SDIO_STATUS_FAILURE)
@@ -2317,6 +2318,7 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
 			mwifiex_dbg(adapter, MSG, "%s_SIZE=0x%x\n",
 				    entry->mem_name, memory_size);
 				entry->mem_ptr = vmalloc(memory_size + 1);
+				entry->mem_size = memory_size;
 			if (!entry->mem_ptr) {
 				mwifiex_dbg(adapter, ERROR, "Vmalloc %s failed\n",
 					    entry->mem_name);
@@ -2395,8 +2397,6 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
 					    "Failed to create file %s\n",
 					    filename);
 			}
-			vfree(entry->mem_ptr);
-			entry->mem_ptr = NULL;
 			break;
 		} while (1);
 	}
@@ -2406,14 +2406,6 @@ static void mwifiex_sdio_fw_dump(struct mwifiex_adapter *adapter)
 
 done:
 	sdio_release_host(card->func);
-	for (idx = 0; idx < dump_num; idx++) {
-		struct memory_sdio_mapping *entry = &mem_type_mapping_tbl[idx];
-		if (entry->mem_ptr) {
-			vfree(entry->mem_ptr);
-			entry->mem_ptr = NULL;
-		}
-	}
-
 	return;
 }
 
@@ -2421,6 +2413,7 @@ static void mwifiex_sdio_device_dump_worker(struct mwifiex_adapter *adapter)
 {
 	mwifiex_drv_info_dump(adapter);
 	mwifiex_sdio_fw_dump(adapter);
+	mwifiex_upload_device_dump(adapter);
 }
 
 static void sdio_work_worker(struct work_struct *work)

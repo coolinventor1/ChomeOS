@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac5aa25_d7daf6f5",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-14T16:01:35Z",
+      "side": 0,
+      "message": "You lost the mutex_lock().",
+      "range": {
+        "startLine": 888,
+        "startChar": 2,
+        "endLine": 888,
+        "endChar": 28
+      },
+      "revId": "ca8b02d5e8e7b0f11b311b0aa538f43aa84c1d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

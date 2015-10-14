@@ -52,6 +52,13 @@
 #include "core.h"
 #include "hcd.h"
 
+#include <linux/moduleparam.h>
+static int bogus_intr;
+module_param(bogus_intr, int, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(bogus_intr, "OR this into the interrupt");
+
+bool doug;
+
 /* This function is for debug only */
 static void dwc2_track_missed_sofs(struct dwc2_hsotg *hsotg)
 {
@@ -2041,6 +2048,15 @@ static void dwc2_hc_n_intr(struct dwc2_hsotg *hsotg, int chnum)
 			hcint &= ~HCINTMSK_CHHLTD;
 	}
 
+	if (bogus_intr) {
+		doug = 1;
+		hcint |= bogus_intr;
+		bogus_intr = 0;
+	}
+	if ((hcint & (HCINTMSK_CHHLTD | HCINTMSK_NAK)) == (HCINTMSK_CHHLTD | HCINTMSK_NAK)) {
+		dev_info(hsotg->dev, "DOUG: in trouble\n");
+	}
+
 	if (hcint & HCINTMSK_XFERCOMPL) {
 		dwc2_hc_xfercomp_intr(hsotg, chan, chnum, qtd);
 		/*
@@ -2113,6 +2129,8 @@ static void dwc2_hc_n_intr(struct dwc2_hsotg *hsotg, int chnum)
 	}
 
 	chan->hcint = 0;
+
+	doug = 0;
 }
 
 /*

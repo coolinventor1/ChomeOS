@@ -16,6 +16,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfb462b2_545d89d4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-14T21:50:17Z",
+      "side": 1,
+      "message": "I think you mean to set notify-\u003eflags in this function right?\n\nso basically move the code from nvif_notify_func into this function.  ie moving\n\n\tif (ret \u003d\u003d NVIF_NOTIFY_KEEP ||\n\t    !test_and_clear_bit(NVIF_NOTIFY_USER, \u0026notify-\u003eflags)) {\n\t\tif (!keep)\n\t\t\tatomic_dec(\u0026notify-\u003eputcnt);\n\t\telse\n\t\t\tnvif_notify_get_(notify);\n\t}\n\ninto this function.   but it also means all handers needs that as well which creates lots of duplicate code.",
+      "parentUuid": "3fa3be81_3612599f",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

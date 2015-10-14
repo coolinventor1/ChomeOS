@@ -477,10 +477,17 @@ extern int dwc2_hcd_qtd_add(struct dwc2_hsotg *hsotg, struct dwc2_qtd *qtd,
 			    struct dwc2_qh *qh);
 
 /* Unlinks and frees a QTD */
+extern bool doug;
+#include <linux/kgdb.h>
 static inline void dwc2_hcd_qtd_unlink_and_free(struct dwc2_hsotg *hsotg,
 						struct dwc2_qtd *qtd,
 						struct dwc2_qh *qh)
 {
+	if (doug) {
+		//dump_stack();
+		//kgdb_breakpoint();
+	}
+
 	list_del(&qtd->qtd_list_entry);
 	kfree(qtd);
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa3be81_3612599f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-14T21:28:47Z",
+      "side": 1,
+      "message": "instead of adding a new function and a global, we should be able to just set the flags in here atomically before returning, and then remove it from the caller?",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

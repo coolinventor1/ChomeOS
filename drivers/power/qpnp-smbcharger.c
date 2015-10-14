@@ -698,6 +698,7 @@ static enum pwr_path_type smbchg_get_pwr_path(struct smbchg_chip *chip)
 #define USBIN_SRC_DET_BIT		BIT(2)
 #define FMB_STS_MASK			SMB_MASK(3, 0)
 #define USBID_GND_THRESHOLD		0x495
+#if 0
 static bool is_otg_present_schg(struct smbchg_chip *chip)
 {
 	int rc;
@@ -757,8 +758,11 @@ static bool is_otg_present_schg(struct smbchg_chip *chip)
 
 	return (reg & RID_MASK) == 0;
 }
+#endif
 
 #define RID_GND_DET_STS			BIT(2)
+
+#if 0
 static bool is_otg_present_schg_lite(struct smbchg_chip *chip)
 {
 	int rc;
@@ -773,13 +777,18 @@ static bool is_otg_present_schg_lite(struct smbchg_chip *chip)
 
 	return !!(reg & RID_GND_DET_STS);
 }
+#endif
 
 static bool is_otg_present(struct smbchg_chip *chip)
 {
+
+#if 0
 	if (chip->schg_version == QPNP_SCHG_LITE)
 		return is_otg_present_schg_lite(chip);
 
-	return is_otg_present_schg(chip);
+	//	return is_otg_present_schg(chip);
+#endif
+	return false;
 }
 
 #define USBIN_9V			BIT(5)

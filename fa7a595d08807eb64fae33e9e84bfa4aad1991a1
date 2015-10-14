@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4c9e13_5bd30361",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug-sysedp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-10-14T06:01:57Z",
+      "side": 1,
+      "message": "This should not be changed.\nI will update it.",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "fa7a595d08807eb64fae33e9e84bfa4aad1991a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

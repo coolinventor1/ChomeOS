@@ -187,6 +187,11 @@ struct file *servicefs_create_channel(struct file *svc_file, int flags);
 void servicefs_complete_channel_setup(struct file *filp);
 
 /*
+ * Get a channel struct from a file struct, if it's actually a channel.
+ */
+struct channel *servicefs_get_channel_from_file(struct file *filp);
+
+/*
  * Service API handlers. Called by service_ioctl().
  */
 struct servicefs_msg_info_struct;
@@ -194,6 +199,8 @@ struct servicefs_msg_info_struct;
 int servicefs_push_channel(struct service *svc, int msgid,
 		struct file *svc_file, int flags, int __user *cid, void __user *ctx);
 int servicefs_close_channel(struct service *svc, int cid);
+int servicefs_check_channel(struct service *svc, int msgid, int index,
+		int __user *cid, void __user **ctx);
 
 int servicefs_set_service_context(struct service *svc, void __user *ctx);
 int servicefs_set_channel_context(struct service *svc, int cid, void __user *ctx);

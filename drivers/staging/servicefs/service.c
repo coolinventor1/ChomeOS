@@ -567,6 +567,74 @@ void __complete_message(struct message *msg, int retcode)
 		__message_put(msg);
 }
 
+/**
+ * servicefs_check_channel - check if an fd in a message is a channel
+ * @svc: pointer to the service to check the fd against
+ * @mgsid: id of the message that the fd is in
+ * @index: element in the message's fd array where the fd to check is
+ * @cid: optional user pointer to store the channel id
+ * @ctx: optional user pointer to store the channel context pointer
+ *
+ * Checks whether the fd at the given index within the given message's
+ * fd array is a channel to the given service. If the fd is a channel
+ * to the service, optionally return the channel's id and context
+ * pointer before returning success.
+ */
+int servicefs_check_channel(struct service *svc, int msgid, int index,
+		int __user *cid, void __user **ctx)
+{
+	struct message *msg;
+	struct channel *c;
+	struct file *filp;
+
+	/* validate arguments and retrieve the message struct */
+	if (cid && !access_ok(VERIFY_WRITE, cid, sizeof(*cid)))
+		return -EFAULT;
+
+	if (ctx && !access_ok(VERIFY_WRITE, ctx, sizeof(*ctx)))
+		return -EFAULT;
+
+	msg = lookup_and_lock_message(svc, msgid, true);
+	if (IS_ERR(msg))
+		return PTR_ERR(msg);
+
+	if (index < 0 || index >= msg->m_fdcnt) {
+		mutex_unlock(&msg->m_mutex);
+		return -EINVAL;
+	}
+
+	/* get a reference to the file object for the fd */
+	filp = servicefs_fget(msg->m_task, msg->m_fds[index]);
+	if (!filp) {
+		mutex_unlock(&msg->m_mutex);
+		return -EBADF;
+	}
+
+	/* allow other threads the access the message now */
+	mutex_unlock(&msg->m_mutex);
+
+	/* get the channel for this file object if it's a channel */
+	c = servicefs_get_channel_from_file(filp);
+	if (!c || c->c_service != svc) {
+		fput(filp);
+		return -EOPNOTSUPP;
+	}
+
+	/* return channel id and context if requested */
+	if (cid && __put_user(c->c_id, cid)) {
+		fput(filp);
+		return -EFAULT;
+	}
+
+	if (ctx && __put_user(c->c_context, ctx)) {
+		fput(filp);
+		return -EFAULT;
+	}
+
+	fput(filp);
+	return 0;
+}
+
 int servicefs_push_channel(struct service *svc, int msgid, struct file *svc_file,
 		int flags, int __user *cid, void __user *ctx)
 {

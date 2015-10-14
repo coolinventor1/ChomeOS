@@ -91,6 +91,13 @@ struct servicefs_push_channel_struct {
 	void *        ctx;
 };
 
+struct servicefs_check_channel_struct {
+	int           msgid;
+	int           index;
+	int *         cid;
+	void *        ctx;
+};
+
 #define SERVICEFS_SET_SERVICE_CONTEXT       _IOW ('x',  0, void *)
 #define SERVICEFS_SET_CHANNEL_CONTEXT       _IOW ('x',  1, struct servicefs_set_channel_context_struct)
 #define SERVICEFS_MSG_SENDV                 _IOWR('x',  2, struct servicefs_msg_sendv_struct)
@@ -107,8 +114,9 @@ struct servicefs_push_channel_struct {
 #define SERVICEFS_MSG_GET_FD                _IOW ('x', 13, struct servicefs_msg_get_fd_struct)
 #define SERVICEFS_PUSH_CHANNEL              _IOWR('x', 14, struct servicefs_push_channel_struct)
 #define SERVICEFS_CLOSE_CHANNEL             _IOW ('x', 15, int)
+#define SERVICEFS_CHECK_CHANNEL             _IOWR('x', 16, struct servicefs_check_channel_struct)
 
-#define SERVICEFS_IOCTL_MAX_NR              (15)
+#define SERVICEFS_IOCTL_MAX_NR              (16)
 
 #define SERVICEFS_OP_UNIX_OPEN              (-1)
 #define SERVICEFS_OP_UNIX_CLOSE             (-2)

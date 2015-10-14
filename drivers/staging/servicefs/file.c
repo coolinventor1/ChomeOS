@@ -357,6 +357,19 @@ static long service_ioctl(struct file *filp, unsigned int cmd,
 			ret = servicefs_close_channel(svc, arg);
 			break;
 
+		case SERVICEFS_CHECK_CHANNEL: {
+			struct servicefs_check_channel_struct params;
+
+			if (copy_from_user(&params, ubuf, sizeof(params))) {
+				ret = -EFAULT;
+				goto error;
+			}
+
+			ret = servicefs_check_channel(svc, params.msgid, params.index,
+					params.cid, params.ctx);
+		}
+		break;
+
 		default:
 			ret = -ENOTTY;
 			break;
@@ -391,6 +404,21 @@ struct file *servicefs_create_channel(struct file *svc_file, int flags)
 	path_get(&file->f_path);
 
 	return file;
+}
+
+/**
+ * servicefs_get_channel_from_file - get the channel struct from a file
+ * @filp: pointer to the file that may or may not be a channel.
+ *
+ * Returns a pointer to the channel struct if the file represents a servicefs
+ * channel, NULL otherwise.
+ */
+struct channel *servicefs_get_channel_from_file(struct file *filp)
+{
+	if (filp->f_op != &channel_file_operations)
+		return NULL;
+	else
+		return filp->private_data;
 }
 
 /**

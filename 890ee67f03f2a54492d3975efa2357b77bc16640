@@ -165,6 +165,54 @@
       "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eab402b2_c866cf59",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-10-14T11:30:28Z",
+      "side": 1,
+      "message": "(inst-\u003ework_buf.frmbuf_width / 64) is \n#define M4U_PORT_HW_VDEC_AVC_MV_EXT 5",
+      "parentUuid": "4aca6e3a_ce9ee3d2",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aac5aa25_f739320d",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-10-14T11:30:28Z",
+      "side": 1,
+      "message": "3840 * 2160, in 2160p case",
+      "parentUuid": "2ad29ae7_d5366ecf",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

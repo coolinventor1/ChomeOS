@@ -957,6 +957,13 @@ int servicefs_msg_reply(struct service *svc, int msgid, ssize_t retcode)
 
 	pr_debug("svc=%p msgid=%d retcode=%zd\n", svc, msgid, retcode);
 
+	/*
+	 * make sure the return code is in the valid range [-MAX_ERRNO, MAX_INT].
+	 * TODO: block special return values, such as ERESTARTSYS.
+	 */
+	if (retcode < -MAX_ERRNO)
+		return -EINVAL;
+
 	mutex_lock(&svc->s_mutex);
 
 	msg = __lookup_message(svc, msgid);
@@ -1113,7 +1120,7 @@ int servicefs_msg_get_fd(struct service *svc, int msgid, unsigned int index)
 
 	filp = servicefs_fget(msg->m_task, getfd);
 	if (!filp) {
-		ret = -EINVAL;
+		ret = -EBADF;
 		goto error_msg_unlock;
 	}
 

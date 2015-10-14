@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad29ae7_55435e29",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-14T09:37:25Z",
+      "side": 1,
+      "message": "No need to set to NULL here.",
+      "range": {
+        "startLine": 105,
+        "startChar": 27,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aca6e3a_6eb00f66",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-14T09:37:25Z",
+      "side": 1,
+      "message": "Why +2 ? Are you trying to round up to 64 rows \u0026 cols?\n\nThere is a canonical way to do this in the kernel:\n (DIV_ROUND_UP(width, 64) * DIV_ROUND_UP(height, 64))\n\nOtherwise, you are over allocating if (height % 64 \u003d\u003d 0) or (width % 64 \u003d\u003d 0).",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

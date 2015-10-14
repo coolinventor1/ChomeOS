@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f4cf28a_0d17398f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-14T11:11:45Z",
+      "side": 1,
+      "message": "Why this value?\n\nWhat is the actual SPI frequency that you measure when setting spi-max-frequency \u003d \u003c12000000\u003e?\n\nPlease use an oscilloscope to verify.",
+      "range": {
+        "startLine": 791,
+        "startChar": 23,
+        "endLine": 791,
+        "endChar": 31
+      },
+      "revId": "d9eade831621a5724575f7e3281be6e672a0ee7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

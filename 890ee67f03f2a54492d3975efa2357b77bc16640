@@ -117,6 +117,30 @@
       "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa9c660_a87b537a",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-10-14T11:07:42Z",
+      "side": 1,
+      "message": "Hi,\n(inst-\u003ework_buf.frmbuf_width / 64) is horizontal SB count \n(inst-\u003ework_buf.frmbuf_height / 64) is vertical SB count \nWe need SB count+2 for HW MV prefetch\nIn error log, \"larb\u003d1 port\u003d5\" point to MV buffer\nWe could see\nIn include/dt-bindings/memory/mt8173-larb-port.h,\n#define M4U_PORT_HW_VDEC_AVC_MV_EXT 5 \nIts because HW prefetch invalid address and make M4U assertion",
+      "parentUuid": "4aca6e3a_ce9ee3d2",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

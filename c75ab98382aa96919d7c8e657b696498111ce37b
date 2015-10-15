@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99ae8a64_359c9a37",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-15T21:41:50Z",
+      "side": 1,
+      "message": "I don\u0027t remember where this came from, I don\u0027t think we need it.",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9550e3b_1dd6f3b1",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-15T21:41:50Z",
+      "side": 1,
+      "message": "I think you misread that... the old code called port_suspend() if something was plugged in (which includes both the HPRT0 and PCGCTL parts), and just did the PCGCTL manually if it wasn\u0027t.\n\n(They\u0027re actually setting HPRT0_SUSP above without checking if anything is even plugged in, which we did... I\u0027m not sure if there\u0027s anything bad that could happen from that, but it just doesn\u0027t seem to make much sense.)",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9943ea80_92402c1f",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-15T21:41:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this hurts, but we hadn\u0027t been doing this before. (I\u0027m not quite sure what the difference between hsotg-\u003ephy and hsotg-\u003euphy is anyway... just the old and new API coexisting side-by-side and parts of each of them only working for the folks who happened to have a system using that one when they contributed code? Seems like a big mess...)",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

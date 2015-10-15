@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39cafe39_2bc75977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-15T14:27:45Z",
+      "side": 1,
+      "message": "Prefix should be \"CHROMIUM: smaug: config: \"",
+      "revId": "f8f78d4662214b78d4a4c89b9fb64875a2ea1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79a9d65d_05c29266",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-15T14:27:45Z",
+      "side": 1,
+      "message": "Add some rationale why this config option is enabled.",
+      "revId": "f8f78d4662214b78d4a4c89b9fb64875a2ea1f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

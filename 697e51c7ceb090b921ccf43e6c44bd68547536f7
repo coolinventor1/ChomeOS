@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5fa8725b_449e4334",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-15T03:28:13Z",
+      "side": 1,
+      "message": "page flip without an event is illegal?",
+      "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_4976e161",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 2
@@ -13,6 +30,24 @@
       "writtenOn": "2015-09-11T02:07:32Z",
       "side": 1,
       "message": "Can we add a check here to not schedule the work when dc is on contiguous mode? Otherwise the work is scheduled 60 times per second.",
+      "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f2b7617_8a013787",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-15T03:28:13Z",
+      "side": 1,
+      "message": "Then maybe a mod_timer?",
+      "parentUuid": "e46d0e7f_4976e161",
       "revId": "697e51c7ceb090b921ccf43e6c44bd68547536f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

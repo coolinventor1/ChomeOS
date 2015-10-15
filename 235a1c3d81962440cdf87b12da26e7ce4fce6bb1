@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19845acb_82ee7ab7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-15T10:15:05Z",
+      "side": 1,
+      "message": "Hmm, I would make a helper function out of this, e.g.\n\n    static u32 *gk20a_instobj_get_cpu_ptr(struct nvkm_object *object)",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 2
+      },
+      "revId": "235a1c3d81962440cdf87b12da26e7ce4fce6bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99976a02_4102b456",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-15T10:15:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be related. If it\u0027s missing, then should be added in a separate CL.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "235a1c3d81962440cdf87b12da26e7ce4fce6bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9580244_881af77e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-15T10:15:05Z",
+      "side": 1,
+      "message": "No need to call dma_common_free_remap() here?",
+      "revId": "235a1c3d81962440cdf87b12da26e7ce4fce6bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "ead2de4557b15530ebd9e3106fc7965c106f8f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1959ba73_603f8651",
+        "filename": "drivers/gpu/host1x/channel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-15T22:17:15Z",
+      "side": 1,
+      "message": "Oh, yeah, this is such a good idea that we have to do it.  Thanks!",
+      "parentUuid": "9943ea80_725be0e0",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "ead2de4557b15530ebd9e3106fc7965c106f8f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

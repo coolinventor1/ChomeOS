@@ -235,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "35c2fa57_d418fc83",
+        "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-15T03:30:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we should be using void * like this for a struct internal to the codec driver.\n\nRather, I\u0027d like to include a \"struct mtk_vcodec mtk_vcodec\" member in the codec driver structs, and have them pass a pointer to it to the generic mtk_vcodec functions.  Similarly, the codecs should probably be registering some callbacks with the generic mtk_vcodec layer that take a \"struct mtk_vcodec *\" as the first argument.\n\nSo, I would expect to see something like this:\n\n\n** include/mtk_vcodec.h (generic mtk_vcodec layer)\n\n // generic vcodec struct (needs full definition so it can be embedded)\n struct mtk_vcodec {\n };\n\n // generic vcodec operations\n struct mtk_vcodec_ops {\n   void (*foo)(struct mtk_vcodec *);\n   ...\n };\n\n\n** mtk_dec.c (one of the specific codecs)\n\n // specific codec struct\n struct mtk_dec {\n    // embedded generic codec struct\n    struct mtk_vcodec mtk_vcodec;\n    ...\n }\n\n // Helper function to find specific vcodec from generic mtk_vcodec\n static inline struct mtk_dec *to_mtk_dec(struct mtk_vcodec *mtk_vcodec)\n {\n   return container_of(mtk_vcodec, struct mtk_dec, mtk_vcodec);\n }\n\n // A specific codec implementation of a generic mtk_vcodec callback\n void mtk_dec_foo(struct mtk_vcodec *mtk_vcodec)\n {\n   struct mtk_dec *dec \u003d to_mtk_dec(mtk_vcodec);\n   ...\n\n }\n\n // generic mtk_vcodec callbacks registered by specific codec\n static const struct mtk_vcodec_ops mtk_dec_vcodec_ops \u003d {\n    .foo \u003d mtk_dec_foo\n };\n\n\n // specific codec probe() routine allocates specific codec struct\n //  (including embedded generic vcodec), and registers the specific\n //  codecs callbacks with generic vcodec core.\n int mtk_dec_probe(struct platform_device *pdev)\n {\n   struct mtk_dec *dec;\n\n   dec \u003d devm_kzalloc(dev, sizeof(*dec), GFP_KERNEL);\n\n   // register ops for dec\u0027s generic mtk_vcodec\n   // mtk_vcodec_register could add the specific encoder and its callbacks\n   // onto global list of registered codecs.\n   mtk_vcodec_register(\u0026dec-\u003emtk_vcodec, \u0026mtk_dec_vcodec_ops);\n \n   ...\n }\n\n // specific codec rou\n void mtk_dec_alloc(struct mtk_dec *dec)\n {\n   // Calling a generic mtk_vcodec function:\n   mtk_vcodec_mem_alloc(\u0026dec-\u003emtk_vcodec, \u0026mem);   \n }",
+      "parentUuid": "f5822218_6abf5792",
+      "revId": "978bb2a2a7126e2d00944ced7e025be59cfb24f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6fade4_48240749",
         "filename": "drivers/media/platform/mediatek/mtk_vcodec_util.c",
         "patchSetId": 76

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d952c250_810aa035",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T23:31:49Z",
+      "side": 1,
+      "message": "Yeah, easy to take it out.  It\u0027s been in the code since we added it in CL:215779",
+      "parentUuid": "99ae8a64_359c9a37",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9550e3b_1dd6f3b1",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-15T21:41:50Z",
       "side": 1,
       "message": "I think you misread that... the old code called port_suspend() if something was plugged in (which includes both the HPRT0 and PCGCTL parts), and just did the PCGCTL manually if it wasn\u0027t.\n\n(They\u0027re actually setting HPRT0_SUSP above without checking if anything is even plugged in, which we did... I\u0027m not sure if there\u0027s anything bad that could happen from that, but it just doesn\u0027t seem to make much sense.)",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_81c58028",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T23:31:49Z",
+      "side": 1,
+      "message": "Ah, right.  OK",
+      "parentUuid": "b9550e3b_1dd6f3b1",
       "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "99ae8a64_a0d5a619",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2446,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T23:31:49Z",
+      "side": 1,
+      "message": "Yes, you got it.  This is effectively a no-ops for us.",
+      "parentUuid": "9943ea80_92402c1f",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d952c250_5e286521",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d952c250_41e248b5",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T23:31:49Z",
+      "side": 1,
+      "message": "Yeah, seems like it...\n\n...could be broken in some way.  I haven\u0027t tested with this change as extensively as I tested with other changes.\n\nProbably belongs above in an \"else\" (AKA: only if !hibernation).",
+      "parentUuid": "d952c250_5e286521",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d952c250_fe36997f",
         "filename": "drivers/usb/dwc2/hcd.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2015-10-15T21:51:37Z",
       "side": 1,
       "message": "(... and while we\u0027re at it, what\u0027s with all these weird delays? Why do we have to wait synchronously for a port connect here if nothing had been plugged in beforehand anyway? And if the weird 3-5ms above is only necessary for hibernation, why didn\u0027t he put it in dwc2_exit_hibernation()? We should probably at least gate it with a \u0027if (hsotg-\u003ecore_params-\u003ehibernation)\u0027...)",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1959ba73_e089d666",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-15T23:31:49Z",
+      "side": 1,
+      "message": "Sure",
+      "parentUuid": "d952c250_fe36997f",
       "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

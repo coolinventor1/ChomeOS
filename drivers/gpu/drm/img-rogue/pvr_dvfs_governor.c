@@ -401,7 +401,9 @@ PVRSRV_ERROR DeinitPowerActor(void)
 static IMG_INT32 GetTargetFreq(struct devfreq *df, unsigned long *freq)
 {
 	IMG_DVFS_GOVERNOR_CFG		*psDVFSGovernorCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSGovernorCfg;
+#if !((LINUX_VERSION_CODE >= KERNEL_VERSION(4,3,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL318))	
 	IMG_DVFS_DEVICE			*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+#endif
 	IMG_INT32			err;
 	IMG_UINT64			ui64a, ui64b, ui64max = df->max_freq;
 	IMG_UINT32			ui32Remainder, dfso_upthreshold = psDVFSGovernorCfg->ui32UpThreshold;
@@ -414,11 +416,21 @@ static IMG_INT32 GetTargetFreq(struct devfreq *df, unsigned long *freq)
 	stat.private_data = &ui32Energy;
 #endif
 
+#if ((LINUX_VERSION_CODE >= KERNEL_VERSION(4,3,0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL318))
+	err = devfreq_update_stats(df);
+	if (err)
+	{
+		return 0;
+	}
+
+	stat = df->last_status;
+#else
 	err = psDVFSDevice->psDevFreq->profile->get_dev_status(psDVFSDevice->psDevFreq->dev.parent, &stat);
 	if (err)
 	{
 		return 0;
 	}
+#endif
 
 	/* Assume MAX if it is going to be divided by zero */
 	if (stat.total_time == 0) {
@@ -519,7 +531,11 @@ static IMG_INT32 EventHandler(struct devfreq *devfreq, unsigned int event, void 
 #endif
 
 struct devfreq_governor devfreq_img_governor = {
+	#if defined(CONFIG_DEVFREQ_THERMAL)
+	.name = "simple_ondemand",
+	#else
 	.name = "img_governor",
+	#endif
 	.get_target_freq = GetTargetFreq,
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,8,0))
 	.event_handler = EventHandler,

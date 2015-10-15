@@ -42,6 +42,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
 #include <linux/devfreq.h>
+#if defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/devfreq_cooling.h>
+#endif
 #include <linux/version.h>
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,13,0))
@@ -61,7 +64,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #endif
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,8,0))
-#define DEVFREQ_GOVERNOR "img_governor"
+	#if defined(CONFIG_DEVFREQ_THERMAL)
+	#define DEVFREQ_GOVERNOR "simple_ondemand"
+	#else
+	#define DEVFREQ_GOVERNOR "img_governor"
+	#endif
 #else
 #define DEVFREQ_GOVERNOR &devfreq_img_governor
 #endif
@@ -83,9 +90,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define DEVICE_STRUCT pci_dev
 #include <linux/pci.h>
 #endif
-
-#define DVFS_KHZ_TO_HZ(FREQ) ((FREQ) * (1000))
-#define DVFS_HZ_TO_KHZ(FREQ) ((FREQ) / (1000))
 
 static PVRSRV_DEVICE_NODE* gpsDeviceNode = NULL;
 
@@ -113,7 +117,7 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 	ui32Volt = OPP_GET_VOLTAGE(opp);
 	rcu_read_unlock();
 
-	ui32CurFreq = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	ui32CurFreq = psRGXTimingInfo->ui32CoreClockSpeed;
 
 	if (ui32CurFreq == ui32Freq)
 	{
@@ -141,7 +145,7 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 		psDVFSDeviceCfg->pfnSetVoltage(ui32Volt);
 	}
 
-	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_KHZ_TO_HZ(ui32Freq);
+	psRGXTimingInfo->ui32CoreClockSpeed = ui32Freq;
 
 	PVRSRVDevicePostClockSpeedChange(0, psDVFSDeviceCfg->bIdleReq, NULL);
 
@@ -150,14 +154,14 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 
 static IMG_INT32 devfreq_get_dev_status(struct device *dev, struct devfreq_dev_status *stat)
 {
-	PVRSRV_RGXDEV_INFO*	psDevInfo = gpsDeviceNode->pvDevice;
-	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-	RGX_DATA		*psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
-	RGX_TIMING_INFORMATION	*psRGXTimingInfo = psRGXData->psRGXTimingInfo;
-	RGXFWIF_GPU_UTIL_STATS	sGpuUtilStats;
-	PVRSRV_ERROR eError = PVRSRV_OK;
+	PVRSRV_RGXDEV_INFO      *psDevInfo = gpsDeviceNode->pvDevice;
+	IMG_DVFS_DEVICE         *psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	RGX_DATA                *psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
+	RGX_TIMING_INFORMATION  *psRGXTimingInfo = psRGXData->psRGXTimingInfo;
+	RGXFWIF_GPU_UTIL_STATS   sGpuUtilStats;
+	PVRSRV_ERROR             eError = PVRSRV_OK;
 
-	stat->current_frequency = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	stat->current_frequency = psRGXTimingInfo->ui32CoreClockSpeed;
 
 	if (psDevInfo->pfnGetGpuUtilStats == NULL)
 	{
@@ -185,27 +189,26 @@ static IMG_INT32 devfreq_get_dev_status(struct device *dev, struct devfreq_dev_s
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 static IMG_INT32 devfreq_cur_freq(struct device *dev, unsigned long *freq)
 {
-	RGX_DATA		*psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
-	RGX_TIMING_INFORMATION	*psRGXTimingInfo = psRGXData->psRGXTimingInfo;
+	RGX_DATA *psRGXData = (RGX_DATA *)gpsDeviceNode->psDevConfig->hDevData;
 
-	*freq = DVFS_HZ_TO_KHZ(psRGXTimingInfo->ui32CoreClockSpeed);
+	*freq = psRGXData->psRGXTimingInfo->ui32CoreClockSpeed;
 
 	return 0;
 }
 #endif
 
 static struct devfreq_dev_profile img_devfreq_dev_profile = {
-	.target			= devfreq_target,
-	.get_dev_status		= devfreq_get_dev_status,
+	.target             = devfreq_target,
+	.get_dev_status     = devfreq_get_dev_status,
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-	.get_cur_freq		= devfreq_cur_freq,
+	.get_cur_freq       = devfreq_cur_freq,
 #endif
 };
 
 static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 {
-	IMG_DVFS_DEVICE_CFG	*psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
-	IMG_UINT32		i;
+	IMG_DVFS_DEVICE_CFG *psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+	IMG_UINT32           i;
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 	img_devfreq_dev_profile.freq_table = OSAllocMem(psDVFSDeviceCfg->ui32OPPTableSize * sizeof(img_devfreq_dev_profile.freq_table[0]));
@@ -233,23 +236,82 @@ static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 	return PVRSRV_OK;
 }
 
+#if defined(CONFIG_DEVFREQ_THERMAL)
+/**************************************************************************//**
+ * Callback function registered with devfreq cooling device for calculating
+ * static power
+ *
+ * @param       voltage     voltage in mV
+ * @return      Static power in mW
+ *****************************************************************************/
+static unsigned long GetStaticPower(unsigned long voltage)
+{
+	IMG_DVFS_DEVICE_CFG *psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+	IMG_INT32 i32Temp;
+	IMG_UINT32 ui32Power;
+
+	/*
+	 * Device cooling interface does not provide interface to thermal zone to
+	 * retrieve the temperature.
+	 * Set to INT_MAX indicating system (platform) layer should retrieve
+	 * the temperature from the closest sensor to the device.
+	 */
+	i32Temp = INT_MAX;
+
+	/*
+	 * Pointer is already validated on DVFS initialization.
+	 */
+	ui32Power = psDVFSDeviceCfg->pfnGetStaticPower((IMG_UINT32) voltage, i32Temp);
+	return (unsigned long)ui32Power;
+}
+
+
+/**************************************************************************//**
+ * Callback function registered with devfreq cooling device for calculating
+ * maximum dynamic power (assuming 100% utilization).
+ *
+ * @param       freq        frequency in Hz.
+ * @param       voltage     voltage in mV
+ * @return      Dynamic power in mW
+ *****************************************************************************/
+static unsigned long GetMaxDynamicPower(unsigned long freq, unsigned long voltage)
+{
+	IMG_UINT32 ui32Power;
+	IMG_DVFS_DEVICE_CFG *psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+
+	/*
+	 * Pointer is already validated on DVFS initialization.
+	 */
+	ui32Power = psDVFSDeviceCfg->pfnGetMaxDynamicPower((IMG_UINT32)freq, (IMG_UINT32) voltage);
+	return (unsigned long)ui32Power;
+}
+
+static struct devfreq_cooling_power sPowerOps =
+{
+	.get_static_power = GetStaticPower,
+	.get_dynamic_power = GetMaxDynamicPower,
+};
+#endif
+
 PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
-	RGX_TIMING_INFORMATION	*psRGXTimingInfo = NULL;
-	IMG_DVFS_DEVICE		*psDVFSDevice = NULL;
-	IMG_DVFS_DEVICE_CFG	*psDVFSDeviceCfg = NULL;
-	IMG_UINT32		ui32InitialFreq, ui32InitialVolt, ui32Error, i;
-	PVRSRV_ERROR		eError;
-	struct OPP_STRUCT	*opp;
-	struct DEVICE_STRUCT	*psLDMDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device		*psDev = &psLDMDev->dev;
-	unsigned long		freq;
+	IMG_DVFS_DEVICE        *psDVFSDevice = NULL;
+	IMG_DVFS_DEVICE_CFG    *psDVFSDeviceCfg = NULL;
+	RGX_TIMING_INFORMATION *psRGXTimingInfo = NULL;
+	struct OPP_STRUCT      *opp;
+	struct DEVICE_STRUCT   *psLDMDev = (struct DEVICE_STRUCT *) hDevice;
+	struct device          *psDev = &psLDMDev->dev;
+	IMG_UINT32              ui32InitialFreq, ui32InitialVolt, ui32Error, i;
+	unsigned long           freq;
+	PVRSRV_ERROR            eError;
 
 	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
 	{
 		PVRSRV_DEVICE_NODE* psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[i];
-		if (psDeviceNode && psDeviceNode->psDevConfig &&
-				psDeviceNode->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
+
+		if (psDeviceNode && 
+			psDeviceNode->psDevConfig &&
+			psDeviceNode->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
 		{
 			RGX_DATA *psRGXData = (RGX_DATA*) psDeviceNode->psDevConfig->hDevData;
 
@@ -299,7 +361,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	psDVFSDeviceCfg->pfnSetFrequency(ui32InitialFreq);
 
-	psRGXTimingInfo->ui32CoreClockSpeed = DVFS_KHZ_TO_HZ(ui32InitialFreq);
+	psRGXTimingInfo->ui32CoreClockSpeed = ui32InitialFreq;
 
 	psDVFSDeviceCfg->pfnSetVoltage(ui32InitialVolt);
 
@@ -332,22 +394,65 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	eError = InitPowerActor();
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR,"PVRSRVInit: Failed to init power actor"));
+		PVR_DPF((PVR_DBG_ERROR,"Failed to init power actor"));
 		return eError;
 	}
 #endif
-	PVR_TRACE(("PVR DVFS activated: %u-%uMhz, Period: %ums", psDVFSDeviceCfg->ui32FreqMin, \
+
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!psDVFSDeviceCfg->pfnGetStaticPower || !psDVFSDeviceCfg->pfnGetMaxDynamicPower)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"power ops not registered"));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
+	/*
+	 * Retrieve the device tree node from struct device.
+	 * If device tree is not supported, returned value will be NULL.
+	 * It is valid to pass NULL value on registering devfreq cooling device hence
+	 * no need to check for error.
+	 */
+	psDVFSDevice->psDeviceNode = of_node_get(psDev->of_node);
+
+	psDVFSDevice->psDevfreqCoolingDevice = of_devfreq_cooling_register_power(
+							psDVFSDevice->psDeviceNode,
+							psDVFSDevice->psDevFreq,
+							&sPowerOps);
+	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", \
+				psDVFSDevice->psDevfreqCoolingDevice));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+#endif
+
+	PVR_TRACE(("PVR DVFS activated: %u-%u Hz, Period: %ums", psDVFSDeviceCfg->ui32FreqMin, \
 			psDVFSDeviceCfg->ui32FreqMax, psDVFSDeviceCfg->ui32PollMs));
 
 	return PVRSRV_OK;
 }
 
-PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
+void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
-	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-	struct DEVICE_STRUCT	*psPlatDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device		*psDev = &psPlatDev->dev;
-	IMG_INT32		i32Error;
+	IMG_DVFS_DEVICE      *psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	struct DEVICE_STRUCT *psPlatDev = (struct DEVICE_STRUCT *) hDevice;
+	struct device        *psDev = &psPlatDev->dev;
+	IMG_INT32            i32Error;
+
+	if (!psDVFSDevice)
+		return;
+
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!IS_ERR_OR_NULL(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		devfreq_cooling_unregister(psDVFSDevice->psDevfreqCoolingDevice);
+	}
+
+	if (psDVFSDevice->psDeviceNode)
+	{
+		of_node_put(psDVFSDevice->psDeviceNode);
+	}
+#endif
 
 #if defined(PVR_POWER_ACTOR)
 	PVRSRV_ERROR		eError = DeinitPowerActor();
@@ -364,7 +469,6 @@ PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		if (i32Error < 0)
 		{
 			PVR_DPF((PVR_DBG_ERROR, "Failed to unregister OPP notifier"));
-			return PVRSRV_ERROR_INVALID_PARAMS;
 		}
 
 		devfreq_remove_device(psDVFSDevice->psDevFreq);
@@ -385,7 +489,7 @@ PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	DeinitGovernor();
 
-	return PVRSRV_OK;
+	return;
 }
 
 PVRSRV_ERROR SuspendDVFS(void)

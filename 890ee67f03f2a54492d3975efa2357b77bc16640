@@ -261,6 +261,30 @@
       "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9580244_88bb17f8",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-10-15T02:16:59Z",
+      "side": 1,
+      "message": "Hi Daniel,\nAfter double check,\nFrame buffer width/height already align to 64 in VPU.\n\tdrv-\u003ebuf_w \u003d ((drv-\u003epic_w + 63) / 64) * 64;\n\tdrv-\u003ebuf_h \u003d ((drv-\u003epic_h + 63) / 64) * 64;\nAdd log to confirm:\n[  178.456729] inst-\u003ework_buf.frmbuf_width\u003d3840, inst-\u003ework_buf.frmbuf_height\u003d2176\n\n+2 is requested for our HW.\nThis is right solution to the issue",
+      "parentUuid": "5f4cf28a_4d4c11b2",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

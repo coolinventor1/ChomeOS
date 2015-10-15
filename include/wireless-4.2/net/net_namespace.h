@@ -8,6 +8,7 @@
 #include <linux/workqueue.h>
 #include <linux/list.h>
 #include <linux/sysctl.h>
+#include <linux/version.h>
 
 #include <net/flow.h>
 #include <net/netns/core.h>
@@ -234,23 +235,30 @@ int net_eq(const struct net *net1, const struct net *net2)
 #endif
 
 
-typedef struct {
-#ifdef CONFIG_NET_NS
-	struct net *net;
-#endif
-} possible_net_t;
+/* NETNS_REFCNT_DEBUG support dropped in efd7ef1c1929d7 (4.0-rc4) */
+static inline struct net *hold_net(struct net *net)
+{
+	return net;
+}
+
+static inline void release_net(struct net *net)
+{
+}
+
+/* possible_net_t introduced in 0c5c9fb55106 (4.0-rc4) */
+typedef struct net *possible_net_t;
 
 static inline void write_pnet(possible_net_t *pnet, struct net *net)
 {
 #ifdef CONFIG_NET_NS
-	pnet->net = net;
+	*pnet = net;
 #endif
 }
 
 static inline struct net *read_pnet(const possible_net_t *pnet)
 {
 #ifdef CONFIG_NET_NS
-	return pnet->net;
+	return *pnet;
 #else
 	return &init_net;
 #endif

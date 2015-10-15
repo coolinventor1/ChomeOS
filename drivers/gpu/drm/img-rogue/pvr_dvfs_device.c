@@ -143,12 +143,12 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 
 static int devfreq_get_dev_status(struct device *dev, struct devfreq_dev_status *stat)
 {
-	PVRSRV_RGXDEV_INFO*	psDevInfo = gpsDeviceNode->pvDevice;
-	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-	RGX_DATA		*psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
-	RGX_TIMING_INFORMATION	*psRGXTimingInfo = psRGXData->psRGXTimingInfo;
-	RGXFWIF_GPU_UTIL_STATS	sGpuUtilStats;
-	PVRSRV_ERROR eError = PVRSRV_OK;
+	PVRSRV_RGXDEV_INFO      *psDevInfo = gpsDeviceNode->pvDevice;
+	IMG_DVFS_DEVICE         *psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	RGX_DATA                *psRGXData = (RGX_DATA*) gpsDeviceNode->psDevConfig->hDevData;
+	RGX_TIMING_INFORMATION  *psRGXTimingInfo = psRGXData->psRGXTimingInfo;
+	RGXFWIF_GPU_UTIL_STATS   sGpuUtilStats;
+	PVRSRV_ERROR             eError = PVRSRV_OK;
 
 	stat->current_frequency = psRGXTimingInfo->ui32CoreClockSpeed;
 
@@ -187,10 +187,10 @@ static IMG_INT32 devfreq_cur_freq(struct device *dev, unsigned long *freq)
 #endif
 
 static struct devfreq_dev_profile img_devfreq_dev_profile = {
-	.target			= devfreq_target,
-	.get_dev_status		= devfreq_get_dev_status,
+	.target             = devfreq_target,
+	.get_dev_status     = devfreq_get_dev_status,
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
-	.get_cur_freq		= devfreq_cur_freq,
+	.get_cur_freq       = devfreq_cur_freq,
 #endif
 };
 
@@ -282,23 +282,25 @@ static int InitializeOPPTable(struct device *dev)
 
 PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
-	RGX_TIMING_INFORMATION	*psRGXTimingInfo = NULL;
-	IMG_DVFS_DEVICE		*psDVFSDevice = NULL;
-	IMG_DVFS_DEVICE_CFG	*psDVFSDeviceCfg = NULL;
-	IMG_DVFS_GOVERNOR_CFG	*psDVFSGovernorCfg = NULL;
-	IMG_UINT32		ui32Error, i;
-	PVRSRV_ERROR		eError;
-	struct OPP_STRUCT	*opp;
-	struct DEVICE_STRUCT	*psLDMDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device		*psDev = &psLDMDev->dev;
-	unsigned long		min_freq, max_freq, min_volt;
-	int			ret;
+	IMG_DVFS_DEVICE        *psDVFSDevice = NULL;
+	IMG_DVFS_DEVICE_CFG    *psDVFSDeviceCfg = NULL;
+	IMG_DVFS_GOVERNOR_CFG  *psDVFSGovernorCfg = NULL;
+	RGX_TIMING_INFORMATION *psRGXTimingInfo = NULL;
+	struct OPP_STRUCT      *opp;
+	struct DEVICE_STRUCT   *psLDMDev = (struct DEVICE_STRUCT *) hDevice;
+	struct device          *psDev = &psLDMDev->dev;
+	IMG_UINT32              ui32Error, i;
+	unsigned long           min_freq, max_freq, min_volt;
+	PVRSRV_ERROR            eError;
+	int                     ret;
 
 	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
 	{
 		PVRSRV_DEVICE_NODE* psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[i];
-		if (psDeviceNode && psDeviceNode->psDevConfig &&
-				psDeviceNode->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
+
+		if (psDeviceNode && 
+			psDeviceNode->psDevConfig &&
+			psDeviceNode->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
 		{
 			RGX_DATA *psRGXData = (RGX_DATA*) psDeviceNode->psDevConfig->hDevData;
 
@@ -419,7 +421,8 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 							psDVFSDeviceCfg->psPowerOps);
 	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
 	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", psDVFSDevice->psDevfreqCoolingDevice));
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", \
+				psDVFSDevice->psDevfreqCoolingDevice));
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
 #endif
@@ -432,10 +435,10 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
-	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-	struct DEVICE_STRUCT	*psPlatDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device		*psDev = &psPlatDev->dev;
-	IMG_INT32		i32Error;
+	IMG_DVFS_DEVICE      *psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	struct DEVICE_STRUCT *psPlatDev = (struct DEVICE_STRUCT *) hDevice;
+	struct device        *psDev = &psPlatDev->dev;
+	IMG_INT32            i32Error;
 
 	if (!psDVFSDevice)
 		return;

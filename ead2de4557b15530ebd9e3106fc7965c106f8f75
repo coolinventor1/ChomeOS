@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9943ea80_725be0e0",
+        "filename": "drivers/gpu/host1x/channel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-15T21:59:05Z",
+      "side": 1,
+      "message": "optional nit:  Maybe make this host1x_channel_request(struct host1x_client *client) and just get the struct dev * from client.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "ead2de4557b15530ebd9e3106fc7965c106f8f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb7aeb4_95177f5f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-15T02:12:47Z",
+      "side": 1,
+      "message": "can\u0027t we reuse the vma-\u003emapped here? It would skip work for unmapped buffers.",
+      "revId": "a61bcc61a804b8b5e6d8eb940191e5262bdf4537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

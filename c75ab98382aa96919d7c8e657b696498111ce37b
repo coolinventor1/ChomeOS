@@ -50,6 +50,40 @@
       "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_5e286521",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-15T21:51:37Z",
+      "side": 1,
+      "message": "This needs to clear PCGCTL again too, then, right (or am I missing that somewhere)? I\u0027m surprised this doesn\u0027t notably break...",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_fe36997f",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2522,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-15T21:51:37Z",
+      "side": 1,
+      "message": "(... and while we\u0027re at it, what\u0027s with all these weird delays? Why do we have to wait synchronously for a port connect here if nothing had been plugged in beforehand anyway? And if the weird 3-5ms above is only necessary for hibernation, why didn\u0027t he put it in dwc2_exit_hibernation()? We should probably at least gate it with a \u0027if (hsotg-\u003ecore_params-\u003ehibernation)\u0027...)",
+      "revId": "c75ab98382aa96919d7c8e657b696498111ce37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -285,6 +285,76 @@
       "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "794d5685_65100666",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-15T03:02:58Z",
+      "side": 1,
+      "message": "ok; I see that vp9_realloc_work_buf() is now consistent with vp9_alloc_work_buf() at least.\n\nIt is still mysterious but should be ok.",
+      "parentUuid": "d9580244_88bb17f8",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 45
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "594c128b_84d2e62d",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-15T03:02:58Z",
+      "side": 1,
+      "message": "Please remove these macros.\n\nI recommend adding a debugfs interface for doing compliance testing, so that you can actually compliance test with the exact same driver that you are using in production.",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 24
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95b4e3e_27c21a67",
+        "filename": "drivers/media/platform/mediatek/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-15T03:02:58Z",
+      "side": 1,
+      "message": "No need to set to NULL here, or in vp9_free_work_buf",
+      "range": {
+        "startLine": 255,
+        "startChar": 27,
+        "endLine": 255,
+        "endChar": 34
+      },
+      "revId": "890ee67f03f2a54492d3975efa2357b77bc16640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

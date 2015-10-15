@@ -143,6 +143,8 @@ static IMG_BOOL bDriverIsShutdown;
 LDM_DEV *gpsPVRLDMDev;
 #endif
 
+DEFINE_MUTEX(gGlobalLookupPMRLock);
+
 /*!
 ******************************************************************************
 
@@ -211,14 +213,14 @@ int PVRSRVDriverSuspend(struct device *pDevice)
 
 		if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_OFF, IMG_TRUE) == PVRSRV_OK)
 		{
-			/* The bridge mutex will be held until we resume */
 			bDriverIsSuspended = IMG_TRUE;
+			OSSetDriverSuspended();
 		}
 		else
 		{
-			OSReleaseBridgeLock();
 			res = -EINVAL;
 		}
+		OSReleaseBridgeLock();
 	}
 
 	mutex_unlock(&gsPMMutex);
@@ -250,16 +252,18 @@ int PVRSRVDriverResume(struct device *pDevice)
 
 	if (bDriverIsSuspended && !bDriverIsShutdown)
 	{
+		OSAcquireBridgeLock();
+
 		if (PVRSRVSetPowerStateKM(PVRSRV_SYS_POWER_STATE_ON, IMG_TRUE) == PVRSRV_OK)
 		{
 			bDriverIsSuspended = IMG_FALSE;
-			OSReleaseBridgeLock();
+			OSClearDriverSuspended();
 		}
 		else
 		{
-			/* The bridge mutex is not released on failure */
 			res = -EINVAL;
 		}
+		OSReleaseBridgeLock();
 	}
 
 	mutex_unlock(&gsPMMutex);
@@ -314,6 +318,16 @@ int PVRSRVCommonOpen(struct file *pFile)
 		iErr = -ENODEV;
 		goto ErrorUnlock;
 	}
+
+#if defined(SUPPORT_KERNEL_SRVINIT)
+	eError = SrvInit();
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: SrvInit failed (%d)", __func__, eError));
+		iErr = -ENODEV;
+		goto ErrorUnlock;
+	}
+#endif
 
 	sPrivData.psDevNode = List_PVRSRV_DEVICE_NODE_Any(psPVRSRVData->psDeviceNodeList,
 							  PVRSRVFindRGXDevNode);
@@ -499,16 +513,6 @@ int PVRSRVDeviceInit(void)
 	}
 #endif
 
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	{
-		PVRSRV_ERROR eError = SrvInit();
-		if (eError != PVRSRV_OK)
-		{
-			PVR_DPF((PVR_DBG_ERROR, "PVRCore_Init: SrvInit failed (%d)", eError));
-			return -ENODEV;
-		}
-	}
-#endif
 	return 0;
 }
 

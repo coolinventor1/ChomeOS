@@ -13,5 +13,19 @@ ccflags-y += \
 
 ccflags-y += -I$(img_basedir)/mt8173
 
+pvrsrvkm-y += \
+ mtk_module.o \
+ mt8173/mt8173_mfgdvfs.o \
+ mt8173/mt8173_mfgsys.o \
+ mt8173/mt8173_sysconfig.o
+
 include $(img_basedir)/pvrsrvkm.mk
 
+obj-$(CONFIG_DRM_POWERVR_ROGUE_PDUMP) += dbgdrv.o
+
+dbgdrv-y += \
+ dbgdriv.o \
+ dbgdriv_handle.o \
+ ioctl.o \
+ hostfunc.o \
+ main.o

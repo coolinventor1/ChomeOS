@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9580244_e8e6130c",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 86
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-15T03:30:31Z",
+      "side": 1,
+      "message": "if (id \u003c IPI_MAX \u0026\u0026 ...\n\n See crosbug.com/p/46516 and CL:305910.",
+      "range": {
+        "startLine": 632,
+        "startChar": 1,
+        "endLine": 632,
+        "endChar": 37
+      },
+      "revId": "188f1a1af3cf0809588126bbed99a0262f6069d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9f26ee4_cfef5d23",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-16T18:32:00Z",
+      "side": 1,
+      "message": "This is the one that\u0027s really related to hibernation, I think (from reading the commit messages)",
+      "revId": "5ec051c71b09152147dfa01358bcd89e6a4b8cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_4fdc8d7d",
+        "filename": "drivers/usb/dwc2/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2507,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-10-16T18:32:00Z",
+      "side": 1,
+      "message": "This one seems to have been here forever (just recently changed away from msleep(5)). I still don\u0027t think we need it at all but I have no idea what the original point was.",
+      "revId": "5ec051c71b09152147dfa01358bcd89e6a4b8cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

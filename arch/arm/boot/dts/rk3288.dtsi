@@ -437,6 +437,8 @@
 		dr_mode = "host";
 		phys = <&usbphy2>;
 		phy-names = "usb2-phy";
+		resets = <&cru SRST_USBHOST1_PHY>;
+		reset-names = "usbphy";
 		status = "disabled";
 	};
 

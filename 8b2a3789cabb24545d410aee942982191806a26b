@@ -52,6 +52,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b4ea8_8772669e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-16T17:31:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand how force it to NVIF_NOTIFY_KEEP can work or a good idea.  If we are done signalling all fences, it should be set to NVIF_NOTIFY_DROP.  Also note that this does not just  change nvif but also nvkm where NVKM_NOTIFY_DROP is used to check against nvkm_notify\u0027s (note that this is a different structure than nvif_notify) values.\nSetting it to NVIF_NOTIFY_DROP when all fences are done ensure all the layers are handled correctly.",
+      "parentUuid": "d952c250_67b03c17",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

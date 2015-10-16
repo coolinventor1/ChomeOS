@@ -295,6 +295,8 @@ void dwc2_hcd_disconnect(struct dwc2_hsotg *hsotg)
 	u32 intr;
 	u32 hprt0;
 
+	dev_info(hsotg->dev, "dwc2_hcd_disconnect\n");
+
 	/* Set status flags for the hub driver */
 	hsotg->flags.b.port_connect_status_change = 1;
 	hsotg->flags.b.port_connect_status = 0;
@@ -346,8 +348,10 @@ void dwc2_hcd_disconnect(struct dwc2_hsotg *hsotg)
 	 * and won't get any future interrupts to handle the connect.
 	 */
 	hprt0 = dwc2_readl(hsotg->regs + HPRT0);
-	if (!(hprt0 & HPRT0_CONNDET) && (hprt0 & HPRT0_CONNSTS))
+	if (!(hprt0 & HPRT0_CONNDET) && (hprt0 & HPRT0_CONNSTS)) {
+		dev_info(hsotg->dev, "...and connect back again!\n");
 		dwc2_hcd_connect(hsotg);
+	}
 }
 
 /**
@@ -1632,7 +1636,7 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
 			/*
 			 * Clears driver's internal Connect Status Change flag
 			 */
-			dev_dbg(hsotg->dev,
+			dev_info(hsotg->dev,
 				"ClearPortFeature USB_PORT_FEAT_C_CONNECTION\n");
 			hsotg->flags.b.port_connect_status_change = 0;
 			break;
@@ -1713,8 +1717,10 @@ static int dwc2_hcd_hub_control(struct dwc2_hsotg *hsotg, u16 typereq,
 			goto error;
 
 		port_status = 0;
-		if (hsotg->flags.b.port_connect_status_change)
+		if (hsotg->flags.b.port_connect_status_change) {
+			dev_info(hsotg->dev, "GetPortStatus: change\n");
 			port_status |= USB_PORT_STAT_C_CONNECTION << 16;
+		}
 		if (hsotg->flags.b.port_enable_change)
 			port_status |= USB_PORT_STAT_C_ENABLE << 16;
 		if (hsotg->flags.b.port_suspend_change)
@@ -1891,17 +1897,17 @@ static int dwc2_hcd_is_status_changed(struct dwc2_hsotg *hsotg, int port)
 		  hsotg->flags.b.port_over_current_change);
 
 	if (retval) {
-		dev_dbg(hsotg->dev,
+		dev_info(hsotg->dev,
 			"DWC OTG HCD HUB STATUS DATA: Root port status changed\n");
-		dev_dbg(hsotg->dev, "  port_connect_status_change: %d\n",
+		dev_info(hsotg->dev, "  port_connect_status_change: %d\n",
 			hsotg->flags.b.port_connect_status_change);
-		dev_dbg(hsotg->dev, "  port_reset_change: %d\n",
+		dev_info(hsotg->dev, "  port_reset_change: %d\n",
 			hsotg->flags.b.port_reset_change);
-		dev_dbg(hsotg->dev, "  port_enable_change: %d\n",
+		dev_info(hsotg->dev, "  port_enable_change: %d\n",
 			hsotg->flags.b.port_enable_change);
-		dev_dbg(hsotg->dev, "  port_suspend_change: %d\n",
+		dev_info(hsotg->dev, "  port_suspend_change: %d\n",
 			hsotg->flags.b.port_suspend_change);
-		dev_dbg(hsotg->dev, "  port_over_current_change: %d\n",
+		dev_info(hsotg->dev, "  port_over_current_change: %d\n",
 			hsotg->flags.b.port_over_current_change);
 	}
 

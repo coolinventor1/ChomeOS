@@ -330,7 +330,7 @@ static void dwc2_port_intr(struct dwc2_hsotg *hsotg)
 	u32 hprt0;
 	u32 hprt0_modify;
 
-	dev_vdbg(hsotg->dev, "--Port Interrupt--\n");
+	dev_info(hsotg->dev, "--Port Interrupt--\n");
 
 	hprt0 = dwc2_readl(hsotg->regs + HPRT0);
 	hprt0_modify = hprt0;
@@ -349,7 +349,7 @@ static void dwc2_port_intr(struct dwc2_hsotg *hsotg)
 	if (hprt0 & HPRT0_CONNDET) {
 		writel(hprt0_modify | HPRT0_CONNDET, hsotg->regs + HPRT0);
 
-		dev_vdbg(hsotg->dev,
+		dev_info(hsotg->dev,
 			 "--Port Interrupt HPRT0=0x%08x Port Connect Detected--\n",
 			 hprt0);
 		dwc2_hcd_connect(hsotg);
@@ -366,7 +366,7 @@ static void dwc2_port_intr(struct dwc2_hsotg *hsotg)
 	 */
 	if (hprt0 & HPRT0_ENACHG) {
 		writel(hprt0_modify | HPRT0_ENACHG, hsotg->regs + HPRT0);
-		dev_vdbg(hsotg->dev,
+		dev_info(hsotg->dev,
 			 "  --Port Interrupt HPRT0=0x%08x Port Enable Changed (now %d)--\n",
 			 hprt0, !!(hprt0 & HPRT0_ENA));
 		if (hprt0 & HPRT0_ENA)
@@ -378,11 +378,21 @@ static void dwc2_port_intr(struct dwc2_hsotg *hsotg)
 	/* Overcurrent Change Interrupt */
 	if (hprt0 & HPRT0_OVRCURRCHG) {
 		writel(hprt0_modify | HPRT0_OVRCURRCHG, hsotg->regs + HPRT0);
-		dev_vdbg(hsotg->dev,
+		dev_info(hsotg->dev,
 			 "  --Port Interrupt HPRT0=0x%08x Port Overcurrent Changed--\n",
 			 hprt0);
 		hsotg->flags.b.port_over_current_change = 1;
 	}
+
+	hprt0 = dwc2_readl(hsotg->regs + HPRT0);
+	if (hprt0 & HPRT0_CONNDET)
+		dev_info(hsotg->dev,"DOUG: would have cleared HPRT0_CONNDET\n");
+	if (hprt0 & HPRT0_ENACHG)
+		dev_info(hsotg->dev,"DOUG: would have cleared HPRT0_ENACHG\n");
+	if (hprt0 & HPRT0_OVRCURRCHG)
+		dev_info(hsotg->dev,"DOUG: would have cleared HPRT0_OVRCURRCHG\n");
+
+	dev_info(hsotg->dev, "--Port Interrupt done--\n");
 }
 
 /*

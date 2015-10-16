@@ -87,6 +87,7 @@ static void dwc2_handle_usb_port_intr(struct dwc2_hsotg *hsotg)
 
 	hprt0 = dwc2_readl(hsotg->regs + HPRT0);
 	if (hprt0 & HPRT0_ENACHG) {
+		dev_info(hsotg->dev, "DOUG: dwc2_handle_usb_port_intr clearing enable\n");
 		hprt0 &= ~HPRT0_ENA;
 		dwc2_writel(hprt0, hsotg->regs + HPRT0);
 	}
@@ -237,7 +238,7 @@ static void dwc2_handle_otg_intr(struct dwc2_hsotg *hsotg)
 			" ++OTG Interrupt: Host Negotiation Detected++ (%s)\n",
 			(dwc2_is_host_mode(hsotg) ? "Host" : "Device"));
 		if (dwc2_is_device_mode(hsotg)) {
-			dev_dbg(hsotg->dev, "a_suspend->a_peripheral (%d)\n",
+			dev_info(hsotg->dev, "a_suspend->a_peripheral (%d)\n",
 				hsotg->op_state);
 			spin_unlock(&hsotg->lock);
 			dwc2_hcd_disconnect(hsotg);
@@ -400,7 +401,7 @@ static void dwc2_handle_disconnect_intr(struct dwc2_hsotg *hsotg)
 {
 	dwc2_writel(GINTSTS_DISCONNINT, hsotg->regs + GINTSTS);
 
-	dev_dbg(hsotg->dev, "++Disconnect Detected Interrupt++ (%s) %s\n",
+	dev_info(hsotg->dev, "++Disconnect Detected Interrupt++ (%s) %s\n",
 		dwc2_is_host_mode(hsotg) ? "Host" : "Device",
 		dwc2_op_state_str(hsotg));
 

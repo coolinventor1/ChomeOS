@@ -42,6 +42,7 @@
 #include <linux/of_device.h>
 #include <linux/mutex.h>
 #include <linux/platform_device.h>
+#include <linux/reset.h>
 #include <linux/usb.h>
 
 #include <linux/usb/hcd.h>
@@ -155,6 +156,9 @@ static const struct dwc2_core_params params_pistachio = {
 static int dwc2_driver_remove(struct platform_device *dev)
 {
 	struct dwc2_hsotg *hsotg = platform_get_drvdata(dev);
+
+	if (hsotg->phy_reset)
+		reset_control_put(hsotg->phy_reset);
 
 	dwc2_debugfs_exit(hsotg);
 	if (hsotg->hcd_enabled)
@@ -323,6 +327,8 @@ static int dwc2_driver_probe(struct platform_device *dev)
 		}
 		hsotg->hcd_enabled = 1;
 	}
+
+	hsotg->phy_reset = reset_control_get_optional(hsotg->dev, "usbphy");
 
 	platform_set_drvdata(dev, hsotg);
 

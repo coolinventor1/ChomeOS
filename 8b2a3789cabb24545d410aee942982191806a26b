@@ -34,6 +34,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d952c250_67b03c17",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-16T02:55:13Z",
+      "side": 1,
+      "message": "As workaround, I guess we can manually set the bit here with proper locking and return NVIF_NOTIFY_KEEP instead so the nvif_notify_func() does not try to set it again outside lock.",
+      "parentUuid": "dfb462b2_545d89d4",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

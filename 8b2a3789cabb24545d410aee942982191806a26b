@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "99d92a72_e2822eff",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-17T00:10:28Z",
+      "side": 1,
+      "message": "Alternative workaround is just replacing this with NVIF_NOTIFY_KEEP.  That impose a performance hit though.  I still would like to fix nvif_notify for coherent robustness but I guess we have to get in a workaround for the time being.",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa3be81_3612599f",
         "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
         "patchSetId": 1

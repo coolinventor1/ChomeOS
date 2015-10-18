@@ -836,7 +836,7 @@ out_unlock:
 }
 
 /* When set to 1, allow set/drop master ioctls as normal user */
-u32 drm_master_relax;
+bool drm_master_relax;
 
 static const struct file_operations drm_stub_fops = {
 	.owner = THIS_MODULE,

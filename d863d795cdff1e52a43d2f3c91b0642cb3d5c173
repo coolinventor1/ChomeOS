@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ef22fe_104b44f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-10-18T06:33:45Z",
+      "side": 1,
+      "message": "nit: ASoc: rt5677: ...",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19e61a29_728978b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-10-18T06:33:45Z",
+      "side": 1,
+      "message": "add TEST\u003d and signed-off stanzas",
+      "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59ced2a4_d4601c8d",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-10-18T06:33:45Z",
+      "side": 1,
+      "message": "code here \u0026 below is duplicated ... make a function instead.",
+      "range": {
+        "startLine": 4806,
+        "startChar": 0,
+        "endLine": 4811,
+        "endChar": 19
+      },
+      "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

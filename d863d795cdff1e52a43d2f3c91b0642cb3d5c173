@@ -62,6 +62,30 @@
       "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99020a8c_af43f909",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-18T07:17:00Z",
+      "side": 1,
+      "message": "There is only 2 lines of code (plus line wrapping because of dumb 80-symbols rule). Adding function for these 2 lines of code actually makes the code bigger and does not make it any more readable.",
+      "parentUuid": "59ced2a4_d4601c8d",
+      "range": {
+        "startLine": 4806,
+        "startChar": 0,
+        "endLine": 4811,
+        "endChar": 19
+      },
+      "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "a61bcc61a804b8b5e6d8eb940191e5262bdf4537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f91146d4_cb961c18",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-19T23:26:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb7aeb4_95177f5f",
+      "revId": "a61bcc61a804b8b5e6d8eb940191e5262bdf4537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

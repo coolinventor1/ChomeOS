@@ -398,6 +398,7 @@ static int mtk_iommu_init_domain_context(struct mtk_iommu_domain *dom)
 static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 {
 	struct mtk_iommu_domain *priv;
+	int ret;
 
 	if (type != IOMMU_DOMAIN_UNMANAGED && type != IOMMU_DOMAIN_DMA)
 		return NULL;
@@ -409,6 +410,12 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 	if (!priv)
 		return NULL;
 
+	if (type == IOMMU_DOMAIN_DMA) {
+		ret = iommu_get_dma_cookie(&priv->domain);
+		if (ret)
+			goto err_free_priv;
+	}
+
 	priv->domain.geometry.aperture_start = 0;
 	priv->domain.geometry.aperture_end = DMA_BIT_MASK(32);
 	priv->domain.geometry.force_aperture = true;
@@ -416,10 +423,17 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 	m4udom = priv;
 
 	return &priv->domain;
+
+err_free_priv:
+	kfree(priv);
+	return NULL;
 }
 
 static void mtk_iommu_domain_free(struct iommu_domain *domain)
 {
+	if (domain->type == IOMMU_DOMAIN_DMA)
+		iommu_put_dma_cookie(domain);
+
 	kfree(to_mtk_domain(domain));
 }
 
@@ -445,7 +459,15 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 static void mtk_iommu_detach_device(struct iommu_domain *domain,
 				    struct device *dev)
 {
-	mtk_iommu_config(to_mtk_domain(domain), dev, false);
+	struct mtk_iommu_domain *priv = to_mtk_domain(domain);
+	struct iommu_group *group;
+
+	group = iommu_group_get(dev);
+	if (!group)
+		return;
+	iommu_group_put(group);
+
+	mtk_iommu_config(priv, dev, false);
 }
 
 static int mtk_iommu_map(struct iommu_domain *domain, unsigned long iova,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b967ce9e_e744a2e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-19T10:08:44Z",
+      "side": 1,
+      "message": "Small nit: please move these 2 lines below the (cherry picked..) line, that way the first few lines match exactly upstream, and the rest is added notes for chromeos-3.18.",
+      "revId": "64a03b1f109e7e14fb562d9f898f0528401c3245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

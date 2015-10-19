@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "7942b6df_8086f8a5",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-19T10:14:02Z",
+      "side": 1,
+      "message": "Well, not necessarily duplicate code... A helper function could be provided and it would just need to be called by every handler. How many of those handlers do we have?",
+      "parentUuid": "dfb462b2_545d89d4",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "792b9617_9543a40a",
         "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
         "patchSetId": 1

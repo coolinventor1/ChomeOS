@@ -110,6 +110,30 @@
       "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_c96875ad",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4811,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-19T22:05:04Z",
+      "side": 1,
+      "message": "I\u0027ll better keep it this way.\n\nIt is not clear for me that one register change statement worth its own function.\n\nAlso I hope that the change can be reverted once NVidia provide a fix at SoC side. And I would prefer to keep change as small as possible to avoid future code conflicts.",
+      "parentUuid": "b90b4ea8_f6442e8d",
+      "range": {
+        "startLine": 4806,
+        "startChar": 0,
+        "endLine": 4811,
+        "endChar": 19
+      },
+      "revId": "d863d795cdff1e52a43d2f3c91b0642cb3d5c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

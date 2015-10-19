@@ -146,6 +146,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_de4949a5",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-19T19:00:16Z",
+      "side": 1,
+      "message": "I don\u0027t follow.  the change to nvif_notify_func is \n\nnvif_notify_func(struct nvif_notify *notify, bool keep)\n{\n\tint ret \u003d notify-\u003efunc(notify);\n\tif (ret \u003d\u003d NVIF_NOTIFY_KEEP ||\n\t    !test_and_clear_bit(NVIF_NOTIFY_USER, \u0026notify-\u003eflags)) {\n\t\tif (!keep)\n\t\t\tatomic_dec(\u0026notify-\u003eputcnt);\n\t\telse\n\t\t\tnvif_notify_get_(notify);\n\t}\n\tif (notify-\u003efunc_post)\n\t\tnotify-\u003efunc_post(notify);\n\treturn ret;\n}\n\nsame function -\u003e same thread.",
+      "parentUuid": "792b9617_9543a40a",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

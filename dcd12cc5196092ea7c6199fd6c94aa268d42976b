@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "394cbe13_5ba1c36a",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-19T05:40:03Z",
+      "side": 1,
+      "message": "Actually I\u0027m not sure to understand why this is only run if button_func is set, since this re-checks the whole jack status.",
+      "revId": "dcd12cc5196092ea7c6199fd6c94aa268d42976b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

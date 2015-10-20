@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b967ce9e_6a6dd77e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-20T04:16:50Z",
+      "side": 1,
+      "message": "The changes in this file are different than the patchwork patch (I think the base version is different).  Are we missing a patch in chromeos-3.18 or upstream?",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 29
+      },
+      "revId": "b7ce10873b4900c22b9f5ef993afbb4d74e571e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

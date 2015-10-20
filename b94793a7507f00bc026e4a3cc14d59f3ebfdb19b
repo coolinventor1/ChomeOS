@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f96dc67e_498901b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-20T04:11:23Z",
+      "side": 1,
+      "message": "This one is not yet in linus\u0027 tree, so please specify URL and branch for maintainer\u0027s git repo:\n\n(cherry picked from commit \u003csha\u003e\n \u003cgit repo URL\u003e \u003cbranch\u003e)",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 67
+      },
+      "revId": "b94793a7507f00bc026e4a3cc14d59f3ebfdb19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

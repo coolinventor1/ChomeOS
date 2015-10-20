@@ -171,6 +171,17 @@ static void generic_print_freq_stats_table(struct seq_file *m,
 {
 	struct rb_node *pos;
 	struct freq_stats *cur;
+#ifdef CONFIG_COMMON_CLK_FREQ_STATS_COMPAT
+	int count = 0;
+
+	seq_puts(m, "rate kHz\ttime\n");
+
+	for (pos = rb_first(&clk->freq_stats_table); pos; pos = rb_next(pos))
+		count++;
+
+	if (count != 0)
+		goto skip_header;
+#endif
 
 	if (indent)
 		seq_printf(m, "%*s*%s%20s", level * 3 + 1, "",
@@ -179,6 +190,10 @@ static void generic_print_freq_stats_table(struct seq_file *m,
 	else
 		seq_printf(m, "%2s%20s", !clk->current_freq_stats ? "[" : "",
 			"default_freq");
+
+#ifdef CONFIG_COMMON_CLK_FREQ_STATS_COMPAT
+skip_header:
+#endif
 
 	if (!clk->current_freq_stats && !ktime_equal(clk->start_time,
 					ktime_set(0, 0)))
@@ -194,14 +209,20 @@ static void generic_print_freq_stats_table(struct seq_file *m,
 	seq_puts(m, "\n");
 
 	for (pos = rb_first(&clk->freq_stats_table); pos; pos = rb_next(pos)) {
+#ifdef CONFIG_COMMON_CLK_FREQ_STATS_COMPAT
+		int div = 1000;
+#else
+		int div = 1;
+#endif
 		cur = rb_entry(pos, typeof(*cur), node);
 
 		if (indent)
 			seq_printf(m, "%*s*%s%20lu", level * 3 + 1, "",
-				cur->rate == clk->rate ? "[" : "", cur->rate);
+				cur->rate == clk->rate ? "" : "",
+				(cur->rate / div));
 		else
 			seq_printf(m, "%2s%20lu", cur->rate == clk->rate ?
-				"[" : "", cur->rate);
+				"" : "", (cur->rate / div));
 
 		if (cur->rate == clk->rate && !ktime_equal(clk->start_time,
 					ktime_set(0, 0)))
@@ -212,7 +233,7 @@ static void generic_print_freq_stats_table(struct seq_file *m,
 			seq_printf(m, "%40llu", ktime_to_ms(cur->time_spent));
 
 		if (cur->rate == clk->rate)
-			seq_puts(m, "]");
+			seq_puts(m, "");
 		seq_puts(m, "\n");
 	}
 }
@@ -221,7 +242,9 @@ static int clock_print_freq_stats_table(struct seq_file *m, void *unused)
 {
 	struct clk *clk = m->private;
 
+#if 0
 	if (!(clk->flags & CLK_GET_RATE_NOCACHE))
+#endif
 		generic_print_freq_stats_table(m, clk, false, 0);
 
 	return 0;
@@ -374,6 +397,42 @@ static const struct file_operations clk_dump_fops = {
 	.release	= single_release,
 };
 
+static int clk_time_on(struct seq_file *m, void *data)
+{
+	struct rb_node *pos;
+	struct freq_stats *cur;
+	struct clk *clk = m->private;
+	ktime_t total_time_on = ktime_set(0, 0);
+
+	for (pos = rb_first(&clk->freq_stats_table); pos; pos = rb_next(pos)) {
+		cur = rb_entry(pos, typeof(*cur), node);
+
+		if (cur->rate == clk->rate && !ktime_equal(clk->start_time,
+			ktime_set(0, 0)))
+			total_time_on = ktime_add(total_time_on,
+			ktime_add(cur->time_spent,
+				ktime_sub(ktime_get(), clk->start_time)));
+		else
+			total_time_on = ktime_add(total_time_on,
+						cur->time_spent);
+	}
+	seq_printf(m, "%40llu\n", ktime_to_ms(total_time_on));
+
+	return 0;
+}
+
+static int clk_time_on_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, clk_time_on, inode->i_private);
+}
+
+static const struct file_operations clk_time_on_fops = {
+	.open		= clk_time_on_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 #ifdef CONFIG_COMMON_CLK_FREQ_STATS_ACCOUNTING
 static int freq_stats_get(void *unused, u64 *val)
 {
@@ -499,9 +558,15 @@ static int clk_debug_create_one(struct clk *clk, struct dentry *pdentry)
 		goto err_out;
 
 #ifdef CONFIG_COMMON_CLK_FREQ_STATS_ACCOUNTING
+#ifdef CONFIG_COMMON_CLK_FREQ_STATS_COMPAT
+	d = debugfs_create_file("time_on", S_IRUGO, clk->dentry,
+			clk, &clk_time_on_fops);
+	if (!d)
+		goto err_out;
+#endif
+
 	d = debugfs_create_file("frequency_stats_table", S_IRUGO, clk->dentry,
 			clk, &freq_stats_table_fops);
-
 	if (!d)
 		goto err_out;
 #endif /*CONFIG_COMMON_CLK_FREQ_STATS_ACCOUNTING*/

@@ -152,6 +152,13 @@ config COMMON_CLK_BEGIN_ACCOUNTING_FROM_BOOT
 	 Enabling this option starts the frequency accounting right from
 	 the boot.
 
+config COMMON_CLK_FREQ_STATS_COMPAT
+	bool "Show in powersig compatible format"
+	depends on COMMON_CLK_FREQ_STATS_ACCOUNTING
+	---help---
+	 Enabling this option changes the output to more closely follow
+	 what powersig wants as a format.
+
 config CLK_MAX77620
 	tristate "Clock driver for Max77620 PMIC"
 	depends on MFD_MAX77620

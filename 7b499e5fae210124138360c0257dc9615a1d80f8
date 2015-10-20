@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99f3ea1a_7367e29d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T21:44:18Z",
+      "side": 1,
+      "message": "Need BUG\u003d and TEST\u003d",
+      "revId": "7b499e5fae210124138360c0257dc9615a1d80f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_a559c970",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T21:44:18Z",
+      "side": 1,
+      "message": "Need Signed-off-by",
+      "revId": "7b499e5fae210124138360c0257dc9615a1d80f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

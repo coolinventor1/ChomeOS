@@ -147,5 +147,16 @@ struct hwsim_tx_rate {
 	s8 idx;
 	u8 count;
 } __packed;
+#define alloc_netdev_mqs(sizeof_priv, name, name_assign_type, setup, txqs, rxqs) \
+        alloc_netdev_mqs(sizeof_priv, name, setup, txqs, rxqs)
+
+#undef alloc_netdev
+#define alloc_netdev(sizeof_priv, name, name_assign_type, setup) \
+        alloc_netdev_mqs(sizeof_priv, name, name_assign_type, setup, 1, 1)
+
+#undef alloc_netdev_mq
+#define alloc_netdev_mq(sizeof_priv, name, name_assign_type, setup, count) \
+        alloc_netdev_mqs(sizeof_priv, name, name_assign_type, setup, count, \
+                         count)
 
 #endif /* __MAC80211_HWSIM_H */

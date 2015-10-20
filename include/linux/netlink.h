@@ -9,6 +9,8 @@
 #include <uapi/linux/netlink.h>
 
 struct net;
+#define netlink_notify_portid(__notify) (__notify->portid)
+#define NETLINK_CB_PORTID(__skb) NETLINK_CB(__skb).portid
 
 static inline struct nlmsghdr *nlmsg_hdr(const struct sk_buff *skb)
 {

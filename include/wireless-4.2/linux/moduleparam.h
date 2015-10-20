@@ -1,0 +1,11 @@
+#include_next <linux/moduleparam.h>
+
+static inline void kernel_param_lock(struct module *mod)
+{
+	__kernel_param_lock();
+}
+static inline void kernel_param_unlock(struct module *mod)
+{
+	__kernel_param_unlock();
+}
+

@@ -7826,7 +7826,9 @@ static int nl80211_wiphy_netns(struct sk_buff *skb, struct genl_info *info)
 	} else if (info->attrs[NL80211_ATTR_NETNS_FD]) {
 		u32 fd = nla_get_u32(info->attrs[NL80211_ATTR_NETNS_FD]);
 
-		net = get_net_ns_by_fd(fd);
+		/* net = get_net_ns_by_fd(fd); */
+		net = -EINVAL; 
+
 	} else {
 		return -EINVAL;
 	}

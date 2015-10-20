@@ -278,6 +278,23 @@ struct driver_attribute {
 #define DRIVER_ATTR_WO(_name) \
 	struct driver_attribute driver_attr_##_name = __ATTR_WO(_name)
 
+#ifndef __ATTRIBUTE_GROUPS
+#define __ATTRIBUTE_GROUPS(_name)                               \
+static const struct attribute_group *_name##_groups[] = {       \
+        &_name##_group,                                         \
+	        NULL,                                                   \
+		}
+		#endif /* __ATTRIBUTE_GROUPS */
+
+		#undef ATTRIBUTE_GROUPS
+		#define ATTRIBUTE_GROUPS(_name)                                 \
+		static const struct attribute_group _name##_group = {           \
+		        .attrs = _name##_attrs,                                 \
+			};                                                              \
+			static inline void init_##_name##_attrs(void) {}                \
+			__ATTRIBUTE_GROUPS(_name)
+
+
 extern int __must_check driver_create_file(struct device_driver *driver,
 					const struct driver_attribute *attr);
 extern void driver_remove_file(struct device_driver *driver,

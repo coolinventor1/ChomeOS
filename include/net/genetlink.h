@@ -6,7 +6,7 @@
 #include <net/net_namespace.h>
 
 #define GENLMSG_DEFAULT_SIZE (NLMSG_DEFAULT_SIZE - GENL_HDRLEN)
-
+#define genl_info_snd_portid(__genl_info) (__genl_info->snd_portid)
 /**
  * struct genl_multicast_group - generic netlink multicast group
  * @name: name of the multicast group, names are per-family
@@ -393,5 +393,6 @@ static inline int genl_set_err(struct genl_family *family, struct net *net,
 	group = family->mcgrp_offset + group;
 	return netlink_set_err(net->genl_sock, portid, group, code);
 }
+#define __genl_const const
 
 #endif	/* __NET_GENERIC_NETLINK_H */

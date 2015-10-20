@@ -2908,6 +2908,7 @@ struct net_device *alloc_netdev_mqs(int sizeof_priv, const char *name,
 #define alloc_netdev_mq(sizeof_priv, name, setup, count) \
 	alloc_netdev_mqs(sizeof_priv, name, setup, count, count)
 
+
 int register_netdev(struct net_device *dev);
 void unregister_netdev(struct net_device *dev);
 
@@ -3332,5 +3333,39 @@ do {								\
  */
 #define PTYPE_HASH_SIZE	(16)
 #define PTYPE_HASH_MASK	(PTYPE_HASH_SIZE - 1)
+
+#ifndef NET_NAME_UNKNOWN
+#define NET_NAME_UNKNOWN        0
+#endif
+#ifndef NET_NAME_ENUM
+#define NET_NAME_ENUM           1
+#endif
+#ifndef NET_NAME_PREDICTABLE
+#define NET_NAME_PREDICTABLE    2
+#endif
+#ifndef NET_NAME_USER
+#define NET_NAME_USER           3
+#endif
+#ifndef NET_NAME_RENAMED
+#define NET_NAME_RENAMED        4
+#endif
+
+#define netdev_tstats(dev)      dev->tstats
+#define netdev_assign_tstats(dev, e)    dev->tstats = (e);
+#ifndef netdev_alloc_pcpu_stats
+#define netdev_alloc_pcpu_stats(type)                           \
+({                                                              \
+        typeof(type) __percpu *pcpu_stats = alloc_percpu(type); \
+        if (pcpu_stats) {                                       \
+                int i;                                          \
+                for_each_possible_cpu(i) {                      \
+                        typeof(type) *stat;                     \
+                        stat = per_cpu_ptr(pcpu_stats, i);      \
+                        u64_stats_init(&stat->syncp);           \
+                }                                               \
+        }                                                       \
+        pcpu_stats;                                             \
+})
+#endif /* netdev_alloc_pcpu_stats */
 
 #endif	/* _LINUX_NETDEVICE_H */

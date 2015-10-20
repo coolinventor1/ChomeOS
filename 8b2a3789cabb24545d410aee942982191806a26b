@@ -290,6 +290,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_65ef6170",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-20T22:16:53Z",
+      "side": 1,
+      "message": "I agree that is no other easy options then holding the lock.  In terms of the pattern lock/unlock in different functions, here is a arguably nicer way to do the exact same thing: https://chromium-review.googlesource.com/#/c/307049/",
+      "parentUuid": "394cbe13_be01d552",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

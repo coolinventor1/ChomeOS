@@ -236,6 +236,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7942b6df_63df3674",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-20T07:28:21Z",
+      "side": 1,
+      "message": "The problem is not with fctx-\u003elock, with with flags. If you disable interrupts (irqsave) in one thread and then re-enable them (irqrestore) in different thread (and not re-enable them on original thread), it\u0027s a recipe for a disaster.\n\nAlso NVIF_NOTIFY_WORK seems to be used in nouveau_connector.c, although I believe we don\u0027t use it on Tegra. So I guess this hack might luckily work in our case.\n\nAnyway, I believe I understand what the problem is now. Let me see if I can find proper solution...",
+      "parentUuid": "f984e65e_97fcec9d",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

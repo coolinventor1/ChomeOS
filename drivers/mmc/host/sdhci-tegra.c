@@ -110,6 +110,8 @@
 
 #define TEGRA_SDHCI_AUTOSUSPEND_DELAY	1500
 
+#define SDMMC_EMC_MAX_FREQ		150000000
+
 struct sdhci_tegra_soc_data {
 	const struct sdhci_pltfm_data *pdata;
 	u32 nvquirks;
@@ -125,6 +127,7 @@ struct sdhci_tegra {
 	bool use_bdsdmem_pads;
 	u32 trim_delay;
 	u32 tap_delay;
+	struct clk *emc_clk;
 };
 
 static u16 sdhci_tegra_readw(struct sdhci_host *host, int reg)
@@ -225,9 +228,12 @@ static void sdhci_tegra_set_trim_sel_vreg(struct sdhci_host *host, bool enable)
 static int sdhci_tegra_clk_enable(struct sdhci_host *host)
 {
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
 	u32 val;
 	int ret;
 
+	if (tegra_host->emc_clk)
+		clk_prepare_enable(tegra_host->emc_clk);
 	ret = clk_prepare_enable(pltfm_host->clk);
 	if (ret < 0)
 		return ret;
@@ -242,6 +248,7 @@ static int sdhci_tegra_clk_enable(struct sdhci_host *host)
 static void sdhci_tegra_clk_disable(struct sdhci_host *host)
 {
 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
 	u32 val;
 
 	val = sdhci_readl(host, SDHCI_TEGRA_VENDOR_CLK_CTRL);
@@ -249,6 +256,8 @@ static void sdhci_tegra_clk_disable(struct sdhci_host *host)
 	sdhci_writel(host, val, SDHCI_TEGRA_VENDOR_CLK_CTRL);
 
 	clk_disable_unprepare(pltfm_host->clk);
+	if (tegra_host->emc_clk)
+		clk_disable_unprepare(tegra_host->emc_clk);
 }
 
 static int sdhci_tegra_get_max_tuning_iterations(struct sdhci_host *sdhci)
@@ -743,14 +752,24 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 		goto err_power_req;
 	}
 
-	clk = devm_clk_get(mmc_dev(host->mmc), NULL);
+	clk = devm_clk_get(mmc_dev(host->mmc), "sdmmc");
 	if (IS_ERR(clk)) {
 		dev_err(mmc_dev(host->mmc), "clk err\n");
 		rc = PTR_ERR(clk);
 		goto err_clk_get;
 	}
+
 	pltfm_host->clk = clk;
 	sdhci_tegra_clk_enable(host);
+
+	clk = devm_clk_get(mmc_dev(host->mmc), "sdmmc.emc");
+	if (IS_ERR(clk))
+		dev_err(mmc_dev(host->mmc), "no emc shared clk\n");
+	else {
+		tegra_host->emc_clk = clk;
+		clk_set_rate(tegra_host->emc_clk, SDMMC_EMC_MAX_FREQ);
+		clk_prepare_enable(tegra_host->emc_clk);
+	}
 
 	rc = sdhci_add_host(host);
 	if (rc)

@@ -64,7 +64,11 @@ struct net {
 	spinlock_t		nsid_lock;
 	struct idr		netns_ids;
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3, 19, 0)
+	unsigned int		proc_inum;
+#else
 	struct ns_common	ns;
+#endif
 
 	struct proc_dir_entry 	*proc_net;
 	struct proc_dir_entry 	*proc_net_stat;

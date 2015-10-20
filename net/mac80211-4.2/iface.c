@@ -1723,7 +1723,10 @@ int ieee80211_if_add(struct ieee80211_local *local, const char *name,
 			txqs = IEEE80211_NUM_ACS;
 
 		ndev = alloc_netdev_mqs(size + txq_size,
-					name, name_assign_type,
+					name,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 17, 0)
+					name_assign_type,
+#endif
 					ieee80211_if_setup, txqs, 1);
 		if (!ndev)
 			return -ENOMEM;

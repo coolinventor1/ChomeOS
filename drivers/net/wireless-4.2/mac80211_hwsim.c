@@ -3258,7 +3258,10 @@ static int __init init_mac80211_hwsim(void)
 			goto out_free_radios;
 	}
 
-	hwsim_mon = alloc_netdev(0, "hwsim%d", NET_NAME_UNKNOWN,
+	hwsim_mon = alloc_netdev(0, "hwsim%d",
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 17, 0)
+				NET_NAME_UNKNOWN,
+#endif
 				 hwsim_mon_setup);
 	if (hwsim_mon == NULL) {
 		err = -ENOMEM;

@@ -22,6 +22,30 @@
       "revId": "aa06d42b354f7e49adb55b31133ef55bc860db37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_63d079d8",
+        "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-20T20:38:25Z",
+      "side": 1,
+      "message": "This is when NVIF_NOTIFY_REFCNT is not set so ret is not drop cnt.  But we might want to change NVIF_NOTIFY_KEEP to 0 and NVIF_NOTIFY_DROP to 1 just in case?",
+      "parentUuid": "791716fc_78005d82",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "aa06d42b354f7e49adb55b31133ef55bc860db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

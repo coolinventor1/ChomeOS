@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39de7e5b_6a3df2f4",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T21:32:38Z",
+      "side": 1,
+      "message": "For consistency with naming with the other tegradrm clients, I wonder if we instead want to call this one \"isp_cbus\"?  I actually prefer just \"cbus\", but I also prefer consistency.",
+      "range": {
+        "startLine": 179,
+        "startChar": 23,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "1fab4093198a97a85c0e10583c4edb32bb01566d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

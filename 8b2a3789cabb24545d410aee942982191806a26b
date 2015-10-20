@@ -254,6 +254,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99304a80_76bb654c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-20T15:35:39Z",
+      "side": 1,
+      "message": "I think you are missing the point that irqsave is done at the beginning of nvif_notify_func and irqrestore is done at then end of nvif_notify_func.   its the same function!",
+      "parentUuid": "7942b6df_63df3674",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

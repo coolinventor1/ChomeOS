@@ -22,6 +22,30 @@
       "revId": "8b1b8d69fc16f413708256967f3008691197d7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "791716fc_18e20988",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-20T19:33:35Z",
+      "side": 1,
+      "message": "Yeah, looking at it again I think you\u0027re right.  Will fix.",
+      "parentUuid": "791716fc_d8a531aa",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 23
+      },
+      "revId": "8b1b8d69fc16f413708256967f3008691197d7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

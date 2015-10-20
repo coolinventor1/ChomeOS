@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b9ec2e3d_4b80283b",
+        "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-20T21:32:42Z",
+      "side": 1,
+      "message": "Hmm, then there will be a race condition in nvkm layer I guess, since that layer is not reference counted either...",
+      "parentUuid": "39111e0a_883a43fc",
+      "revId": "99d2ff384c1af2aa1cd1d6e1354419466185c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90802ae_631e3977",
         "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
         "patchSetId": 6

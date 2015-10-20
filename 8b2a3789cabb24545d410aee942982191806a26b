@@ -200,6 +200,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_38bce8ee",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-20T05:35:09Z",
+      "side": 1,
+      "message": "I don\u0027t think the fence will get schedule as work since NVIF_NOTIFY_WORK is not used.",
+      "parentUuid": "39f83efa_7b07bf32",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

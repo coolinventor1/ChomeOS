@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "39111e0a_480e6b7a",
+        "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-20T21:15:45Z",
+      "side": 1,
+      "message": "same old problem.  how do you prevent a scheduled call to nvif_notify_get being called here?\n\nif drop \u003d\u003d notify-\u003erefcnt, then count is 0.  when nvif_notify_get() creeps in here, it going to change notify-\u003erefcnt, but this function is going to return NVIF_NOTIFY_DROP and will propagate upto nvkm layer which will disable the notifier all together.",
+      "revId": "99d2ff384c1af2aa1cd1d6e1354419466185c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90802ae_631e3977",
         "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
         "patchSetId": 6

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791716fc_78005d82",
+        "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-20T20:27:31Z",
+      "side": 1,
+      "message": "ret is the drop cnt.  but NVIF_NOTUFY_KEEP is defined as 1!\nif ret is 0, you really want to means keep.",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "aa06d42b354f7e49adb55b31133ef55bc860db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

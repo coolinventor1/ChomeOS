@@ -272,6 +272,24 @@
       "revId": "8b2a3789cabb24545d410aee942982191806a26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "394cbe13_be01d552",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-20T16:16:43Z",
+      "side": 1,
+      "message": "Aha, I see, nouveau_fence_wait_uevent_handler() is used as notify-\u003efunc in nvif_notify_func(). Then I guess this CL assumes that we do not use other funcs anywhere else in the driver.\n\nStill, this isn\u0027t easily visible in the code, not even saying that lock in one function and unlock in another is already a serious anti-pattern.\n\nAnyway, (if we end up discarding my reasoning and observations on the bug tracker) I\u0027d suggest following Stephane\u0027s idea, although using a helper function, as I suggested, so that we avoid duplicating code and hacks like this.",
+      "parentUuid": "99304a80_76bb654c",
+      "revId": "8b2a3789cabb24545d410aee942982191806a26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

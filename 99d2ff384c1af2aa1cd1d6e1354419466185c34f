@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d90802ae_631e3977",
+        "filename": "drivers/gpu/drm/nouveau/nvif/notify.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-20T20:33:46Z",
+      "side": 1,
+      "message": "The original function here is rather messy so sort out what it originally does.  REFCNT mode mimics the exact same behavior here:\n\n1) If ret \u003d\u003d NVIF_NOTIFY_KEEP, it falls inside the if block and return NVIF_NOTIFY_KEEP.\n2) If ret \u003d\u003d NVIF_NOTIFY_DROP, AND this is the first time ret \u003d\u003d NVIF_NOTIFY_DROP after last nvif_notify_get() call, it returns NVIF_NOTIFY_DROP without doing anything.  Because we make sure drop is positive, count \u003d\u003d 0 could only happen in the exact same condition described.\n3) If ret \u003d\u003d NVIF_NOTIFY_DROP, but does not meet 2), do the same as 1) but returns NVIF_NOTIFY_DROP.  This could only happen when drop \u003d\u003d 0 because of the refcounting nature.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 12
+      },
+      "revId": "99d2ff384c1af2aa1cd1d6e1354419466185c34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

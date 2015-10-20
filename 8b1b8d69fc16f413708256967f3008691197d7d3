@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "791716fc_d8a531aa",
+        "filename": "drivers/staging/android/ion/ion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-10-20T18:54:53Z",
+      "side": 1,
+      "message": "Thanks Andrew, I think we don\u0027t need dev-\u003elock here. All accesses to dev-\u003ebuffers are protected with buffer_lock in ion.c. thanks for the fix.",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 23
+      },
+      "revId": "8b1b8d69fc16f413708256967f3008691197d7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

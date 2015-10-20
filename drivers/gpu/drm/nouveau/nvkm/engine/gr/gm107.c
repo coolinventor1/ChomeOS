@@ -428,6 +428,7 @@ gm107_gr_init(struct nvkm_object *object)
 	nv_wr32(priv, 0x400054, 0x2c350f63);
 
 	gf100_gr_zbc_init(priv);
+	gf100_gr_zcull_info_init(priv);
 
 	return gf100_gr_init_ctxctl(priv);
 }

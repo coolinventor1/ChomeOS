@@ -590,6 +590,7 @@ gk20a_gr_init(struct nvkm_object *object)
 	nv_wr32(priv, 0x400134, 0xffffffff);
 
 	gf100_gr_zbc_init(priv);
+	gf100_gr_zcull_info_init(priv);
 
 	/* Missing LTC CBC init? */
 

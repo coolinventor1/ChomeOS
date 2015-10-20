@@ -3642,7 +3642,11 @@ struct wireless_dev *ath6kl_interface_add(struct ath6kl *ar, const char *name,
 	struct net_device *ndev;
 	struct ath6kl_vif *vif;
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
+	ndev = alloc_netdev(sizeof(*vif), name, ether_setup);
+#else
 	ndev = alloc_netdev(sizeof(*vif), name, name_assign_type, ether_setup);
+#endif
 	if (!ndev)
 		return NULL;
 

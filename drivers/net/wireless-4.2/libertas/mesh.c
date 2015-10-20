@@ -999,7 +999,11 @@ static int lbs_add_mesh(struct lbs_private *priv)
 		goto done;
 	}
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
+	mesh_dev = alloc_netdev(0, "msh%d", ether_setup);
+#else
 	mesh_dev = alloc_netdev(0, "msh%d", NET_NAME_UNKNOWN, ether_setup);
+#endif
 	if (!mesh_dev) {
 		lbs_deb_mesh("init mshX device failed\n");
 		ret = -ENOMEM;

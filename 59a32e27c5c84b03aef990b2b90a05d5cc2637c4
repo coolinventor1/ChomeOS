@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7938f6b0_4dd079d8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-10-21T14:29:20Z",
+      "side": 1,
+      "message": "Oopsie. According to internal nvidia documentation, gf10x does not have subregion support. These should be set to zero here, and filled in gf110 and later ones. Too bad that any of gf11* don\u0027t have separate initializers but use that of gf100.\n\nThis doesn\u0027t have any effect on t210 of course, but should be fixed for correctness (and for upstreaming).",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 1
+      },
+      "revId": "59a32e27c5c84b03aef990b2b90a05d5cc2637c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

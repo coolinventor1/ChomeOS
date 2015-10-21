@@ -16,10 +16,10 @@
 #include <linux/io.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
-#include <linux/phy/phy.h>
 #include <linux/platform_device.h>
 #include <linux/types.h>
 #include "mtk_hdmi.h"
+#include "mtk_hdmi_pll.h"
 #include "mtk_hdmi_regs.h"
 
 struct mtk_hdmi_phy {
@@ -131,10 +131,10 @@ static void mtk_hdmi_phy_disable_tmds(struct mtk_hdmi_phy *hdmi_phy)
 	usleep_range(100, 150);
 }
 
-void mtk_hdmi_phy_set_pll(struct phy *phy, u32 clock,
+static int mtk_hdmi_phy_set_pll(struct mtk_hdmi_pll *phy, u32 clock,
 			  enum hdmi_display_color_depth depth)
 {
-	struct mtk_hdmi_phy *hdmi_phy = phy_get_drvdata(phy);
+	struct mtk_hdmi_phy *hdmi_phy = mtk_hdmi_pll_get_drvdata(phy);
 	unsigned int ibias;
 	unsigned int pix;
 
@@ -218,29 +218,32 @@ void mtk_hdmi_phy_set_pll(struct phy *phy, u32 clock,
 			  (ibias << DRV_IBIAS_D0_SHIFT),
 			  RG_HDMITX_DRV_IBIAS_CLK | RG_HDMITX_DRV_IBIAS_D2 |
 			  RG_HDMITX_DRV_IBIAS_D1 | RG_HDMITX_DRV_IBIAS_D0);
+
+	return 0;
 }
 
-static int mtk_hdmi_phy_power_on(struct phy *phy)
+static int mtk_hdmi_phy_power_on(struct mtk_hdmi_pll *phy)
 {
-	struct mtk_hdmi_phy *hdmi_phy = phy_get_drvdata(phy);
+	struct mtk_hdmi_phy *hdmi_phy = mtk_hdmi_pll_get_drvdata(phy);
 
 	mtk_hdmi_phy_enable_tmds(hdmi_phy);
 
 	return 0;
 }
 
-static int mtk_hdmi_phy_power_off(struct phy *phy)
+static int mtk_hdmi_phy_power_off(struct mtk_hdmi_pll *phy)
 {
-	struct mtk_hdmi_phy *hdmi_phy = phy_get_drvdata(phy);
+	struct mtk_hdmi_phy *hdmi_phy = mtk_hdmi_pll_get_drvdata(phy);
 
 	mtk_hdmi_phy_disable_tmds(hdmi_phy);
 
 	return 0;
 }
 
-static struct phy_ops mtk_hdmi_phy_ops = {
-	.power_on = mtk_hdmi_phy_power_on,
-	.power_off = mtk_hdmi_phy_power_off,
+static struct mtk_hdmi_pll_ops mtk_hdmi_phy_ops = {
+	.enable = mtk_hdmi_phy_power_on,
+	.disable = mtk_hdmi_phy_power_off,
+	.set_rate = mtk_hdmi_phy_set_pll,
 	.owner = THIS_MODULE,
 };
 
@@ -259,8 +262,7 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
 	struct mtk_hdmi_phy *hdmi_phy;
 	struct resource *mem;
 	struct regmap *efusec;
-	struct phy *phy;
-	struct phy_provider *phy_provider;
+	struct mtk_hdmi_pll *phy;
 	int ret;
 	u32 tmp;
 
@@ -326,16 +328,17 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
 			 drv_imp_div(hdmi_phy->drv_imp_d0));
 	}
 
-	phy = devm_phy_create(dev, NULL, &mtk_hdmi_phy_ops);
+	phy = mtk_hdmi_pll_create(dev, &mtk_hdmi_phy_ops);
 	if (IS_ERR(phy)) {
 		dev_err(dev, "Failed to create HDMI PHY\n");
 		return PTR_ERR(phy);
 	}
-	phy_set_drvdata(phy, hdmi_phy);
 
-	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+	mtk_hdmi_pll_register(phy);
+	
+	mtk_hdmi_pll_set_drvdata(phy, hdmi_phy);
 
-	return PTR_ERR_OR_ZERO(phy_provider);
+	return 0;
 }
 
 static int mtk_hdmi_phy_remove(struct platform_device *pdev)
@@ -348,7 +351,7 @@ static const struct of_device_id mtk_hdmi_phy_match[] = {
 	{},
 };
 
-struct platform_driver mtk_hdmi_phy_driver = {
+static struct platform_driver mtk_hdmi_phy_driver = {
 	.probe = mtk_hdmi_phy_probe,
 	.remove = mtk_hdmi_phy_remove,
 	.driver = {
@@ -357,6 +360,27 @@ struct platform_driver mtk_hdmi_phy_driver = {
 	},
 };
 
+static int __init mtk_hdmi_pll_init(void)
+{
+	int ret;
+
+	ret = platform_driver_register(&mtk_hdmi_phy_driver);
+	if (ret < 0) {
+		pr_err("register hdmi phy platform driver failed!");
+		return ret;
+	}
+
+	return 0;
+}
+
+static void __exit mtk_hdmi_pll_exit(void)
+{
+	platform_driver_unregister(&mtk_hdmi_phy_driver);
+}
+
+module_init(mtk_hdmi_pll_init);
+module_exit(mtk_hdmi_pll_exit);
+
 MODULE_AUTHOR("Jie Qiu <jie.qiu@mediatek.com>");
-MODULE_DESCRIPTION("MediaTek HDMI PHY Driver");
+MODULE_DESCRIPTION("MediaTek HDMI PLL Driver");
 MODULE_LICENSE("GPL v2");

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d60a9113_f80ef177",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-10-21T09:45:21Z",
+      "side": 1,
+      "message": "Why only width and height are variable? How about frame_rate, blank_overhead, and bpp? What is \u0027n\u0027?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 57
+      },
+      "revId": "9149035eb6478ab05bb56c96db781404c8fd3dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

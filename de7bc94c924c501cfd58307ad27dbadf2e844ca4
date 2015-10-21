@@ -16,6 +16,23 @@
       "revId": "de7bc94c924c501cfd58307ad27dbadf2e844ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16e8a964_a2ecbee9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-10-21T08:46:40Z",
+      "side": 1,
+      "message": "and oh, this is still missing channel enable/disable. will add support for that soon.",
+      "revId": "de7bc94c924c501cfd58307ad27dbadf2e844ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

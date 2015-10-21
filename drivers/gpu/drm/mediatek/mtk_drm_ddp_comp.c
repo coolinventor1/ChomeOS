@@ -214,6 +214,7 @@ static void mtk_rdma_config(void __iomem *rdma_base,
 		unsigned width, unsigned height)
 {
 	unsigned int reg;
+	unsigned int consumed_per_sec;
 
 	reg = readl(rdma_base + DISP_REG_RDMA_SIZE_CON_0);
 	reg = (reg & ~(0xFFF)) | (width & 0xFFF);
@@ -223,7 +224,12 @@ static void mtk_rdma_config(void __iomem *rdma_base,
 	reg = (reg & ~(0xFFFFF)) | (height & 0xFFFFF);
 	writel(reg, rdma_base + DISP_REG_RDMA_SIZE_CON_1);
 
-	writel(0x80F00008, rdma_base + DISP_REG_RDMA_FIFO_CON);
+	/* consumed_per_sec (pre ultra low time) = */
+	/* n * (width * height * frame_rate * blank_overhead * bpp) / rdma_fifo_width) */
+	/* /1000000 for pre ultra low time in unit of us */
+	consumed_per_sec = (width * height / 4) * 414 / 1000000;
+	reg = 0x82000000 | consumed_per_sec;
+	writel(reg, rdma_base + DISP_REG_RDMA_FIFO_CON);
 }
 
 static void mtk_ufoe_start(void __iomem *ufoe_base)

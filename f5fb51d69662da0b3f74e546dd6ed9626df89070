@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3942fe30_8b5ecd09",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-10-21T15:55:18Z",
+      "side": 0,
+      "message": "I read the email thread.\n\nCan we put this behind some kind of DT option?  That way we still have a chance of samus and ryu both working with the same driver.",
+      "revId": "f5fb51d69662da0b3f74e546dd6ed9626df89070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

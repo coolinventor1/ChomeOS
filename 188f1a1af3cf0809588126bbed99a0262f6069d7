@@ -22,6 +22,30 @@
       "revId": "188f1a1af3cf0809588126bbed99a0262f6069d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16118942_1ac87d83",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.c",
+        "patchSetId": 86
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-10-21T06:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9580244_e8e6130c",
+      "range": {
+        "startLine": 632,
+        "startChar": 1,
+        "endLine": 632,
+        "endChar": 37
+      },
+      "revId": "188f1a1af3cf0809588126bbed99a0262f6069d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

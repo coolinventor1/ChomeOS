@@ -14,10 +14,9 @@
 #include <drm/drm_edid.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include <linux/phy/phy.h>
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_hw.h"
-#include "mtk_hdmi_phy.h"
+#include "mtk_hdmi_pll.h"
 
 static u8 mtk_hdmi_aud_get_chnl_count(enum hdmi_aud_channel_type channel_type)
 {
@@ -111,7 +110,7 @@ static int mtk_hdmi_video_change_vpll(struct mtk_hdmi *hdmi, u32 clock,
 			 DIV_ROUND_CLOSEST(rate, 1000));
 	}
 
-	mtk_hdmi_phy_set_pll(hdmi->phy, clock, depth);
+	mtk_hdmi_pll_config(hdmi->phy, clock, depth);
 	mtk_hdmi_hw_config_sys(hdmi);
 	mtk_hdmi_hw_set_deep_color_mode(hdmi, depth);
 	return 0;
@@ -493,7 +492,7 @@ int mtk_hdmi_output_set_display_mode(struct mtk_hdmi *hdmi,
 	mtk_hdmi_hw_vid_black(hdmi, true);
 	mtk_hdmi_hw_aud_mute(hdmi, true);
 	mtk_hdmi_setup_av_mute_packet(hdmi);
-	phy_power_off(hdmi->phy);
+	mtk_hdmi_pll_disable(hdmi->phy);
 
 	ret = mtk_hdmi_video_change_vpll(hdmi,
 					 mode->clock * 1000,
@@ -504,7 +503,7 @@ int mtk_hdmi_output_set_display_mode(struct mtk_hdmi *hdmi,
 	}
 	mtk_hdmi_video_set_display_mode(hdmi, mode);
 
-	phy_power_on(hdmi->phy);
+	mtk_hdmi_pll_enable(hdmi->phy);
 	mtk_hdmi_aud_output_config(hdmi, mode);
 
 	mtk_hdmi_setup_audio_infoframe(hdmi);

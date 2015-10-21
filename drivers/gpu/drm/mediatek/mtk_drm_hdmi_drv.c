@@ -24,11 +24,9 @@
 #include <linux/of_gpio.h>
 #include <linux/of_graph.h>
 #include <linux/of_irq.h>
-#include <linux/phy/phy.h>
 #include <linux/platform_device.h>
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_hw.h"
-#include "mtk_hdmi_phy.h"
 
 static const char * const mtk_hdmi_clk_names[MTK_HDMI_CLK_COUNT] = {
 	[MTK_HDMI_CLK_CEC] = "cec",
@@ -248,7 +246,7 @@ void mtk_hdmi_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
 
-	phy_power_off(hdmi->phy);
+	mtk_hdmi_pll_disable(hdmi->phy);
 }
 
 void mtk_hdmi_bridge_post_disable(struct drm_bridge *bridge)
@@ -292,7 +290,7 @@ void mtk_hdmi_bridge_enable(struct drm_bridge *bridge)
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
 
 	mtk_hdmi_output_set_display_mode(hdmi, &hdmi->mode);
-	phy_power_on(hdmi->phy);
+	mtk_hdmi_pll_enable(hdmi->phy);
 }
 
 static const struct drm_bridge_funcs mtk_hdmi_bridge_funcs = {
@@ -427,7 +425,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	struct mtk_hdmi *hdmi;
 	struct device *dev = &pdev->dev;
 	int ret;
-	struct device_node *ep, *bridge_node;
+	struct device_node *ep, *bridge_node, *pll_node;
 	struct mtk_hdmi_audio_data audio_data;
 	struct platform_device_info audio_pdev_info;
 
@@ -486,11 +484,16 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	hdmi->phy = devm_phy_get(dev, "hdmi");
-	if (IS_ERR(hdmi->phy)) {
-		ret = PTR_ERR(hdmi->phy);
-		dev_err(dev, "Failed to get HDMI PHY: %d\n", ret);
-		return ret;
+	pll_node = of_parse_phandle(dev->of_node, "pll_phy", 0);
+	if(IS_ERR(pll_node)) {
+		dev_err(dev, "parse pll node failed!\n");
+		return PTR_ERR(pll_node);
+	}
+
+	hdmi->phy = mtk_hdmi_pll_get(pll_node);
+	if(IS_ERR(hdmi->phy)) {
+			dev_err(dev, "wait for pll phy!\n");
+			return -EPROBE_DEFER;
 	}
 
 	platform_set_drvdata(pdev, hdmi);
@@ -613,16 +616,10 @@ static int __init mtk_hdmitx_init(void)
 {
 	int ret;
 
-	ret = platform_driver_register(&mtk_hdmi_phy_driver);
-	if (ret < 0) {
-		pr_err("register hdmiddc platform driver failed!");
-		goto err;
-	}
-
 	ret = platform_driver_register(&mtk_hdmi_ddc_driver);
 	if (ret < 0) {
 		pr_err("register hdmiddc platform driver failed!");
-		goto phy_err;
+		goto err;
 	}
 
 	ret = platform_driver_register(&mtk_hdmi_driver);
@@ -635,8 +632,6 @@ static int __init mtk_hdmitx_init(void)
 
 ddc_err:
 	platform_driver_unregister(&mtk_hdmi_ddc_driver);
-phy_err:
-	platform_driver_unregister(&mtk_hdmi_phy_driver);
 err:
 	return ret;
 }
@@ -645,7 +640,6 @@ static void __exit mtk_hdmitx_exit(void)
 {
 	platform_driver_unregister(&mtk_hdmi_driver);
 	platform_driver_unregister(&mtk_hdmi_ddc_driver);
-	platform_driver_unregister(&mtk_hdmi_phy_driver);
 }
 
 module_init(mtk_hdmitx_init);

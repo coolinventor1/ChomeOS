@@ -1053,8 +1053,7 @@
 			reg-names = "grl", "cec", "sys";
 			pinctrl-names = "default";
 			pinctrl-0 = <&hdmi_pin>;
-			phys = <&hdmi_phy>;
-			phy-names = "hdmi";
+			pll_phy = <&hdmi_phy>;
 			status = "disabled";
 
 			ports {

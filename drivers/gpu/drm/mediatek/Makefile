@@ -18,7 +18,9 @@ mediatek-drm-hdmi-objs := mtk_drm_hdmi_drv.o \
 			  mtk_hdmi_ddc_drv.o \
 			  mtk_hdmi.o \
 			  mtk_hdmi_hw.o \
-			  mtk_hdmi_phy.o
+			  mtk_hdmi_pll-mt8173.o \
+			  mtk_hdmi_pll-mt2701.o \
+			  mtk_hdmi_pll_core.o
 ifeq ($(CONFIG_DEBUG_FS),y)
 mediatek-drm-hdmi-objs += mtk_hdmi_debugfs.o
 endif

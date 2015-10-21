@@ -22,6 +22,7 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/types.h>
+#include "mtk_hdmi_pll.h"
 
 enum mtk_hdmi_clk_id {
 	MTK_HDMI_CLK_CEC,
@@ -36,18 +37,11 @@ enum mtk_hdmi_clk_id {
 	MTK_HDMI_CLK_COUNT
 };
 
-enum hdmi_display_color_depth {
-	HDMI_DEEP_COLOR_24BITS,
-	HDMI_DEEP_COLOR_30BITS,
-	HDMI_DEEP_COLOR_36BITS,
-	HDMI_DEEP_COLOR_48BITS,
-};
-
 struct mtk_hdmi {
 	struct drm_bridge bridge;
 	struct drm_connector conn;
 	struct device *dev;
-	struct phy *phy;
+	struct mtk_hdmi_pll *phy;
 	struct i2c_adapter *ddc_adpt;
 	struct clk *clk[MTK_HDMI_CLK_COUNT];
 #if defined(CONFIG_DEBUG_FS)
@@ -115,5 +109,4 @@ void mtk_drm_hdmi_debugfs_exit(struct mtk_hdmi *hdmi)
 #endif /* CONFIG_DEBUG_FS */
 
 extern struct platform_driver mtk_hdmi_ddc_driver;
-extern struct platform_driver mtk_hdmi_phy_driver;
 #endif /* _MTK_HDMI_CTRL_H */

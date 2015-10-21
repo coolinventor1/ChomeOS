@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d60a9113_58327d2b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-21T11:28:35Z",
+      "side": 1,
+      "message": "Please explain how you derive that number (i.e. restore the comment and explain how you compute 579710), this looks like total magic now.\n\nAlso, what is \"fr\"? framerate? Just spell it out.",
+      "revId": "9b7427562597535ccd5f40dcceedfbe9a0b7f9be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

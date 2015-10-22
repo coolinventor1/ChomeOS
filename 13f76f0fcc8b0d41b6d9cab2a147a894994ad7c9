@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36192d73_f315f00b",
+        "filename": "drivers/media/platform/mt81xx-image-proc/mtk_imgproc_m2m.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-22T06:21:36Z",
+      "side": 1,
+      "message": "We need to return all the buffers here to fix the kernel warning.\n\n+static void *imgproc_m2m_buf_remove(struct imgproc_ctx *ctx, enum v4l2_buf_type type) {\n+       if (V4L2_TYPE_IS_OUTPUT(type))\n+               return v4l2_m2m_src_buf_remove(ctx-\u003em2m_ctx);\n+       else \n+               return v4l2_m2m_dst_buf_remove(ctx-\u003em2m_ctx);\n+}\n+\n static void imgproc_m2m_stop_streaming(struct vb2_queue *q)\n {\n        struct imgproc_ctx *ctx \u003d q-\u003edrv_priv;\n+       struct vb2_buffer *vb;\n \n        __imgproc_m2m_job_abort(ctx);\n+       vb \u003d imgproc_m2m_buf_remove(ctx, q-\u003etype);\n+       while (vb !\u003d NULL) {\n+               v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);\n+               vb \u003d imgproc_m2m_buf_remove(ctx, q-\u003etype);\n+       }",
+      "revId": "13f76f0fcc8b0d41b6d9cab2a147a894994ad7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

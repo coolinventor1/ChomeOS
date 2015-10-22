@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6661112_988b555e",
+        "filename": "include/linux/list_nulls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-10-22T20:51:26Z",
+      "side": 1,
+      "message": "I\u0027d rather we did not have comments like this that have to do with our repository structure instead of functionality. If we are interested we can see the CL that instroduced this change.",
+      "revId": "9379cc4b5f89c89d1c8723f82aecac80f4e25ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

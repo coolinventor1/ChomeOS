@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59725292_c8cb7fdb",
+        "filename": "Documentation/devicetree/bindings/sound/rt5677.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-10-22T17:16:43Z",
+      "side": 1,
+      "message": "This will meet some resistance upstream anyway.\n\nBut can we rephrase this to indicate that the gpio settings might be changed by the DSP?",
+      "revId": "f47fcbc7cf6f4d136c6c35d11be37246df15fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

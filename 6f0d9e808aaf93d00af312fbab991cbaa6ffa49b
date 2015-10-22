@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d60a9113_38c4692a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-10-22T03:55:55Z",
+      "side": 1,
+      "message": "BACKPORT",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "6f0d9e808aaf93d00af312fbab991cbaa6ffa49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "761f2555_75e8a8ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-10-22T03:55:55Z",
+      "side": 1,
+      "message": "you need to remove these and mark the commit as BACKPORT since you made local changes when cherry-picking it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 17
+      },
+      "revId": "6f0d9e808aaf93d00af312fbab991cbaa6ffa49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

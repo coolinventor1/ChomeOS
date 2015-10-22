@@ -16,6 +16,24 @@
       "revId": "f5fb51d69662da0b3f74e546dd6ed9626df89070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "761f2555_d56f7ce6",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2015-10-22T02:55:56Z",
+      "side": 0,
+      "message": "Thanks for the suggestion, I\u0027ll look at making this configurable. \nAlso curious what is our plan to upstream hotwording CLs, anything else is blocking upstreaming this after we make it work on both samus and ryu?",
+      "parentUuid": "3942fe30_8b5ecd09",
+      "revId": "f5fb51d69662da0b3f74e546dd6ed9626df89070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

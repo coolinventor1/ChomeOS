@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f686b5d4_417e329d",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-10-22T11:17:54Z",
+      "side": 1,
+      "message": "Hi Daniel,\n   Compare with the patch sent to public review. I merge your patch[0] here.\n\n   And also the patch of dtsi[1] was not changed in the latest verion, So I don\u0027t revert and patch it again here.\n\n[0]: d45dbd8 FIXUP: FROMLIST: iommu/mediatek: Add mt8173 IOMMU driver\n[1]: [v5,6/6] dts: mt8173: Add iommu/smi nodes for mt8173",
+      "revId": "7c70dd5ca12b881ce9ff8f3d9f1cc322eaa2204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

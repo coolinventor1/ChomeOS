@@ -424,8 +424,12 @@ nouveau_fence_sync(struct fence *fence, struct nouveau_channel *chan, bool intr)
 	if (f) {
 		rcu_read_lock();
 		prev = rcu_dereference(f->channel);
-		if (prev && (prev == chan || fctx->sync(f, prev, chan) == 0))
-			must_wait = false;
+		if (prev && prev == chan) {
+			mutex_lock(&chan->fifo_lock);
+			if (fctx->sync(f, prev, chan) == 0)
+				must_wait = false;
+			mutex_unlock(&chan->fifo_lock);
+		}
 		rcu_read_unlock();
 	}
 

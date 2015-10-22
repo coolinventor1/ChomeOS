@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "f6ea355e_81e3fab8",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-22T09:16:29Z",
+      "side": 1,
+      "message": "I think it\u0027s still better to set this value in __fill_vb2_buffer. All other values are set in __fill_vb2_buffer, so it\u0027s not consistent to set it here. From the __verify_length function name, it should only verify the value, not modify it. Also, this means we must call vb2_ops like buf_init or buf_prepare after __verify_lengths to make sure drivers see the value. Not a obvious dependency.",
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96fbb933_24e2f6b2",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-22T09:16:29Z",
+      "side": 1,
+      "message": "I\u0027m curious. Where is mem_offset filled for V4L2_MEMORY_MMAP  case?",
+      "range": {
+        "startLine": 1238,
+        "startChar": 2,
+        "endLine": 1238,
+        "endChar": 3
+      },
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5605c1fc_bc6ce1f2",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 1

@@ -112,16 +112,8 @@ nouveau_abi16_chan_fini(struct nouveau_abi16 *abi16,
 			struct nouveau_abi16_chan *chan)
 {
 	struct nouveau_abi16_ntfy *ntfy, *temp;
-	struct nouveau_cli *cli = (void *)nvif_client(&abi16->device.base);
 
 	list_del(&chan->head);
-	mutex_unlock(&cli->mutex);
-	if (chan->chan->pushbuf_thread) {
-		kthread_stop(chan->chan->pushbuf_thread);
-		chan->chan->pushbuf_thread = NULL;
-		nouveau_channel_idle(chan->chan);
-	}
-	mutex_lock(&cli->mutex);
 
 	/* wait for all activity to stop before releasing notify object, which
 	 * may be still in use */
@@ -530,6 +522,7 @@ nouveau_abi16_ioctl_gpuobj_free(ABI16_IOCTL_ARGS)
 		return nouveau_abi16_put(abi16, -ENOENT);
 	client = nvif_client(nvif_object(&abi16->device));
 
+	/* TODO: fix synchronization */
 	/* synchronize with the user channel and destroy the gpu object */
 	nouveau_channel_idle(chan->chan);
 

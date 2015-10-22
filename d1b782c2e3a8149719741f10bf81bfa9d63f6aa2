@@ -22,6 +22,30 @@
       "revId": "d1b782c2e3a8149719741f10bf81bfa9d63f6aa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968019c6_59baa7ab",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-22T22:42:32Z",
+      "side": 0,
+      "message": "nouveau_fence_install does not touch fifo.  It should not WIND_RING on failure.",
+      "parentUuid": "16d269e7_f23b888f",
+      "range": {
+        "startLine": 1319,
+        "startChar": 0,
+        "endLine": 1319,
+        "endChar": 3
+      },
+      "revId": "d1b782c2e3a8149719741f10bf81bfa9d63f6aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -61,4 +61,11 @@
 			};
 		};
 	};
+
+	tegra-camera-ctrl {
+		compatible = "nvidia,tegra-camera-ctrl";
+		clocks = <&tegra_car TEGRA210_CLK_CAMERA_EMC>,
+				<&tegra_car TEGRA210_CLK_CAMERA_ISO_EMC>;
+		clock-names = "emc", "iso.emc";
+	};
 };

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f6b795e1_bc9c4d36",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-10-23T22:15:03Z",
+      "side": 1,
+      "message": "The codec driver uses this register for controlling mic bias, core power, PLL1, PLL2 and LDO1.\n\n\nTo use our hotwording fw, we need to mark it as volatile to avoid things like changing mic bias accidentally turns off PLL2 (which could be enabled earlier by DSP behind regmap cache).\n\n\nFor other products without any DSP fw, it is still OK to mark it as volatile. RT5677_PWR_ANLG2 is set to zero at SND_SOC_BIAS_OFF anyway, so the register should already be zero  when codec goes to suspend. The ASoC core snd_soc_suspend() only suspends a codec if it can brings the codec down to SND_SOC_BIAS_OFF. At resume, the codec driver powers on what it needs again explicitly through bias level changes and widget power events, not relying on regmap cache.\n\nHowever, marking the register as volatile isn\u0027t optimal if no DSP fw is used or the DSP fw doesn\u0027t modify the register. Additional i2c reads/writes may be generated.",
+      "parentUuid": "f6ceb575_64222445",
+      "revId": "f009e9b4f093c3186d23f6d595fd3734c53882c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b795e1_f9589718",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 2

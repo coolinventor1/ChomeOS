@@ -69,6 +69,24 @@
       "revId": "8ced7c495a831d429edb803da267afc02e9ef768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f600753b_1149cca2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-23T06:25:08Z",
+      "side": 1,
+      "message": "In \"gk20a_gr_init\":\nif (pmu-\u003eenable_clk_gating)\n\tpmu-\u003eenable_clk_gating(pmu);",
+      "parentUuid": "3675adb9_a7615214",
+      "revId": "8ced7c495a831d429edb803da267afc02e9ef768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

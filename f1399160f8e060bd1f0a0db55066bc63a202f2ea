@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56a1415d_c5025022",
+        "filename": "include/wireless-4.2/net/net_namespace.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-10-23T15:52:25Z",
+      "side": 1,
+      "message": "would be better to get rid of this version check.",
+      "revId": "f1399160f8e060bd1f0a0db55066bc63a202f2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

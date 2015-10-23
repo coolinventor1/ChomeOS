@@ -24,46 +24,134 @@
 #include <linux/reset.h>
 #include <linux/iommu.h>
 #include <linux/regulator/consumer.h>
+#include <linux/resource.h>
 #include <soc/tegra/pmc.h>
+#include <linux/debugfs.h>
 
-#include "drm.h"
 #include "vi.h"
+#include "vi-irq.h"
 
-#define VI_NUM_SYNCPTS 6
+#define VI_NUM_SYNCPTS	6
+#define TEGRA_VI_NAME	"tegra_vi"
 
-struct vi_config {
-	u32 class_id;
-	int powergate_id;
-};
+static void (*mfi_callback)(void *);
+static void *mfi_callback_arg;
+static DEFINE_MUTEX(vi_isr_lock);
 
-struct vi {
-	struct tegra_drm_client client;
-
-	void __iomem *regs;
-
-	struct host1x_channel *channel;
-	struct device *dev;
-	struct clk *clk;
-	struct clk *plld_clk;
-	struct reset_control *rst;
-	struct regulator *reg;
-
-	struct notifier_block slcg_notifier;
-
-	struct iommu_domain *domain;
-
-	/* Platform configuration */
-	struct vi_config *config;
-};
-
-static inline struct vi *to_vi(struct tegra_drm_client *client)
+struct vi *to_vi(struct tegra_drm_client *client)
 {
 	return container_of(client, struct vi, client);
 }
 
-static inline void vi_writel(struct vi *vi, u32 v, u32 r)
+u32 vi_readl(struct vi *vi, u32 r)
+{
+	return readl(vi->regs + r);
+}
+
+void vi_writel(struct vi *vi, u32 v, u32 r)
 {
 	writel(v, vi->regs + r);
+}
+
+int tegra_vi_register_mfi_cb(callback cb, void *cb_arg)
+{
+	if (mfi_callback || mfi_callback_arg) {
+		pr_err("cb already registered\n");
+		return -1;
+	}
+
+	mutex_lock(&vi_isr_lock);
+	mfi_callback = cb;
+	mfi_callback_arg = cb_arg;
+	mutex_unlock(&vi_isr_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_vi_register_mfi_cb);
+
+int tegra_vi_unregister_mfi_cb(void)
+{
+	mutex_lock(&vi_isr_lock);
+	mfi_callback = NULL;
+	mfi_callback_arg = NULL;
+	mutex_unlock(&vi_isr_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_vi_unregister_mfi_cb);
+
+static void vi_mfi_worker(struct work_struct *vi_work)
+{
+	if (mfi_callback == NULL) {
+		pr_err("NULL MFI callback\n");
+		return;
+	}
+	mutex_lock(&vi_isr_lock);
+	mfi_callback(mfi_callback_arg);
+	mutex_unlock(&vi_isr_lock);
+
+	return;
+}
+
+static int vi_out_show(struct seq_file *s, void *unused)
+{
+	struct vi *vi = s->private;
+
+	seq_printf(s, "vi overflow: %u\n",
+		atomic_read(&(vi->vi_out.overflow)));
+
+	return 0;
+}
+
+static int vi_out_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, vi_out_show, inode->i_private);
+}
+
+static const struct file_operations vi_out_fops = {
+	.open		= vi_out_open,
+	.read		= seq_read,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
+static void vi_remove_debugfs(struct vi *vi)
+{
+	debugfs_remove_recursive(vi->debugdir);
+	vi->debugdir = NULL;
+}
+
+static void vi_create_debugfs(struct vi *vi)
+{
+	struct dentry *ret;
+	char tegra_vi_name[20];
+	char debugfs_file_name[20];
+
+	snprintf(tegra_vi_name, sizeof(tegra_vi_name), "%s", TEGRA_VI_NAME);
+
+	vi->debugdir = debugfs_create_dir(tegra_vi_name, NULL);
+	if (!vi->debugdir) {
+		dev_err(vi->dev,
+			"%s: failed to create %s directory",
+			__func__, tegra_vi_name);
+		goto create_debugfs_fail;
+	}
+
+	snprintf(debugfs_file_name, sizeof(debugfs_file_name), "%s", "vi_out");
+
+	ret = debugfs_create_file(debugfs_file_name, S_IRUGO,
+			vi->debugdir, vi, &vi_out_fops);
+	if (!ret) {
+		dev_err(vi->dev,
+		"%s: failed to create %s", __func__, debugfs_file_name);
+		goto create_debugfs_fail;
+	}
+
+	return;
+
+create_debugfs_fail:
+	dev_err(vi->dev, "%s: could not create debugfs", __func__);
+	vi_remove_debugfs(vi);
 }
 
 static int vi_slcg_handler(struct notifier_block *nb,
@@ -92,6 +180,13 @@ static int vi_power_off(struct device *dev)
 {
 	struct vi *vi = dev_get_drvdata(dev);
 	int err;
+
+	err = vi_disable_irq(vi);
+	if (err) {
+		dev_err(dev, "%s: vi_disable_irq failed\n",
+			__func__);
+		return err;
+	}
 
 	err = reset_control_assert(vi->rst);
 	if (err)
@@ -134,6 +229,10 @@ static int vi_power_on(struct device *dev)
 
 	vi_writel(vi, T12_CG_2ND_LEVEL_EN, T12_VI_CFG_CG_CTRL);
 
+	err = vi_enable_irq(vi);
+	if (err)
+		dev_err(dev, "%s: vi_enable_irq failed\n",
+			__func__);
 	return 0;
 }
 
@@ -371,6 +470,8 @@ static int vi_probe(struct platform_device *pdev)
 		return err;
 	}
 
+	vi->ndev = pdev;
+
 	INIT_LIST_HEAD(&vi->client.base.list);
 	vi->client.base.ops = &vi_client_ops;
 	vi->client.base.dev = dev;
@@ -386,6 +487,27 @@ static int vi_probe(struct platform_device *pdev)
 	vi->slcg_notifier.notifier_call = vi_slcg_handler;
 	tegra_slcg_register_notifier(vi->config->powergate_id,
 		&vi->slcg_notifier);
+
+	/* create workqueue for mfi callback */
+	vi->vi_workqueue = alloc_workqueue("vi_workqueue",
+					WQ_HIGHPRI | WQ_UNBOUND, 1);
+	if (!vi->vi_workqueue) {
+		dev_err(dev, "Failed to allocated vi_workqueue");
+		goto error_irq_init;
+	}
+
+	/* Init mfi callback work */
+	INIT_WORK(&vi->mfi_cb_work, vi_mfi_worker);
+
+	/* Init VI OF stats_work */
+	INIT_WORK(&vi->stats_work, vi_stats_worker);
+
+	/* Init VI IRQs */
+	err = vi_intr_init(vi);
+	if (err)
+		goto error_irq_init;
+
+	vi_create_debugfs(vi);
 
 	platform_set_drvdata(pdev, vi);
 
@@ -415,6 +537,7 @@ error_client_unregister:
 error_slcg:
 	tegra_slcg_unregister_notifier(vi->config->powergate_id,
 				       &vi->slcg_notifier);
+error_irq_init:
 	return err;
 }
 
@@ -424,6 +547,8 @@ static int vi_remove(struct platform_device *pdev)
 	int err;
 
 	vi_power_off(&pdev->dev);
+
+	vi_remove_debugfs(vi);
 
 	err = host1x_client_unregister(&vi->client.base);
 	if (err < 0)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76672532_f5efd8dc",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-23T03:34:42Z",
+      "side": 1,
+      "message": "Image processor driver should not include the files in another folder. I think we need to move mtk_vpu_core.c out of codec driver. I\u0027m not sure where. I\u0027ll ask Pawel and Tomasz.",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

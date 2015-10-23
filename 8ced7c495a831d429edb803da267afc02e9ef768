@@ -51,6 +51,24 @@
       "revId": "8ced7c495a831d429edb803da267afc02e9ef768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3675adb9_a7615214",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-10-23T05:14:07Z",
+      "side": 1,
+      "message": "A quick grep doesn\u0027t show any call to enable_clk_gating anywhere, is my tree to old?",
+      "parentUuid": "966c9916_561a14b4",
+      "revId": "8ced7c495a831d429edb803da267afc02e9ef768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

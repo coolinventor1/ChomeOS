@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6661112_010cb07d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-10-23T15:23:18Z",
+      "side": 1,
+      "message": "Heiko will probably add the word \"rk3288\" upstream when he applies this patch...",
+      "revId": "00bee84c96feef8452215d96cdc3213d250b163a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

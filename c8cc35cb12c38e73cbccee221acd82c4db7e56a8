@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96df3923_bee279f6",
+        "filename": "arch/arm/boot/dts/armada-38x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2015-10-23T17:54:51Z",
+      "side": 0,
+      "message": "It seems there is no driver claim to be compatible with armada-380-spi.\n\n static const struct of_device_id orion_spi_of_match_table[] \u003d {\n        { .compatible \u003d \"marvell,orion-spi\", .data \u003d \u0026orion_spi_dev_data, },\n        { .compatible \u003d \"marvell,armada-370-spi\", .data \u003d \u0026armada_spi_dev_data, },\n        {}\n};\n\nPlease either change to to 370 or update the spi driver in kernel-3.18",
+      "range": {
+        "startLine": 133,
+        "startChar": 26,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "c8cc35cb12c38e73cbccee221acd82c4db7e56a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

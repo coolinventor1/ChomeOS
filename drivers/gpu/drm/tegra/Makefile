@@ -20,6 +20,7 @@ tegra-drm-y := \
 	nvdec.o \
 	nvjpg.o \
 	isp.o \
-	vi.o
+	vi.o \
+	vi-irq.o
 
 obj-$(CONFIG_DRM_TEGRA) += tegra-drm.o camera/

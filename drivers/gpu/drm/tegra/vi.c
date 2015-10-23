@@ -24,46 +24,224 @@
 #include <linux/reset.h>
 #include <linux/iommu.h>
 #include <linux/regulator/consumer.h>
+#include <linux/resource.h>
 #include <soc/tegra/pmc.h>
 
-#include "drm.h"
 #include "vi.h"
 
-#define VI_NUM_SYNCPTS 6
+#define VI_NUM_SYNCPTS	6
+#define TEGRA_VI_NAME	"tegra_vi"
+#define WATCHDOG_INT 0x20
 
-struct vi_config {
-	u32 class_id;
-	int powergate_id;
+static void (*mfi_callback)(void *);
+static void *mfi_callback_arg;
+static DEFINE_MUTEX(vi_isr_lock);
+
+struct wd_reg {
+	int err_status_addr;
+	int wd_ctrl_addr;
 };
 
-struct vi {
-	struct tegra_drm_client client;
-
-	void __iomem *regs;
-
-	struct host1x_channel *channel;
-	struct device *dev;
-	struct clk *clk;
-	struct clk *plld_clk;
-	struct reset_control *rst;
-	struct regulator *reg;
-
-	struct notifier_block slcg_notifier;
-
-	struct iommu_domain *domain;
-
-	/* Platform configuration */
-	struct vi_config *config;
+static const struct wd_reg wd_reg_table[] = {
+	{VI_CSI_0_ERROR_STATUS, VI_CSI_0_WD_CTRL},
+	{VI_CSI_1_ERROR_STATUS, VI_CSI_1_WD_CTRL},
+	{VI_CSI_2_ERROR_STATUS, VI_CSI_2_WD_CTRL},
+	{VI_CSI_3_ERROR_STATUS, VI_CSI_3_WD_CTRL},
+	{VI_CSI_4_ERROR_STATUS, VI_CSI_4_WD_CTRL},
+	{VI_CSI_5_ERROR_STATUS, VI_CSI_5_WD_CTRL},
 };
 
-static inline struct vi *to_vi(struct tegra_drm_client *client)
+static const int mask_reg_table[] = {
+	VI_CFG_INTERRUPT_MASK_0,
+	VI_CSI_0_ERROR_INT_MASK_0,
+	VI_CSI_1_ERROR_INT_MASK_0,
+	VI_CSI_2_ERROR_INT_MASK_0,
+	VI_CSI_3_ERROR_INT_MASK_0,
+	VI_CSI_4_ERROR_INT_MASK_0,
+	VI_CSI_5_ERROR_INT_MASK_0,
+	VI_CSI_0_WD_CTRL,
+	VI_CSI_1_WD_CTRL,
+	VI_CSI_2_WD_CTRL,
+	VI_CSI_3_WD_CTRL,
+	VI_CSI_4_WD_CTRL,
+	VI_CSI_5_WD_CTRL,
+};
+
+static const int status_reg_table[] = {
+	VI_CSI_0_ERROR_STATUS,
+	VI_CSI_1_ERROR_STATUS,
+	VI_CSI_2_ERROR_STATUS,
+	VI_CSI_3_ERROR_STATUS,
+	VI_CSI_4_ERROR_STATUS,
+	VI_CSI_5_ERROR_STATUS,
+	VI_CFG_INTERRUPT_STATUS_0,
+};
+
+static struct vi *to_vi(struct tegra_drm_client *client)
 {
 	return container_of(client, struct vi, client);
 }
 
-static inline void vi_writel(struct vi *vi, u32 v, u32 r)
+static u32 vi_readl(struct vi *vi, u32 r)
+{
+	return readl(vi->regs + r);
+}
+
+static void vi_writel(struct vi *vi, u32 v, u32 r)
 {
 	writel(v, vi->regs + r);
+}
+
+static void clear_state(struct vi *tegra_vi, int addr)
+{
+	u32 val;
+
+	val = vi_readl(tegra_vi, addr);
+	vi_writel(tegra_vi, val, addr);
+}
+
+static void mask_interrupts(struct vi *tegra_vi)
+{
+	int i;
+
+	/* Mask all VI interrupts */
+	for (i = 0; i < ARRAY_SIZE(mask_reg_table); i++)
+		vi_writel(tegra_vi, 0, mask_reg_table[i]);
+}
+
+static void clear_interrupts(struct vi *tegra_vi)
+{
+	int i;
+
+	/* Clear all VI interrupt state registers */
+	for (i = 0; i < ARRAY_SIZE(status_reg_table); i++)
+		clear_state(tegra_vi, status_reg_table[i]);
+}
+
+static int vi_enable_irq(struct vi *tegra_vi)
+{
+	mask_interrupts(tegra_vi);
+	clear_interrupts(tegra_vi);
+	enable_irq(tegra_vi->vi_irq);
+
+	return 0;
+}
+
+static int vi_disable_irq(struct vi *tegra_vi)
+{
+	disable_irq(tegra_vi->vi_irq);
+	mask_interrupts(tegra_vi);
+	clear_interrupts(tegra_vi);
+
+	return 0;
+}
+
+static irqreturn_t vi_checkwd(struct vi *tegra_vi, int stream)
+{
+	int val;
+
+	if (stream >= NUM_VI_CHANS)
+		return IRQ_NONE;
+
+	val = vi_readl(tegra_vi, wd_reg_table[stream].err_status_addr);
+	if (val & WATCHDOG_INT) {
+		vi_writel(tegra_vi, 0, wd_reg_table[stream].wd_ctrl_addr);
+		vi_writel(tegra_vi, WATCHDOG_INT,
+			wd_reg_table[stream].err_status_addr);
+		queue_work(tegra_vi->vi_workqueue, &tegra_vi->mfi_cb_work);
+		return IRQ_HANDLED;
+	}
+
+	return IRQ_NONE;
+}
+
+static irqreturn_t vi_isr(int irq, void *dev_id)
+{
+	struct vi *tegra_vi = (struct vi *)dev_id;
+	int i;
+	irqreturn_t result;
+
+	dev_dbg(tegra_vi->dev, "%s: ++", __func__);
+
+	for (i = 0; i < NUM_VI_CHANS; i++)
+		result = vi_checkwd(tegra_vi, i);
+
+	clear_interrupts(tegra_vi);
+
+	return result;
+}
+
+static int vi_intr_init(struct vi *tegra_vi)
+{
+	struct platform_device *ndev = container_of(tegra_vi->dev,
+					struct platform_device, dev);
+	int ret;
+
+	dev_dbg(tegra_vi->dev, "%s: ++", __func__);
+
+	tegra_vi->vi_irq = platform_get_irq(ndev, 0);
+	if (tegra_vi->vi_irq < 0) {
+		dev_err(tegra_vi->dev, "missing vi irq\n");
+		return tegra_vi->vi_irq;
+	}
+
+	ret = request_irq(tegra_vi->vi_irq, vi_isr, 0,
+			dev_name(tegra_vi->dev), tegra_vi);
+	if (ret) {
+		dev_err(tegra_vi->dev, "failed to get vi irq\n");
+		return -EBUSY;
+	}
+
+	disable_irq(tegra_vi->vi_irq);
+
+	return 0;
+}
+
+static int vi_intr_free(struct vi *tegra_vi)
+{
+	dev_dbg(tegra_vi->dev, "%s: ++", __func__);
+
+	free_irq(tegra_vi->vi_irq, tegra_vi);
+
+	return 0;
+}
+
+int tegra_vi_register_mfi_cb(callback cb, void *cb_arg)
+{
+	if (mfi_callback || mfi_callback_arg) {
+		pr_err("cb already registered\n");
+		return -1;
+	}
+
+	mutex_lock(&vi_isr_lock);
+	mfi_callback = cb;
+	mfi_callback_arg = cb_arg;
+	mutex_unlock(&vi_isr_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_vi_register_mfi_cb);
+
+int tegra_vi_unregister_mfi_cb(void)
+{
+	mutex_lock(&vi_isr_lock);
+	mfi_callback = NULL;
+	mfi_callback_arg = NULL;
+	mutex_unlock(&vi_isr_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(tegra_vi_unregister_mfi_cb);
+
+static void vi_mfi_worker(struct work_struct *vi_work)
+{
+	if (mfi_callback == NULL) {
+		pr_err("NULL MFI callback\n");
+		return;
+	}
+	mutex_lock(&vi_isr_lock);
+	mfi_callback(mfi_callback_arg);
+	mutex_unlock(&vi_isr_lock);
 }
 
 static int vi_slcg_handler(struct notifier_block *nb,
@@ -92,6 +270,12 @@ static int vi_power_off(struct device *dev)
 {
 	struct vi *vi = dev_get_drvdata(dev);
 	int err;
+
+	err = vi_disable_irq(vi);
+	if (err) {
+		dev_err(dev, "%s: vi_disable_irq failed\n", __func__);
+		return err;
+	}
 
 	err = reset_control_assert(vi->rst);
 	if (err)
@@ -133,6 +317,12 @@ static int vi_power_on(struct device *dev)
 	}
 
 	vi_writel(vi, T12_CG_2ND_LEVEL_EN, T12_VI_CFG_CG_CTRL);
+
+	err = vi_enable_irq(vi);
+	if (err) {
+		dev_err(dev, "%s: vi_enable_irq failed\n", __func__);
+		return err;
+	}
 
 	return 0;
 }
@@ -387,12 +577,29 @@ static int vi_probe(struct platform_device *pdev)
 	tegra_slcg_register_notifier(vi->config->powergate_id,
 		&vi->slcg_notifier);
 
+	/* create vi workqueue */
+	vi->vi_workqueue = alloc_workqueue("vi_workqueue",
+					WQ_HIGHPRI | WQ_UNBOUND, 1);
+	if (!vi->vi_workqueue) {
+		dev_err(dev, "Failed to allocated vi_workqueue");
+		err = -ENOMEM;
+		goto error_slcg;
+	}
+
+	/* Init mfi callback work */
+	INIT_WORK(&vi->mfi_cb_work, vi_mfi_worker);
+
+	/* Init VI IRQs */
+	err = vi_intr_init(vi);
+	if (err < 0)
+		goto error_workqueue;
+
 	platform_set_drvdata(pdev, vi);
 
 	err = host1x_client_register(&vi->client.base);
 	if (err < 0) {
 		dev_err(dev, "failed to register host1x client: %d\n", err);
-		goto error_slcg;
+		goto error_intr_init;
 	}
 
 	err = vi_power_on(&pdev->dev);
@@ -412,9 +619,13 @@ static int vi_probe(struct platform_device *pdev)
 
 error_client_unregister:
 	host1x_client_unregister(&vi->client.base);
+error_intr_init:
+	vi_intr_free(vi);
+error_workqueue:
+	destroy_workqueue(vi->vi_workqueue);
 error_slcg:
 	tegra_slcg_unregister_notifier(vi->config->powergate_id,
-				       &vi->slcg_notifier);
+				&vi->slcg_notifier);
 	return err;
 }
 
@@ -429,6 +640,9 @@ static int vi_remove(struct platform_device *pdev)
 	if (err < 0)
 		dev_err(&pdev->dev, "failed to unregister host1x client: %d\n",
 			err);
+
+	vi_intr_free(vi);
+	destroy_workqueue(vi->vi_workqueue);
 
 	tegra_slcg_unregister_notifier(vi->config->powergate_id,
 		&vi->slcg_notifier);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e4cdf6_1b77fb04",
+        "filename": "include/linux/moduleparam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-10-23T19:02:58Z",
+      "side": 1,
+      "message": "lets remove the wireles-4.2 comment. LGTM other than that.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 45
+      },
+      "revId": "b62bafa2251f89e3c843596cb3f7c6bf91436c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -871,7 +871,7 @@
 				regulator-ramp-delay-scale = <200>;
 				regulator-always-on;
 				regulator-boot-on;
-				maxim,fps-source = <FPS_SRC_1>;
+				maxim,fps-source = <FPS_SRC_NONE>;
 				maxim,fps-power-up-period = <3>;
 				maxim,fps-power-down-period = <4>;
 			};

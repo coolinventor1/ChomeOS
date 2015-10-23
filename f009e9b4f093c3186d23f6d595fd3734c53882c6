@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f6ceb575_64222445",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-23T21:18:32Z",
+      "side": 1,
+      "message": "If this functionality is related to our FW implementation then it is also a board-specific configuration and we need to have a DTS property for it.\n\nIf we add a register to volatile array then it will be reset to zero at suspend/resume cycle. It might not not be what products without FW support want.",
+      "parentUuid": "d6ae1193_9b578f3b",
+      "revId": "f009e9b4f093c3186d23f6d595fd3734c53882c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b795e1_f9589718",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 2

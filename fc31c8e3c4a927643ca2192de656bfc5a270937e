@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6ae1193_1ef28dcb",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-10-23T22:29:11Z",
+      "side": 1,
+      "message": "Why do we need this check? Would we be called if hid is not claimed by input?",
+      "revId": "fc31c8e3c4a927643ca2192de656bfc5a270937e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

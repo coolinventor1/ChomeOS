@@ -2553,6 +2553,43 @@
 			};
 		};
 
+		lucidsensorhub_reset_active: lucidsensoryhub_reset {
+			mux {
+				pins = "gpio115";
+				function = "gpio";
+			};
+			config {
+				bias-pull-up;
+				drive-strength = <12>;
+				output-high;
+			};
+		};
+
+		lucidsensorhub_int_active: lucidsensorhub_int {
+			mux {
+				pins = "gpio120";
+				function = "gpio";
+			};
+			config {
+				bias-pull-down;
+				input-enable;
+			};
+		};
+
+		lucid_board_info_active: lucid_board_info {
+			// These GPIOs give board information
+			// Stereo/TOF, IPD, Vert/Horiz, 2-bit board ID 100=LSB.
+			mux {
+				pins = "gpio96", "gpio97", "gpio98",
+					"gpio99", "gpio100";
+				function = "gpio";
+			};
+			config {
+				bias-pull-down;
+				input-enable;
+			};
+		};
+
 		ap2mdm {
 			ap2mdm_active: ap2mdm_active {
 				mux {

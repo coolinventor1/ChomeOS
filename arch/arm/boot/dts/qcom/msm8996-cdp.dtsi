@@ -788,6 +788,22 @@
 		vdd-supply = <&spi_eth_vreg>;
 		reset-gpios = <&tlmm 79 0>;
 	};
+
+	lucidsensorhub@0 {
+		compatible = "qcom,lucidsensorhub";
+		spi-max-frequency = <19200000>;
+		reg = <0>;
+		pinctrl-names = "reset";
+		pinctrl-0 = <&lucidsensorhub_reset_active
+			     &lucidsensorhub_int_active
+			     &lucid_board_info_active>;
+		interrupts-parent = <&tlmm>;
+		interrupt-names = "lucidsensorhub";
+		interrupts = <120 0>;
+		lucidsensorhub,reset-gpio = <&tlmm 115 0>;
+		lucidsensorhub,int-gpio = <&tlmm 120 0>;
+		lucidsensorhub,board_id-gpio = <&tlmm 99 0>, <&tlmm 100 0>;
+	};
 };
 
 &wil6210 {

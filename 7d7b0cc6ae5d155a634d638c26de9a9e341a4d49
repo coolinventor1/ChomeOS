@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "966c9916_16cedc93",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2015-10-23T02:14:51Z",
+      "side": 1,
+      "message": "+1 for wucheng\u0027s comment.\n\nBesides, just noticed that \"allow_zero_bytesused\" is submitted in v3.14, while this CL is in v3.18. Would it be good to keep vb2 similar between versions? It confused me.",
+      "range": {
+        "startLine": 600,
+        "startChar": 27,
+        "endLine": 600,
+        "endChar": 37
+      },
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6551d3b_f7bd20ed",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2015-10-23T02:14:51Z",
+      "side": 1,
+      "message": "Add a comment saying it will be filled by dambuf\u0027s lenght? In that case, why bother to clear it here?",
+      "range": {
+        "startLine": 1236,
+        "startChar": 23,
+        "endLine": 1236,
+        "endChar": 29
+      },
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96fbb933_24e2f6b2",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 1
@@ -42,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "16fee96f_32c9708c",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2015-10-23T02:14:51Z",
+      "side": 1,
+      "message": "same here. remove the line?",
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5605c1fc_bc6ce1f2",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 1
@@ -53,6 +116,30 @@
       "writtenOn": "2015-10-22T06:30:38Z",
       "side": 1,
       "message": "We need to call buf_finish here.",
+      "range": {
+        "startLine": 1628,
+        "startChar": 10,
+        "endLine": 1628,
+        "endChar": 11
+      },
+      "revId": "7d7b0cc6ae5d155a634d638c26de9a9e341a4d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5666a137_94b02417",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2015-10-23T02:14:51Z",
+      "side": 1,
+      "message": "Maybe not, the qbuf operatoin is failed. The driver don\u0027t need to handle this case.",
+      "parentUuid": "5605c1fc_bc6ce1f2",
       "range": {
         "startLine": 1628,
         "startChar": 10,

@@ -1,6 +1,9 @@
 #ifndef __SOC_MEDIATEK_MTKSIP_H
 #define __SOC_MEDIATEK_MTKSIP_H
 
+#define MTK_SIP_PWR_ON_MTCMOS			0x82000402
+#define MTK_SIP_PWR_OFF_MTCMOS			0x82000403
+
 int mtk_sip_simple_call(unsigned long func_id,
 			unsigned long a1,
 			unsigned long a2,

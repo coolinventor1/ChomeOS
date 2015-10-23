@@ -42,4 +42,10 @@ config MTK_SIP
 	depends on HAVE_SMCCC
 	help
 	Say yes here to add support for the MediaTek SIP call.
+config MTK_MTCMOS_SIP
+	bool "MediaTek MTCMOS SIP Support"
+	depends on MTK_SCPSYS
+	select MTK_SIP
+	help
+	Say yes here to add support MTCMOS hardware control via SIP call.
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6ae1193_38fe891e",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-23T19:28:44Z",
+      "side": 1,
+      "message": "Does this volatility depend on DSP fw implementation or *any* implementation will modify the register?",
+      "revId": "f009e9b4f093c3186d23f6d595fd3734c53882c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_f9589718",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-10-23T19:28:44Z",
+      "side": 1,
+      "message": "You need to remove these 2 lines above.",
+      "revId": "f009e9b4f093c3186d23f6d595fd3734c53882c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

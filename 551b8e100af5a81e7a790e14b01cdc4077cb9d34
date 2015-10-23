@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6b795e1_7ccb95a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "Need BUG\u003d and TEST\u003d.",
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_3ecbd1dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "NVIDIA bug numbers don\u0027t mean anything to Google, so remove.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_009a2adf",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "nit: Extra space",
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_27c9f88b",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "Can we do this in vi.c\u0027s probe?  That\u0027s usually where we get resources.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 2
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76dac536_c603f88e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "We probably want to re-enable irq on failure paths?  Also, that last return isn\u0027t undoing the previous power off operations on failure, but that\u0027s not your fault.  Maybe worth fixing while you\u0027re tweaking the error paths anyway, though.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 54
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_642780ec",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "Do we really want to succeed vi_power_on() call even if this fails?  That\u0027s inconsistent with how vi_power_off() works, as you have it.  If you want to fail vi_power_on() call on vi_enable_irq() failure, then you probably want to undo previous operations as well.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 13
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_e0c376bd",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "This allocation needs to be freed (destroy_workqueue()?) on error paths, as well as the remove method of this driver.",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 33
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_de381596",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-23T23:42:17Z",
+      "side": 1,
+      "message": "We\u0027re just returning with err as some uninitialized value if this fails.  I\u0027m surprised the compiler didn\u0027t catch this.",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 2
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

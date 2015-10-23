@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56a1415d_6511fc69",
+        "filename": "arch/arm/boot/dts/armada-38x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-23T15:54:15Z",
+      "side": 1,
+      "message": "below \"armada-38x\" is used....I realize spi might be different - but was the same naming convention was considered?",
+      "revId": "c04bfaa47ea1b249d31779801f33f9d8a29567e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "369ccd29_ef896928",
+        "filename": "arch/arm/boot/dts/armada-38x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-23T15:54:15Z",
+      "side": 1,
+      "message": "Olof, are devices typically listed in order of address or name?",
+      "revId": "c04bfaa47ea1b249d31779801f33f9d8a29567e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

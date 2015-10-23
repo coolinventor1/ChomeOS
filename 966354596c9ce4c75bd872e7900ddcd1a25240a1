@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16b509da_3d491ba3",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-23T20:31:07Z",
+      "side": 1,
+      "message": "Locking here hurts performance significantly.  nouveau_bo_sync() -\u003e nouveau_fence_sync() only access fifo in nv17_fence implementation which we do not use.  Also as I check nv17_fence_sync() again, it does not work if cli-\u003emutex is already held.  So probably nv17_fence implementation is out of maintenance in the first place anyway.",
+      "parentUuid": "d6d53101_c0d3dee4",
+      "range": {
+        "startLine": 1289,
+        "startChar": 7,
+        "endLine": 1289,
+        "endChar": 35
+      },
+      "revId": "966354596c9ce4c75bd872e7900ddcd1a25240a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e941ce_fc37a912",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 5

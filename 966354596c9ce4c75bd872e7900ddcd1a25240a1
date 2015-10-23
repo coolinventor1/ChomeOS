@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6d53101_c0d3dee4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-23T18:22:04Z",
+      "side": 1,
+      "message": "strictly you need to lock here",
+      "range": {
+        "startLine": 1289,
+        "startChar": 7,
+        "endLine": 1289,
+        "endChar": 35
+      },
+      "revId": "966354596c9ce4c75bd872e7900ddcd1a25240a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_fc37a912",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-23T18:22:04Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 1433,
+        "startChar": 7,
+        "endLine": 1433,
+        "endChar": 35
+      },
+      "revId": "966354596c9ce4c75bd872e7900ddcd1a25240a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

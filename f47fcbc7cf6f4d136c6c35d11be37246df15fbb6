@@ -16,6 +16,24 @@
       "revId": "f47fcbc7cf6f4d136c6c35d11be37246df15fbb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6529150_3875c98b",
+        "filename": "Documentation/devicetree/bindings/sound/rt5677.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2015-10-23T15:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59725292_c8cb7fdb",
+      "revId": "f47fcbc7cf6f4d136c6c35d11be37246df15fbb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

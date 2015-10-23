@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6ae1193_9b578f3b",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-10-23T21:06:29Z",
+      "side": 1,
+      "message": "It depends on the DSP firmware. Currently the hotwording firmware uses this register to turn on LDO1 at fw init, and enable PLL2 after hotword detection. PLL2 is used to boost DSP bus clock for fast SPI transfer of audio samples.",
+      "parentUuid": "d6ae1193_38fe891e",
+      "revId": "f009e9b4f093c3186d23f6d595fd3734c53882c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b795e1_f9589718",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 2

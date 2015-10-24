@@ -22,6 +22,30 @@
       "revId": "64fe36631843c2865c1b2ab19c267117583ed0bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d4992f_b6a928b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2015-10-24T01:15:24Z",
+      "side": 1,
+      "message": "It is for the voltages other than the second last since we might running out of the LUT entries to call find_vdd_map_entry_exact() on that v_opp (the second last), that\u0027s why we need this fix.\n\nNote: Currently we have 33 LUT entries and 13 DFLL calculated voltage ladders (v_opp).",
+      "parentUuid": "3675adb9_877c56e6",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "64fe36631843c2865c1b2ab19c267117583ed0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

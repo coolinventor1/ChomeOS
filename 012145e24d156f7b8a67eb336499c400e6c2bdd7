@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6ceb575_6a274bec",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_display.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-24T00:02:06Z",
+      "side": 1,
+      "message": "also need lock",
+      "range": {
+        "startLine": 759,
+        "startChar": 8,
+        "endLine": 759,
+        "endChar": 30
+      },
+      "revId": "012145e24d156f7b8a67eb336499c400e6c2bdd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

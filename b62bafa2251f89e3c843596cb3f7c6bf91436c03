@@ -22,6 +22,30 @@
       "revId": "b62bafa2251f89e3c843596cb3f7c6bf91436c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_a2b97a53",
+        "filename": "include/linux/moduleparam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-10-24T03:39:09Z",
+      "side": 1,
+      "message": "This CL has been gutted and replaced with the UPSTREAM equivalent patch (to match what dtor asked for in 3.14).\nPTAL once I\u0027ve uploaded patch 2.",
+      "parentUuid": "36e4cdf6_1b77fb04",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 45
+      },
+      "revId": "b62bafa2251f89e3c843596cb3f7c6bf91436c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

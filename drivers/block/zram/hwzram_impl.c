@@ -43,7 +43,7 @@ static DEFINE_SPINLOCK(hwzram_list_lock);
 
 static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
-static bool hwzram_force_timer = true;
+static bool hwzram_force_timer = false;
 
 /*
  * TODO:
@@ -339,16 +339,16 @@ static void abort_incomplete_descriptors(struct hwzram_impl *hwz)
 static void hwzram_impl_timer_fn(unsigned long data)
 {
 	struct hwzram_impl *hwz = (void *)data;
-	unsigned int compr, decompr, error;
+	u64 compr, decompr, error;
 	unsigned long flags;
-	u64 intrp_sts = hwzram_read_register(hwz, ZRAM_INTRP_STS);
 
-	pr_devel("%s: (%s) intrp_sts 0x%llx\n", hwz->name, __func__,
-		(unsigned long long)intrp_sts);
+	compr   = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP);
+	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP);
+	error   = hwzram_read_register(hwz, ZRAM_INTRP_STS_ERROR);
 
-	compr   = ZRAM_INTRP_STS_COMPR(intrp_sts);
-	decompr = ZRAM_INTRP_STS_DECOMPR(intrp_sts);
-	error   = ZRAM_INTRP_STS_ERROR(intrp_sts);
+	pr_devel("%s: (%s) error 0x%llx compr 0x%llx decompr 0x%llx\n",
+		 hwz->name, __func__, (unsigned long long)error,
+		 (unsigned long long)compr, (unsigned long long)decompr);
 
 	/* !!! if error handle errors */
 	if (error) {
@@ -356,6 +356,19 @@ static void hwzram_impl_timer_fn(unsigned long data)
 		hwzram_impl_dump_regs(hwz);
 		return;
 	}
+
+	/* !!! handle decompr */
+	if (decompr) {
+		pr_warn("decompr interrupt NOT handled 0x%llx\n", decompr);
+		hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP,
+				      (unsigned long long)decompr);
+		/* !!! hack finishme */
+		if (!hwz->need_timer)
+			return;
+	}
+
+	if (compr)
+		hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
 
 	spin_lock_irqsave(&hwz->fifo_lock, flags);
 	error = hwzram_read_register(hwz, ZRAM_ERR_COND);
@@ -368,13 +381,12 @@ static void hwzram_impl_timer_fn(unsigned long data)
 		return;
 	}
 
-	/* always update index, we can race with interrupt clearing */
-	update_complete_index(hwz);
-
-	if (compr) {
-		hwzram_write_register(hwz, ZRAM_INTRP_STS,
-				      1 << ZRAM_INTRP_STS_COMPR_SHIFT);
-	}
+	/* need a loop since we can race with interrupt clearing */
+	do {
+		/* clear interrupt first, then process */
+		hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
+		update_complete_index(hwz);
+	} while ((compr = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP)));
 
 	if ((hwz->need_timer) && (hwz->write_index != hwz->complete_index))
 		hwzram_impl_rearm_timer(hwz);
@@ -702,7 +714,9 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	hwzram_compr_fifo_init(hwz);
 
 	/* enable all the interrupts */
-	hwzram_write_register(hwz, ZRAM_INTRP_MASK, 0ULL);
+	hwzram_write_register(hwz, ZRAM_INTRP_MASK_ERROR, 0ULL);
+	hwzram_write_register(hwz, ZRAM_INTRP_MASK_CMP, 0ULL);
+	hwzram_write_register(hwz, ZRAM_INTRP_MASK_DCMP, 0ULL);
 
 	return hwz;
 

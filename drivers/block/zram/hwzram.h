@@ -1,3 +1,12 @@
+/*
+ * GOOGLE INC CONFIDENTIAL PROPRIETARY
+ * Copyright 2015 Google Inc. All Rights Reserved.
+ *
+ * This file contains information which is the proprietary property
+ * of Google Inc.  This file is confidential and its contents may not
+ * be disclosed without the expressed written consent of Google Inc.
+ */
+
 #ifndef _HWZRAM_H_
 #define _HWZRAM_H_
 
@@ -87,8 +96,6 @@ struct compr_desc_0 {
       /* pad out the rest of the word */
       uint64_t padding:60;
     } s1;
-
-    /* This is the mask to apply when extracting the address */
 #define ZRAM_COMPR_DESC_0_SRC_MASK ~(0xFULL)
     uint64_t src_addr;
   } u1;
@@ -106,9 +113,6 @@ struct compr_desc_1 {
 
 	/* 32-bit word 1 */
 	union {
-
-	  /* This is the mask to apply when extracting the address */
-#define ZRAM_COMPR_DESC_1_SRC_MASK ~((1ULL << 23) - 1)
 		uint32_t src_addr:23;
 		struct {
 			unsigned int buf_sel:6;           /* [5:0] */
@@ -124,6 +128,12 @@ struct compr_desc_1 {
 	/* 32-bit words 2 - 7 */
 	uint32_t dst_addr[ZRAM_NUM_OF_FREE_BLOCKS];
 };
+
+/* Type 1 descriptors pack the destination addresses in more tightly */
+#define ZRAM_TYPE1_DEST_SHIFT 5
+
+#define COMPR_DESC_0_SIZE sizeof(struct compr_desc_0)
+#define COMPR_DESC_1_SIZE sizeof(struct compr_desc_1)
 
 /*
  * We're using a scheme for encoding the size of an aligned buffer
@@ -141,30 +151,45 @@ struct compr_desc_1 {
 /* Convert from a physical address and size to an encoded address */
 #define PHYS_ADDR_TO_ENCODED(addr, size) ((addr) | (1ull << (ffs(size) - 2)))
 
-
 /* register definitions */
 
 #define HWZRAM_REGS_SIZE 0x1000
 
-#define ZRAM_HWID          0x000
-#define ZRAM_HWFEATURES    0x008
-#define ZRAM_HWFEATURES2   0x010
-#define ZRAM_GCTRL         0x030
-#define ZRAM_INTRP_STS     0x040
-#define ZRAM_INTRP_MASK    0x048
-#define ZRAM_ERR_COND      0x080
-#define ZRAM_ERR_ADDR      0x088
-#define ZRAM_ERR_CMD       0x090
-#define ZRAM_ERR_CNT       0x098
-#define ZRAM_ERR_MSK       0x0A0
-#define ZRAM_PMON_0        0x0C0
-#define ZRAM_PMON_1        0x0C8
-#define ZRAM_PMON_CTRL     0x0D0
-#define ZRAM_BUSCFG        0x100
-#define ZRAM_BUSCFG2       0x108
-#define ZRAM_PROT          0x110
-#define ZRAM_DBGCTRL       0x200
-#define ZRAM_DBGBUF        0x208
+#define ZRAM_HWID                0x000
+#define ZRAM_HWFEATURES          0x008
+#define ZRAM_HWFEATURES2         0x010
+#define ZRAM_GCTRL               0x030
+#define ZRAM_INTRP_STS_ERROR     0x040
+#define ZRAM_INTRP_MASK_ERROR    0x048
+#define ZRAM_INTRP_STS_CMP       0x050
+#define ZRAM_INTRP_MASK_CMP      0x058
+#define ZRAM_INTRP_STS_DCMP      0x060
+#define ZRAM_INTRP_MASK_DCMP     0x068
+#define ZRAM_ERR_COND            0x080
+#define ZRAM_ERR_ADDR            0x088
+#define ZRAM_ERR_CMD             0x090
+#define ZRAM_ERR_CNT             0x098
+#define ZRAM_ERR_MSK             0x0A0
+#define ZRAM_PMON_0              0x0C0
+#define ZRAM_PMON_1              0x0C8
+#define ZRAM_PMON_2              0x0D0
+#define ZRAM_PMON_0_CFG          0x0E0
+#define ZRAM_PMON_1_CFG          0x0E8
+#define ZRAM_PMON_2_CFG          0x0F0
+#define ZRAM_BUSCFG              0x100
+#define ZRAM_BUSCFG2             0x108
+#define ZRAM_PROT                0x110
+#define ZRAM_INTCFG              0x118
+#define ZRAM_BUSCFG3             0x120
+#define ZRAM_DBGCTRL             0x200
+#define ZRAM_DBGSEL              0x208
+#define ZRAM_DBGBUF              0x210
+#define ZRAM_DBGSTMBUF           0x218
+#define ZRAM_DBGMEMADDR          0x220
+#define ZRAM_DBGMASK             0x228
+#define ZRAM_DBGMATCH            0x230
+#define ZRAM_DBGTRIGMASK         0x238
+#define ZRAM_DBGTRIGMATCH        x240
 
 #define SHIFT_AND_MASK(val, shift, mask) \
   (((val) >> (uint64_t)shift) & (uint64_t)(mask))
@@ -177,10 +202,50 @@ struct compr_desc_1 {
 #define ZRAM_FEATURES2_DECOMPR_CMDS_MASK    0xFFULL
 #define ZRAM_FEATURES2_DESC_TYPE_SHIFT         5ULL
 #define ZRAM_FEATURES2_DESC_TYPE_MASK        0x7ULL
-#define ZRAM_INTRP_STS_ERROR_SHIFT             0ULL
-#define ZRAM_INTRP_STS_COMPR_SHIFT             1ULL
-#define ZRAM_INTRP_STS_DECOMPR_SHIFT           2ULL
 #define ZRAM_GCTRL_RESET_SHIFT                 0ULL
+
+#define ZRAM_ERR_COND_ERROR_OVERFLOW_SHIFT   36ULL
+#define ZRAM_ERR_COND_ERROR_VEC_SHIFT         8ULL
+#define ZRAM_ERR_COND_ERR_CNT_OV_SHIFT        7ULL
+#define ZRAM_ERR_COND_Q_HALT_SHIFT            6ULL
+#define ZRAM_ERR_COND_D_CMD_ERR_SHIFT         5ULL
+#define ZRAM_ERR_COND_C_CMD_ERR_SHIFT         4ULL
+#define ZRAM_ERR_COND_COR_SHIFT               3ULL
+#define ZRAM_ERR_COND_UNC_SHIFT               2ULL
+#define ZRAM_ERR_COND_DEV_FATAL_SHIFT         1ULL
+#define ZRAM_ERR_COND_SYS_FATAL_SHIFT         0ULL
+#define ZRAM_ERR_ADDR_LOG_ADDR_MASK       0xFFFFFFFFC0LL
+#define ZRAM_ERR_ADDR_LOG_ADDR_VLD_SHIFT      1ULL
+#define ZRAM_ERR_ADDR_LOG_BUSY_SHIFT          0ULL
+#define ZRAM_ERR_CMD_LOG_BUS_ID_MASK       0xFFULL
+#define ZRAM_ERR_CMD_LOG_BUS_ID_SHIFT        40ULL
+#define ZRAM_ERR_CMD_LOG_CMD_MASK          0xFFULL
+#define ZRAM_ERR_CMD_LOG_CMD_SHIFT           32ULL
+#define ZRAM_ERR_CMD_LOG_INDEX_MASK      0xFFFFULL
+#define ZRAM_ERR_CMD_LOG_INDEX_SHIFT         16ULL
+#define ZRAM_ERR_CMD_LOG_BARRIER_SHIFT        9ULL
+#define ZRAM_ERR_CMD_LOG_BUS_ID_VLD_SHIFT     8ULL
+#define ZRAM_ERR_CMD_LOG_INDEX_VLD_SHIFT      7ULL
+#define ZRAM_ERR_CMD_LOG_CMD_VLD_SHIFT        6ULL
+#define ZRAM_ERR_CMD_LOG_PAYLOAD_SHIFT        5ULL
+#define ZRAM_ERR_CMD_LOG_DESCR_SHIFT          4ULL
+#define ZRAM_ERR_CMD_LOG_WRITE_SHIFT          3ULL
+#define ZRAM_ERR_CMD_LOG_READ_SHIFT           2ULL
+#define ZRAM_ERR_CMD_LOG_COMPRESS_SHIFT       1ULL
+#define ZRAM_ERR_CMD_LOG_DECOMPRESS_SHIFT     0ULL
+
+// bits of error vec and error overflow
+// in google implementation
+#define ZRAM_ERR_DBG_BIT              9ULL
+#define ZRAM_ERR_DSIZE_BIT            8ULL
+#define ZRAM_ERR_DENGINE_BIT          7ULL
+#define ZRAM_ERR_BAD_DESC_BIT         6ULL
+#define ZRAM_ERR_DEC_BIT              5ULL
+#define ZRAM_ERR_SLV_BIT              4ULL
+#define ZRAM_ERR_D_PIPE_TO_BIT        3ULL
+#define ZRAM_ERR_C_PIPE_TO_BIT        2ULL
+#define ZRAM_ERR_UR_BIT               1ULL
+#define ZRAM_ERR_BUS_TO_BIT           0ULL
 
 #define ZRAM_HWID_VENDOR(val)           SHIFT_AND_MASK(val, 16, 0xFFFF)
 #define ZRAM_HWID_DEVICE(val)           SHIFT_AND_MASK(val,  0, 0xFFFF)
@@ -191,9 +256,6 @@ struct compr_desc_1 {
 #define ZRAM_FEATURES2_DECOMPR_CMDS(val) SHIFT_AND_MASK(val,  8, 0xFF)
 #define ZRAM_FEATURES2_DESC_TYPE(val)   SHIFT_AND_MASK(val,  5, 0x7)
 #define ZRAM_FEATURES2_FIFOS(val)       SHIFT_AND_MASK(val,  0, 0x1F)
-#define ZRAM_INTRP_STS_ERROR(val)       SHIFT_AND_MASK(val,  0, 0x1)
-#define ZRAM_INTRP_STS_COMPR(val)       SHIFT_AND_MASK(val,  1, 0x1)
-#define ZRAM_INTRP_STS_DECOMPR(val)     SHIFT_AND_MASK(val,  2, 0xFF)
 
 #define ZRAM_VENDOR_ID_GOOGLE   0
 #define ZRAM_VENDOR_ID_MEDIATEK 1
@@ -285,5 +347,8 @@ enum decompr_status_flags {
 
 /* convert from a register offset to a register set */
 #define ZRAM_DCMD_REGSET(offset) (((offset) & ZRAM_DCMD_MASK) >> 6)
+
+/* (so far) everything above this offset is related to decompression */
+#define ZRAM_DECOMPRESSION_REG_BASE ZRAM_DCMD_CSIZE(0)
 
 #endif /* _HWZRAM_H_ */

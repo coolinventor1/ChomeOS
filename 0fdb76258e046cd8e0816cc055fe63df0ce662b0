@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6d8bd3b_d3b65462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-10-26T15:27:56Z",
+      "side": 1,
+      "message": "Consider tweaking your changes to the \u0027cherry-pick -x\u0027 default format.\n\nI don\u0027t see this particular variation of \u0027cherry-pick -x\u0027 format in recent git history. I see a near-match to the format by a Googler (Jakub) or two-- mainly in the bluetooth subsystem-- but no exact match.\n\nThe most common pattern in the past several months has been the Link: pattern, which is widely seen in git history in the past several months.",
+      "revId": "0fdb76258e046cd8e0816cc055fe63df0ce662b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -182,6 +182,10 @@ struct mwifiex_ds_tx_ba_stream_tbl {
 
 #define DBG_CMD_NUM	5
 
+struct tdls_peer_info {
+	u8 peer_addr[ETH_ALEN];
+	};
+
 struct mwifiex_debug_info {
 	unsigned int debug_mask;
 	u32 int_counter;
@@ -194,6 +198,9 @@ struct mwifiex_debug_info {
 	u32 rx_tbl_num;
 	struct mwifiex_ds_rx_reorder_tbl rx_tbl
 		[MWIFIEX_MAX_RX_BASTREAM_SUPPORTED];
+	u32 tdls_peer_num;
+	struct tdls_peer_info tdls_list
+		[MWIFIEX_MAX_TDLS_PEER_SUPPORTED];
 	u16 ps_mode;
 	u32 ps_state;
 	u8 is_deep_sleep;
@@ -212,6 +219,7 @@ struct mwifiex_debug_info {
 	u32 num_cmd_assoc_failure;
 	u32 num_tx_timeout;
 	u32 num_cmd_timeout;
+	u8 is_cmd_timedout;
 	u16 timeout_cmd_id;
 	u16 timeout_cmd_act;
 	u16 last_cmd_id[DBG_CMD_NUM];

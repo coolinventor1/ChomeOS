@@ -20,6 +20,8 @@
 #ifndef _MWIFIEX_UTIL_H_
 #define _MWIFIEX_UTIL_H_
 
+struct mwifiex_private;
+
 struct mwifiex_dma_mapping {
 	dma_addr_t addr;
 	size_t len;
@@ -72,5 +74,8 @@ static inline dma_addr_t MWIFIEX_SKB_DMA_ADDR(struct sk_buff *skb)
 
 	return mapping.addr;
 }
+
+int mwifiex_debug_info_to_buffer(struct mwifiex_private *priv, char *buf,
+			struct mwifiex_debug_info *info);
 
 #endif /* !_MWIFIEX_UTIL_H_ */

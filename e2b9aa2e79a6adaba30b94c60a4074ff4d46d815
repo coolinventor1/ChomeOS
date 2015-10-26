@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36e4cdf6_1abb6cf8",
+        "filename": "drivers/base/power/wakeup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-10-26T23:20:17Z",
+      "side": 1,
+      "message": "I see. This is new.",
+      "range": {
+        "startLine": 449,
+        "startChar": 5,
+        "endLine": 449,
+        "endChar": 15
+      },
+      "revId": "e2b9aa2e79a6adaba30b94c60a4074ff4d46d815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1006,7 +1006,7 @@ mwifiex_cmd_timeout_func(unsigned long function_context)
 		mwifiex_init_fw_complete(adapter);
 
 	if (adapter->if_ops.read_regs)
-		adapter->if_ops.read_regs(adapter);
+		adapter->if_ops.read_regs(adapter, NULL);
 
 	if (adapter->if_ops.fw_dump)
 		adapter->if_ops.fw_dump(adapter);

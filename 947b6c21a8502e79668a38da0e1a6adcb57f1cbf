@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6ae1193_47f7d8ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-10-26T16:26:41Z",
+      "side": 1,
+      "message": "Is this change or entire series dependent on an FSP change? Put a CQ-DEPEND field in the appropriate patch(es)\u0027s commit message.",
+      "revId": "947b6c21a8502e79668a38da0e1a6adcb57f1cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_49efed23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-10-26T16:26:41Z",
+      "side": 1,
+      "message": "Consider tweaking your changes to the \u0027cherry-pick -x\u0027 default format.\n\nI don\u0027t see this particular variation of \u0027cherry-pick -x\u0027 format in recent git history. I see a near-match to the format by a Googler (Jakub) or two-- mainly in the bluetooth subsystem-- but not an exact match.",
+      "revId": "947b6c21a8502e79668a38da0e1a6adcb57f1cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

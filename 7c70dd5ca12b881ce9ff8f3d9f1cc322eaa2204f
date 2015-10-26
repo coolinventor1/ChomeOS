@@ -52,6 +52,24 @@
       "revId": "7c70dd5ca12b881ce9ff8f3d9f1cc322eaa2204f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_ceda2381",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-26T06:39:44Z",
+      "side": 1,
+      "message": "No - if these are the only two changes, then your schedule sounds perfect.  I hope Will or Robin has time to review your mtk iommu series soon (for v4.4).",
+      "parentUuid": "36e4cdf6_0a36c3a8",
+      "revId": "7c70dd5ca12b881ce9ff8f3d9f1cc322eaa2204f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

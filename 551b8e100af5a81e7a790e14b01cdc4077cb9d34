@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "76d48537_ed46a53c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Got this comment on all the changes, wasn\u0027t aware about chrome kernel gerrit guidelines.\nIs there any wiki I can refer?",
+      "parentUuid": "d6ae1193_3ecbd1dc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6d53101_26e3c2ba",
         "filename": "drivers/gpu/drm/tegra/vi-irq.c",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2015-10-23T23:50:47Z",
       "side": 1,
       "message": "Also, not sure if we need these EXPORT_SYMBOL thingies since we\u0027re only (I think) using these calls within the same driver.  Just prototyping the functions by way of header file should be sufficient.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_7ba9dffc",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Yes, can be removed. Will correct it.",
+      "parentUuid": "d6d53101_26e3c2ba",
       "range": {
         "startLine": 97,
         "startChar": 0,
@@ -82,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "d6ae1193_ec9c53de",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Will correct it.",
+      "parentUuid": "16b509da_009a2adf",
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96df3923_27c9f88b",
         "filename": "drivers/gpu/drm/tegra/vi-irq.c",
         "patchSetId": 1
@@ -93,6 +159,30 @@
       "writtenOn": "2015-10-23T23:42:17Z",
       "side": 1,
       "message": "Can we do this in vi.c\u0027s probe?  That\u0027s usually where we get resources.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 2
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_ca7e9be1",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Its being called in vi\u0027s probe only. Same driver, different files.",
+      "parentUuid": "96df3923_27c9f88b",
       "range": {
         "startLine": 186,
         "startChar": 0,
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "96df3923_cdb07518",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "I see your point. Will add error labels for failures.",
+      "parentUuid": "76dac536_c603f88e",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 54
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36e4cdf6_642780ec",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 1
@@ -139,6 +253,30 @@
       "writtenOn": "2015-10-23T23:42:17Z",
       "side": 1,
       "message": "Do we really want to succeed vi_power_on() call even if this fails?  That\u0027s inconsistent with how vi_power_off() works, as you have it.  If you want to fail vi_power_on() call on vi_enable_irq() failure, then you probably want to undo previous operations as well.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 13
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_9b278352",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Got it, will correct it.",
+      "parentUuid": "36e4cdf6_642780ec",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -174,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "36e4cdf6_4a7c4be5",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Will correct it.",
+      "parentUuid": "16b509da_e0c376bd",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 33
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6ae1193_de381596",
         "filename": "drivers/gpu/drm/tegra/vi.c",
         "patchSetId": 1
@@ -185,6 +347,30 @@
       "writtenOn": "2015-10-23T23:42:17Z",
       "side": 1,
       "message": "We\u0027re just returning with err as some uninitialized value if this fails.  I\u0027m surprised the compiler didn\u0027t catch this.",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 497,
+        "endChar": 2
+      },
+      "revId": "551b8e100af5a81e7a790e14b01cdc4077cb9d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_227f349c",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-10-26T13:06:55Z",
+      "side": 1,
+      "message": "Agreed, need to return proper error, but yes strangely it got compiled.",
+      "parentUuid": "d6ae1193_de381596",
       "range": {
         "startLine": 494,
         "startChar": 0,

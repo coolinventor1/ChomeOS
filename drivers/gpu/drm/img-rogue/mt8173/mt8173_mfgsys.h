@@ -57,6 +57,8 @@ struct mfgsys_fv_table {
 
 struct mtk_mfg_base {
 	struct platform_device *pdev;
+	struct platform_device *mfg_2d_pdev;
+	struct platform_device *mfg_async_pdev;
 
 	struct clk **top_clk;
 	void __iomem *reg_base;

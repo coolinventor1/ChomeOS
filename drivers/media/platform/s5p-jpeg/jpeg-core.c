@@ -2588,6 +2588,7 @@ static int s5p_jpeg_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 	DEFINE_DMA_ATTRS(attrs);
+	struct clk *mout_jpeg, *sclk_cpll;
 
 	/* JPEG IP abstraction struct */
 	jpeg = devm_kzalloc(&pdev->dev, sizeof(struct s5p_jpeg), GFP_KERNEL);
@@ -2639,9 +2640,23 @@ static int s5p_jpeg_probe(struct platform_device *pdev)
 	}
 	dev_dbg(&pdev->dev, "clock source %p\n", jpeg->clk);
 
+	mout_jpeg = clk_get(&pdev->dev, "mout_jpeg");
+	if (IS_ERR(mout_jpeg))
+		dev_info(&pdev->dev, "mout_jpeg clock not available\n");
+
+	sclk_cpll = clk_get(&pdev->dev, "sclk_cpll");
+	if (IS_ERR(mout_jpeg))
+		dev_info(&pdev->dev, "sclk_cpll clock not available\n");
+
+	clk_set_parent(mout_jpeg, sclk_cpll);
+	clk_put(sclk_cpll);
+	clk_put(mout_jpeg);
+
 	jpeg->sclk = clk_get(&pdev->dev, "sclk");
 	if (IS_ERR(jpeg->sclk))
 		dev_info(&pdev->dev, "sclk clock not available\n");
+
+	clk_set_rate(jpeg->sclk, 166500*1000);
 
 	/* v4l2 device */
 	ret = v4l2_device_register(&pdev->dev, &jpeg->v4l2_dev);

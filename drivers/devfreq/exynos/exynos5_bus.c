@@ -125,7 +125,7 @@ exynos5_int_volt_orig[ASV_GROUP_10+1][LV_4] = {
 
 static struct int_clk_table aclk_166[] = {
 	{LV_0, 167000},
-	{LV_1, 111000},
+	{LV_1, 167000},
 	{LV_2,  83000},
 	{LV_3,  83000},
 	{LV_4,  42000},

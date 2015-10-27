@@ -106,7 +106,7 @@ static ssize_t mem_used_total_show(struct device *dev,
 
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram)) {
- 		/* struct hwzram_meta *meta = hwzram->meta; */
+		/* struct hwzram_meta *meta = hwzram->meta; */
 		/* val = zs_get_total_pages(meta->mem_pool); */
 		val = hwzram_impl_get_total_used(hwzram->hwz);
 	}
@@ -175,7 +175,7 @@ static ssize_t mem_used_max_store(struct device *dev,
 	if (init_done(hwzram)) {
 		/* struct hwzram_meta *meta = hwzram->meta; */
 		/* atomic_long_set(&hwzram->stats.max_used_pages, */
-		/* 		zs_get_total_pages(meta->mem_pool)); */
+		/*		zs_get_total_pages(meta->mem_pool)); */
 	}
 	up_read(&hwzram->init_lock);
 
@@ -325,8 +325,31 @@ static void hwzram_free_page(struct hwzram *hwzram, size_t index)
 	}
 }
 
+static void hwzram_impl_decompr_cb(struct hwzram_impl_completion *cmpl)
+{
+	struct bio *bio = cmpl->data;
+	u32 index = cmpl->index;
+	unsigned int compr_size = cmpl->compr_size;
+
+	pr_devel("%s: index %u size %u cmpl->decompr_status %u flags %u\n",
+		 __func__, index, compr_size, cmpl->decompr_status,
+		 cmpl->flags);
+
+	if (cmpl->decompr_status == DCMD_STATUS_DECOMPRESSED) {
+		if (cmpl->flags) {
+			set_bit(BIO_UPTODATE, &bio->bi_flags);
+			bio_endio(bio, 0);
+		}
+	} else {
+		bio_io_error(bio);
+	}
+
+	kfree(cmpl);
+}
+
 static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
-			  u32 index, int offset, struct bio *bio)
+			    u32 index, int offset, struct bio *bio,
+			    bool last)
 {
 	int ret;
 	struct page *page;
@@ -341,6 +364,10 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 	    !compr_size) {
 		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 		handle_zero_page(bvec);
+		if (last) {
+			set_bit(BIO_UPTODATE, &bio->bi_flags);
+			bio_endio(bio, 0);
+		}
 		return 0;
 	}
 
@@ -362,11 +389,29 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 	if (copied)
 		ret = hwzram_impl_copy_buf(hwzram->hwz, page,
 				   meta->table[index].compressed_buffers);
-	else
-		ret = hwzram_impl_decompress_page_atomic(hwzram->hwz, page,
-				   hwzram_get_obj_size(meta, index),
-				   meta->table[index].compressed_buffers);
+	else {
+		int ret;
+		struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),
+							      GFP_ATOMIC);
+		if (!cmpl) {
+			ret = -ENOMEM;
+			goto out;
+		}
 
+		if (last)
+			cmpl->flags = 1;
+		cmpl->index = index;
+		cmpl->decompr_status = DCMD_STATUS_IDLE;
+		cmpl->hwzram = hwzram;
+		cmpl->data = bio;
+		cmpl->compr_size = hwzram_get_obj_size(meta, index);
+		cmpl->callback = hwzram_impl_decompr_cb;
+		memcpy(cmpl->buffers, meta->table[index].compressed_buffers,
+		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
+
+		ret = hwzram_impl_decompress_page(hwzram->hwz, page, cmpl);
+	}
+out:
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 	return ret;
@@ -387,7 +432,7 @@ static inline void update_used_max(struct hwzram *hwzram,
 	} while (old_max != cur_max);
 }
 
-static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
+static void hwzram_impl_compr_cb(struct hwzram_impl_completion *cmpl)
 {
 	struct hwzram *hwzram = cmpl->hwzram;
 	struct bio *bio = cmpl->data;
@@ -401,7 +446,7 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	hwzram_free_page(hwzram, index);
 
-	if (cmpl->status == HWZRAM_ZERO) {
+	if (cmpl->compr_status == HWZRAM_ZERO) {
 		hwzram_set_flag(meta, index, HWZRAM_DRV_ZERO);
 		atomic64_inc(&hwzram->stats.zero_pages);
 	}
@@ -409,10 +454,10 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	memcpy(meta->table[index].compressed_buffers, cmpl->buffers,
 	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
-	if (cmpl->status == HWZRAM_COMPRESSED)
-	  	hwzram_set_obj_size(meta, index, compr_size);
+	if (cmpl->compr_status == HWZRAM_COMPRESSED)
+		hwzram_set_obj_size(meta, index, compr_size);
 
-	if (cmpl->status == HWZRAM_COPIED)
+	if (cmpl->compr_status == HWZRAM_COPIED)
 		hwzram_set_obj_size(meta, index, UNCOMPRESSED_BLOCK_SIZE);
 
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
@@ -422,11 +467,13 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 	atomic64_inc(&hwzram->stats.pages_stored);
 	/* update_used_max(hwzram, cmpl->used_size); */
 
-	if ((cmpl->status == HWZRAM_COPIED) ||
-	    (cmpl->status == HWZRAM_COMPRESSED) ||
-	    (cmpl->status == HWZRAM_ZERO)) {
-		set_bit(BIO_UPTODATE, &bio->bi_flags);
-		bio_endio(bio, 0);
+	if ((cmpl->compr_status == HWZRAM_COPIED) ||
+	    (cmpl->compr_status == HWZRAM_COMPRESSED) ||
+	    (cmpl->compr_status == HWZRAM_ZERO)) {
+		if (cmpl->flags) {
+			set_bit(BIO_UPTODATE, &bio->bi_flags);
+			bio_endio(bio, 0);
+		}
 	} else {
 		bio_io_error(bio);
 	}
@@ -435,39 +482,42 @@ static void hwzram_impl_cb(struct hwzram_impl_completion *cmpl)
 }
 
 static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
-			     int offset, struct bio *bio)
+			     int offset, struct bio *bio, bool last)
 {
 	int ret;
 	struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),
 						      GFP_ATOMIC);
+
 	/* !!! make this a static allocation of fifo_size */
 	if (!cmpl) {
 		ret = -ENOMEM;
 		goto out;
 	}
 
+	if (last)
+		cmpl->flags = 1;
 	cmpl->index = index;
-	cmpl->status = HWZRAM_IDLE;
+	cmpl->compr_status = HWZRAM_IDLE;
 	cmpl->hwzram = hwzram;
 	cmpl->data = bio;
-	cmpl->callback = hwzram_impl_cb;
+	cmpl->callback = hwzram_impl_compr_cb;
 	ret = hwzram_impl_compress_page(hwzram->hwz, bvec->bv_page, cmpl);
 out:
 	return ret;
 }
 
 static int hwzram_bvec_rw(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
-			int offset, struct bio *bio)
+			  int offset, struct bio *bio, bool last)
 {
 	int ret;
 	int rw = bio_data_dir(bio);
 
 	if (rw == READ) {
 		atomic64_inc(&hwzram->stats.num_reads);
-		ret = hwzram_bvec_read(hwzram, bvec, index, offset, bio);
+		ret = hwzram_bvec_read(hwzram, bvec, index, offset, bio, last);
 	} else {
 		atomic64_inc(&hwzram->stats.num_writes);
-		ret = hwzram_bvec_write(hwzram, bvec, index, offset, bio);
+		ret = hwzram_bvec_write(hwzram, bvec, index, offset, bio, last);
 	}
 
 	if (unlikely(ret)) {
@@ -663,8 +713,23 @@ static int __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 		return 0;
 	}
 
+	pr_devel("%s: bio bi_phys_segments %u bi_remaining = %u bi_vcnt = %u\n",
+	       __func__, bio->bi_phys_segments, atomic_read(&bio->bi_remaining),
+	       bio->bi_vcnt);
+
 	bio_for_each_segment(bvec, bio, iter) {
+		int segment = 0;
+		bool last = false;
 		int max_transfer_size = PAGE_SIZE - offset;
+
+		/* !!! hack to deal with large bios */
+		if (iter.bi_size == bvec.bv_len)
+			last = true;
+
+		pr_devel("%s: segment %d bvec.bv_len = %u iter.bi_sector = %lu "
+			 "iter.bi_size = %u iter.bi_idx = %u iter.bi_bvec_done = %u last = %u\n",
+			 __func__, segment, bvec.bv_len, iter.bi_sector, iter.bi_size,
+			 iter.bi_idx, iter.bi_bvec_done, last);
 
 		if (bvec.bv_len > max_transfer_size) {
 			/*
@@ -681,24 +746,20 @@ static int __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
 			bv.bv_len = max_transfer_size;
 			bv.bv_offset = bvec.bv_offset;
 
-			if (hwzram_bvec_rw(hwzram, &bv, index, offset, bio) < 0)
+			if (hwzram_bvec_rw(hwzram, &bv, index, offset, bio, last) < 0)
 				goto out;
 
 			bv.bv_len = bvec.bv_len - max_transfer_size;
 			bv.bv_offset += max_transfer_size;
-			if (hwzram_bvec_rw(hwzram, &bv, index + 1, 0, bio) < 0)
+			if (hwzram_bvec_rw(hwzram, &bv, index + 1, 0, bio, last) < 0)
 				goto out;
-		} else
-			if (hwzram_bvec_rw(hwzram, &bvec, index, offset, bio) < 0)
+		} else {
+			if (hwzram_bvec_rw(hwzram, &bvec, index, offset, bio, last) < 0)
 				goto out;
+		}
 
 		update_position(&index, &offset, &bvec);
-	}
-
-	/* !!! clean up */
-	if (bio_data_dir(bio) == READ) {
-		set_bit(BIO_UPTODATE, &bio->bi_flags);
-		bio_endio(bio, 0);
+		segment++;
 	}
 
 	return 0;

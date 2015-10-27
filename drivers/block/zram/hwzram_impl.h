@@ -2,6 +2,7 @@
 #define _HWZRAM_IMPL_H_
 
 #include <asm/atomic.h>
+#include <linux/completion.h>
 #include <linux/dma-mapping.h>
 #include <linux/slab.h>
 #include "hwzram.h"
@@ -42,10 +43,14 @@ struct hwzram_impl_completion {
 	u32 index;
 	void *hwzram;
 	void *data;
+	uint32_t flags;
 
 	void (*callback)(struct hwzram_impl_completion *);
 
-	enum desc_status status;
+	/* used for returning status of a compression */
+	enum desc_status compr_status;
+
+	/* shared by compression and decompression */
 	uint16_t compr_size;
 
 	/* a copy of the source dma address, used by type 1 descriptors */
@@ -56,6 +61,18 @@ struct hwzram_impl_completion {
 	 * compression. The encoding includes the size.
 	 */
 	phys_addr_t buffers[HWZRAM_MAX_BUFFERS_USED];
+
+	/*** fields specific to a decompression ***/
+
+	/* used for returning status of a decompression */
+	enum decompr_status decompr_status;
+
+	/* copy of the destination dma address */
+	dma_addr_t daddr;
+
+	/* copy of dma mapped source buffers */
+	dma_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
+
 };
 
 #define HWZRAM_IMPL_MAX_NAME 8
@@ -126,8 +143,11 @@ struct hwzram_impl {
 	struct mutex cached_bufs_lock;
 	phys_addr_t cached_bufs[ZRAM_NUM_OF_FREE_BLOCKS];
 
-	/* array of locks for decompression */
-	spinlock_t *decompr_locks;
+	/* array of atomic variables to keep track of decompression sets*/
+	atomic_t *decompr_cmd_used;
+
+	/* !!! use a better constant for the max here */
+	struct hwzram_impl_completion *decompr_completions[16];
 
 	/* parent device */
 	struct device *dev;
@@ -170,11 +190,13 @@ void hwzram_impl_destroy(struct hwzram_impl *hwz);
 int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 			      struct hwzram_impl_completion *cmpl);
 
+int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
+				struct page *page,
+				struct hwzram_impl_completion *cmpl);
 
 int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       struct page *page,
-				       uint16_t compr_size,
-				       phys_addr_t *bufs);
+				       struct hwzram_impl_completion *cmpl);
 
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 			 phys_addr_t *buf);

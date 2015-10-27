@@ -44,11 +44,11 @@ static DEFINE_SPINLOCK(hwzram_list_lock);
 static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
 static bool hwzram_force_timer = false;
+/* static bool hwzram_force_atomic_decompress = false; */
 
 /*
  * TODO:
  *
- * use Decompression Interrupts
  * use Decompression result write
  * support hash option
  * support client specified buffers or sizes
@@ -329,11 +329,62 @@ static void abort_incomplete_descriptors(struct hwzram_impl *hwz)
 	     i = (i + 1) & hwz->fifo_index_mask) {
 		struct hwzram_impl_completion *cmpl = hwz->completions[i];
 		if (cmpl) {
-			cmpl->status = HWZRAM_ERROR_HALTED;
+			cmpl->compr_status = HWZRAM_ERROR_HALTED;
 			cmpl->callback(cmpl);
 			hwz->completions[i] = NULL;
 		}
 	}
+}
+
+static void hwzram_impl_put_decompr_index(struct hwzram_impl *hwz, int index);
+static void hwzram_impl_complete_decompression(struct hwzram_impl *hwz,
+					       int index)
+{
+	int i;
+	struct hwzram_impl_completion *cmpl = hwz->decompr_completions[index];
+	uint64_t dest_data = hwzram_read_register(hwz, ZRAM_DCMD_DEST(index));
+	unsigned int status = ZRAM_DCMD_DEST_STATUS(dest_data);
+
+	BUG_ON(!cmpl);
+	cmpl->decompr_status = status;
+	atomic64_inc(&hwz->stats.total_decompr_commands);
+
+	pr_devel("%s: [%u] status = %u\n",
+		 hwz->name, index, status);
+
+	if (status != HWZRAM_DCMD_DECOMPRESSED) {
+		pr_err("%s: bad status 0x%x\n", hwz->name, status);
+		hwzram_impl_dump_regs(hwz);
+	}
+
+	if (hwz->need_cache_invalidate || hwzram_force_non_coherent) {
+		dma_sync_single_range_for_cpu(hwz->dev,
+					      cmpl->daddr, 0,
+					      UNCOMPRESSED_BLOCK_SIZE,
+					      DMA_FROM_DEVICE);
+	}
+
+	if (hwzram_non_coherent(hwz)) {
+		for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+			if (!cmpl->dma_bufs[i])
+				continue;
+
+			dma_unmap_single(hwz->dev,
+					 ENCODED_ADDR_TO_PHYS(cmpl->dma_bufs[i]),
+					 ENCODED_ADDR_TO_SIZE(cmpl->dma_bufs[i]),
+					 DMA_TO_DEVICE);
+		}
+	}
+
+	if (cmpl->daddr) {
+		dma_unmap_page(hwz->dev, cmpl->daddr, UNCOMPRESSED_BLOCK_SIZE,
+			DMA_FROM_DEVICE);
+	}
+
+	hwzram_impl_put_decompr_index(hwz, index);
+	cmpl->callback(cmpl);
+
+	return;
 }
 
 static void hwzram_impl_timer_fn(unsigned long data)
@@ -341,6 +392,7 @@ static void hwzram_impl_timer_fn(unsigned long data)
 	struct hwzram_impl *hwz = (void *)data;
 	u64 compr, decompr, error;
 	unsigned long flags;
+	int i;
 
 	compr   = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP);
 	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP);
@@ -357,14 +409,14 @@ static void hwzram_impl_timer_fn(unsigned long data)
 		return;
 	}
 
-	/* !!! handle decompr */
 	if (decompr) {
-		pr_warn("decompr interrupt NOT handled 0x%llx\n", decompr);
 		hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP,
 				      (unsigned long long)decompr);
-		/* !!! hack finishme */
-		if (!hwz->need_timer)
-			return;
+		for (i = 0; i < 16; i++) {
+			if (decompr & (1 << i))
+				hwzram_impl_complete_decompression(hwz, i);
+		}
+		/* !!! handle late interrupts ? */
 	}
 
 	if (compr)
@@ -603,11 +655,11 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		goto out_unmap_regs;
 	}
 
-	hwz->decompr_locks = devm_kzalloc(hwz->dev,
-					  sizeof(spinlock_t) *
+	hwz->decompr_cmd_used = devm_kzalloc(hwz->dev,
+					  sizeof(atomic_t) *
 					  hwz->decompr_cmd_count,
 					  GFP_KERNEL);
-	if (!hwz->decompr_locks) {
+	if (!hwz->decompr_cmd_used) {
 		pr_err("%s unable to allocate memory for decompression\n",
 			hwz->name);
 		ret = -ENOMEM;
@@ -615,7 +667,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	}
 
 	for (i = 0; i < hwz->decompr_cmd_count; i++)
-		spin_lock_init(hwz->decompr_locks + i);
+		atomic_set(hwz->decompr_cmd_used + i, 0);
 
 	/*
 	 * driver allocates fifo in regular memory - dma non-coherent case
@@ -735,8 +787,8 @@ out_free_mem:
 	if (hwz->fifo_fixed)
 		devm_iounmap(hwz->dev, hwz->fifo);
 
-	if (hwz->decompr_locks)
-		devm_kfree(hwz->dev, hwz->decompr_locks);
+	if (hwz->decompr_cmd_used)
+		devm_kfree(hwz->dev, hwz->decompr_cmd_used);
 
 out_unmap_regs:
 	devm_iounmap(hwz->dev, hwz->regs);
@@ -940,7 +992,7 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 		 fifo_index, desc->u1.s1.status, desc->compr_len,
 		 &desc->u1.src_addr);
 
-	cmpl->status = desc->u1.s1.status;
+	cmpl->compr_status = desc->u1.s1.status;
 	cmpl->compr_size = desc->compr_len;
 	memset(cmpl->buffers, 0, sizeof(dma_addr_t) *
 	       HWZRAM_MAX_BUFFERS_USED);
@@ -954,7 +1006,7 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 			       DMA_TO_DEVICE);
 	}
 
-	switch (cmpl->status) {
+	switch (cmpl->compr_status) {
 	/* normal case, compression completed successfully or buffer copied */
 	case HWZRAM_COPIED:
 	case HWZRAM_COMPRESSED:
@@ -1014,7 +1066,7 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 	case HWZRAM_IDLE:
 	case HWZRAM_PEND:
 		pr_err("%s: descriptor 0x%x pend or idle 0x%x: ", hwz->name,
-		       fifo_index, cmpl->status);
+		       fifo_index, cmpl->compr_status);
 		{
 			int i;
 			uint32_t *p =  (uint32_t*)(hwz->fifo +
@@ -1173,21 +1225,59 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 }
 EXPORT_SYMBOL(hwzram_impl_compress_page);
 
+static int hwzram_impl_get_decompr_index(struct hwzram_impl *hwz,
+					 struct hwzram_impl_completion *cmpl)
+{
+	int i;
+	for (i = 0; i < hwz->decompr_cmd_count; i++) {
+		if (!atomic_cmpxchg(&hwz->decompr_cmd_used[i], 0, 1)) {
+			hwz->decompr_completions[i] = cmpl;
+			smp_wmb();
+			return i;
+		}
+	}
+
+	return -1;
+}
+
+static void hwzram_impl_put_decompr_index(struct hwzram_impl *hwz, int index)
+{
+	hwz->decompr_completions[index] = NULL;
+	smp_wmb();
+	atomic_set(&hwz->decompr_cmd_used[index], 0);
+}
+
 int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 				       struct page *page,
-				       uint16_t compr_size,
-				       phys_addr_t *bufs)
+				       struct hwzram_impl_completion *cmpl)
 {
 	unsigned int status, index, i, ret = 0;
-	unsigned long flags;
 	uint64_t csize_data, dest_data;
-	unsigned long timeout = jiffies + 100;
+	unsigned long timeout = jiffies + 100; /* !!! make this a parameter */
 	dma_addr_t daddr = 0;
 	phys_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
 	phys_addr_t page_phys = page_to_phys(page);
+	uint16_t compr_size = cmpl->compr_size;
+	phys_addr_t *bufs = cmpl->buffers;
 
 	preempt_disable();
+
+	/* make a static mapping of cpu to decompression command set */
 	index = smp_processor_id() % hwz->decompr_cmd_count;
+
+	/*
+	 * if that set is unavailable, bail out since this is supposed to be
+	 * atomic
+	 */
+
+	if (atomic_cmpxchg(&hwz->decompr_cmd_used[index], 0, 1)) {
+		pr_info("%s: unable to get lock on dcmd index %d\n",
+			__func__, index);
+		preempt_enable();
+		return -EBUSY;
+	}
+	hwz->decompr_completions[index] = cmpl;
+	smp_wmb();
 
 	pr_devel("%s: cpu %u cmd set [%u] size 0x%x dest %pa\n",
 		 __func__, smp_processor_id(), index, compr_size, &page_phys);
@@ -1212,7 +1302,7 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 
 	dest_data |= ((uint64_t)HWZRAM_DCMD_PEND) << ZRAM_DCMD_DEST_STATUS_SHIFT;
 
-	spin_lock_irqsave(&hwz->decompr_locks[index], flags);
+	/* spin_lock_irqsave(&hwz->decompr_locks[index], flags); */
 
 	hwzram_write_register(hwz, ZRAM_DCMD_CSIZE(index), csize_data);
 
@@ -1262,6 +1352,7 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 		status = ZRAM_DCMD_DEST_STATUS(dest_data);
 	} while(status == HWZRAM_DCMD_PEND);
 
+	cmpl->decompr_status = status;
 	pr_devel("%s: [%u] status = %u\n",
 		 hwz->name, index, status);
 
@@ -1280,7 +1371,9 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 	}
 
 out_dma_unmap:
-	spin_unlock_irqrestore(&hwz->decompr_locks[index], flags);
+	/* spin_unlock_irqrestore(&hwz->decompr_locks[index], flags); */
+	/* mutex_unlock(&hwz->decompr_locks[index]); */
+	hwzram_impl_put_decompr_index(hwz, index);
 	preempt_enable();
 
 	if (hwzram_non_coherent(hwz)) {
@@ -1304,6 +1397,119 @@ out_dma_unmap:
 	return ret;
 }
 EXPORT_SYMBOL(hwzram_impl_decompress_page_atomic);
+
+int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
+				struct page *page,
+				struct hwzram_impl_completion *cmpl)
+{
+	unsigned int index, i, ret = 0;
+	uint64_t csize_data, dest_data;
+	dma_addr_t daddr = 0;
+	phys_addr_t page_phys = page_to_phys(page);
+	uint16_t compr_size = cmpl->compr_size;
+
+	/* if we have a lot of command sets (or forced) try to do it atomically */
+	/*
+	if (hwzram_force_atomic_decompress || hwz->decompr_cmd_count >= num_present_cpus()) {
+		ret = hwzram_impl_decompress_page_atomic(hwz, page, cmpl);
+		cmpl->callback(cmpl);
+		return ret;
+	}
+	*/
+
+	index = hwzram_impl_get_decompr_index(hwz, cmpl);
+
+	pr_devel("%s: cmd set [%u] size 0x%x dest %pa\n",
+		 __func__, index, compr_size, &page_phys);
+
+	memcpy(cmpl->dma_bufs, cmpl->buffers,
+	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
+
+	csize_data = compr_size << ZRAM_DCMD_CSIZE_SIZE_SHIFT;
+	dest_data = page_to_phys(page);
+
+	if (hwzram_non_coherent(hwz)) {
+		daddr = dest_data = dma_map_page(hwz->dev, page, 0,
+						 UNCOMPRESSED_BLOCK_SIZE,
+						 DMA_FROM_DEVICE);
+		if (dma_mapping_error(hwz->dev, daddr)) {
+			pr_err("%s: error mapping page 0x%llx for "
+			       "decompression\n",
+			       hwz->name, dest_data);
+			preempt_enable();
+			return -ENOMEM;
+		}
+	}
+	cmpl->daddr = daddr;
+
+	dest_data |= ((uint64_t)HWZRAM_DCMD_PEND) << ZRAM_DCMD_DEST_STATUS_SHIFT;
+	dest_data |= 1ULL << ZRAM_DCMD_DEST_INTR_SHIFT;
+
+	/* spin_lock_irqsave(&hwz->decompr_locks[index], flags); */
+
+	hwzram_write_register(hwz, ZRAM_DCMD_CSIZE(index), csize_data);
+
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+		unsigned int size = ENCODED_ADDR_TO_SIZE(cmpl->dma_bufs[i]);
+		uint64_t encoded_size = ffs(size) - ZRAM_MIN_SIZE_SHIFT;
+		uint64_t addr = ENCODED_ADDR_TO_PHYS(cmpl->dma_bufs[i]);
+		uint64_t data;
+
+		if (!cmpl->dma_bufs[i])
+			continue;
+
+		if (hwzram_non_coherent(hwz)) {
+			void *dest = phys_to_virt(addr);
+			addr = dma_map_single(hwz->dev, dest, size,
+					      DMA_TO_DEVICE);
+			if (dma_mapping_error(hwz->dev, addr)) {
+				pr_err("%s: error mapping buffer 0x%llx for "
+				       "decompression\n",
+				       hwz->name, addr);
+				ret = -ENOMEM;
+				cmpl->decompr_status = HWZRAM_DCMD_ERROR;
+				goto out_dma_unmap;
+			}
+			cmpl->dma_bufs[i] = PHYS_ADDR_TO_ENCODED(addr, size);
+			pr_devel("%s: [%u] dest %p dma_bufs[%u] = %pad (%u)\n",
+				hwz->name, index, dest, i, &cmpl->dma_bufs[i],
+				size);
+		}
+		data = addr | encoded_size << ZRAM_DCMD_BUF_SIZE_SHIFT;
+		pr_devel("%s [%u] buf %u data = 0x%llx\n", hwz->name, index, i,
+			 data);
+		hwzram_write_register(hwz, ZRAM_DCMD_BUF0(index) + (0x8 * i),
+				      data);
+	}
+	hwzram_write_register(hwz, ZRAM_DCMD_DEST(index), dest_data);
+
+	return 0;
+out_dma_unmap:
+	/* spin_unlock_irqrestore(&hwz->decompr_locks[index], flags); */
+
+	if (hwzram_non_coherent(hwz)) {
+		for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+			if (!cmpl->dma_bufs[i])
+				continue;
+
+			dma_unmap_single(hwz->dev,
+					 ENCODED_ADDR_TO_PHYS(cmpl->dma_bufs[i]),
+					 ENCODED_ADDR_TO_SIZE(cmpl->dma_bufs[i]),
+					 DMA_TO_DEVICE);
+		}
+	}
+
+	if (daddr) {
+		dma_unmap_page(hwz->dev, daddr, UNCOMPRESSED_BLOCK_SIZE,
+			DMA_FROM_DEVICE);
+	}
+
+	hwzram_impl_put_decompr_index(hwz, index);
+	cmpl->callback(cmpl);
+
+	return ret;
+}
+EXPORT_SYMBOL(hwzram_impl_decompress_page);
 
 int hwzram_cache_invl_buf(struct hwzram_impl *hwz, phys_addr_t paddr,
 			  size_t size)

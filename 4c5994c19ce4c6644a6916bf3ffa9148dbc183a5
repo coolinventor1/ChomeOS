@@ -1,0 +1,1449 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56e941ce_d151ee9e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Drop the empty lines",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_487ff09a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "delay.h shows up twice. Also, includes are supposed to be in alphabetical order.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d48537_27ce063e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "hdcp_en?\n\nAlso, this variable is only set to 1, once, and never to anything else.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_b1dd427c",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Return value should be 0 on success, negative on error.\n\nMany others below, please fix them.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_d1dace80",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Would a return work here? Or do you really need to read AUX_STATUS?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_dd12de21",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "just returrn the error",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_421b43ba",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "pbuf[i]",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_a3dfb9c2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "This test should be done much earlier (at the very least before the sp_reg_read call, maybe before ccount is written to AUX_CTRL, or removed altogether if this cannot happen).",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_11e5163e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Whoops? That\u0027s not good, that will corrupt some random memory as you use pbuf[i] above... remove that.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d48537_47aa3248",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Is that function really necessary? Can\u0027t you call sp_tx_aux_dpcdwrite_bytes(..., 1, \u0026data1)?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_83f39554",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "dev -\u003e \u0026anx78xx-\u003eclient-\u003edev, since you only use dev for debugging purpose.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_51187efc",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Is there any left-over caller for this function? If not, remove.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_3d4bc225",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "sizeof(*sp.edid_blocks)",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_710d7abd",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_c8513ef8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Also, what\u0027s the point if you only use XTAL_27M, and the content of this table is just {x/10, x} for all values?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_e84e0257",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "integrity",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_a8f79487",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "bandwidth",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_53631cd0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "remove double-space",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_7d454a0e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, I do not understand why you still use ds_port_preset if sp_tx_aux_dpcdread_bytes returns an error.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_911206db",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "You read that data but do not do anything with is. Is that intentional?\n\nAlso, please replace 0x0c by a decimal value (that\u0027s the length, right)?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_e20b7765",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_4847ee39",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Please comment that the fall-through is intentional.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_9d4a161c",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "GETTED? GOT?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d48537_67864ee2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Ignoring return value here?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_0835e6bc",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "More indent",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_02622b17",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "The fact that SC_WAITING_CABLE_TYPE \u003d SC_CHECK_CABLE_TYPE+5 makes this very difficult to understand.\n\nIt would not be easy to refactor as it is, but please consider when you move away from the periodic workqueue approach.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_a3833999",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "set_bits",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_c8e3fe8b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Remove that empty line",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_3d74a256",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "clear_bits?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_e8e0c281",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "int i;\n\nRest can be u8.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_22380f02",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "No error to return?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d53101_e7547138",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "I\u0027m surprised you still do so much work after this if edid_break is an error.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_e8219cb4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "You do not do anything with val.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_a8f87a2f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "128, and declare cnt as int.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_629be771",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Declare good edid as constant and do a memcmp?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d53101_872725eb",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "edid_break means edid_error, right?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_33d068b6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Use a for loop, simply, easier to understand.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_133284d4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "offset \u003d (count \u003d\u003d 2) ? 0x00 : 0x80;",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_e809a2ff",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "What is this doing here?!?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_d7aab356",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "No error handling?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_9d5cd6d8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "The 2 loops look very, very, similar to me. Except that this one looks broken. Please merge them.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_11d7d649",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "You updated sp.edid_blocks above, so I think you should re-run the checksum anyway, and get rid of sp.read_edid_flag.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_e8aa7c56",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Again, this comes from quite far, I\u0027m not sure if you should still be doing so much work after EDID fails to be read.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_488c500c",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Invert the test so you do not need an else branch.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_c3b91d53",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "I do not understand this. What does tx_test_edid mean? How is that related to colorspace?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_62168764",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "bool enable.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_08208665",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "enable?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_11b0b62a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Can you invert this test to reduce the indentation level?\n\nAlso, comment is confusing as if the test is false, it\u0027s an error (not just not \"one lane case\")",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_63b4d156",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Can you invert this test to reduce the indentation level?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_9dae9604",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "\u003d LT_WAIT_PLL_LOCK",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_51931e9a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "if (sp.tx_lt_state !\u003d LT_CHECK_LINK_BW)\n\nSo I think you can get rid of that test and just call break in the else branch.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_3775af8b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "\u003d LT_START",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_130444e5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "You do not do anything with val?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_33222876",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "use set_bit and clear_bit functions in this function, that will simplify the code a lot.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6ceb575_23d7294a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1921,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Looking at this code, I wonder if you can get rid of that state variable and infer the state from the register values.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_281d442f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "sp.tx_vo_state !\u003d VO_WAIT_TX_VIDEO_STABLE, so you can remove this and put the break in the else block above.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_f338b095",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "? What\u0027s the point of these 2 lines?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_37476f3b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_484b7024",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_6263e7d0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "hdcp_state (not hcdp)",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d53101_8779e5b5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Which makes the statement above useless as your reassign the state just below?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_8268fbaa",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Always false",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_e83b5c8f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "true. Please go through the code: use true/false for bool parameters.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_a26dffba",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "NOT_SUPPORTED. Also, I think this code is unreachable as hdcp_state will never be HDCP_NOT_SUPPORT.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_f1642a4d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ARRAY_SIZE(sp.tx_audioinfoframe.pb_byte)",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_1dfe06c8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Does this really need to be conditional? If audo is disabled already it should not hurt to disable it again...",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_43a0b5cc",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Whoops, you are taking a value from RX_P0, oring with AUD_EN, then writing to TX_P0.\n\nPlease use set_bits",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_c25113f8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "clear_bits",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_97df5bc3",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "I\u0027m surprised to see this again, I thought the function had been removed.\n\nPlease check https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d42082#c24 (point 3).\n\nAlso, I think there is a /1000 factor missing too.\n\nIf you take some values:\n512*192000/162000*32768 \u003d 12f0000\n\u003d\u003e That does not fit in 16 bits...",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_83c39d6a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2206,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "channel",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d48537_e778fe4a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "As mentioned a few times. Be explicit in which state you are checking, and the remove the test as it becomes obvious.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_bdcfd2b3",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "remove space in front of hdmi",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_885736b5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Waiting",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_537a3c7a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Please do not keep state in a static variable... This belongs in the anx78xx structure.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_a85cfad7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2287,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Please modify.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e941ce_a3c89985",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ARRAY_SIZE(sp.common_int_status.common_int)",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_f7edf776",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ARRAY_SIZE",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_1dd7e649",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "What is this about?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96df3923_885738b5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2606,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "ARRAY_SIZE",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_2868ea6b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "no static please, keep in  anx78xx struct",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_48c60ed7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "This is really confusing.\n\nWhy not calling sp_clean_system_status directly from the locations that set it to true?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16b509da_7741e721",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3141,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "No need for any of these if\u0027s, assign unconditionally.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6d8bd3b_68cbd2db",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "What is this function about?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36e4cdf6_7d9f0aa5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "Which buffer? Remove this.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6b795e1_d3848ca2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T06:56:39Z",
+      "side": 1,
+      "message": "DOWNSTREAM",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6b795e1_136a84d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T01:50:34Z",
+      "side": 1,
+      "message": "Apparently upstream is really close, so I\u0027ll try to push it there. WIP then.",
+      "parentUuid": "f6b795e1_82e2c0b0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "546e41f7c5a542f6fb26e639e84d4955d30a0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b509da_2975598b",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "56e941ce_3147723b",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T01:50:34Z",
+      "side": 1,
+      "message": "We could put a WARN_ON/BUG_ON in the functions, but since those are static, IMHO not really necessary.\n\nWe should catch such mistakes though, and arguably the right location would be to add that assertion in spi_sync_locked (currently it will run the _locked version without checking).",
+      "parentUuid": "16b509da_2975598b",
+      "range": {
+        "startLine": 106,
+        "startChar": 3,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "546e41f7c5a542f6fb26e639e84d4955d30a0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b795e1_c29cb837",
         "filename": "drivers/mfd/cros_ec_spi.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-10-26T15:30:44Z",
       "side": 1,
       "message": "Memory allocation can take a few us and there\u0027s no reason to hold the bus locked while you wait for the kzalloc.",
+      "range": {
+        "startLine": 552,
+        "startChar": 1,
+        "endLine": 552,
+        "endChar": 35
+      },
+      "revId": "546e41f7c5a542f6fb26e639e84d4955d30a0c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ae1193_df9f2cd0",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-27T01:50:34Z",
+      "side": 1,
+      "message": "Yeah, did that to simplify error-handling, but you\u0027re right, see next version.",
+      "parentUuid": "f6b795e1_c29cb837",
       "range": {
         "startLine": 552,
         "startChar": 1,

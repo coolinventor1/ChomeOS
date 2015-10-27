@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d6d53101_67edc1ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2015-10-27T07:05:15Z",
+      "side": 1,
+      "message": "All the other patches than this one do no depend on FSP change and can be actually merged. This one needs a change in FSP which is not yet uploaded. Hence not marking ready yet. When FSP patch is uploaded, I will add CQ-DEPEND.",
+      "parentUuid": "d6ae1193_47f7d8ba",
+      "revId": "947b6c21a8502e79668a38da0e1a6adcb57f1cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b509da_49efed23",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

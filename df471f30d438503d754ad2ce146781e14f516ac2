@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565141a7_9f441714",
+        "filename": "arch/arm/boot/dts/armada-38x.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1126594
+      },
+      "writtenOn": "2015-10-27T23:09:29Z",
+      "side": 1,
+      "message": "Have you test it against TOT chromeos-kernel-3_18?\nThe compatible sting for xor driver don\u0027t support a38x-xor",
+      "revId": "df471f30d438503d754ad2ce146781e14f516ac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7642c5df_fda447e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2015-10-27T19:55:36Z",
+      "side": 1,
+      "message": "Please provide a blurb about the nature of the conflict and how it was resolved.",
+      "revId": "34e9d8e586e11ef2b3a8c6c137747b0f0436355d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

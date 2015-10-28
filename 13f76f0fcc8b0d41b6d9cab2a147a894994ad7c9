@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d63d314e_54d42c1b",
+        "filename": "drivers/media/platform/Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-10-28T14:09:24Z",
+      "side": 1,
+      "message": "rename to mtk-mdp",
+      "parentUuid": "f65b156b_f98237ca",
+      "revId": "13f76f0fcc8b0d41b6d9cab2a147a894994ad7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36192d73_f315f00b",
         "filename": "drivers/media/platform/mt81xx-image-proc/mtk_imgproc_m2m.c",
         "patchSetId": 11

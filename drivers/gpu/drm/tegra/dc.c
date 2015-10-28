@@ -107,6 +107,53 @@ static void tegra_dc_stats_reset(struct tegra_dc_stats *stats)
 	stats->overflow = 0;
 }
 
+static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
+{
+	int err;
+
+	if (enable) {
+		err = clk_prepare_enable(dc->clk);
+		if (err < 0) {
+			dev_err(dc->dev,
+				"failed to enable dc clock: %d\n", err);
+			return;
+		}
+
+		if (dc->emc_clk) {
+			err = clk_prepare_enable(dc->emc_clk);
+			if (err < 0) {
+				dev_err(dc->dev,
+					"failed to enable emc clock: %d\n",
+					err);
+				goto err_emc_clk;
+			}
+		}
+
+		if (dc->emc_la_clk) {
+			err = clk_prepare_enable(dc->emc_la_clk);
+			if (err < 0) {
+				dev_err(dc->dev,
+					"failed to enable emc la clock: %d\n",
+					err);
+				goto err_emc_la_clk;
+			}
+		}
+	} else {
+		clk_disable_unprepare(dc->clk);
+		if (dc->emc_clk)
+			clk_disable_unprepare(dc->emc_clk);
+		if (dc->emc_la_clk)
+			clk_disable_unprepare(dc->emc_la_clk);
+	}
+
+	return;
+
+err_emc_la_clk:
+	clk_disable_unprepare(dc->emc_clk);
+err_emc_clk:
+	clk_disable_unprepare(dc->clk);
+}
+
 /*
  * Reads the active copy of a register. This takes the dc->lock spinlock to
  * prevent races with the VBLANK processing which also needs access to the
@@ -1377,6 +1424,8 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 
 	drm_crtc_vblank_off(crtc);
 
+	tegra_dc_clk_enable(dc, false);
+
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
 }
@@ -1575,8 +1624,11 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 
 	tegra_crtc_get_display_info(crtc);
 
-	if (dc->dpms == DRM_MODE_DPMS_OFF && dc->soc->has_powergate)
-		tegra_pmc_unpowergate(dc->powergate);
+	if (dc->dpms == DRM_MODE_DPMS_OFF) {
+		if (dc->soc->has_powergate)
+			tegra_pmc_unpowergate(dc->powergate);
+		tegra_dc_clk_enable(dc, true);
+	}
 
 	/*
 	 * If we're already initialized (ie: DPMS_ON || DPMS_STANDBY), don't re-
@@ -2715,6 +2767,15 @@ static int tegra_dc_init(struct host1x_client *client)
 		goto cleanup;
 	}
 
+	/*
+	 * Setting dc->clk to 480000000 is to avoid the fail of
+	 * setting clk rate when preparing this clk after the
+	 * dvfs is started. The default rate of dc->clk is beyond
+	 * the dvfs range.
+	 */
+	clk_set_rate(dc->clk, 480000000);
+	tegra_dc_clk_enable(dc, false);
+
 	/* Matches the ungate in probe() */
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
@@ -2733,6 +2794,9 @@ cleanup:
 		dc->domain = NULL;
 	}
 
+	clk_set_rate(dc->clk, 480000000);
+	tegra_dc_clk_enable(dc, false);
+
 	/* Matches the ungate in probe() */
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
@@ -2747,6 +2811,8 @@ static int tegra_dc_exit(struct host1x_client *client)
 
 	if (dc->soc->has_powergate)
 		tegra_pmc_unpowergate(dc->powergate);
+
+	tegra_dc_clk_enable(dc, true);
 
 	devm_free_irq(dc->dev, dc->irq, dc);
 
@@ -2766,6 +2832,8 @@ static int tegra_dc_exit(struct host1x_client *client)
 		iommu_detach_device(dc->domain, dc->dev);
 		dc->domain = NULL;
 	}
+
+	tegra_dc_clk_enable(dc, false);
 
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
@@ -3255,12 +3323,10 @@ static int tegra_dc_remove(struct platform_device *pdev)
 	tegra_slcg_unregister_notifier(dc->powergate,
 		&dc->slcg_notifier);
 
+	tegra_dc_clk_enable(dc, false);
+
 	if (dc->soc->has_powergate)
 		tegra_pmc_powergate(dc->powergate);
-
-	clk_disable_unprepare(dc->clk);
-	clk_disable_unprepare(dc->emc_clk);
-	clk_disable_unprepare(dc->emc_la_clk);
 
 	return 0;
 }

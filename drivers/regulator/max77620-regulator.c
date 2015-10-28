@@ -468,11 +468,16 @@ static int max77620_regulator_preinit(struct max77620_regulator *reg, int id)
 	reg->enable_power_mode[id] = MAX77620_POWER_MODE_NORMAL;
 
 	/*
-	 * If rails are externally control of FPS control then enable it
-	 * always.
+	 * If the rail is going to be put under FPS control, make sure it is
+	 * in a normal power mode first so that it can be enabled/disabled as
+	 * expected by the corresponding FPS.
+	 *
+	 * Note that POWER_MODE_NORMAL and POWER_MODE_DISABLE are equivalent
+	 * when a rail is under FPS control.
 	 */
 	if ((rpdata->fps_src != FPS_SRC_NONE) &&
-		(reg->current_power_mode[id] != reg->enable_power_mode[id])) {
+		(reg->current_power_mode[id] != MAX77620_POWER_MODE_NORMAL) &&
+		(reg->current_power_mode[id] != MAX77620_POWER_MODE_DISABLE)) {
 		ret = max77620_regulator_set_power_mode(reg,
 				reg->enable_power_mode[id], id);
 		if (ret < 0) {

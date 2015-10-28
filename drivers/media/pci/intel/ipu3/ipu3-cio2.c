@@ -816,7 +816,7 @@ static void cio2_vb2_return_all_buffers(struct cio2_queue *q,
 	}
 }
 
-static int cio2_vb2_queue_setup(struct vb2_queue *vq, const void *parg,
+static int cio2_vb2_queue_setup(struct vb2_queue *vq,
 				unsigned int *num_buffers,
 				unsigned int *num_planes,
 				unsigned int sizes[], void *alloc_ctxs[])

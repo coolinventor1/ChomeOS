@@ -812,6 +812,32 @@ static void jpeg_iommu_deinit(struct platform_device *pdev)
 	}
 }
 #endif
+
+static inline bool exynos4_jpeg_set_clock_parent(struct s5p_jpeg *jpeg)
+{
+	struct clk *mout_jpeg, *sclk_cpll;
+
+	mout_jpeg = clk_get(jpeg->dev, "mout_jpeg");
+	if (IS_ERR(mout_jpeg)) {
+		dev_err(jpeg->dev, "mout_jpeg clock not available\n");
+		return false;
+	}
+
+	sclk_cpll = clk_get(jpeg->dev, "sclk_cpll");
+	if (IS_ERR(sclk_cpll)) {
+		dev_err(jpeg->dev, "sclk_cpll clock not available\n");
+		clk_put(mout_jpeg);
+		return false;
+	}
+
+	clk_set_parent(mout_jpeg, sclk_cpll);
+	clk_put(sclk_cpll);
+	clk_put(mout_jpeg);
+
+	clk_set_rate(jpeg->sclk, 166500*1000);
+	return true;
+}
+
 /*
  * ============================================================================
  * Device file operations
@@ -2640,8 +2666,12 @@ static int s5p_jpeg_probe(struct platform_device *pdev)
 	dev_dbg(&pdev->dev, "clock source %p\n", jpeg->clk);
 
 	jpeg->sclk = clk_get(&pdev->dev, "sclk");
-	if (IS_ERR(jpeg->sclk))
+	if (IS_ERR(jpeg->sclk)) {
 		dev_info(&pdev->dev, "sclk clock not available\n");
+	} else if (jpeg->variant->version == SJPEG_EXYNOS4) {
+		if (!exynos4_jpeg_set_clock_parent(jpeg))
+			goto clk_get_rollback;
+	}
 
 	/* v4l2 device */
 	ret = v4l2_device_register(&pdev->dev, &jpeg->v4l2_dev);

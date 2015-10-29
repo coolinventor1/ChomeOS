@@ -122,6 +122,24 @@
       "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96cad9dc_b574aa8f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-10-29T08:45:19Z",
+      "side": 1,
+      "message": "Sorry, I do not get the reason for moving the \"enable the clock\" into \"set_nofb\". Is there anything better if doing the move? Or do you have any concern here?",
+      "parentUuid": "36a68d28_a5be329b",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

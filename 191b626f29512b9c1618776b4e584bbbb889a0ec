@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56ab01f0_d5268e55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-29T03:41:42Z",
+      "side": 1,
+      "message": "Most people still add CHROMIUM: prefix. This patch does not add the clock parent.\n\nCHROMIUM: dts: exynos5250: add clock source to JPEG.",
+      "revId": "191b626f29512b9c1618776b4e584bbbb889a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96cad9dc_daca35a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-29T03:41:42Z",
+      "side": 1,
+      "message": "Explain why we have to change it.",
+      "revId": "191b626f29512b9c1618776b4e584bbbb889a0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

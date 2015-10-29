@@ -2559,6 +2559,7 @@
 				function = "gpio";
 			};
 			config {
+				pins = "gpio115";
 				bias-pull-up;
 				drive-strength = <12>;
 				output-high;
@@ -2571,8 +2572,8 @@
 				function = "gpio";
 			};
 			config {
+				pins = "gpio120";
 				bias-pull-down;
-				input-enable;
 			};
 		};
 
@@ -2585,8 +2586,9 @@
 				function = "gpio";
 			};
 			config {
+				pins = "gpio96", "gpio97", "gpio98",
+					"gpio99", "gpio100";
 				bias-pull-down;
-				input-enable;
 			};
 		};
 

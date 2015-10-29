@@ -809,3 +809,7 @@
 &wil6210 {
 	status = "ok";
 };
+
+&pcie2 {
+	status = "disabled";
+};

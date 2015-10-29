@@ -625,6 +625,10 @@ config SPI_DW_MMIO
 #
 comment "SPI Protocol Masters"
 
+config SPI_LUCID
+	tristate "Lucid sensor-hub boot"
+	depends on SPI_QUP
+
 config SPI_SPIDEV
 	tristate "User mode SPI device driver support"
 	help

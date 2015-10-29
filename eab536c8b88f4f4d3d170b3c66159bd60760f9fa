@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7621e584_8e4a5f1f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-29T06:27:59Z",
+      "side": 1,
+      "message": "can we use dev_err instead? DRM_ERROR is for printing errors in drm framework.",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7621e584_ee49132a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-29T06:27:59Z",
+      "side": 1,
+      "message": "nit: normally we disable clock first, then powergates dc.",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7621e584_ae78fb49",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-29T06:27:59Z",
+      "side": 1,
+      "message": "Why disable dc clock here, then enable it in \"set_nofb\"? The dc clock is enabled in \"tegra_dc_probe\" and we can let it enabled.",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

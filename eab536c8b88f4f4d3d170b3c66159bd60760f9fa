@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76c565cc_b4b94eb8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-10-29T07:11:45Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "7621e584_8e4a5f1f",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7621e584_ee49132a",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b6d35d95_bb2c9fd0",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-10-29T07:11:45Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "7621e584_ee49132a",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7621e584_ae78fb49",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-10-29T06:27:59Z",
       "side": 1,
       "message": "Why disable dc clock here, then enable it in \"set_nofb\"? The dc clock is enabled in \"tegra_dc_probe\" and we can let it enabled.",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c565cc_149dc230",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-10-29T07:11:45Z",
+      "side": 1,
+      "message": "Yes, enable it in \"set_nofb\".\nIf not disable here, I need add a variant to check whether to enable clock when entering into \"set_nofb\"",
+      "parentUuid": "7621e584_ae78fb49",
       "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

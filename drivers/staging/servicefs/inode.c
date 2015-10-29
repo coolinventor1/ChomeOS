@@ -24,10 +24,14 @@
 #include <linux/servicefs.h>
 #include <linux/fsnotify.h>
 #include <linux/string.h>
+#include <linux/seq_file.h>
+#include <linux/parser.h>
 #include <linux/magic.h>
 #include <linux/slab.h>
 
 #include "servicefs_private.h"
+
+#define SERVICEFS_DEFAULT_MODE	0700
 
 static struct vfsmount *servicefs_mount;
 static int servicefs_mount_count;
@@ -175,15 +179,150 @@ static void servicefs_destroy_inode(struct inode *inode)
 	free_inode_nonrcu(inode);
 }
 
+struct servicefs_mount_opts {
+	kuid_t uid;
+	kgid_t gid;
+	umode_t mode;
+};
+
+enum {
+	Opt_uid,
+	Opt_gid,
+	Opt_mode,
+	Opt_err
+};
+
+static const match_table_t tokens = {
+	{Opt_uid, "uid=%u"},
+	{Opt_gid, "gid=%u"},
+	{Opt_mode, "mode=%o"},
+	{Opt_err, NULL}
+};
+
+struct servicefs_fs_info {
+	struct servicefs_mount_opts mount_opts;
+};
+
+static int servicefs_parse_options(char *data, struct servicefs_mount_opts *opts)
+{
+	substring_t args[MAX_OPT_ARGS];
+	int option;
+	int token;
+	kuid_t uid;
+	kgid_t gid;
+	char *p;
+
+	opts->mode = SERVICEFS_DEFAULT_MODE;
+
+	while ((p = strsep(&data, ",")) != NULL) {
+		if (!*p)
+			continue;
+
+		token = match_token(p, tokens, args);
+		switch (token) {
+		case Opt_uid:
+			if (match_int(&args[0], &option))
+				return -EINVAL;
+			uid = make_kuid(current_user_ns(), option);
+			if (!uid_valid(uid))
+				return -EINVAL;
+			opts->uid = uid;
+			break;
+		case Opt_gid:
+			if (match_int(&args[0], &option))
+				return -EINVAL;
+			gid = make_kgid(current_user_ns(), option);
+			if (!gid_valid(gid))
+				return -EINVAL;
+			opts->gid = gid;
+			break;
+		case Opt_mode:
+			if (match_octal(&args[0], &option))
+				return -EINVAL;
+			opts->mode = option & S_IALLUGO;
+			break;
+		/*
+		 * We might like to report bad mount options here;
+		 * but traditionally servicefs has ignored all mount options
+		 */
+		}
+	}
+
+	return 0;
+}
+
+static int servicefs_apply_options(struct super_block *sb)
+{
+	struct servicefs_fs_info *fsi = sb->s_fs_info;
+	struct inode *inode = sb->s_root->d_inode;
+	struct servicefs_mount_opts *opts = &fsi->mount_opts;
+
+	inode->i_mode &= ~S_IALLUGO;
+	inode->i_mode |= opts->mode;
+
+	inode->i_uid = opts->uid;
+	inode->i_gid = opts->gid;
+
+	return 0;
+}
+
+static int servicefs_remount(struct super_block *sb, int *flags, char *data)
+{
+	int err;
+	struct servicefs_fs_info *fsi = sb->s_fs_info;
+
+	sync_filesystem(sb);
+	err = servicefs_parse_options(data, &fsi->mount_opts);
+	if (err)
+		goto fail;
+
+	servicefs_apply_options(sb);
+
+fail:
+	return err;
+}
+
+static int servicefs_show_options(struct seq_file *m, struct dentry *root)
+{
+	struct servicefs_fs_info *fsi = root->d_sb->s_fs_info;
+	struct servicefs_mount_opts *opts = &fsi->mount_opts;
+
+	if (!uid_eq(opts->uid, GLOBAL_ROOT_UID))
+		seq_printf(m, ",uid=%u",
+			   from_kuid_munged(&init_user_ns, opts->uid));
+	if (!gid_eq(opts->gid, GLOBAL_ROOT_GID))
+		seq_printf(m, ",gid=%u",
+			   from_kgid_munged(&init_user_ns, opts->gid));
+	if (opts->mode != SERVICEFS_DEFAULT_MODE)
+		seq_printf(m, ",mode=%o", opts->mode);
+
+	return 0;
+}
+
 static const struct super_operations servicefs_super_operations = {
 	.destroy_inode = servicefs_destroy_inode,
 	.statfs        = simple_statfs,
+	.remount_fs    = servicefs_remount,
+	.show_options  = servicefs_show_options,
 };
 
 static int servicefs_fill_super(struct super_block *s, void *data, int silent)
 {
 	struct inode *inode;
 	struct dentry *root;
+	struct servicefs_fs_info *fsi;
+	int err;
+
+	save_mount_options(s, data);
+
+	fsi = kzalloc(sizeof(struct servicefs_fs_info), GFP_KERNEL);
+	s->s_fs_info = fsi;
+	if (!fsi)
+		return -ENOMEM;
+
+	err = servicefs_parse_options(data, &fsi->mount_opts);
+	if (err)
+		goto error;
 
 	s->s_blocksize = PAGE_CACHE_SIZE;
 	s->s_blocksize_bits = PAGE_CACHE_SHIFT;
@@ -192,8 +331,10 @@ static int servicefs_fill_super(struct super_block *s, void *data, int silent)
 	s->s_time_gran = 1;
 
 	inode = new_inode(s);
-	if (!inode)
-		return -ENOMEM;
+	if (!inode) {
+		err = -ENOMEM;
+		goto error;
+	}
 
 	inode->i_ino = 1;
 	inode->i_mode = S_IFDIR | 0755;
@@ -206,10 +347,19 @@ static int servicefs_fill_super(struct super_block *s, void *data, int silent)
 
 	root = d_make_root(inode);
 	s->s_root = root;
-	if (!root)
-		return -ENOMEM;
+	if (!root) {
+		err = -ENOMEM;
+		goto error;
+	}
+
+	servicefs_apply_options(s);
 
 	return 0;
+
+error:
+	kfree(fsi);
+	s->s_fs_info = NULL;
+	return err;
 }
 
 static struct dentry *service_mount(struct file_system_type *fs_type,

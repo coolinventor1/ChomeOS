@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "96cad9dc_da49952a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-29T02:00:09Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "16c1896c_fa46693c",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e941ce_b1dd427c",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 2
@@ -1767,6 +1785,24 @@
     },
     {
       "key": {
+        "uuid": "7621e584_ae9abb6b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-29T02:00:09Z",
+      "side": 1,
+      "message": "Ah, right. Could we have more descriptive variable names then? (at least for val)",
+      "parentUuid": "762ba517_f5cd3897",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6b795e1_33222876",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 2
@@ -1883,6 +1919,24 @@
       "side": 1,
       "message": "No idea, this is something that we should ask to analogix, maybe solves and undocumented issue ?\n\nRemove these two lines breaks the driver, so I left this code as it is and added a comment.\n\nDone",
       "parentUuid": "f6b795e1_f338b095",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76c565cc_d9f883e9",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-29T02:00:09Z",
+      "side": 1,
+      "message": "Ok. Would be nice to ask ANX yes.",
+      "parentUuid": "d61611dc_d8438d84",
       "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2273,6 +2327,24 @@
     },
     {
       "key": {
+        "uuid": "f6d955b5_58e5a93c",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-29T02:00:09Z",
+      "side": 1,
+      "message": "If the code above is all that is required, go for it.\n\nNo point in leaving broken code around... (we can always restore/rewrite it if necessary)",
+      "parentUuid": "768ac5a0_bdf67fbc",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e941ce_83c39d6a",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 2
@@ -2512,6 +2584,24 @@
       "side": 1,
       "message": "If you see below common_int is also used to store DisplayPort interrupts. I did some refactor here, I removed\n\n  -struct common_int {\n  -       u8 common_int[5];\n  -       u8 change_flag;\n  -};\n  -\n  -struct hdmi_rx_int {\n  -       u8 hdmi_rx_int[7];\n  -       u8 change_flag;\n  -};\n  -\n\nand add in slimport struct\n\n  +       /* Interrupt status registers */\n  +       u8      common_int[4];\n  +       u8      dp_int;\n  +       u8      hdmi_rx_int[7]\n\nWith this change I can use the ARRAY_SIZE macro as you told me and also trims down lots of variable access. IMHO is a bit more clear.\n\nDone",
       "parentUuid": "56e941ce_a3c89985",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6d955b5_3807159f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2344,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-29T02:00:09Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "968f39ad_9ef1bdc9",
       "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

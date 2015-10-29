@@ -80,6 +80,7 @@ config ARM64
 	select SPARSE_IRQ
 	select SYSCTL_EXCEPTION_TRACE
 	select HAVE_CONTEXT_TRACKING
+	select HAVE_SMCCC
 	help
 	  ARM 64-bit (AArch64) Linux support.
 
@@ -154,6 +155,9 @@ config FIQ
 	bool
 
 config FIQ_GLUE
+	bool
+
+config HAVE_SMCCC
 	bool
 
 source "init/Kconfig"

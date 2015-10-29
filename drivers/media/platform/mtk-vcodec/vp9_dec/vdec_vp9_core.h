@@ -85,6 +85,8 @@ struct vp9_fb_info {
 	struct vdec_fb *fb;
 	struct vp9_dram_buf y_buf;
 	struct vp9_dram_buf c_buf;
+	struct vp9_dram_buf ufo_len_y;
+	struct vp9_dram_buf ufo_len_c;
 	unsigned int y_width;
 	unsigned int y_height;
 	unsigned int y_crop_width;
@@ -143,6 +145,10 @@ struct vdec_vp9_vpu_drv {
 	unsigned int pic_h;
 	unsigned int buf_w;
 	unsigned int buf_h;
+	unsigned int buf_sz_y_bs;
+	unsigned int buf_sz_c_bs;
+	unsigned int buf_len_sz_y;
+	unsigned int buf_len_sz_c;
 	unsigned int profile;
 	unsigned int show_frm;
 	unsigned int show_exist;

@@ -509,8 +509,8 @@ int vp9_get_sf_ref_fb(struct vdec_vp9_inst *inst)
 	}
 
 	mem = &inst->work_buf.sf_ref_buf[i].base_y;
-	mem->size = inst->work_buf.frmbuf_width *
-		    inst->work_buf.frmbuf_height;
+	mem->size = inst->vpu.drv->buf_sz_y_bs +
+		    inst->vpu.drv->buf_len_sz_y;
 
 	if((inst->frm_hdr.width > 4096) ||
 		(inst->frm_hdr.height > 2304))
@@ -525,6 +525,10 @@ int vp9_get_sf_ref_fb(struct vdec_vp9_inst *inst)
 		mtk_vcodec_err(inst, "Cannot allocate sf_ref_buf y_buf");
 		return -1;
 	}
+
+	mtk_vcodec_debug(inst, "allocate sf_ref_buf y_buf = 0x%lx, %d",mem->size,
+			inst->work_buf.frmbuf_width * inst->work_buf.frmbuf_height);
+
 	drv->sf_ref_fb[i].fb.base_y.va =
 				inst->work_buf.sf_ref_buf[i].base_y.va;
 	drv->sf_ref_fb[i].fb.base_y.dma_addr =
@@ -533,14 +537,17 @@ int vp9_get_sf_ref_fb(struct vdec_vp9_inst *inst)
 				inst->work_buf.sf_ref_buf[i].base_y.size;
 
 	mem = &inst->work_buf.sf_ref_buf[i].base_c;
-
-	mem->size = inst->work_buf.frmbuf_width *
-		    inst->work_buf.frmbuf_height / 2;
+	mem->size = inst->vpu.drv->buf_sz_c_bs +
+		    inst->vpu.drv->buf_len_sz_c;
 
 	if (mtk_vcodec_mem_alloc(inst->ctx, mem)) {
 		mtk_vcodec_err(inst, "Cannot allocate sf_ref_buf c_buf");
 		return -1;
 	}
+
+	mtk_vcodec_debug(inst, "allocate sf_ref_buf c_buf = 0x%lx, %d",mem->size,
+			inst->work_buf.frmbuf_width * inst->work_buf.frmbuf_height /2);
+
 	drv->sf_ref_fb[i].fb.base_c.va =
 				inst->work_buf.sf_ref_buf[i].base_c.va;
 	drv->sf_ref_fb[i].fb.base_c.dma_addr =

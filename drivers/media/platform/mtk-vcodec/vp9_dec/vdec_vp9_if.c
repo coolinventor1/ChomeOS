@@ -45,16 +45,21 @@ static void init_list(struct vdec_vp9_inst *inst)
 static void get_pic_info(struct vdec_vp9_inst *inst, struct vdec_pic_info *pic)
 {
 
-	pic->y_bs_sz = inst->work_buf.frmbuf_width *
-		inst->work_buf.frmbuf_height;
-	pic->c_bs_sz = pic->y_bs_sz >> 1;
-	pic->y_len_sz = 0;
-	pic->c_len_sz = 0;
+	pic->y_bs_sz = inst->vpu.drv->buf_sz_y_bs;
+	pic->c_bs_sz = inst->vpu.drv->buf_sz_c_bs;
+	pic->y_len_sz = inst->vpu.drv->buf_len_sz_y;
+	pic->c_len_sz = inst->vpu.drv->buf_len_sz_c;
 
 	pic->pic_w = inst->frm_hdr.width;
 	pic->pic_h = inst->frm_hdr.height;
 	pic->buf_w = inst->work_buf.frmbuf_width;
 	pic->buf_h = inst->work_buf.frmbuf_height;
+
+	mtk_vcodec_debug(inst, "pic(%d, %d), buf(%d, %d)",
+		 pic->pic_w, pic->pic_h, pic->buf_w, pic->buf_h);
+	mtk_vcodec_debug(inst, "Y(%d, %d), C(%d, %d)", pic->y_bs_sz,
+		 pic->y_len_sz, pic->c_bs_sz, pic->c_len_sz);
+
 }
 
 static void get_disp_fb(struct vdec_vp9_inst *inst, struct vdec_fb **out_fb)
@@ -244,8 +249,6 @@ static int vdec_vp9_get_param(unsigned long h_vdec,
 	struct vdec_vp9_inst *inst = (struct vdec_vp9_inst *)h_vdec;
 	int ret = 0;
 
-	mtk_vcodec_debug_enter(inst);
-
 	switch (type) {
 	case GET_PARAM_DISP_FRAME_BUFFER:
 		get_disp_fb(inst, out);
@@ -268,8 +271,6 @@ static int vdec_vp9_get_param(unsigned long h_vdec,
 		ret = -EINVAL;
 		break;
 	}
-
-	mtk_vcodec_debug_leave(inst);
 
 	return ret;
 }

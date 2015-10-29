@@ -285,13 +285,6 @@ static bool mtk_vdec_check_res_change(struct mtk_vcodec_ctx *ctx)
 		return false;
 	}
 
-	mtk_v4l2_debug(1,
-			 "[%d]->new(%d,%d), old(%d,%d), real(%d,%d)\n",
-			 ctx->idx, ctx->last_decoded_picinfo.pic_w,
-			 ctx->last_decoded_picinfo.pic_h,
-			 ctx->picinfo.pic_w, ctx->picinfo.pic_h,
-			 ctx->last_decoded_picinfo.buf_w,
-			 ctx->last_decoded_picinfo.buf_h);
 	if (ctx->last_decoded_picinfo.pic_w == 0 ||
 		ctx->last_decoded_picinfo.pic_h == 0 ||
 		ctx->last_decoded_picinfo.buf_w == 0 ||

@@ -104,6 +104,24 @@
       "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36a68d28_a5be329b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-29T08:23:12Z",
+      "side": 1,
+      "message": "How about remove the clock enable in tegra_dc_probe then enable the clock in set_nofb?",
+      "parentUuid": "76c565cc_149dc230",
+      "revId": "eab536c8b88f4f4d3d170b3c66159bd60760f9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

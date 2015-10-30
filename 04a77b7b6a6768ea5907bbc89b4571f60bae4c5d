@@ -1,0 +1,327 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643a650_b55188e3",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "\u0027e\u0027 \u003e \u0027d\u0027",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_5c75d5d5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Mind putting that one in alphabetical order too? (in the struct too)",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6399ed2_97b68ca4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Function name is confusing... This _reacts_ to a cable disconnect, not disconnects the cable.\n\nI\u0027d say merge into the _isr function below.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_3a48dd07",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Are you sure that you can call these 2 from interrupt context? I think they sleep...\n\nYou could try enabling CONFIG_DEBUG_ATOMIC_SLEEP and see if it complains: See CL:303130 .",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_bcf4e97e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "This fits on one line",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_fd86dbc9",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "You need to remove the drm_bridge on error.\n\nAdd a new goto label below and jump there. Fix the other return statements below too.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_da5e81c4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Does that print an error if it fails? If not, please add a dev_err in the if statement below.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_5c039525",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "This is odd. Doesn\u0027t anx78xx_cable_isr switch the chip off already?",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_7d164b2a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "sizeof(ANX7750)",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_fbd6e743",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "bool enable",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_5d694fa0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "How could this test possibly be false? VO_CHECK_VIDEO_INFO is never assigned...",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_99effb18",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Therefore, this is probably dead code.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_3cafb957",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Not needed anymore",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_d50c0cc4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Move above if/else block: You do that anyway.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_1cb4fda7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Careful you changed the logic here. It used to be fall-through if ao_state \u003d AO_OUTPUT.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_fbd6e343",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "nested if? Use \u0026\u0026, or at least braces, this is _so_ dangerous ,-)",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_9c9fed1e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3032,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "No need to test, just assign.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_5b215b2f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "What is that? Is there a firmware somewhere in the chip that we need to update?",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6399ed2_b73e30b6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-10-30T04:31:47Z",
+      "side": 1,
+      "message": "Not very useful... Maybe describe the whole set (\"udio Interface controls\") instead.",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

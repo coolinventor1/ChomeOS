@@ -200,7 +200,7 @@
 			reg = <1>;
 
 			hdmi0_out: endpoint {
-				remote-endpoint = <&anx7816_in>;
+				remote-endpoint = <&anx7814_in>;
 			};
 		};
 	};
@@ -268,20 +268,20 @@
 &i2c3 {
 	status = "okay";
 
-	anx7814@72 {
+	anx7814: anx7814@72 {
 		compatible = "analogix,anx7814";
 		status = "okay";
 		reg = <0x72>;
+		cable-det-gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
 		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
-		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
-		analogix,cbl-det-gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
+		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&anx7816_pins>;
-		ddc-i2c-bus = <&hdmiddc0>;
+		pinctrl-0 = <&anx7814_pins>;
+                ddc-i2c-bus = <&hdmiddc0>;
 
 		port {
-			anx7816_in: endpoint {
+			anx7814_in: endpoint {
 				remote-endpoint = <&hdmi0_out>;
 			};
 		};
@@ -384,7 +384,7 @@
 };
 
 &pio {
-	anx7816_pins: anx7816_pins {
+	anx7814_pins: anx7814_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_33_DAICLK__FUNC_GPIO33>,
 				 <MT8173_PIN_35_DAIPCMOUT__FUNC_GPIO35>,

@@ -110,6 +110,7 @@ static const enum mtk_ddp_comp_type mtk_ddp_main[] = {
 	DDP_COMPONENT_UFOE,
 	DDP_COMPONENT_DSI0,
 	DDP_COMPONENT_PWM0,
+	DDP_COMPONENT_WDMA0,
 };
 
 static const enum mtk_ddp_comp_type mtk_ddp_ext[] = {

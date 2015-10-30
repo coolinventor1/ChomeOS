@@ -35,6 +35,14 @@
 #define DISP_REG_OVL_RDMA_GMC(n)		(0x00c8 + 0x20 * n)
 #define DISP_REG_OVL_ADDR(n)			(0x0f40 + 0x20 * n)
 
+#define DISP_REG_WDMA_EN	                0x0008
+#define DISP_REG_WDMA_RST	                0x000c
+#define DISP_REG_WDMA_CFG	                0x0014
+#define DISP_REG_WDMA_SRC_SIZE	            0x0018
+#define DISP_REG_WDMA_CLIP_SIZE	            0x001c
+#define DISP_REG_WDMA_DST_ADDR0	            0x0f00
+#define DISP_REG_WDMA_DST_WIN_BYTE          0x0028
+
 #define DISP_REG_RDMA_INT_ENABLE		0x0000
 #define DISP_REG_RDMA_INT_STATUS		0x0004
 #define DISP_REG_RDMA_GLOBAL_CON		0x0010
@@ -42,10 +50,14 @@
 #define DISP_REG_RDMA_SIZE_CON_1		0x0018
 #define DISP_REG_RDMA_FIFO_CON			0x0040
 
-#define DISP_OD_EN				0x0000
+#define DISP_REG_RDMA_MEM_START_ADDR	0x0f00
+#define DISP_REG_RDMA_MEM_SRC_PITCH	    0x002C
+#define DISP_REG_RDMA_MEM_CON	        0x0024
+
+#define DISP_OD_EN				    0x0000
 #define DISP_OD_INTEN				0x0008
 #define DISP_OD_INTSTA				0x000c
-#define DISP_OD_CFG				0x0020
+#define DISP_OD_CFG				    0x0020
 #define DISP_OD_SIZE				0x0030
 
 #define DISP_REG_UFO_START			0x0000
@@ -70,6 +82,27 @@ enum OVL_INPUT_FORMAT {
 
 #define	COLOR_BYPASS_ALL	BIT(7)
 #define	COLOR_SEQ_SEL		BIT(13)
+
+static void mtk_wdma_config(void __iomem *wdma_base, dma_addr_t addr,
+				unsigned int w, unsigned int h, unsigned int b)
+{
+	unsigned int reg, size, pitch;
+
+	reg = readl(wdma_base + DISP_REG_WDMA_CFG);
+	reg |= 0x10;
+	writel(reg, wdma_base + DISP_REG_WDMA_CFG);
+	size = (w & 0x3FFF) + ((h << 16) & 0x3FFF0000);
+	writel(size, wdma_base + DISP_REG_WDMA_SRC_SIZE);
+	writel(size, wdma_base + DISP_REG_WDMA_CLIP_SIZE);
+	pitch = (w * b) & 0xFFFF;
+	writel(pitch, wdma_base + DISP_REG_WDMA_DST_WIN_BYTE);
+
+	writel(addr & 0xFFFFFFFF, wdma_base + DISP_REG_WDMA_DST_ADDR0);
+	writel(0x1, wdma_base + DISP_REG_WDMA_EN);
+
+	writel(0x1, wdma_base + DISP_REG_WDMA_RST);
+	writel(0x0, wdma_base + DISP_REG_WDMA_RST);
+}
 
 static void mtk_color_start(void __iomem *color_base)
 {
@@ -308,25 +341,32 @@ static const struct mtk_ddp_comp_funcs ddp_ufoe = {
 	.comp_power_on = mtk_ufoe_start,
 };
 
+static const struct mtk_ddp_comp_funcs ddp_wdma0 = {
+	.comp_type = DDP_COMPONENT_WDMA0,
+	.comp_debug_config = mtk_wdma_config,
+};
+
+
 struct mtk_ddp_comp_match {
 	const char *name;
 	const struct mtk_ddp_comp_funcs *funcs;
 };
 
 static struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_TYPE_MAX] = {
-	[DDP_COMPONENT_AAL]	= { "aal", &ddp_aal },
+	[DDP_COMPONENT_AAL]	    = { "aal", &ddp_aal },
 	[DDP_COMPONENT_COLOR0]	= { "color0", &ddp_color0 },
 	[DDP_COMPONENT_COLOR1]	= { "color1", &ddp_color1 },
 	[DDP_COMPONENT_DPI0]	= { "dpi0", &ddp_dpi0 },
 	[DDP_COMPONENT_DSI0]	= { "dsi0", &ddp_dsi0 },
 	[DDP_COMPONENT_GAMMA]	= { "gamma", &ddp_gamma },
-	[DDP_COMPONENT_OD]	= { "od", &ddp_od },
+	[DDP_COMPONENT_OD]	    = { "od", &ddp_od },
 	[DDP_COMPONENT_OVL0]	= { "ovl0", &ddp_ovl0 },
 	[DDP_COMPONENT_OVL1]	= { "ovl1", &ddp_ovl1 },
 	[DDP_COMPONENT_PWM0]	= { "pwm0", &ddp_pwm0 },
 	[DDP_COMPONENT_RDMA0]	= { "rdma0", &ddp_rdma0 },
 	[DDP_COMPONENT_RDMA1]	= { "rdma1", &ddp_rdma1 },
 	[DDP_COMPONENT_UFOE]	= { "ufoe", &ddp_ufoe },
+	[DDP_COMPONENT_WDMA0]	= { "wdma0", &ddp_wdma0 },
 };
 
 enum mtk_ddp_comp_type mtk_ddp_comp_get_type(const char *comp_name)

@@ -28,13 +28,16 @@ enum mtk_ddp_comp_type {
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_UFOE,
+	DDP_COMPONENT_WDMA0,
 	DDP_COMPONENT_TYPE_MAX,
 };
 
 struct mtk_ddp_comp_funcs {
 	enum mtk_ddp_comp_type comp_type;
+	void (*comp_debug_config)(void __iomem *ovl_base, dma_addr_t addr,
+		unsigned int w, unsigned int h, unsigned int b);
 	void (*comp_config)(void __iomem *ovl_base,
-			unsigned int w, unsigned int h);
+		unsigned int w, unsigned int h);
 	void (*comp_power_on)(void __iomem *ovl_base);
 	void (*comp_power_off)(void __iomem *ovl_base);
 	void (*comp_enable_vblank)(void __iomem *ovl_base);

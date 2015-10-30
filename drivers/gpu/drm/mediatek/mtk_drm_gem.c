@@ -45,11 +45,9 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct drm_gem_object *obj;
 	int ret;
-
 	mtk_gem = mtk_drm_gem_init(dev, size);
 	if (IS_ERR(mtk_gem))
 		return ERR_CAST(mtk_gem);
-
 	obj = &mtk_gem->base;
 
 	init_dma_attrs(&mtk_gem->dma_attrs);
@@ -57,7 +55,6 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 
 	if (!alloc_kmap)
 		dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &mtk_gem->dma_attrs);
-
 	mtk_gem->cookie = dma_alloc_attrs(dev->dev, obj->size,
 				(dma_addr_t *)&mtk_gem->dma_addr, GFP_KERNEL,
 				&mtk_gem->dma_attrs);

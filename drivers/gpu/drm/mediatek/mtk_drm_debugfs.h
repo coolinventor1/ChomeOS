@@ -22,4 +22,7 @@ static inline void mtk_drm_debugfs_init(struct drm_device *dev) {}
 static inline void mtk_drm_debugfs_deinit(void) {}
 #endif
 
+bool ufo_wdma_TEST(void);
+void ufo_wdma_DIS(void);
+
 #endif /* MTK_DRM_DEBUGFS_H */

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5625c29e_9f9fdf1e",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/vdec_vp9_core.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T17:32:40Z",
+      "side": 1,
+      "message": "ERROR: \"foo * bar\" should be \"foo *bar\"\n            #28463: FILE: drivers/media/platform/mtk-vcodec/vp9_dec/vdec_vp9_core.c:632:\n            +\t\t\t\t\t*inst, void * addr)\n\n\n\nPlease run checkpatch.pl on all of the mtk v4l2 patches and fix all of the warnings and errors.",
+      "range": {
+        "startLine": 632,
+        "startChar": 12,
+        "endLine": 632,
+        "endChar": 23
+      },
+      "revId": "53c31526a107e251c5b06624bafb12123063501c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "562a227b_f4bf107c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "Please use complete sentences with proper punctuation in your commit message.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6399ed2_37ffe0d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "BUG\u003d \nTEST\u003d",
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6399ed2_1704dca1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "just call this pending_vrefresh",
+      "range": {
+        "startLine": 85,
+        "startChar": 14,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_9c412de9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "vrefresh",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 31
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96401a44_b6bcf0df",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "what is consumed?  You mean pixels_per_second?",
+      "range": {
+        "startLine": 218,
+        "startChar": 14,
+        "endLine": 218,
+        "endChar": 22
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_d8268195",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "bpp is usually \"bits per pixel\" ; so 8 or 16 or 32.\n\nI think you really mean \"bytes per pixel\" here?\n\n\nwhat is n?\nwhat is blank_overhead?\nwhat is rdma_fifo_width?\n\nHow do we map from this comment to the code below?!?\n\nPlease just define (constant) variables with the above names, assign them values, and then do the math in code.\n\nThen, you will not need the comment.",
+      "range": {
+        "startLine": 229,
+        "startChar": 56,
+        "endLine": 229,
+        "endChar": 59
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_5c5395bf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-10-30T13:39:27Z",
+      "side": 1,
+      "message": "what is this magic number?  Please define a constant for bit fields.",
+      "range": {
+        "startLine": 232,
+        "startChar": 7,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

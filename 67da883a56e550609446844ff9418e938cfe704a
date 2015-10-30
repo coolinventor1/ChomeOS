@@ -171,6 +171,30 @@
       "revId": "67da883a56e550609446844ff9418e938cfe704a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3694cdc0_7ecead3e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-10-30T14:08:28Z",
+      "side": 1,
+      "message": "BIT(31) is FIFO_UNDERFLOW_EN (DSI, DPI can\u0027t be blocked), (0x3ff \u003c\u003c 16) are FIFO_PSEUDO_SIZE in 16 byte units. The manual recommends setting this to 480 for RDMA0 and 320 for RDMA1. (0x3ff \u003c\u003c 0) are OUTPUT_VALID_FIFO_THRESHOLD in units of 16 bytes. Instead of estimating a blanking overhead here, shouldn\u0027t we use the known blanking from drm_display_mode?",
+      "parentUuid": "5625c29e_5c5395bf",
+      "range": {
+        "startLine": 232,
+        "startChar": 7,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

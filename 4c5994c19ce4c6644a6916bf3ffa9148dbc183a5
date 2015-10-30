@@ -545,6 +545,24 @@
     },
     {
       "key": {
+        "uuid": "3694cdc0_fe49dd29",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-10-30T16:35:15Z",
+      "side": 1,
+      "message": "Probably we will need to add support for more clock configurations in the future but for now, as is fixed, simplify this function and remove the anx78xx_clock_data struct as is not needed.\n\nDone",
+      "parentUuid": "b6d8bd3b_c8513ef8",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6d8bd3b_e84e0257",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 2
@@ -906,6 +924,24 @@
       "writtenOn": "2015-10-27T06:56:39Z",
       "side": 1,
       "message": "The fact that SC_WAITING_CABLE_TYPE \u003d SC_CHECK_CABLE_TYPE+5 makes this very difficult to understand.\n\nIt would not be easy to refactor as it is, but please consider when you move away from the periodic workqueue approach.",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6627eec_69fea55f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-10-30T16:35:15Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll consider when we move away from the periodic workqueue approach",
+      "parentUuid": "d6ae1193_02622b17",
       "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2672,6 +2708,24 @@
       "writtenOn": "2015-10-27T06:56:39Z",
       "side": 1,
       "message": "What is this about?",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b688bda5_e2f14896",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-10-30T16:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e4cdf6_1dd7e649",
       "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

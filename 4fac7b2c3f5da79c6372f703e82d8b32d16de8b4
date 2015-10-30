@@ -22,6 +22,30 @@
       "revId": "4fac7b2c3f5da79c6372f703e82d8b32d16de8b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_bb7f3b43",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-10-30T03:21:21Z",
+      "side": 1,
+      "message": "Please see Patch series 3 of https://chromium-review.googlesource.com/#/c/304593/.",
+      "parentUuid": "90673931_d248e546",
+      "range": {
+        "startLine": 211,
+        "startChar": 2,
+        "endLine": 211,
+        "endChar": 23
+      },
+      "revId": "4fac7b2c3f5da79c6372f703e82d8b32d16de8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

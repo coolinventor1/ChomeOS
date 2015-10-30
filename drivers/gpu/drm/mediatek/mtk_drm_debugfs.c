@@ -87,6 +87,21 @@ static char STR_HELP[] =
 /* ------------------------------------------------------------------------- */
 /* Command Processor */
 /* ------------------------------------------------------------------------- */
+
+bool ufo_wdma_EN = false;
+
+void ufo_wdma_DIS(void)
+{
+	ufo_wdma_EN = false;
+}
+
+bool ufo_wdma_TEST(void)
+{
+	if (ufo_wdma_EN)
+		return true;
+	else
+		return false;
+}
 static void process_dbg_opt(const char *opt)
 {
 	if (strncmp(opt, "regw:", 5) == 0) {
@@ -204,8 +219,10 @@ static void process_dbg_opt(const char *opt)
 					readl(gdrm_hdmi_base[i] + j + 0x8),
 					readl(gdrm_hdmi_base[i] + j + 0xc));
 		}
+	} else if (0 == strncmp(opt, "ufo_wdma", 8)) {
+		ufo_wdma_EN = true;
 	} else {
-	    goto error;
+		goto error;
 	}
 
 	return;

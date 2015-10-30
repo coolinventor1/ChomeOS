@@ -29,9 +29,10 @@
 #define DISP_REG_CONFIG_DISP_UFOE_MOUT_EN	0x050
 #define DISP_REG_CONFIG_DISP_COLOR0_SEL_IN	0x084
 #define DISP_REG_CONFIG_DISP_COLOR1_SEL_IN	0x088
-#define DISP_REG_CONFIG_DPI_SEL_IN		0x0ac
+#define DISP_REG_CONFIG_DPI_SEL_IN		    0x0ac
 #define DISP_REG_CONFIG_DISP_RDMA1_MOUT_EN	0x0c8
 #define DISP_REG_CONFIG_MMSYS_CG_CON0		0x100
+#define DISP_REG_CONFIG_DISP_WDMA0_SEL_IN	0x098
 
 #define DISP_REG_MUTEX_EN(n)	(0x20 + 0x20 * n)
 #define DISP_REG_MUTEX_RST(n)	(0x28 + 0x20 * n)
@@ -42,6 +43,7 @@
 #define MUTEX_MOD_OVL1		12
 #define MUTEX_MOD_RDMA0		13
 #define MUTEX_MOD_RDMA1		14
+#define MUTEX_MOD_WDMA0     16
 #define MUTEX_MOD_COLOR0	18
 #define MUTEX_MOD_COLOR1	19
 #define MUTEX_MOD_AAL		20
@@ -62,6 +64,9 @@
 #define RDMA1_MOUT_DPI0		0x2
 #define DPI0_SEL_IN_RDMA1	0x1
 #define COLOR1_SEL_IN_OVL1	0x1
+#define UFOE_MOUT_EN_WDMA0  0x8
+#define WDMA0_SEL_IN_UFOE	0x2
+
 
 static const unsigned int mutex_mod[DDP_COMPONENT_TYPE_MAX] = {
 	[DDP_COMPONENT_AAL] = MUTEX_MOD_AAL,
@@ -75,7 +80,25 @@ static const unsigned int mutex_mod[DDP_COMPONENT_TYPE_MAX] = {
 	[DDP_COMPONENT_RDMA0] = MUTEX_MOD_RDMA0,
 	[DDP_COMPONENT_RDMA1] = MUTEX_MOD_RDMA1,
 	[DDP_COMPONENT_UFOE] = MUTEX_MOD_UFOE,
+	[DDP_COMPONENT_WDMA0] = MUTEX_MOD_WDMA0,
 };
+void mtk_ddp_update_comp_to_path(void __iomem *config_regs)
+{
+	unsigned int addr, value, reg1, reg2;
+
+	addr = DISP_REG_CONFIG_DISP_WDMA0_SEL_IN;
+	value = WDMA0_SEL_IN_UFOE;
+
+	reg1 = readl(config_regs + addr) | value;
+	writel(reg1, config_regs + addr);
+
+	addr = DISP_REG_CONFIG_DISP_UFOE_MOUT_EN;
+	value = UFOE_MOUT_EN_WDMA0;
+
+	reg2 = readl(config_regs + addr) | value;
+	writel(reg2, config_regs + addr);
+
+}
 
 void mtk_ddp_add_comp_to_path(void __iomem *config_regs, unsigned int pipe,
 			      enum mtk_ddp_comp_type cur,

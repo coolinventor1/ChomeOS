@@ -26,7 +26,7 @@ struct mtk_ddp {
 	struct clk			*mutex_disp_clk;
 	void __iomem			*mutex_regs;
 };
-
+void mtk_ddp_update_comp_to_path(void __iomem *config_regs);
 void mtk_ddp_add_comp_to_path(void __iomem *config_regs, unsigned int pipe,
 			      enum mtk_ddp_comp_type cur,
 			      enum mtk_ddp_comp_type next);

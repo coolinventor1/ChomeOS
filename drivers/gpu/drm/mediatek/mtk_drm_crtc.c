@@ -23,6 +23,8 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/reservation.h>
+#include <drm/drm_gem.h>
+
 
 #include "mtk_drm_drv.h"
 #include "mtk_drm_crtc.h"
@@ -30,6 +32,8 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_drm_debugfs.h"
+
 
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
@@ -292,6 +296,7 @@ static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
 	.atomic_flush	= mtk_drm_crtc_atomic_flush,
 };
 
+
 struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm,
 		struct drm_plane *primary, struct drm_plane *cursor, int pipe,
 		void *ctx)
@@ -324,16 +329,81 @@ err_cleanup_crtc:
 	return ERR_PTR(ret);
 }
 
+
 void mtk_drm_crtc_plane_config(struct mtk_drm_crtc *crtc, unsigned int idx,
 			       bool enable, dma_addr_t addr)
 {
 	struct mtk_crtc_ddp_context *ctx = crtc->ctx;
+	struct mtk_ddp_comp *WDMA = &ctx->ddp_comp[8];
 	struct drm_plane *plane = &ctx->planes[idx].base;
-	unsigned int pitch, format;
+	struct mtk_drm_gem_obj *mtk_gem;
+	unsigned int pitch, format, i, j, H, W, B, offset;
+	unsigned long size;
 	int x, y;
+	char filename[256];
+	mm_segment_t old_fs;
+	struct file *file;
+	loff_t pos = 0;
+
+	H = 768;
+	W = 1366;
+	B = 3;
+	size = H * W * B;
 
 	if (!plane->fb || !plane->state)
 		return;
+
+	if (ufo_wdma_TEST()) {
+		mtk_gem = mtk_drm_gem_create(ctx->drm_dev, size, true);
+
+		for (j = 0; j < (H / 2); j++) {
+			for (i = 0; i <= (B * W / 2 - B); i += B) {
+				offset = i + (j * W * B);
+				*(char *)(mtk_gem->kvaddr + offset) = 0xFF;
+				*(char *)(mtk_gem->kvaddr + offset + 1) = 0x00;
+				*(char *)(mtk_gem->kvaddr + offset + 2) = 0x00;
+			}
+			for (i = (B * W / 2); i <= (B * W - B); i += B) {
+				offset = i + (j * W * B);
+				*(char *)(mtk_gem->kvaddr + offset) = 0x00;
+				*(char *)(mtk_gem->kvaddr + offset + 1) = 0xFF;
+				*(char *)(mtk_gem->kvaddr + offset + 2) = 0x00;
+			}
+		}
+		for (j = (H / 2); j < H; j++) {
+			for (i = 0; i <= (B * W / 2 - B); i += B) {
+				offset = i + (j * W * B);
+				*(char *)(mtk_gem->kvaddr + offset) = 0x00;
+				*(char *)(mtk_gem->kvaddr + offset + 1) = 0x00;
+				*(char *)(mtk_gem->kvaddr + offset + 2) = 0xFF;
+			}
+			for (i = (B * W / 2); i <= (B * W - B); i += B) {
+				offset = i + (j * W * B);
+				*(char *)(mtk_gem->kvaddr + offset) = 0xFF;
+				*(char *)(mtk_gem->kvaddr + offset + 1) = 0xFF;
+				*(char *)(mtk_gem->kvaddr + offset + 2) = 0x00;
+			}
+		}
+
+		WDMA->funcs->comp_debug_config(WDMA->regs,
+			mtk_gem->dma_addr, W, H, B);
+		mtk_ddp_update_comp_to_path(ctx->config_regs);
+
+		msleep(1000);
+
+		old_fs = get_fs();
+		set_fs(get_ds());
+		sprintf(filename, "/tmp/tmp.bin");
+		file = filp_open(filename, O_WRONLY|O_CREAT, 0644);
+		if (file) {
+			vfs_write(file, mtk_gem->kvaddr,
+				mtk_gem->base.size, &pos);
+			filp_close(file, NULL);
+		}
+		set_fs(old_fs);
+		mtk_drm_gem_free_object(&mtk_gem->base);
+		ufo_wdma_DIS();
+	}
 
 	pitch = plane->fb->pitches[0];
 	format = plane->fb->pixel_format;
@@ -397,6 +467,7 @@ static void mtk_crtc_ddp_irq(struct mtk_crtc_ddp_context *ctx)
 	}
 
 	mtk_drm_finish_page_flip(mtk_crtc);
+
 }
 
 static irqreturn_t mtk_crtc_ddp_irq_handler(int irq, void *dev_id)

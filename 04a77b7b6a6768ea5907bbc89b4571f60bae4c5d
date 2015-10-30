@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "167c2956_42dbd285",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-10-30T15:00:18Z",
+      "side": 1,
+      "message": "You\u0027ve reason, I\u0027m not sure but I think we can change cancel_delayed_work_sync for cancel_delayed_work which is safe to call from IRQ context. About the flush_workqueue I\u0027m not sure if this is required, so we can simply remove it.\n\nWhat do you think?",
+      "parentUuid": "760e462a_3a48dd07",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5625c29e_bcf4e97e",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 3

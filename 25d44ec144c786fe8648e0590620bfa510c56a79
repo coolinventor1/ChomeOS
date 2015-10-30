@@ -46,6 +46,30 @@
       "revId": "25d44ec144c786fe8648e0590620bfa510c56a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_37459a98",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-10-30T18:03:29Z",
+      "side": 1,
+      "message": "as you\u0027ve already found out, in a44 all the pushbuffer are delayed and now queued and runs in another thread.  So this may potentially race each other.  The way nouveau locks is using cli-\u003emutex, but that\u0027s been overly used and hammer pushbuffer submissions, so recently a new lock call fifo_mutex found under each channel was added.",
+      "parentUuid": "b688bda5_22b4100a",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "25d44ec144c786fe8648e0590620bfa510c56a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

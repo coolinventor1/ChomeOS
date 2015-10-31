@@ -1,0 +1,17 @@
+#
+# USB Power Delivery configuration
+#
+
+menuconfig USB_PD
+	bool "USB Power Delivery support"
+	default y
+	---help---
+	  This option adds support for Universal Serial Bus (USB)
+	  Power Delivery protocol.
+	  You will also need drivers from the following menu to make use of it.
+
+if USB_PD
+
+source "drivers/usb/pd/tcpc/Kconfig"
+
+endif

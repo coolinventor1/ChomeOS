@@ -1,0 +1,38 @@
+#
+# USB Type-C Port Controller drivers
+#
+
+comment "USB Type-C Port Controller drivers"
+
+config USB_PD_TCPCI
+	tristate "TCPCI chip support"
+	depends on I2C
+	default m
+	help
+	  Interface to an external Type-C Port Controller I2C chip
+	  following the TCPCI standard.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called tcpci.
+
+config USB_PD_CROS_PD
+	tristate "ChromeOS Power Delivery microcontroller"
+	depends on MFD_CROS_EC
+	default n
+	help
+	  Interface to an external microcontroller handling the Type-C ports
+	  physical layer through the ChromeOS Embedded Controller EC protocol
+	  layer.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called cros_pd.
+
+config USB_PD_FUSB302
+	tristate "Fairchild FUSB302 chip support"
+	depends on I2C
+	default n
+	help
+	  Interface to a Fairchild FUSB302 Type-C Port Controller I2C chip.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called fusb302.

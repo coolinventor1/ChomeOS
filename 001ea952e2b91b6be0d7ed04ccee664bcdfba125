@@ -69,6 +69,24 @@
       "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_665fe025",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-11-02T09:20:21Z",
+      "side": 1,
+      "message": "A falcon object belongs to only 1 drm client driver forex, nvdec, nvenc, vic etc.  Each will have their own falcon object. It is possible that there is concurrent access to the falcon object from user-space or from the suspend/resume sequence and the opening/closing of instances from user-space. So no ref-counting is needed but protection against concurrent access is necessary. \nFixing it in the caller means adding a change in all of the drm client driver files wherever the falcon object is being called, doing it here would be better in my opinion.",
+      "parentUuid": "161fca56_bef1768e",
+      "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

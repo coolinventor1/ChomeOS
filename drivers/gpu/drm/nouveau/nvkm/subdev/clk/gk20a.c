@@ -589,8 +589,16 @@ static int
 gk20a_clk_prog(struct nvkm_clk *clk)
 {
 	struct gk20a_clk_priv *priv = (void *)clk;
+	struct devfreq *devfreq = clk->devfreq.devfreq;
+	int ret;
 
-	return gk20a_pllg_program_mnp(priv);
+	ret = gk20a_pllg_program_mnp(priv);
+
+	mutex_lock(&devfreq->lock);
+	update_devfreq(devfreq);
+	mutex_unlock(&devfreq->lock);
+
+	return ret;
 }
 
 static void
@@ -602,11 +610,15 @@ static int
 gk20a_clk_fini(struct nvkm_object *object, bool suspend)
 {
 	struct gk20a_clk_priv *priv = (void *)object;
+	struct nvkm_clk *clk = nvkm_clk(priv);
 	int ret;
 
 	ret = nvkm_clk_fini(&priv->base, false);
 
 	gk20a_pllg_disable(priv);
+
+	if (suspend)
+		devfreq_suspend_device(clk->devfreq.devfreq);
 
 	return ret;
 }
@@ -615,6 +627,7 @@ static int
 gk20a_clk_init(struct nvkm_object *object)
 {
 	struct gk20a_clk_priv *priv = (void *)object;
+	struct nvkm_clk *clk = nvkm_clk(priv);
 	int ret;
 
 	nv_mask(priv, GPC2CLK_OUT, GPC2CLK_OUT_INIT_MASK, GPC2CLK_OUT_INIT_VAL);
@@ -628,6 +641,8 @@ gk20a_clk_init(struct nvkm_object *object)
 		nv_error(priv, "cannot initialize clock\n");
 		return ret;
 	}
+
+	devfreq_resume_device(clk->devfreq.devfreq);
 
 	return 0;
 }
@@ -655,6 +670,11 @@ gk20a_clk_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
+	ret = tegra_devfreq_ctor(nvkm_clk(priv), gk20a_pstates,
+			ARRAY_SIZE(gk20a_pstates));
+	if (ret)
+		return ret;
+
 	priv->params = &gk20a_pllg_params;
 
 	plat = nv_device_to_platform(nv_device(parent));
@@ -668,12 +688,19 @@ gk20a_clk_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	return 0;
 }
 
+static void
+gk20a_clk_dtor(struct nvkm_object *object)
+{
+	tegra_devfreq_dtor(nvkm_clk(object));
+	_nvkm_subdev_dtor(object);
+}
+
 struct nvkm_oclass
 gk20a_clk_oclass = {
 	.handle = NV_SUBDEV(CLK, 0xea),
 	.ofuncs = &(struct nvkm_ofuncs) {
 		.ctor = gk20a_clk_ctor,
-		.dtor = _nvkm_subdev_dtor,
+		.dtor = gk20a_clk_dtor,
 		.init = gk20a_clk_init,
 		.fini = gk20a_clk_fini,
 	},

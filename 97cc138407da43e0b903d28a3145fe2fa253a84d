@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643a650_5b93a63e",
+        "filename": "sound/soc/mediatek/mt8173-rt5650-rt5676.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T07:01:51Z",
+      "side": 1,
+      "message": "This is getting really fragile and error-prone...\n\nCan you look into what sound/soc/boards/cht_bsw_rt5645.c is doing and see if it would work for us? I.e. define an enum with your links and fix the index above (i.e. [MTK_BE_XYZ] \u003d { ... }).",
+      "revId": "97cc138407da43e0b903d28a3145fe2fa253a84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

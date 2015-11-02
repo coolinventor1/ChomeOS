@@ -150,6 +150,7 @@ void lucid_spi_wq_func(struct work_struct *work)
 static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 {
 	struct lucid_spi *lucid_spi = (struct lucid_spi *)data;
+	lucid_spi_debug("irq");
 	if (lucid_spi->boot_mode) {
 		// This is the boot ack.
 		lucid_spi->boot_mode = false;
@@ -158,7 +159,6 @@ static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 	// Board wants to send us information - read from SPI in workqueue.
 	schedule_work(&lucid_spi->work);
 	return IRQ_HANDLED;
-
 }
 
 /**
@@ -169,6 +169,7 @@ static void lucid_spi_reset(struct lucid_spi *lucid_spi)
 {
 	lucid_spi->boot_mode = true;
 	gpio_set_value(lucid_spi->reset_gpio_num, 0);
+	usleep_range(1000,2000);
 	gpio_set_value(lucid_spi->reset_gpio_num, 1);
 	// Unclear why such a large sleep is needed - 10000 is too fast.
 	usleep_range(15000,20000);
@@ -421,6 +422,7 @@ static void lucid_spi_gpio_free_single(int *gpio_num)
 
 static void lucid_spi_undo_gpio(struct lucid_spi *lucid_spi)
 {
+	free_irq(lucid_spi->irq, lucid_spi);
 	lucid_spi_gpio_free_single(&lucid_spi->reset_gpio_num);
 	lucid_spi_gpio_free_single(&lucid_spi->irq_gpio_num);
 	lucid_spi_gpio_free_single(&lucid_spi->board_id_gpio_num[0]);

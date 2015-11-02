@@ -493,6 +493,23 @@
     },
     {
       "key": {
+        "uuid": "7643a650_5b228695",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T12:02:41Z",
+      "side": 1,
+      "message": "I have no idea what this is about, but removing this line is one of the root cause behind this bug: \nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d47141 .",
+      "revId": "4c5994c19ce4c6644a6916bf3ffa9148dbc183a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e941ce_710d7abd",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 2

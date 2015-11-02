@@ -359,7 +359,7 @@ static int mmc_ffu_install(struct mmc_card *card, u8 *ext_csd)
 	}
 
 	/* read ext_csd */
-	err = mmc_send_ext_csd(card, ext_csd);
+	err = mmc_get_ext_csd(card, &ext_csd);
 	if (err) {
 		pr_err("FFU: %s: error %d sending ext_csd\n",
 		       mmc_hostname(card->host), err);
@@ -425,7 +425,7 @@ int mmc_ffu_invoke(struct mmc_card *card, const struct mmc_ffu_args *args)
 	}
 
 	/* Read the EXT_CSD */
-	err = mmc_send_ext_csd(card, ext_csd);
+	err = mmc_get_ext_csd(card, &ext_csd);
 	if (err) {
 		pr_err("FFU: %s: error %d sending ext_csd\n",
 		       mmc_hostname(card->host), err);
@@ -460,7 +460,7 @@ int mmc_ffu_invoke(struct mmc_card *card, const struct mmc_ffu_args *args)
 	/* payload  will be checked only in op_mode supported */
 	if (card->ext_csd.ffu_mode_op) {
 		/* Read the EXT_CSD */
-		err = mmc_send_ext_csd(card, ext_csd);
+		err = mmc_get_ext_csd(card, &ext_csd);
 		if (err) {
 			pr_err("FFU: %s: error %d sending ext_csd\n",
 			       mmc_hostname(card->host), err);

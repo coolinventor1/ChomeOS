@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "562a227b_fdd6d343",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T10:59:57Z",
+      "side": 1,
+      "message": "You use bandwidth without initialization here. This breaks external display on oak (https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d47141).",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_183be47a",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 4

@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "562a227b_881c2bfa",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-02T19:19:43Z",
+      "side": 1,
+      "message": "The way the patch is now, we do have to lock around the actual firmware loading.  Consider the scenario where we have two channel_opens coming in.  First one takes the lock, sees that booted is false, and then drops the lock and continues to begin loading the firmware.  The second channel open comes in and does the same, so you still have two threads trying to load the firmware.\n\nThe first channel open can set booted to true, prior to dropping the lock.  But then the second thread sees that booted is true, and finishes the function...and assumes the module is ready for submissions, which it\u0027s not (first thread is still in the process of loading firmware).\n\nOr is there something I\u0027m misunderstanding about your suggestion?",
+      "parentUuid": "161fca56_7e8e3e18",
+      "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1d719f78",
         "filename": "drivers/gpu/drm/tegra/falcon.c",
         "patchSetId": 1
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "I think this will have to be done for all clients not just nvdec. I recall there was an issue about firmware not available when power_on is first called in probe(). Maybe Andrew can comment on this.",
       "parentUuid": "f6195673_fc8378b7",
+      "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_34aea9a9",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-11-02T19:19:43Z",
+      "side": 1,
+      "message": "I don\u0027t recall there being an issue with firmware not being available.  We can certainly try Tomasz\u0027s suggestion, though personally, I\u0027d rather do something less drastic here and just do the locking in falcon_boot() like I originally have, given how big a change this would otherwise be.\n\nIf we want to go with my original change, then yeah, I think we really should lock here as well, per Pawel\u0027s suggestion.",
+      "parentUuid": "36204e91_21366929",
       "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

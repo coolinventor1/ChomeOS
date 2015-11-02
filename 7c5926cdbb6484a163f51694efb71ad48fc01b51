@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "569941f8_7f1dcb2d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:45:26Z",
+      "side": 1,
+      "message": "Copying the code from the one that provided analogix I did the mistake to not initialize bandwidth \u003d 0 at the begin. It was in the original code. Fixed.\n\nDone.",
+      "parentUuid": "562a227b_fdd6d343",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_183be47a",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 4
@@ -65,6 +83,47 @@
       "writtenOn": "2015-11-02T01:37:21Z",
       "side": 1,
       "message": "take 44100 and 162000, m_aud \u003d 458000. That does not fit in 16 bits. I think there is a /1000 factor missing.",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6627eec_a97ffd42",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:45:26Z",
+      "side": 1,
+      "message": "Yes, I think so too.\n\nDone.",
+      "parentUuid": "7643a650_183be47a",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d685318b_8062363d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2131,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:45:26Z",
+      "side": 1,
+      "message": "Why this?",
+      "range": {
+        "startLine": 2131,
+        "startChar": 1,
+        "endLine": 2131,
+        "endChar": 21
+      },
       "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

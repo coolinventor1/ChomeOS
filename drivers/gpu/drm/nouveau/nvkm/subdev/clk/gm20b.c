@@ -1306,6 +1306,7 @@ static int
 gm20b_clk_prog(struct nvkm_clk *clk)
 {
 	struct gm20b_clk_priv *priv = (void *)clk;
+	struct devfreq *devfreq = clk->devfreq.devfreq;
 	int ret;
 
 	if (priv->napll_enabled)
@@ -1316,6 +1317,10 @@ gm20b_clk_prog(struct nvkm_clk *clk)
 	priv->last_gpcpll = priv->gpcpll;
 
 	clk_set_rate(priv->emc, priv->emc_rate);
+
+	mutex_lock(&devfreq->lock);
+	update_devfreq(devfreq);
+	mutex_unlock(&devfreq->lock);
 
 	return ret;
 }
@@ -1341,6 +1346,7 @@ static int
 gm20b_clk_fini(struct nvkm_object *object, bool suspend)
 {
 	struct gm20b_clk_priv *priv = (void *)object;
+	struct nvkm_clk *clk = nvkm_clk(priv);
 	int ret;
 
 	ret = nvkm_clk_fini(&priv->base, false);
@@ -1354,9 +1360,11 @@ gm20b_clk_fini(struct nvkm_object *object, bool suspend)
 	priv->clk_therm.in_suspend = suspend;
 	mutex_unlock(&priv->clk_therm.suspend_lock);
 
-	/* reset EMC rate so it could be recalculated when init */
-	if (suspend)
+	if (suspend) {
+		/* reset EMC rate so it could be recalculated when init */
 		priv->emc_rate = 0;
+		devfreq_suspend_device(clk->devfreq.devfreq);
+	}
 
 	return ret;
 }
@@ -1365,6 +1373,7 @@ static int
 gm20b_clk_init(struct nvkm_object *object)
 {
 	struct gm20b_clk_priv *priv = (void *)object;
+	struct nvkm_clk *clk = nvkm_clk(priv);
 	struct gm20b_gpcpll *gpcpll = &priv->gpcpll;
 	struct gm20b_pll *pll = &gpcpll->pll;
 	u32 val;
@@ -1414,7 +1423,6 @@ gm20b_clk_init(struct nvkm_object *object)
 				priv->emc_rate / GM20B_CLK_EMC_MDIV);
 	}
 
-
 	ret = nvkm_clk_init(&priv->base);
 	if (ret)
 		return ret;
@@ -1426,6 +1434,8 @@ gm20b_clk_init(struct nvkm_object *object)
 	}
 
 	gm20b_clk_init_therm_setup_hw(&priv->base);
+
+	devfreq_resume_device(clk->devfreq.devfreq);
 
 	return 0;
 }
@@ -1516,6 +1526,11 @@ gm20b_clk_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
+	ret = tegra_devfreq_ctor(nvkm_clk(priv), gm20b_pstates,
+			ARRAY_SIZE(gm20b_pstates));
+	if (ret)
+		return ret;
+
 	priv->params = &gm20b_pllg_params;
 
 	plat = nv_device_to_platform(nv_device(parent));
@@ -1553,6 +1568,7 @@ gm20b_clk_dtor(struct nvkm_object *object)
 {
 	struct gm20b_clk_priv *priv = (void *)object;
 
+	tegra_devfreq_dtor(nvkm_clk(priv));
 	gm20b_clk_edp_deinit(priv);
 	gm20b_clk_throttle_deinit(priv);
 	_nvkm_subdev_dtor(object);

@@ -2,6 +2,7 @@
 #define __NVKM_CLK_H__
 #include <core/subdev.h>
 #include <core/notify.h>
+#include <subdev/tegra-devfreq.h>
 struct nvbios_pll;
 struct nvkm_pll_vals;
 
@@ -115,6 +116,9 @@ struct nvkm_clk {
 	int (*pll_calc)(struct nvkm_clk *, struct nvbios_pll *, int clk,
 			struct nvkm_pll_vals *pv);
 	int (*pll_prog)(struct nvkm_clk *, u32 reg1, struct nvkm_pll_vals *pv);
+
+	/* only used for Tegra GPU */
+	struct tegra_devfreq devfreq;
 };
 
 static inline struct nvkm_clk *

@@ -25,6 +25,7 @@
 #include <linux/clk.h>
 #include <linux/regulator/consumer.h>
 #include <linux/radix-tree.h>
+#include <linux/devfreq.h>
 
 #include <asm/unaligned.h>
 

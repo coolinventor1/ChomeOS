@@ -579,7 +579,6 @@ static void hdmi_rx_initialization(struct anx78xx *anx78xx)
 	sp_reg_clear_bits(anx78xx, RX_P0, RX_SRST, HDCP_MAN_RST |
 			  SW_MAN_RST | TMDS_RST | VIDEO_RST);
 
-	/* Sync detect change, GP set mute */
 	sp_reg_set_bits(anx78xx, RX_P0, RX_AEC_EN0, AEC_EN06 | AEC_EN05);
 	sp_reg_set_bits(anx78xx, RX_P0, RX_AEC_EN2, AEC_EN21);
 	sp_reg_set_bits(anx78xx, RX_P0, RX_AEC_CTRL, AVC_EN | AAC_OE | AAC_EN);
@@ -589,6 +588,9 @@ static void hdmi_rx_initialization(struct anx78xx *anx78xx)
 	sp_reg_set_bits(anx78xx, RX_P0, RX_VID_DATA_RNG, R2Y_INPUT_LIMIT);
 	sp_reg_write(anx78xx, RX_P0, HDMI_RX_TMDS_CTRL_REG22, 0xc4);
 	sp_reg_write(anx78xx, RX_P0, HDMI_RX_TMDS_CTRL_REG23, 0x18);
+
+	/* enable DDC stretch */
+	sp_reg_write(anx78xx, TX_P0, TX_EXTRA_ADDR, 0x50);
 
 	hdmi_rx_tmds_phy_initialization(anx78xx);
 	hdmi_rx_set_hpd(anx78xx, false);

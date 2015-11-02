@@ -96,7 +96,16 @@ static int anx78xx_init_gpio(struct anx78xx *anx78xx)
 
 bool anx78xx_cable_is_detected(struct anx78xx *anx78xx)
 {
-	return gpiod_get_value(anx78xx->pdata->gpiod_cable_det) == 1;
+	int i, count = 0;
+	struct anx78xx_platform_data *pdata = anx78xx->pdata;
+
+	for (i = 0; i < 10; i++) {
+		if (gpiod_get_value(pdata->gpiod_cable_det))
+			count++;
+		mdelay(5);
+	}
+
+	return (count > 5);
 }
 
 /*

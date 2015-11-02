@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7643a650_dbb9d697",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-11-02T09:32:41Z",
+      "side": 0,
+      "message": "should also add\n11025,  22050, 32000\n64000, 88200\nto actually fix the issue since dai claim it supports SNDRV_PCM_RATE_8000_96000.",
+      "revId": "48a1294d0b75e3061b427d84abd1069a16df4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

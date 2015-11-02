@@ -195,6 +195,30 @@
       "revId": "67da883a56e550609446844ff9418e938cfe704a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_3bcb4226",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-02T09:21:43Z",
+      "side": 1,
+      "message": "@Daniel\nFIFO_UNDERFLOW_EN should be enabled\nFIFO_PSEUDO_SIZE is not changed, default value is 0x200\n\nOUTPUT_VALID_FIFO_THRESHOLD should be set for large panel.  FIFO threshold is related to memory bandwidth.  The value does not need to set exactly the same, just big enough to prevent underflow\n\nAn equation to quickly estimate the bandwidth required is:\nHorizontal pixels * Vertical pixels * frame rate * blanking overhead * pixel depth\n\nRDMA Unit: 16 bytes, max pixel depth: 4 (bytes per pixel)\nn is a scale factor, assumed blanking overhead ~ 1.16, n \u003d 6\n\n(width * height * framerate) /4 *7 / 1000000\n                             ^^ ^^   ^^^^^^^ (us)\n                             (RDMA unit for pixel)\n                                (scale factor * assumed overhead)\n\n@Philipp - Yes, if we can get exactly blanking values easily, it is good that we don\u0027t need assumed overhead.  I believe that the current calculation accuracy is sufficient.",
+      "parentUuid": "3694cdc0_7ecead3e",
+      "range": {
+        "startLine": 232,
+        "startChar": 7,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "67da883a56e550609446844ff9418e938cfe704a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

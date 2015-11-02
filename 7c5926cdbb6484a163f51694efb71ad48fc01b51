@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d63612de_5c6cc2a0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "Set a ret value before this.",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_183be47a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "take 44100 and 162000, m_aud \u003d 458000. That does not fit in 16 bits. I think there is a /1000 factor missing.",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_687d67ff",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "Slimport",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_7d8b0398",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "Move that static to the struct.",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

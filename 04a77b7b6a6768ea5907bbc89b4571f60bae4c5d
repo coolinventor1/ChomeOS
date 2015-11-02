@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "161fca56_befe1685",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "Not done ,-)",
+      "parentUuid": "968f39ad_9e5c5ddb",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6399ed2_97b68ca4",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 3
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "You\u0027ve reason, I\u0027m not sure but I think we can change cancel_delayed_work_sync for cancel_delayed_work which is safe to call from IRQ context. About the flush_workqueue I\u0027m not sure if this is required, so we can simply remove it.\n\nWhat do you think?",
       "parentUuid": "760e462a_3a48dd07",
+      "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_de01d248",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-02T01:37:21Z",
+      "side": 1,
+      "message": "Looks like you might need to handle the cable ISR from the workqueue, just like you handle other interrupts...",
+      "parentUuid": "167c2956_42dbd285",
       "revId": "04a77b7b6a6768ea5907bbc89b4571f60bae4c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

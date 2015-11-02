@@ -719,6 +719,8 @@ static u8 sp_tx_get_rx_bw(struct anx78xx *anx78xx)
 	u8 bandwidth, max_link_rate;
 	u8 buf[4];
 
+	bandwidth = 0;
+
 	/*
 	 * When ANX dongle is connected, if CHIP_ID=0x7750 the bandwidth is
 	 * 6.75G because ANX7750 DPCD 0x052x is not available.

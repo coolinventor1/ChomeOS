@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7643a650_b8ddf85f",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-11-02T03:24:48Z",
+      "side": 1,
+      "message": "the codec is master mode.....",
+      "parentUuid": "562a227b_3de33b5a",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1de87f32",
         "filename": "sound/soc/rockchip/rockchip_max98090.c",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "d63612de_3c369e92",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-11-02T03:24:48Z",
+      "side": 1,
+      "message": "In genaral the LRCK\u003d64 MCLK\u003d4, they are needed for cpu clocks",
+      "parentUuid": "562a227b_1de87f32",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_e6e770d0",
         "filename": "sound/soc/rockchip/rockchip_max98090.c",
         "patchSetId": 2
@@ -64,6 +100,24 @@
       "writtenOn": "2015-11-02T02:58:29Z",
       "side": 1,
       "message": "sorry I don\u0027t understand how you get this div ratio 3",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_bcd0601d",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-11-02T03:24:48Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "760e462a_e6e770d0",
       "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

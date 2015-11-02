@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "765c8636_b68636f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-11-02T02:58:29Z",
+      "side": 1,
+      "message": "should explicitly say master mode w.r.t. the codec or cpu.",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_3de33b5a",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-11-02T02:58:29Z",
+      "side": 1,
+      "message": "Does this mean CPU in master mode? Maybe change to\n\"CPU in master mode so no need to set clk divider for CPU\" ?",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_1de87f32",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-11-02T02:58:29Z",
+      "side": 1,
+      "message": "sorry I don\u0027t understand how you get this div ratio: (mclk/4)/params_rate(params)-1",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_e6e770d0",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-11-02T02:58:29Z",
+      "side": 1,
+      "message": "sorry I don\u0027t understand how you get this div ratio 3",
+      "revId": "761f3bd6d88dfb5df2bc256d8d706921ef693b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

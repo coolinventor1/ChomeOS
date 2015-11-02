@@ -16,6 +16,24 @@
       "revId": "97cc138407da43e0b903d28a3145fe2fa253a84d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_7b030a26",
+        "filename": "sound/soc/mediatek/mt8173-rt5650-rt5676.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-11-02T08:16:42Z",
+      "side": 1,
+      "message": "I don\u0027t really understand your suggestion, did you mean adding a fixed index (ex. 100) for the virtual link \"rt5650_rt5676 intercodec\" so we can use this index directly?\n\nIt seems Intel was using those indexes for they want to pass the info into their platform driver, but our driver does not need that. Intel also has codes like this:\n        /* set correct codec name */\n        strcpy((char *)card-\u003edai_link[2].codec_name, codec_name);\n\nand I don\u0027t think they are using the indexes to fix the current problem...For me it is good enough to put that virtual link at the last position, at least I will not put any new link after that...",
+      "parentUuid": "7643a650_5b93a63e",
+      "revId": "97cc138407da43e0b903d28a3145fe2fa253a84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

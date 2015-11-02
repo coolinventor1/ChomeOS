@@ -16,6 +16,24 @@
       "revId": "48a1294d0b75e3061b427d84abd1069a16df4b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_21e1c9ed",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-11-02T10:58:59Z",
+      "side": 0,
+      "message": "I think we should add a another patch to fix that.\n\nIn gerenal, we will set the rate the following: \n\tswitch (params_rate(params)) {\n\tcase 8000:\n\tcase 16000:\n\tcase 24000:\n\tcase 32000:\n\tcase 48000:\n\tcase 96000:\n\t\tpll_out \u003d 12288000;\n\t\tbreak;\n\tcase 11025:\n\tcase 22050:\n\tcase 44100:\n\tcase 88200:\n\t\tpll_out \u003d 11289600;\n\t\tbreak;\n\tcase 176400:\n\t\tpll_out \u003d 11289600*2;\n\t\tbreak;\n\tcase 192000:\n\t\tpll_out \u003d 12288000*2;\n\t\tbreak;",
+      "parentUuid": "7643a650_dbb9d697",
+      "revId": "48a1294d0b75e3061b427d84abd1069a16df4b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "569941f8_1f168717",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:28:00Z",
+      "side": 1,
+      "message": "Also set if gpiod_to_irq fails.\n\nDone",
+      "parentUuid": "d63612de_5c6cc2a0",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_fdd6d343",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 4
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "166509c4_1d0db70b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2163,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6195673_687d67ff",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_7d8b0398",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 4
@@ -81,6 +117,24 @@
       "writtenOn": "2015-11-02T01:37:21Z",
       "side": 1,
       "message": "Move that static to the struct.",
+      "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6627eec_69722582",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2177,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-02T11:28:00Z",
+      "side": 1,
+      "message": "Oh, found a bug here, accordingly with analogix driver 2.3 this code is not correct. Fixed!\n\nDone.\n\n--\n--- a/drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c\n+++ b/drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c\n@@ -33,6 +33,7 @@ struct slimport {\n        bool    need_clean_status;\n \n        u8      hdcp_fail_count;\n+       u8      audio_count;    /* Audio stable counter */\n \n        u8      edid_checksum;\n        u8      edid_blocks[256];\n@@ -554,6 +555,8 @@ void sp_tx_variable_init(void)\n        sp.tx_ao_state \u003d AO_INIT;\n        sp.changed_bandwidth \u003d LINK_5P4G;\n \n+       sp.audio_count \u003d 0;\n+\n        sp.tx_test_lt \u003d false;\n        sp.tx_test_bw \u003d 0;\n        sp.tx_test_edid \u003d false;\n@@ -2174,7 +2177,6 @@ static void sp_tx_config_audio(struct anx78xx *anx78xx)\n \n static void sp_config_audio_output(struct anx78xx *anx78xx)\n {\n-       static u8 count;\n        u8 val;\n \n        switch (sp.tx_ao_state) {\n@@ -2189,7 +2191,7 @@ static void sp_config_audio_output(struct anx78xx *anx78xx)\n                }\n                break;\n        case AO_RCV_INT_FINISH:\n-               if (count++ \u003e 2)\n+               if (sp.audio_count++ \u003e 2)\n                        sp.tx_ao_state \u003d AO_OUTPUT;\n                else {\n                        sp.tx_ao_state \u003d AO_INIT;\n@@ -2197,6 +2199,7 @@ static void sp_config_audio_output(struct anx78xx *anx78xx)\n                }\n        /* fallthrough */\n        case AO_OUTPUT:\n+               sp.audio_count \u003d 0;\n                sp.tx_ao_state \u003d AO_INIT;\n                sp_tx_video_mute(anx78xx, false);\n                hdmi_rx_mute_audio(anx78xx, false);\n@@ -3091,6 +3094,8 @@ static void sp_clean_system_status(struct anx78xx *anx78xx)\n        sp.tx_sc_state \u003d SC_INIT;\n        sp.tx_lt_state \u003d LT_INIT;\n        sp.tx_vo_state \u003d VO_WAIT_VIDEO_STABLE;\n+       /* Reset audio stable counter */\n+       sp.audio_count \u003d 0;\n }",
+      "parentUuid": "562a227b_7d8b0398",
       "revId": "7c5926cdbb6484a163f51694efb71ad48fc01b51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

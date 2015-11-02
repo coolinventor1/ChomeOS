@@ -51,6 +51,24 @@
       "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_bef1768e",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-02T04:06:43Z",
+      "side": 1,
+      "message": "A question for Nvidia: Please clarify how struct falcon is shared.\n\nIf it\u0027s happening between multiple driver instances (of the same or different drivers) then we need reference counting.\n\nIf it\u0027s used only by one driver instance and the problem is only with the same driver calling falcon functions in different threads, then it\u0027s callers fault and caller should be fixed.",
+      "parentUuid": "f6195673_7cf2c8c8",
+      "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

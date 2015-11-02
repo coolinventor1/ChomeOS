@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7643a650_9bfeae5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130392
+      },
+      "writtenOn": "2015-11-02T07:45:57Z",
+      "side": 1,
+      "message": "OK, Thanks for your advise!",
+      "parentUuid": "36204e91_3ec68d1d",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "7cb5f5ba93f219b6d15a5f5e89aa7ab83b0403cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_f46dd0db",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "760e462a_667800a8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1130392
+      },
+      "writtenOn": "2015-11-02T07:45:57Z",
+      "side": 1,
+      "message": "Ok, I will fix it in the next patch",
+      "parentUuid": "562a227b_f46dd0db",
+      "range": {
+        "startLine": 315,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 10
+      },
+      "revId": "7cb5f5ba93f219b6d15a5f5e89aa7ab83b0403cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_dcbc418a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2015-10-30T14:59:56Z",
       "side": 1,
       "message": "status is usually first.  Or last.  But never in the middle.",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 17
+      },
+      "revId": "7cb5f5ba93f219b6d15a5f5e89aa7ab83b0403cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96401a44_1ffd0f5e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1130392
+      },
+      "writtenOn": "2015-11-02T07:45:57Z",
+      "side": 1,
+      "message": "OK, I will remove it to the last",
+      "parentUuid": "f6195673_dcbc418a",
       "range": {
         "startLine": 318,
         "startChar": 1,

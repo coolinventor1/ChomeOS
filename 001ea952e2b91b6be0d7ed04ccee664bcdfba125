@@ -122,6 +122,24 @@
       "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_fc8378b7",
+        "filename": "drivers/gpu/drm/tegra/falcon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-02T12:15:41Z",
+      "side": 1,
+      "message": "Looking at nvdec.c, can\u0027t we simply move the call to falcon_boot() to nvdec_power_on()? Wouldn\u0027t that magically eliminate any need for extra locking, since power on by definition should be called only once for every power off?",
+      "parentUuid": "760e462a_665fe025",
+      "revId": "001ea952e2b91b6be0d7ed04ccee664bcdfba125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

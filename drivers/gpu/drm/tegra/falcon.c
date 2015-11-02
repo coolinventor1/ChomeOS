@@ -142,6 +142,9 @@ int falcon_read_ucode(struct falcon *falcon, const char *ucode_name)
 	const struct firmware *ucode_fw;
 	int err;
 
+	if (falcon->ucode_valid)
+		return 0;
+
 	falcon->ucode_paddr = 0;
 	falcon->ucode_vaddr = NULL;
 

@@ -15,6 +15,7 @@
 #define MTK_DRM_CRTC_H
 
 #include <drm/drm_crtc.h>
+#include <drm/drm_sync_helper.h>
 #include "mtk_drm_plane.h"
 
 #define OVL_LAYER_NR	4
@@ -49,6 +50,7 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 
 int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
 void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
+void mtk_drm_crtc_check_flush(struct drm_crtc *crtc);
 void mtk_drm_crtc_plane_config(struct drm_crtc *crtc, unsigned int idx,
 			       bool enable, dma_addr_t addr);
 void mtk_drm_crtc_commit(struct drm_crtc *crtc);

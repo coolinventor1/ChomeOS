@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36204e91_d241c5e7",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-11-03T00:58:13Z",
+      "side": 1,
+      "message": "put spi_bus_unlock just after terminate_request:\n- look more symetric\n- reduce time under lock",
+      "revId": "515e02441412d2900641a3b9da79dc0fad952c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_6a543806",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-11-03T00:58:13Z",
+      "side": 1,
+      "message": "idem.",
+      "revId": "515e02441412d2900641a3b9da79dc0fad952c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

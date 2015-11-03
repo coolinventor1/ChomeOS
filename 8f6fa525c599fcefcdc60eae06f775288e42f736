@@ -70,6 +70,98 @@
     },
     {
       "key": {
+        "uuid": "760e462a_409a7fe3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "no need for ()",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_a7c035a2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "The parenthesis are all in the wrong place;  They should be around the macro parameter, like this:\n\n#define VPU_PMEM0_VIRT(vpu) (vpu)-\u003emem.bank0.p_va",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 59
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_209f8bd3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "no need for () for these, nor the VPU_BASE, etc below",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_53ff07d0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "spaces around operators",
+      "range": {
+        "startLine": 71,
+        "startChar": 24,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1dd2bf51",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -81,6 +173,29 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "What does IND stand for?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_b041a13f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "phys_addr_t perhaps?",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 11
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +270,40 @@
     },
     {
       "key": {
+        "uuid": "5625c29e_131063d6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "nit, space before (",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_9046a554",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "nit, each line of a comment block should have a leading \u0027*\u0027",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96401a44_d7a2cb67",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -166,6 +315,75 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "From my understanding, struct mtk_vpu_dev has only one instance. |ipi_mutex| also protects this struct. Right? Please document this.\n\n@vpu_mutex: VPU mutex. Protect mtk_vpu_dev.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_47bf491f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "I\u0027d drop the \"_dev\".  Just call this struct mtk_vpu.  And then name all of the variables just \"vpu\"",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 18
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_ed3e20b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "regs",
+      "range": {
+        "startLine": 180,
+        "startChar": 17,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_bea5de20",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "no tabs, spaces everywhere.\n\nThis should just be:\n  struct device *dev;\n\nThe fact that it is a platform_device should be irrelevant.",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 24
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +441,93 @@
     },
     {
       "key": {
+        "uuid": "161fca56_05d7f518",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "Actually, I think I asked for this.  I prefer simple \"disable\" \u0026 \"enable\" functions rather than one function that handles both.  Makes the code easier to read and debug.",
+      "parentUuid": "765c8636_b623d683",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_c7a57920",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "enabling/disabling clk around a register access is a bit strange.  Could you document why you are doing this?\n\nIn particular, when do you expect this function to be called with the clock disabled?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 40
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_133bcf7a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "all of these driver messages should be using dev_*()",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_a5ede1e8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "spaces around operators",
+      "range": {
+        "startLine": 215,
+        "startChar": 51,
+        "endLine": 215,
+        "endChar": 53
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63612de_2fae5ea9",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -240,6 +545,70 @@
     },
     {
       "key": {
+        "uuid": "562a227b_cbea2ac9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "Using \u0027wdt\u0027 for \"watchdog timer\" is pretty commin throughout the kernel.  But, yes, a comment for these functions shouldn\u0027t hurt.\n\nHowever, I would rename them as:\n  vpu_wdt_enable()\n  vpu_wdt_disable()\n\nAlso, they should be taking \"struct device *dev\", not \"platform_device\".  The fact that the vpu is a platform device is irrelevant after probe().  This applies to this entire driver.",
+      "parentUuid": "d63612de_2fae5ea9",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_f0a27967",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "In general, it is better practice to put the \"clk_prepare\" in init/probe path, and only toggle enable/disable at runtime.",
+      "range": {
+        "startLine": 227,
+        "startChar": 7,
+        "endLine": 227,
+        "endChar": 25
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_103295eb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "If you need to refcnt usages, you should refcnt the whole thing.  Not hide it in \"disable_clock()\".\n\n\nIf there are multiple consumers of a vpu_dev, then provide some get/put functions that callers can use:\n\n  /* Take a reference to mtk_vpu */\n  mtk_vpu_get(struct mtk_vpu *vpu);\n\n  /* Release reference to mtk_vpu */\n  mtk_vpu_put(struct mtk_vpu *vpu);\n\n\nImplement the above with a kref.\n\nWhen all callers have \"put\" the mtk_vpu, then disable its clocks (and pm_runtime_disable() its power domain).",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 37
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_763d5ea0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -251,6 +620,52 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "Return failure if vpu_enable_wdt fails.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_0b4f12b9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "It is even more strange that you enable/disable the clock in vpu_enable_wdt(), and then immediately enable it again here.",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 41
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_8069b7a3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "how could this ever be true?",
+      "range": {
+        "startLine": 264,
+        "startChar": 3,
+        "endLine": 264,
+        "endChar": 14
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -376,6 +791,24 @@
     },
     {
       "key": {
+        "uuid": "f6195673_50824db8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "Actually, that should not be necessary;  The clock enable/disable will guarantee the clock is on while you are reading the register, and there really is no reason to synchronize this sysfs read with anything else.",
+      "parentUuid": "7643a650_07614114",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_9c5a4434",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -393,6 +826,29 @@
     },
     {
       "key": {
+        "uuid": "96401a44_9772037f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "NAK; sysfs entries should always be a simple value, or array of like values.  It should not return arbitrary strings.\n\nSo, in your case you will probably want one sysfs entry for the fw_version.\n\nIf reading current value of \"VPU_PC_REG\" it useful, it should be a debugfs entry.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 48
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36204e91_4d2194dd",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -404,6 +860,75 @@
       "writtenOn": "2015-11-03T02:04:46Z",
       "side": 1,
       "message": "We should include more debug information here and include it in the bugreport. Do you have other important registers to show here? I\u0027ll see how we can dump VPU debug info in the bugreport.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_c5e7bdfe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "Move this up under vpu_cfg_readl(); no reason to keep the clock on while parsing the register value.",
+      "range": {
+        "startLine": 564,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 18
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_67e36d59",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "S_IRUGO",
+      "range": {
+        "startLine": 569,
+        "startChar": 22,
+        "endLine": 569,
+        "endChar": 26
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_707d4996",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "Never return \u0027-1\u0027 for an error.  Use a real error code.  Preferably, in this case, propagate up the error code from dma_alloc_coherent().  Same in vpu_alloc_p_ext_mem()",
+      "range": {
+        "startLine": 629,
+        "startChar": 9,
+        "endLine": 629,
+        "endChar": 11
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -438,6 +963,156 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "add a goto and devm_kfree(vpu_dev) before return. Same for other returns.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_a772757e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "No.  devm_kfree() is not required in cleanup path; that is one of the advantages to using devm_kzalloc().",
+      "parentUuid": "765c8636_93efbf6f",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_0055a7ce",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "This is technically a race condition; if there was a pending interrupt, it would sneak in between devm_request_irq() \u0026 disable_irq().  If the irq handler cannot handle the irq at this time, this could oops (eg if platform_set_drvdata hasn\u0027t been called yet).\n\nThe proper way to handle this is probably to either: \n\n  (a) setup everything before request_irq() such that it is already safe to handle interrupts, or\n\n  (b) mask/disable irq sources in hardware before devm_request_irq(), and then unmask irq sources in hardware (leaving the irq itself enabled the entire time).  I think this is the first line in vpu_ipi_init()...",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 735,
+        "endChar": 34
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_2d6e58d8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "If anything below fails, you need to cleanup vpu_ipi_registration() and vpu_ipi_init()",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_e05193e2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "No, if this fails you do not need to remove the file",
+      "range": {
+        "startLine": 774,
+        "startChar": 7,
+        "endLine": 774,
+        "endChar": 19
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_33047fa2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "if this fails you do not need to remove p_ext_mem",
+      "range": {
+        "startLine": 783,
+        "startChar": 7,
+        "endLine": 783,
+        "endChar": 21
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_1e586a07",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "if this fails you only need to remove d_ext_mem",
+      "range": {
+        "startLine": 789,
+        "startChar": 7,
+        "endLine": 789,
+        "endChar": 21
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_334db318",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T03:32:57Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 822,
+        "startChar": 1,
+        "endLine": 822,
+        "endChar": 33
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -121,18 +121,16 @@ void lucid_spi_wq_func(struct work_struct *work)
 	struct lucid_spi *lucid_spi =
 			container_of(work, struct lucid_spi, work);
 	void *buffer;
-	int i;
-	uint8_t *buf8;
 	char *bufc;
+	int buffer_size = 130;
 	lucid_spi_debug("in the wq");
-	buffer = kzalloc(100, GFP_KERNEL);
-	buf8 = (uint8_t *)buffer;
+	buffer = kzalloc(buffer_size, GFP_KERNEL);
 	bufc = (char *)buffer;
 	usleep_range(10000,20000);
-	lucid_spi_read(lucid_spi->spi_dev, buffer, 50, LUCID_SPI_BOOT_FREQ);
-	for (i = 0; i<50; ++i) {
-		lucid_spi_debug("0x%x (%c)", buf8[i], bufc[i]);
-	}
+	lucid_spi_read(lucid_spi->spi_dev, buffer, buffer_size,
+		       LUCID_SPI_BOOT_FREQ);
+	bufc[buffer_size-1] = 0;  // Null terminate before printing.
+	lucid_spi_debug("Myriad output: %s\n", bufc);
 	kfree(buffer);
 }
 

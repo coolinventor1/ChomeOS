@@ -52,5 +52,6 @@ int mtk_drm_gem_dumb_map_offset(struct drm_file *file_priv,
 int mtk_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma);
 int mtk_drm_gem_mmap_buf(struct drm_gem_object *obj,
 		struct vm_area_struct *vma);
+struct sg_table *mtk_gem_prime_get_sg_table(struct drm_gem_object *obj);
 
 #endif

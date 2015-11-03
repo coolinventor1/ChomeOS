@@ -32,10 +32,98 @@ static const uint32_t formats[] = {
 	DRM_FORMAT_RGB565,
 };
 
+void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane)
+{
+	struct drm_plane_state *state = mtk_plane->base.state;
+
+	if (state->fence)
+		drm_fence_signal_and_put(&state->fence);
+	state->fence = mtk_plane->pending_fence;
+	mtk_plane->pending_fence = NULL;
+}
+
+static void mtk_plane_update_cb(struct drm_reservation_cb *rcb, void *params)
+{
+	struct mtk_drm_plane *mtk_plane = params;
+	struct drm_device *drm = mtk_plane->base.dev;
+	struct drm_crtc *crtc = mtk_plane->crtc;
+	struct mtk_crtc_state *crtc_state = to_mtk_crtc_state(crtc->state);
+	unsigned long flags;
+
+	if (mtk_plane->flip_obj)
+		mtk_drm_crtc_plane_config(crtc, mtk_plane->idx, true,
+					  mtk_plane->flip_obj->dma_addr);
+
+	crtc_state->pending_update &= ~(1 << mtk_plane->idx);
+	mtk_drm_crtc_check_flush(crtc);
+
+	spin_lock_irqsave(&drm->event_lock, flags);
+	if (!crtc_state->event)
+		mtk_plane_finish_page_flip(mtk_plane);
+	spin_unlock_irqrestore(&drm->event_lock, flags);
+}
+
+static int mtk_plane_update_sync(struct drm_crtc *crtc,
+				 struct mtk_drm_plane *mtk_plane,
+				 struct reservation_object *resv)
+{
+	struct mtk_crtc_state *crtc_state;
+	struct fence *fence;
+	int ret;
+
+	ww_mutex_lock(&resv->lock, NULL);
+	ret = reservation_object_reserve_shared(resv);
+	if (ret < 0) {
+		DRM_ERROR("Reserve space for shared fence: %d.\n", ret);
+		goto err_mutex;
+	}
+
+	fence = drm_sw_fence_new(mtk_plane->fence_context,
+			atomic_add_return(1, &mtk_plane->fence_seqno));
+	if (IS_ERR(fence)) {
+		ret = PTR_ERR(fence);
+		DRM_ERROR("Failed to create fence: %d.\n", ret);
+		goto err_mutex;
+	}
+	crtc_state = to_mtk_crtc_state(crtc->state);
+	crtc_state->pending_update |= 1 << mtk_plane->idx;
+	mtk_plane->pending_fence = fence;
+	drm_reservation_cb_init(&mtk_plane->rcb, mtk_plane_update_cb, mtk_plane);
+	ret = drm_reservation_cb_add(&mtk_plane->rcb, resv, false);
+	if (ret < 0) {
+		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
+		goto err_fence;
+	}
+	drm_reservation_cb_done(&mtk_plane->rcb);
+	reservation_object_add_shared_fence(resv, mtk_plane->pending_fence);
+	ww_mutex_unlock(&resv->lock);
+	return 0;
+err_fence:
+	fence_put(mtk_plane->pending_fence);
+	mtk_plane->pending_fence = NULL;
+err_mutex:
+	ww_mutex_unlock(&resv->lock);
+
+	return ret;
+}
+
+static void mtk_plane_destroy(struct drm_plane *plane)
+{
+	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
+
+	if (plane->state->fence)
+		drm_fence_signal_and_put(&plane->state->fence);
+
+	if (mtk_plane->pending_fence)
+		drm_fence_signal_and_put(&mtk_plane->pending_fence);
+
+	drm_plane_cleanup(plane);
+}
+
 static const struct drm_plane_funcs mtk_plane_funcs = {
 	.update_plane = drm_atomic_helper_update_plane,
 	.disable_plane = drm_atomic_helper_disable_plane,
-	.destroy = drm_plane_cleanup,
+	.destroy = mtk_plane_destroy,
 	.reset = drm_atomic_helper_plane_reset,
 	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
@@ -121,9 +209,11 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	mtk_plane->flip_obj = to_mtk_gem_obj(gem_obj);
 	mtk_plane->crtc = crtc;
 
-	if (mtk_plane->flip_obj)
-		mtk_drm_crtc_plane_config(crtc, mtk_plane->idx, true,
-					  mtk_plane->flip_obj->dma_addr);
+	if (gem_obj->dma_buf && gem_obj->dma_buf->resv)
+		mtk_plane_update_sync(crtc, mtk_plane,
+				      gem_obj->dma_buf->resv);
+	else
+		mtk_plane_update_cb(NULL, mtk_plane);
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
@@ -138,6 +228,12 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	mtk_drm_crtc_plane_config(crtc, mtk_plane->idx, false, 0);
 
 	mtk_drm_crtc_commit(crtc);
+
+	if (mtk_plane->pending_fence)
+		drm_fence_signal_and_put(&mtk_plane->pending_fence);
+
+	if (plane->state->fence)
+		drm_fence_signal_and_put(&plane->state->fence);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
@@ -162,6 +258,8 @@ int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 
 	drm_plane_helper_add(&mtk_plane->base, &mtk_plane_helper_funcs);
 	mtk_plane->idx = zpos;
+	mtk_plane->fence_context = fence_context_alloc(1);
+	atomic_set(&mtk_plane->fence_seqno, 0);
 
 	return 0;
 }

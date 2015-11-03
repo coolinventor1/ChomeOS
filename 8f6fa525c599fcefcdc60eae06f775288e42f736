@@ -1,0 +1,531 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d63612de_7c966671",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/_MEDIA_PLATFORM_MEDIATEK_MTK_VCODEC_DRV_H_/_MTK_VCODEC_DRV_H_/\n\nSame for mtk_vcodec_intr.h, mtk_vcodec_pm.h, mtk_vcodec_enc.h, mtk_vcodec_util.h, and mtk_vcodec_dec.h.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_bcb4ce0d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_562dba84",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Document dec_capability and enc_capability. Document each bit.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_c72c59d6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Can encoder work without VPU? If not, we should remove these ifdef CONFIG_MEDIATEK_VPU.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_1dd2bf51",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "What does IND stand for?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_3e9a06e3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "document |irq|",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_9b734ecc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/initializated/initialization/ for all in this file.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_8f9f8a75",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/workqueue/wait queue/. Use wait queue (include/linux/wait.h) to avoid confusion from workqueue (include/linux/workqueue.h)",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_5dc847a1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Document the format. Also, it\u0027s a bit strange to use hex to represent decimal version. 0x000207 means 0.2.7? What does 0x000210 mean? Does it mean version 0.2.16 or 0.2.10?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96401a44_d7a2cb67",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "From my understanding, struct mtk_vpu_dev has only one instance. |ipi_mutex| also protects this struct. Right? Please document this.\n\n@vpu_mutex: VPU mutex. Protect mtk_vpu_dev.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_4fa9a29f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "I don\u0027t think you can do IPI while loading fw. Right? Combine them to one mutex -- maybe |vpu_mutex|?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_f5682b3b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "This should be protected by |ipi_mutex|. Right? Document it. Same for other functions that have this assumption.\n\n// Caller must hold ipi_mutex.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_b623d683",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "vpu_disable_wdt and vpu_enable_wdt are very similar. Merge vpu_disable_wdt to vpu_enable_wdt. Add bool enable to the function parameter.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d63612de_2fae5ea9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "What\u0027s wdt? Watchdog txxx? What happens when watchdog timeout? Please document these.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_763d5ea0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Return failure if vpu_enable_wdt fails.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_30e111ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Move this before line 288 (before accessing any vpu_dev variables.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_b309a309",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "add error log here",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_8a5314bf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "add error log here",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_2bfc0999",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/ofnode/pdev-\u003edev.of_node/. |ofnode| and |dev| can be removed.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_36100629",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "IPI_VPU_INIT is IPI ID. We shouldn\u0027t use it to mean initialization result. Define a VPU_INIT_SUCCESS 0. Use VPU_UNINITIALIZED -1 for line 468. Or maybe use a bool and change |state| to |signaled|.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "562a227b_58485208",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Move this before line 524. Let\u0027s not touch vpu_dev without holding lock.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_07614114",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "We need to hold ipi_mutex in this function.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_9c5a4434",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Move this after line 554. We should not read the register if the clock fails to enable.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b670bec4_599f0376",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be sizeof(struct share_obj)?\n\nnit: Have consistent order like line 667 and 668. Move this before memset(vpu_dev-\u003esend_buf, 0, SHARE_BUF_SIZE);.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_93efbf6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "add a goto and devm_kfree(vpu_dev) before return. Same for other returns.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6195673_90a465ca",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Hold ipi_mutex while using in_use and vpu_disable_clock. Same for mtk_vpu_resume.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_76ef9e70",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/MTK_VPU_CORE_H/_MTK_VPU_CORE_H_/ to be consistent with other files.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_e683f0b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Since MDP also needs to use mtk_vpu_core.h/c, please move VPU code to drivers/media/platform/mtk-vpu.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36204e91_1ebe2cf2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "The output of these IPI messages are scattered in many files. For example, vdec_ipi_msg.h, venc_ipi_msg.h, and mtk_mdp_ipi.h. And IPI_VDEC_CAPABILITY is not documented at all. Those should be part of this VPU interface. mtk-vcodec/include/vdec_ipi_msg.h can be renamed and moved to mtk-vpu/mtk_vpu_vdec_ipi.h. mtk_mdp_ipi.h can be renamed to mtk-vpu/mtk_vpu_mdp_ipi.h. \n\nIPI_VDEC_CAPABILITY and IPI_VENC_CAPABILITY can be documented here directly.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "765c8636_56f49a42",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/a/an/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5625c29e_3077d81f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/a/an/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

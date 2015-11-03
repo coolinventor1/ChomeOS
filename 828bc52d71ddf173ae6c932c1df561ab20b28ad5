@@ -39,6 +39,23 @@
       "revId": "828bc52d71ddf173ae6c932c1df561ab20b28ad5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_40a95fb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T08:35:12Z",
+      "side": 1,
+      "message": "Patch also needs Signed-off-by",
+      "revId": "828bc52d71ddf173ae6c932c1df561ab20b28ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

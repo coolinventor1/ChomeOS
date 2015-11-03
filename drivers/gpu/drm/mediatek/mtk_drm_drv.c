@@ -218,7 +218,8 @@ static const struct file_operations mtk_drm_fops = {
 };
 
 static struct drm_driver mtk_drm_driver = {
-	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_ATOMIC,
+	.driver_features = DRIVER_MODESET | DRIVER_GEM | DRIVER_PRIME |
+			   DRIVER_ATOMIC,
 	.unload = mtk_drm_unload,
 	.set_busid = drm_platform_set_busid,
 
@@ -232,6 +233,12 @@ static struct drm_driver mtk_drm_driver = {
 	.dumb_map_offset = mtk_drm_gem_dumb_map_offset,
 	.dumb_destroy = drm_gem_dumb_destroy,
 
+	.prime_handle_to_fd = drm_gem_prime_handle_to_fd,
+	.prime_fd_to_handle = drm_gem_prime_fd_to_handle,
+	.gem_prime_export = drm_gem_prime_export,
+	.gem_prime_import = drm_gem_prime_import,
+	.gem_prime_get_sg_table = mtk_gem_prime_get_sg_table,
+	.gem_prime_mmap = mtk_drm_gem_mmap_buf,
 	.fops = &mtk_drm_fops,
 
 	.name = DRIVER_NAME,

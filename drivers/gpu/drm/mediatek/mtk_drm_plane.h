@@ -16,7 +16,9 @@
 #define _MTK_DRM_PLANE_H_
 
 #include <drm/drm_crtc.h>
+#include <drm/drm_sync_helper.h>
 
+struct fence;
 struct mtk_drm_gem_obj;
 
 struct mtk_drm_plane {
@@ -26,6 +28,10 @@ struct mtk_drm_plane {
 	unsigned int			disp_size;
 
 	struct mtk_drm_gem_obj		*flip_obj;
+	unsigned			fence_context;
+	atomic_t			fence_seqno;
+	struct drm_reservation_cb	rcb;
+	struct fence			*pending_fence;
 };
 
 static inline struct mtk_drm_plane *to_mtk_plane(struct drm_plane *plane)

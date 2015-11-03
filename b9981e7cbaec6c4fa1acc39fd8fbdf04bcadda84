@@ -22,6 +22,30 @@
       "revId": "b9981e7cbaec6c4fa1acc39fd8fbdf04bcadda84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_40a03fc2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-03T10:00:49Z",
+      "side": 1,
+      "message": "OK, putting vblank in vblank sounds correct.",
+      "parentUuid": "f6195673_7cd76de5",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "b9981e7cbaec6c4fa1acc39fd8fbdf04bcadda84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

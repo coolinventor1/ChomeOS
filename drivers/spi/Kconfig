@@ -625,7 +625,7 @@ config SPI_DW_MMIO
 #
 comment "SPI Protocol Masters"
 
-config SPI_LUCID
+config SPI_LUCID_SENSOR_HUB
 	tristate "Lucid sensor-hub boot"
 	depends on SPI_QUP
 

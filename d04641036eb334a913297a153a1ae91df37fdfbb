@@ -16,6 +16,109 @@
       "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6551d3b_b7dc4847",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "Document what MDP stand for. s/MDP/MDP (Media Data Path)/",
+      "parentUuid": "76672532_f5efd8dc",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f600753b_31f210cc",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/enabled/disabled/",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6551d3b_f7d6c024",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/disabled/enabled/",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6551d3b_d7ec5ceb",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/a/an/",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5666a137_541a0cb4",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/a/an/",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d607f150_90e2d4f6",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:02:51Z",
+      "side": 1,
+      "message": "s/vpu/VPU/ for consistency.",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

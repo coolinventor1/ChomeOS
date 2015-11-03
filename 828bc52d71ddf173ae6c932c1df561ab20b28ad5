@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d63612de_fe812621",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T07:15:45Z",
+      "side": 1,
+      "message": "Please explain what problem this fixes, how it fixes it and why.",
+      "revId": "828bc52d71ddf173ae6c932c1df561ab20b28ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7643a650_02324feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-03T07:15:45Z",
+      "side": 1,
+      "message": "Also, please specify what test to run to verify this fix.",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "828bc52d71ddf173ae6c932c1df561ab20b28ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

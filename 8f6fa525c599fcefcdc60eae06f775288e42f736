@@ -393,6 +393,23 @@
     },
     {
       "key": {
+        "uuid": "36204e91_4d2194dd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-03T02:04:46Z",
+      "side": 1,
+      "message": "We should include more debug information here and include it in the bugreport. Do you have other important registers to show here? I\u0027ll see how we can dump VPU debug info in the bugreport.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b670bec4_599f0376",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95

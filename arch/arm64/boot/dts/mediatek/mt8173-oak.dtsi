@@ -187,6 +187,25 @@
 	status = "okay";
 };
 
+&hdmi_phy {
+	mediatek,ibias = <0x2e>;
+};
+
+&hdmi0 {
+	flt_n_5v-gpios = <&pio 42 GPIO_ACTIVE_HIGH>;  /* flt_n_5v */
+	status = "okay";
+
+	ports {
+		port@1 {
+			reg = <1>;
+
+			hdmi0_out: endpoint {
+				remote-endpoint = <&anx7816_in>;
+			};
+		};
+	};
+};
+
 &i2c0 {
 	status = "okay";
 
@@ -249,18 +268,23 @@
 &i2c3 {
 	status = "okay";
 
-	anx7816@72 {
-		compatible = "analogix,anx7816";
+	anx7814@72 {
+		compatible = "analogix,anx7814";
 		status = "okay";
 		reg = <0x72>;
-		analogix,p-dwn-gpio = <&pio 33 GPIO_ACTIVE_HIGH>;
-		analogix,reset-gpio = <&pio 98 GPIO_ACTIVE_HIGH>;
-		analogix,v10-ctrl-gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
+		pd-gpios = <&pio 33 GPIO_ACTIVE_HIGH>;
+		v10-gpios = <&pio 35 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
 		analogix,cbl-det-gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
-		analogix,external-ldo-control = <1>;
-		analogix,i2c-pull-up = <1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7816_pins>;
+		ddc-i2c-bus = <&hdmiddc0>;
+
+		port {
+			anx7816_in: endpoint {
+				remote-endpoint = <&hdmi0_out>;
+			};
+		};
 	};
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36aa0e54_39c5775f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-11-04T17:05:29Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:46715\nTEST\u003dhow do we test this?",
+      "revId": "aa1a6fcdcfae20ca459ce206851ab90d772616cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

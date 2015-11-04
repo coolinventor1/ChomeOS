@@ -56,9 +56,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define RGX_HW_CORE_CLOCK_SPEED 395000000
 
 static RGX_TIMING_INFORMATION	gsRGXTimingInfo;
-static RGX_DATA					gsRGXData;
+static RGX_DATA			gsRGXData;
 static PVRSRV_DEVICE_CONFIG	gsDevice;
-static PVRSRV_SYSTEM_CONFIG 	gsSysConfig;
+static PVRSRV_SYSTEM_CONFIG	gsSysConfig;
 
 static PHYS_HEAP_FUNCTIONS	gsPhysHeapFuncs;
 static PHYS_HEAP_CONFIG		gsPhysHeapConfig;
@@ -71,48 +71,42 @@ static IMG_UINT32 gauiBIFTilingHeapXStrides[RGXFWIF_NUM_BIF_TILING_CONFIGS] = {
 };
 
 /*
-	CPU to Device physcial address translation
-*/
+ * CPU to Device physical address translation
+ */
 static
 void UMAPhysHeapCpuPAddrToDevPAddr(IMG_HANDLE hPrivData,
-								   IMG_UINT32 ui32NumOfAddr,
-								   IMG_DEV_PHYADDR *psDevPAddr,
-								   IMG_CPU_PHYADDR *psCpuPAddr)
+				   IMG_UINT32 ui32NumOfAddr,
+				   IMG_DEV_PHYADDR *psDevPAddr,
+				   IMG_CPU_PHYADDR *psCpuPAddr)
 {
 	PVR_UNREFERENCED_PARAMETER(hPrivData);
-	
+
 	/* Optimise common case */
 	psDevPAddr[0].uiAddr = psCpuPAddr[0].uiAddr;
-	if (ui32NumOfAddr > 1)
-	{
+	if (ui32NumOfAddr > 1) {
 		IMG_UINT32 ui32Idx;
 		for (ui32Idx = 1; ui32Idx < ui32NumOfAddr; ++ui32Idx)
-		{
 			psDevPAddr[ui32Idx].uiAddr = psCpuPAddr[ui32Idx].uiAddr;
-		}
 	}
 }
 
 /*
-	Device to CPU physcial address translation
-*/
+ * Device to CPU physical address translation
+ */
 static
 void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
-								   IMG_UINT32 ui32NumOfAddr,
-								   IMG_CPU_PHYADDR *psCpuPAddr,
-								   IMG_DEV_PHYADDR *psDevPAddr)
+				   IMG_UINT32 ui32NumOfAddr,
+				   IMG_CPU_PHYADDR *psCpuPAddr,
+				   IMG_DEV_PHYADDR *psDevPAddr)
 {
 	PVR_UNREFERENCED_PARAMETER(hPrivData);
 
 	/* Optimise common case */
 	psCpuPAddr[0].uiAddr = psDevPAddr[0].uiAddr;
-	if (ui32NumOfAddr > 1)
-	{
+	if (ui32NumOfAddr > 1) {
 		IMG_UINT32 ui32Idx;
 		for (ui32Idx = 1; ui32Idx < ui32NumOfAddr; ++ui32Idx)
-		{
 			psCpuPAddr[ui32Idx].uiAddr = psDevPAddr[ui32Idx].uiAddr;
-		}
 	}
 }
 
@@ -147,7 +141,6 @@ void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
 				 mfg_base->fv_table_length,
 				 sizeof(*opp_table),
 				 GFP_KERNEL);
-
 	if (!opp_table)
 		return;
 
@@ -172,9 +165,6 @@ void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
 	gsDevice.hSysData = mfg_base;
 }
 
-/*
-	SysCreateConfigData
-*/
 PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
 {
 	struct platform_device *pDevice = hDevice;
@@ -187,7 +177,7 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	}
 
 	/*
-	 * Setup information about physaical memory heap(s) we have
+	 * Setup information about physical memory heap(s) we have
 	 */
 	gsPhysHeapFuncs.pfnCpuPAddrToDevPAddr = UMAPhysHeapCpuPAddrToDevPAddr;
 	gsPhysHeapFuncs.pfnDevPAddrToCpuPAddr = UMAPhysHeapDevPAddrToCpuPAddr;
@@ -202,9 +192,6 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 
 	gsSysConfig.pasPhysHeaps = &gsPhysHeapConfig;
 	gsSysConfig.ui32PhysHeapCount = sizeof(gsPhysHeapConfig) / sizeof(PHYS_HEAP_CONFIG);
-/*
-add for new DDK 1.1.2550513
-*/
 	gsSysConfig.pui32BIFTilingHeapConfigs = gauiBIFTilingHeapXStrides;
 	gsSysConfig.ui32BIFTilingHeapCount = IMG_ARR_NUM_ELEMS(gauiBIFTilingHeapXStrides);
 
@@ -214,7 +201,7 @@ add for new DDK 1.1.2550513
 	gsRGXTimingInfo.ui32CoreClockSpeed        = RGX_HW_CORE_CLOCK_SPEED;
 
 	gsRGXTimingInfo.bEnableActivePM           = IMG_TRUE;
-	gsRGXTimingInfo.ui32ActivePMLatencyms       = SYS_RGX_ACTIVE_POWER_LATENCY_MS;
+	gsRGXTimingInfo.ui32ActivePMLatencyms     = SYS_RGX_ACTIVE_POWER_LATENCY_MS;
 
 	/* for HWAPM enable */
 	gsRGXTimingInfo.bEnableRDPowIsland    = IMG_TRUE;
@@ -243,7 +230,7 @@ add for new DDK 1.1.2550513
 	reg_res = platform_get_resource(pDevice, IORESOURCE_MEM, 0);
 	if (reg_res) {
 		gsDevice.sRegsCpuPBase.uiAddr = reg_res->start;
-		gsDevice.ui32RegsSize	  = resource_size(reg_res);
+		gsDevice.ui32RegsSize = resource_size(reg_res);
 	} else {
 		PVR_DPF((PVR_DBG_ERROR, "reg_res = NULL!"));
 		return PVRSRV_ERROR_INIT_FAILURE;
@@ -280,7 +267,6 @@ add for new DDK 1.1.2550513
 	gsSysConfig.pfnSysPostPowerState = MTKSystemPostPowerState;
 
 	/*  cache snooping */
-	//gsSysConfig.bHasCacheSnooping = IMG_FALSE; // new DDK has new variable
 	gsSysConfig.eCacheSnoopingMode = 0;
 
 	gsSysConfig.uiSysFlags = 0;
@@ -291,17 +277,13 @@ add for new DDK 1.1.2550513
 	return PVRSRV_OK;
 }
 
-
-/*
-	SysDestroyConfigData
-*/
 void SysDestroyConfigData(PVRSRV_SYSTEM_CONFIG *psSysConfig)
 {
 	PVR_UNREFERENCED_PARAMETER(psSysConfig);
 }
 
 PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,
-						  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
+			  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
 {
 	PVR_UNREFERENCED_PARAMETER(psSysConfig);
 	PVR_UNREFERENCED_PARAMETER(pfnDumpDebugPrintf);
@@ -313,7 +295,3 @@ SYS_PHYS_ADDRESS_MASK SysDevicePhysAddressMask(void)
 {
 	return SYS_PHYS_ADDRESS_64_BIT;
 }
-
-/******************************************************************************
- End of file (sysconfig.c)
-******************************************************************************/

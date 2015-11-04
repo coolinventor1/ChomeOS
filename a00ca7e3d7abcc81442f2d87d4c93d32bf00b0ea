@@ -1,0 +1,733 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36aa0e54_ae37dbb8",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "No need for implicit inline. The compiler can reliably determine if a static function should be inline or not.",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d0aae3_bb8393e6",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "When do we unmask any interrupts?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b65c3e65_42788810",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "If we already disable all the particular interrupts in hardware registers, do we also need to disable the IRQ on controller level? This is not really a desired behavior for shared IRQs (because it will disable all handlers attached to this shared interrupt) and this one is requested with IRQF_SHARED...",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a3167e_97bc74e0",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This block of code is exactly the same as in vi_enable_irq(). Could be a helper function.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_131654d7",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Can we put this into an array of structs containing .err_addr and .wd_addr fields?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b65c3e65_028fb04e",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Macro please.",
+      "range": {
+        "startLine": 123,
+        "startChar": 11,
+        "endLine": 123,
+        "endChar": 15
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_d30f6cb6",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This will skip the atomic_inc() below. Is it okay?",
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c6a231_17a95ea0",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Don\u0027t we need to clear the interrupt?",
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_2e152b19",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "What is this comment about?",
+      "range": {
+        "startLine": 149,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6335e1f_c785d277",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This looks like threaded IRQ could be used here instead of doing this manually, but actually... (See below.)",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 38
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a98a5f_6dc80da2",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This worker doesn\u0027t do anything useful... Do we really need it?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c6a231_579fe675",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "For readability just check for \u003c 0.",
+      "range": {
+        "startLine": 182,
+        "startChar": 5,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_935b24d3",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Please return the original error code from platform_get_irq().",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 15
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76df26f3_432166dd",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "nit: No need for wrapping every single argument. Just wrap when the line gets to the 80 character boundary.",
+      "range": {
+        "startLine": 187,
+        "startChar": 19,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b2c6f7_9707645e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "I would make this function return an error code.",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 11
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6b532db_7a155918",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Couldn\u0027t we use TEGRA_VI_NAME here directly?",
+      "range": {
+        "startLine": 130,
+        "startChar": 35,
+        "endLine": 130,
+        "endChar": 48
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f64876a2_3bfe575e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Nothing to undo here, so we can just return.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 27
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c94278_36d138d7",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Same here. Couldn\u0027t \"vi_out\" be used here directly? Or better, \"vi_out\" made into a macro, like TEGRA_VI_NAME.\n\nBy the way, looking at how the file is used, wouldn\u0027t it make more sense to create a file called vi_out_overflow and make it contain just an integer without all the extra text?",
+      "range": {
+        "startLine": 140,
+        "startChar": 27,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6e4f6f8_db3e73b7",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "No need to print this, because each error case already has a message printed.",
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b2c6f7_570eac7e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Is this code also related to MFI?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 23
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f64876a2_5bfd235d",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This doesn\u0027t strictly belong to this CL. Each CL should contain only a single logical change, e.g. \"Add error messages to power sequences\", \"Fix error handling in power off sequence\", \"Add XXX interrupt support\". Please split accordingly.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 62
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1667ca33_74458897",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This is inconsistent with other calls. clk_prepare_enable() can also fail, but I believe we assume that if we just disabled the clock, then it can be safely re-enabled.\n\nActually I don\u0027t think there is a good way to handle power off failures, so maybe we shouldn\u0027t even bother with checking errors in power off sequence (or at most just print warnings)?",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 13
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6b532db_da23c582",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 63
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_4ecc273f",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Should belong to a separate CL.\n\nAs for the discussion about power sequence error handling, I believe undoing things makes sense for power on (and not for power off), because rest of the stack will handle the error as well and bail out and we still can get consistent hardware state (i.e. everything off).",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 12
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_b3d3c080",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Why do we need this? We already seem to store dev in vi-\u003edev, do we need a platform device struct in particular?",
+      "range": {
+        "startLine": 498,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 17
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_13bad42f",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "alloc_workqueue() doesn\u0027t return an ERR_PTR(). In the end you can get into this block only if vi-\u003evi_workqueue \u003d\u003d 0, which means that the return value would be 0.\n\nI guess you should just return -ENOMEM here.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 34
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a3167e_2c1bf7ff",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this goto error_slcg?",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d0aae3_9bd3372a",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "goto error_workqueue;",
+      "range": {
+        "startLine": 534,
+        "startChar": 7,
+        "endLine": 534,
+        "endChar": 21
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_0e54ef04",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "goto error_debugfs;",
+      "range": {
+        "startLine": 543,
+        "startChar": 7,
+        "endLine": 543,
+        "endChar": 17
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c12e1a_f3b0684c",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "error_debugfs:\n\tvi_remove_debugfs(vi);\n\tvi_intr_free(vi);\nerror_workqueue:\n\tdestroy_workqueue(vi-\u003evi_workqueue);",
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a3167e_acdda75f",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "This is in wrong order. See above.\n\nAlso destroy_workqueue() already drains the workqueue so flush_workqueue() is not needed (and racy anyway - somebody could schedule work between flush and destroy).\n\nOther than that, error labels should be named after the first clean up action to be done, not error reason (when reading the code and looking at the goto XXX statement you already know the reason, so XXX should tell more about the place in the code being jumped to).",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 37
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d0aae3_5b3b8f1d",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "No need to flush. See above.",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 591,
+        "endChar": 16
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_6e1b2351",
+        "filename": "drivers/gpu/drm/tegra/vi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-04T12:02:10Z",
+      "side": 1,
+      "message": "Can we avoid moving these things here by keeping the whole driver, including the contents of the new vi-irq.c, inside one source file (the existing vi.c)?",
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

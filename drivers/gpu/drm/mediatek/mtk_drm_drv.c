@@ -550,8 +550,25 @@ static int __init mtk_drm_init(void)
 		goto drm_err;
 	}
 
+	ret = platform_driver_register(&mtk_dsi_driver);
+	if (ret < 0) {
+		pr_err("Failed to register DSI platform driver: %d\n!", ret);
+		goto disp_ovl_err;
+	}
+
+	ret = platform_driver_register(&mtk_mipi_tx_driver);
+	if (ret < 0) {
+		pr_err("Failed to register MIPI TX platform driver: %d\n!",
+		       ret);
+		goto dsi_err;
+	}
+
 	return 0;
 
+dsi_err:
+	platform_driver_unregister(&mtk_dsi_driver);
+disp_ovl_err:
+	platform_driver_unregister(&mtk_disp_ovl_driver);
 drm_err:
 	platform_driver_unregister(&mtk_drm_platform_driver);
 err:
@@ -560,6 +577,8 @@ err:
 
 static void __exit mtk_drm_exit(void)
 {
+	platform_driver_unregister(&mtk_mipi_tx_driver);
+	platform_driver_unregister(&mtk_dsi_driver);
 	platform_driver_unregister(&mtk_disp_ovl_driver);
 	platform_driver_unregister(&mtk_drm_platform_driver);
 }

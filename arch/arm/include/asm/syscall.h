@@ -19,6 +19,8 @@
 
 extern const unsigned long sys_call_table[];
 
+typedef void (*sys_call_ptr_t)(void);
+
 static inline int syscall_get_nr(struct task_struct *task,
 				 struct pt_regs *regs)
 {

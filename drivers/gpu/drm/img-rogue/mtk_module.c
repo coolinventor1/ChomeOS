@@ -311,14 +311,6 @@ static int __init PVRCore_Init(void)
 
 	PVR_TRACE(("PVRCore_Init"));
 
-#if defined(PDUMP)
-	error = dbgdrv_init();
-	if (error != 0)
-	{
-		return error;
-	}
-#endif
-
 	if ((error = PVRSRVDriverInit()) != 0)
 	{
 		return error;
@@ -363,9 +355,6 @@ static void __exit PVRCore_Cleanup(void)
 
 	PVRSRVDriverDeinit();
 
-#if defined(PDUMP)
-	dbgdrv_cleanup();
-#endif
 	PVR_TRACE(("PVRCore_Cleanup: unloading"));
 }
 

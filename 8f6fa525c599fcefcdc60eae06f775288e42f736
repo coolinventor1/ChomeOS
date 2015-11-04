@@ -964,6 +964,24 @@
     },
     {
       "key": {
+        "uuid": "f6615620_f3d37028",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T05:09:36Z",
+      "side": 1,
+      "message": "vpu_enable_clock accesses vpu_dev-\u003ein_use and requires the hold of |ipi_mutex|.",
+      "parentUuid": "f6195673_50824db8",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_9c5a4434",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -998,6 +1016,24 @@
         "endLine": 557,
         "endChar": 48
       },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c94278_b6e708d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T05:09:36Z",
+      "side": 1,
+      "message": "Agreed with Daniel about having simple sysfs entries.",
+      "parentUuid": "96401a44_9772037f",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

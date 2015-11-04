@@ -63,13 +63,14 @@ static int ps8640_regr(struct i2c_client *client, u16 i2c_addr,
 
 	ret = i2c_master_send(client, &reg, 1);
 	if (ret <= 0) {
-		DRM_ERROR("Failed to send i2c command, ret=%d\n", ret);
+		dev_err(&client->dev, "Failed to send i2c command, ret=%d\n",
+			ret);
 		return ret;
 	}
 
 	ret = i2c_master_recv(client, value, 1);
 	if (ret <= 0) {
-		DRM_ERROR("Failed to recv i2c data, ret=%d\n", ret);
+		dev_err(&client->dev, "Failed to recv i2c data, ret=%d\n", ret);
 		return ret;
 	}
 
@@ -88,14 +89,15 @@ static int ps8640_regw(struct i2c_client *client, u16 i2c_addr,
 	buf[1] = value;
 	ret = i2c_master_send(client, buf, ARRAY_SIZE(buf));
 	if (ret <= 0) {
-		DRM_ERROR("Failed to send i2c command, ret=%d\n", ret);
+		dev_err(&client->dev, "Failed to send i2c command, ret=%d\n",
+			ret);
 		return ret;
 	}
 
 	return 0;
 }
 
-static int ps8640_check_valid_id(struct ps8640 *ps_bridge)
+static bool ps8640_check_valid_id(struct ps8640 *ps_bridge)
 {
 	struct i2c_client *client = ps_bridge->client;
 	u8 rev_id_low, rev_id_high, chip_id_low, chip_id_high;
@@ -105,7 +107,8 @@ static int ps8640_check_valid_id(struct ps8640 *ps_bridge)
 		ps8640_regr(client, ps_bridge->base_reg + 4, PAGE4_CHIP_H,
 			    &chip_id_high);
 		if (chip_id_high != 0x30)
-			DRM_INFO("chip_id_high = 0x%x\n", chip_id_high);
+			dev_info(&client->dev, "chip_id_high = 0x%x\n",
+				 chip_id_high);
 	} while ((retry_cnt++ < 2) && (chip_id_high != 0x30));
 
 	ps8640_regr(client, ps_bridge->base_reg + 4, PAGE4_REV_L, &rev_id_low);
@@ -115,9 +118,9 @@ static int ps8640_check_valid_id(struct ps8640 *ps_bridge)
 
 	if ((rev_id_low == 0x00) && (rev_id_high == 0x0a) &&
 	    (chip_id_low == 0x00) && (chip_id_high == 0x30))
-		return 1;
+		return true;
 
-	return 0;
+	return false;
 }
 
 static void ps8640_show_mcu_fw_version(struct ps8640 *ps_bridge)
@@ -144,7 +147,7 @@ static int ps8640_bdg_enable(struct ps8640 *ps_bridge)
 		return 0;
 	}
 
-	return -1;
+	return -EINVAL;
 }
 
 static void ps8640_prepare(struct ps8640 *ps_bridge)
@@ -156,21 +159,22 @@ static void ps8640_prepare(struct ps8640 *ps_bridge)
 	if (ps_bridge->enabled)
 		return;
 
-	if (drm_panel_prepare(ps_bridge->panel)) {
-		DRM_ERROR("failed to prepare panel\n");
+	err = drm_panel_prepare(ps_bridge->panel);
+	if (err < 0) {
+		DRM_ERROR("failed to prepare panel: %d\n", err);
 		return;
 	}
 
 	err = regulator_enable(ps_bridge->pwr_1v2_supply);
 	if (err < 0) {
-		DRM_ERROR("failed to enable pwr_1v2_supply: %d\n", err);
-		return;
+		DRM_ERROR("failed to enable vdd12-supply: %d\n", err);
+		goto err_panel_unprepare;
 	}
 
 	err = regulator_enable(ps_bridge->pwr_3v3_supply);
 	if (err < 0) {
-		DRM_ERROR("failed to enable pwr_3v3_supply: %d\n", err);
-		return;
+		DRM_ERROR("failed to enable vdd33-supply: %d\n", err);
+		goto err_regulator_disable;
 	}
 
 	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
@@ -186,6 +190,13 @@ static void ps8640_prepare(struct ps8640 *ps_bridge)
 
 	ps8640_show_mcu_fw_version(ps_bridge);
 	ps_bridge->enabled = true;
+
+	return;
+
+err_regulator_disable:
+	regulator_disable(ps_bridge->pwr_1v2_supply);
+err_panel_unprepare:
+	drm_panel_unprepare(ps_bridge->panel);
 }
 
 static void ps8640_pre_enable(struct drm_bridge *bridge)
@@ -198,26 +209,28 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 static void ps8640_enable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	int err;
 
 	ps8640_bdg_enable(ps_bridge);
 
-	if (drm_panel_enable(ps_bridge->panel)) {
-		DRM_ERROR("failed to enable panel\n");
-		return;
-	}
+	err = drm_panel_enable(ps_bridge->panel);
+	if (err < 0)
+		DRM_ERROR("failed to enable panel: %d\n", err);
 }
 
 static void ps8640_disable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	int err;
 
 	if (!ps_bridge->enabled)
 		return;
 
 	ps_bridge->enabled = false;
 
-	if (drm_panel_disable(ps_bridge->panel)) {
-		DRM_ERROR("failed to disable panel\n");
+	err = drm_panel_disable(ps_bridge->panel);
+	if (err < 0) {
+		DRM_ERROR("failed to disable panel: %d\n", err);
 		return;
 	}
 
@@ -230,11 +243,11 @@ static void ps8640_disable(struct drm_bridge *bridge)
 static void ps8640_post_disable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
+	int err;
 
-	if (drm_panel_unprepare(ps_bridge->panel)) {
-		DRM_ERROR("failed to unprepare panel\n");
-		return;
-	}
+	err = drm_panel_unprepare(ps_bridge->panel);
+	if (err)
+		DRM_ERROR("failed to unprepare panel: %d\n", err);
 }
 
 static int ps8640_get_modes(struct drm_connector *connector)
@@ -299,7 +312,7 @@ int ps8640_bridge_attach(struct drm_bridge *bridge)
 				 DRM_MODE_CONNECTOR_eDP);
 
 	if (ret) {
-		DRM_ERROR("Failed to initialize connector with drm\n");
+		DRM_ERROR("Failed to initialize connector with drm: %d\n", ret);
 		return ret;
 	}
 
@@ -339,7 +352,7 @@ static int ps8640_probe(struct i2c_client *client,
 	struct device *dev = &client->dev;
 	struct ps8640 *ps_bridge;
 	struct device_node *np = dev->of_node;
-	struct device_node *in_ep, *out_ep;
+	struct device_node *port, *out_ep;
 	struct device_node *panel_node = NULL;
 	int ret;
 	u32 temp_reg;
@@ -348,10 +361,10 @@ static int ps8640_probe(struct i2c_client *client,
 	if (!ps_bridge)
 		return -ENOMEM;
 
-	in_ep = of_graph_get_next_endpoint(np, NULL);
-	if (in_ep) {
-		out_ep = of_graph_get_next_endpoint(np, in_ep);
-		of_node_put(in_ep);
+	port = of_graph_get_port_by_id(np, 1);
+	if (port) {
+		out_ep = of_get_child_by_name(port, "endpoint");
+		of_node_put(port);
 		if (out_ep) {
 			panel_node = of_graph_get_remote_port_parent(out_ep);
 			of_node_put(out_ep);
@@ -366,15 +379,17 @@ static int ps8640_probe(struct i2c_client *client,
 
 	ps_bridge->client = client;
 
-	ps_bridge->pwr_3v3_supply = devm_regulator_get(dev, "vdd33-supply");
+	ps_bridge->pwr_3v3_supply = devm_regulator_get(dev, "vdd33");
 	if (IS_ERR(ps_bridge->pwr_3v3_supply)) {
-		dev_err(dev, "cannot get ps_bridge->pwr_3v3_supply\n");
+		ret = PTR_ERR(ps_bridge->pwr_3v3_supply);
+		dev_err(dev, "cannot get ps_bridge->pwr_3v3_supply: %d\n", ret);
 		return PTR_ERR(ps_bridge->pwr_3v3_supply);
 	}
 
-	ps_bridge->pwr_1v2_supply = devm_regulator_get(dev, "vdd12-supply");
+	ps_bridge->pwr_1v2_supply = devm_regulator_get(dev, "vdd12");
 	if (IS_ERR(ps_bridge->pwr_1v2_supply)) {
-		dev_err(dev, "cannot get ps_bridge->pwr_1v2_supply\n");
+		ret = PTR_ERR(ps_bridge->pwr_1v2_supply);
+		dev_err(dev, "cannot get ps_bridge->pwr_1v2_supply: %d\n", ret);
 		return PTR_ERR(ps_bridge->pwr_1v2_supply);
 	}
 
@@ -382,27 +397,27 @@ static int ps8640_probe(struct i2c_client *client,
 						    GPIOD_OUT_HIGH);
 	if (IS_ERR(ps_bridge->gpio_mode_sel_n)) {
 		ret = PTR_ERR(ps_bridge->gpio_mode_sel_n);
-		DRM_ERROR("cannot get gpio_mode_sel_n %d\n", ret);
+		dev_err(dev, "cannot get gpio_mode_sel_n %d\n", ret);
 		return ret;
 	}
 
 	ret = gpiod_direction_output(ps_bridge->gpio_mode_sel_n, 1);
 	if (ret) {
-		DRM_ERROR("cannot configure gpio_mode_sel_n\n");
+		dev_err(dev, "cannot configure gpio_mode_sel_n: %d\n", ret);
 		return ret;
 	}
 
-	ps_bridge->gpio_slp_n = devm_gpiod_get(&client->dev, "sleep-gpios",
+	ps_bridge->gpio_slp_n = devm_gpiod_get(&client->dev, "sleep",
 					       GPIOD_OUT_HIGH);
 	if (IS_ERR(ps_bridge->gpio_slp_n)) {
 		ret = PTR_ERR(ps_bridge->gpio_slp_n);
-		DRM_ERROR("cannot get gpio_slp_n %d\n", ret);
+		dev_err(dev, "cannot get gpio_slp_n: %d\n", ret);
 		return ret;
 	}
 
 	ret = gpiod_direction_output(ps_bridge->gpio_slp_n, 1);
 	if (ret) {
-		DRM_ERROR("cannot configure gpio_slp_n\n");
+		dev_err(dev, "cannot configure gpio_slp_n: %d\n", ret);
 		return ret;
 	}
 
@@ -410,19 +425,19 @@ static int ps8640_probe(struct i2c_client *client,
 					       GPIOD_OUT_HIGH);
 	if (IS_ERR(ps_bridge->gpio_rst_n)) {
 		ret = PTR_ERR(ps_bridge->gpio_rst_n);
-		DRM_ERROR("cannot get gpio_rst_n %d\n", ret);
+		dev_err(dev, "cannot get gpio_rst_n: %d\n", ret);
 		return ret;
 	}
 
 	ret = gpiod_direction_output(ps_bridge->gpio_rst_n, 1);
 	if (ret) {
-		DRM_ERROR("cannot configure gpio_rst_n\n");
+		dev_err(dev, "cannot configure gpio_rst_n: %d\n", ret);
 		return ret;
 	}
 
 	ret = of_property_read_u32(dev->of_node, "reg", &temp_reg);
 	if (ret) {
-		DRM_ERROR("Can't read base_reg value\n");
+		dev_err(dev, "Can't read base_reg value: %d\n", ret);
 		return ret;
 	}
 	ps_bridge->base_reg = temp_reg;
@@ -431,7 +446,7 @@ static int ps8640_probe(struct i2c_client *client,
 	ps_bridge->bridge.of_node = dev->of_node;
 	ret = drm_bridge_add(&ps_bridge->bridge);
 	if (ret) {
-		DRM_ERROR("Failed to add bridge\n");
+		dev_err(dev, "Failed to add bridge: %d\n", ret);
 		return ret;
 	}
 

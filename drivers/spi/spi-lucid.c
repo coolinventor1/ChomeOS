@@ -13,6 +13,7 @@
 #include <linux/platform_device.h>
 #include <linux/spi/spi.h>
 #include <linux/vmalloc.h>
+#include <linux/wait.h>
 #include <linux/workqueue.h>
 
 #include <linux/spi/spi-lucid.h>
@@ -62,6 +63,7 @@ struct lucid_spi {
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
 	volatile bool data_ready;	// SPI data available and unread.
+	wait_queue_head_t wait_queue;	// Used to signal SPI data ready.
 	char buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
 };
 
@@ -131,6 +133,7 @@ void lucid_spi_wq_func(struct work_struct *work)
 	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
 	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
 	lucid_spi->data_ready = true;
+	wake_up_interruptible(&lucid_spi->wait_queue);
 }
 
 /**
@@ -326,10 +329,14 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	struct lucid_spi *lucid_spi = filep->private_data;
 	int uncopied_bytes;
 	int string_len;
+
+	if ((filep->f_flags && O_NONBLOCK) && !lucid_spi->data_ready)
+		return -EAGAIN;
+
 	len = len > LUCID_SPI_MAX_BUFFER_SIZE ? LUCID_SPI_MAX_BUFFER_SIZE : len;
 
 	// Wait until data is ready.
-	while (!lucid_spi->data_ready) {}
+	wait_event_interruptible(lucid_spi->wait_queue, lucid_spi->data_ready);
 
 	string_len = strlen(lucid_spi->buffer) + 1;
 	len = len > string_len ? string_len : len;
@@ -562,6 +569,8 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 	}
 
 	lucid_spi->data_ready = false;
+	init_waitqueue_head(&lucid_spi->wait_queue);
+
 	err = lucid_spi_gpio_setup(lucid_spi);
 	if (err)
 		goto undo_gpio;

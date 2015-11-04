@@ -11,8 +11,8 @@
 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 * GNU General Public License for more details.
 */
-
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
@@ -22,6 +22,9 @@
 #include <linux/pm_opp.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/thermal.h>
+#endif
 
 #include "mt8173_mfgsys.h"
 
@@ -245,6 +248,15 @@ static int mtk_mfg_bind_device_resource(struct mtk_mfg *mfg)
 			return PTR_ERR(mfg->top_clk[i]);
 		}
 	}
+
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	mfg->tz = thermal_zone_get_zone_by_name("cpu_thermal");
+	if (IS_ERR(mfg->tz)) {
+		err = PTR_ERR(mfg->tz);
+		dev_err(&pdev->dev,"Failed to cpu_thermal zone\n");
+		return err;
+	}
+#endif
 
 	mfg->vgpu = devm_regulator_get(dev, "mfgsys-power");
 	if (IS_ERR(mfg->vgpu))

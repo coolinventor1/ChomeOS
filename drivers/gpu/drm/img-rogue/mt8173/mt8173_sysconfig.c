@@ -112,16 +112,12 @@ void UMAPhysHeapDevPAddrToCpuPAddr(IMG_HANDLE hPrivData,
 
 void SetFrequency(IMG_UINT32 ui64Freq)
 {
-	if (gsDevice.hSysData)
-		MTKSysSetFreq((struct mtk_mfg_base *)gsDevice.hSysData,
-			      ui64Freq);
+	MTKSysSetFreq((struct mtk_mfg_base *)gsDevice.hSysData, ui64Freq);
 }
 
 void SetVoltage(IMG_UINT32 ui64Volt)
 {
-	if (gsDevice.hSysData)
-		MTKSysSetVolt((struct mtk_mfg_base *)gsDevice.hSysData,
-			      ui64Volt);
+	MTKSysSetVolt((struct mtk_mfg_base *)gsDevice.hSysData, ui64Volt);
 }
 
 void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
@@ -133,9 +129,6 @@ void SetupDVFSInfo(void *hDevice, PVRSRV_DVFS *hDVFS)
 	int i;
 
 	mfg_base = pDevice->dev.platform_data;
-
-	if (!mfg_base || !mfg_base->fv_table)
-		return;
 
 	opp_table = devm_kcalloc(&pDevice->dev,
 				 mfg_base->fv_table_length,
@@ -170,11 +163,6 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	struct platform_device *pDevice = hDevice;
 	struct resource *irq_res;
 	struct resource *reg_res;
-
-	if (!pDevice) {
-		PVR_DPF((PVR_DBG_ERROR, "pDevice = NULL!"));
-		return PVRSRV_ERROR_INIT_FAILURE;
-	}
 
 	/*
 	 * Setup information about physical memory heap(s) we have

@@ -21,8 +21,8 @@ Example:
 		sleep-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
 		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		ps8640-1v2-supply = <&ps8640_fixed_1v2>;
-		ps8640-3v3-supply = <&mt6397_vgp2_reg>;
+		vdd12-supply = <&ps8640_fixed_1v2>;
+		vdd33-supply = <&mt6397_vgp2_reg>;
 
 		ports {
 			#address-cells = <1>;

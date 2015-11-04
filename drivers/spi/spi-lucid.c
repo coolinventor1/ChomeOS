@@ -60,7 +60,7 @@ struct lucid_spi {
 	int irq_gpio_num;		// GPIO line number for IRQ (from dts).
 	int board_id_gpio_num[2];	// GPIO line number for board ID.
 	int irq;			// IRQ number from irq_gpio_num.
-	bool boot_mode;			// Next IRQ signals boot completion.
+	volatile bool boot_mode;	// Next IRQ signals boot completion.
 	struct work_struct work;	// Used for bottom half of IRQ
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
@@ -157,6 +157,7 @@ static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 	if (lucid_spi->boot_mode) {
 		// This is the boot ack.
 		lucid_spi->boot_mode = false;
+		wake_up_interruptible(&lucid_spi->wait_queue);
 		return IRQ_HANDLED;
 	}
 	// Board wants to send us information - read from SPI in workqueue.
@@ -269,6 +270,8 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 {
 	struct lucid_spi_boot_params params;
 	int speed_hz;
+	int err;
+	int time_left;
 
 	if (copy_from_user(&params, arg, sizeof(params))) {
 		lucid_spi_err("Could not read boot parameters from user");
@@ -283,10 +286,24 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 
 	if (params.fd < 0) {
 		// No file supplied - request FW from OS.
-		return lucid_spi_boot_from_os(lucid_spi, speed_hz);
+		err = lucid_spi_boot_from_os(lucid_spi, speed_hz);
 	} else {
-		return lucid_spi_boot_from_file(lucid_spi, params.fd, speed_hz);
+		err = lucid_spi_boot_from_file(lucid_spi, params.fd, speed_hz);
 	}
+
+	if (err) {
+		lucid_spi_err("Error sending FW over SPI");
+		return err;
+	}
+
+	// Wait for the boot completion ack - timeout 1s (HZ = jiffies/sec).
+	time_left = wait_event_interruptible_timeout(lucid_spi->wait_queue,
+			 (lucid_spi->boot_mode == false), HZ);
+	if (time_left == 0) {
+		// Timed out - board did not boot.
+		return -ETIMEDOUT;
+	}
+	return 0;
 }
 
 

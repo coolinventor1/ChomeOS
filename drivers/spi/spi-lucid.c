@@ -61,11 +61,12 @@ struct lucid_spi {
 	struct work_struct work;	// Used for bottom half of IRQ
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
+	volatile bool data_ready;	// SPI data available and unread.
 	char buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
 };
 
 /**
- * lucid_spi_write() -	write <len> bytes of data over spi from <buffer>.
+ * lucid_spi_write_to_spi() -write <len> bytes of data over spi from <buffer>.
  * @spi_dev:		Master spi_device structure from base spi driver.
  * @buffer:		Data to write over SPI.
  * @len:		Number of bytes to write.
@@ -73,8 +74,8 @@ struct lucid_spi {
  *
  * Return:		Linux error code.
  */
-static int lucid_spi_write(struct spi_device *spi_dev, void* buffer,
-			   size_t len, unsigned int speed_hz)
+static int lucid_spi_write_to_spi(struct spi_device *spi_dev, void* buffer,
+				  size_t len, unsigned int speed_hz)
 {
 	struct spi_transfer t = {
 		.tx_buf = (void *)buffer,
@@ -89,7 +90,7 @@ static int lucid_spi_write(struct spi_device *spi_dev, void* buffer,
 }
 
 /**
- * lucid_spi_read() -	read <len> bytes of data over spi into <buffer>.
+ * lucid_spi_read_from_spi()-read <len> bytes of data over spi into <buffer>.
  * @spi_dev:		Master spi_device structure from base spi driver.
  * @buffer:		Pre-allocated kernel memory buffer of at least <len>.
  * @len:		Number of bytes to read.
@@ -97,8 +98,8 @@ static int lucid_spi_write(struct spi_device *spi_dev, void* buffer,
  *
  * Return:		Linux error code.
  */
-static int lucid_spi_read(struct spi_device *spi_dev, void* buffer,
-			  size_t len, unsigned int speed_hz)
+static int lucid_spi_read_from_spi(struct spi_device *spi_dev, void* buffer,
+				   size_t len, unsigned int speed_hz)
 {
 	struct spi_transfer t = {
 		.rx_buf = (void *)buffer,
@@ -125,10 +126,11 @@ void lucid_spi_wq_func(struct work_struct *work)
 			container_of(work, struct lucid_spi, work);
 	lucid_spi_debug("in the wq");
 	usleep_range(10000,20000);
-	lucid_spi_read(lucid_spi->spi_dev, lucid_spi->buffer,
+	lucid_spi_read_from_spi(lucid_spi->spi_dev, lucid_spi->buffer,
 		       LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_BOOT_FREQ);
 	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
 	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
+	lucid_spi->data_ready = true;
 }
 
 /**
@@ -222,7 +224,7 @@ static int lucid_spi_boot_from_file(struct spi_device *spi_dev,
 	} else {
 		speed_hz = params.speed;
 	}
-	ret = lucid_spi_write(spi_dev, tx_buf, buf_size, speed_hz);
+	ret = lucid_spi_write_to_spi(spi_dev, tx_buf, buf_size, speed_hz);
 
 undo_tx_buf:
 	//dma_free_coherent(&spi_dev->dev, buf_size, tx_buf, dma_addr);
@@ -318,6 +320,25 @@ static int lucid_spi_open(struct inode *node, struct file *filep)
 	return 0;
 }
 
+static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
+			      loff_t *offset)
+{
+	struct lucid_spi *lucid_spi = filep->private_data;
+	int uncopied_bytes;
+	int string_len;
+	len = len > LUCID_SPI_MAX_BUFFER_SIZE ? LUCID_SPI_MAX_BUFFER_SIZE : len;
+
+	// Wait until data is ready.
+	while (!lucid_spi->data_ready) {}
+
+	string_len = strlen(lucid_spi->buffer) + 1;
+	len = len > string_len ? string_len : len;
+	uncopied_bytes = copy_to_user(buf, lucid_spi->buffer, len);
+
+	lucid_spi->data_ready = false;
+	return len - uncopied_bytes;
+}
+
 static long lucid_spi_ioctl(struct file *filep, unsigned int cmd,
 			    unsigned long arg)
 {
@@ -345,6 +366,7 @@ static int lucid_spi_remove(struct spi_device *spi_dev);
 static struct file_operations lucid_spi_fops = {
 	.open = lucid_spi_open,
 	.unlocked_ioctl = lucid_spi_ioctl,
+	.read = lucid_spi_read,
 };
 
 static struct of_device_id lucid_spi_of_match[] = {
@@ -539,6 +561,7 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 		goto undo_class;
 	}
 
+	lucid_spi->data_ready = false;
 	err = lucid_spi_gpio_setup(lucid_spi);
 	if (err)
 		goto undo_gpio;
@@ -547,6 +570,7 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 
 	lucid_spi->boot_mode = false;
 	INIT_WORK(&lucid_spi->work, lucid_spi_wq_func);
+
 
 	return 0;
 

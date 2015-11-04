@@ -11,17 +11,20 @@
 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 * GNU General Public License for more details.
 */
-#include <linux/delay.h>
-#include <linux/mutex.h>
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/io.h>
-#include <linux/platform_device.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
+#include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/thermal.h>
+#endif
 #include <linux/regulator/consumer.h>
 #include <linux/version.h>
-#include <linux/pm_runtime.h>
 
 #include "mt8173_mfgsys.h"
 #include "mt8173_mfgdvfs.h"
@@ -234,6 +237,15 @@ static int mtk_mfg_bind_device_resource(struct platform_device *pdev,
 			goto err_iounmap_reg_base;
 		}
 	}
+
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+        mfg_base->tz = thermal_zone_get_zone_by_name("cpu_thermal");
+        if (IS_ERR(mfg_base->tz)) {
+		err = PTR_ERR(mfg_base->tz);
+                dev_err(&pdev->dev,"Failed to cpu_thermal zone\n");
+                goto err_iounmap_reg_base;
+        }
+#endif
 
 #ifndef MTK_MFG_DVFS
 	mfg_base->vgpu = devm_regulator_get(&pdev->dev, "mfgsys-power");

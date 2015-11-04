@@ -11,6 +11,7 @@
 #include <linux/module.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
+#include <linux/poll.h>
 #include <linux/spi/spi.h>
 #include <linux/vmalloc.h>
 #include <linux/wait.h>
@@ -323,6 +324,14 @@ static int lucid_spi_open(struct inode *node, struct file *filep)
 	return 0;
 }
 
+static unsigned int lucid_spi_poll(struct file *filep,
+				   struct poll_table_struct *poll_table)
+{
+	struct lucid_spi *lucid_spi = filep->private_data;
+	poll_wait(filep, &lucid_spi->wait_queue, poll_table);
+	return lucid_spi->data_ready ? POLLIN : 0;
+}
+
 static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 			      loff_t *offset)
 {
@@ -374,6 +383,7 @@ static struct file_operations lucid_spi_fops = {
 	.open = lucid_spi_open,
 	.unlocked_ioctl = lucid_spi_ioctl,
 	.read = lucid_spi_read,
+	.poll = lucid_spi_poll,
 };
 
 static struct of_device_id lucid_spi_of_match[] = {

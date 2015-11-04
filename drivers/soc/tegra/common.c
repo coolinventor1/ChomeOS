@@ -33,6 +33,36 @@ bool soc_is_tegra(void)
 	return of_match_node(tegra_machine_match, root) != NULL;
 }
 
+static const char * __init tegra_get_family(void)
+{
+	u32 cid = tegra_get_chip_id();
+
+	switch (cid) {
+	case TEGRA20:
+		cid = 2;
+		break;
+	case TEGRA30:
+		cid = 3;
+		break;
+	case TEGRA114:
+		cid = 11;
+		break;
+	case TEGRA124:
+		cid = 12;
+		break;
+	case TEGRA132:
+		cid = 13;
+		break;
+	case TEGRA210:
+		cid = 21;
+		break;
+	default:
+		cid = 0;
+	}
+
+	return kasprintf(GFP_KERNEL, "Tegra%d", cid);
+}
+
 static int __init tegra_soc_init(void)
 {
 	struct soc_device_attribute *soc_dev_attr;
@@ -45,7 +75,7 @@ static int __init tegra_soc_init(void)
 	if (!soc_dev_attr)
 		return -ENOMEM;
 
-	soc_dev_attr->family = kasprintf(GFP_KERNEL, "Tegra");
+	soc_dev_attr->family = tegra_get_family();
 	soc_dev_attr->revision = kasprintf(GFP_KERNEL, "%d",
 					   tegra_sku_info.revision);
 	soc_dev_attr->soc_id = kasprintf(GFP_KERNEL, "%u", tegra_get_chip_id());

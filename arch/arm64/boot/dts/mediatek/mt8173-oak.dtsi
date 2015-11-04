@@ -93,6 +93,7 @@
 		compatible = "innolux,n116bge";
 		power-supply = <&panel_fixed_3v3>;
 		ddc-i2c-bus = <&i2c4>;
+		backlight = <&backlight_lcd>;
 
 		port {
 			panel_in: endpoint {
@@ -160,7 +161,7 @@
 	sram-supply = <&mt6397_vsramca7_reg>;
 };
 
-&dsi {
+&dsi0 {
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -168,7 +169,7 @@
 		port@1 {
 			reg = <1>;
 
-			dsi_out: endpoint {
+			dsi0_out: endpoint {
 				remote-endpoint = <&ps8640_in>;
 			};
 		};
@@ -278,12 +279,11 @@
 	ps8640: edp-bridge@18 {
 		compatible = "parade,ps8640";
 		reg = <0x18>;
-		edid_reg = <0x50>;
-		power-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
+		sleep-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 115 GPIO_ACTIVE_HIGH>;
 		mode-sel-gpios = <&pio 92 GPIO_ACTIVE_HIGH>;
-		ps8640-1v2-supply = <&ps8640_fixed_1v2>;
-		ps8640-3v3-supply = <&mt6397_vgp2_reg>;
+		vdd12-supply = <&ps8640_fixed_1v2>;
+		vdd33-supply = <&mt6397_vgp2_reg>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 
@@ -291,7 +291,7 @@
 			reg = <0>;
 
 			ps8640_in: endpoint {
-				remote-endpoint = <&dsi_out>;
+				remote-endpoint = <&dsi0_out>;
 			};
 		};
 

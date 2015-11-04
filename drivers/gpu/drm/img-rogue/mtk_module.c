@@ -125,15 +125,12 @@ int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 	PVR_TRACE(("PVRSRVSystemInit (pDevice=%p)", pDevice));
 
 	/* PVRSRVInit is only designed to be called once */
-	if (bCalledSysInit == IMG_FALSE)
-	{
+	if (bCalledSysInit == IMG_FALSE) {
 		gpsPVRLDMDev = pDevice;
 		bCalledSysInit = IMG_TRUE;
 
 		if (PVRSRVInit(pDevice) != PVRSRV_OK)
-		{
 			return -ENODEV;
-		}
 	}
 
 	return 0;
@@ -177,8 +174,7 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 	int result = 0;
 	PVR_TRACE(("PVRSRVDriverProbe (pDevice=%p)", pDevice));
 
-	if (OSStringCompare(pDevice->name,DEVNAME) != 0)
-	{
+	if (OSStringCompare(pDevice->name, DEVNAME) != 0) {
 		result = MTKMFGBaseInit(pDevice);
 		if (result != 0)
 			return result;
@@ -187,9 +183,7 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 	result = drm_platform_init(&sPVRDRMDriver, pDevice);
 
 	if (result == 0)
-	{
 		PVRSRVDeviceInit();
-	}
 
 	return result;
 }
@@ -229,7 +223,7 @@ static int PVRSRVDriverRemove(struct platform_device *pDevice)
 
  Open the PVR services node.
 
- @input pInode - the inode for the file being openeded.
+ @input pInode - the inode for the file being opened.
  @input dev    - the DRM device corresponding to this driver.
 
  @input pFile - the file handle data for the actual file being opened
@@ -320,14 +314,13 @@ static int __init PVRCore_Init(void)
 #endif
 
 	if ((error = PVRSRVDriverInit()) != 0)
-	{
 		return error;
-	}
 
 	error = platform_driver_register(&powervr_driver);
 	if (error != 0)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "PVRCore_Init: unable to register platform driver (%d)", error));
+		PVR_DPF((PVR_DBG_ERROR, "PVRCore_Init: unable to register platform driver (%d)",
+				error));
 		return error;
 	}
 
@@ -374,6 +367,6 @@ static void __exit PVRCore_Cleanup(void)
  * driver.  Although they are prefixed `module_', they apply when compiling
  * statically as well; in both cases they define the function the kernel will
  * run to start/stop the driver.
-*/
+ */
 module_init(PVRCore_Init);
 module_exit(PVRCore_Cleanup);

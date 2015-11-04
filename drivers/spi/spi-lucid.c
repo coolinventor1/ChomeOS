@@ -47,7 +47,7 @@
 // Major number for spidev (Documentation/spi/spidev.txt).
 #define LUCID_SPI_MAJOR 153
 
-#define LUCID_SPI_MAX_BUFFER_SIZE 130
+#define LUCID_SPI_MAX_BUFFER_SIZE 1024
 
 struct lucid_spi {
 	struct spi_device *spi_dev;	// Spi device from base driver.

@@ -16,6 +16,24 @@
       "revId": "10544532bd5c225a15d36141908b2098ee0db593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_30af88c0",
+        "filename": "drivers/gpu/drm/drm_irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-04T19:57:08Z",
+      "side": 1,
+      "message": "nope we still need to call del_time_sync on the disable_timer\u0027s which were set up in drm_vblank_init.",
+      "parentUuid": "d683721b_aa26af93",
+      "revId": "10544532bd5c225a15d36141908b2098ee0db593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

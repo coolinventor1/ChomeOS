@@ -31,7 +31,8 @@
 #define LUCID_SPI_RUN_FREQ  19200000
 #define LUCID_SPI_TEST_FREQ  2400000
 
-#define LUCID_SPI_FW_FILE "Lucid_sensor_hub_R0.mvcmd"
+#define LUCID_SPI_FW_FILE_R0 "Lucid_sensor_hub_R0.mvcmd"
+#define LUCID_SPI_FW_FILE_R1 "Lucid_sensor_hub_R1.mvcmd"
 #define lucid_spi_err(fmt, arg...) \
 	printk(KERN_ERR "Lucid SPI: " fmt "\n", ## arg)
 #define lucid_spi_warn(fmt, arg...) \
@@ -185,11 +186,18 @@ static void lucid_spi_reset(struct lucid_spi *lucid_spi)
 static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi, int speed_hz)
 {
 	const struct firmware *fw;
-	int err = request_firmware(&fw, LUCID_SPI_FW_FILE,
-				   &lucid_spi->spi_dev->dev);
+	int err;
+	char *filename_R0 = LUCID_SPI_FW_FILE_R0;
+	char *filename_R1 = LUCID_SPI_FW_FILE_R1;
+	char *filename;
+	if (lucid_spi->board_rev == 0)
+		filename = filename_R0;
+	else
+		filename = filename_R1;
+
+	err = request_firmware(&fw, filename, &lucid_spi->spi_dev->dev);
 	if (err) {
-		lucid_spi_err("Unable to locate firmware file %s",
-			    LUCID_SPI_FW_FILE);
+		lucid_spi_err("Unable to locate firmware file %s", filename);
 		return -1;
 	}
 	err = lucid_spi_write_to_spi(lucid_spi->spi_dev, fw->data, fw->size,

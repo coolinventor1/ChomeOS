@@ -563,8 +563,16 @@ static int __init mtk_drm_init(void)
 		goto dsi_err;
 	}
 
+	ret = platform_driver_register(&mtk_dpi_driver);
+	if (ret < 0) {
+		pr_err("Failed to register DPI platform driver: %d\n!", ret);
+		goto mipi_tx_err;
+	}
+
 	return 0;
 
+mipi_tx_err:
+	platform_driver_unregister(&mtk_mipi_tx_driver);
 dsi_err:
 	platform_driver_unregister(&mtk_dsi_driver);
 disp_ovl_err:
@@ -577,6 +585,7 @@ err:
 
 static void __exit mtk_drm_exit(void)
 {
+	platform_driver_unregister(&mtk_dpi_driver);
 	platform_driver_unregister(&mtk_mipi_tx_driver);
 	platform_driver_unregister(&mtk_dsi_driver);
 	platform_driver_unregister(&mtk_disp_ovl_driver);

@@ -271,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "56c6a231_54aa84b0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Dan is right. For VPU_DTCM(dev), we still need the parenthesis around the entire macro.\n\nhttps://www.acrc.bris.ac.uk/acrc/RedHat/rhel-cpp-en-4/macro-pitfalls.html",
+      "parentUuid": "7643a650_a7c035a2",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_209f8bd3",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -317,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "16a98a5f_6dafadbf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "What does IPC stand for? Does INT stand for interrupt?",
+      "parentUuid": "765c8636_53ff07d0",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1dd2bf51",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -351,6 +387,41 @@
         "endLine": 93,
         "endChar": 11
       },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_4e3d07a0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "+1 to use phys_addr_t",
+      "parentUuid": "f6195673_b041a13f",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16a98a5f_8d4469f9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "bank1 not used. vpu_mem can be removed and move bank0 to mtk_vpu_dev. Maybe rename to mtk_vpu_dev.mem.",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -459,6 +530,23 @@
     },
     {
       "key": {
+        "uuid": "36c12e1a_13ff34d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Document this is only accessed by interrupt handler.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96401a44_d7a2cb67",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -470,6 +558,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "From my understanding, struct mtk_vpu_dev has only one instance. |ipi_mutex| also protects this struct. Right? Please document this.\n\n@vpu_mutex: VPU mutex. Protect mtk_vpu_dev.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_8e0c5f1a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "From offline discussion, the current design doesn\u0027t allow simultaneous use of VPU service. Please document it.\n\n@vpu_mutex: protect mtk_vpu_dev (except recv_buf) and ensure only one client to use VPU service at a time. For example, suppose a client is using VPU to decode VP8. If the other client wants to encode VP8, it has to wait until VP8 decode completes.\n\nI found |mem| is not protected by |ipi_mutex|. Does it need a mutex? We need to carefully look at each variable in this struct and list the ones that needs mutex protection.",
+      "parentUuid": "96401a44_d7a2cb67",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -718,6 +824,24 @@
     },
     {
       "key": {
+        "uuid": "36c12e1a_13317499",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "From offline discussion, vpu_irq_handler will get notification when VPU watchdog timeouts. Please add the code to handle it. The current timeout is 20 seconds, which is too long. Please choose a minimal timeout that shouldn\u0027t happen. 1 or 2 seconds is more reasonable.",
+      "parentUuid": "562a227b_cbea2ac9",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_f0a27967",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -827,6 +951,57 @@
     },
     {
       "key": {
+        "uuid": "76df26f3_4313a6a5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "print an error",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36aa0e54_2e276ba5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "All vpu_ipi_send pass wait \u003d 1. Since only one client can use VPU service at a time, remove this.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c6a231_3477b81f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "This has three uses and can be made a function.\nbool vpu_running( struct mtk_vpu_dev *vpu_dev);\n\nThen we can have code like\nif (vpu_running(vpu_dev)) {\n  mtk_v4l2_err(\"[VPU] vpu_ipi_send: VPU is not running\\n\");\n  return -ENXIO;\n}",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_30e111ee",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -856,6 +1031,57 @@
       "side": 1,
       "message": "I looked again. vpu_dev-\u003esend_buf, send_obj-\u003eshare_buf , and vpu_dev-\u003ecfg are static values. They shouldn\u0027t need mutex protection. This doesn\u0027t need to be moved.",
       "parentUuid": "f6195673_30e111ee",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76df26f3_63890a0e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "This can be removed because we have |ipi_mutex|. Right?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6a3167e_ec687f3b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Add some comments.\n\n// Wait until VPU receives the command.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b65c3e65_22963470",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "We need a timeout here. If VPU has a bug, we don\u0027t want to hang the thread.\n\nunsigned long timeout;\n\ntimeout \u003d jiffies + msecs_to_jiffies(TIMEOUT_MS);\ndo {\n    if (time_after(jiffies, timeout))\n        return -EIO;\n} while (vpu_cfg_readl(vpu_dev, HOST_TO_VPU));",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -941,6 +1167,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "Move this before line 524. Let\u0027s not touch vpu_dev without holding lock.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c6a231_f7aff2a0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Let\u0027s not print \"vpu is ready\" if there\u0027s an error. Move this to line 521.",
+      "parentUuid": "562a227b_58485208",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1155,6 +1399,40 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "Shouldn\u0027t this be sizeof(struct share_obj)?\n\nnit: Have consistent order like line 667 and 668. Move this before memset(vpu_dev-\u003esend_buf, 0, SHARE_BUF_SIZE);.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56c6a231_37aedaa9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "What are the other reasons of VPU to host interrupts?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16d0aae3_1b450798",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Add some comments.\n\n// Notify VPU we are done. VPU will not send another interrupt until we set VPU_TO_HOST to 0.",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1424,6 +1702,40 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "s/a/an/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6335e1f_e77c5650",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "s/vpu_ipi_registration/vpu_ipi_register/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6335e1f_07805a62",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-04T11:11:11Z",
+      "side": 1,
+      "message": "Add more documentation.\n\n/* This function is thread-safe. When this function returns, VPU has received the data and starts the processing. When the processing completes, IPI handler registered by vpu_ipi_registration will be called in interrupt context. */",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

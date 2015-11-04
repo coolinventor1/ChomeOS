@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c12e1a_732c7842",
+        "filename": "drivers/base/power/opp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-04T08:34:33Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL_GPL(of_init_opp_table_named)",
+      "range": {
+        "startLine": 749,
+        "startChar": 18,
+        "endLine": 749,
+        "endChar": 35
+      },
+      "revId": "818b0327315242de480073a4e5a5b23d131e3636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

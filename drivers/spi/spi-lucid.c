@@ -44,6 +44,8 @@
 // Major number for spidev (Documentation/spi/spidev.txt).
 #define LUCID_SPI_MAJOR 153
 
+#define LUCID_SPI_MAX_BUFFER_SIZE 130
+
 struct lucid_spi {
 	struct spi_device *spi_dev;	// Spi device from base driver.
 	struct cdev cdev;		// Char device for /dev user access.
@@ -59,6 +61,7 @@ struct lucid_spi {
 	struct work_struct work;	// Used for bottom half of IRQ
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
+	char buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
 };
 
 /**
@@ -120,18 +123,12 @@ void lucid_spi_wq_func(struct work_struct *work)
 {
 	struct lucid_spi *lucid_spi =
 			container_of(work, struct lucid_spi, work);
-	void *buffer;
-	char *bufc;
-	int buffer_size = 130;
 	lucid_spi_debug("in the wq");
-	buffer = kzalloc(buffer_size, GFP_KERNEL);
-	bufc = (char *)buffer;
 	usleep_range(10000,20000);
-	lucid_spi_read(lucid_spi->spi_dev, buffer, buffer_size,
-		       LUCID_SPI_BOOT_FREQ);
-	bufc[buffer_size-1] = 0;  // Null terminate before printing.
-	lucid_spi_debug("Myriad output: %s\n", bufc);
-	kfree(buffer);
+	lucid_spi_read(lucid_spi->spi_dev, lucid_spi->buffer,
+		       LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_BOOT_FREQ);
+	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
+	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
 }
 
 /**

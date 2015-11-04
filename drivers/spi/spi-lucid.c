@@ -31,7 +31,7 @@
 #define LUCID_SPI_RUN_FREQ  19200000
 #define LUCID_SPI_TEST_FREQ  2400000
 
-#define LUCID_SPI_FW_FILE "lucid.mvcmd"
+#define LUCID_SPI_FW_FILE "Lucid_sensor_hub_R0.mvcmd"
 #define lucid_spi_err(fmt, arg...) \
 	printk(KERN_ERR "Lucid SPI: " fmt "\n", ## arg)
 #define lucid_spi_warn(fmt, arg...) \
@@ -77,8 +77,9 @@ struct lucid_spi {
  *
  * Return:		Linux error code.
  */
-static int lucid_spi_write_to_spi(struct spi_device *spi_dev, void* buffer,
-				  size_t len, unsigned int speed_hz)
+static int lucid_spi_write_to_spi(struct spi_device *spi_dev,
+				  const void* buffer, size_t len,
+				  unsigned int speed_hz)
 {
 	struct spi_transfer t = {
 		.tx_buf = (void *)buffer,
@@ -175,40 +176,56 @@ static void lucid_spi_reset(struct lucid_spi *lucid_spi)
 	// Unclear why such a large sleep is needed - 10000 is too fast.
 	usleep_range(15000,20000);
 }
+/**
+ * lucid_spi_boot_from_os() -	Boots myriad using FW found by request_firmware.
+ * @lucid_spi:			Driver data.
+ * @speed_hz			SPI transfer speed in Hz.
+ *
+ */
+static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi, int speed_hz)
+{
+	const struct firmware *fw;
+	int err = request_firmware(&fw, LUCID_SPI_FW_FILE,
+				   &lucid_spi->spi_dev->dev);
+	if (err) {
+		lucid_spi_err("Unable to locate firmware file %s",
+			    LUCID_SPI_FW_FILE);
+		return -1;
+	}
+	err = lucid_spi_write_to_spi(lucid_spi->spi_dev, fw->data, fw->size,
+				     speed_hz);
+	release_firmware(fw);
+	if (err) {
+		lucid_spi_err("Unable to load firmware");
+		return -1;
+	}
+	return 0;
+}
+
 
 /**
- * lucid_spi_boot_from_file() -	Used to boot from a file specified by the ioctl.
- * @spi_dev:			Master spi_device from base driver.
- * @arg:			ICOTL arg (user mem) type lucid_spi_boot_params.
+ * lucid_spi_boot_from_file() -	Boots Myriad using file specified by fd.
+ * @lucid_spi			Driver data.
+ * @fd:				File descriptor from user.
+ * @speed_hz			SPI transfer speed in Hz.
  *
  * Returns:			Linux error code
  */
-static int lucid_spi_boot_from_file(struct spi_device *spi_dev,
-				    struct lucid_spi_boot_params __user * arg)
+static int lucid_spi_boot_from_file(struct lucid_spi *lucid_spi, int fd,
+				    int speed_hz)
 {
-	struct lucid_spi_boot_params params;
 	struct file *filep;
 	void *tx_buf;
 	int buf_size;
 	int read_size;
 	int ret = 0;
-	int speed_hz;
-	//dma_addr_t dma_addr;
-
-	if (copy_from_user(&params, arg, sizeof(params))) {
-		lucid_spi_err("Could not read boot parameters from user");
-		return -EINVAL;
-	}
-
-	filep = fget(params.fd);
+	filep = fget(fd);
 	if (filep == NULL) {
 		lucid_spi_err("Invalid file descriptor");
 		return -EINVAL;
 	}
 
 	buf_size = i_size_read(file_inode(filep));
-	//tx_buf = dma_alloc_coherent(&spi_dev->dev, buf_size, &dma_addr,
-	//			    GFP_KERNEL);
 	tx_buf = vmalloc(buf_size);
 	if (tx_buf == NULL) {
 		lucid_spi_err("Unable to allocate memory for transfer");
@@ -223,20 +240,47 @@ static int lucid_spi_boot_from_file(struct spi_device *spi_dev,
 		goto undo_tx_buf;
 	}
 
-	if (params.speed == 0) {
-		speed_hz = LUCID_SPI_BOOT_FREQ;
-	} else {
-		speed_hz = params.speed;
-	}
-	ret = lucid_spi_write_to_spi(spi_dev, tx_buf, buf_size, speed_hz);
-
+	ret = lucid_spi_write_to_spi(lucid_spi->spi_dev, tx_buf, buf_size,
+				     speed_hz);
 undo_tx_buf:
-	//dma_free_coherent(&spi_dev->dev, buf_size, tx_buf, dma_addr);
 	vfree(tx_buf);
 undo_filep:
 	fput(filep);
 	return ret;
 }
+
+/**
+ * lucid_spi_boot() -	Boots Myriad from specified file or kernel FW.
+ * @lucid_spi:		Driver data.
+ * @arg:		ICOTL arg (user mem) type lucid_spi_boot_params.
+ *
+ * Returns:		Linux error code
+ */
+static int lucid_spi_boot(struct lucid_spi *lucid_spi,
+			  struct lucid_spi_boot_params __user * arg)
+{
+	struct lucid_spi_boot_params params;
+	int speed_hz;
+
+	if (copy_from_user(&params, arg, sizeof(params))) {
+		lucid_spi_err("Could not read boot parameters from user");
+		return -EINVAL;
+	}
+
+	if (params.speed == 0) {
+		speed_hz = LUCID_SPI_BOOT_FREQ;
+	} else {
+		speed_hz = params.speed;
+	}
+
+	if (params.fd < 0) {
+		// No file supplied - request FW from OS.
+		return lucid_spi_boot_from_os(lucid_spi, speed_hz);
+	} else {
+		return lucid_spi_boot_from_file(lucid_spi, params.fd, speed_hz);
+	}
+}
+
 
 /**
  * lucid_spi_test() -	Runs a loopback test and outputs results to dmesg.
@@ -283,35 +327,6 @@ static int lucid_spi_test(struct spi_device *spi_dev, char *test_str)
 	kfree(rx_buf);
 	return err;
 }
-#if 0
-static int lucid_spi_load_fw(struct v4l2_subdev *subdev)
-{
-	struct rk_abra_spi *rk_spi = v4l2_get_subdev_hostdata(subdev);
-	const struct firmware *fw;
-	int err;
-	// TODO(cecille): Wakeup the movidius? Is there a reset line?
-	rk_abra_debug("load_fw");
-	if (request_firmware(&fw, RK_ABRA_FW_FILE, subdev->v4l2_dev->dev) < 0) {
-		rk_abra_err("Unable to locate firmware file %s",
-			    RK_ABRA_FW_FILE);
-		return -1;
-	}
-	err = rk_abra_spi_write(rk_spi->spi_dev, fw->data, fw->size,
-				RK_ABRA_SPI_BOOT_FREQ);
-	release_firmware(fw);
-	if (err) {
-		rk_abra_err("Unable to load firmware");
-		return -1;
-	}
-	// TODO(cecille): Confirm that the firmware got loaded correctly.
-	// Call the control handler for all of the controls in order
-	// to match our defaults with the defaults on the board.
-	v4l2_ctrl_handler_setup(subdev->ctrl_handler);
-	// Notify the main driver so it can change state and set the format.
-	v4l2_subdev_notify(subdev, RK_ABRA_SUBDEV_NOTIFICATION_FW_LOADED, NULL);
-	return 0;
-}
-#endif
 
 /***********************************************************
  * Userspace access functions.
@@ -364,7 +379,7 @@ static long lucid_spi_ioctl(struct file *filep, unsigned int cmd,
 		return lucid_spi_test(lucid_spi->spi_dev, "SPI loopback test");
 	case LUCID_SPI_WRITE_FILE:
 		lucid_spi_reset(lucid_spi);
-		return lucid_spi_boot_from_file(lucid_spi->spi_dev,
+		return lucid_spi_boot(lucid_spi,
 			(struct lucid_spi_boot_params __user *) arg);
 	case LUCID_SPI_READ:
 		schedule_work(&lucid_spi->work);

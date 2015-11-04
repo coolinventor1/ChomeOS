@@ -44,6 +44,10 @@ struct mtk_mfg {
 	/* for gpu device freq/volt update */
 	struct regulator *vgpu;
 	struct clk *mmpll;
+
+#if defined(PVR_DVFS) && defined(CONFIG_DEVFREQ_THERMAL)
+	struct thermal_zone_device *tz;
+#endif
 };
 
 

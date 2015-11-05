@@ -34,6 +34,24 @@
       "revId": "454ee85822f700a8b78dffa20a3a0449ab968b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_e451c2e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2015-11-05T17:06:05Z",
+      "side": 1,
+      "message": "It\u0027s considered a requirement whenever there\u0027s a conflict to document what that conflict was - helps reviewers when comparing the backported patch with the original upstream patch. For trivial context deltas (such as this one), I usually just do something like:\n\nConflicts:\n        drivers/gpu/drm/i915/i915_reg.h\n        (minor context change)\n\n\nIf you git log the i915 directory in the chromeos-3.18 tree you can see examples of how both minor context changes as well as more significant conflicts have been documented.",
+      "parentUuid": "d683721b_b3ff0a1c",
+      "revId": "454ee85822f700a8b78dffa20a3a0449ab968b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

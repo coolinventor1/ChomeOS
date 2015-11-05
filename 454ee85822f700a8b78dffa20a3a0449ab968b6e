@@ -16,6 +16,24 @@
       "revId": "454ee85822f700a8b78dffa20a3a0449ab968b6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_b3ff0a1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2015-11-05T16:54:45Z",
+      "side": 1,
+      "message": "Just that the previous unrelated code lines were changed at the patch hunk start between 3.18 and upstream drm-intel. Pretty minor actually hence skipped. But nevertheless had to manually resolve. Really want this to be added ?",
+      "parentUuid": "1698aa84_a16b2436",
+      "revId": "454ee85822f700a8b78dffa20a3a0449ab968b6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

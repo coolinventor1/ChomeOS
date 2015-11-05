@@ -65,7 +65,8 @@ struct lucid_spi {
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
 	volatile bool data_ready;	// SPI data available and unread.
-	wait_queue_head_t wait_queue;	// Used to signal SPI data ready.
+	wait_queue_head_t wait_queue_read;  // Signal SPI data ready for read.
+	wait_queue_head_t wait_queue_poll;  // Signal SPI data ready for poll.
 	char buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
 };
 
@@ -136,7 +137,8 @@ void lucid_spi_wq_func(struct work_struct *work)
 	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
 	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
 	lucid_spi->data_ready = true;
-	wake_up_interruptible(&lucid_spi->wait_queue);
+	wake_up_poll(&lucid_spi->wait_queue_poll, POLLIN);
+	wake_up_interruptible(&lucid_spi->wait_queue_read);
 }
 
 /**
@@ -157,7 +159,7 @@ static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 	if (lucid_spi->boot_mode) {
 		// This is the boot ack.
 		lucid_spi->boot_mode = false;
-		wake_up_interruptible(&lucid_spi->wait_queue);
+		wake_up_interruptible(&lucid_spi->wait_queue_read);
 		return IRQ_HANDLED;
 	}
 	// Board wants to send us information - read from SPI in workqueue.
@@ -297,7 +299,7 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 	}
 
 	// Wait for the boot completion ack - timeout 1s (HZ = jiffies/sec).
-	time_left = wait_event_interruptible_timeout(lucid_spi->wait_queue,
+	time_left = wait_event_interruptible_timeout(lucid_spi->wait_queue_read,
 			 (lucid_spi->boot_mode == false), HZ);
 	if (time_left == 0) {
 		// Timed out - board did not boot.
@@ -368,7 +370,7 @@ static unsigned int lucid_spi_poll(struct file *filep,
 				   struct poll_table_struct *poll_table)
 {
 	struct lucid_spi *lucid_spi = filep->private_data;
-	poll_wait(filep, &lucid_spi->wait_queue, poll_table);
+	poll_wait(filep, &lucid_spi->wait_queue_poll, poll_table);
 	return lucid_spi->data_ready ? POLLIN : 0;
 }
 
@@ -385,7 +387,8 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	len = len > LUCID_SPI_MAX_BUFFER_SIZE ? LUCID_SPI_MAX_BUFFER_SIZE : len;
 
 	// Wait until data is ready.
-	wait_event_interruptible(lucid_spi->wait_queue, lucid_spi->data_ready);
+	wait_event_interruptible(lucid_spi->wait_queue_read,
+				 lucid_spi->data_ready);
 
 	string_len = strlen(lucid_spi->buffer) + 1;
 	len = len > string_len ? string_len : len;
@@ -619,7 +622,8 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 	}
 
 	lucid_spi->data_ready = false;
-	init_waitqueue_head(&lucid_spi->wait_queue);
+	init_waitqueue_head(&lucid_spi->wait_queue_read);
+	init_waitqueue_head(&lucid_spi->wait_queue_poll);
 
 	err = lucid_spi_gpio_setup(lucid_spi);
 	if (err)

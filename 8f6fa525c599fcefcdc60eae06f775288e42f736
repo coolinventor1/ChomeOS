@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_435366bf",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-05T09:35:39Z",
+      "side": 1,
+      "message": "No. Please do not structure your glue layer this way.  Please make it type-safe by using real struct pointers and not hiding stuff in \u0027unsigned long\u0027.\n\nI recommend creating a generic interface struct that the individual codecs can use, which will encapsulate everything that the glue layer needs.  Furthermore, create a \"callback function table\" for anything where the glue layer needs to call back into the codecs.\n\nThen each individual codec will include a glue-layer struct in its own context struct, fill in the call-back op table and pass both when registering with the glue-layer.\n\nLater, if a codec needs to interact with the glue layer, it passes its embedded glue-layer struct.\n\nFurthermore, when the glue layer needs to callback into a codec, it will use the registered callback, and pass the registered codec-specific glue-layer struct.\n\nThe codec\u0027s op handler can then extract the codecs context using container_of().",
+      "parentUuid": "96a49abb_c44bdea8",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_254f91b9",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 95
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "This patch only include v4l2 vcodec and glue layer driver.\nvp8/h264 hw encoder driver will be added in others patches.\nWe need kzalloc() first, venc_handle is used when init encoder driver. \nFor example: h-\u003eenc_if \u003d get_vp8_enc_comm_if();",
       "parentUuid": "765c8636_93c33f86",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_76bf461f",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-05T09:35:39Z",
+      "side": 1,
+      "message": "Remove them for now and add back when you implement these formats / codecs.",
+      "parentUuid": "d69a9277_c6812222",
       "range": {
         "startLine": 47,
         "startChar": 6,

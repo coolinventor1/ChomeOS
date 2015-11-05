@@ -464,6 +464,30 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_c3b0364d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "Better call the macro INIT_TIMEOUT_MS and drop the comment.",
+      "parentUuid": "760e462a_409a7fe3",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_a7c035a2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -505,6 +529,24 @@
     },
     {
       "key": {
+        "uuid": "b69d1e72_5a226995",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "I wonder why you actually need these macros other than to make the code less readable?\n\nAlso, I can see only definitions for PMEM/DMEM0, so is there any reason to have p_va/pa/iova under bank0?",
+      "parentUuid": "56c6a231_54aa84b0",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_209f8bd3",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -516,6 +558,30 @@
       "writtenOn": "2015-11-03T03:32:57Z",
       "side": 1,
       "message": "no need for () for these, nor the VPU_BASE, etc below",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_bf4b3fa9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "You can define them in a more readable way:\n\n0x18000UL  \u003d 96 * SZ_1K\n0x400000UL \u003d SZ_4M\n\netc.",
+      "parentUuid": "760e462a_209f8bd3",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -569,6 +635,24 @@
     },
     {
       "key": {
+        "uuid": "96a49abb_84fd5660",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "Actually this can be defined as BIT(8).",
+      "parentUuid": "16a98a5f_6dafadbf",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1dd2bf51",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -580,6 +664,29 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "What does IND stand for?",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_df580b81",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "Why do you need physical memory addresses?\n\nFor CPU access virtual should be enough and for device access IOVA should be enough.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 65
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -740,6 +847,29 @@
       "writtenOn": "2015-11-03T03:32:57Z",
       "side": 1,
       "message": "nit, each line of a comment block should have a leading \u0027*\u0027",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_a4117a6d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-05T15:10:09Z",
+      "side": 1,
+      "message": "Undocumented and no comment explaining what it is here.\n\nIf you need to align share_buf then I believe you should be able to use aligned attribute for the field.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 26
+      },
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

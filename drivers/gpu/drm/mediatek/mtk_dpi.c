@@ -492,14 +492,14 @@ static const struct drm_encoder_helper_funcs mtk_dpi_encoder_helper_funcs = {
 	.atomic_check = mtk_dpi_atomic_check,
 };
 
-static void mtk_dpi_start(struct mtk_ddp_comp *comp)
+static void mtk_dpi_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
 	mtk_dpi_power_on(dpi);
 }
 
-static void mtk_dpi_stop(struct mtk_ddp_comp *comp)
+static void mtk_dpi_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
@@ -666,6 +666,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, dpi);
+	clk_prepare_enable(dpi->pixel_clk);
+	clk_prepare_enable(dpi->engine_clk);
 
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret) {
@@ -678,6 +680,11 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 
 static int mtk_dpi_remove(struct platform_device *pdev)
 {
+	struct mtk_dpi *dpi = platform_get_drvdata(pdev);
+
+	clk_disable_unprepare(dpi->pixel_clk);
+	clk_disable_unprepare(dpi->engine_clk);
+
 	component_del(&pdev->dev, &mtk_dpi_component_ops);
 
 	return 0;

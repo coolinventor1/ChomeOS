@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_a36df2dc",
+        "filename": "drivers/media/platform/mtk-vcodec/Kconfig",
+        "patchSetId": 95
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5625c29e_93c35386",
+      "range": {
+        "startLine": 4,
+        "startChar": 72,
+        "endLine": 4,
+        "endChar": 75
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_7321eb2f",
         "filename": "drivers/media/platform/mtk-vcodec/Makefile",
         "patchSetId": 95
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-03T03:46:48Z",
       "side": 1,
       "message": "leave a space before each \\",
+      "range": {
+        "startLine": 3,
+        "startChar": 31,
+        "endLine": 3,
+        "endChar": 32
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76a726c0_c36af6c1",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 95
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765c8636_7321eb2f",
       "range": {
         "startLine": 3,
         "startChar": 31,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1698aa84_e1152c27",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 95
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5625c29e_53cdbbaf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_65458997",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 95
@@ -82,6 +154,30 @@
       "writtenOn": "2015-11-03T03:46:48Z",
       "side": 1,
       "message": "This looks very awkward why can\u0027t you just return a (struct venc_handle *) and just use that everywhere instead of \"unsigned long handle\" ?",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 72
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_c44bdea8",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "venc_if_xxx is glue layer between v4l2 vcodec driver and encoder hw driver.\nWe don\u0027t want it has knowledge about encoder hw driver.",
+      "parentUuid": "161fca56_65458997",
       "range": {
         "startLine": 31,
         "startChar": 51,
@@ -117,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "d683721b_33aa3a47",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "v4l2_fmtdesc is the data structure",
+      "parentUuid": "161fca56_254f91b9",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_3d03db26",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "This is because we don\u0027t want use v4l2 data structure in our glue layer between v4l2 vcodec driver and encoder hw driver.\nThis message is just for debug.\nWe will remove it",
+      "parentUuid": "161fca56_254f91b9",
+      "range": {
+        "startLine": 44,
+        "startChar": 28,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_93c33f86",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 95
@@ -128,6 +272,30 @@
       "writtenOn": "2015-11-03T03:46:48Z",
       "side": 1,
       "message": "why bother listing them if they are all invalid?\n\nIn fact, you should check this first before kzalloc().",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_c6812222",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T09:07:41Z",
+      "side": 1,
+      "message": "This patch only include v4l2 vcodec and glue layer driver.\nvp8/h264 hw encoder driver will be added in others patches.\nWe need kzalloc() first, venc_handle is used when init encoder driver. \nFor example: h-\u003eenc_if \u003d get_vp8_enc_comm_if();",
+      "parentUuid": "765c8636_93c33f86",
       "range": {
         "startLine": 47,
         "startChar": 6,

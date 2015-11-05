@@ -55,20 +55,28 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_ID_MAX,
 };
 
+struct cmdq_rec;
 struct mtk_ddp_comp_funcs {
 	enum mtk_ddp_comp_id comp_id;
 	void (*comp_config)(void __iomem *ovl_base,
-			unsigned int w, unsigned int h, unsigned int vrefresh);
-	void (*comp_power_on)(void __iomem *ovl_base);
-	void (*comp_power_off)(void __iomem *ovl_base);
-	void (*comp_enable_vblank)(void __iomem *ovl_base);
-	void (*comp_disable_vblank)(void __iomem *ovl_base);
-	void (*comp_clear_vblank)(void __iomem *ovl_base);
-	void (*comp_layer_on)(void __iomem *ovl_base, unsigned int idx);
-	void (*comp_layer_off)(void __iomem *ovl_base, unsigned int idx);
+			unsigned int w, unsigned int h, unsigned int vrefresh,
+			struct cmdq_rec *handle);
+	void (*comp_power_on)(void __iomem *ovl_base, struct cmdq_rec *handle);
+	void (*comp_power_off)(void __iomem *ovl_base, struct cmdq_rec *handle);
+	void (*comp_enable_vblank)(void __iomem *ovl_base,
+			struct cmdq_rec *handle);
+	void (*comp_disable_vblank)(void __iomem *ovl_base,
+			struct cmdq_rec *handle);
+	void (*comp_clear_vblank)(void __iomem *ovl_base,
+			struct cmdq_rec *handle);
+	void (*comp_layer_on)(void __iomem *ovl_base, unsigned int idx,
+			struct cmdq_rec *handle);
+	void (*comp_layer_off)(void __iomem *ovl_base, unsigned int idx,
+			struct cmdq_rec *handle);
 	void (*comp_layer_config)(void __iomem *ovl_base, unsigned int idx,
 			unsigned int addr, unsigned int pitch, unsigned int fmt,
-			int x, int y, unsigned int size);
+			int x, int y, unsigned int size,
+			struct cmdq_rec *handle);
 };
 
 struct mtk_ddp_comp {

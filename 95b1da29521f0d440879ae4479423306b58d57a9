@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d683721b_73ae72aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-11-05T04:33:20Z",
+      "side": 1,
+      "message": "I would very briefly mention how the test is failing now \u003d what is getting fixed. Even more so since it\u0027s a partner issue, not accessible. (for a single commit like this you can edit the commit message in the web interface)",
+      "revId": "95b1da29521f0d440879ae4479423306b58d57a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

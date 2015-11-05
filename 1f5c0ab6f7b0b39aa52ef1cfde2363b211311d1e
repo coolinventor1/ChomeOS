@@ -16,6 +16,24 @@
       "revId": "1f5c0ab6f7b0b39aa52ef1cfde2363b211311d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_f32c22d6",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-05T07:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8da8ed5c_04c856f4",
+      "revId": "1f5c0ab6f7b0b39aa52ef1cfde2363b211311d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

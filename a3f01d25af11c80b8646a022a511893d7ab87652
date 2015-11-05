@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c43e7e_19212b7b",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/d3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-11-05T17:09:25Z",
+      "side": 1,
+      "message": "should this also check device_may_wakeup(mvm-\u003edev) or will wakeup_report always be NULL for that case?",
+      "range": {
+        "startLine": 1096,
+        "startChar": 1,
+        "endLine": 1096,
+        "endChar": 27
+      },
+      "revId": "a3f01d25af11c80b8646a022a511893d7ab87652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

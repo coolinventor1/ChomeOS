@@ -1581,6 +1581,41 @@
     },
     {
       "key": {
+        "uuid": "b686fe2b_bd7997d9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "Make this static.\n\nstatic DEVICE_ATTR",
+      "parentUuid": "7643a650_67e36d59",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_dfeacbc8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "Cast this to unsigned long long in case we compile this in 32 bits environment. Same for all VPU_PMEM0_IOVA and line 640.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_707d4996",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1690,6 +1725,75 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_2341023e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "I see. Then combine with the previous line.\n\nreturn PTR_ERR(vpu_dev-\u003evpureg.sram);",
+      "parentUuid": "7643a650_a772757e",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_3fa4afc8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "return PTR_ERR(vpu_dev-\u003evpureg.cfg);",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_bfd6df19",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "s/memory/IRQ/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b686fe2b_1d22a3e6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "return -ENXIO;",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_0055a7ce",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1713,6 +1817,40 @@
     },
     {
       "key": {
+        "uuid": "b686fe2b_7d4abfa9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "s/Enable/Get/. devm_clk_get doesn\u0027t enable the clock.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_d35d5e58",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "if (ret)\n\nsame for others in this file.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36204e91_2d6e58d8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1724,6 +1862,23 @@
       "writtenOn": "2015-11-03T03:32:57Z",
       "side": 1,
       "message": "If anything below fails, you need to cleanup vpu_ipi_registration() and vpu_ipi_init()",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_dfd3ab28",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "combine with previous line",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1816,6 +1971,23 @@
         "endLine": 822,
         "endChar": 33
       },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_81fe2821",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-05T09:42:03Z",
+      "side": 1,
+      "message": "As discussed offline, vpu clock is enabled and disabled on vpu_ipi_send. We don\u0027t need to control the clock here. Remove mtk_vpu_suspend and mtk_vpu_resume.",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

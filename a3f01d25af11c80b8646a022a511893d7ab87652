@@ -22,6 +22,30 @@
       "revId": "a3f01d25af11c80b8646a022a511893d7ab87652",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_36f5b5f0",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/d3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-11-05T20:43:01Z",
+      "side": 1,
+      "message": "Should also be NULL. wakeup_report is supposed to be non-NULL if the wifi woke the system. When we enable wowlan, we always enable device wakeup.",
+      "parentUuid": "b6c43e7e_19212b7b",
+      "range": {
+        "startLine": 1096,
+        "startChar": 1,
+        "endLine": 1096,
+        "endChar": 27
+      },
+      "revId": "a3f01d25af11c80b8646a022a511893d7ab87652",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

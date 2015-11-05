@@ -16,6 +16,24 @@
       "revId": "5e3d7566cf8f7538d763dcfd6fbb7d8dcf09f66d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_7da003c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2015-11-05T17:15:43Z",
+      "side": 1,
+      "message": "Ok will push an updated patchset for all similar comments",
+      "parentUuid": "568ea242_bdba6bfa",
+      "revId": "5e3d7566cf8f7538d763dcfd6fbb7d8dcf09f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

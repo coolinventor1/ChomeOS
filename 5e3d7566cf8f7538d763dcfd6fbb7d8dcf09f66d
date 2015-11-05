@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "568ea242_bdba6bfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003303
+      },
+      "writtenOn": "2015-11-05T17:06:59Z",
+      "side": 1,
+      "message": "Same comment about documentation of conflicts :)",
+      "revId": "5e3d7566cf8f7538d763dcfd6fbb7d8dcf09f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

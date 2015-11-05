@@ -342,7 +342,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	return PVRSRV_OK;
 }
 
-PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
+void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
 	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
 	struct DEVICE_STRUCT	*psPlatDev = (struct DEVICE_STRUCT *) hDevice;
@@ -385,7 +385,7 @@ PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	DeinitGovernor();
 
-	return PVRSRV_OK;
+	return;
 }
 
 PVRSRV_ERROR SuspendDVFS(void)

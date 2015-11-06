@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b620be2e_5c1c5154",
+        "filename": "drivers/gpu/drm/img-rogue/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T16:41:39Z",
+      "side": 1,
+      "message": "Will this still be necessary after moving mtk_module?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "fccdfc733c7d21e587aba43d594528b1bcb28849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b69d1e72_86fd5860",
+        "filename": "drivers/gpu/drm/img-rogue/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T16:41:39Z",
+      "side": 1,
+      "message": "I think what you want to do here is drop a Makefile into mt8173/ and here just include the whole directory:\n\npvrsrvkm-y[*] +\u003d mt8173/\n\n[*] Someday this could be a CONFIG option to support different SoCs, like CONFIG_DRM_POWERVR_ROGUE_MT8173",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "fccdfc733c7d21e587aba43d594528b1bcb28849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

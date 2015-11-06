@@ -1750,7 +1750,8 @@ static int calc_disp_la(struct tegra_mc *mc,
 
 	tegra210_update_display_ptsa_rate(mc, disp_params);
 
-	dvfs_time_nsec = tegra210_emc_get_clk_latency(emc_freq_hz);
+//	dvfs_time_nsec = tegra210_emc_get_clk_latency(emc_freq_hz);
+	dvfs_time_nsec = 0;
 	dvfs_buffering_reqd_bytes = bw_mbps * dvfs_time_nsec /
 				    LA_USEC_TO_NSEC_FACTOR;
 

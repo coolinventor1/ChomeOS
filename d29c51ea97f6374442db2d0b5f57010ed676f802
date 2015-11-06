@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d60ff2af_eaa9e7bb",
+        "filename": "drivers/gpu/drm/img-rogue/config_kernel.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-11-06T17:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36892e3b_76f741b7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "d29c51ea97f6374442db2d0b5f57010ed676f802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b69d1e72_26fe6c5e",
         "filename": "drivers/gpu/drm/img-rogue/pvrsrvkm.mk",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-06T16:34:30Z",
       "side": 1,
       "message": "You should probably alphabetize these up there around pvr_drm.o.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "d29c51ea97f6374442db2d0b5f57010ed676f802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760c86c0_aa0d2f82",
+        "filename": "drivers/gpu/drm/img-rogue/pvrsrvkm.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-11-06T17:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b69d1e72_26fe6c5e",
       "range": {
         "startLine": 100,
         "startChar": 0,

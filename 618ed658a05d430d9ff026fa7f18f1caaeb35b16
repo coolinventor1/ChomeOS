@@ -46,6 +46,30 @@
       "revId": "618ed658a05d430d9ff026fa7f18f1caaeb35b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9609fab1_8b6271ba",
+        "filename": "drivers/gpu/drm/img-rogue/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-11-06T17:56:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "568ea242_49c0e2a1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "618ed658a05d430d9ff026fa7f18f1caaeb35b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

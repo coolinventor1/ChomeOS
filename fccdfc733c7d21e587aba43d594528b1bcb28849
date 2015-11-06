@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "96173ad8_b897b928",
+        "filename": "drivers/gpu/drm/img-rogue/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-11-06T17:56:02Z",
+      "side": 1,
+      "message": "I think so.  I think it depends on the compiler though.  The Linaro compiler seems to fail without this include.",
+      "parentUuid": "b620be2e_5c1c5154",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "fccdfc733c7d21e587aba43d594528b1bcb28849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b69d1e72_86fd5860",
         "filename": "drivers/gpu/drm/img-rogue/Makefile",
         "patchSetId": 1

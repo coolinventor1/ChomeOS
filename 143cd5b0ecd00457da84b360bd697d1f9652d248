@@ -1,0 +1,567 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b686fe2b_12636d5c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "one more space before these leading \u0027*\u0027 to align with /* on first line.  Here and in all files with headers.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_89100a2b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "static const ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b686fe2b_92775d1d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "static const ?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_2209ef3f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "space, not tab.",
+      "range": {
+        "startLine": 195,
+        "startChar": 9,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b69d1e72_e6bc64e1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "It would be a lot cleaner if you converted ctrl-\u003eid to a string here on this line; you could then remove all of the per-case mtk_v4l2_debug() prints.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 55
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_82af0355",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "is this missing a break?  If not, you should probably add a comment that it is intentional fall-through case.",
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_44c522b0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "priv",
+      "range": {
+        "startLine": 385,
+        "startChar": 67,
+        "endLine": 385,
+        "endChar": 71
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_c25e70c4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "priv",
+      "range": {
+        "startLine": 391,
+        "startChar": 67,
+        "endLine": 391,
+        "endChar": 71
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96a49abb_f7e08f19",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "I think you want to use ktime for all of your benchmarking, not timeval.\n\nAlso, make MTK_V4L2_BENCHMARK a proper Kconfig option w/ debugfs interface so it does not bitrot.",
+      "range": {
+        "startLine": 440,
+        "startChar": 1,
+        "endLine": 440,
+        "endChar": 16
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_02a3136d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "Refactor your benchmarking boilerplate such that you do not have any \"#if / #endif\" in the code itself.\n\nInstead, define a BENCHMARK_START() and BENCHMARK_END() macros or functions whose contents either exist or don\u0027t depending on whether the Kconfig is selected.",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 6
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_22f574f0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "this blank line should be before the #if",
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_8a6f1e04",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "blank line before this function",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 60
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_64ba2631",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "const struct",
+      "range": {
+        "startLine": 585,
+        "startChar": 50,
+        "endLine": 585,
+        "endChar": 56
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_2ad70ae6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "Why not \"ALIGN(q_data-\u003ewidth, 16)\" everywhere ?",
+      "range": {
+        "startLine": 656,
+        "startChar": 3,
+        "endLine": 656,
+        "endChar": 30
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1698aa84_627857a8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "space not tab",
+      "range": {
+        "startLine": 719,
+        "startChar": 30,
+        "endLine": 719,
+        "endChar": 31
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_a4b33e57",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "const struct",
+      "range": {
+        "startLine": 719,
+        "startChar": 2,
+        "endLine": 719,
+        "endChar": 8
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_62485c09",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 5
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_8fd2ca4f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "should this be an _err not _debug?",
+      "range": {
+        "startLine": 941,
+        "startChar": 11,
+        "endLine": 941,
+        "endChar": 17
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b620be2e_19f34b08",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 1240,
+        "startChar": 0,
+        "endLine": 1240,
+        "endChar": 6
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b686fe2b_15d19720",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "size in bytes should always be size_t, and print with %zx",
+      "range": {
+        "startLine": 1444,
+        "startChar": 32,
+        "endLine": 1444,
+        "endChar": 37
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_c4b0324d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "This is not really PA; it is a dma address.  use %pad",
+      "range": {
+        "startLine": 1444,
+        "startChar": 19,
+        "endLine": 1444,
+        "endChar": 26
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_e4ad36f2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "Again, use a Kconfig to avoid stale code.",
+      "range": {
+        "startLine": 1503,
+        "startChar": 7,
+        "endLine": 1503,
+        "endChar": 24
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_92ae71a7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "too many ()",
+      "range": {
+        "startLine": 1522,
+        "startChar": 6,
+        "endLine": 1522,
+        "endChar": 7
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b620be2e_39f08ff8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "too many ()",
+      "range": {
+        "startLine": 1530,
+        "startChar": 5,
+        "endLine": 1530,
+        "endChar": 6
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_eaf42280",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T09:10:28Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 1575,
+        "startChar": 0,
+        "endLine": 1575,
+        "endChar": 5
+      },
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

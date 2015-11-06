@@ -50,6 +50,7 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 			     log_poll_work);
 	struct cros_ec_dev *ec = debug_info->ec;
 	struct circ_buf *cb = &debug_info->log_buffer;
+	u8* log_buffer = debug_info->log_data;
 	struct cros_ec_command snapshot_msg = {
 		.version = 0,
 		.command = EC_CMD_CONSOLE_SNAPSHOT + ec->cmd_offset,
@@ -63,19 +64,20 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 		.subcmd = CONSOLE_READ_RECENT,
 	};
 	int log_buffer_size = ec->ec_dev->max_response;
-	uint8_t *log_buffer;
 	struct cros_ec_command read_msg = {
 		.version = 1,
 		.command = EC_CMD_CONSOLE_READ + ec->cmd_offset,
 		.outdata = (void *)&params,
 		.outsize = sizeof(params),
 		.indata = 0,
+		.indata = log_buffer,
 		.insize = log_buffer_size,
 	};
 
 	int idx;
 	int buf_space;
-	int ret;
+	int ret, delay;
+	bool empty_log;
 
 	ret = cros_ec_cmd_xfer(ec->ec_dev, &snapshot_msg);
 	if (ret < 0) {
@@ -87,21 +89,8 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 		goto resched;
 	}
 
-	/* Loop until we have read everything, or there's an error. */
-	mutex_lock(&debug_info->log_mutex);
-	buf_space = CIRC_SPACE(cb->head, cb->tail, LOG_SIZE);
 
-	log_buffer = kmalloc(log_buffer_size, GFP_KERNEL);
-	if (!log_buffer)
-		goto resched;
-	read_msg.indata = log_buffer;
-
-	while (1) {
-		if (!buf_space) {
-			debug_info->log_may_have_dropped = true;
-			break;
-		}
-
+	do {
 		memset(log_buffer, '\0', log_buffer_size);
 		ret = cros_ec_cmd_xfer(ec->ec_dev, &read_msg);
 		if (ret < 0) {
@@ -114,10 +103,11 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 			break;
 		}
 
+		mutex_lock(&debug_info->log_mutex);
 		/* If the buffer is empty, we're done here. */
-		if (log_buffer[0] == '\0')
-			break;
+		empty_log = (log_buffer[0] == '\0');
 
+		buf_space = CIRC_SPACE(cb->head, cb->tail, LOG_SIZE);
 		idx = 0;
 		while (log_buffer[idx] != '\0' &&
 		       idx < log_buffer_size &&
@@ -129,75 +119,86 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 		}
 
 		wake_up(&debug_info->log_wq);
-	}
-
-	mutex_unlock(&debug_info->log_mutex);
-	kfree(log_buffer);
+		mutex_unlock(&debug_info->log_mutex);
+	} while(!empty_log && buf_space > 0);
 
 resched:
+	if (buf_space)
+		delay = 300;
+	else
+		delay = LOG_POLL_SEC * 1000;
 	schedule_delayed_work(&debug_info->log_poll_work,
-			      msecs_to_jiffies(LOG_POLL_SEC * 1000));
+			msecs_to_jiffies(delay));
 
 	return;
 }
 
-static int cros_ec_console_log_show(struct seq_file *m, void *data)
+static ssize_t cros_ec_console_log_read(struct file *file, char __user *buffer,
+			      size_t length, loff_t *offset)
 {
-	struct cros_ec_debugfs *debug_info = m->private;
+	struct cros_ec_debugfs *debug_info = file->private_data;
 	struct circ_buf *cb = &debug_info->log_buffer;
-	int to_write;
-	int bytes_written;
-	int ret;
+	size_t to_write, to_end, to_user;
+	int bytes_written = 0;
+	int ret = 0, tail;
 
 	mutex_lock(&debug_info->log_mutex);
 	wait_event_cmd(debug_info->log_wq,
-		       CIRC_CNT(cb->head, cb->tail, LOG_SIZE),
+		       (to_write = CIRC_CNT(cb->head, cb->tail, LOG_SIZE)),
 		       mutex_unlock(&debug_info->log_mutex),
 		       mutex_lock(&debug_info->log_mutex));
-
-	to_write = CIRC_CNT_TO_END(cb->head, cb->tail, LOG_SIZE);
-	ret = seq_write(m, cb->buf + cb->tail, to_write);
-	if (ret < 0)
-		goto error;
-	bytes_written = ret;
-
-	if (cb->head >= cb->tail)
-		goto out;
-
-	ret = seq_write(m, cb->buf, cb->head);
-	if (ret < 0)
-		goto error;
-	ret += bytes_written;
-
-out:
-	if (debug_info->log_may_have_dropped) {
-		seq_puts(m, LOG_DROPPED_MESSAGE);
-		debug_info->log_may_have_dropped = false;
+	while (to_write > 0 && bytes_written < length) {
+		to_end = CIRC_CNT_TO_END(cb->head, cb->tail, LOG_SIZE);
+		tail = cb->tail;
+		mutex_unlock(&debug_info->log_mutex);
+		to_user = min(length, to_write);
+		if (to_end >= to_user) {
+			if (copy_to_user(buffer, cb->buf + tail, to_user)) {
+				ret = -EFAULT;
+				goto end_read;
+			}
+			tail += to_user;
+			bytes_written += to_user;
+		} else {
+			if (copy_to_user(buffer, cb->buf + tail, to_end)) {
+				ret = -EFAULT;
+				goto end_read;
+			}
+			tail = to_user - to_end;
+			bytes_written += to_end;
+			if (copy_to_user(buffer + to_end, cb->buf, tail)) {
+				/* undo */
+				mutex_lock(&debug_info->log_mutex);
+				cb->tail = 0;
+				mutex_unlock(&debug_info->log_mutex);
+				ret = -EFAULT;
+				goto end_read;
+			}
+			bytes_written += tail;
+		}
+		mutex_lock(&debug_info->log_mutex);
+		cb->tail = tail;
+		to_write = CIRC_CNT(cb->head, cb->tail, LOG_SIZE);
 	}
-
-	WARN_ON(ret != CIRC_CNT(cb->head, cb->tail, LOG_SIZE));
-	cb->tail = cb->head;
-
-error:
 	mutex_unlock(&debug_info->log_mutex);
+	ret = bytes_written;
+	*offset += bytes_written;
+end_read:
 	return ret;
 }
 
 static int cros_ec_console_log_open(struct inode *inode, struct file *file)
 {
 	struct cros_ec_debugfs *debug_info = inode->i_private;
-
-	return single_open_size(file,
-				cros_ec_console_log_show,
-				debug_info,
-				LOG_SIZE + sizeof(LOG_DROPPED_MESSAGE));
+	file->private_data = debug_info;
+	nonseekable_open(inode, file);
+	return 0;
 }
 
 static unsigned int cros_ec_console_log_poll(struct file *file,
 					     poll_table *wait)
 {
-	struct seq_file *m = file->private_data;
-	struct cros_ec_debugfs *debug_info = m->private;
+	struct cros_ec_debugfs *debug_info = file->private_data;
 	unsigned int mask = 0;
 
 	poll_wait(file, &debug_info->log_wq, wait);
@@ -212,13 +213,17 @@ static unsigned int cros_ec_console_log_poll(struct file *file,
 	return mask;
 }
 
+static int cros_ec_console_log_release(struct inode *inode, struct file *filp)
+{
+	return 0;
+}
+
 const struct file_operations cros_ec_console_log_fops = {
 	.owner = THIS_MODULE,
 	.open = cros_ec_console_log_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
+	.read = cros_ec_console_log_read,
 	.poll = cros_ec_console_log_poll,
-	.release = single_release,
+	.release = cros_ec_console_log_release,
 };
 
 static int ec_read_version_supported(struct cros_ec_dev *ec)
@@ -269,7 +274,6 @@ static int cros_ec_create_console_log(struct cros_ec_debugfs *debug_info)
 	debug_info->log_buffer.buf = buf;
 	debug_info->log_buffer.head = 0;
 	debug_info->log_buffer.tail = 0;
-	debug_info->log_may_have_dropped = false;
 
 	mutex_init(&debug_info->log_mutex);
 	init_waitqueue_head(&debug_info->log_wq);
@@ -288,6 +292,7 @@ static void cros_ec_cleanup_console_log(struct cros_ec_debugfs *debug_info)
 		mutex_destroy(&debug_info->log_mutex);
 		kfree(debug_info->log_buffer.buf);
 	}
+	kfree(debug_info->log_data);
 }
 
 int cros_ec_debugfs_init(struct cros_ec_dev *ec)
@@ -296,14 +301,22 @@ int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 	const char *name = ec_platform->ec_name;
 	struct cros_ec_debugfs *debug_info;
 	int ret;
+	u8* log_buffer;
 
 	debug_info = kmalloc(sizeof(*debug_info), GFP_KERNEL);
 	if (!debug_info)
 		return -ENOMEM;
+	log_buffer = kmalloc(ec->ec_dev->max_response, GFP_KERNEL);
+	if (!log_buffer) {
+		kfree(debug_info);
+		return -ENOMEM;
+	}
+	debug_info->log_data = log_buffer;
 
 	debug_info->ec = ec;
 	debug_info->dir = debugfs_create_dir(name, NULL);
 	if (IS_ERR_OR_NULL(debug_info->dir)) {
+		kfree(log_buffer);
 		kfree(debug_info);
 		return -ENOMEM;
 	}
@@ -311,6 +324,7 @@ int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 	ret = cros_ec_create_console_log(debug_info);
 	if (ret) {
 		debugfs_remove_recursive(debug_info->dir);
+		kfree(log_buffer);
 		kfree(debug_info);
 		return ret;
 	}

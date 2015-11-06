@@ -558,6 +558,7 @@ gk20a_pmu_dvfs_target(struct gk20a_pmu_priv *priv, int *state)
 {
 	struct nvkm_clk *clk = nvkm_clk(priv);
 
+	pr_err("deepak goyal set state = %d\n", *state);
 	return nvkm_clk_astate(clk, *state, 0, false);
 }
 
@@ -567,6 +568,8 @@ gk20a_pmu_dvfs_get_cur_state(struct gk20a_pmu_priv *priv, int *state)
 	struct nvkm_clk *clk = nvkm_clk(priv);
 
 	*state = clk->pstate;
+	pr_err("deepak goyal current state = %d\n", *state);
+
 	return 0;
 }
 
@@ -659,7 +662,7 @@ gk20a_pmu_dvfs_work(struct nvkm_alarm *alarm)
 
 	data->avg_load = (data->p_smooth * data->avg_load) + utilization;
 	data->avg_load /= data->p_smooth + 1;
-	nv_trace(priv, "utilization = %d %%, avg_load = %d %%\n",
+	nv_error(priv, "utilization = %d %%, avg_load = %d %%\n",
 			utilization, data->avg_load);
 
 	ret = gk20a_pmu_dvfs_get_cur_state(priv, &state);
@@ -2410,7 +2413,7 @@ gk20a_pmu_setup_hw(struct work_struct *work)
 }
 
 static int
-gk20a_pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv)
+gk20a_pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv, int state)
 {
 	struct nvkm_pmu *pmu = &priv->base;
 	struct pmu_cmd cmd;
@@ -2432,14 +2435,20 @@ gk20a_pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv)
 	cmd.cmd.perfmon.start_gk20a.group_id = PMU_DOMAIN_GROUP_PSTATE;
 	cmd.cmd.perfmon.start_gk20a.state_id =
 		pmugk20adata->perfmon_state_id[PMU_DOMAIN_GROUP_PSTATE];
-	cmd.cmd.perfmon.start_gk20a.flags =
-		PMU_PERFMON_FLAG_ENABLE_INCREASE |
-		PMU_PERFMON_FLAG_ENABLE_DECREASE |
-		PMU_PERFMON_FLAG_CLEAR_PREV;
+
+	if (state > 1)
+		cmd.cmd.perfmon.start_gk20a.flags =
+			PMU_PERFMON_FLAG_ENABLE_INCREASE |
+			PMU_PERFMON_FLAG_ENABLE_DECREASE |
+			PMU_PERFMON_FLAG_CLEAR_PREV;
+	else
+		cmd.cmd.perfmon.start_gk20a.flags =
+			PMU_PERFMON_FLAG_ENABLE_INCREASE |
+			PMU_PERFMON_FLAG_CLEAR_PREV;
 
 	memset(&payload, 0, sizeof(struct pmu_payload));
 
-	perfcntrgk20a->upper_threshold = 3000;
+	perfcntrgk20a->upper_threshold = 4000;
 	perfcntrgk20a->lower_threshold = 1000;
 
 	perfcntrgk20a->valid = TRUE;
@@ -2448,36 +2457,62 @@ gk20a_pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv)
 	payload.in.offset = offsetof(struct pmu_perfmon_cmd_start_gk20a,
 		counter_alloc);
 
-	nv_debug(pmu, "cmd post PMU_PERFMON_CMD_ID_START\n");
+	nv_error(pmu, "cmd post PMU_PERFMON_CMD_ID_START\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, &payload, PMU_COMMAND_QUEUE_LPQ,
 			NULL, NULL, &seq, ~0);
 
 	return 0;
 }
 
+static void
+gk20a_pmu_dvfs_scale_up(struct gk20a_pmu_priv * priv, int *state)
+{
+	int ret;
+	struct nvkm_clk *clk = nvkm_clk(priv);
+
+	ret = gk20a_pmu_dvfs_get_cur_state(priv, state);
+	*state = min(clk->state_nr - 1, (*state) + 2);
+	gk20a_pmu_dvfs_target(priv, state);
+}
+
+static void
+gk20a_pmu_dvfs_scale_down(struct gk20a_pmu_priv * priv, int *state)
+{
+	int ret;
+
+	ret = gk20a_pmu_dvfs_get_cur_state(priv, state);
+	*state = max(*state - 1, 1);
+	gk20a_pmu_dvfs_target(priv, state);
+}
+
 static int
 gk20a_pmu_handle_perfmon_event(struct gk20a_pmu_priv *priv,
 			struct pmu_perfmon_msg *msg)
 {
-
+	int state = 0;
 	struct nvkm_pmu *pmu = &priv->base;
 
 	switch (msg->msg_type) {
 	case PMU_PERFMON_MSG_ID_INCREASE_EVENT:
-		nv_debug(pmu, "perfmon increase event:\n"
+		nv_error(pmu, " Deepak perfmon increase event:\n"
 			"state_id %d, ground_id %d, pct %d\n",
 			msg->gen.state_id, msg->gen.group_id, msg->gen.data);
 		priv->perfmon_events_cnt++;
-		return 0;
+		gk20a_pmu_dvfs_scale_up(priv, &state);
+		//msleep(30);
+		break;
 	case PMU_PERFMON_MSG_ID_DECREASE_EVENT:
-		nv_debug(pmu, "perfmon decrease event:\n"
+		nv_error(pmu, " Deepak perfmon decrease event:\n"
 			"state_id %d, ground_id %d, pct %d\n",
 			msg->gen.state_id, msg->gen.group_id, msg->gen.data);
 		priv->perfmon_events_cnt++;
-		return 0;
+		gk20a_pmu_dvfs_scale_down(priv, &state);
+	//	msleep(30);
+		break;
 	case PMU_PERFMON_MSG_ID_INIT_EVENT:
 		priv->perfmon_ready = 1;
-		nv_debug(pmu, "perfmon init event\n");
+		state = 1;
+		nv_error(pmu, "perfmon init event\n");
 		break;
 	default:
 		break;
@@ -2485,7 +2520,7 @@ gk20a_pmu_handle_perfmon_event(struct gk20a_pmu_priv *priv,
 
 	/* restart sampling */
 	if (priv->perfmon_sampling_enabled)
-		return gk20a_pmu_perfmon_start_sampling(priv);
+		return gk20a_pmu_perfmon_start_sampling(priv, state);
 
 	return 0;
 }
@@ -2568,7 +2603,7 @@ gk20a_pmu_init_perfmon(struct gk20a_pmu_priv *priv)
 	struct pmu_perfmon_counter_gk20a *perfcntrgk20a;
 
 	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
-	return 0;
+	//return 0;
 
 	perfcntrgk20a = &pmugk20adata->perfmon_counter_gk20a;
 
@@ -2597,12 +2632,12 @@ gk20a_pmu_init_perfmon(struct gk20a_pmu_priv *priv)
 	 * perfmon task running in PMU, so we add wiring also
 	 * to counters #1 and #2 for exposing raw counter readings.
 	 */
-	nv_wr32(pmu, 0x0010a504 + NV_CLK_SLOT * 0x10, 0x200001);
+/*	nv_wr32(pmu, 0x0010a504 + NV_CLK_SLOT * 0x10, 0x200001);
 
 	nv_mask(pmu, 0x0010a50c + NV_CLK_SLOT * 0x10, 0x07, 0x02);
 
 	nv_mask(pmu, 0x0010a50c + NV_BUSY_SLOT * 0x10, 0x07, 0x03);
-
+*/
 	/* init PERFMON */
 	memset(&cmd, 0, sizeof(cmd));
 

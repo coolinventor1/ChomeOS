@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d60ff2af_4a2eb367",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "I think this is something to ask to Analogix?",
+      "parentUuid": "d63612de_60c5905e",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_a69f231e",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-03T11:43:35Z",
       "side": 1,
       "message": "This can sleep too, and you can\u0027t sleep here.",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36fe8ebd_c5f3ba5a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "Right moved to sp_state_process",
+      "parentUuid": "765c8636_a69f231e",
       "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -438,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "56030291_a6468632",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "I don\u0027t think so, converted void to bool and return true on success and false on fail.\n\nDone",
+      "parentUuid": "562a227b_0be95216",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760e462a_a0783b11",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 5
@@ -630,6 +684,24 @@
     },
     {
       "key": {
+        "uuid": "36fe8ebd_45190a63",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "So value is used as a read register value in various places, not sure it\u0027s a meaningful name for you.\n\nI used the name value as variable when reading from a register. Maybe will be more clear regval ?\n\nI renamed val to version, because is used the get the dpcd version.\n\nDone.",
+      "parentUuid": "161fca56_c0b9ebee",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_abefde17",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 5
@@ -717,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "9609fab1_eb132da7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1920,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "Chengxiang: The flag is write clear and can be latched from last status. So the first read and write is to clear the previous status .\n\nFlag will be set immediately  in a few clock cycle which is much shorter than i2c operation.\n\nDone",
+      "parentUuid": "f6ca3638_ebd6311b",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96401a44_3aae9ea9",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 5
@@ -746,6 +836,24 @@
       "side": 1,
       "message": "Chengxiang: Any reason for this ?",
       "parentUuid": "96401a44_3aae9ea9",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16e42a25_ef9e9d78",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "Chengxiang: The flag is write clear and can be latched from last status. So the first read and write is to clear the previous status .\n\nFlag will be set immediately  in a few clock cycle which is much shorter than i2c operation.\n\nDone",
+      "parentUuid": "b6befe8e_89d3f929",
       "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -938,6 +1046,24 @@
       "writtenOn": "2015-11-03T11:43:35Z",
       "side": 1,
       "message": "here test return value and change system state if needed.",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9609fab1_ab0d3582",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-06T09:27:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6195673_6b1c3ca7",
       "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

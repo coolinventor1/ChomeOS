@@ -22,6 +22,30 @@
       "revId": "618ed658a05d430d9ff026fa7f18f1caaeb35b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56030291_46e6b246",
+        "filename": "drivers/gpu/drm/img-rogue/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-11-06T15:02:24Z",
+      "side": 0,
+      "message": "You are, of course, correct.\nI believe PM_OPP is used by the IPA stuff which is in the process of being polished up.  But I\u0027m just taking Jackson\u0027s word for it.",
+      "parentUuid": "568ea242_49c0e2a1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "618ed658a05d430d9ff026fa7f18f1caaeb35b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

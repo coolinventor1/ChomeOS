@@ -7,6 +7,7 @@ override SUPPORT_BUFFER_SYNC := 1
 override SUPPORT_COMPUTE := 1
 override SUPPORT_DMABUF := 1
 override SUPPORT_DRM := 1
+override PVR_DVFS := 1
 override SUPPORT_ES32 := 1
 override SUPPORT_SECURE_EXPORT := 1
 override SUPPORT_SERVER_SYNC := 1
@@ -22,7 +23,4 @@ endif
 ifeq ($(CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT),y)
 override RGX_FW_FILENAME := rgx.fw
 override SUPPORT_KERNEL_SRVINIT := 1
-endif
-ifeq ($(CONFIG_DRM_POWERVR_ROGUE_DVFS),y)
-override PVR_DVFS := 1
 endif

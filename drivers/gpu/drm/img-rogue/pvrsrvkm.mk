@@ -96,7 +96,9 @@ pvrsrvkm-y += \
  rgx_compat_bvnc.o \
  mt8173/mt8173_mfgdvfs.o \
  mt8173/mt8173_mfgsys.o \
- mt8173/mt8173_sysconfig.o
+ mt8173/mt8173_sysconfig.o \
+ pvr_dvfs_device.o \
+ pvr_dvfs_governor.o
 pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DEBUG) += \
  client_devicememhistory_bridge.o \
  server_devicememhistory_bridge.o \
@@ -113,9 +115,6 @@ pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_KERNEL_SRVINIT) += \
  rgxsrvinit_script.o \
  os_srvinit_param.o \
  srvinit_km.o
-pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DVFS) += \
- pvr_dvfs_device.o \
- pvr_dvfs_governor.o
 pvrsrvkm-$(CONFIG_X86) += osfunc_x86.o
 pvrsrvkm-$(CONFIG_ARM64) += osfunc_arm64.o
 pvrsrvkm-$(CONFIG_EVENT_TRACING) += trace_events.o

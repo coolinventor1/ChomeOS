@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "568ea242_49c0e2a1",
+        "filename": "drivers/gpu/drm/img-rogue/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T14:42:51Z",
+      "side": 0,
+      "message": "These have to live up in DRM_POWERVR_ROGUE now.\n\nHmm. Does ROGUE_DVFS really use PM_OPP?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "618ed658a05d430d9ff026fa7f18f1caaeb35b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

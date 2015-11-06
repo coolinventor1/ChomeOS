@@ -702,6 +702,24 @@
     },
     {
       "key": {
+        "uuid": "96a49abb_f78ecf50",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1638,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-06T10:15:41Z",
+      "side": 1,
+      "message": "Yes that\u0027s what I mean, val and value are confusing, renaming one of them is enough (I think \"val\" is ok for the rest of the code). Thanks.",
+      "parentUuid": "36fe8ebd_45190a63",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_abefde17",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 5

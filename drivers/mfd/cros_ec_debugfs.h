@@ -38,7 +38,7 @@ struct cros_ec_debugfs {
 	struct cros_ec_dev *ec;
 	struct dentry *dir;
 	struct circ_buf log_buffer;
-	bool log_may_have_dropped;
+	u8* log_data;
 	struct mutex log_mutex;
 	wait_queue_head_t log_wq;
 	struct delayed_work log_poll_work;

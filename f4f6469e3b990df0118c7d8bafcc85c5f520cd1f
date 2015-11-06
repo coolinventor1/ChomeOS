@@ -16,6 +16,24 @@
       "revId": "f4f6469e3b990df0118c7d8bafcc85c5f520cd1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_ba850678",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/d3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-11-06T23:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1698aa84_228e4fe1",
+      "revId": "f4f6469e3b990df0118c7d8bafcc85c5f520cd1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

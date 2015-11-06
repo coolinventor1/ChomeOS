@@ -488,6 +488,54 @@
     },
     {
       "key": {
+        "uuid": "d683721b_c4e5923a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a726c0_c3b0364d",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d683721b_a4e89e13",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760e462a_409a7fe3",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_a7c035a2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -594,6 +642,30 @@
     },
     {
       "key": {
+        "uuid": "d683721b_e409b6b1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6923665_bf4b3fa9",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "765c8636_53ff07d0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -653,6 +725,24 @@
     },
     {
       "key": {
+        "uuid": "d683721b_0407aa9c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a49abb_84fd5660",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "562a227b_1dd2bf51",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -670,6 +760,24 @@
     },
     {
       "key": {
+        "uuid": "568ea242_a971467a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "IND is abbreviation of indication but I think it\u0027s not necessary.",
+      "parentUuid": "562a227b_1dd2bf51",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6923665_df580b81",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -681,6 +789,30 @@
       "writtenOn": "2015-11-05T15:10:09Z",
       "side": 1,
       "message": "Why do you need physical memory addresses?\n\nFor CPU access virtual should be enough and for device access IOVA should be enough.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 65
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_b211b56d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "This is a case for vcode not using IOMMU. I will confirm vcodec owner that we really need the case or not.",
+      "parentUuid": "f6923665_df580b81",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -734,6 +866,24 @@
     },
     {
       "key": {
+        "uuid": "d69a9277_f20b3d37",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36aa0e54_4e3d07a0",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a98a5f_8d4469f9",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -745,6 +895,24 @@
       "writtenOn": "2015-11-04T11:11:11Z",
       "side": 1,
       "message": "bank1 not used. vpu_mem can be removed and move bank0 to mtk_vpu_dev. Maybe rename to mtk_vpu_dev.mem.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_e9826e6c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a98a5f_8d4469f9",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -768,6 +936,24 @@
     },
     {
       "key": {
+        "uuid": "b686fe2b_956f4704",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161fca56_3e9a06e3",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_9b734ecc",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -785,6 +971,24 @@
     },
     {
       "key": {
+        "uuid": "96a49abb_3a14be8f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7643a650_9b734ecc",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63612de_8f9f8a75",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -796,6 +1000,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "s/workqueue/wait queue/. Use wait queue (include/linux/wait.h) to avoid confusion from workqueue (include/linux/workqueue.h)",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_8277081d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63612de_8f9f8a75",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -836,6 +1058,24 @@
     },
     {
       "key": {
+        "uuid": "36892e3b_a26b2436",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5625c29e_131063d6",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_9046a554",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -847,6 +1087,24 @@
       "writtenOn": "2015-11-03T03:32:57Z",
       "side": 1,
       "message": "nit, each line of a comment block should have a leading \u0027*\u0027",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b620be2e_dc88610d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6195673_9046a554",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1314,6 +1572,24 @@
     },
     {
       "key": {
+        "uuid": "1698aa84_621bf750",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76df26f3_4313a6a5",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36aa0e54_2e276ba5",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1451,6 +1727,24 @@
     },
     {
       "key": {
+        "uuid": "1698aa84_4216fb29",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765c8636_b309a309",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_8a5314bf",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1468,6 +1762,24 @@
     },
     {
       "key": {
+        "uuid": "f6923665_aa1bfa5b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161fca56_8a5314bf",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5625c29e_2bfc0999",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -1479,6 +1791,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "s/ofnode/pdev-\u003edev.of_node/. |ofnode| and |dev| can be removed.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_8a271ea3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5625c29e_2bfc0999",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2107,6 +2437,30 @@
     },
     {
       "key": {
+        "uuid": "1698aa84_e2ffe71a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765c8636_334db318",
+      "range": {
+        "startLine": 822,
+        "startChar": 1,
+        "endLine": 822,
+        "endChar": 33
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1698aa84_81fe2821",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -2152,6 +2506,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "s/MTK_VPU_CORE_H/_MTK_VPU_CORE_H_/ to be consistent with other files.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_49d9c2a7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765c8636_76ef9e70",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2209,6 +2581,24 @@
     },
     {
       "key": {
+        "uuid": "f6923665_8afe3e21",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765c8636_56f49a42",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5625c29e_3077d81f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 95
@@ -2220,6 +2610,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "s/a/an/",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "568ea242_69de7e92",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-06T14:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5625c29e_3077d81f",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

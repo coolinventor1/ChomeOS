@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56314281_56b3d410",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-11-07T11:15:34Z",
+      "side": 1,
+      "message": "We can remove this as well, if we want to disable all the debug function.",
+      "revId": "99a95cfc48499df1c86e4dbd5a383fbc69d0c3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

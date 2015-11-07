@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b620be2e_a2f6a4b8",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-11-07T01:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36aa0e54_ae37dbb8",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16d0aae3_bb8393e6",
         "filename": "drivers/gpu/drm/tegra/vi-irq.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-04T12:02:10Z",
       "side": 1,
       "message": "When do we unmask any interrupts?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b620be2e_02f2f0c7",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-11-07T01:45:05Z",
+      "side": 1,
+      "message": "This is done via pushbuffer(drm channel submit) from  userspace.",
+      "parentUuid": "16d0aae3_bb8393e6",
       "range": {
         "startLine": 67,
         "startChar": 0,

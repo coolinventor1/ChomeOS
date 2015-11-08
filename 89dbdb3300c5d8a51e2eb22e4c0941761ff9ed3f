@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "568ea242_02614c14",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-11-08T00:32:27Z",
+      "side": 1,
+      "message": "how is this value (0xdd) determined to be associated with 797MHz GPU clock? wouldn\u0027t it be cleaner to use intel_freq_opcode(dev_priv, 797)?",
+      "revId": "89dbdb3300c5d8a51e2eb22e4c0941761ff9ed3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

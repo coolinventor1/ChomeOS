@@ -790,6 +790,40 @@
     },
     {
       "key": {
+        "uuid": "56030291_6908616f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-08T23:02:01Z",
+      "side": 1,
+      "message": "Attention it\u0027s writing random data. SPD_PACKETS are never used, can I remove the code related to SPD_PACKETS?",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56030291_06631a5d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-08T23:02:01Z",
+      "side": 1,
+      "message": "You always write 10 registers but the pb_byte array has 11 elements. I think audio info frame size should be 10 so should be safe set pb_byte to 10 elements to avoid confusion.",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6ca3638_ebd6311b",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 5
@@ -1082,6 +1116,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f6195673_6b1c3ca7",
+      "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6345268_e5d6f0e7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-08T23:02:01Z",
+      "side": 1,
+      "message": "Chengxiang: What\u0027s de difference between sp_tx_vsi_setup and sp_tx_mpeg_setup functions?, looks to me that are the same so I\u0027m wondering if I can remove one of them. Or I\u0027m missing something?",
       "revId": "72be08d834a2c8d0669d46cf4d14953afda929a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

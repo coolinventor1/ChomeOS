@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e0d23e_a2cabe70",
+        "filename": "drivers/iommu/dma-iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-09T03:12:36Z",
+      "side": 1,
+      "message": "This looks backwards.  Rather than adding a new dma_param, I think what we want to do here is apply this fix if and only if a segment would otherwise actually cross the device\u0027s segment boundary.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 66
+      },
+      "revId": "432c6913c6224e8c2a19111b6ed831d650922547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

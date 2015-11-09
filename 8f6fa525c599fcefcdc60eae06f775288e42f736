@@ -825,6 +825,30 @@
     },
     {
       "key": {
+        "uuid": "362cce2d_f5021821",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "This would be removed after confirming with owner",
+      "parentUuid": "d69a9277_b211b56d",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 65
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6195673_b041a13f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95
@@ -2547,6 +2571,24 @@
     },
     {
       "key": {
+        "uuid": "b6851e5b_51645425",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "We will update this if deciding that the new feature DRAM DVFS need to preform in VPU or not",
+      "parentUuid": "760e462a_e683f0b7",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36204e91_1ebe2cf2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 95
@@ -2558,6 +2600,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "The output of these IPI messages are scattered in many files. For example, vdec_ipi_msg.h, venc_ipi_msg.h, and mtk_mdp_ipi.h. And IPI_VDEC_CAPABILITY is not documented at all. Those should be part of this VPU interface. mtk-vcodec/include/vdec_ipi_msg.h can be renamed and moved to mtk-vpu/mtk_vpu_vdec_ipi.h. mtk_mdp_ipi.h can be renamed to mtk-vpu/mtk_vpu_mdp_ipi.h. \n\nIPI_VDEC_CAPABILITY and IPI_VENC_CAPABILITY can be documented here directly.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565f82cb_2684f6ed",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "We will update this if deciding that the new feature DRAM DVFS need to preform in VPU or not",
+      "parentUuid": "36204e91_1ebe2cf2",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2651,6 +2711,24 @@
     },
     {
       "key": {
+        "uuid": "d6e0d23e_22618e15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6335e1f_e77c5650",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6335e1f_07805a62",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 95
@@ -2662,6 +2740,24 @@
       "writtenOn": "2015-11-04T11:11:11Z",
       "side": 1,
       "message": "Add more documentation.\n\n/* This function is thread-safe. When this function returns, VPU has received the data and starts the processing. When the processing completes, IPI handler registered by vpu_ipi_registration will be called in interrupt context. */",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1680aa4d_acb3e3c0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6335e1f_07805a62",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

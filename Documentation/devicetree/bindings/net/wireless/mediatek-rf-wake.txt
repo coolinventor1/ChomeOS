@@ -1,0 +1,24 @@
+* Mediatek RF Wake
+
+RF Wake is used for wireless chipset wake source configuration.
+
+Required properties:
+  - compatible : "mediatek,rf_wake-eint"
+  - interrupt-parent: phandle of the parent interrupt controller
+  - interrupts : interrupt number to the cpu
+  - gpios: specify GPIO respectively
+  - pinctrl-names : a pinctrl state named "default" must be defined
+  - pinctrl-0 : pin control group to be used for this controller
+
+Example:
+		rf_wake: rf_wake {
+			compatible = "mediatek,rf_wake-eint";
+			interrupt-parent = <&pio>;
+			interrupts = <38 IRQ_TYPE_LEVEL_LOW>,
+				     <119 IRQ_TYPE_LEVEL_LOW>;
+			gpios = <&pio 38 GPIO_ACTIVE_HIGH>,
+				<&pio 119 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&rf_wake_pins>;
+		};
+

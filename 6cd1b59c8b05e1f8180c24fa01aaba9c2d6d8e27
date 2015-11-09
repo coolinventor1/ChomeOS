@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "968c9a88_d06fdc05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "taks -\u003e tasks?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968c9a88_f07460dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "Please add your signoff.",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e0d23e_82597a85",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "This should be not in this patch. Remove it?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6851e5b_51369429",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "Do we really need this \"if\" here? If state \u003c\u003d 1, any side effect if enabling ENABLE_DECREASE?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968c9a88_105ec453",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "So does this mean we increase 2 levels(states) each time? It\u0027s from downstream?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "968c9a88_70615014",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2640,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "Hm... why commenting out these 3 lines?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "162b4a19_9444049d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "it seems that this member is not used in this patch. remove it?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e0d23e_6256f652",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2581,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-09T07:52:48Z",
+      "side": 1,
+      "message": "Just as Vince mentioned, we should init this timer conditionally -- if perfmon can\u0027t be initialized, we should use this as a fallback. So removing it seems not right.\nBut I understand this is a first version/rough patch, so I guess you will do that in next versions, right?",
+      "revId": "6cd1b59c8b05e1f8180c24fa01aaba9c2d6d8e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -70,6 +70,30 @@
       "revId": "432c6913c6224e8c2a19111b6ed831d650922547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565f82cb_06ebface",
+        "filename": "drivers/iommu/dma-iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-09T05:55:13Z",
+      "side": 1,
+      "message": "1. sorry, I don\u0027t follow this. maybe because I don\u0027t understand segment_boundary_mask exactly.\n\nCould you help show me in a example: if its segment_boundary_mask is 0xfffffff0,and we has got the start/end of this segment(use seg_iova_end/seg_iova_start), then how to know whether it\u0027s not cross.\n\n2. And in this function we don\u0027t know the dma_address of this segment entry. the sg_dma_address(s) will be updated in \n__finalise_sg.",
+      "parentUuid": "162b4a19_74d7e817",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 66
+      },
+      "revId": "432c6913c6224e8c2a19111b6ed831d650922547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -120,6 +120,17 @@
 		gpio = <&pio 89 GPIO_ACTIVE_HIGH>;
 	};
 
+	rf_wake: rf_wake {
+		compatible = "mediatek,rf_wake-eint";
+		interrupt-parent = <&pio>;
+		interrupts = <38 IRQ_TYPE_LEVEL_LOW>,
+			     <119 IRQ_TYPE_LEVEL_LOW>;
+		gpios = <&pio 38 GPIO_ACTIVE_HIGH>,
+			<&pio 119 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rf_wake_pins>;
+	};
+
 	sdio_fixed_3v3: fixedregulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "3V3";
@@ -599,6 +610,14 @@
 			pinmux = <MT8173_PIN_9_EINT9__FUNC_SFCK>;
 			input-enable;
 			drive-strength = <MTK_DRIVE_4mA>;
+			bias-pull-up;
+		};
+	};
+
+	rf_wake_pins: rf_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>,
+				 <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
 			bias-pull-up;
 		};
 	};

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "760c86c0_2a0c9f4f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-09T11:04:06Z",
+      "side": 1,
+      "message": "Good catch!\n\nThis is very interesting, this can never happen because the switch case handles all the possibilities 0x00, 0x01, 0x02 and 0x03.\n\nThe function (sp_tx_get_cable_type) is only called once, is in sp_sink_connection and is checking if is NULL\n\n814:\tif (sp_tx_get_cable_type(CHECK_AUXCH) \u003d\u003d DOWNSTREAM_IS_NULL) \n\nWon\u0027t be never NULL, so I can remove this code and the sp_tx_get_cable_type because is not useful.",
+      "parentUuid": "968c9a88_b0fc9862",
+      "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6851e5b_f17468dc",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 6

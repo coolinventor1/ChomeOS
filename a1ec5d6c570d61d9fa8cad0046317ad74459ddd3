@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66efe78_cc15ff1c",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-11-09T18:41:56Z",
+      "side": 1,
+      "message": "what if the packet failed ?\ndo we want to capture rate info for successful packets ?",
+      "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36ef6e34_3d2a4f5c",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2963,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-11-09T18:41:56Z",
+      "side": 1,
+      "message": "do we need this ? I thought pktlog is already enabled with the smart antenna.",
+      "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

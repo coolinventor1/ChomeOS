@@ -140,6 +140,17 @@
 		compatible = "mediatek,mt8173-hdmi-card";
 		mediatek,platform = <&afe>;
 	};
+
+	wifi_wake: wifi_wake {
+		compatible = "mediatek,wifi_wake-eint";
+		interrupt-parent = <&pio>;
+		interrupts = <38 IRQ_TYPE_LEVEL_LOW>,
+			     <119 IRQ_TYPE_LEVEL_LOW>;
+		gpios = <&pio 38 GPIO_ACTIVE_HIGH>,
+			<&pio 119 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_wake_pins>;
+	};
 };
 
 &cpu0 {
@@ -597,6 +608,14 @@
 			pinmux = <MT8173_PIN_101_MSDC2_DAT1__FUNC_GPIO101>;
 			output-high;
 			bias-disable;
+		};
+	};
+
+	wifi_wake_pins: wifi_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>,
+				 <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
 		};
 	};
 };

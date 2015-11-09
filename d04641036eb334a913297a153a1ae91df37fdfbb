@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "162b4a19_547d0cc3",
+        "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-09T13:18:45Z",
+      "side": 1,
+      "message": "We will update this if deciding that the new feature DRAM DVFS need to preform in VPU or not.",
+      "parentUuid": "76672532_f5efd8dc",
+      "revId": "d04641036eb334a913297a153a1ae91df37fdfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f600753b_31f210cc",
         "filename": "drivers/media/platform/mediatek/mtk_vpu_core.h",
         "patchSetId": 89

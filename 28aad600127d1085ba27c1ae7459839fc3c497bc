@@ -22,6 +22,30 @@
       "revId": "28aad600127d1085ba27c1ae7459839fc3c497bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_c057be4e",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:01:53Z",
+      "side": 1,
+      "message": "Also, the IMG_OPP_TABLE version is const, this one should be too.",
+      "parentUuid": "1b06130b_7ccd3939",
+      "range": {
+        "startLine": 68,
+        "startChar": 18,
+        "endLine": 68,
+        "endChar": 19
+      },
+      "revId": "28aad600127d1085ba27c1ae7459839fc3c497bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -54,6 +54,10 @@ static struct backlight_jdi_init {
 		.reg = I2C_LP8557_SMOOTHING_STEP,
 		.value = LP8557_SMOOTHING_HEAVY | LP8557_SMOOTHING_STEP_200MS,
 	},
+	{
+		.reg = I2C_LP8557_PGEN,
+		.value = LP8557_PGEN_PFREQ_9_8KHZ | LP8557_PGEN_THRESHOLD_FULL,
+	},
 };
 
 struct panel_jdi {
@@ -365,6 +369,8 @@ static int backlight_jdi_prepare(struct panel_jdi *jdi)
 			reinitialize = true;
 			break;
 		} else if (ret != init->value) {
+			DRM_INFO("Re-initialize %x got=%x expected=%x\n",
+				 init->reg, ret, init->value);
 			reinitialize = true;
 			break;
 		}
@@ -381,6 +387,8 @@ static int backlight_jdi_prepare(struct panel_jdi *jdi)
 	for (i = 0; i < ARRAY_SIZE(backlight_init_table); i++) {
 		struct backlight_jdi_init *init = &backlight_init_table[i];
 		ret = i2c_smbus_write_byte_data(cl, init->reg, init->value);
+		DRM_INFO("Writing %x=%x (%d)\n",
+				 init->reg, init->value, ret);
 		if (ret < 0) {
 			DRM_ERROR("Failed to init bl reg %x %d\n", init->reg,
 				ret);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56314281_b6a828b5",
+        "filename": "Documentation/devicetree/bindings/video/bridge/anx7814.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T10:11:19Z",
+      "side": 1,
+      "message": "Alphabetical order.",
+      "revId": "dc4c9efa1533bda2bbcb15679e0a9af21edb6597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

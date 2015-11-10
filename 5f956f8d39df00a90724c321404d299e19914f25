@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "3bf75749_3d0faf7a",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "interrupt before kernel",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_c102224d",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "nit: lowercase hex",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_bdd4df13",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -53,6 +99,52 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_dc056d57",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 13
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_a1ff1e81",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_dcae8da5",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -81,6 +173,47 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "The size of int and endianness is different on different platforms. This will be broken on big endianness. Use __cpu_to_le32.\n\n*(u32 *)ac_tag \u003d __cpu_to_le32((bs_hdr_len \u003c\u003c 5) | 0x10 | is_key);",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_7f29af78",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "Or:\n\n bs_hdr_len \u003c\u003c\u003d 5; /* I assume here it won\u0027t be \u003e 19 bits? */\n ac_tag[0] \u003d (bs_hdr_len \u0026 0x0000e0) | 0x10 | is_key;\n ac_tag[1] \u003d (bs_hdr_len \u0026 0x00ff00) \u003e\u003e 8;\n ac_tag[2] \u003d (bs_hdr_len \u0026 0xff0000) \u003e\u003e 16;\n\nThe compiler will generate nice efficient code for this.",
+      "parentUuid": "16218a86_c4f6feb9",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_9f3a33c0",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "what are these magic numbers?",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 18
+      },
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -150,6 +283,24 @@
       "side": 1,
       "message": "Please add a comment to explain the copy cannot be avoided because of the hardware limitation.",
       "parentUuid": "bbeb4762_41f612bd",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_813ada16",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T12:07:28Z",
+      "side": 1,
+      "message": "what hardware limitation?",
+      "parentUuid": "9bf20354_8015368f",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

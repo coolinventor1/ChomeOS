@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "768f267d_2f8e09e1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 100
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-10T06:05:52Z",
+      "side": 1,
+      "message": "No matter VPU needs to do DRAM DVFS or not, VPU needs to be separated from mtk-vcodec. There are some work and the effort won\u0027t be wasted. Please start separating VPU from mtk-vcodec to different patches.\n\ndevice tree, mediatek-vcodec-vpu.txt, mtk_vpu_core.h, mtk_vpu_core.c.\n\nmtk_mdp_vpu.h, venc_vp8_vpu.h, venc_h264_vpu.h,vdec_vp8_vpu.h, vdec_vp9_vpu.h, and vdec_h264_vpu.h: most structs and enums should belong to mtk-vpu if they are part of VPU interface.\n\nmtk_mdp_vpu.c, venc_vp8_vpu.c, venc_h264_vpu.c,vdec_vp8_vpu.c, vdec_vp9_vpu.c, and vdec_h264_vpu.c should still belong mtk-vcodec and mtk-mdp.",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

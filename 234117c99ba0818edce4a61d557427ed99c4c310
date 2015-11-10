@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bfc0b2b_bee979d5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-10T10:53:29Z",
+      "side": 1,
+      "message": "we can put these 2 functions into subdev/pmu.h.",
+      "revId": "234117c99ba0818edce4a61d557427ed99c4c310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_24335239",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-11-10T10:53:29Z",
+      "side": 1,
+      "message": "Hm... maybe we should also define a pmu mutex id enum, like downstream. Then we can use PMU_MUTEX_ID_FIFO here.",
+      "revId": "234117c99ba0818edce4a61d557427ed99c4c310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

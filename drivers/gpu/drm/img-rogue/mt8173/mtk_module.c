@@ -293,7 +293,8 @@ void PVRSRVRelease(struct drm_device unref__ *dev, struct drm_file *pDRMFile)
  information about the device (eg. 'cat /sys/kernel/debug/pvr/nodes')
 
  __init places the function in a special memory section that the kernel frees
- once the function has been run.  Refer also to module_init() macro call below.
+ once the function has been run.  Refer also to late_initcall() macro call
+ below.
 
  @input none
 
@@ -351,11 +352,5 @@ static void __exit PVRCore_Cleanup(void)
 	PVR_TRACE(("PVRCore_Cleanup: unloading"));
 }
 
-/*
- * These macro calls define the initialisation and removal functions of the
- * driver.  Although they are prefixed `module_', they apply when compiling
- * statically as well; in both cases they define the function the kernel will
- * run to start/stop the driver.
- */
-module_init(PVRCore_Init);
+late_initcall(PVRCore_Init);
 module_exit(PVRCore_Cleanup);

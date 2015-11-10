@@ -380,7 +380,7 @@
 		};
 
 		scpsys: scpsys@10006000 {
-			compatible = "mediatek,mt8173-scpsys";
+			compatible = "mediatek,mt8173-scpsys", "syscon";
 			#power-domain-cells = <1>;
 			reg = <0 0x10006000 0 0x1000>;
 			clocks = <&clk26m>,
@@ -849,6 +849,8 @@
 				      "top_axi",
 				      "top_mem",
 				      "top_mfg";
+			infracfg = <&infracfg>;
+			scpsys = <&scpsys>;
 			interrupts = <0 217 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "RGX";
 			status = "disabled";

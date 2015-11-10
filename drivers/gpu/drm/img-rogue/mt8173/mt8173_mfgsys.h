@@ -34,10 +34,6 @@ struct mtk_mfg {
 	struct clk **top_clk;
 	void __iomem *reg_base;
 
-	resource_size_t rgx_start;
-	resource_size_t rgx_size;
-	int rgx_irq;
-
 	/* mutex protect for set power state */
 	struct mutex set_power_state;
 
@@ -46,6 +42,17 @@ struct mtk_mfg {
 	struct clk *mmpll;
 };
 
+struct powervr {
+	struct device *dev;
+	struct drm_device *drm;
+
+	resource_size_t start;
+	resource_size_t size;
+	int irq;
+
+	struct device_node *mfg_node;
+	struct mtk_mfg *mfg;
+};
 
 /* used in mtk_module.c  */
 int MTKMFGBaseInit(struct device *dev);

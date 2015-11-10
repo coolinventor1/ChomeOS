@@ -85,6 +85,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "lists.h"
 #include "device.h"
 
+#include "mt8173/mt8173_mfgsys.h"
+
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0))
 #define DRIVER_RENDER 0
 #define DRM_RENDER_ALLOW 0
@@ -110,12 +112,15 @@ IMG_BOOL bInitFailed;
 static int PVRSRVDRMLoad(struct drm_device *dev, unsigned long flags)
 {
 	int iRes;
+#if defined(LDM_PLATFORM)
+	struct powervr *powervr = dev_get_drvdata(dev->dev);
+#endif
 
 	PVR_TRACE(("PVRSRVDRMLoad"));
 
 #if defined(LDM_PLATFORM)
 	/* The equivalent is done for PCI modesetting drivers by drm_get_pci_dev() */
-	platform_set_drvdata(dev->platformdev, dev);
+	powervr->drm = dev;
 #endif
 
 	/* Module initialisation */

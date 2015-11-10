@@ -41,9 +41,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
 #include <drm/drmP.h>
+#include <linux/component.h>
 #include <linux/dma-mapping.h>
 #include <linux/device.h>
 #include <linux/module.h>
+#include <linux/of_platform.h>
+#include <linux/pm_runtime.h>
 #include <linux/version.h>
 
 #include "module_common.h"
@@ -76,146 +79,185 @@ MODULE_SUPPORTED_DEVICE(DEVNAME);
 EXPORT_SYMBOL(RGXInitSLC);
 #endif
 
-static int PVRSRVDriverRemove(struct platform_device *device);
-static int PVRSRVDriverProbe(struct platform_device *device);
-
 static const struct dev_pm_ops powervr_dev_pm_ops = {
 	.suspend	= PVRSRVDriverSuspend,
 	.resume		= PVRSRVDriverResume,
 };
 
-static const struct of_device_id mt_powervr_of_match[] = {
-	{ .compatible = "mediatek,mt8173-gpu", },
-	{ .compatible = "mediatek,HAN", },
+int PVRSRVSystemInit(struct drm_device *pDrmDevice)
+{
+	struct platform_device *pDevice = pDrmDevice->platformdev;
+	PVRSRV_ERROR err;
+
+	/* PVRSRVInit is only designed to be called once */
+	gpsPVRLDMDev = pDevice;
+
+	err = PVRSRVInit(pDevice);
+	if (err != PVRSRV_OK) {
+		dev_err(&pDevice->dev, "%s failed => %d\n", __func__, err);
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+void PVRSRVSystemDeInit(struct platform_device *pDevice)
+{
+	PVRSRVDeInit(pDevice);
+}
+
+static int compare_of(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
+static int powervr_bind(struct device *dev)
+{
+	struct powervr *powervr = dev_get_drvdata(dev);
+	struct platform_device *pdev;
+	int ret;
+
+	pdev = of_find_device_by_node(powervr->mfg_node);
+	if (!pdev) {
+		dev_err(dev, "Waiting for mfgsys device %s\n",
+			powervr->mfg_node->full_name);
+		return -EPROBE_DEFER;
+	}
+	powervr->mfg = platform_get_drvdata(pdev);
+
+	ret = component_bind_all(dev, powervr);
+	if (ret) {
+		dev_err(dev, "component_bind_all: %d\n", ret);
+		return ret;
+	}
+
+	pdev = to_platform_device(dev);
+	ret = drm_platform_init(&sPVRDRMDriver, pdev);
+	if (ret) {
+		dev_err(dev, "%s drm_platform_init => %d\n", __func__, ret);
+		goto err_unbind_all;
+	}
+
+	/*
+	 * powervr->drm is set by PVRSRVSystemInit() on success.
+	 * drm_platform_init(drv, pdev)
+	 *   drm_get_platform_dev(pdev, drv)
+	 *     drm_dev_register(drm, 0)
+	 *       drm->driver->load(drm) => PVRSRVDRMLoad(drm)
+	 *         powervr = dev_get_drvdata(drm->dev);
+	 *         powervr->drm = drm
+	 */
+
+	ret = PVRSRVDeviceInit();
+	if (ret) {
+		dev_err(dev, "%s PVRSRVDeviceInit => %d\n", __func__, ret);
+		goto err_drm_unregister;
+	}
+
+	return 0;
+err_unbind_all:
+	component_unbind_all(dev, powervr);
+err_drm_unregister:
+	drm_dev_unregister(powervr->drm);
+	drm_dev_unref(powervr->drm);
+	powervr->drm = NULL;
+
+	return ret;
+}
+
+static void powervr_unbind(struct device *dev)
+{
+	struct powervr *powervr = dev_get_drvdata(dev);
+
+	PVRSRVDeviceDeinit();
+
+	drm_dev_unregister(powervr->drm);
+	drm_dev_unref(powervr->drm);
+	powervr->drm = NULL;
+}
+
+static const struct component_master_ops powervr_component_ops = {
+	.bind = powervr_bind,
+	.unbind = powervr_unbind,
+};
+
+static int powervr_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct component_match *match = NULL;
+	struct resource *res;
+	struct powervr *powervr;
+	int ret;
+
+	powervr = devm_kzalloc(dev, sizeof(*powervr), GFP_KERNEL);
+	if (!powervr)
+		return -ENOMEM;
+	powervr->dev = dev;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (!res)
+		return -ENODEV;
+	powervr->start = res->start;
+	powervr->size = resource_size(res);
+
+	powervr->irq = platform_get_irq_byname(pdev, "RGX");
+	if (powervr->irq < 0)
+		return powervr->irq;
+
+	powervr->mfg_node = of_parse_phandle(dev->of_node,
+					     "imagination,mfgsys", 0);
+	if (!powervr->mfg_node) {
+		dev_err(dev, "Cannot find sys node.\n");
+		return -ENODEV;
+	}
+	dev_info(dev, "%s: Adding match %s\n", __func__, powervr->mfg_node->full_name);
+	component_match_add(dev, &match, compare_of, powervr->mfg_node);
+	of_node_put(powervr->mfg_node);
+
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+
+	platform_set_drvdata(pdev, powervr);
+
+	ret = component_master_add_with_match(dev, &powervr_component_ops,
+					       match);
+
+	return ret;
+}
+
+static int powervr_remove(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+
+	component_master_del(dev, &powervr_component_ops);
+	pm_runtime_put_sync(dev);
+	pm_runtime_disable(dev);
+
+	return 0;
+}
+
+static void powervr_shutdown(struct platform_device *pdev)
+{
+	PVRSRVDriverShutdown(pdev);
+}
+
+static const struct of_device_id powervr_of_match[] = {
+	{ .compatible = "imagination,powervr", },
 	{},
 };
 
-MODULE_DEVICE_TABLE(of, mt_powervr_of_match);
+MODULE_DEVICE_TABLE(of, powervr_of_match);
 
 static struct platform_driver powervr_driver = {
 	.driver = {
 		.name	= DRVNAME,
-		.of_match_table = of_match_ptr(mt_powervr_of_match),
+		.of_match_table = of_match_ptr(powervr_of_match),
 		.pm	= &powervr_dev_pm_ops,
 	},
-	.probe		= PVRSRVDriverProbe,
-	.remove		= PVRSRVDriverRemove,
-	.shutdown	= PVRSRVDriverShutdown,
+	.probe		= powervr_probe,
+	.remove		= powervr_remove,
+	.shutdown	= powervr_shutdown,
 };
-
-static IMG_BOOL bCalledSysInit = IMG_FALSE;
-
-/*!
-******************************************************************************
-
- @Function		PVRSRVSystemInit
-
- @Description
-
- Wrapper for PVRSRVInit.
-
- @input pDevice - the device for which a probe is requested
-
- @Return 0 for success or <0 for an error.
-
-*****************************************************************************/
-int PVRSRVSystemInit(struct drm_device *pDrmDevice)
-{
-	struct platform_device *pDevice = pDrmDevice->platformdev;
-
-	PVR_TRACE(("PVRSRVSystemInit (pDevice=%p)", pDevice));
-
-	/* PVRSRVInit is only designed to be called once */
-	if (bCalledSysInit == IMG_FALSE) {
-		gpsPVRLDMDev = pDevice;
-		bCalledSysInit = IMG_TRUE;
-
-		if (PVRSRVInit(pDevice) != PVRSRV_OK)
-			return -ENODEV;
-	}
-
-	return 0;
-}
-
-/*!
-******************************************************************************
-
- @Function		PVRSRVSystemDeInit
-
- @Description
-
- Wrapper for PVRSRVDeInit.
-
- @input pDevice - the device for which a probe is requested
- @Return nothing.
-
-*****************************************************************************/
-void PVRSRVSystemDeInit(struct platform_device *pDevice)
-{
-	PVR_TRACE(("PVRSRVSystemDeInit"));
-	PVRSRVDeInit(pDevice);
-}
-
-/*!
-******************************************************************************
-
- @Function		PVRSRVDriverProbe
-
- @Description
-
- See whether a given device is really one we can drive.
-
- @input pDevice - the device for which a probe is requested
-
- @Return 0 for success or <0 for an error.
-
-*****************************************************************************/
-static int PVRSRVDriverProbe(struct platform_device *pDevice)
-{
-	int result = 0;
-
-	PVR_TRACE(("PVRSRVDriverProbe (pDevice=%p)", pDevice));
-
-	if (OSStringCompare(pDevice->name, DEVNAME) != 0) {
-		result = MTKMFGBaseInit(&pDevice->dev);
-		if (result != 0)
-			return result;
-	}
-
-	result = drm_platform_init(&sPVRDRMDriver, pDevice);
-
-	if (result == 0)
-		PVRSRVDeviceInit();
-
-	return result;
-}
-
-
-/*!
-******************************************************************************
-
- @Function		PVRSRVDriverRemove
-
- @Description
-
- This call is the opposite of the probe call; it is called when the device is
- being removed from the driver's control.
-
- @input pDevice - the device for which driver detachment is happening
-
- @Return 0, or no return value at all, depending on the device type.
-
-*****************************************************************************/
-static int PVRSRVDriverRemove(struct platform_device *pDevice)
-{
-	PVR_TRACE(("PVRSRVDriverRemove (pDevice=%p)", pDevice));
-
-	PVRSRVDeviceDeinit();
-	MTKMFGBaseDeInit(&pDevice->dev);
-	drm_put_dev(platform_get_drvdata(pDevice));
-
-	return 0;
-}
 
 /*!
 ******************************************************************************
@@ -234,19 +276,18 @@ static int PVRSRVDriverRemove(struct platform_device *pDevice)
  @Return 0 for success or <0 for an error.
 
 *****************************************************************************/
-int PVRSRVOpen(struct drm_device unref__ *dev, struct drm_file *pDRMFile)
+int PVRSRVOpen(struct drm_device *dev, struct drm_file *pDRMFile)
 {
 	int err;
-
 	struct file *pFile = PVR_FILE_FROM_DRM_FILE(pDRMFile);
 
 	if (!try_module_get(THIS_MODULE)) {
-		PVR_DPF((PVR_DBG_ERROR, "Failed to get module"));
+		dev_err(dev->dev, "%s Failed to get module\n", __func__);
 		return -ENOENT;
 	}
 
 	err = PVRSRVCommonOpen(pFile);
-	if (err != 0)
+	if (err)
 		module_put(THIS_MODULE);
 
 	return err;

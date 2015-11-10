@@ -108,13 +108,6 @@
 };
 
 &gpu {
-	mfgsys-power-supply = <&mt6397_vgpu_reg>;
-	operating-points = <
-		253500 1000000
-		299000 1000000
-		396500 1000000
-		455000 1000000
-	>;
 	status = "okay";
 };
 
@@ -192,6 +185,17 @@
 		vcc-supply = <&mt6397_vgp6_reg>;
 		wakeup-source;
 	};
+};
+
+&mfgsys {
+	mfgsys-power-supply = <&mt6397_vgpu_reg>;
+	operating-points = <
+		253500 1000000
+		299000 1000000
+		396500 1000000
+		455000 1000000
+	>;
+	status = "okay";
 };
 
 &mmc0 {

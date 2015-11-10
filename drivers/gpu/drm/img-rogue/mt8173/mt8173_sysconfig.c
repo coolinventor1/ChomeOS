@@ -48,6 +48,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
+#include <drm/drmP.h>
 
 #include "physheap.h"
 #include "pvrsrv_device.h"
@@ -213,8 +214,9 @@ static void SetVoltage(IMG_UINT32 volt)
 	mtk_mfg_volt_set(mfg, volt);
 }
 
-static int SetupDVFSInfo(struct device *dev, PVRSRV_DVFS *hDVFS)
+static int SetupDVFSInfo(struct mtk_mfg *mfg, PVRSRV_DVFS *hDVFS)
 {
+	struct device *dev = mfg->dev;
 	IMG_OPP *opp_table;
 	IMG_DVFS_DEVICE_CFG *img_dvfs_cfg;
 	int i;
@@ -271,15 +273,10 @@ static int SetupDVFSInfo(struct device *dev, PVRSRV_DVFS *hDVFS)
 
 PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
 {
-	struct platform_device *pDevice = hDevice;
-	struct device *dev = &pDevice->dev;
-	struct mtk_mfg *mfg = dev->platform_data;
+	struct platform_device *pdev = hDevice;
+	struct powervr *powervr = platform_get_drvdata(pdev);
+	struct mtk_mfg *mfg = powervr->mfg;
 	int ret;
-
-	if (!pDevice) {
-		PVR_DPF((PVR_DBG_ERROR, "pDevice = NULL!"));
-		return PVRSRV_ERROR_INIT_FAILURE;
-	}
 
 	/* Setup information about physical memory heap(s) we have */
 	gsPhysHeapFuncs.pfnCpuPAddrToDevPAddr = UMAPhysHeapCpuPAddrToDevPAddr;
@@ -314,14 +311,14 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	gsDevice.eDeviceType = PVRSRV_DEVICE_TYPE_RGX;
 	gsDevice.pszName = "RGX";
 
-	gsDevice.ui32IRQ = mfg->rgx_irq;
+	gsDevice.ui32IRQ = powervr->irq;
 	gsDevice.bIRQIsShared = IMG_FALSE;
 	gsDevice.eIRQActiveLevel = PVRSRV_DEVICE_IRQ_ACTIVE_LOW;
 
-	gsDevice.sRegsCpuPBase.uiAddr = mfg->rgx_start;
-	gsDevice.ui32RegsSize = mfg->rgx_size;
+	gsDevice.sRegsCpuPBase.uiAddr = powervr->start;
+	gsDevice.ui32RegsSize = powervr->size;
 
-	ret = SetupDVFSInfo(dev, &gsDevice.sDVFS);
+	ret = SetupDVFSInfo(mfg, &gsDevice.sDVFS);
 	if (ret)
 		return PVRSRV_ERROR_INIT_FAILURE;
 

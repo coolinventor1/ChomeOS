@@ -13,7 +13,9 @@
 */
 
 #include <linux/clk.h>
+#include <linux/component.h>
 #include <linux/io.h>
+#include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
@@ -186,122 +188,134 @@ int mtk_mfg_volt_set(struct mtk_mfg *mfg, int volt)
 	return 0;
 }
 
-static int mtk_mfg_bind_device_resource(struct mtk_mfg *mfg)
+static int mtk_mfg_bind(struct device *dev, struct device *master,
+			void *data)
 {
-	struct device *dev = mfg->dev;
-	struct platform_device *pdev = to_platform_device(dev);
-	int i, err;
-	struct resource *res;
+	struct mtk_mfg *mfg = dev_get_drvdata(dev);
+	int ret;
 
-	mfg->top_clk = devm_kcalloc(dev, MAX_TOP_MFG_CLK,
-				    sizeof(*mfg->top_clk), GFP_KERNEL);
-	if (!mfg->top_clk)
-		return -ENOMEM;
 
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	if (!res)
-		return -ENODEV;
-	mfg->rgx_start = res->start;
-	mfg->rgx_size = resource_size(res);
-
-	mfg->rgx_irq = platform_get_irq_byname(pdev, "RGX");
-	if (mfg->rgx_irq < 0)
-		return mfg->rgx_irq;
-
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
-	mfg->reg_base = devm_ioremap_resource(dev, res);
-	if (IS_ERR(mfg->reg_base))
-		return PTR_ERR(mfg->reg_base);
-
-	mfg->mmpll = devm_clk_get(dev, "mmpll_clk");
-	if (IS_ERR(mfg->mmpll)) {
-		dev_err(dev, "devm_clk_get mmpll_clk failed !!!\n");
-		return PTR_ERR(mfg->mmpll);
+	ret = of_init_opp_table(dev);
+	if (ret) {
+		dev_err(dev, "%s:%d => %d\n", __func__, __LINE__, ret);
+		return ret;
 	}
 
-	for (i = 0; i < MAX_TOP_MFG_CLK; i++) {
-		mfg->top_clk[i] = devm_clk_get(dev, top_mfg_clk_name[i]);
-		if (IS_ERR(mfg->top_clk[i])) {
-			dev_err(dev, "devm_clk_get %s failed !!!\n",
-				top_mfg_clk_name[i]);
-			return PTR_ERR(mfg->top_clk[i]);
-		}
+	ret = mtk_mfg_prepare_clock(mfg);
+	if (ret) {
+		dev_err(dev, "%s:%d => %d\n", __func__, __LINE__, ret);
+		goto err_free_opp_table;
 	}
 
-	mfg->vgpu = devm_regulator_get(dev, "mfgsys-power");
-	if (IS_ERR(mfg->vgpu))
-		return PTR_ERR(mfg->vgpu);
+	mtk_mfg_enable(mfg);
 
-	err = regulator_enable(mfg->vgpu);
-	if (err != 0) {
-		dev_err(dev, "failed to enable regulator vgpu\n");
-		return err;
-	}
-
-	err = of_init_opp_table(dev);
-	if (err) {
-		dev_err(dev, "failed to init opp table, %d\n", err);
-		goto err_regulator_disable;
+	ret = regulator_enable(mfg->vgpu);
+	if (ret) {
+		dev_err(dev, "%s:%d => %d\n", __func__, __LINE__, ret);
+		goto err_unprepare_clk;
 	}
 
 	pm_runtime_enable(dev);
 
 	return 0;
+err_unprepare_clk:
+	mtk_mfg_unprepare_clock(mfg);
+err_free_opp_table:
+	of_free_opp_table(dev);
 
-err_regulator_disable:
-	regulator_disable(mfg->vgpu);
-
-	return err;
+	return ret;
 }
 
-static void mtk_mfg_unbind_device_resource(struct mtk_mfg *mfg)
+static void mtk_mfg_unbind(struct device *dev, struct device *master,
+			   void *data)
 {
-	struct device *dev = mfg->dev;
+	struct mtk_mfg *mfg = dev_get_drvdata(dev);
 
 	pm_runtime_disable(dev);
-	of_free_opp_table(dev);
 	regulator_disable(mfg->vgpu);
+
+	mtk_mfg_disable(mfg);
+
+	mtk_mfg_unprepare_clock(mfg);
+	of_free_opp_table(dev);
 }
 
-int MTKMFGBaseInit(struct device *dev)
-{
-	int err;
-	struct mtk_mfg *mfg;
+static const struct component_ops mtk_mfg_component_ops = {
+	.bind = mtk_mfg_bind,
+	.unbind = mtk_mfg_unbind,
+};
 
-	mtk_mfg_debug("MTKMFGBaseInit Begin\n");
+int mtk_mfg_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct mtk_mfg *mfg;
+	struct resource *res;
+	int i, err;
 
 	mfg = devm_kzalloc(dev, sizeof(*mfg), GFP_KERNEL);
 	if (!mfg)
 		return -ENOMEM;
 	mfg->dev = dev;
 
-	err = mtk_mfg_bind_device_resource(mfg);
-	if (err != 0)
-		return err;
+	mfg->top_clk = devm_kcalloc(dev, MAX_TOP_MFG_CLK, sizeof(struct clk *),
+				    GFP_KERNEL);
+	if (!mfg->top_clk)
+		return -ENOMEM;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	mfg->reg_base = devm_ioremap_resource(dev, res);
+	if (IS_ERR(mfg->reg_base))
+		return PTR_ERR(mfg->reg_base);
+
+	mfg->mmpll = devm_clk_get(dev, "mmpll_clk");
+	if (IS_ERR(mfg->mmpll))
+		return PTR_ERR(mfg->mmpll);
+
+	for (i = 0; i < MAX_TOP_MFG_CLK; i++) {
+		mfg->top_clk[i] = devm_clk_get(dev, top_mfg_clk_name[i]);
+		if (IS_ERR(mfg->top_clk[i]))
+			return PTR_ERR(mfg->top_clk[i]);
+	}
+
+	mfg->vgpu = devm_regulator_get(dev, "mfgsys-power");
+	if (IS_ERR(mfg->vgpu)) {
+		dev_info(dev, "%s devm_regulator_get: %ld\n", __func__,
+			 PTR_ERR(mfg->vgpu));
+		return PTR_ERR(mfg->vgpu);
+	}
 
 	mutex_init(&mfg->set_power_state);
 
-	err = mtk_mfg_prepare_clock(mfg);
+	platform_set_drvdata(pdev, mfg);
+
+	err = component_add(dev, &mtk_mfg_component_ops);
 	if (err)
-		goto err_unbind_resource;
-
-	/* attach mfg to pdev->dev.platform_data */
-	dev->platform_data = mfg;
-
-	mtk_mfg_debug("MTKMFGBaseInit End\n");
-
-	return 0;
-err_unbind_resource:
-	mtk_mfg_unbind_device_resource(mfg);
+		dev_err(dev, "Failed to add component: %d\n", err);
 
 	return err;
 }
 
-void MTKMFGBaseDeInit(struct device *dev)
+static int mtk_mfg_remove(struct platform_device *pdev)
 {
-	struct mtk_mfg *mfg = dev_get_platdata(dev);
+	component_del(&pdev->dev, &mtk_mfg_component_ops);
 
-	mtk_mfg_unprepare_clock(mfg);
-
-	mtk_mfg_unbind_device_resource(mfg);
+	return 0;
 }
+
+static const struct of_device_id mtk_mfg_dt_match[] = {
+	{ .compatible = "mediatek,mt8173-mfgsys", },
+	{},
+};
+MODULE_DEVICE_TABLE(of, mtk_mfg_dt_match);
+
+struct platform_driver mtk_mfg_driver = {
+	.probe          = mtk_mfg_probe,
+	.remove         = mtk_mfg_remove,
+	.driver         = {
+		.name   = "mediatek-mfg",
+		.owner  = THIS_MODULE,
+		.of_match_table = mtk_mfg_dt_match,
+	},
+};
+
+module_platform_driver(mtk_mfg_driver);

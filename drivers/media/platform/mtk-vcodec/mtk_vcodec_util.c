@@ -19,8 +19,8 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vpu_core.h"
 
-bool mtk_vcodec_dbg = false;
-int mtk_v4l2_dbg_level = 0;
+bool mtk_vcodec_dbg = true;
+int mtk_v4l2_dbg_level = 5;
 
 module_param(mtk_v4l2_dbg_level, int, S_IRUGO | S_IWUSR);
 module_param(mtk_vcodec_dbg, bool, S_IRUGO | S_IWUSR);

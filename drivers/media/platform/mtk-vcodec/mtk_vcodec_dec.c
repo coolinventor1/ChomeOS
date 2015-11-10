@@ -544,13 +544,22 @@ int m2mctx_vdec_queue_init(void *priv, struct vb2_queue *src_vq,
 	return ret;
 }
 
+#include <linux/delay.h>
+
 void mtk_vcodec_vdec_release(struct mtk_vcodec_ctx *ctx)
 {
-	mtk_v4l2_debug(2, "[%d]", ctx->idx);
+	mtk_v4l2_debug(2, "[%d] %lx", ctx->idx, ctx->h_dec);
+	msleep(100);
 	if (ctx->h_dec) {
+		mtk_v4l2_debug(2, "if_deinit");
+		msleep(100);
 		vdec_if_deinit(ctx->h_dec);
+		mtk_v4l2_debug(2, "if_release");
+		msleep(100);
 		vdec_if_release(ctx->h_dec);
 	}
+	mtk_v4l2_debug(2, "[done!]");
+	msleep(100);
 }
 
 void mtk_vcodec_dec_set_default_params(struct mtk_vcodec_ctx *ctx)

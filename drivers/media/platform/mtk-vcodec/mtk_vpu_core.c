@@ -11,6 +11,7 @@
 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 * GNU General Public License for more details.
 */
+
 #include <linux/clk.h>
 #include <linux/firmware.h>
 #include <linux/interrupt.h>
@@ -189,21 +190,42 @@ struct mtk_vpu_dev {
 	u32 in_use;
 };
 
+#include <linux/delay.h>
+
 static inline void vpu_cfg_writel(struct mtk_vpu_dev *vpu_dev, u32 val,
 				  u32 offset)
 {
+	mtk_v4l2_debug(5, "writel %x %d %d", val, offset, vpu_dev->in_use);
+	if (vpu_dev->in_use <= 0) {
+		/* Doing something bad... */
+		mtk_v4l2_debug(5, "writel BAD");
+		udelay(10000);
+	}
 	writel(val, vpu_dev->vpureg.cfg + offset);
+	mtk_v4l2_debug(5, "writel ok");
 }
 
 static inline u32 vpu_cfg_readl(struct mtk_vpu_dev *vpu_dev, u32 offset)
 {
-	return readl(vpu_dev->vpureg.cfg + offset);
+	u32 ret;
+	mtk_v4l2_debug(5, "readl %d %d", offset, vpu_dev->in_use);
+	if (vpu_dev->in_use <= 0) {
+		/* Doing something bad... */
+		mtk_v4l2_debug(5, "readl BAD");
+		udelay(10000);
+	}
+	ret = readl(vpu_dev->vpureg.cfg + offset);
+	mtk_v4l2_debug(5, "readl ok");
+	return ret;
 }
 
 static int vpu_disable_wdt(struct platform_device *pdev)
 {
 	int ret;
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
+
+	//mtk_v4l2_debug(1, "disabling wdt");
+	//msleep(100);
 
 	ret = clk_prepare_enable(vpu_dev->clk);
 	if (ret) {
@@ -215,6 +237,9 @@ static int vpu_disable_wdt(struct platform_device *pdev)
 		       vpu_cfg_readl(vpu_dev, VPU_WDT_REG) & ~(1L<<31),
 		       VPU_WDT_REG);
 	clk_disable_unprepare(vpu_dev->clk);
+
+	//mtk_v4l2_debug(1, "disabling wdt went ok");
+	//msleep(100);
 
 	return ret;
 }
@@ -240,9 +265,15 @@ void vpu_disable_clock(struct platform_device *pdev)
 {
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
 
+	// Adding this debug message makes the problem disappear
+	//mtk_v4l2_debug(1, "Clock disabling in_use=%d!", vpu_dev->in_use);
+	//msleep(100);
+
 	vpu_disable_wdt(pdev);
 	vpu_dev->in_use--;
 	clk_disable_unprepare(vpu_dev->clk);
+	mtk_v4l2_debug(1, "Clock disabled in_use=%d!", vpu_dev->in_use);
+	//msleep(100);
 }
 
 int vpu_enable_clock(struct platform_device *pdev)
@@ -251,6 +282,8 @@ int vpu_enable_clock(struct platform_device *pdev)
 
 	vpu_enable_wdt(pdev);
 	vpu_dev->in_use++;
+	mtk_v4l2_debug(1, "Clock enabling in_use=%d!\n", vpu_dev->in_use);
+	//msleep(100);
 	return clk_prepare_enable(vpu_dev->clk);
 }
 
@@ -401,6 +434,8 @@ struct platform_device *vpu_get_plat_device(struct platform_device *pdev)
 	return vpu_pdev;
 }
 
+#include <linux/delay.h>
+
 /* load vpu program/data memory */
 static void load_requested_vpu(struct mtk_vpu_dev *vpu_dev,
 			       size_t fw_size,
@@ -423,6 +458,7 @@ static void load_requested_vpu(struct mtk_vpu_dev *vpu_dev,
 		fw_size = target_size;
 	}
 	dest = fw_type ? VPU_DTCM(vpu_dev) : VPU_PTCM(vpu_dev);
+	mtk_v4l2_debug(1, "copy dest %p src %p size %ld\n", dest, fw_data, fw_size);
 	memcpy(dest, fw_data, fw_size);
 	/* download to extended memory if need */
 	if (extra_fw_size > 0) {
@@ -431,8 +467,13 @@ static void load_requested_vpu(struct mtk_vpu_dev *vpu_dev,
 
 		mtk_v4l2_debug(1, "download extended memory type %x\n",
 			       fw_type);
+		mtk_v4l2_debug(1, "copy dest %p src %p size %ld\n",
+			dest, fw_data+target_size, extra_fw_size);
+		msleep(100);
 		memcpy(dest, fw_data + target_size, extra_fw_size);
 	}
+	mtk_v4l2_debug(1, "copy done\n");
+	msleep(100);
 }
 
 int vpu_load_firmware(struct platform_device *pdev)
@@ -674,15 +715,47 @@ static int vpu_ipi_init(struct mtk_vpu_dev *vpu_dev)
 	return 0;
 }
 
+#include <linux/delay.h>
+static int irqcount;
+
 static irqreturn_t vpu_irq_handler(int irq, void *priv)
 {
 	struct mtk_vpu_dev *vpu_dev = priv;
-	uint32_t vpu_to_host = vpu_cfg_readl(vpu_dev, VPU_TO_HOST);
+	uint32_t vpu_to_host;
+	int i;
+	irqcount++;
+	mtk_v4l2_debug(1, "IRQ %d starting (in_use=%d), pausing for 5 seconds to force it to hang...", irqcount, vpu_dev->in_use);
+	for (i = 0; i < 500; i++) {
+		udelay(10000);
+	}
+
+	mtk_v4l2_debug(1, "IRQ %d reading (in_use=%d)!", irqcount, vpu_dev->in_use);
+
+/*	if (WARN_ON(vpu_dev->in_use <= 0)) {
+		return IRQ_HANDLED;
+		}*/
+
+	vpu_to_host = vpu_cfg_readl(vpu_dev, VPU_TO_HOST);
+
+	for (i = 0; i < 1; i++) {
+		mtk_v4l2_debug(1, "IRQ %d read ok!", irqcount);
+		udelay(10000);
+	}
 
 	if (vpu_to_host & VPU_IPC_INT)
 		vpu_ipi_handler(vpu_dev);
 
+	for (i = 0; i < 1; i++) {
+		mtk_v4l2_debug(1, "IRQ %d handler ok!", irqcount);
+		udelay(10000);
+	}
+
 	vpu_cfg_writel(vpu_dev, 0x0, VPU_TO_HOST);
+
+	for (i = 0; i < 1; i++) {
+		mtk_v4l2_debug(1, "IRQ %d ok!", irqcount);
+		udelay(10000);
+	}
 
 	return IRQ_HANDLED;
 }
@@ -829,6 +902,9 @@ static int mtk_vpu_suspend(struct device *dev)
 	struct platform_device *pdev = to_platform_device(dev);
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
 
+	mtk_v4l2_debug(1, "vpu suspend %d\n", vpu_dev->in_use);
+	msleep(100);
+
 	if (vpu_dev->in_use == 0)
 		return 0;
 
@@ -841,6 +917,9 @@ static int mtk_vpu_resume(struct device *dev)
 {
 	struct platform_device *pdev = to_platform_device(dev);
 	struct mtk_vpu_dev *vpu_dev = platform_get_drvdata(pdev);
+
+	mtk_v4l2_debug(1, "vpu resume %d\n", vpu_dev->in_use);
+	msleep(100);
 
 	if (vpu_dev->in_use == 0)
 		return 0;

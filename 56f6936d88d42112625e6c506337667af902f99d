@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6da7ea7_f26bde87",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:20:16Z",
+      "side": 0,
+      "message": "We might still drop log data if, for example, whatever is catting the logs has just finished and then the user turns on accelinfo. 30 seconds of accelinfo is likely to fill up the 16K buffer...",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 43
+      },
+      "revId": "56f6936d88d42112625e6c506337667af902f99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

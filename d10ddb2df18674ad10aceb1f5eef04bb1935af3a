@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6a6b626_d4c4d264",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:20:16Z",
+      "side": 1,
+      "message": "Instead of stopping on an empty log, maybe we can stop once the log buffer is not full? Then we would be able to avoid the problem where the snapshot/read HC commands are always present and forcing us to keep reading.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 38
+      },
+      "revId": "d10ddb2df18674ad10aceb1f5eef04bb1935af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7689e6a7_42d4b43a",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:20:16Z",
+      "side": 1,
+      "message": "We should probably not magic-number this?",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 13
+      },
+      "revId": "d10ddb2df18674ad10aceb1f5eef04bb1935af3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

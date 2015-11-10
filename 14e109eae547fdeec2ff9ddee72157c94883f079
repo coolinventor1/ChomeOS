@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d1fa8e_eefe5bd2",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:36:37Z",
+      "side": 1,
+      "message": "I still think it\u0027s possible that we\u0027ve dropped logs, but if we\u0027re not testing for it anymore, this isn\u0027t necessary.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "14e109eae547fdeec2ff9ddee72157c94883f079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d1fa8e_4e4207ed",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:36:37Z",
+      "side": 1,
+      "message": "This should probably not be called empty_log anymore, since this is testing whether the log filled up the temp buffer.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 11
+      },
+      "revId": "14e109eae547fdeec2ff9ddee72157c94883f079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16ac2a06_9545264b",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:36:37Z",
+      "side": 1,
+      "message": "If this is trying to prevent the HC entries from forcing us to read always, we should definitely write this in as a comment or something, or else this just looks like a confusing hack.",
+      "range": {
+        "startLine": 128,
+        "startChar": 34,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "14e109eae547fdeec2ff9ddee72157c94883f079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d4867d_9b3f1b08",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-11-10T18:36:37Z",
+      "side": 1,
+      "message": "please add a comment for this",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "14e109eae547fdeec2ff9ddee72157c94883f079",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

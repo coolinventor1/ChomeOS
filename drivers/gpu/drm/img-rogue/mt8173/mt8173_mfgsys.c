@@ -11,17 +11,22 @@
 * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 * GNU General Public License for more details.
 */
-#include <linux/delay.h>
-#include <linux/mutex.h>
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/io.h>
-#include <linux/platform_device.h>
+#include <linux/mfd/syscon.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/of_irq.h>
 #include <linux/of_address.h>
-#include <linux/regulator/consumer.h>
-#include <linux/version.h>
+#include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/regmap.h>
+#include <linux/regulator/consumer.h>
+#include <linux/soc/mediatek/infracfg.h>
+#include <linux/version.h>
+
+#include <dt-bindings/power/mt8173-power.h>
 
 #include "mt8173_mfgsys.h"
 #include "mt8173_mfgdvfs.h"
@@ -58,6 +63,47 @@ static struct platform_device *sPVRLDMDev;
 #define REG_MFG_CG_STA 0x00
 #define REG_MFG_CG_SET 0x04
 #define REG_MFG_CG_CLR 0x08
+
+#define SPM_MFG_2D_PWR_CON    0x02c0
+#define SPM_MFG_ASYNC_PWR_CON 0x02c4
+
+#define PWR_RST_B_BIT			BIT(0)
+
+#define MFG_BUS_PORT_MASK (MT8173_TOP_AXI_PROT_EN_MFG_S | \
+			   MT8173_TOP_AXI_PROT_EN_MFG_M0 | \
+			   MT8173_TOP_AXI_PROT_EN_MFG_M1 | \
+			   MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT)
+
+static void mtk_mfg_power_reset(struct mtk_mfg_base *mfg_base)
+{
+	int ret;
+
+	ret = mtk_infracfg_set_bus_protection(mfg_base->infracfg,
+					      MFG_BUS_PORT_MASK);
+	if (ret) {
+		dev_err(&mfg_base->pdev->dev,
+			"Failed to set mfg bus protection\n");
+		return;
+	}
+
+	/* toggle mfg_2d/mfg_async reset bit (0->1) */
+	regmap_update_bits(mfg_base->scpsys, SPM_MFG_2D_PWR_CON,
+			   PWR_RST_B_BIT, 0);
+	regmap_update_bits(mfg_base->scpsys, SPM_MFG_ASYNC_PWR_CON,
+			   PWR_RST_B_BIT, 0);
+
+	regmap_update_bits(mfg_base->scpsys, SPM_MFG_ASYNC_PWR_CON,
+			   PWR_RST_B_BIT, PWR_RST_B_BIT);
+	regmap_update_bits(mfg_base->scpsys, SPM_MFG_2D_PWR_CON,
+			   PWR_RST_B_BIT, PWR_RST_B_BIT);
+
+	ret = mtk_infracfg_clear_bus_protection(mfg_base->infracfg,
+						MFG_BUS_PORT_MASK);
+	if (ret) {
+		dev_err(&mfg_base->pdev->dev,
+			"Failed to clear mfg bus protection\n");
+	}
+}
 
 static void mtk_mfg_set_clock_gating(void __iomem *reg)
 {
@@ -119,6 +165,8 @@ static int mtk_mfg_disable_clock(struct mtk_mfg_base *mfg_base)
 	mtk_mfg_set_clock_gating(mfg_base->reg_base);
 	for (i = MAX_TOP_MFG_CLK - 1; i >= 0; i--)
 		clk_disable(mfg_base->top_clk[i]);
+
+	mtk_mfg_power_reset(mfg_base);
 	pm_runtime_put_sync(&mfg_base->pdev->dev);
 
 	return PVRSRV_OK;
@@ -233,6 +281,24 @@ int mtk_mfg_bind_device_resource(struct platform_device *pdev,
 				top_mfg_clk_name[i]);
 			goto err_iounmap_reg_base;
 		}
+	}
+
+	mfg_base->infracfg = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
+							     "infracfg");
+	if (IS_ERR(mfg_base->infracfg)) {
+		err = PTR_ERR(mfg_base->infracfg);
+		dev_err(&pdev->dev, "Cannot find infracfg controller: %ld\n",
+			PTR_ERR(mfg_base->infracfg));
+		goto err_iounmap_reg_base;
+	}
+
+	mfg_base->scpsys = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,
+							   "scpsys");
+	if (IS_ERR(mfg_base->scpsys)) {
+		err = PTR_ERR(mfg_base->scpsys);
+		dev_err(&pdev->dev, "Cannot find scpsys controller: %ld\n",
+			PTR_ERR(mfg_base->scpsys));
+		goto err_iounmap_reg_base;
 	}
 
 #ifndef MTK_MFG_DVFS

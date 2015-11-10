@@ -60,6 +60,8 @@ struct mtk_mfg_base {
 
 	struct clk **top_clk;
 	void __iomem *reg_base;
+	struct regmap *infracfg;
+	struct regmap *scpsys;
 
 	/* mutex protect for set power state */
 	struct mutex set_power_state;

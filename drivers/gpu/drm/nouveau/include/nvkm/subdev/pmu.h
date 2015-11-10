@@ -3,6 +3,30 @@
 #include <core/subdev.h>
 #include <subdev/mmu.h>
 
+/*
+ * Copied from nvgpu driver and should be compatible with NVIDIA proprietary
+ * drivers for dGPU.
+ */
+enum {
+	PMU_MUTEX_ID_RSVD1 = 0	,
+	PMU_MUTEX_ID_GPUSER	,
+	PMU_MUTEX_ID_QUEUE_BIOS	,
+	PMU_MUTEX_ID_QUEUE_SMI	,
+	PMU_MUTEX_ID_GPMUTEX	,
+	PMU_MUTEX_ID_I2C	,
+	PMU_MUTEX_ID_RMLOCK	,
+	PMU_MUTEX_ID_MSGBOX	,
+	PMU_MUTEX_ID_FIFO	,
+	PMU_MUTEX_ID_PG		,
+	PMU_MUTEX_ID_GR		,
+	PMU_MUTEX_ID_CLK	,
+	PMU_MUTEX_ID_RSVD6	,
+	PMU_MUTEX_ID_RSVD7	,
+	PMU_MUTEX_ID_RSVD8	,
+	PMU_MUTEX_ID_RSVD9	,
+	PMU_MUTEX_ID_INVALID
+};
+
 struct pmu_buf_desc {
 	struct nvkm_gpuobj *obj;
 	struct nvkm_vma vma;
@@ -51,6 +75,8 @@ struct nvkm_pmu {
 	int (*boot_fecs)(struct nvkm_pmu *);
 	int (*message)(struct nvkm_pmu *, u32[2], u32, u32, u32, u32);
 	void (*pgob)(struct nvkm_pmu *, bool);
+	int (*acquire_mutex_id)(struct nvkm_pmu *, u32, u32 *);
+	int (*release_mutex_id)(struct nvkm_pmu *, u32, u32 *);
 };
 
 static inline struct nvkm_pmu *

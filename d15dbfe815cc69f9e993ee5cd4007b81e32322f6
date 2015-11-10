@@ -654,6 +654,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_7f72cfca",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T10:57:07Z",
+      "side": 1,
+      "message": "No strong opinions.\n\nI do think the reg names could all be name-scoped (SLIMPORT_*) and typed (_MASK / _SHIFT).\n\nSome folks are very religious about removing unused defines (eg. even for unsused register addresses).  However, I prefer having the full set of registers and bitfields defined even if they are not all used, otherwise one would need a datasheet to know what was possible - which is often hard to come by.",
+      "parentUuid": "d6e0d23e_a2a91e54",
+      "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "362cce2d_95e084bd",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
         "patchSetId": 6

@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe8fb67_823ada16",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "Can we just get rid of these macros and put the strings directly where needed?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_fcc02900",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "hmm. does this really do anything?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f61b1659_e3705277",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "Most drivers put this stuff at the bottom, just above module init/exit handers.  Then we won\u0027t need the probe/remove forward declarations.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_5d3f1b08",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "Actually, just get rid of all of these \"PVR_TRACE\", and replace them with proper \"dev_dbg(pDrmDevice-\u003edev)\", or DRM_DEBUG_DRIVER() calls.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_1e498db2",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "And probably don\u0027t print the pointer.",
+      "range": {
+        "startLine": 118,
+        "startChar": 25,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_7f652fc6",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "We should really fix this.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_1cccf539",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "This should not be necessary.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 52
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_8023f6ea",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "this function is actually deprecated according to its comment.",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f61b1659_c36b5688",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "why this?",
+      "range": {
+        "startLine": 234,
+        "startChar": 6,
+        "endLine": 234,
+        "endChar": 20
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_618d9618",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-10T18:15:47Z",
+      "side": 1,
+      "message": "Are we really sure we want to do anything here?\n\nI would think everything should really be handled at device probe time.  What really needs to be done here during driver init?",
+      "range": {
+        "startLine": 301,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 25
+      },
+      "revId": "bb23c92e56ef435ff7969130ccdf5b7fbe6c6eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "fb005ff1_7bc77f6c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T09:17:56Z",
+      "side": 1,
+      "message": "Since this is called from vpu_disable_clock only, you can be sure that the clock is enabled at this point.",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_00db6645",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T09:17:56Z",
+      "side": 1,
+      "message": "This one is probably needed, but you might consider reordering vpu_enable_clock to enable wdt after clk_prepare_enable in that function, if that\u0027s ok.",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f61b1659_63f2a293",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T09:17:56Z",
+      "side": 1,
+      "message": "Is it ok to disable wdt if in_use \u003e 1? Don\u0027t you want to keep it on?",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f61b1659_83fdde62",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T09:17:56Z",
+      "side": 1,
+      "message": "Is it ok to read this register if the clock is not enabled? (there is no guarantee that it is...)",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

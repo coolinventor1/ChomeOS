@@ -619,6 +619,24 @@
     },
     {
       "key": {
+        "uuid": "d6e0d23e_a2a91e54",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T01:16:19Z",
+      "side": 1,
+      "message": "About the unused symbols, well... Both approaches have advantages. But I guess that given the size of this driver anything that reduces the number of lines is welcome ,-)\n\nOn the other hand, there are a number of magic values in the code that may need to be defined here...\n\nAnd yes, fixing the register names would be great. _REG, _MASK, _SHIFT, all sound good to me.",
+      "parentUuid": "16e42a25_6f6ced4e",
+      "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "362cce2d_95e084bd",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
         "patchSetId": 6
@@ -683,6 +701,24 @@
       "side": 1,
       "message": "What do you mean exactly, in this case would you define\nHDMI_RX_INT_MASK1_REG 0x41\nand then\nHDMI_RX_INT_MASK1_REG + 1 is MASK2_REG\n...\n\nor\nHDMI_RX_INT_MASK_BASE 0x41\n\nand then\n\nHDMI_RX_INT_MASK_BASE + 1 is MASK2_REG",
       "parentUuid": "1680aa4d_acfc4362",
+      "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565f82cb_e6025e21",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-10T01:16:19Z",
+      "side": 1,
+      "message": "I\u0027d say _BASE (and then the BASE might be better off being 0x40, so BASE+1 is MASK1). Depending on how the code works.",
+      "parentUuid": "96173ad8_d83ceda6",
       "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

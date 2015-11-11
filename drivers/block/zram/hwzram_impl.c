@@ -5,7 +5,7 @@
  * Sonny Rao <sonnyrao@chromium.org>
  *
  */
-
+#define CONFIG_HWZRAM_DEBUG
 #ifdef CONFIG_HWZRAM_DEBUG
 #define DEBUG
 #endif
@@ -446,12 +446,89 @@ static void hwzram_impl_timer_fn(unsigned long data)
 	spin_unlock_irqrestore(&hwz->fifo_lock, flags);
 }
 
-static irqreturn_t hwzram_impl_irq(int irq, void *data)
+static irqreturn_t hwzram_impl_shared_irq(int irq, void *data)
 {
 	pr_devel("%s irq %d\n", __func__, irq);
 	hwzram_impl_timer_fn((unsigned long)data);
 	return IRQ_HANDLED;
 }
+
+static irqreturn_t hwzram_impl_error_irq(int irq, void *data)
+{
+	pr_devel("%s irq %d\n", __func__, irq);
+	hwzram_impl_timer_fn((unsigned long)data);
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t hwzram_impl_compr_irq(int irq, void *data)
+{
+	struct hwzram_impl *hwz = data;
+	u64 compr,error;
+	unsigned long flags;
+
+	compr   = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP);
+
+	pr_devel("%s: (%s) irq %d compr 0x%llx\n",
+		 hwz->name, __func__, irq, (unsigned long long)compr);
+
+	if (compr)
+		hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
+
+	spin_lock_irqsave(&hwz->fifo_lock, flags);
+	error = hwzram_read_register(hwz, ZRAM_ERR_COND);
+	if (error) {
+		pr_err("%s: error condition interrupt non-zero 0x%llx\n",
+		       hwz->name, (u64)error);
+		hwzram_impl_dump_regs(hwz);
+		abort_incomplete_descriptors(hwz);
+		spin_unlock_irqrestore(&hwz->fifo_lock, flags);
+		return IRQ_HANDLED;
+	}
+
+	/* need a loop since we can race with interrupt clearing */
+	do {
+		/* clear interrupt first, then process */
+		hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
+		update_complete_index(hwz);
+	} while ((compr = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP)));
+
+	if ((hwz->need_timer) && (hwz->write_index != hwz->complete_index))
+		hwzram_impl_rearm_timer(hwz);
+
+	spin_unlock_irqrestore(&hwz->fifo_lock, flags);
+
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t hwzram_impl_decompr_irq(int irq, void *data)
+{
+
+	struct hwzram_impl *hwz = data;
+	u64 decompr;
+	int i;
+
+	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP);
+
+	pr_devel("%s: (%s) irq %d decompr status 0x%llx\n", hwz->name, __func__,
+		 irq, (unsigned long long)decompr);
+
+	if (decompr) {
+		for (i = 0; i < 16; i++) {
+			/*
+			 * in the dedicated irq handler we only want to complete
+			 * the command associated with this interrupt
+			 */
+			if (decompr & (1 << i) && hwz->decompr_irqs[i] == irq) {
+				hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP,
+						      1 << i);
+				hwzram_impl_complete_decompression(hwz, i);
+			}
+		}
+	}
+
+	return IRQ_HANDLED;
+}
+
 
 /* wait up to a millisecond for reset */
 #define HWZRAM_RESET_WAIT_TIME 10
@@ -543,12 +620,13 @@ EXPORT_SYMBOL(hwzram_return_impl);
 
 /* initialize hardware zram block */
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
-				     phys_addr_t regs, int irq)
+				     phys_addr_t regs, int *irqs, int irq_count)
 {
 	struct hwzram_impl *hwz;
 	int ret, i;
 	uint64_t hwid, hwfeatures, hwfeatures2;
 	unsigned int desc_size;
+	int expected_irq_count = 1;
 
 	/* verify fifo_size is a power of two and less than 32k */
 	if (!fifo_size ||
@@ -611,8 +689,6 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		goto out_unmap_regs;
 	}
 
-	if (ZRAM_FEATURES2_FIFOS(hwfeatures2) > 1)
-		pr_warn("Multiple fifos found, currently unsupported\n");
 
 	hwz->descriptor_type = ZRAM_FEATURES2_DESC_TYPE(hwfeatures2);
 	hwz->fifo_fixed = ZRAM_FEATURES2_DESC_FIXED(hwfeatures2);
@@ -620,12 +696,23 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	hwz->need_cache_flush = ZRAM_FEATURES2_RD_COHERENT(hwfeatures2);
 	hwz->need_cache_invalidate = ZRAM_FEATURES2_WR_COHERENT(hwfeatures2);
 	hwz->decompr_cmd_count = ZRAM_FEATURES2_DECOMPR_CMDS(hwfeatures2);
+	hwz->compr_fifo_count = ZRAM_FEATURES2_FIFOS(hwfeatures2);
 
-	pr_info("%s: desc_type %u fifo_fixed %u max_bufs %u non-coherent %u "
-		" decompress commmand sets %u\n",
-		hwz->name, hwz->descriptor_type, hwz->fifo_fixed,
-		hwz->max_buffer_count, hwzram_non_coherent(hwz),
-		hwz->decompr_cmd_count);
+	if (hwz->compr_fifo_count > 1) {
+		pr_warn("Multiple fifos found, currently unsupported\n");
+	}
+	/*
+	 * this is how many interrupts we should have, if each resource has a
+	 * dedicated irq, with one for errors
+	 */
+	expected_irq_count += (hwz->compr_fifo_count + hwz->decompr_cmd_count);
+
+	pr_info("%s: desc_type %u fifo_count %u fifo_fixed %u max_bufs %u "
+		"non-coherent %u decompress commmand sets %u irq_count %d\n",
+		hwz->name, hwz->compr_fifo_count, hwz->descriptor_type,
+		hwz->fifo_fixed, hwz->max_buffer_count,
+		hwzram_non_coherent(hwz), hwz->decompr_cmd_count,
+		irq_count);
 
 	if (hwz->descriptor_type)
 		hwz->descriptor_size = sizeof(struct compr_desc_1);
@@ -729,24 +816,99 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		}
 	}
 
-	if (irq) {
-		hwz->irq = irq;
-		ret = devm_request_irq(hwz->dev, irq, hwzram_impl_irq,
-				       0, hwz->name, hwz);
-		if (ret) {
-			pr_err("%s: unable to request irq %u ret %d\n",
-				hwz->name, irq, ret);
-			ret = -EINVAL;
-			goto out_free_mem;
-		}
-	}
-
-	if (!irq || hwzram_force_timer) {
+	/*
+	 * if error_irq is 0 (or polling is forced) then we assume that we have
+	 * no interrupts, so enable polling
+	 */
+	if (!irqs || !irq_count || hwzram_force_timer) {
 		pr_info("%s: no irq defined, falling back to timer\n",
 			hwz->name);
 		hwz->need_timer = true;
 		setup_timer(&hwz->timer, hwzram_impl_timer_fn,
 			    (unsigned long) hwz);
+	} else {
+		irq_handler_t error_irq_handler;
+		irq_handler_t compr_irq_handler;
+		irq_handler_t decompr_irq_handler;
+		int irq_index = 0;
+
+		error_irq_handler = &hwzram_impl_error_irq;
+		compr_irq_handler = &hwzram_impl_compr_irq;
+		decompr_irq_handler = &hwzram_impl_decompr_irq;
+
+		/*
+		 * check to see whether we have enough interrupts such that
+		 * each possible interrupt was provided, and in that case each
+		 * type of interrupt (error, compression, decomprssion) will get
+		 * dedicated handlers, otherwise we will use a combined handler
+		 * for all interrupts.
+		 */
+
+		if (irq_count != expected_irq_count) {
+			pr_info("%s: expected %d interrupts but got %d "
+				"using shared irq handler\n",
+				__func__, expected_irq_count, irq_count);
+
+			ret = devm_request_irq(hwz->dev, irqs[irq_index],
+					       hwzram_impl_shared_irq, 0,
+					       hwz->name, hwz);
+			if (ret) {
+				pr_err("%s: unable to request irq %u ret %d\n",
+				       hwz->name, irqs[irq_index], ret);
+				ret = -EINVAL;
+				goto out_free_mem;
+			}
+			hwz->error_irq = irqs[irq_index];
+			irq_index++;
+		} else { 
+			/* first the error interrupt */
+			ret = devm_request_irq(hwz->dev, irqs[irq_index],
+					       error_irq_handler, 0,
+					       hwz->name, hwz);
+			if (ret) {
+				pr_err("%s: unable to request irq %u ret %d\n",
+				       hwz->name, irqs[irq_index], ret);
+				ret = -EINVAL;
+				goto out_free_mem;
+			}
+			hwz->error_irq = irqs[irq_index];
+			irq_index++;
+
+			/* then one for each compression fifo */
+			for (i = 0; i < hwz->compr_fifo_count; i++) {
+				ret = devm_request_irq(hwz->dev, irqs[irq_index],
+						       compr_irq_handler, 0,
+						       hwz->name, hwz);
+				if (ret) {
+					pr_err("%s: unable to request irq %u "
+					       "ret %d\n",
+					       hwz->name, irqs[irq_index], ret);
+					ret = -EINVAL;
+					goto out_free_irq;
+				}
+				/* TODO(sonnyrao) fix this if we need multi fifo support */
+				hwz->compr_irq = irqs[irq_index];
+				irq_index++;
+			}
+
+			/* then one for each decompression engine */
+			for (i = 0; i < hwz->decompr_cmd_count; i++) {
+				ret = devm_request_irq(hwz->dev,
+						       irqs[irq_index],
+						       decompr_irq_handler, 0,
+						       hwz->name, hwz);
+				if (ret) {
+					pr_err("%s: unable to request "
+					       "irq %u ret %d\n",
+					       hwz->name, irqs[irq_index],
+					       ret);
+					ret = -EINVAL;
+					goto out_free_irq;
+				}
+				hwz->decompr_irqs[i] = irqs[irq_index];
+				irq_index++;
+			}
+		}
 	}
 
 	if (hwzram_allocator_init(&hwz->allocator, hwz->id))
@@ -773,8 +935,16 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	return hwz;
 
 out_free_irq:
-	if (hwz->irq)
-		devm_free_irq(hwz->dev, hwz->irq, hwz);
+	if (hwz->error_irq)
+		devm_free_irq(hwz->dev, hwz->error_irq, hwz);
+
+	if (hwz->compr_irq)
+		devm_free_irq(hwz->dev, hwz->compr_irq, hwz);
+
+	for (i = 0; i < hwz->decompr_cmd_count; i++) {
+		if (hwz->decompr_irqs[i])
+			devm_free_irq(hwz->dev, hwz->decompr_irqs[i], hwz);
+	}
 
 out_free_mem:
 	if (hwz->fifo_dma_addr) {
@@ -805,6 +975,8 @@ EXPORT_SYMBOL(hwzram_impl_init);
 
 void hwzram_impl_destroy(struct hwzram_impl *hwz)
 {
+	int i;
+
 	if (hwz->need_timer && timer_pending(&hwz->timer))
 		del_timer_sync(&hwz->timer);
 
@@ -812,8 +984,17 @@ void hwzram_impl_destroy(struct hwzram_impl *hwz)
 		hwzram_impl_fifo_cleanup(hwz);
 
 	hwzram_allocator_destroy(&hwz->allocator);
-	if (hwz->irq)
-		devm_free_irq(hwz->dev, hwz->irq, hwz);
+	if (hwz->error_irq)
+		devm_free_irq(hwz->dev, hwz->error_irq, hwz);
+
+	if (hwz->compr_irq)
+		devm_free_irq(hwz->dev, hwz->compr_irq, hwz);
+
+	for (i = 0; i < hwz->decompr_cmd_count; i++) {
+		if (hwz->decompr_irqs[i])
+			devm_free_irq(hwz->dev, hwz->decompr_irqs[i], hwz);
+	}
+
 
 	if (hwz->fifo_alloc)
 		devm_kfree(hwz->dev, hwz->fifo_alloc);
@@ -1402,7 +1583,7 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 				struct page *page,
 				struct hwzram_impl_completion *cmpl)
 {
-	unsigned int index, i, ret = 0;
+	int index, i, ret = 0;
 	uint64_t csize_data, dest_data;
 	dma_addr_t daddr = 0;
 	phys_addr_t page_phys = page_to_phys(page);
@@ -1418,7 +1599,11 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 	*/
 
 	index = hwzram_impl_get_decompr_index(hwz, cmpl);
-
+	if (index < 0)  {
+		pr_info("%s: all cmd sets are busy\n", __func__);
+		return -EAGAIN;
+	}
+	
 	pr_devel("%s: cmd set [%u] size 0x%x dest %pa\n",
 		 __func__, index, compr_size, &page_phys);
 

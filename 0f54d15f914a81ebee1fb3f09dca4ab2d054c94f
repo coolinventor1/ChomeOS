@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_fe7b81ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1121474
+      },
+      "writtenOn": "2015-11-11T03:28:06Z",
+      "side": 1,
+      "message": "The register range from [0x130000000 ~ 0x13fffffff] access control are all need \n1. power domain : mfg_async/mfg_2d\n2. clock : mfg_axi_in_sel/top_axi\n3. infracfg mfg bus protection is clear [Note : bus protection will be set in mfg domain power off and keep this state until mfg domain power on]\n\nAll the clock are needed for GPU.",
+      "parentUuid": "3bf75749_3d920f3c",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1

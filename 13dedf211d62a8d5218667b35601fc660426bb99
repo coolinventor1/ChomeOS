@@ -214,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_e2e646d6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T08:03:24Z",
+      "side": 1,
+      "message": "Or, just clear VPU_TO_HOST before calling vpu_ipi_handler()?",
+      "parentUuid": "dbe8fb67_42e052bc",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

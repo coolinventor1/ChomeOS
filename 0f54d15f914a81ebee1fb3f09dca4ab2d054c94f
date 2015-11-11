@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_9b5b6b61",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T04:43:18Z",
+      "side": 1,
+      "message": "1) Can you please answer: \"What exactly is \u0027infracfg mfg bus protection\u0027?\"\n\n2) HWAPM and mfg clock gating register are in the 0x13fff000 range.  Are those registers in \"mfg\" power domain, or in \"mfg_async\" or \"mfg_2d\"?\n\n3) What is \"HWAPM\"?\n\n4) keep 2d/async power domain sometimes on when mfg is off.  Not always on.",
+      "parentUuid": "7bf54f3c_621a38bd",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1

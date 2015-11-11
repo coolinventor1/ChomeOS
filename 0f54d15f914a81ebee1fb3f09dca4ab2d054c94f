@@ -192,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_6104762e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1121474
+      },
+      "writtenOn": "2015-11-11T06:06:31Z",
+      "side": 1,
+      "message": "1) protect GPU register from any access because GPU cannot response during power-off.    Also protect DRAM from unexpected GPU\u0027s glitch access during GPU power switch\n2) mfg_2d\n3) HWAPM - switch 3d power by HW instead of SW",
+      "parentUuid": "fb005ff1_9b5b6b61",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1

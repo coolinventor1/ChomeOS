@@ -46,7 +46,7 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 
 	hwz = hwzram_impl_init(&dev->dev, hwzram_default_fifo_size,
 			       dev->resource[0].start,
-			       dev->irq);
+			       &dev->irq, 1);
 	if (IS_ERR(hwz))
 		return -EINVAL;
 
@@ -77,16 +77,26 @@ static int hwzram_impl_of_probe(struct platform_device *pdev)
 {
 	struct hwzram_impl *hwz;
 	struct resource *mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	int irq = platform_get_irq(pdev, 0);
-	pr_info("%s: got irq %d\n", __func__, irq);
-
-	/* if (hwzram_force_timer) */
-	/* 	irq = 0; */
-
+	int irqs[HWZRAM_IMPL_MAX_IRQS];
+	int i, irq_count = 0;
+	
 	pr_devel("%s starting\n", __func__);
+	memset(irqs, 0, sizeof(irqs));
+
+	for (i = 0; i < ARRAY_SIZE(irqs); i++) {
+		int tmp = platform_get_irq(pdev, i);
+
+		if (tmp < 0)
+			break;
+
+		pr_info("%s: got irq %d\n", __func__, tmp);
+		irqs[irq_count] = tmp;
+		irq_count++;
+	}
+
 
 	hwz = hwzram_impl_init(&pdev->dev, hwzram_default_fifo_size,
-			       mem->start, irq);
+			       mem->start, irqs, irq_count);
 
 	platform_set_drvdata(pdev, hwz);
 

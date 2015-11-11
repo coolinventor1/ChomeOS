@@ -76,6 +76,8 @@ struct hwzram_impl_completion {
 };
 
 #define HWZRAM_IMPL_MAX_NAME 8
+#define HWZRAM_IMPL_MAX_DCMD 32
+#define HWZRAM_IMPL_MAX_IRQS (HWZRAM_IMPL_MAX_DCMD + 2)
 
 struct hwzram_impl {
 	char name[HWZRAM_IMPL_MAX_NAME];
@@ -112,6 +114,9 @@ struct hwzram_impl {
 	/* how many decompression command sets are implemented */
 	unsigned int decompr_cmd_count;
 
+	/* how many compression fifos are implemented */
+	unsigned int compr_fifo_count;
+	
 	/* relating to the fifo and masks used to do related calculations */
 	uint16_t fifo_size;
 	uint16_t fifo_index_mask;
@@ -146,8 +151,8 @@ struct hwzram_impl {
 	/* array of atomic variables to keep track of decompression sets*/
 	atomic_t *decompr_cmd_used;
 
-	/* !!! use a better constant for the max here */
-	struct hwzram_impl_completion *decompr_completions[16];
+	struct hwzram_impl_completion
+	   *decompr_completions[HWZRAM_IMPL_MAX_DCMD];
 
 	/* parent device */
 	struct device *dev;
@@ -155,8 +160,17 @@ struct hwzram_impl {
 	struct hwzram_impl_allocator allocator;
 	struct hwzram_impl_stats stats;
 
-	/* !!! single shared interrupt, need to add more interrupts */
-	int irq;
+	/*
+	 * interrupts:
+	 * one for errors
+	 * one for compression
+	 * one for each decompression command set
+	 */
+	int error_irq;
+	int compr_irq;
+	
+	int decompr_irqs[HWZRAM_IMPL_MAX_DCMD];
+	/* int decompr_irqs_count; */
 
 	/* no interrupts, need to use a timer */
 #define HWZRAM_TIMER_DELAY 100
@@ -172,10 +186,12 @@ void hwzram_return_impl(struct hwzram_impl *hwz);
 
 /*
  * initialize hardware block - mostly meant to be used by hardware probe
- * functions
+ * functions.  If there is only one interrupt, it should be passed through
+ * error_irq and the rest of the interrupt arguments should be zero.
  */
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
-				     phys_addr_t regs, int irq);
+				     phys_addr_t regs, int *irqs, int irq_count);
+
 /* tear down hardware block */
 void hwzram_impl_destroy(struct hwzram_impl *hwz);
 

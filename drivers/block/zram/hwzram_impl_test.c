@@ -49,7 +49,7 @@ static int __single_compress_test(struct hwzram_impl *hwz,
 	long remaining;
 	DECLARE_COMPLETION_ONSTACK(compress_completion);
 
-	memset(cmpl, 0, sizeof(cmpl));
+	memset(cmpl, 0, sizeof(*cmpl));
 	cmpl->data = &compress_completion;
 	cmpl->callback = &single_compress_test_cb;
 
@@ -64,7 +64,7 @@ static int __single_compress_test(struct hwzram_impl *hwz,
 		ret = -ETIMEDOUT;
 
 	pr_devel("%s: remaining %ld got status %u compressed size 0x%x\n",
-		 __func__, remaining, cmpl->status, cmpl->compr_size);
+		 __func__, remaining, cmpl->compr_status, cmpl->compr_size);
 out:
 	return ret;
 }
@@ -121,7 +121,7 @@ static int combined_decompress_atomic_test(struct hwzram_impl *hwz)
 	if (ret)
 		goto free_src;
 
-	switch(cmpl.status) {
+	switch(cmpl.compr_status) {
 	case HWZRAM_IDLE:
 	case HWZRAM_ERROR_CONTINUE:
 	case HWZRAM_ERROR_HALTED:
@@ -129,13 +129,13 @@ static int combined_decompress_atomic_test(struct hwzram_impl *hwz)
 	/* will have to adjust this when buffer sizes are a parameter*/
 	case HWZRAM_ABORT:
 		pr_err("%s: unexpected status %d\n",
-		       __func__, cmpl.status);
+		       __func__, cmpl.compr_status);
 		ret = -1;
 		break;
 	case HWZRAM_COMPRESSED:
 		ret = hwzram_impl_decompress_page_atomic(hwz, dest_page,
-							 cmpl.compr_size,
-							 cmpl.buffers);
+							 &cmpl);
+		/* TODO(sonnyrao) !!! do something with the result */
 		break;
 
 	case HWZRAM_COPIED:

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_8171baee",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T02:35:38Z",
+      "side": 1,
+      "message": "@(1) ok, will move this hack down after regulator_enable()\n\n@(2) yes, that is why this is a hack.",
+      "parentUuid": "5bfc0b2b_7e23f1eb",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_dcbd6d84",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.h",
         "patchSetId": 1

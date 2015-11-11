@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_6077d2b9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T05:01:46Z",
+      "side": 1,
+      "message": "The clock is enabled by the caller of vpu_ipi_send. Theoretically the lock should have been enabled here. But if an IPI times out and an interrupt arrives after timeout, the clock won\u0027t be enabled when vpu_irq_handler is called.",
+      "parentUuid": "3bf75749_1d7073e4",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

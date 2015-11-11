@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_c18582ee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1121474
+      },
+      "writtenOn": "2015-11-11T01:52:35Z",
+      "side": 1,
+      "message": "mfgsys is a peripheral to  supply pvr gpu\u0027s power and clock.\n- mmpll_clk(child:top_mfg)/regulator :  freq. and volt \n- if power domain [mfg] turn off, through mtk-scpsys, bus protection will be set, then we can\u0027t access any register range of [0x13000000 ~ 0x13ffffff]",
+      "parentUuid": "fb005ff1_9b548b4b",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-10T19:04:22Z",
       "side": 1,
       "message": "This is an ugly hack to keep clocks and power on for both mfg \u0026 pvr.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_7e23f1eb",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1121474
+      },
+      "writtenOn": "2015-11-11T01:52:35Z",
+      "side": 1,
+      "message": "1. please don\u0027t enable mfg power domain before regulator enable, power leakage will damage our chip\n2. if add enable here, the reference count will add one, and normally render task will be losing power control.\nEx: turn on power \u003d\u003d\u003e pvr kick 3d command \u003d\u003d\u003e wait for 3d idle \u003d\u003d\u003e turn off power.",
+      "parentUuid": "f61b1659_637d4249",
       "range": {
         "startLine": 210,
         "startChar": 0,

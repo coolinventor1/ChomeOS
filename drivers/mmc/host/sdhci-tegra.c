@@ -755,14 +755,14 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 	rc = sdhci_add_host(host);
 	if (rc)
 		goto err_add_host;
-
+/*
 	pm_runtime_set_active(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
 	pm_runtime_set_autosuspend_delay(&pdev->dev,
 					 TEGRA_SDHCI_AUTOSUSPEND_DELAY);
 	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_suspend_ignore_children(&pdev->dev, true);
-
+*/
 	return 0;
 
 err_add_host:
@@ -808,6 +808,7 @@ static int tegra_sdhci_suspend(struct device *dev)
 
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
+	sdhci_tegra_clk_disable(host);
 
 	return ret;
 }
@@ -820,6 +821,7 @@ static int tegra_sdhci_resume(struct device *dev)
 	int ret;
 
 	pm_runtime_get_sync(dev);
+	sdhci_tegra_clk_enable(host);
 
 	if (!mmc_card_keep_power(host->mmc))
 		if (tegra_host->power_gpio)
@@ -859,8 +861,8 @@ static int tegra_sdhci_runtime_resume(struct device *dev)
 
 static const struct dev_pm_ops sdhci_tegra_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(tegra_sdhci_suspend, tegra_sdhci_resume)
-	SET_RUNTIME_PM_OPS(tegra_sdhci_runtime_suspend,
-			   tegra_sdhci_runtime_resume, NULL)
+	SET_RUNTIME_PM_OPS(NULL,
+			   NULL, NULL)
 };
 
 static struct platform_driver sdhci_tegra_driver = {

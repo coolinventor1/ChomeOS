@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_1d7073e4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T03:38:12Z",
+      "side": 1,
+      "message": "Andrew. Shouldn\u0027t vpu_ipi_send enables the clock to make sure the clock is enabled when vpu_irq_handler is run?",
+      "parentUuid": "f61b1659_83fdde62",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

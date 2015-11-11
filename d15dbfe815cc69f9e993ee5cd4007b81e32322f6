@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96865a95_40058e53",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-11T16:26:18Z",
+      "side": 1,
+      "message": "Yep, sorry, I pushed the wrong version, I already fixed this.\n\nDone",
+      "parentUuid": "3bf75749_5df15bc2",
+      "revId": "d15dbfe815cc69f9e993ee5cd4007b81e32322f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "968c9a88_b0fc9862",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 6

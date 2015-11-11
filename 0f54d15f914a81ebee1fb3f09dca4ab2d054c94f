@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_a2827ee2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T03:53:18Z",
+      "side": 1,
+      "message": "\u003e \"infracfg mfg bus protection is clear [Note : bus protection will be set in mfg domain power off and keep this state until mfg domain power on]\"\n\nWhat does this \"infracfg mfg bus protection\" do exactly?\n\n\n (1) Are there any useful operations that can be done in this state (mfg_async ON, mfg_2d ON, mfg OFF).  Previously it was mentioned that this state is possible and can be used for \"initialization and texture upload\".\n\n (2) Is it necessary to access 0x13fff000-0x13ffffff by clearing bus protection in this state?\n\n (3) It has been noticed that powering on/off the 2d/async domains can actually be quite slow.  Is it possible to use this state to speed up the GPU idle/active cycles?  If we do so, is there any GPU state (in 2d/async power domains) that would need to be reset, or can it be preserved?",
+      "parentUuid": "5bfc0b2b_fe7b81ce",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1

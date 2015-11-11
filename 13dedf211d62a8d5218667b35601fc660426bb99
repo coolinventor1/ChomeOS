@@ -232,6 +232,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_e22c086f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T09:05:09Z",
+      "side": 1,
+      "message": "No, if we do this, vpu will assume the interrupt to ARM is completed. But in fact, it\u0027s not.",
+      "parentUuid": "dbe8fb67_e2e646d6",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

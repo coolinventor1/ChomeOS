@@ -10,7 +10,11 @@
 #ifndef _HWZRAM_H_
 #define _HWZRAM_H_
 
+#ifdef __KERNEL__
 #include <linux/types.h>
+#else
+#include <inttypes.h>
+#endif
 
 /* Hardware related definitions */
 
@@ -104,26 +108,32 @@ struct compr_desc_0 {
   uint64_t dst_addr[ZRAM_NUM_OF_FREE_BLOCKS];
 };
 
+union compr_desc_1_u1 {
+  uint32_t raw;
+	uint32_t hash;
+	uint32_t error_bits;
+};
+
+union compr_desc_1_u2 {
+  uint32_t raw;
+	uint32_t src_addr:23;
+	struct {
+		unsigned int buf_sel:6;           /* [5:0] */
+		unsigned int reserved1:6;         /* [11:6] */
+		unsigned int compressed_size:13;  /* [24:12] */
+		unsigned int reserved2:1;         /* [25] */
+		unsigned int zero:1;              /* [26] */
+		unsigned int interrupt_request:1; /* [27] */
+		unsigned int status:3;            /* [30:28] */
+	} status;
+};
+
 struct compr_desc_1 {
 	/* 32-bit word 0 */
-	union {
-		uint32_t hash;
-		uint32_t error_bits;
-	} u1;
+	union compr_desc_1_u1 u1;
 
 	/* 32-bit word 1 */
-	union {
-		uint32_t src_addr:23;
-		struct {
-			unsigned int buf_sel:6;           /* [5:0] */
-			unsigned int reserved1:6;         /* [11:6] */
-			unsigned int compressed_size:13;  /* [24:12] */
-			unsigned int reserved2:1;         /* [25] */
-			unsigned int zero:1;              /* [26] */
-			unsigned int interrupt_request:1; /* [27] */
-			unsigned int status:3;            /* [30:28] */
-		} status;
-	} u2;
+	union compr_desc_1_u2 u2;
 
 	/* 32-bit words 2 - 7 */
 	uint32_t dst_addr[ZRAM_NUM_OF_FREE_BLOCKS];

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7689e6a7_735c28cb",
+        "filename": "drivers/usb/dwc2/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-11-11T01:50:19Z",
+      "side": 1,
+      "message": "Assuming the meaning of this bit is generally the same for OUT, I think this should also be 3 for interrupt OUT. The only periodic transfer type that doesn\u0027t have these retries is isochronous OUT, so maybe the vendor driver was a bit overzealous there (interrupt OUT is pretty rare).",
+      "revId": "52143e150fc80bd97c20fb98f37dacf10237bd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

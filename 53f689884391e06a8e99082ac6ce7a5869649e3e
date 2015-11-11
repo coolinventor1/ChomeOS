@@ -16,6 +16,24 @@
       "revId": "53f689884391e06a8e99082ac6ce7a5869649e3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_00e80610",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2015-11-11T13:49:59Z",
+      "side": 1,
+      "message": "Hi Kishan,\n\nThis change is given as a sanity check. Internally, there was a crash at NSS driver and it was earlier suspected that it could be because of unalignment. But we have not hit this code path in our experiments. This change can also go to 3.18 wireless driver. I can raise a patch for 3.18 wireless driver too.\n\nThanks,\nAshok",
+      "parentUuid": "d66b7268_adfc4962",
+      "revId": "53f689884391e06a8e99082ac6ce7a5869649e3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

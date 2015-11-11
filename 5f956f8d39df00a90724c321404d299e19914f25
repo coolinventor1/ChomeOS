@@ -82,6 +82,74 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_bbbaa788",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "Why do we need to allocate the buffers in both sides? Can we allocate in the same side to simplify the code?",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_fe0141e3",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "Easier to just call vp8_enc_free_work_buf.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f61b1659_e6d1404e",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "Don\u0027t call mtk_vcodec_mem_free if hndl-\u003ework_buf[i].va is NULL. dma_free_coherent doesn\u0027t say what will happen if you pass NULL.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_8129ba7b",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "Make 1000 a define constant. Please replace all 2000 or 1000 timeout to the same define constant. Also, make them all the same (use only 1000 or 2000).\n\nmtk-vcodec/vp8_enc/venc_vp8_if.c:\tmtk_vcodec_wait_for_done_ctx(ctx, MTK_INST_IRQ_RECEIVED, 1000, true);\nmtk-vcodec/h264_enc/venc_h264_if.c:\tmtk_vcodec_wait_for_done_ctx(pctx, MTK_INST_IRQ_RECEIVED, 1000, true);\nmtk-mdp/mtk_mdp_vpu.c:\tif (mdp_vpu_wait_ack(vpu, 2000)) {\nmtk-vcodec/vp8_enc/venc_vp8_vpu.c:\tif (wait_ack \u0026\u0026 vp8_enc_vpu_wait_ack(hndl, 2000)) {\nmtk-vcodec/vp8_dec/vdec_vp8_vpu.c:#define VDEC_VP8_WAIT_VPU_TIMEOUT_MS\t\t(2000)\nmtk-vcodec/h264_enc/venc_h264_vpu.c:\tif (wait_ack \u0026\u0026 h264_enc_vpu_wait_ack(hndl, 2000)) {\nmtk-vcodec/vp9_dec/vdec_vp9_core.c:\tmtk_vcodec_wait_for_done_ctx(inst-\u003ectx, MTK_INST_IRQ_RECEIVED, 2000,\nmtk-vcodec/h264_dec/vdec_h264_vpu.c:#define VDEC_H264_WAIT_VPU_TIMEOUT_MS\t\t(2000)",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_21c66e6d",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -428,6 +496,23 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_1d5ab331",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "s/work_buf/work_bufs/",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_83cb1e27",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
         "patchSetId": 96
@@ -439,6 +524,91 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "bool work_buf_allocated;",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_22b30ec4",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "venc_vp8_vpu_config and venc_vp8_vpu_buf are shared between VPU and AP. Right? Let\u0027s use u32 to make sure the size are the same.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_e44bfa3a",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "This is stored in shared memory visible for VPU and AP. Right? Please document it.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_22c0b09e",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "s/wb/work_bufs/ to be consistent with venc_vp8_handle.work_bufs.\n\nBy the way, what\u0027s the relationship between venc_vp8_handle.work_bufs and this |wb|? Please document it.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_02980a36",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "s/succ/succeeds/",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_9c21257e",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T12:05:56Z",
+      "side": 1,
+      "message": "This is shared between VPU and AP. Right? Please document it.",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

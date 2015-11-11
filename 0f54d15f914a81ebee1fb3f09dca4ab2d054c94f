@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1b06130b_bc8f41dc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T02:32:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 0x10000 ?",
+      "range": {
+        "startLine": 528,
+        "startChar": 25,
+        "endLine": 528,
+        "endChar": 31
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_9b548b4b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "mfgsys is a peripheral to  supply pvr gpu\u0027s power and clock.\n- mmpll_clk(child:top_mfg)/regulator :  freq. and volt \n- if power domain [mfg] turn off, through mtk-scpsys, bus protection will be set, then we can\u0027t access any register range of [0x13000000 ~ 0x13ffffff]",
       "parentUuid": "fb005ff1_9b548b4b",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_3d920f3c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-11T02:32:13Z",
+      "side": 1,
+      "message": "Which powerdomain controls the mfgsys registers (0x13ffff000 - 0x13fffffff)?  MFG_2D?  MFG? MFG_ASYNC?\n\nCurrently, MFG_ASYNC is the \u0027parent\u0027 power domain for MFG_2D, and MFG_2D is the parent for MFG_ASYNC.\n\n * Turning on MFG (power-domain for gpu block above) will enable all three\n * Turning on MFG_2D (just for mfgsys block) will enable both MFG_ASYNC and MFG_2D.\n\nWhich clocks are needed by mfgsys (ie, to access its registers)?  Just \"top_mfg\"?\n\nWhich clocks are needed by the GPU itself?   All of them, or all of them except \"top_mfg\"?",
+      "parentUuid": "bbeb4762_c18582ee",
       "range": {
         "startLine": 541,
         "startChar": 0,

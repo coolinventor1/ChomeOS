@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16c50ace_7e169133",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131599
+      },
+      "writtenOn": "2015-11-11T06:02:40Z",
+      "side": 1,
+      "message": "Can you do unpowergate first and enable clock afterward? This will be also the reverse order of power_off.",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 34
+      },
+      "revId": "f278aab1eab168bf898794b7d6da8d2d69ab0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "369daed4_1c9cc1da",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1131599
+      },
+      "writtenOn": "2015-11-11T06:02:40Z",
+      "side": 1,
+      "message": "*/ is not aligned with /*",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "f278aab1eab168bf898794b7d6da8d2d69ab0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d1fa8e_427db6c3",
+        "filename": "drivers/gpu/drm/tegra/isp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1131599
+      },
+      "writtenOn": "2015-11-11T06:02:40Z",
+      "side": 1,
+      "message": "space?",
+      "range": {
+        "startLine": 244,
+        "startChar": 11,
+        "endLine": 244,
+        "endChar": 12
+      },
+      "revId": "f278aab1eab168bf898794b7d6da8d2d69ab0702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

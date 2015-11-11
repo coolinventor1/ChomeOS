@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_a445824a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T07:21:24Z",
+      "side": 1,
+      "message": "yes, the clk enable/disable should be removed in this function.",
+      "parentUuid": "fb005ff1_7bc77f6c",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_00db6645",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 100
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_e10f6644",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T07:21:24Z",
+      "side": 1,
+      "message": "We can modify the function \"vpu_enable_clock\" to perform \"enable clock and the enable watchdog\". If so, the clock disable/enable can be removed in this function?",
+      "parentUuid": "9bf20354_00db6645",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_63f2a293",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 100
@@ -47,6 +83,24 @@
       "writtenOn": "2015-11-10T09:17:56Z",
       "side": 1,
       "message": "Is it ok to disable wdt if in_use \u003e 1? Don\u0027t you want to keep it on?",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_bea17966",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T07:21:24Z",
+      "side": 1,
+      "message": "in_use will be removed since the vpu suspend and resume will be removed.",
+      "parentUuid": "f61b1659_63f2a293",
       "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -100,6 +154,42 @@
       "side": 1,
       "message": "The clock is enabled by the caller of vpu_ipi_send. Theoretically the lock should have been enabled here. But if an IPI times out and an interrupt arrives after timeout, the clock won\u0027t be enabled when vpu_irq_handler is called.",
       "parentUuid": "3bf75749_1d7073e4",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_5c2efd82",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T07:21:24Z",
+      "side": 1,
+      "message": "The clock is enabled when driver read the vpu register. I think the problem should be \"vpu_cfg_writel(vpu_dev, 0x0, VPU_TO_HOST)\" in this function. The function \"vpu_ipi_handler\" will callback a function (ex: vpu_init_ipi_handler) to wake up a process. The process will disable vpu clock after it is completed. Please see\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d47257#c17.",
+      "parentUuid": "f61b1659_83fdde62",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_3c23319b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-11T07:21:24Z",
+      "side": 1,
+      "message": "If IPI timeout, the caller will disable the vpu clock and vpu_irq_hadler might not be called. I think the problem would be the vpu_cfg_writel(vpu_dev, 0x0, VPU_TO_HOST) mentioned above.",
+      "parentUuid": "9bf20354_6077d2b9",
       "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -300,6 +300,24 @@
       "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_be0bb9ff",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 100
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-11T11:46:28Z",
+      "side": 1,
+      "message": "mtk_mdp_ipi.h, vdec_ipi_msg.h, and venc_ipi_msg.h should be moved to mtk-vpu for sure.",
+      "parentUuid": "768f267d_2f8e09e1",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

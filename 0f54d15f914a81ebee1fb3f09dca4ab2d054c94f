@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_621a38bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1121474
+      },
+      "writtenOn": "2015-11-11T04:14:59Z",
+      "side": 1,
+      "message": "(1) need to check with IMG \n(2) If you call pvr pm_runtime_put_sync first, you turn off power domain mfg, after this call mtk_mfg_disable or mtk_mfg_enable will touch mfg register (HWAPM register and mfg clock gating register)\n(3) keep 2d/aysnc power domain always on and just turn on/off mfg, Is that what you want?",
+      "parentUuid": "dbe8fb67_a2827ee2",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 20
+      },
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_637d4249",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1

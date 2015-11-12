@@ -25,14 +25,14 @@
 // Because the host SPI can only use a discrete set of clock rates, setting
 // the speed to 10.5 MHz actually causes the rate to be set to 9.6 MHz.
 // Unforuntaely, it looks like this is actually too fast for boot, so the next
-// fastest rate (4LUCID_SPI_BOOT_FREQ.8 MHz) is used.
+// fastest rate (4.8 MHz) is used.
 #define LUCID_SPI_BOOT_FREQ 4800000
-// TODO(cecille): find what the actual max clocks are an set in dts and here.
 #define LUCID_SPI_RUN_FREQ  19200000
 #define LUCID_SPI_TEST_FREQ  2400000
 
 #define LUCID_SPI_FW_FILE_R0 "Lucid_sensor_hub_R0.mvcmd"
 #define LUCID_SPI_FW_FILE_R1 "Lucid_sensor_hub_R1.mvcmd"
+
 #define lucid_spi_err(fmt, arg...) \
 	printk(KERN_ERR "Lucid SPI: " fmt "\n", ## arg)
 #define lucid_spi_warn(fmt, arg...) \
@@ -130,10 +130,12 @@ void lucid_spi_wq_func(struct work_struct *work)
 {
 	struct lucid_spi *lucid_spi =
 			container_of(work, struct lucid_spi, work);
+
 	lucid_spi_debug("in the wq");
 	usleep_range(10000,20000);
+
 	lucid_spi_read_from_spi(lucid_spi->spi_dev, lucid_spi->buffer,
-		       LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_BOOT_FREQ);
+				LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_RUN_FREQ);
 	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
 	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
 	lucid_spi->data_ready = true;
@@ -183,10 +185,9 @@ static void lucid_spi_reset(struct lucid_spi *lucid_spi)
 /**
  * lucid_spi_boot_from_os() -	Boots myriad using FW found by request_firmware.
  * @lucid_spi:			Driver data.
- * @speed_hz			SPI transfer speed in Hz.
  *
  */
-static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi, int speed_hz)
+static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi)
 {
 	const struct firmware *fw;
 	int err;
@@ -204,7 +205,7 @@ static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi, int speed_hz)
 		return -1;
 	}
 	err = lucid_spi_write_to_spi(lucid_spi->spi_dev, fw->data, fw->size,
-				     speed_hz);
+				     LUCID_SPI_BOOT_FREQ);
 	release_firmware(fw);
 	if (err) {
 		lucid_spi_err("Unable to load firmware");
@@ -218,12 +219,10 @@ static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi, int speed_hz)
  * lucid_spi_boot_from_file() -	Boots Myriad using file specified by fd.
  * @lucid_spi			Driver data.
  * @fd:				File descriptor from user.
- * @speed_hz			SPI transfer speed in Hz.
  *
  * Returns:			Linux error code
  */
-static int lucid_spi_boot_from_file(struct lucid_spi *lucid_spi, int fd,
-				    int speed_hz)
+static int lucid_spi_boot_from_file(struct lucid_spi *lucid_spi, int fd)
 {
 	struct file *filep;
 	void *tx_buf;
@@ -252,7 +251,7 @@ static int lucid_spi_boot_from_file(struct lucid_spi *lucid_spi, int fd,
 	}
 
 	ret = lucid_spi_write_to_spi(lucid_spi->spi_dev, tx_buf, buf_size,
-				     speed_hz);
+				     LUCID_SPI_BOOT_FREQ);
 undo_tx_buf:
 	vfree(tx_buf);
 undo_filep:
@@ -268,10 +267,9 @@ undo_filep:
  * Returns:		Linux error code
  */
 static int lucid_spi_boot(struct lucid_spi *lucid_spi,
-			  struct lucid_spi_boot_params __user * arg)
+			  struct lucid_spi_boot_params __user *arg)
 {
 	struct lucid_spi_boot_params params;
-	int speed_hz;
 	int err;
 	int time_left;
 
@@ -280,18 +278,10 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 		return -EINVAL;
 	}
 
-	if (params.speed == 0) {
-		speed_hz = LUCID_SPI_BOOT_FREQ;
-	} else {
-		speed_hz = params.speed;
-	}
-
-	if (params.fd < 0) {
-		// No file supplied - request FW from OS.
-		err = lucid_spi_boot_from_os(lucid_spi, speed_hz);
-	} else {
-		err = lucid_spi_boot_from_file(lucid_spi, params.fd, speed_hz);
-	}
+	if (params.fd < 0)
+		err = lucid_spi_boot_from_os(lucid_spi);
+	else
+		err = lucid_spi_boot_from_file(lucid_spi, params.fd);
 
 	if (err) {
 		lucid_spi_err("Error sending FW over SPI");
@@ -307,7 +297,6 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 	}
 	return 0;
 }
-
 
 /**
  * lucid_spi_test() -	Runs a loopback test and outputs results to dmesg.
@@ -633,7 +622,6 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 
 	lucid_spi->boot_mode = false;
 	INIT_WORK(&lucid_spi->work, lucid_spi_wq_func);
-
 
 	return 0;
 

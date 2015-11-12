@@ -3,7 +3,6 @@
 
 struct lucid_spi_boot_params {
   int fd;
-  int speed;  // Use 0 for default.
 };
 
 #define LUCID_SPI_TEST_RW    _IO('L', 0)

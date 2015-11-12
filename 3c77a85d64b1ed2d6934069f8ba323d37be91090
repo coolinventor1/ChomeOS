@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368beea4_bdf91fee",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:19:29Z",
+      "side": 1,
+      "message": "That should probably say \"GCE\". SCPSYS is at 10006000.",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "3c77a85d64b1ed2d6934069f8ba323d37be91090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67fde4b_840a48fb",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:19:29Z",
+      "side": 1,
+      "message": "It should say what clock names are expected.",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "3c77a85d64b1ed2d6934069f8ba323d37be91090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67fde4b_c41a904c",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:19:29Z",
+      "side": 1,
+      "message": "That should be the name of the clock input from point of view of the GCE, not the bitfield name in the infracfg register.\ngrep clock-names arch/arm64/boot/dts/mediatek/mt8173.dtsi\nfor examples.",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "3c77a85d64b1ed2d6934069f8ba323d37be91090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f61b1659_ac7727b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:33:02Z",
+      "side": 1,
+      "message": "Let\u0027s also use fourcc (V4L2_PIX_FMT_YUV420M and etc) so we don\u0027t need to have another format in the driver. Please also update VPU firmware. s/yuv_fmt/input_fourcc/.",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_7bc77f6c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 100
@@ -352,6 +369,40 @@
       "side": 1,
       "message": "_prepare and _unprepare cannot be called in interrupt context. Some clock driver does part of the work in _prepare / _unprepare and calling enable/disable is not enough. On oak, _prepare/_unprepare are no-ops.\n\nIf VPU HW times out on sending the interrupt, indeed the driver should disable irq and reset the hardware. Andrew. Please fix that in the driver.\n\nFor your recommendation, it will work if turning off the clock in _send() won\u0027t stall VPU processing logic. Andrew should answer it. Take s5p-mfc as an example. Turning off the clock after sending the command to MFC will stall MFC and no interrupt will be generated.\n\npm_runtime_ function cannot be called in interrupt context.",
       "parentUuid": "bbeb4762_e15526d1",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_6459cad9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 100
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:33:02Z",
+      "side": 1,
+      "message": "I found these codes are both ways. AP also send these to VPU to indicate the type. \"notify kernel\" is only half of the job. \n\nHow about \"AP to notify VPU to handle H264 video decoder job. Or VPU to notify AP that the job is done.\"?",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_85730685",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 100
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:33:02Z",
+      "side": 1,
+      "message": "Document the decode output format is always MT21 no matter what the input format is.",
       "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

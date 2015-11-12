@@ -22,6 +22,30 @@
       "revId": "e33d4ef3cdc5a03837cfdf5e60636fe9c2e08d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b3453db_efcbbdc8",
+        "filename": "drivers/extcon/extcon-cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-11-12T19:04:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2e2591_250d62b2",
+      "range": {
+        "startLine": 527,
+        "startChar": 27,
+        "endLine": 527,
+        "endChar": 36
+      },
+      "revId": "e33d4ef3cdc5a03837cfdf5e60636fe9c2e08d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

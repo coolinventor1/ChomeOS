@@ -34,6 +34,7 @@
 struct vi_config {
 	u32 class_id;
 	int powergate_id;
+	const struct host1x_client_clock *clocks;
 };
 
 struct vi {
@@ -105,6 +106,7 @@ static int vi_power_off(struct device *dev)
 	}
 
 	clk_disable_unprepare(vi->clk);
+	host1x_module_disable_clocks(&vi->client.base);
 
 	return tegra_pmc_powergate(vi->config->powergate_id);
 }
@@ -118,23 +120,32 @@ static int vi_power_on(struct device *dev)
 	if (err)
 		return err;
 
+	err = host1x_module_enable_clocks(&vi->client.base);
+	if (err)
+		goto err_unpowergate;
+
 	err = clk_prepare_enable(vi->clk);
-	if (err) {
-		tegra_pmc_powergate(vi->config->powergate_id);
-		return err;
-	}
+	if (err)
+		goto err_enable_vi_clk;
 
 	err = regulator_enable(vi->reg);
 	if (err) {
-		clk_disable_unprepare(vi->clk);
-		tegra_pmc_powergate(TEGRA_POWERGATE_VENC);
 		dev_err(dev, "enable csi regulator failed.\n");
-		return err;
+		goto err_enable_regulator;
 	}
 
 	vi_writel(vi, T12_CG_2ND_LEVEL_EN, T12_VI_CFG_CG_CTRL);
 
 	return 0;
+
+err_enable_regulator:
+	clk_disable_unprepare(vi->clk);
+err_enable_vi_clk:
+	host1x_module_disable_clocks(&vi->client.base);
+err_unpowergate:
+	tegra_pmc_powergate(vi->config->powergate_id);
+
+	return err;
 }
 
 static void vi_reset(struct device *dev)
@@ -309,6 +320,7 @@ static const struct tegra_drm_client_ops vi_ops = {
 static const struct vi_config vi_t210_config = {
 	.class_id = HOST1X_CLASS_VI,
 	.powergate_id = TEGRA_POWERGATE_VENC,
+	.clocks = vi_t210_clocks,
 };
 
 static const struct of_device_id vi_match[] = {
@@ -448,6 +460,20 @@ static int __maybe_unused vi_runtime_resume(struct device *dev)
 	return vi_power_on(dev);
 }
 
+static const struct host1x_client_clock vi_t210_clocks[] = {
+	{
+		.clk_name = "vi_cbus",
+		.default_rate = 217600000,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ),
+	}, {
+		.clk_name = "emc",
+		.default_rate = 204000000,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ) |
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_BW_KBPS),
+	},
+};
 static const struct dev_pm_ops vi_pm_ops = {
 	SET_RUNTIME_PM_OPS(vi_runtime_suspend, vi_runtime_resume, NULL)
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bfc0b2b_de9a05df",
+        "filename": "include/linux/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-11-12T04:06:17Z",
+      "side": 0,
+      "message": "I think this is a BACKPORT patch. Since it\u0027s different from upstream. The original upstream deleted:\n\n  ({ union { typeof(x) __val; char __c[1]; } __u \u003d { .__val \u003d (val) }; __write_once_size(\u0026(x), __u.__c, sizeof(x)); __u.__val; })",
+      "revId": "4ddb7fb98677229f0ad37d101ce6f6111200ae98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

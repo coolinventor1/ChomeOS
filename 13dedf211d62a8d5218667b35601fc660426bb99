@@ -286,6 +286,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_5c783d5e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-12T04:14:03Z",
+      "side": 1,
+      "message": "Or, just do clk_enable() / clk_disable() here in the irq handler?\n\nBut, I think that is a bit sketchy.  Is it possible your power domains may be disabled too early, too?",
+      "parentUuid": "dbe8fb67_42ae125a",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

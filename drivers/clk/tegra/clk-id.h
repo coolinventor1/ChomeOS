@@ -401,6 +401,7 @@ enum clk_id {
 	tegra_clk_nvjpg_emc,
 	tegra_clk_nvdec_emc,
 	tegra_clk_tsecb_emc,
+	tegra_clk_vi_emc,
 	tegra_clk_via_emc,
 	tegra_clk_vib_emc,
 	tegra_clk_vic_emc,

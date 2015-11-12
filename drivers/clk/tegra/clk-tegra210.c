@@ -2283,8 +2283,7 @@ static struct tegra_clk tegra210_clks[tegra_clk_max] __initdata = {
 	[tegra_clk_tsec_emc] = { .dt_id = TEGRA210_CLK_TSEC_EMC, .present = true },
 	[tegra_clk_tsecb_emc] = { .dt_id = TEGRA210_CLK_TSECB_EMC, .present = true },
 	[tegra_clk_camera_emc] = { .dt_id = TEGRA210_CLK_CAMERA_EMC, .present = true },
-	[tegra_clk_via_emc] = { .dt_id = TEGRA210_CLK_VIA_EMC, .present = true },
-	[tegra_clk_vib_emc] = { .dt_id = TEGRA210_CLK_VIB_EMC, .present = true },
+	[tegra_clk_vi_emc] = { .dt_id = TEGRA210_CLK_VI_EMC, .present = true },
 	[tegra_clk_ispa_emc] = { .dt_id = TEGRA210_CLK_ISPA_EMC, .present = true },
 	[tegra_clk_ispb_emc] = { .dt_id = TEGRA210_CLK_ISPB_EMC, .present = true },
 	[tegra_clk_iso_emc] = { .dt_id = TEGRA210_CLK_ISO_EMC, .present = true },
@@ -2791,6 +2790,10 @@ static __init void tegra210_shared_clk_init(void)
 	clk = tegra_clk_register_shared("ispb.cbus", &cbus_parents[0], 1, 0, 0,
 					0, "ispb");
 	clks[TEGRA210_CLK_ISPB_ISP_CBUS] = clk;
+
+	clk = tegra_clk_register_shared("vi.cbus", &cbus_parents[0], 1, 0, 0,
+					0, "vi");
+	clks[TEGRA210_CLK_VI_CBUS] = clk;
 
 	clk = tegra_clk_register_shared("vic03.cbus", &cbus_parents[1], 1, 0, 0,
 					0, "vic03");

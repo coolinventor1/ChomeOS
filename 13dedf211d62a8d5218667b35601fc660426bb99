@@ -304,6 +304,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_fc86e982",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T05:51:43Z",
+      "side": 1,
+      "message": "Andrew confirmed clk_prepare and clk_unprepare of VPU clocks are no-ops. He\u0027ll change the code to call clk_enable in vpu_ipi_send and clk_disable in the irq handler. It\u0027s the same places where s5p-mfc and rk3288-vpu control the clock or power domain.\n\nvpu_ipi_send sets VPU register and sends a command to VPU. So vpu_ipi_send should enable the clock. I don\u0027t think vpu_ipi_send can disable the clock before the interrupt handler is called because VPU is still running. So enabling in vpu_ipi_send and disabling in irq handler should be correct.",
+      "parentUuid": "1b06130b_5c783d5e",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

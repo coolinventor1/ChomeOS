@@ -375,6 +375,42 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_fd62678a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-12T11:47:56Z",
+      "side": 1,
+      "message": "The power of vpu keeps always on. We won\u0027t disable/enable the vpu power in driver since it will cause vpu reset and driver need to download firmware again. All the codec information in VPU also will be reset.",
+      "parentUuid": "1b06130b_5c783d5e",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_9e591ddb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-12T11:47:56Z",
+      "side": 1,
+      "message": "Resetting the hardware means vcodec or vpu hardware reset? \nIf irq is disabled for an message(ex: vp8 decodec) timeout, \nother codec like h264 encodec, vp9 decodec messages and so on will also be stopped. \n\nYes, if vpu_disable_clock() is called at the end of vpu_ipi_send(), vpu will stop working and AP will never get ACK.",
+      "parentUuid": "dbe8fb67_022b6a5f",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_6459cad9",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

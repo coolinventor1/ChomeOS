@@ -459,7 +459,6 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
 		s_length = iova_align(iovad, s_length + s_offset);
 		s->length = s_length;
 
-#if 0 /* This breaks drivers/media/v4l2-core/videobuf2-contig.c */
 		/*
 		 * The simple way to avoid the rare case of a segment
 		 * crossing the boundary mask is to pad the previous one
@@ -473,7 +472,6 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
 			prev->length += pad_len;
 			iova_len += pad_len;
 		}
-#endif
 
 		iova_len += s_length;
 		prev = s;

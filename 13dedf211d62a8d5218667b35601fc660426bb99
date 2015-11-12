@@ -340,6 +340,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_022b6a5f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T08:01:35Z",
+      "side": 1,
+      "message": "_prepare and _unprepare cannot be called in interrupt context. Some clock driver does part of the work in _prepare / _unprepare and calling enable/disable is not enough. On oak, _prepare/_unprepare are no-ops.\n\nIf VPU HW times out on sending the interrupt, indeed the driver should disable irq and reset the hardware. Andrew. Please fix that in the driver.\n\nFor your recommendation, it will work if turning off the clock in _send() won\u0027t stall VPU processing logic. Andrew should answer it. Take s5p-mfc as an example. Turning off the clock after sending the command to MFC will stall MFC and no interrupt will be generated.\n\npm_runtime_ function cannot be called in interrupt context.",
+      "parentUuid": "bbeb4762_e15526d1",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

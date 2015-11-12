@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb005ff1_9b4feb3b",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:34:40Z",
+      "side": 1,
+      "message": "s/yuv_fmt/input_fourcc/. See the comment in mtk_vcodec_enc.c. Let\u0027s change the format to fourcc and update VPU.",
+      "revId": "6b7c6eff18ddb94b323b7ae9252d182388387a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_7c265965",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:34:40Z",
+      "side": 1,
+      "message": "venc_h264_vpu_config and venc_h264_vpu_buf are shared between AP and VPU. Right? s/unsigned int/u32/",
+      "revId": "6b7c6eff18ddb94b323b7ae9252d182388387a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

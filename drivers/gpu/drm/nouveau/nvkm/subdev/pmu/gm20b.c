@@ -2586,6 +2586,8 @@ gm20b_pmu_fini(struct nvkm_object *object, bool suspend)
 	nvkm_timer_alarm_cancel(priv, &priv->alarm);
 
 	if (suspend) {
+		gk20a_get_elpg_statistics(priv);
+
 		cancel_work_sync(&priv->base.recv.work);
 		cancel_work_sync(&priv->pg_init);
 		mutex_lock(&priv->isr_mutex);

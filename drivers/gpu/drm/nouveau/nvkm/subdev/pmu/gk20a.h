@@ -780,6 +780,9 @@ struct gk20a_pmu_priv {
 	void *pmu_chip_data;
 	int (*pmu_setup_elpg)(struct nvkm_pmu *pmu);
 	struct dentry *dbgfs_dir;
+	u64 pg_ingating_time_us;
+	u64 pg_ungating_time_us;
+	u32 pg_gating_cnt;
 };
 
 struct gating_desc {
@@ -882,6 +885,9 @@ gk20a_pmu_debugfs_register(struct gk20a_pmu_priv *priv);
 
 void
 gk20a_pmu_debugfs_unregister(struct gk20a_pmu_priv *priv);
+
+void gk20a_get_elpg_statistics(struct gk20a_pmu_priv *priv);
+
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 
 #endif

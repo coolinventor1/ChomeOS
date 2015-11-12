@@ -2973,6 +2973,18 @@ gk20a_pmu_pgob(struct nvkm_pmu *pmu, bool enable)
 {
 }
 
+void gk20a_get_elpg_statistics(struct gk20a_pmu_priv *priv)
+{
+	struct pmu_pg_stats stats;
+
+	gk20a_copy_from_dmem(priv, priv->stat_dmem_offset,
+		(u8 *)&stats, sizeof(struct pmu_pg_stats), 0);
+
+	priv->pg_ingating_time_us += stats.pg_ingating_time_us;
+	priv->pg_ungating_time_us += stats.pg_ungating_time_us;
+	priv->pg_gating_cnt += stats.pg_gating_cnt;
+}
+
 static int elpg_stats_show(struct seq_file *s, void *data)
 {
 	struct gk20a_pmu_priv *priv = s->private;
@@ -3037,8 +3049,15 @@ static int elpg_stats_show(struct seq_file *s, void *data)
 		nv_rd32(pmu, 0x0010a508 + 4 * 16));
 	seq_printf(s, "pmu_pmu_idle_count_r(7): 0x%08x\n",
 		nv_rd32(pmu, 0x0010a508 + 7 * 16));
-	seq_printf(s, "PG threshold value: 0x%08x\n\n\n",
+	seq_printf(s, "PG threshold value: 0x%08x\n",
 		nv_rd32(pmu, 0x0010a6c0 + ENGINE_GR_GK20A * 4));
+
+	seq_printf(s, "Time in ELPG: %llu us\n",
+			priv->pg_ingating_time_us + stats.pg_ingating_time_us);
+	seq_printf(s, "Time out of ELPG: %llu us\n",
+			priv->pg_ungating_time_us + stats.pg_ungating_time_us);
+	seq_printf(s, "ELPG transistions: %u\n",
+			priv->pg_gating_cnt + stats.pg_gating_cnt);
 
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
@@ -3198,6 +3217,9 @@ gk20a_pmu_fini(struct nvkm_object *object, bool suspend)
 	struct nvkm_mc *pmc = nvkm_mc(object);
 
 	nvkm_timer_alarm_cancel(priv, &priv->alarm);
+
+	if (suspend)
+		gk20a_get_elpg_statistics(priv);
 
 	cancel_work_sync(&priv->base.recv.work);
 	cancel_work_sync(&priv->pg_init);

@@ -530,6 +530,23 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_e25526d1",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-12T09:35:21Z",
+      "side": 1,
+      "message": "s/yuv_fmt/input_fourcc/. See the comment in mtk_vcodec_enc.c. Let\u0027s change the format to fourcc and update VPU.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_22b30ec4",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.h",
         "patchSetId": 96

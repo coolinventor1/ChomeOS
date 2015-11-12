@@ -2993,11 +2993,6 @@ static int elpg_stats_show(struct seq_file *s, void *data)
 	struct pmu_pg_stats stats;
 	int ret;
 
-	if (!priv->pmu_ready) {
-		nv_error(pmu, "PMU not ready\n");
-		return -EAGAIN;
-	}
-
 	ret = pm_runtime_get_sync(dev);
 	if (ret < 0) {
 		nv_error(pmu, "power up gpu failed: %d\n", ret);

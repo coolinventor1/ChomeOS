@@ -322,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_e15526d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-12T06:28:11Z",
+      "side": 1,
+      "message": "I thought we have two problems:\n\n (1) sometimes the handler wakes up the _send() thread so fast, the _send() thread manages to turn off the clock before the irq handler has had a chance to write to the register to clear the interrupt. \u003d\u003e hang in vpu_cfg_writel()\n\n (2) sometimes we do not handle the irq fast enough and/or is interrupted, and the wait_event_interruptible_timeout() aborts, causing the _send() thread to disable clocks before we even service the irq. \u003d\u003e hang in vpu_cfg_readl()\n\nSo, my original recommendation was to do _enable()/_disable() [and potentially pm_runtime_get/_put()] in both _send thread *and* the irq handler. Enables/disables are refcounts, so they can nest.  This will ensure the clocks are always on when you need them.\n\nBut perhaps a better way is to just synchronize the irq after aborting wait_event_interruptible_timeout().\n\nTo do this you could use disable_irq() (with a matching enable_irq() before sending the request), or, if this irq is shared (and thus you want to keep it enabled for some other reason), you can do some form of:\n\n /* disable this ipi irq source */\n synchronize_irq();\n\nIn any case, I don\u0027t understand what this has to do with _prepare/_unprepared()?",
+      "parentUuid": "1b06130b_fc86e982",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "768f267d_2f8e09e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 100

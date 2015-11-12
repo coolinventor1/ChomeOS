@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d67c5259_05ae34a8",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Maybe add || COMPILE_TEST here and select MTK_INFRACFG as MTK_SCPSYS above does?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db11db43_3dc1fb54",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Better handle the error gracefully. Return the error code and check for it at the call site.",
+      "range": {
+        "startLine": 2737,
+        "startChar": 3,
+        "endLine": 2737,
+        "endChar": 13
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36220e8b_08ebc7a0",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "This can never happen, cmdq_core_get_clk_map doesn\u0027t return if any clk_get fails.",
+      "range": {
+        "startLine": 2748,
+        "startChar": 5,
+        "endLine": 2748,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "368beea4_7df077f9",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Return the error value.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "368beea4_9d1b8301",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Do not ignore of_iomap errors.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67fde4b_04155818",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Are all of these includes necessary? On a first glance, I see no reason for debugfs, seq_file, cdev, and sched for example.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "169a6aee_bf2673f7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "This notifier block should be embedded in the context structure. The notifier callback can then retrieve the context from the notifier_block pointer with the container_of() macro.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6bf9630_6624508c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "This indirection seems unnecessary to me.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6bf9630_06275c92",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be done here at all. Instead, call register_pm_notifier from the probe function, with the notifier block embedded in the driver context structure.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "569062ca_014aaca8",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Why is this a function?",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d67c5259_45b03c03",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Not necessary. The \"z\" in kzalloc stands for \"fill with zeroes\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "368beea4_fd03a799",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "These parentheses are not necessary.",
+      "range": {
+        "startLine": 22,
+        "startChar": 36,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db11db43_fdb14309",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Better do not use the posix types in kernel code. Instead, use unsigned int or u32 if necessary.",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "569062ca_a13ad817",
+        "filename": "include/soc/mediatek/cmdq/cmdq_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Why not int? Better not use userspace types here, in-kernel signed 32-bit integers are s32 or __s32 for potentially userspace-visible headers.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db11db43_1dad17ab",
+        "filename": "include/soc/mediatek/cmdq/cmdq_event.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem to be needed here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "169a6aee_9f21b7e4",
+        "filename": "include/soc/mediatek/cmdq/cmdq_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1134514
+      },
+      "writtenOn": "2015-11-12T09:54:11Z",
+      "side": 1,
+      "message": "Check Documentation/kernel-doc-nano-HOWTO.txt for kerneldoc comment formatting. The subject should start with the function name or struct, the \"Parameter:\" is not necessary, arguments should start with @. \"/**\" should only be used if the comment is in kerneldoc format.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 7
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

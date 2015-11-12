@@ -176,7 +176,7 @@ static int nau8825_pump_event(struct snd_soc_dapm_widget *w,
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
 		/* Prevent startup click by letting charge pump to ramp up */
-		msleep(10);
+		//msleep(50);
 		break;
 	default:
 		return -EINVAL;

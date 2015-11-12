@@ -16,6 +16,24 @@
       "revId": "4ddb7fb98677229f0ad37d101ce6f6111200ae98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_8588a60a",
+        "filename": "include/linux/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2015-11-12T04:52:20Z",
+      "side": 0,
+      "message": "This can be fixed by cherry-picking two more patches: CL:312014 CL:312015",
+      "parentUuid": "5bfc0b2b_de9a05df",
+      "revId": "4ddb7fb98677229f0ad37d101ce6f6111200ae98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

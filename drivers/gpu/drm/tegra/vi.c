@@ -14,6 +14,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <linux/of.h>
+#include <linux/of_device.h>
+#include <linux/of_platform.h>
 #include <linux/delay.h>
 #include <linux/clk.h>
 #include <linux/clk/tegra.h>
@@ -25,7 +28,9 @@
 #include <linux/iommu.h>
 #include <linux/regulator/consumer.h>
 #include <soc/tegra/pmc.h>
-
+#include <soc/tegra/tegra_emc.h>
+#include <soc/tegra/mc.h>
+#include <dt-bindings/memory/tegra210-mc.h>
 #include "drm.h"
 #include "vi.h"
 
@@ -34,6 +39,7 @@
 struct vi_config {
 	u32 class_id;
 	int powergate_id;
+	int mc_client_id;
 	const struct host1x_client_clock *clocks;
 };
 
@@ -46,12 +52,15 @@ struct vi {
 	struct device *dev;
 	struct clk *clk;
 	struct clk *plld_clk;
+	struct clk *cbus_clk;
+	struct clk *emc_clk;
 	struct reset_control *rst;
 	struct regulator *reg;
 
 	struct notifier_block slcg_notifier;
 
 	struct iommu_domain *domain;
+        struct tegra_mc *mc;
 
 	/* Platform configuration */
 	struct vi_config *config;
@@ -105,6 +114,8 @@ static int vi_power_off(struct device *dev)
 		return err;
 	}
 
+	clk_disable_unprepare(vi->emc_clk);
+	clk_disable_unprepare(vi->cbus_clk);
 	clk_disable_unprepare(vi->clk);
 	host1x_module_disable_clocks(&vi->client.base);
 
@@ -128,6 +139,17 @@ static int vi_power_on(struct device *dev)
 	if (err)
 		goto err_enable_vi_clk;
 
+	err = clk_prepare_enable(vi->cbus_clk);
+	if (err < 0) {
+		dev_err(dev, "failed to enable vi cbus clk\n");
+		goto cbus_enable_fail;
+	}
+	err = clk_prepare_enable(vi->emc_clk);
+	if (err < 0) {
+		dev_err(dev, "failed to enable vi emc clk\n");
+		goto emc_enable_fail;
+	}
+
 	err = regulator_enable(vi->reg);
 	if (err) {
 		dev_err(dev, "enable csi regulator failed.\n");
@@ -139,6 +161,10 @@ static int vi_power_on(struct device *dev)
 	return 0;
 
 err_enable_regulator:
+	clk_disable_unprepare(vi->emc_clk);
+emc_enable_fail:
+	clk_disable_unprepare(vi->cbus_clk);
+cbus_enable_fail:
 	clk_disable_unprepare(vi->clk);
 err_enable_vi_clk:
 	host1x_module_disable_clocks(&vi->client.base);
@@ -278,9 +304,73 @@ static int vi_exit(struct host1x_client *client)
 	return 0;
 }
 
+static int vi_get_clk_rate(struct host1x_client *client, u64 *data, u32 type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vi *vi = to_vi(drm);
+
+	switch (type) {
+	case DRM_TEGRA_REQ_TYPE_CLK_HZ:
+		*data = clk_get_rate(vi->cbus_clk);
+		break;
+	case DRM_TEGRA_REQ_TYPE_BW_KBPS:
+		*data = clk_get_rate(vi->emc_clk);
+		break;
+	default:
+		dev_err(vi->dev, "Unknown Clock request type\n");
+		return -EINVAL;
+	}
+	return 0;
+}
+
+static int vi_set_clk_rate(struct host1x_client *client, u64 data, u32 type)
+{
+	struct tegra_drm_client *drm = host1x_to_drm_client(client);
+	struct vi *vi = to_vi(drm);
+
+	switch (type) {
+	case DRM_TEGRA_REQ_TYPE_CLK_HZ:
+		return clk_set_rate(vi->cbus_clk, data);
+	case DRM_TEGRA_REQ_TYPE_BW_KBPS:
+		return clk_set_rate(vi->emc_clk,
+				tegra_emc_bw_to_freq_req(data) * 1000);
+	case DRM_TEGRA_REQ_TYPE_HARDISO_LA_BW:
+	{
+#ifdef CONFIG_TEGRA_MC
+		int ret;
+
+		/* Set latency allowance for given BW of ISP clients */
+		ret = tegra_la_set_camera_la(vi->mc, vi->config->mc_client_id,
+			   data, 1);
+		if (ret) {
+			dev_err(vi->dev,
+				"%s: failed to set hard la for %llu KBps\n",
+				__func__, data);
+			return -EINVAL;
+		}
+#endif
+		return 0;
+	}
+	case DRM_TEGRA_REQ_TYPE_SOFTISO_LA_BW:
+	{
+#ifdef CONFIG_TEGRA_MC
+		dev_err(vi->dev, "%s: VI does not support Soft ISO",__func__);
+		return -EINVAL;
+#endif
+		return 0;
+	}
+
+	default:
+		dev_err(vi->dev, "Unknown Clock request type\n");
+		return -EINVAL;
+	}
+}
+
 static const struct host1x_client_ops vi_client_ops = {
 	.init = vi_init,
 	.exit = vi_exit,
+	.set_clk_rate = vi_set_clk_rate,
+	.get_clk_rate = vi_get_clk_rate,
 };
 
 static int vi_open_channel(struct tegra_drm_client *client,
@@ -317,9 +407,25 @@ static const struct tegra_drm_client_ops vi_ops = {
 	.reset = vi_reset,
 };
 
+static const struct host1x_client_clock vi_t210_clocks[] = {
+	{
+		.clk_name = "vi_cbus",
+		.default_rate = 217600000,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ),
+	}, {
+		.clk_name = "emc",
+		.default_rate = 204000000,
+		.valid_constraint_types =
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ) |
+			BIT(HOST1X_USER_CONSTRAINT_TYPE_BW_KBPS),
+	},
+};
+
 static const struct vi_config vi_t210_config = {
 	.class_id = HOST1X_CLASS_VI,
 	.powergate_id = TEGRA_POWERGATE_VENC,
+	.mc_client_id = TEGRA_CLIENT_VIW,
 	.clocks = vi_t210_clocks,
 };
 
@@ -336,6 +442,8 @@ static int vi_probe(struct platform_device *pdev)
 	struct host1x_syncpt **syncpts;
 	struct resource *regs;
 	struct vi *vi;
+	struct device_node *np;
+	struct platform_device *mc_pdev;
 	int err;
 
 	if (!dev->of_node) {
@@ -382,6 +490,13 @@ static int vi_probe(struct platform_device *pdev)
 		err = PTR_ERR(vi->reg);
 		return err;
 	}
+	vi->cbus_clk = devm_clk_get(dev, "vi_cbus");
+	if (IS_ERR(vi->cbus_clk))
+		return PTR_ERR(vi->cbus_clk);
+
+	vi->emc_clk = devm_clk_get(dev, "emc");
+	if (IS_ERR(vi->emc_clk))
+		return PTR_ERR(vi->emc_clk);
 
 	INIT_LIST_HEAD(&vi->client.base.list);
 	vi->client.base.ops = &vi_client_ops;
@@ -401,6 +516,25 @@ static int vi_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, vi);
 
+	np = of_parse_phandle(pdev->dev.of_node, "mc-clients", 0);
+	if (!np) {
+		dev_err(&pdev->dev, "Can't get mc node");
+		return -ENODEV;
+	}
+
+	mc_pdev = of_find_device_by_node(np);
+	if (!mc_pdev) {
+		dev_err(&pdev->dev, "Can't get mc node");
+		err = -ENODEV;
+		goto err_find_mc;
+	}
+
+	vi->mc = platform_get_drvdata(mc_pdev);
+	if (!vi->mc) {
+		dev_err(&pdev->dev, "Can't get mc driver data");
+		err = -EPROBE_DEFER;
+		goto err_find_mc;
+	}
 	err = host1x_client_register(&vi->client.base);
 	if (err < 0) {
 		dev_err(dev, "failed to register host1x client: %d\n", err);
@@ -418,6 +552,7 @@ static int vi_probe(struct platform_device *pdev)
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_set_autosuspend_delay(dev, 5000);
 
+	of_node_put(np);
 	dev_info(&pdev->dev, "initialized");
 
 	return 0;
@@ -427,6 +562,9 @@ error_client_unregister:
 error_slcg:
 	tegra_slcg_unregister_notifier(vi->config->powergate_id,
 				       &vi->slcg_notifier);
+err_find_mc:
+	of_node_put(np);
+
 	return err;
 }
 
@@ -460,20 +598,6 @@ static int __maybe_unused vi_runtime_resume(struct device *dev)
 	return vi_power_on(dev);
 }
 
-static const struct host1x_client_clock vi_t210_clocks[] = {
-	{
-		.clk_name = "vi_cbus",
-		.default_rate = 217600000,
-		.valid_constraint_types =
-			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ),
-	}, {
-		.clk_name = "emc",
-		.default_rate = 204000000,
-		.valid_constraint_types =
-			BIT(HOST1X_USER_CONSTRAINT_TYPE_HZ) |
-			BIT(HOST1X_USER_CONSTRAINT_TYPE_BW_KBPS),
-	},
-};
 static const struct dev_pm_ops vi_pm_ops = {
 	SET_RUNTIME_PM_OPS(vi_runtime_suspend, vi_runtime_resume, NULL)
 };

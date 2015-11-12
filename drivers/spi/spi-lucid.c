@@ -9,6 +9,7 @@
 #include <linux/gpio.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/of_gpio.h>
 #include <linux/platform_device.h>
 #include <linux/poll.h>
@@ -18,6 +19,9 @@
 #include <linux/workqueue.h>
 
 #include <linux/spi/spi-lucid.h>
+
+// TODO(cecille): Add a new device / read / poll / mmap function for feature
+// data, along with a separate wait queue and buffer.
 
 #define DEBUG 1
 
@@ -30,6 +34,11 @@
 #define LUCID_SPI_RUN_FREQ  19200000
 #define LUCID_SPI_TEST_FREQ  2400000
 
+// Load different FW for factory test
+// Factory test FW sends boot ack then a report.
+// Regular FW sends boot ack then packetized data.
+#define LUCID_SPI_FW_FILE_R0_FACTORY "Lucid_sensor_hub_R0_test.mvcmd"
+#define LUCID_SPI_FW_FILE_R1_FACTORY "Lucid_sensor_hub_R1_test.mvcmd"
 #define LUCID_SPI_FW_FILE_R0 "Lucid_sensor_hub_R0.mvcmd"
 #define LUCID_SPI_FW_FILE_R1 "Lucid_sensor_hub_R1.mvcmd"
 
@@ -48,6 +57,35 @@
 #define LUCID_SPI_MAJOR 153
 
 #define LUCID_SPI_MAX_BUFFER_SIZE 1024
+#define LUCID_SPI_PACKET_SIZE 192
+
+
+enum lucid_spi_packet_type {
+	LUCID_SPI_PACKET_TYPE_LEFT_FEATURE,
+	LUCID_SPI_PACKET_TYPE_RIGHT_FEATURE,
+	LUCID_SPI_PACKET_TYPE_IMU_DATA,
+	LUCID_SPI_PACKET_TYPE_FRAME_TIME,
+};
+
+struct lucid_spi_packet_header {
+	uint8_t packet_type;
+	uint8_t count;
+	uint16_t checksum;
+} __attribute__((packed));
+
+struct lucid_spi_packet_imu_xyz {
+	uint32_t x;
+	uint32_t y;
+	uint32_t z;
+} __attribute__((packed));
+
+struct lucid_spi_imu_packet {
+  struct lucid_spi_packet_header header;
+	struct lucid_spi_packet_imu_xyz accel_data;
+	struct lucid_spi_packet_imu_xyz gyro_data;
+	uint64_t accel_timestamp;
+	uint64_t gyro_timestamp;
+} __attribute__((packed));
 
 struct lucid_spi {
 	struct spi_device *spi_dev;	// Spi device from base driver.
@@ -67,7 +105,13 @@ struct lucid_spi {
 	volatile bool data_ready;	// SPI data available and unread.
 	wait_queue_head_t wait_queue_read;  // Signal SPI data ready for read.
 	wait_queue_head_t wait_queue_poll;  // Signal SPI data ready for poll.
-	char buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
+	uint8_t buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
+	struct lucid_sensor_hub_mmap_memory imu_data;  // MMAPable area.
+	char *char_buffer;		// Points at buffer.
+	struct lucid_spi_imu_packet *imu_packet;  // Points at buffer.
+	bool factory_test;		// If true, loads different FW, expects
+					// test results rather than packets.
+	struct mutex imu_lock;		// Read/IRQ lock on imu buffer.
 };
 
 /**
@@ -120,6 +164,91 @@ static int lucid_spi_read_from_spi(struct spi_device *spi_dev, void* buffer,
 }
 
 /**
+ * lucid_spi_fill_imu() -	Puts IMU data from packet into MMAP area.
+ * @lucid_spi:			Driver data structure.
+ *
+ */
+static void lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
+{
+	int fill_buffer_id;
+	struct lucid_sensor_hub_raw_double_buffer *accel =
+			&lucid_spi->imu_data.accel;
+	struct lucid_sensor_hub_raw_double_buffer *gyro =
+			&lucid_spi->imu_data.gyro;
+	// The lock is to prevent the fill_imu and read from happening at the
+	// same time, so read doesn't have to deal with the timestamp fences.
+	// For mmap, user is responsible for checking memory by
+	// using the indicated buffer and also checking the timestamp fences
+	// and re-reading the memory if the buffer is being updated.
+	// With the mmap, this will be rare, and will only occur if two
+	// interrupts occur between reading the valid buffer number and the
+	// completion of the buffer read.  For the GPU, the read of the entire
+	// mmaped area is atomic and therefore the buffer will always be valid.
+	mutex_lock(&lucid_spi->imu_lock);
+
+	// Accel.
+	fill_buffer_id = accel->valid_buffer_num == 0 ?  1 : 0;
+	accel->buffer[fill_buffer_id].timestamp =
+			lucid_spi->imu_packet->accel_timestamp;
+	wmb();
+	accel->buffer[fill_buffer_id].x =
+			lucid_spi->imu_packet->accel_data.x;
+	accel->buffer[fill_buffer_id].y =
+			lucid_spi->imu_packet->accel_data.y;
+	accel->buffer[fill_buffer_id].z =
+			lucid_spi->imu_packet->accel_data.z;
+	accel->buffer[fill_buffer_id].error_code = 0;
+	wmb();
+	accel->buffer[fill_buffer_id].timestamp_end =
+			lucid_spi->imu_packet->accel_timestamp;
+	wmb();
+	accel->valid_buffer_num = fill_buffer_id;
+	wmb();
+
+	// Gyro.
+	fill_buffer_id = gyro->valid_buffer_num == 0 ?  1 : 0;
+	gyro->buffer[fill_buffer_id].timestamp =
+			lucid_spi->imu_packet->gyro_timestamp;
+	wmb();
+	gyro->buffer[fill_buffer_id].x =
+			lucid_spi->imu_packet->gyro_data.x;
+	gyro->buffer[fill_buffer_id].y =
+			lucid_spi->imu_packet->gyro_data.y;
+	gyro->buffer[fill_buffer_id].z =
+			lucid_spi->imu_packet->gyro_data.z;
+	gyro->buffer[fill_buffer_id].error_code = 0;
+	wmb();
+	gyro->buffer[fill_buffer_id].timestamp_end =
+			lucid_spi->imu_packet->gyro_timestamp;
+	wmb();
+	gyro->valid_buffer_num = fill_buffer_id;
+	wmb();
+
+	mutex_unlock(&lucid_spi->imu_lock);
+}
+
+/**
+ * lucid_spi_parse_packet() -	Puts data read from buffer into MMAP area.
+ * @lucid_spi:			Driver data structure.
+ *
+ * Return:			Linux error code.
+ */
+static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
+{
+	switch (lucid_spi->imu_packet->header.packet_type) {
+	case LUCID_SPI_PACKET_TYPE_IMU_DATA:
+		lucid_spi_fill_imu(lucid_spi);
+		break;
+	case LUCID_SPI_PACKET_TYPE_LEFT_FEATURE:
+	case LUCID_SPI_PACKET_TYPE_RIGHT_FEATURE:
+	case LUCID_SPI_PACKET_TYPE_FRAME_TIME:
+	default:
+		break;
+	}
+	return 0;
+}
+
+/**
  * lucid_spi_wq_func()	Work queue function for bottom half of interrupt.
  *			Reads data from spi after notification from device.
  * @work:		Work struct describing the task. MUST be the work_struct
@@ -130,14 +259,21 @@ void lucid_spi_wq_func(struct work_struct *work)
 {
 	struct lucid_spi *lucid_spi =
 			container_of(work, struct lucid_spi, work);
+	int size = LUCID_SPI_PACKET_SIZE;
+	if (lucid_spi->factory_test)
+		size = LUCID_SPI_MAX_BUFFER_SIZE;
 
 	lucid_spi_debug("in the wq");
 	usleep_range(10000,20000);
 
 	lucid_spi_read_from_spi(lucid_spi->spi_dev, lucid_spi->buffer,
 				LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_RUN_FREQ);
-	lucid_spi->buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;  // Null terminate.
-	lucid_spi_debug("Myriad output: %s\n", lucid_spi->buffer);
+	if (lucid_spi->factory_test) {
+		lucid_spi->char_buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;
+		lucid_spi_debug("Myriad output: %s\n", lucid_spi->char_buffer);
+	} else {
+		lucid_spi_parse_packet(lucid_spi);
+	}
 	lucid_spi->data_ready = true;
 	wake_up_poll(&lucid_spi->wait_queue_poll, POLLIN);
 	wake_up_interruptible(&lucid_spi->wait_queue_read);
@@ -193,11 +329,21 @@ static int lucid_spi_boot_from_os(struct lucid_spi *lucid_spi)
 	int err;
 	char *filename_R0 = LUCID_SPI_FW_FILE_R0;
 	char *filename_R1 = LUCID_SPI_FW_FILE_R1;
+	char *filename_R0_factory = LUCID_SPI_FW_FILE_R0_FACTORY;
+	char *filename_R1_factory = LUCID_SPI_FW_FILE_R1_FACTORY;
 	char *filename;
-	if (lucid_spi->board_rev == 0)
-		filename = filename_R0;
-	else
-		filename = filename_R1;
+	if (lucid_spi->board_rev == 0) {
+		if (lucid_spi->factory_test)
+			filename = filename_R0_factory;
+		else
+			filename = filename_R0;
+	}
+	else {
+		if (lucid_spi->factory_test)
+			filename = filename_R1_factory;
+		else
+			filename = filename_R1;
+	}
 
 	err = request_firmware(&fw, filename, &lucid_spi->spi_dev->dev);
 	if (err) {
@@ -277,6 +423,7 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 		lucid_spi_err("Could not read boot parameters from user");
 		return -EINVAL;
 	}
+	lucid_spi->factory_test = params.factory_test;
 
 	if (params.fd < 0)
 		err = lucid_spi_boot_from_os(lucid_spi);
@@ -363,12 +510,26 @@ static unsigned int lucid_spi_poll(struct file *filep,
 	return lucid_spi->data_ready ? POLLIN : 0;
 }
 
+/**
+ * lucid_spi_read() -	Copies data to user on read() call.
+ * @filep:		File pointer - contains lucid_spi in private_data.
+ * @buf:		Place to copy data (user memory).
+ * @len:		Size of buf in bytes.
+ * @offset:		Offset into data (unused).
+ *
+ * If this is a factory test, the read function copies back the data directly
+ * (Myriad sends back a string).  If this is not a factory test, Myriad is
+ * sending back IMU data.  This is copied into the mmap buffer at the interrupt.
+ * Read sends back the most recent accel and gyro sample as ai
+ * lucid_sensor_hub_read_struct.
+ *
+ * Returns:		Number of bytes copied into buffer.
+ */
 static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 			      loff_t *offset)
 {
 	struct lucid_spi *lucid_spi = filep->private_data;
 	int uncopied_bytes;
-	int string_len;
 
 	if ((filep->f_flags && O_NONBLOCK) && !lucid_spi->data_ready)
 		return -EAGAIN;
@@ -379,10 +540,38 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	wait_event_interruptible(lucid_spi->wait_queue_read,
 				 lucid_spi->data_ready);
 
-	string_len = strlen(lucid_spi->buffer) + 1;
-	len = len > string_len ? string_len : len;
-	uncopied_bytes = copy_to_user(buf, lucid_spi->buffer, len);
+	if (lucid_spi->factory_test) {
+		int string_len = strlen(lucid_spi->buffer) + 1;
+		len = len > string_len ? string_len : len;
+		uncopied_bytes = copy_to_user(buf, lucid_spi->buffer, len);
+	} else {
+		int valid_buffer;
+		struct lucid_sensor_hub_raw_sample *raw;
+		struct lucid_sensor_hub_read_format out;
+		if (len < sizeof(struct lucid_sensor_hub_read_format))
+			return 0;
 
+		mutex_lock(&lucid_spi->imu_lock);
+
+		// Accel.
+		valid_buffer = lucid_spi->imu_data.accel.valid_buffer_num;
+		raw = &lucid_spi->imu_data.accel.buffer[valid_buffer];
+		out.accel.timestamp = raw->timestamp;
+		out.accel.x = raw->x;
+		out.accel.y = raw->y;
+		out.accel.z = raw->z;
+
+		// Gyro.
+		valid_buffer = lucid_spi->imu_data.gyro.valid_buffer_num;
+		raw = &lucid_spi->imu_data.gyro.buffer[valid_buffer];
+		out.gyro.timestamp = raw->timestamp;
+		out.gyro.x = raw->x;
+		out.gyro.y = raw->y;
+		out.gyro.z = raw->z;
+
+		uncopied_bytes = copy_to_user(buf, &out, sizeof(out));
+		mutex_unlock(&lucid_spi->imu_lock);
+	}
 	lucid_spi->data_ready = false;
 	return len - uncopied_bytes;
 }
@@ -620,7 +809,14 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 
 	lucid_spi_set_board_rev(lucid_spi);
 
+	lucid_spi->char_buffer = (char *)lucid_spi->buffer;
+	lucid_spi->imu_packet =
+			(struct lucid_spi_imu_packet *)lucid_spi->buffer;
+	mutex_init(&lucid_spi->imu_lock);
+
 	lucid_spi->boot_mode = false;
+	lucid_spi->factory_test = false;
+
 	INIT_WORK(&lucid_spi->work, lucid_spi_wq_func);
 
 	return 0;

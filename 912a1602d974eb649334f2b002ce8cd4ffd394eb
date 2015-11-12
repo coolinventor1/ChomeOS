@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb2e9f8f_2b73f934",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/mvm/sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1113774
+      },
+      "writtenOn": "2015-11-12T17:35:44Z",
+      "side": 1,
+      "message": "hardcode",
+      "range": {
+        "startLine": 1459,
+        "startChar": 28,
+        "endLine": 1459,
+        "endChar": 37
+      },
+      "revId": "912a1602d974eb649334f2b002ce8cd4ffd394eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

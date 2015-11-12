@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "569062ca_c13fe406",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-12T09:35:20Z",
+      "side": 1,
+      "message": "I\u0027ll remove the spaces before the define.",
+      "revId": "21e139558d6eec89111db5770691bf13bf25c3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

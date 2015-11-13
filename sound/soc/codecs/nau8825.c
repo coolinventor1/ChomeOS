@@ -185,6 +185,13 @@ static int nau8825_pump_event(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
+static int nau8825_delay(struct snd_soc_dapm_widget *w,
+	struct snd_kcontrol *kcontrol, int event)
+{
+	msleep(50);
+	return 0;
+}
+
 static const char * const nau8825_adc_decimation[] = {
 	"32", "64", "128", "256"
 };
@@ -302,6 +309,8 @@ static const struct snd_soc_dapm_widget nau8825_dapm_widgets[] = {
 
 	SND_SOC_DAPM_OUTPUT("HPOL"),
 	SND_SOC_DAPM_OUTPUT("HPOR"),
+
+	SND_SOC_DAPM_PGA_S("DELAY1", 1, SND_SOC_NOPM, 0, 0, nau8825_delay, SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMU),
 };
 
 static const struct snd_soc_dapm_route nau8825_dapm_routes[] = {
@@ -331,8 +340,10 @@ static const struct snd_soc_dapm_route nau8825_dapm_routes[] = {
 	{"Output Driver R Stage 1", NULL, "ADACR"},
 	{"Output Driver L Stage 2", NULL, "Output Driver L Stage 1"},
 	{"Output Driver R Stage 2", NULL, "Output Driver R Stage 1"},
-	{"Output Driver L Stage 3", NULL, "Output Driver L Stage 2"},
-	{"Output Driver R Stage 3", NULL, "Output Driver R Stage 2"},
+	{"DELAY1", NULL, "Output Driver L Stage 2"},
+	{"DELAY1", NULL, "Output Driver R Stage 2"},
+	{"Output Driver L Stage 3", NULL, "DELAY1"},
+	{"Output Driver R Stage 3", NULL, "DELAY1"},
 	{"Output DACL", NULL, "Output Driver L Stage 3"},
 	{"Output DACR", NULL, "Output Driver R Stage 3"},
 	{"HPOL", NULL, "Output DACL"},

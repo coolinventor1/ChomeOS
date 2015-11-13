@@ -145,10 +145,15 @@ static int
 gf100_fermi_mthd_zbc_color(struct nvkm_object *object, void *data, u32 size)
 {
 	struct gf100_gr_priv *priv = (void *)object->engine;
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
 	union {
 		struct fermi_a_zbc_color_v0 v0;
 	} *args = data;
 	int ret;
+
+	if (pmu->disable_elpg);
+		pmu->disable_elpg(pmu);
 
 	mutex_lock(&priv->zbc_mutex);
 
@@ -187,7 +192,13 @@ gf100_fermi_mthd_zbc_color(struct nvkm_object *object, void *data, u32 size)
 		}
 	}
 
+	if (!ret)
+		pmu->save_zbc(pmu, ltc->zbc_max);
+
 	mutex_unlock(&priv->zbc_mutex);
+
+	if(pmu->enable_elpg)
+		pmu->enable_elpg(pmu);
 	return ret;
 }
 
@@ -195,10 +206,15 @@ static int
 gf100_fermi_mthd_zbc_depth(struct nvkm_object *object, void *data, u32 size)
 {
 	struct gf100_gr_priv *priv = (void *)object->engine;
+	struct nvkm_pmu *pmu = nvkm_pmu(priv);
+	struct nvkm_ltc *ltc = nvkm_ltc(priv);
 	union {
 		struct fermi_a_zbc_depth_v0 v0;
 	} *args = data;
 	int ret;
+
+	if (pmu->disable_elpg);
+		pmu->disable_elpg(pmu);
 
 	mutex_lock(&priv->zbc_mutex);
 
@@ -216,7 +232,13 @@ gf100_fermi_mthd_zbc_depth(struct nvkm_object *object, void *data, u32 size)
 		}
 	}
 
+	if (!ret)
+		pmu->save_zbc(pmu, ltc->zbc_max);
+
 	mutex_unlock(&priv->zbc_mutex);
+
+	if(pmu->enable_elpg)
+		pmu->enable_elpg(pmu);
 	return ret;
 }
 

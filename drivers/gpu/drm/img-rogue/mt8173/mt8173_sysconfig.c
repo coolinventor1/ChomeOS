@@ -48,6 +48,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 
+#include "pvrversion.h"
 #include "physheap.h"
 #include "pvrsrv_device.h"
 #include "rgxdevice.h"
@@ -64,8 +65,11 @@ static RGX_DATA			gsRGXData;
 static PVRSRV_DEVICE_CONFIG	gsDevice;
 static PVRSRV_SYSTEM_CONFIG	gsSysConfig;
 
-static PHYS_HEAP_FUNCTIONS	gsPhysHeapFuncs;
-static PHYS_HEAP_CONFIG		gsPhysHeapConfig;
+static PHYS_HEAP_FUNCTIONS  gsPhysHeapFuncs;
+static PHYS_HEAP_CONFIG     gsPhysHeapConfig;
+#if PVRVERSION_MIN >= 7
+static PHYS_HEAP_REGION     gsPhysHeapRegion;
+#endif
 
 static IMG_UINT32 gauiBIFTilingHeapXStrides[RGXFWIF_NUM_BIF_TILING_CONFIGS] = {
 	0, /* BIF tiling heap 1 x-stride */
@@ -247,6 +251,11 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
 
+	/* Make sure everything we don't care about is set to 0 */
+	memset(&gsSysConfig,0,sizeof(gsSysConfig));
+	memset(&gsDevice,0,sizeof(gsDevice));
+	memset(&gsPhysHeapConfig,0,sizeof(gsPhysHeapConfig));
+
 	/* Setup information about physical memory heap(s) we have */
 	gsPhysHeapFuncs.pfnCpuPAddrToDevPAddr = UMAPhysHeapCpuPAddrToDevPAddr;
 	gsPhysHeapFuncs.pfnDevPAddrToCpuPAddr = UMAPhysHeapDevPAddrToCpuPAddr;
@@ -255,12 +264,21 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	gsPhysHeapConfig.pszPDumpMemspaceName = "SYSMEM";
 	gsPhysHeapConfig.eType = PHYS_HEAP_TYPE_UMA;
 	gsPhysHeapConfig.psMemFuncs = &gsPhysHeapFuncs;
+#if PVRVERSION_MIN >= 7
+	gsPhysHeapConfig.hPrivData = NULL;
+	gsPhysHeapRegion.sStartAddr.uiAddr = 0;
+	gsPhysHeapRegion.uiSize = 0;
+
+	gsPhysHeapConfig.pasRegions = &gsPhysHeapRegion;
+#else
 	gsPhysHeapConfig.hPrivData = &gsSysConfig;
 	gsPhysHeapConfig.sStartAddr.uiAddr = 0;
 	gsPhysHeapConfig.uiSize = 0;
 
 	gsSysConfig.pasPhysHeaps = &gsPhysHeapConfig;
 	gsSysConfig.ui32PhysHeapCount = 1;
+#endif
+
 	gsSysConfig.pui32BIFTilingHeapConfigs = gauiBIFTilingHeapXStrides;
 	gsSysConfig.ui32BIFTilingHeapCount = IMG_ARR_NUM_ELEMS(gauiBIFTilingHeapXStrides);
 
@@ -279,6 +297,12 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	/* Setup RGX device */
 	gsDevice.eDeviceType = PVRSRV_DEVICE_TYPE_RGX;
 	gsDevice.pszName = "RGX";
+
+#if PVRVERSION_MIN >= 7
+	/* Device's physical heaps */
+	gsDevice.pasPhysHeaps       = &gsPhysHeapConfig;
+	gsDevice.ui32PhysHeapCount  = 1;
+#endif
 
 	gsDevice.ui32IRQ = mfg->rgx_irq;
 	gsDevice.bIRQIsShared = IMG_FALSE;
@@ -313,11 +337,6 @@ PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDev
 	gsSysConfig.pszSystemName = RGX_HW_SYSTEM_NAME;
 	gsSysConfig.uiDeviceCount = 1;
 	gsSysConfig.pasDevices = &gsDevice;
-
-	/* cache snooping */
-	gsSysConfig.eCacheSnoopingMode = 0;
-
-	gsSysConfig.uiSysFlags = 0;
 
 	/* Setup other system specific stuff */
 	*ppsSysConfig = &gsSysConfig;

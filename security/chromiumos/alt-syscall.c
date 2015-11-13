@@ -43,7 +43,20 @@ struct syscall_whitelist {
 		SYSCALL_WHITELIST_COMPAT(x)				\
 	}
 
+static unsigned int test_whitelist[] = {
+	__NR_exit,
+	__NR_exit_group,
+	__NR_open,
+	__NR_close,
+	__NR_read,
+};
+
+#ifdef CONFIG_COMPAT
+static unsigned int test_compat_whitelist[] = { };
+#endif
+
 static struct syscall_whitelist whitelists[] = {
+	SYSCALL_WHITELIST(test),
 };
 
 static int alt_syscall_apply_whitelist(const struct syscall_whitelist *wl,

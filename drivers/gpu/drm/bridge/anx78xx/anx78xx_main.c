@@ -159,16 +159,41 @@ static bool anx78xx_bridge_mode_fixup(struct drm_bridge *bridge,
 {
 	struct anx78xx *anx78xx = bridge_to_anx78xx(bridge);
 
-	if ((sp_get_link_bandwidth(anx78xx) < SP_LINK_5P4G &&
-	     mode->clock > 74250) || (mode->flags & DRM_MODE_FLAG_INTERLACE))
+	dev_dbg(&anx78xx->client->dev, "mode_fixup %d<%d; %d; %d\n",
+		sp_get_link_bandwidth(anx78xx), SP_LINK_5P4G,
+		mode->clock, mode->flags & DRM_MODE_FLAG_INTERLACE);
+
+	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
+		return false;
+
+	/* Max 720p at 2.7 Ghz, one lane */
+	if (sp_get_link_bandwidth(anx78xx) < SP_LINK_5P4G &&
+			mode->clock > 74250)
+		return false;
+
+	/* Max 1200p at 5.4 Ghz, one lane */
+	if (mode->clock > 154000)
 		return false;
 
 	return true;
 }
 
+static void anx78xx_bridge_disable(struct drm_bridge *bridge) {}
+static void anx78xx_bridge_post_disable(struct drm_bridge *bridge) {}
+static void anx78xx_bridge_mode_set(struct drm_bridge *bridge,
+				struct drm_display_mode *mode,
+				struct drm_display_mode *adjusted_mode) {}
+static void anx78xx_bridge_pre_enable(struct drm_bridge *bridge) {}
+static void anx78xx_bridge_enable(struct drm_bridge *bridge) {}
+
 static const struct drm_bridge_funcs anx78xx_bridge_funcs = {
 	.attach		= anx78xx_bridge_attach,
 	.mode_fixup	= anx78xx_bridge_mode_fixup,
+	.disable	= anx78xx_bridge_disable,
+	.post_disable	= anx78xx_bridge_post_disable,
+	.mode_set	= anx78xx_bridge_mode_set,
+	.pre_enable	= anx78xx_bridge_pre_enable,
+	.enable		= anx78xx_bridge_enable,
 };
 
 static int anx78xx_i2c_probe(struct i2c_client *client,

@@ -1210,6 +1210,29 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_ea08476f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-13T10:37:57Z",
+      "side": 1,
+      "message": "tid could be CMDQ_INVALID_THREAD, so check not CMDQ_INVALID_THREAD before access \u0026cqctx-\u003ethread[tid].",
+      "range": {
+        "startLine": 2444,
+        "startChar": 2,
+        "endLine": 2444,
+        "endChar": 29
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db11db43_3dc1fb54",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1587,6 +1610,52 @@
         "startChar": 14,
         "endLine": 53,
         "endChar": 22
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_44e060bc",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-13T10:37:57Z",
+      "side": 1,
+      "message": "shift is always CMDQ_THR_SHIFT, remove this parameter.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 23
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_a2dcbe61",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-13T10:37:57Z",
+      "side": 1,
+      "message": "shift is always CMDQ_THR_SHIFT, remove this parameter.",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 27
       },
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

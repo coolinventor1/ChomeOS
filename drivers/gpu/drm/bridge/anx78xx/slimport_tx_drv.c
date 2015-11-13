@@ -849,21 +849,6 @@ static int sp_tx_aux_rd(struct anx78xx *anx78xx, u8 len)
 	return sp_wait_aux_op_finish(anx78xx);
 }
 
-static u8 sp_tx_get_edid_block(struct anx78xx *anx78xx)
-{
-	struct device *dev = &anx78xx->client->dev;
-	u8 val;
-
-	sp_tx_aux_wr(anx78xx, 0x7e);
-	sp_tx_aux_rd(anx78xx, 0x01);
-	sp_reg_read(anx78xx, TX_P0, SP_DP_BUF_DATA0_REG, &val);
-	dev_dbg(dev, "EDID Block = %d\n", val + 1);
-
-	if (val > 3)
-		val = 1;
-	return val;
-}
-
 static int sp_edid_read(struct anx78xx *anx78xx, u8 offset,
 			u8 *buf)
 {
@@ -1021,7 +1006,16 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 
 	sp_addronly_set(anx78xx, false);
 
-	blocks = sp_tx_get_edid_block(anx78xx);
+	/* Read the number of blocks */
+	sp_tx_aux_wr(anx78xx, 0x7e);
+	sp_tx_aux_rd(anx78xx, 0x01);
+	sp_reg_read(anx78xx, TX_P0, SP_DP_BUF_DATA0_REG, &blocks);
+	blocks++;
+	/* FIXME: Why is this needed? Why not just cap to 4 if the reported value is >4 */
+	if (blocks > 4)
+		blocks = 1;
+	dev_dbg(dev, "EDID Block = %d\n", val);
+
 	/* for every block */
 	for (count = 0; count < blocks; count++) {
 		switch (count) {

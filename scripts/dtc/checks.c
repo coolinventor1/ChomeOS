@@ -187,13 +187,6 @@ out:
  * Utility check functions
  */
 
-/* A check which always fails, for testing purposes only */
-static inline void check_always_fail(struct check *c, struct node *dt)
-{
-	FAIL(c, "always_fail check");
-}
-TREE_CHECK(always_fail, NULL);
-
 static void check_is_string(struct check *c, struct node *root,
 			    struct node *node)
 {
@@ -668,8 +661,6 @@ static struct check *check_table[] = {
 
 	&avoid_default_addr_size,
 	&obsolete_chosen_interrupt_controller,
-
-	&always_fail,
 };
 
 static void enable_warning_error(struct check *c, bool warn, bool error)
@@ -711,6 +702,7 @@ void parse_checks_option(bool warn, bool error, const char *optarg)
 	int i;
 	const char *name = optarg;
 	bool enable = true;
+	bool is_all = streq(name, "all");
 
 	if ((strncmp(optarg, "no-", 3) == 0)
 	    || (strncmp(optarg, "no_", 3) == 0)) {
@@ -721,16 +713,18 @@ void parse_checks_option(bool warn, bool error, const char *optarg)
 	for (i = 0; i < ARRAY_SIZE(check_table); i++) {
 		struct check *c = check_table[i];
 
-		if (streq(c->name, name)) {
+		if (is_all || streq(c->name, name)) {
 			if (enable)
 				enable_warning_error(c, warn, error);
 			else
 				disable_warning_error(c, warn, error);
-			return;
+			if (!is_all)
+				return;
 		}
 	}
 
-	die("Unrecognized check name \"%s\"\n", name);
+	if (!is_all)
+		die("Unrecognized check name \"%s\"\n", name);
 }
 
 void process_checks(int force, struct boot_info *bi)

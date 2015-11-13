@@ -293,6 +293,15 @@ config SECTION_MISMATCH_WARN_ONLY
 
 	  If unsure, say Y.
 
+config DTC_WARN_ONLY
+	bool "Make dtc warnings non-fatal"
+	default y
+	help
+	  If you say N here, the build process will fail if there are any
+	  warnings during device tree files compilation.
+
+	  If unsure, say Y.
+
 #
 # Select this config option from the architecture Kconfig, if it
 # is preferred to always offer frame pointers as a config

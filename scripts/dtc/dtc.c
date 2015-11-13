@@ -95,8 +95,8 @@ static const char * const usage_opts_help[] = {
 	 "\t\tlegacy - \"linux,phandle\" properties only\n"
 	 "\t\tepapr  - \"phandle\" properties only\n"
 	 "\t\tboth   - Both \"linux,phandle\" and \"phandle\" properties",
-	"\n\tEnable/disable warnings (prefix with \"no-\")",
-	"\n\tEnable/disable errors (prefix with \"no-\")",
+	"\n\tEnable/disable warnings (prefix with \"no-\", use \"all\" to enable all warnings)",
+	"\n\tEnable/disable errors (prefix with \"no-\", use \"all\" to enable all errors)",
 	"\n\tPrint this help and exit",
 	"\n\tPrint version and exit",
 	NULL,

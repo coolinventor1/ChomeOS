@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f61b1659_0c583b08",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_3d0faf7a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_c102224d",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-10T12:07:28Z",
       "side": 1,
       "message": "nit: lowercase hex",
+      "range": {
+        "startLine": 35,
+        "startChar": 41,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_3be21756",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_c102224d",
       "range": {
         "startLine": 35,
         "startChar": 41,
@@ -82,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_1c4e3514",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1680aa4d_4c2a7f5d",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_bbbaa788",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -93,6 +159,24 @@
       "writtenOn": "2015-11-11T12:05:56Z",
       "side": 1,
       "message": "Why do we need to allocate the buffers in both sides? Can we allocate in the same side to simplify the code?",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_7bf41ff5",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Only the RC_CODEx buffers are in the VPU side. Because they are inside the VPU sram memory.",
+      "parentUuid": "fb005ff1_bbbaa788",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +200,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_bd5cdfca",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_fe0141e3",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_e6d1404e",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -127,6 +229,24 @@
       "writtenOn": "2015-11-11T12:05:56Z",
       "side": 1,
       "message": "Don\u0027t call mtk_vcodec_mem_free if hndl-\u003ework_buf[i].va is NULL. dma_free_coherent doesn\u0027t say what will happen if you pass NULL.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_43e058bc",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_e6d1404e",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -167,6 +287,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_5e95d562",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "ac is pre-header + start code before header.",
+      "parentUuid": "bbeb4762_21c66e6d",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_dc056d57",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -178,6 +316,30 @@
       "writtenOn": "2015-11-10T12:07:28Z",
       "side": 1,
       "message": "u32",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 13
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_638d9c18",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_dc056d57",
       "range": {
         "startLine": 137,
         "startChar": 1,
@@ -213,6 +375,30 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_9d5923db",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_a1ff1e81",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 13
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_dcae8da5",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -224,6 +410,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "It\u0027s nice to make the size explicit. s/char/u8/",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_e5bbf2fd",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_dcae8da5",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -258,6 +462,24 @@
       "writtenOn": "2015-11-10T12:07:28Z",
       "side": 1,
       "message": "Or:\n\n bs_hdr_len \u003c\u003c\u003d 5; /* I assume here it won\u0027t be \u003e 19 bits? */\n ac_tag[0] \u003d (bs_hdr_len \u0026 0x0000e0) | 0x10 | is_key;\n ac_tag[1] \u003d (bs_hdr_len \u0026 0x00ff00) \u003e\u003e 8;\n ac_tag[2] \u003d (bs_hdr_len \u0026 0xff0000) \u003e\u003e 16;\n\nThe compiler will generate nice efficient code for this.",
+      "parentUuid": "16218a86_c4f6feb9",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_01636a90",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "16218a86_c4f6feb9",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -306,6 +528,48 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_e1bbe6fd",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "This is start code for key frame.",
+      "parentUuid": "7bf54f3c_9f3a33c0",
+      "range": {
+        "startLine": 152,
+        "startChar": 14,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_03c13002",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "For key frames, the frame tag is followed by a further 7 bytes of uncompressed data, as follows:\nStart code byte 0     0x9d\nStart code byte 1     0x01\nStart code byte 2     0x2a",
+      "parentUuid": "16218a86_a48d821b",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_a302da1f",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -323,6 +587,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_7c4f7913",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_a302da1f",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_61f116c3",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -334,6 +616,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "Make 10 a define constant.\n#define MAX_AC_TAG_SZ 10\n\nunsigned char ac_tag[MAX_AC_TAG_SZ];",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_5c54bda7",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_61f116c3",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -411,6 +711,60 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_81ec1ceb",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "9bf20354_8015368f",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_5bf963e9",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "We can\u0027t avoid this copy.",
+      "parentUuid": "bbeb4762_41f612bd",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_c7e0c0be",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "(1) The vp8 bitstream header and body are generated by the HW vp8 encoder separately at the same time. We cannot know the bitstream header length in advance.\n\n(2) From the vp8 spec, there is no stuffing byte allowed between the ac tag, bitstream header and bitstream body.\n\nThat is why even we can know the bitstream header length in advance, we still cannot generate stuffing bytes to avoid three additional memory copy operations.",
+      "parentUuid": "7bf54f3c_9f135342",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_44ebeecd",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -422,6 +776,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "vp8_enc_vpu_encode already prints the error message. No need to print again. Same for other error messages printed twice in this file.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_5b54c3a7",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_44ebeecd",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -445,6 +817,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_1be75b66",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_841326a8",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_1f22a3e4",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -456,6 +846,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "Use the value returned from vp8_enc_encode_frame.\nret \u003d vp8_enc_encode_frame(...);\n\nSame for other return values in this file.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_28fd2f25",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_1f22a3e4",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -479,6 +887,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_44e12e1b",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_df331b37",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_01e00ae9",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
         "patchSetId": 96
@@ -490,6 +916,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "s/VENC_SET_PARAM_ENC/type/. Same for line 297, 307, 316, and 325.",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_e15f66be",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_01e00ae9",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -513,6 +957,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_5bdde391",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_1d5ab331",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_83cb1e27",
         "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
         "patchSetId": 96
@@ -524,6 +986,24 @@
       "writtenOn": "2015-11-10T09:07:45Z",
       "side": 1,
       "message": "bool work_buf_allocated;",
+      "revId": "5f956f8d39df00a90724c321404d299e19914f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_029ecad4",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 96
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-11-13T06:38:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_83cb1e27",
       "revId": "5f956f8d39df00a90724c321404d299e19914f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

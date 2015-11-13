@@ -77,6 +77,7 @@ struct nvkm_pmu {
 	void (*pgob)(struct nvkm_pmu *, bool);
 	int (*acquire_mutex_id)(struct nvkm_pmu *, u32, u32 *);
 	int (*release_mutex_id)(struct nvkm_pmu *, u32, u32 *);
+	void (*save_zbc)(struct nvkm_pmu *, u32);
 };
 
 static inline struct nvkm_pmu *

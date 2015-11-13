@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe8fb67_622b562a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-13T04:13:42Z",
+      "side": 1,
+      "message": "s/error/stream error/",
+      "revId": "9ce8ff4bd6c335e035d4c3f18195dc429a898219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_61959663",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-13T04:13:42Z",
+      "side": 1,
+      "message": "s/an unrecoverable error/a syntax error or an unrecoverable error/",
+      "revId": "9ce8ff4bd6c335e035d4c3f18195dc429a898219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

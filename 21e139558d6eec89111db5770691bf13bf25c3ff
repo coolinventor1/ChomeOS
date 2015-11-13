@@ -121,6 +121,23 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_1b1cfbf3",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-13T07:57:08Z",
+      "side": 1,
+      "message": "I believe this is an error, but you ignore the value in the only caller of this function.\n\nThis causes artifacts when trying to display an impossible resolution, such as 1920x1200 @ 2.7Ghz.",
+      "revId": "21e139558d6eec89111db5770691bf13bf25c3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_e361ac16",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 7

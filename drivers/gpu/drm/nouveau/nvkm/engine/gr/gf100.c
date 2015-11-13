@@ -150,6 +150,8 @@ gf100_fermi_mthd_zbc_color(struct nvkm_object *object, void *data, u32 size)
 	} *args = data;
 	int ret;
 
+	mutex_lock(&priv->zbc_mutex);
+
 	if (nvif_unpack(args->v0, 0, 0, false)) {
 		switch (args->v0.format) {
 		case FERMI_A_ZBC_COLOR_V0_FMT_ZERO:
@@ -176,14 +178,16 @@ gf100_fermi_mthd_zbc_color(struct nvkm_object *object, void *data, u32 size)
 							   args->v0.l2);
 			if (ret >= 0) {
 				args->v0.index = ret;
-				return 0;
+				ret = 0;
 			}
 			break;
 		default:
-			return -EINVAL;
+			ret = -EINVAL;
+			break;
 		}
 	}
 
+	mutex_unlock(&priv->zbc_mutex);
 	return ret;
 }
 
@@ -196,18 +200,23 @@ gf100_fermi_mthd_zbc_depth(struct nvkm_object *object, void *data, u32 size)
 	} *args = data;
 	int ret;
 
+	mutex_lock(&priv->zbc_mutex);
+
 	if (nvif_unpack(args->v0, 0, 0, false)) {
 		switch (args->v0.format) {
 		case FERMI_A_ZBC_DEPTH_V0_FMT_FP32:
 			ret = gf100_gr_zbc_depth_get(priv, args->v0.format,
 							   args->v0.ds,
 							   args->v0.l2);
-			return (ret >= 0) ? 0 : -ENOSPC;
+			ret = (ret >= 0) ? 0 : -ENOSPC;
+			break;
 		default:
-			return -EINVAL;
+			ret = -EINVAL;
+			break;
 		}
 	}
 
+	mutex_unlock(&priv->zbc_mutex);
 	return ret;
 }
 
@@ -1733,6 +1742,8 @@ gf100_gr_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	pmu = nvkm_pmu(priv);
 
 	priv->base.units = gf100_gr_units;
+
+	mutex_init(&priv->zbc_mutex);
 
 	if (use_ext_fw) {
 		nv_info(priv, "using external firmware\n");

@@ -124,6 +124,23 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_8a82ebe2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 100
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-13T08:10:58Z",
+      "side": 1,
+      "message": "We need to move the work of vp8_enc_vpu_wait_ack, vp9_dec_vpu_wait_ack, h264_dec_vpu_wait_ack, h264_enc_vpu_wait_ack, and vp8_dec_vpu_wait_ack here (after |ipi_mutex| unlock). VPU driver should have a waitqueue for wait_event and wake_up. Since multiple clients can wait_event at the same time, wait condition should probably use IPI command id. For example, the wait condition used to be vpu-\u003esignaled \u003d\u003d 1. It can be changed to vpu-\u003eipi_id \u003d\u003d id.\n\nvpu_enable_clock and vpu_disable_clock should be moved to this function.",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_83fdde62",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 100
@@ -474,6 +491,23 @@
       "side": 1,
       "message": "mtk_mdp_ipi.h, vdec_ipi_msg.h, and venc_ipi_msg.h should be moved to mtk-vpu for sure.",
       "parentUuid": "768f267d_2f8e09e1",
+      "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_2803ef9d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 100
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-13T08:10:58Z",
+      "side": 1,
+      "message": "Do not expose vpu_enable_clock and vpu_disable_clock to clients. Move these prototype to mtk_vpu_core.c. VPU driver should control the clocks.",
       "revId": "13dedf211d62a8d5218667b35601fc660426bb99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

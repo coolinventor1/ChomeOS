@@ -73,6 +73,64 @@ static DEVICE_ATTR(mfg_firmware, S_IRUGO | S_IWUSR,
 		   mwifiex_sysfs_show_mfg_firmware,
 		   mwifiex_sysfs_store_mfg_firmware);
 
+static ssize_t mwifiex_sysfs_show_hscfg(struct device *dev,
+					struct device_attribute *attr,
+					char *buf)
+{
+	struct mwifiex_private *priv = mwifiex_netdev_get_priv(to_net_dev(dev));
+	struct mwifiex_ds_hs_cfg hscfg;
+
+	mwifiex_set_hs_params(priv, HostCmd_ACT_GEN_GET,
+			      MWIFIEX_SYNC_CMD, &hscfg);
+
+	return snprintf(buf, PAGE_SIZE, "%u 0x%x 0x%x\n", hscfg.conditions,
+			hscfg.gpio, hscfg.gap);
+}
+
+static ssize_t mwifiex_sysfs_store_hscfg(struct device *dev,
+					 struct device_attribute *attr,
+					 const char *buf, size_t count)
+{
+	struct mwifiex_private *priv = mwifiex_netdev_get_priv(to_net_dev(dev));
+	struct mwifiex_ds_hs_cfg hscfg;
+	int arg_num;
+	int conditions = HS_CFG_COND_DEF;
+	u32 gpio = HS_CFG_GPIO_DEF, gap = HS_CFG_GAP_DEF;
+
+	arg_num = sscanf(buf, "%d %x %x", &conditions, &gpio, &gap);
+	memset(&hscfg, 0, sizeof(struct mwifiex_ds_hs_cfg));
+
+	if (arg_num > 3) {
+		dev_err(priv->adapter->dev, "Too many arguments\n");
+		return -EINVAL;
+	}
+
+	if (arg_num >= 1 && arg_num < 3)
+		mwifiex_set_hs_params(priv, HostCmd_ACT_GEN_GET,
+				      MWIFIEX_SYNC_CMD, &hscfg);
+
+	if (arg_num) {
+		if (conditions == HS_CFG_CANCEL) {
+			mwifiex_cancel_hs(priv, MWIFIEX_ASYNC_CMD);
+			return count;
+		}
+		hscfg.conditions = conditions;
+	}
+	if (arg_num >= 2)
+		hscfg.gpio = gpio;
+	if (arg_num == 3)
+		hscfg.gap = gap;
+
+	hscfg.is_invoke_hostcmd = false;
+	mwifiex_set_hs_params(priv, HostCmd_ACT_GEN_SET,
+			      MWIFIEX_SYNC_CMD, &hscfg);
+
+	return count;
+}
+static DEVICE_ATTR(hscfg, S_IRUGO | S_IWUSR,
+		   mwifiex_sysfs_show_hscfg,
+		   mwifiex_sysfs_store_hscfg);
+
 int mwifiex_sysfs_register(struct mwifiex_private *priv)
 {
 	int ret;
@@ -89,6 +147,12 @@ int mwifiex_sysfs_register(struct mwifiex_private *priv)
 		dev_err(priv->adapter->dev,
 			"failed to create sysfs file mfg_firmware\n");
 
+	/* Create sysfs file for host sleep configuration */
+	ret = device_create_file(&priv->netdev->dev, &dev_attr_hscfg);
+	if (ret)
+		dev_err(priv->adapter->dev,
+			"failed to create sysfs file hscfg\n");
+
 	return ret;
 }
 
@@ -96,4 +160,5 @@ void mwifiex_sysfs_unregister(struct mwifiex_private *priv)
 {
 	device_remove_file(&priv->netdev->dev, &dev_attr_mfg_mode);
 	device_remove_file(&priv->netdev->dev, &dev_attr_mfg_firmware);
+	device_remove_file(&priv->netdev->dev, &dev_attr_hscfg);
 }

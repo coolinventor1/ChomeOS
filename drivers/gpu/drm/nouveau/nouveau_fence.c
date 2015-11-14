@@ -432,7 +432,7 @@ nouveau_fence_sync(struct fence *fence, struct nouveau_channel *chan, bool intr)
 	}
 
 	if (must_wait)
-		ret = fence_wait(fence, intr);
+		ret = fence_wait_timeout(fence, intr, 500);
 
 	return ret;
 }

@@ -91,6 +91,29 @@
       "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_44462037",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T06:46:49Z",
+      "side": 1,
+      "message": "One goal of the cmdq integration should be to eliminate this wait_for_vblanks() here;   the drm_atomic_helper_commit() lines above should be have been atomically submitted to the cmdq, such that they will be applied at the next vblank by hardware.  Therefore, the atomic state structs can be immediately freed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

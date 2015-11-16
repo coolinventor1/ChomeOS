@@ -1146,12 +1146,16 @@ static void tegra_dc_dpms(struct tegra_dc *dc, int mode)
 	value = tegra_dc_readl(dc, DC_CMD_DISPLAY_POWER_CONTROL);
 	switch (mode) {
 	case DRM_MODE_DPMS_OFF:
-	case DRM_MODE_DPMS_STANDBY:
 		value &= ~enable_mask;
 		break;
 	case DRM_MODE_DPMS_ON:
 		value |= enable_mask;
 		break;
+	/*
+	 * TODO: handle DPMS_STANDBY mode for power optimizations in
+	 * one-shot mode.
+	 */
+	case DRM_MODE_DPMS_STANDBY:
 	case DRM_MODE_DPMS_SUSPEND:
 	default:
 		WARN(1, "DPMS mode %d unsupported!\n", mode);

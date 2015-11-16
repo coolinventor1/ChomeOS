@@ -1409,6 +1409,29 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_040258e7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-16T03:51:16Z",
+      "side": 1,
+      "message": "Why do you need support multiple SW task in one HW thread? DRM do not flush next record until previous record is done. All the code dealing with multiple task in one thread looks redundant. Maybe you can remove this definition and make code simpler.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_61c6b6c0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
         "patchSetId": 1

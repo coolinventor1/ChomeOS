@@ -735,6 +735,20 @@ err:
 	return IRQ_HANDLED;
 }
 
+static char *tegra_i2c_dump_cont_name(struct tegra_i2c_dev *i2c_dev)
+{
+	switch (i2c_dev->cont_id) {
+	case 0:	return "i2c1";
+	case 1: return "i2c2";
+	case 2: return "i2c3";
+	case 3: return "i2c4";
+	case 4: return "i2c5";
+	case 5: return "i2c6";
+	default:
+		return "unknown";
+	}
+}
+
 static int tegra_i2c_xfer_msg(struct tegra_i2c_dev *i2c_dev,
 	struct i2c_msg *msg, enum msg_end_type end_state)
 {
@@ -803,7 +817,16 @@ static int tegra_i2c_xfer_msg(struct tegra_i2c_dev *i2c_dev,
 	tegra_i2c_mask_irq(i2c_dev, int_mask);
 
 	if (ret == 0) {
+		int idx = 0;
 		dev_err(i2c_dev->dev, "i2c transfer timed out\n");
+		dev_err(i2c_dev->dev, "Timeout on bus %s to addr %d\n",
+			tegra_i2c_dump_cont_name(i2c_dev), msg->addr);
+		dev_err(i2c_dev->dev, "header:\n0x%x\n0x%x\n0x%x\n\n",
+			packet_header1, packet_header2, packet_header3);
+		dev_err(i2c_dev->dev, "msg buffer:\n");
+		for (idx = 0; idx < msg->len; idx++)
+			dev_err(i2c_dev->dev, "%02x ", msg->buf[idx]);
+		dev_err(i2c_dev->dev, "\n");
 
 		tegra_i2c_init(i2c_dev);
 		return -ETIMEDOUT;

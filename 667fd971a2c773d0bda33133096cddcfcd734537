@@ -1338,6 +1338,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_05cc94e0",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "Maybe rewrite by num_cmd.",
+      "parentUuid": "bbeb4762_41305296",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_1d351386",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -2277,6 +2295,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_1e97492c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "OK. Will try to use num_cmd.",
+      "parentUuid": "9bf20354_431df8a0",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_841b2601",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -2294,6 +2330,24 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_b0d4fe13",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "Sorry, could you explain in detail?",
+      "parentUuid": "16218a86_841b2601",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_1d4e3314",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -2305,6 +2359,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "this and the function above look very similar",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_7fd88ba3",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "OK. Will try to merge them.",
+      "parentUuid": "3bf75749_1d4e3314",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2427,6 +2499,30 @@
       "writtenOn": "2015-11-16T11:14:00Z",
       "side": 1,
       "message": "I\u0027m seeing this several times at boot before the login screen w/ oak-tot-83:\n\n\t[   16.865755] [drm] cookie \u003d ffffff8002400000 dma_addr \u003d fe000000\n\t[   16.997148] [drm] cookie \u003d ffffff8002802000 dma_addr \u003d fd800000\n\t[   17.042874] [drm] cookie \u003d ffffff8002c04000 dma_addr \u003d fd000000\n\t[   17.341779] mtk_cmdq 10212000.gce: timeout retry(0), task[0xffffffc07809df00]\n\t[   17.590288] [drm] cookie \u003d ffffff8001662000 dma_addr \u003d fcffc000\n\t[   17.598592] [drm] cookie \u003d ffffff8001667000 dma_addr \u003d fcff8000\n\t[   17.809921] mtk_cmdq 10212000.gce: timeout retry(0), task[0xffffffc07809d100]\n\t[   18.027717] [drm] cookie \u003d ffffff8003006000 dma_addr \u003d fc800000\n\t[   18.042102] mfg_async: Power-on latency exceeded, new value 21154 ns\n\t[   18.062909] mfg_2d: Power-on latency exceeded, new value 9692 ns\n\t[   18.069144] [drm] cookie \u003d ffffff8003408000 dma_addr \u003d fc000000\n\t[   18.088611] [drm] cookie \u003d ffffff800380a000 dma_addr \u003d fb800000\n\t[   18.231773] mfg_2d: Power-off latency exceeded, new value 8923 ns\n\t[   18.238183] mfg_async: Power-off latency exceeded, new value 168538 ns\n\t[   18.673779] mfg_2d: Power-off latency exceeded, new value 9077 ns\n\t[   18.718984] mfg_async: Power-on latency exceeded, new value 24077 ns\n\t[   18.730861] mfg_2d: Power-on latency exceeded, new value 11076 ns",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 64
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_84ab08b2",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "This is a known issue. I will discuss with display owner and try to prevent these warning messages.",
+      "parentUuid": "9bf20354_e6309ae5",
       "range": {
         "startLine": 1332,
         "startChar": 0,
@@ -2661,6 +2757,30 @@
       "writtenOn": "2015-11-16T03:51:16Z",
       "side": 1,
       "message": "Why do you need support multiple SW task in one HW thread? DRM do not flush next record until previous record is done. All the code dealing with multiple task in one thread looks redundant. Maybe you can remove this definition and make code simpler.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_000248e7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:59:33Z",
+      "side": 1,
+      "message": "Currently, I am not sure only one SW task is enough or not. Maybe we need two SW tasks, one for current and another for next. Anyway, I will try to shrink it.",
+      "parentUuid": "bbeb4762_040258e7",
       "range": {
         "startLine": 42,
         "startChar": 0,

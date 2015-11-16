@@ -136,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_1f64e7c6",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_1dc0739e",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_a54f2a3b",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -147,6 +165,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Why not passing dma_handle directly to the function above?",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_47f3f006",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Remove this function and call dma_alloc_coherent directly.",
+      "parentUuid": "7bf54f3c_a54f2a3b",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -170,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_e0199c63",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_fdb4a742",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_82653ac9",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -181,6 +235,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "You don\u0027t need \u0026array[0], array would just do.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_06025ee7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_82653ac9",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -204,6 +276,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_c10b44ff",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_ccae2359",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_ddb1eb50",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -215,6 +305,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Check for errors and return false.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_50cca28c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_ddb1eb50",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -238,6 +346,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_a1083803",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "This function will be called when releasing this module. Does it really need a spinlock?",
+      "parentUuid": "5bfc0b2b_deb1e550",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_21c0ae9e",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -249,6 +375,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "buf-\u003esize? But really, the code is ok if the size of fixed, and maybe remove the size field.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_81177c25",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_21c0ae9e",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -272,6 +416,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_5e8dd117",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_a3ff2481",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_ecb3dfbf",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -283,6 +445,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Consider returning a struct cmdq_emergency_buffer* instead of copying the data...",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_e6fe5a1f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_ecb3dfbf",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -306,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_3e92053c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_0c991b3d",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_9dab63db",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -317,6 +515,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "\u003e\u003e 16 does exactly the same, no need to mask.\n\nWhy is phys_addr 32 bits only? Is that true on 64-bit architecture too?",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_ff86db82",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done.\nThis is display hardware registers for CMDQ, not DRAM physical address for CPU.",
+      "parentUuid": "3bf75749_9dab63db",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -340,6 +556,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_c40a30a4",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_445cceca",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_626a3697",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -351,6 +585,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "sizeof(*task)",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_e59ad0de",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_626a3697",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -374,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_30c12e55",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_e1b1a650",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_425f32f3",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -385,6 +655,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "static int",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_10c62a6d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_425f32f3",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -408,6 +696,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_c5a7cc28",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_a5a4ca24",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_fcb4a942",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -419,6 +725,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "!new_buf",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_a4072c9c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_fcb4a942",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -442,6 +766,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_a0139441",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Because we need to do some calculation, such as +1, +2, ...etc., and each unit is 4 bytes, we cast it to (u32 *).",
+      "parentUuid": "bbeb4762_c1aea2ec",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_a1ab9eda",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -453,6 +795,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "int",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_c60b56ff",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_a1ab9eda",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -476,6 +836,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_a5a4c824",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_833ae016",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_dcb1ed50",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -487,6 +865,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Useless statement.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_80ee5871",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_dcb1ed50",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -510,6 +906,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_611c7047",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_84f406f5",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_612b562a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -521,6 +935,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "drop that, just use cqctx-\u003eengine",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_84c2e881",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_612b562a",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -544,6 +976,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_df831f71",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_e34acca4",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfc0b2b_beae19eb",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -555,6 +1005,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "drop",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_a6085203",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_beae19eb",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -578,6 +1046,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_456dfc9a",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_7d265765",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_4cba338d",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -589,6 +1075,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Is that really necessary?",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_60f34c5d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_4cba338d",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -618,6 +1122,30 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_86178e25",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Remove it.",
+      "parentUuid": "7b5c6f36_874f863b",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 62
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_6578025f",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -629,6 +1157,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Missing error handling. I\u0027m sure some of these calls can fail.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_64c7e493",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_6578025f",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -652,6 +1198,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_4111742d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Remove it.",
+      "parentUuid": "9bf20354_c357c84e",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_5d2b9b29",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -663,6 +1227,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Please indicated which mutex is excepted to be locked in a comment.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_40f85035",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_5d2b9b29",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -686,6 +1268,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_44cce0b3",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_456dfe9a",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_bb52a7e5",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -697,6 +1297,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "please put the constant on the right of the test (cq_td ... \u003d\u003d 0x100...)",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_871b2801",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_bb52a7e5",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -737,6 +1355,24 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_20fd4425",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_1d351386",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_22642ec7",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -748,6 +1384,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "drop size_u",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_a720242e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_22642ec7",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -771,6 +1425,24 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_04d6d845",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_e1364690",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_85d8a6a4",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -782,6 +1454,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "drop",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_e4d2d44f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_85d8a6a4",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -805,6 +1495,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_c71520cb",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_1e350d86",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_c14342f0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -816,6 +1524,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "just return, you don\u0027t do anything if task is NULL anyway.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_f0da763f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_c14342f0",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -839,6 +1565,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_e71a1cfa",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_fe394180",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_7b8adf93",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -850,6 +1594,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "return NULL",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_8ed8c3a4",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_7b8adf93",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -873,6 +1635,24 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_d0d77217",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_45e29e56",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfc0b2b_be43b9f0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -884,6 +1664,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "invert test: constant on the right. In all of the code.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_270d14be",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_be43b9f0",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -907,6 +1705,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_2572f87e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_bd43bff0",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_828ada90",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -924,6 +1740,24 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_661c8a47",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_828ada90",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_2c8417c0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -935,6 +1769,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "Is it really necessary to lock/unlock the spinlock at each iteration? The test looks fairly short so maybe you can lock, loop, unlock.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_eec86fce",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "This code is only for debug patch, so I remove it now.",
+      "parentUuid": "f61b1659_2c8417c0",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -964,6 +1816,30 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_bf805365",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_016daa49",
+      "range": {
+        "startLine": 677,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 3
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_5b8f23a2",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -975,6 +1851,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "get rid of that, use return.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_0587f480",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_5b8f23a2",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -998,6 +1892,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_e583f070",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_9d4003e5",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f61b1659_ac5e4726",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1009,6 +1921,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "move this next to the enable version, if you really need these 2 functions.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_67070c9c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_ac5e4726",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1032,6 +1962,24 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_4611862d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "remove spinlock.",
+      "parentUuid": "f61b1659_6c652fee",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_fb9dcfd8",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1043,6 +1991,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "static int",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_ced5ab68",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_fb9dcfd8",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1066,6 +2032,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_87c24881",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_628fd6a2",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_05cc96e0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1077,6 +2061,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "so that writel does not already to a memory barrier?",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_c580ec66",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf54f3c_05cc96e0",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1100,6 +2102,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_9f7d974b",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_4294d2b6",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_44f3ee06",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1111,6 +2131,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "\u003c cmd_end",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_85d8a4a4",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_44f3ee06",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1134,6 +2172,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_65dda092",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_814f7a12",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_64f0eaf9",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1151,6 +2207,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_a7c74490",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "remove 2 and 3 to use 0 and 1",
+      "parentUuid": "16218a86_64f0eaf9",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_5d54bba7",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1162,6 +2236,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "and maybe a third else that returns NULL.\n\nOr do sanity check beforehands that returns NULL is the PC address is invalid.",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_21166827",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_5d54bba7",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1236,6 +2328,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_aed2677c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b1659_2c3257ec",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_2322f4e4",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1253,6 +2363,24 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_45e29c56",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf20354_2322f4e4",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_2299ceec",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1264,6 +2392,24 @@
       "writtenOn": "2015-11-12T10:05:57Z",
       "side": 1,
       "message": "no parentheses around the 2nd test",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_c4dfd055",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_2299ceec",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1316,6 +2462,30 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_012b6c5f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2444,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5c6f36_ea08476f",
+      "range": {
+        "startLine": 2444,
+        "startChar": 2,
+        "endLine": 2444,
+        "endChar": 29
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db11db43_3dc1fb54",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1339,6 +2509,30 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_25e79866",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2737,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db11db43_3dc1fb54",
+      "range": {
+        "startLine": 2737,
+        "startChar": 3,
+        "endLine": 2737,
+        "endChar": 13
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36220e8b_08ebc7a0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -1350,6 +2544,30 @@
       "writtenOn": "2015-11-12T09:54:11Z",
       "side": 1,
       "message": "This can never happen, cmdq_core_get_clk_map doesn\u0027t return if any clk_get fails.",
+      "range": {
+        "startLine": 2748,
+        "startChar": 5,
+        "endLine": 2748,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_a4dccc61",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-16T13:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36220e8b_08ebc7a0",
       "range": {
         "startLine": 2748,
         "startChar": 5,

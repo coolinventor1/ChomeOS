@@ -3770,6 +3770,24 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_214f8869",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-16T09:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760e462a_e683f0b7",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36204e91_1ebe2cf2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
         "patchSetId": 95
@@ -3798,6 +3816,24 @@
       "writtenOn": "2015-11-09T13:18:45Z",
       "side": 1,
       "message": "We will update this if deciding that the new feature DRAM DVFS need to preform in VPU or not",
+      "parentUuid": "36204e91_1ebe2cf2",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_de4a01a5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-16T09:02:23Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "36204e91_1ebe2cf2",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

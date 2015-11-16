@@ -54,6 +54,7 @@ struct mtk_drm_crtc {
 	bool				do_flush;
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
+	struct completion		completion;
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 
@@ -114,6 +115,7 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 
 static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
+	complete(&mtk_crtc->completion);
 	drm_handle_vblank(mtk_crtc->base.dev, mtk_crtc->pipe);
 	if (mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
@@ -398,6 +400,7 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	unsigned int i;
 
+	reinit_completion(&mtk_crtc->completion);
 	for (i = 0; i < OVL_LAYER_NR; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i].base;
 		struct mtk_plane_state *plane_state;
@@ -588,6 +591,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
+
+	init_completion(&mtk_crtc->completion);
+	complete(&mtk_crtc->completion);
 
 	return 0;
 

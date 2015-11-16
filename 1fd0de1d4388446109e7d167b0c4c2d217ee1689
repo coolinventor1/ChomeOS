@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_1ec6296d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-16T09:05:11Z",
+      "side": 1,
+      "message": "OK, will do",
+      "parentUuid": "9bf20354_e6d77a17",
+      "range": {
+        "startLine": 333,
+        "startChar": 1,
+        "endLine": 333,
+        "endChar": 49
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_20e544cc",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-16T03:21:39Z",
       "side": 1,
       "message": "How about cmdq_busy is true? In this case, how do you deal with vblank event?",
+      "range": {
+        "startLine": 368,
+        "startChar": 26,
+        "endLine": 368,
+        "endChar": 46
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_8172dcc7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-16T09:05:11Z",
+      "side": 1,
+      "message": "cmdq_busy means the hardware is not available, last flush is not completed yet.\nWe will flush the config until hardware is available.\n\nThe vblank event is handled in the callback function: ddp_cmdq_cb",
+      "parentUuid": "3bf75749_20e544cc",
       "range": {
         "startLine": 368,
         "startChar": 26,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_93ab4cb2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-16T09:05:11Z",
+      "side": 1,
+      "message": "This is an error, need debug\n\nI think that only after the completion of the processing of an event we will receive a new event.",
+      "parentUuid": "7b5c6f36_ed08616f",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 53
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_bf57334f",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_6d9eb17a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-16T09:05:11Z",
+      "side": 1,
+      "message": "OK, will do",
+      "parentUuid": "1b06130b_bf57334f",
+      "range": {
+        "startLine": 539,
+        "startChar": 1,
+        "endLine": 539,
+        "endChar": 46
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_44462037",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2015-11-16T06:46:49Z",
       "side": 1,
       "message": "One goal of the cmdq integration should be to eliminate this wait_for_vblanks() here;   the drm_atomic_helper_commit() lines above should be have been atomically submitted to the cmdq, such that they will be applied at the next vblank by hardware.  Therefore, the atomic state structs can be immediately freed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_be57354f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-16T09:05:11Z",
+      "side": 1,
+      "message": "I remove this wait_for_blanks() and give it a try, looks good.\nWill do more checks then update",
+      "parentUuid": "bbeb4762_44462037",
       "range": {
         "startLine": 59,
         "startChar": 0,

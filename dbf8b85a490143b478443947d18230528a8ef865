@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b06130b_3f92033c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:06:08Z",
+      "side": 1,
+      "message": "I think it\u0027s always safer to use destination argument for sizeof() used as length argument, so that we never end up with out of bound writes if there is some mismatch.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "dbf8b85a490143b478443947d18230528a8ef865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96865a95_69a35d6d",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1126166
+      },
+      "writtenOn": "2015-11-16T13:46:40Z",
+      "side": 1,
+      "message": "This seems unnecessary given these are globals.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 54
+      },
+      "revId": "b386f03dfa5f9dc45208531696048a3830a514b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

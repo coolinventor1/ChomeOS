@@ -30,22 +30,30 @@ typedef void (*ipi_handler_t) (void *data,
 /**
  * enum ipi_id - the id of inter-processor interrupt
  *
- * @IPI_VPU_INIT:	 The interrupt is to notfiy kernel
+ * @IPI_VPU_INIT:	 The interrupt from vpu is to notfiy kernel
 			 VPU initialization completed.
- * @IPI_VDEC_H264:	 The interrupt is to notify kernel to handle H264
-			 vidoe decoder job.
- * @IPI_VDEC_VP8:	 The interrupt is to notify kernel to handle VP8
-			 video decoder job.
- * @IPI_VDEC_VP9:	 The interrupt is to notify kernel to handle VP9
-			 video decoder job.
- * @IPI_VENC_H264:	 The interrupt is to notify kernel to handle H264
-			 video encoder job.
- * @IPI_VENC_VP8:	 The interrupt is to notify kernel to handle VP8
-			 video encoder job.
- * @IPI_MDP:		 The interrupt is to notify kernel to handle
-			 MDP (Media Data Path) job.
- * @IPI_VDEC_CAPABILITY: The interrupt is to get vdec hardware capability.
- * @IPI_VENC_CAPABILITY: The interrupt is to get venc hardware capability.
+ * @IPI_VDEC_H264:	 The interrupt from vpu is to notify kernel to
+			 handle H264 vidoe decoder job, and vice versa.
+			 Decode output format is always MT21 no matter what
+			 the input format is.
+ * @IPI_VDEC_VP8:	 The interrupt from is to notify kernel to
+			 handle VP8 video decoder job, and vice versa.
+			 Decode output format is always MT21 no matter what
+			 the input format is.
+ * @IPI_VDEC_VP9:	 The interrupt from vpu is to notify kernel to
+			 handle VP9 video decoder job, and vice versa.
+			 Decode output format is always MT21 no matter what
+			 the input format is.
+ * @IPI_VENC_H264:	 The interrupt from vpu is to notify kernel to
+			 handle H264 video encoder job, and vice versa.
+ * @IPI_VENC_VP8:	 The interrupt fro vpu is to notify kernel to
+			 handle VP8 video encoder job,, and vice versa.
+ * @IPI_MDP:		 The interrupt from vpu is to notify kernel to
+			 handle MDP (Media Data Path) job, and vice versa.
+ * @IPI_VDEC_CAPABILITY: The interrupt from vpu is to
+			 get vdec hardware capability.
+ * @IPI_VENC_CAPABILITY: The interrupt from vpu is to
+			 get venc hardware capability.
  * @IPI_MAX:		 The maximum IPI number
  */
 enum ipi_id {

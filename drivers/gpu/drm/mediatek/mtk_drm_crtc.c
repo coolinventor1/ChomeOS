@@ -56,6 +56,7 @@ struct mtk_drm_crtc {
 	bool					do_flush;
 	bool					pending_needs_vblank;
 	struct drm_pending_vblank_event		*event;
+	struct completion			completion;
 };
 
 struct mtk_crtc_ddp_context {
@@ -93,6 +94,7 @@ static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_crtc_ddp_context *ctx = mtk_crtc->ctx;
 
+	complete(&mtk_crtc->completion);
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
 	if (mtk_crtc->pending_needs_vblank) {
 
@@ -292,13 +294,13 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	if (WARN_ON(!mtk_crtc->enabled))
 		return;
 
-	mtk_crtc_ddp_hw_fini(mtk_crtc);
-	mtk_drm_finish_page_flip(mtk_crtc);
-	mtk_crtc->do_flush = false;
-	if (mtk_crtc->event)
-		mtk_drm_crtc_finish_page_flip(mtk_crtc);
+	wait_for_completion(&mtk_crtc->completion);
+
 	drm_crtc_vblank_put(crtc);
 	drm_crtc_vblank_off(crtc);
+
+	mtk_crtc_ddp_hw_fini(mtk_crtc);
+
 	mtk_crtc->enabled = false;
 }
 
@@ -321,9 +323,11 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 
 void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 {
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	unsigned int i;
 
+	reinit_completion(&mtk_crtc->completion);
 	for (i = 0; i < OVL_LAYER_NR; i++)
 		if (state->pending_ovl_dirty[i]) {
 			state->pending_ovl_config[i] = true;
@@ -385,6 +389,9 @@ struct mtk_drm_crtc *mtk_drm_crtc_create(struct drm_device *drm,
 	mtk_crtc->pipe = pipe;
 	mtk_crtc->ctx = ctx;
 	mtk_crtc->enabled = false;
+
+	init_completion(&mtk_crtc->completion);
+	complete(&mtk_crtc->completion);
 
 	priv->crtc[pipe] = &mtk_crtc->base;
 

@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bf54f3c_1334dcd7",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "bool is more appropriate here.",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_f33058e5",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "Is there any hardware that supports \"auto_restart\" but not \"aux_len_reg\", or \"aux_len_reg\" but not \"auto_restart\"?  \n\nIf not, then you don\u0027t need an addition flag for aux_len_reg.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_26c6826d",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "What exactly do \"RS_MUL_TRIG\", \"RS_MUL_CNFG\" and \"RS_MUL_CLR\" (RO)  bits do?\n\nThey are in the MT8173 Datasheet, but the document does not describe how they should be used.",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 2
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_bebbb5e5",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "completion_done() just checks if the completion is done, but you aren\u0027t checking the return value, so this doesn\u0027t do anything.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 37
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_86c78e6b",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "I know what \"Repeated Start\" is - it is a kind of pulse between transactions in a multi-transaction i2c transfer.\n\nBut what exactly does \"auto_restart\" mean?\n\nAnd, why would we want to skip it for WRRD?",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_ff4dbbbe",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "Is this even possible?  If sending a NULL buf is not allowed, then i2c core should protect against this.\n\nHowever; isn\u0027t it legal to send a 0-length i2c transaction?  This sounds like a \"probe\" that just sends the slave address.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 3
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_64f3645d",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "You also need to increment msgs again, after mtk_i2c_do_transfer.\n\n\n\nThis function might be cleaner if we add a helper function:\n\n static bool mtk_i2c_transfer_is_wrrd(\n    struct mtk_i2c *i2c,\n    const struct i2c_msgs *msgs,\n    int num, int i)\n {\n   struct i2c_msg *msg \u003d \u0026msgs[i];\n   struct i2c_msg *next \u003d \u0026msgs[i + 1];\n\n   if (!i2c-\u003eauto_restart)\n     return false;\n\n   if (i + 1 \u003d\u003d num)\n     return false;\n\n   if (msg-\u003eaddr !\u003d next-\u003eaddr)\n     return false;\n\n   return !(msg-\u003eflags \u0026 I2C_M_RD) \u0026\u0026 next-\u003eflags \u0026 I2C_M_RD);\n }\n\n\nAnd then simplify the loop:\n\n  for (i \u003d 0; i \u003c num; i++) {\n    struct i2c_msg *msg \u003d \u0026msgs[i];\n\n    if (mtk_i2c_transfer_is_wrrd(i2c, msgs, num, i) {\n      i2c-\u003eauto_restart \u003d false;\n      i2c-\u003eop \u003d I2C_MASTER_WRRD;\n      i +\u003d 1;\n    } else if (msg-\u003eflags \u0026 I2C_M_RD)\n      i2c-\u003eop \u003d I2C_MASTER_RD;\n    } else {\n      i2c-\u003eop \u003d I2C_MASTER_WR;\n    }\n    \n    mtk_i2c_do_transfer(i2c, msgs, num, i);\n  }",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 15
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_85d664e8",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-16T02:04:48Z",
+      "side": 1,
+      "message": "If you are doing a multi-transfer transaction (eg, WRRD), then my guess is that the hardware will generate a \"RS_TRANSFER\" irq after the WR, and TRANSAC_COMP after the RD.\n\nIn this case, you don\u0027t want to signal the completion on just the RS_TRANSFER irq, since the transaction is only half complete.\n\nIs the above correct?\n\nHow are you supposed to hande the RD_TRANSFER irq?  My guess would be to update data pointers, and then start then next transfer.",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 31
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

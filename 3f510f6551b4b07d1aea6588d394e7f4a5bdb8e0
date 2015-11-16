@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf75749_8040983b",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2015-11-16T09:40:12Z",
+      "side": 1,
+      "message": "I prefer to use 528 instead of 525, to meet INCR16 access and next fifo type can start with a aligned adress.",
+      "range": {
+        "startLine": 94,
+        "startChar": 23,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "3f510f6551b4b07d1aea6588d394e7f4a5bdb8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

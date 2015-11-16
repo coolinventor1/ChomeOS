@@ -250,6 +250,7 @@ static int ath10k_install_peer_wep_keys(struct ath10k_vif *arvif,
 	lockdep_assert_held(&ar->conf_mutex);
 
 	if (WARN_ON(arvif->vif->type != NL80211_IFTYPE_AP &&
+			arvif->vif->type != NL80211_IFTYPE_MESH_POINT &&
 		    arvif->vif->type != NL80211_IFTYPE_ADHOC))
 		return -EINVAL;
 
@@ -266,6 +267,7 @@ static int ath10k_install_peer_wep_keys(struct ath10k_vif *arvif,
 
 		switch (arvif->vif->type) {
 		case NL80211_IFTYPE_AP:
+		case NL80211_IFTYPE_MESH_POINT:
 			flags = WMI_KEY_PAIRWISE;
 
 			if (arvif->def_wep_key_idx == i)
@@ -1959,6 +1961,8 @@ static void ath10k_peer_assoc_h_basic(struct ath10k *ar,
 		aid = vif->bss_conf.aid;
 	else
 		aid = sta->aid;
+
+	if (!aid) aid=1;
 
 	ether_addr_copy(arg->addr, sta->addr);
 	arg->vdev_id = arvif->vdev_id;
@@ -4239,11 +4243,13 @@ static int ath10k_add_interface(struct ieee80211_hw *hw,
 		arvif->vdev_type = WMI_VDEV_TYPE_IBSS;
 		break;
 	case NL80211_IFTYPE_MESH_POINT:
+#if 0
 		if (!test_bit(ATH10K_FLAG_RAW_MODE, &ar->dev_flags)) {
 			ret = -EINVAL;
 			ath10k_warn(ar, "must load driver with rawmode=1 to add mesh interfaces\n");
 			goto err;
 		}
+#endif
 		arvif->vdev_type = WMI_VDEV_TYPE_AP;
 		break;
 	case NL80211_IFTYPE_AP:
@@ -7419,9 +7425,10 @@ int ath10k_mac_register(struct ath10k *ar)
 		ret = -EINVAL;
 		goto err_free;
 	}
-
+#if 0
 	if (!test_bit(ATH10K_FLAG_RAW_MODE, &ar->dev_flags))
 		ar->hw->netdev_features = NETIF_F_HW_CSUM;
+#endif
 
 	if (config_enabled(CONFIG_ATH10K_DFS_CERTIFIED)) {
 		/* Init ath dfs pattern detector */

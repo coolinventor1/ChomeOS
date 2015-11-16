@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_20e544cc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-16T03:21:39Z",
+      "side": 1,
+      "message": "How about cmdq_busy is true? In this case, how do you deal with vblank event?",
+      "range": {
+        "startLine": 368,
+        "startChar": 26,
+        "endLine": 368,
+        "endChar": 46
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_ed08616f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-16T03:21:39Z",
+      "side": 1,
+      "message": "Just ignore old commmand? How about vblank event?",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 53
+      },
+      "revId": "1fd0de1d4388446109e7d167b0c4c2d217ee1689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_bf57334f",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1

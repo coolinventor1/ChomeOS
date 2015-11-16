@@ -22,6 +22,30 @@
       "revId": "a1753900feb644a148344d6d173ee62b8e042b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d64a9241_fb972327",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-11-16T16:22:52Z",
+      "side": 1,
+      "message": "true the spinlock probably isn\u0027t necessary. I\u0027ll spin a new version just disabling interrupts and we can test that.",
+      "parentUuid": "16218a86_275514cf",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 738,
+        "endChar": 49
+      },
+      "revId": "a1753900feb644a148344d6d173ee62b8e042b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

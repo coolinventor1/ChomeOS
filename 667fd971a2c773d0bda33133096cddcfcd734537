@@ -364,6 +364,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_6ec69fc0",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-16T14:24:48Z",
+      "side": 1,
+      "message": "Ah, that was not obvious. Do add the spinlock though, you may be right, not 100% necessary, but safer.",
+      "parentUuid": "5bfc0b2b_a1083803",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_21c0ae9e",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -778,6 +796,24 @@
       "side": 1,
       "message": "Because we need to do some calculation, such as +1, +2, ...etc., and each unit is 4 bytes, we cast it to (u32 *).",
       "parentUuid": "bbeb4762_c1aea2ec",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_c00b40ff",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-16T14:24:48Z",
+      "side": 1,
+      "message": "Ah ok. In any case, it\u0027s a void*, so drop the cast.",
+      "parentUuid": "3bf75749_a0139441",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2342,6 +2378,24 @@
       "side": 1,
       "message": "Sorry, could you explain in detail?",
       "parentUuid": "16218a86_841b2601",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_e7d13c4e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-16T14:24:48Z",
+      "side": 1,
+      "message": "Just highlighting that the comment does not match the code. You first check the 3rd command from the end throws an interrupt, then check for EOC + JUMP.",
+      "parentUuid": "7b5c6f36_b0d4fe13",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

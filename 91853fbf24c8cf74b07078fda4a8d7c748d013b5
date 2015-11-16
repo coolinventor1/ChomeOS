@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb005ff1_9ed11924",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "Enums should be named.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_a0f0348a",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "nit: No need to indent commas.\n\nnit2: Last entry should have a comma too, to eliminate the need to add it later if it happens that new entries have to be added.\n\nnit3: If these IDs are a part of some firmware ABI or hardware interface, all the enum entries should have the values explicitly specified. This would also eliminate the need for RSVD entries.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_80ff7858",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "I assume one of the arguments should be the new enum?\n\nAlso, do we need the \"_id\" suffix in callback names? (Also applies to other occurrences in other files.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_60046c2e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "I don\u0027t think we can just ignore the error and continue. Especially since release_mutex_id() is called below.",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_c40b50ff",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_05137476",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "nit: Missing blank line declarations.",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_a4084c03",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-16T05:02:04Z",
+      "side": 1,
+      "message": "nit: Missing blank line declarations.",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

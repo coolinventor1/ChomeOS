@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5c6f36_bb3dffbb",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T08:33:01Z",
+      "side": 1,
+      "message": "A cleaner option is to call that variable last_block, and use \u003c\u003d in the loop. That way you don\u0027t need to increment.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_60546ca8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T08:33:01Z",
+      "side": 1,
+      "message": "Missing a FIXME somewhere.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

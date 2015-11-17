@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "96d1fa8e_549c42db",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-17T03:51:50Z",
+      "side": 1,
+      "message": "Not really, but in the function above I see:\n\n\t/*\n\t * High speed mode\n\t * Max periodic usecs is 80% x 125 usec \u003d 100 usec\n\t */\n\tmax_claimed_usecs \u003d 100 - qh-\u003eusecs;\n\nNo idea what the drop at the end is for.  I thought I remember something about the control packets having some reserved time?\n\nOne thing to note is that this is actually rotated by 1.  Everything in this file is relative to when we schedule things.  It will go in one uFrame later.  So really uFrame 0 has 0us and uFrame 7 has 30.  All the rest have 100.\n\nI swear I saw something explaining why the last uframe only has 30us.  I\u0027ll have to look for it.",
+      "parentUuid": "1b3453db_fdd7e816",
+      "revId": "c7ce5cc10c3f7e6b0bc30f095b7d3fc59f73960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6da7ea7_4aaf7455",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-17T01:09:30Z",
       "side": 1,
       "message": "So... I\u0027m too lazy to understand what the old version did, but this one is simple enough that I can tell it can\u0027t be right. ;)\n\nSince this is used for split transfers (as I understand it... at least that\u0027s what the comment above says an the only use that makes sense), the goal is not to just find a consecutive cross-microframe span that just covers the required usecs. Instead, we have two different things we need to schedule:\n\n1. The low-/full-speed side of the bus. Here we essentially want to do what you\u0027re trying to do with this code, but we need to take the usecs that the transfer takes on the low-/full-speed side (I\u0027m not sure if qh-\u003eusecs contains that in this case), and we should not overlay it with the normal high-speed microframe schedule... we should either have a single separate low-/full-speed schedule for the same timeframe (simple), or a separate schedule per TT as we discussed in that email (complicated but ideal).\n\n2. The high-speed side of the bus. Here, we\u0027re trying to schedule a bunch of small packets in the microframes that correspond to the timeslots we chose in the low-/full-speed schedule, according to the rules outlined by all the different cases in Appendix A (there might be a simpler description for the scheduling purpose in chapter 11, I didn\u0027t look closely enough). This might be different between transfer types and get pretty complicated... but the basic idea is that you have to feed the TT the amount of data (or request what it has buffered) just in time to keep its pipeline from over-/underrunning.\n\nI think getting the whole scheduling perfect on both sides might be pretty impossible... for practicality purposes we might want to try reserving a bit of bandwidth on the high-speed side just for split transactions, or cut into the remaining 10% reserved for control/bulk if necessary, so that we have full scheduling freedom on the low-/full-speed side. As long as we go with the \"consider everything under a single TT\" scheduling simplification, the total amount of bandwidth this could possibly take up is pretty small anyway (12/480 \u003d 2.5%). Once we try to support arbitrary amounts of TTs it might become a real issue (I think this is the scheduling problem Alan talked about, that\u0027s not even solved perfectly in EHCI yet).",
+      "revId": "c7ce5cc10c3f7e6b0bc30f095b7d3fc59f73960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96d1fa8e_4fde6f2d",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-17T03:51:50Z",
+      "side": 1,
+      "message": "I\u0027ll have to read this more carefully tomorrow.  We can also get together in person to talk things over if that makes it easier...\n\nI\u0027m pretty sure that something is still wrong somewhere.  With my whole series, things are better than they were but I can still get strange issues.  Tomorrow\u0027s another day to debug, though...",
+      "parentUuid": "b6da7ea7_4aaf7455",
       "revId": "c7ce5cc10c3f7e6b0bc30f095b7d3fc59f73960a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "dbe8fb67_e5d2d04f",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-17T05:53:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the 3rd nit. Do you mean something like:\n\nenum pmu_mutex_id {\n    PMU_MUTEX_ID_RSVD1      \u003d 0,\n    PMU_MUTEX_ID_GPUSER\t    \u003d 1,\n    PMU_MUTEX_ID_QUEUE_BIOS \u003d 2,\n    PMU_MUTEX_ID_QUEUE_SMI  \u003d 3,\n    ...",
+      "parentUuid": "3bf75749_a0f0348a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_80ff7858",
         "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_61dd9092",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-17T05:53:59Z",
+      "side": 1,
+      "message": "\u003e\u003e I assume one of the arguments should be the new enum?\nYes.\n\n\u003e\u003e Also, do we need the \"_id\" suffix in callback names? (Also applies to other occurrences in other files.\nYes, that\u0027s to clarify that it\u0027s not a sole mutex but the mutex which is pointed by the 2nd argument.",
+      "parentUuid": "3bf75749_80ff7858",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_60046c2e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 3
@@ -82,6 +130,24 @@
       "writtenOn": "2015-11-16T05:02:04Z",
       "side": 1,
       "message": "I don\u0027t think we can just ignore the error and continue. Especially since release_mutex_id() is called below.",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_3ef9e571",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-17T05:53:59Z",
+      "side": 1,
+      "message": "Because this function returns void, can we just WARN here and return when failing to get the mutex?",
+      "parentUuid": "3bf75749_60046c2e",
       "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

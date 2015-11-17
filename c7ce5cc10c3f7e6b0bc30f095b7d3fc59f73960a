@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3b2597a9_deee631b",
+        "filename": "drivers/usb/dwc2/hcd_queue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-11-17T19:47:21Z",
+      "side": 1,
+      "message": "Control packets only take priority before Bulk packets (according to some proportion like 3:1, I think). Control and Bulk packets together must get at least 10% of every frame... or, in other words, periodic transfers may reserve up to 90%. I think this is the calculation that led them to 100us, although I don\u0027t know why they\u0027re using 80%. This should all be per microframe as far as I know, so I don\u0027t think there\u0027s any reason to drop off at the end like this (and it\u0027s dangerous because it\u0027s legal for high-bandwidth devices to demand some time in every microframe, including that last/first one).\n\nI don\u0027t think the 80/90/whatever decision is super important in practice... just the one thing to note is that the maximum amount possible per isochronous endpoint is 41%. So maybe 85% (that we can fit at least two of those in there) might be a good compromise.",
+      "parentUuid": "96d1fa8e_549c42db",
+      "revId": "c7ce5cc10c3f7e6b0bc30f095b7d3fc59f73960a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6da7ea7_4aaf7455",
         "filename": "drivers/usb/dwc2/hcd_queue.c",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368beea4_c3260af9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-11-17T10:02:15Z",
+      "side": 1,
+      "message": "reusing the same query object isn\u0027t the neatest way here as it\u0027s not used fully. have you considered writing another struct for depth, to explicitly show that it\u0027s different?",
+      "revId": "2a61f5f3d203415bf043366a50837b5953e78be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "a8d268e49e391ed412e35552f74681d8322926a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_fbe937a6",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-17T07:21:57Z",
+      "side": 1,
+      "message": "Right, this suggests there is a problem; either the spi core may try to modify controller_data (in which case mtk_default_chip_info cannot be const), or the spi core should be changed to use a const pointer for controller_data.",
+      "parentUuid": "9bf20354_861d4ef6",
+      "range": {
+        "startLine": 408,
+        "startChar": 25,
+        "endLine": 408,
+        "endChar": 33
+      },
+      "revId": "a8d268e49e391ed412e35552f74681d8322926a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

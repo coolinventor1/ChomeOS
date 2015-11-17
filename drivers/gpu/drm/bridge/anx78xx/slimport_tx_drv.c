@@ -1020,7 +1020,6 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 	for (count = 0; count < blocks; count++) {
 		switch (count) {
 		case 0:
-		case 1:
 			for (i = 0; i < 8; i++) {
 				offset = (i + count * 8) * 16;
 				if (sp_edid_read(anx78xx, offset, buf))
@@ -1028,6 +1027,10 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 				for (j = 0; j < 16; j++)
 					sp.edid_blocks[offset + j] = buf[j];
 			}
+			break;
+		case 1:
+			dev_err(dev,
+"No idea what to do with count 1, but writing it into edid_blocks corrupts memory.\n");
 			break;
 		case 2:
 		case 3:

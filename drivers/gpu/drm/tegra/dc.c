@@ -47,6 +47,7 @@ struct tegra_dc_soc_info {
 	const u32 *primary_plane_formats;
 	unsigned int num_overlay_plane_formats;
 	const u32 *overlay_plane_formats;
+	unsigned int scale_down_limit;
 };
 
 struct tegra_plane {
@@ -685,6 +686,14 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 			      &plane_state->swap);
 	if (err < 0)
 		return err;
+
+	if (dc->soc->scale_down_limit) {
+		if (((state->src_w >> 16) / state->crtc_w >
+						dc->soc->scale_down_limit) ||
+		    ((state->src_h >> 16) / state->crtc_h >
+						dc->soc->scale_down_limit))
+			return -EINVAL;
+	}
 
 	err = tegra_fb_get_tiling(state->fb, tiling);
 	if (err < 0)
@@ -3026,6 +3035,7 @@ static const struct tegra_dc_soc_info tegra210_dc_soc_info = {
 	.primary_plane_formats = tegra124_plane_formats,
 	.num_overlay_plane_formats = ARRAY_SIZE(tegra124_plane_formats),
 	.overlay_plane_formats = tegra124_plane_formats,
+	.scale_down_limit = 2,
 };
 
 static const struct of_device_id tegra_dc_of_match[] = {

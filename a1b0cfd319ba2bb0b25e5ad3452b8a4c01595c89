@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_9e6599f2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T09:04:57Z",
+      "side": 1,
+      "message": "The state will probably be wrong on resume, you need to reset the state (can be done in poweroff).",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_0737fa26",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T09:04:57Z",
+      "side": 1,
+      "message": "Just queue it anyway, no need to delay resume by checking cable status.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_bb3dffbb",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 8
@@ -47,6 +81,23 @@
       "writtenOn": "2015-11-17T08:33:01Z",
       "side": 1,
       "message": "Missing a FIXME somewhere.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_e733f636",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T09:04:57Z",
+      "side": 1,
+      "message": "So there is no IRQ line coming from the chip? We _need_ to poll to figure out if there is an event to process? (apart from cable plug...)\n\nThis might be right, be it would be sad...",
       "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

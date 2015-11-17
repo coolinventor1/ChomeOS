@@ -264,6 +264,40 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_b0f19e00",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T04:14:55Z",
+      "side": 1,
+      "message": "Can you explain what is the point of this function?\n\nI might be missing something but I don\u0027t see any side effects...",
+      "revId": "21e139558d6eec89111db5770691bf13bf25c3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_1003ca9d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T04:14:55Z",
+      "side": 1,
+      "message": "When count \u003d 1, i \u003d 0, offset \u003d 128, but edid_blocks is only 128 bytes long. This corrupts memory.",
+      "revId": "21e139558d6eec89111db5770691bf13bf25c3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_1b1cfbf3",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 7

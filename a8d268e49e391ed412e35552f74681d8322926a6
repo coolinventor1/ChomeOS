@@ -22,6 +22,30 @@
       "revId": "a8d268e49e391ed412e35552f74681d8322926a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_861d4ef6",
+        "filename": "drivers/spi/spi-mt65xx.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1128947
+      },
+      "writtenOn": "2015-11-17T07:20:34Z",
+      "side": 1,
+      "message": "mtk_default_chip_info is const struct type, it must do (void *), or it will build error.",
+      "parentUuid": "1b06130b_1f350786",
+      "range": {
+        "startLine": 408,
+        "startChar": 25,
+        "endLine": 408,
+        "endChar": 33
+      },
+      "revId": "a8d268e49e391ed412e35552f74681d8322926a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

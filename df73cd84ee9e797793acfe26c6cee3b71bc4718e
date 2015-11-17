@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96d1fa8e_8f21877d",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-11-17T17:59:00Z",
+      "side": 1,
+      "message": "Random note/thought: What\u0027s fun about this is that on x86, we have nothing (except maybe a piece of the update engine?) that runs in compat mode, so for those, we can actually leave the compat whitelist empty.",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "df73cd84ee9e797793acfe26c6cee3b71bc4718e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

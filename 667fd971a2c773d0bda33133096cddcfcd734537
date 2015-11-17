@@ -382,6 +382,24 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_29c6556d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "As I know, memory allocation can sleep, so is it safe to put dma_free_coherent inside spinlock?",
+      "parentUuid": "7bf54f3c_6ec69fc0",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_21c0ae9e",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -814,6 +832,24 @@
       "side": 1,
       "message": "Ah ok. In any case, it\u0027s a void*, so drop the cast.",
       "parentUuid": "3bf75749_a0139441",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_401730d4",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_c00b40ff",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1386,6 +1422,24 @@
       "side": 1,
       "message": "Maybe rewrite by num_cmd.",
       "parentUuid": "bbeb4762_41305296",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_49c19953",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbe8fb67_05cc94e0",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2349,6 +2403,24 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_fb1017da",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_1e97492c",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_841b2601",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -2402,6 +2474,24 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_db0d53be",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_e7d13c4e",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_1d4e3314",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -2431,6 +2521,24 @@
       "side": 1,
       "message": "OK. Will try to merge them.",
       "parentUuid": "3bf75749_1d4e3314",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_5e2ef182",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b06130b_7fd88ba3",
       "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -2835,6 +2943,30 @@
       "side": 1,
       "message": "Currently, I am not sure only one SW task is enough or not. Maybe we need two SW tasks, one for current and another for next. Anyway, I will try to shrink it.",
       "parentUuid": "bbeb4762_040258e7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_aadb8b0f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "GCE can execute more than one task at one time, so it is better to keep this define larger than 1 for better performance. However, if this define is larger than 1, I cannot remove any unused code. Therefore, my suggestion is to keep this value as 16, which is an internal evaluated value.",
+      "parentUuid": "3bf75749_000248e7",
       "range": {
         "startLine": 42,
         "startChar": 0,

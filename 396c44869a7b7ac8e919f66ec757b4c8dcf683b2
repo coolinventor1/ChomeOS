@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe8fb67_e8ae27a5",
+        "filename": "drivers/media/platform/mtk-vpu/vdec_h264_vpu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-17T09:29:15Z",
+      "side": 1,
+      "message": "Hmm. I found vdec_h264_vpu.h, vdec_vp8_vpu.h, and vdec_vp9_vpu.h are very different from venc_h264_vpu.h and venc_vp8_vpu.h. The structs and function prototypes in vdec_h264_vpu.h, vdec_vp8_vpu.h, and vdec_vp9_vpu.h should be moved to mtk-vcodec.\n\nvdec_vp8_vsi，vdec_vp8_dec_info, and vdec_pic_info in vdec_vp8_if.h should be moved to VPU driver (mtk-vpu/).",
+      "revId": "396c44869a7b7ac8e919f66ec757b4c8dcf683b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

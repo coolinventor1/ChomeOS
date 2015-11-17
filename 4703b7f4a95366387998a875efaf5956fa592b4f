@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16218a86_27bb5402",
+        "filename": "drivers/soc/mediatek/cmdq/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T01:10:13Z",
+      "side": 1,
+      "message": "Please drop this",
+      "revId": "4703b7f4a95366387998a875efaf5956fa592b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

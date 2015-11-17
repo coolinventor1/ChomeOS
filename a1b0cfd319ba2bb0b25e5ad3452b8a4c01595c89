@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5bfc0b2b_c10a24a4",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-17T08:38:30Z",
+      "side": 1,
+      "message": "Replace spaces by tab.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_bb3dffbb",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 8

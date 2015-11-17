@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d4867d_a3bbbeff",
+        "filename": "drivers/net/wireless/bcmdhd/wl_android.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1124799
+      },
+      "writtenOn": "2015-11-17T23:05:21Z",
+      "side": 1,
+      "message": "I would calculate strlen once but probably not a big deal.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 31,
+        "endLine": 1382,
+        "endChar": 37
+      },
+      "revId": "59a513ce9a01b4cfbfaf5d042550abac26c43b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

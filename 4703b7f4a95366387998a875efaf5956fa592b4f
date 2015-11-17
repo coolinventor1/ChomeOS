@@ -16,6 +16,24 @@
       "revId": "4703b7f4a95366387998a875efaf5956fa592b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_09db9145",
+        "filename": "drivers/soc/mediatek/cmdq/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-17T12:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16218a86_27bb5402",
+      "revId": "4703b7f4a95366387998a875efaf5956fa592b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

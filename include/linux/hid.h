@@ -404,6 +404,7 @@ struct hid_field {
 	/* hidinput data */
 	struct hid_input *hidinput;	/* associated input structure */
 	__u16 dpad;			/* dpad input code */
+	struct hid_usage *repeat_usage;
 };
 
 #define HID_MAX_FIELDS 256

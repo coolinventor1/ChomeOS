@@ -1192,6 +1192,7 @@ static void hid_input_field(struct hid_device *hid, struct hid_field *field,
 			    __u8 *data, int interrupt)
 {
 	unsigned n;
+	unsigned n_new = 0, n_released = 0;
 	unsigned count = field->report_count;
 	unsigned offset = field->report_offset;
 	unsigned size = field->report_size;
@@ -1224,16 +1225,26 @@ static void hid_input_field(struct hid_device *hid, struct hid_field *field,
 			continue;
 		}
 
-		if (field->value[n] >= min && field->value[n] <= max
-			&& field->usage[field->value[n] - min].hid
-			&& search(value, field->value[n], count))
-				hid_process_event(hid, field, &field->usage[field->value[n] - min], 0, interrupt);
+		if (field->value[n] >= min && field->value[n] <= max &&
+		    field->usage[field->value[n] - min].hid &&
+		    search(value, field->value[n], count)) {
+			hid_process_event(hid, field, &field->usage[field->value[n] - min], 0, interrupt);
+			field->repeat_usage = NULL;
+			n_released++;
+		}
 
-		if (value[n] >= min && value[n] <= max
-			&& field->usage[value[n] - min].hid
-			&& search(field->value, value[n], count))
-				hid_process_event(hid, field, &field->usage[value[n] - min], 1, interrupt);
+		if (value[n] >= min && value[n] <= max &&
+		    field->usage[value[n] - min].hid &&
+		    search(field->value, value[n], count)) {
+			hid_process_event(hid, field, &field->usage[value[n] - min], 1, interrupt);
+			if ((field->usage[value[n] - min].hid & HID_USAGE_PAGE) == HID_UP_KEYBOARD)
+				field->repeat_usage = &field->usage[value[n] - min];
+			n_new++;
+		}
 	}
+
+	if (n_released == 0 && n_new == 0 && field->repeat_usage)
+		hid_process_event(hid, field, field->repeat_usage, 2, interrupt);
 
 	memcpy(field->value, value, count * sizeof(__s32));
 exit:

@@ -18,6 +18,7 @@
 #include <linux/slab.h>
 
 #include "cmdq_core.h"
+#include "cmdq_debug.h"
 #include "cmdq_platform.h"
 #include "cmdq_record.h"
 
@@ -70,6 +71,8 @@ int cmdq_rec_create(struct platform_device *pdev,
 		return -EINVAL;
 	}
 
+	CMDQ_API("scenario=%d pid=%d\n", scenario, current->pid);
+
 	if (scenario < 0 || scenario >= CMDQ_MAX_SCENARIO_COUNT) {
 		dev_err(dev, "unknown scenario type %d\n", scenario);
 		return -EINVAL;
@@ -92,6 +95,8 @@ int cmdq_rec_create(struct platform_device *pdev,
 	}
 
 	*handle_ptr = handle;
+
+	CMDQ_API("success! handle=0x%p\n", handle);
 
 	return 0;
 }
@@ -120,7 +125,7 @@ static int cmdq_append_command(struct cmdq_rec *handle, enum cmdq_code code,
 	if (handle->finalized) {
 		dev_err(dev,
 			"already finalized record(cannot add more command)");
-		dev_err(dev, "handle=0x%p, tid=%d\n", handle, current->pid);
+		dev_err(dev, "handle=0x%p, pid=%d\n", handle, current->pid);
 		return -EBUSY;
 	}
 
@@ -138,14 +143,22 @@ static int cmdq_append_command(struct cmdq_rec *handle, enum cmdq_code code,
 	if (code != CMDQ_CODE_EOC &&
 	    cmdq_core_should_enable_prefetch(handle->scenario)) {
 		if (handle->prefetch_count >= CMDQ_MAX_PREFETCH_INSTUCTION) {
+			CMDQ_MSG("%d > MAX_PREFETCH_INSTUCTION, ",
+				 handle->prefetch_count);
+			CMDQ_MSG("force insert disable prefetch marker\n");
+
 			/* Mark END of prefetch section */
 			cmdq_rec_disable_prefetch(handle);
 			/* BEGINNING of next prefetch section */
 			cmdq_rec_mark(handle);
 		} else {
 			/* prefetch enabled marker exist */
-			if (handle->prefetch_count >= 1)
+			if (handle->prefetch_count >= 1) {
 				++handle->prefetch_count;
+				CMDQ_MSG("handle->prefetch_count: %d, %s, %d\n",
+					 handle->prefetch_count,
+					 __func__, __LINE__);
+			}
 		}
 	}
 
@@ -155,7 +168,21 @@ static int cmdq_append_command(struct cmdq_rec *handle, enum cmdq_code code,
 	 */
 	cmd_ptr = (u32 *)((u8 *)handle->buf_ptr + handle->block_size);
 
+	CMDQ_MSG("0x%p CMD: 0x%p, op: 0x%02x, arg_a: 0x%08x, arg_b: 0x%08x\n",
+		 handle, cmd_ptr, code, arg_a, arg_b);
+
 	switch (code) {
+	case CMDQ_CODE_READ:
+		/*
+		 * arg_a is the HW register address to read from
+		 * arg_b is the register id to read into
+		 * bit 54: arg_b type, 1 for GPR
+		 */
+		subsys = cmdq_subsys_from_phys_addr(cqctx, arg_a);
+		*cmd_ptr++ = arg_b;
+		*cmd_ptr++ = (CMDQ_CODE_READ << 24) | (arg_a & 0xffff) |
+			     ((subsys & 0x1f) << subsys_bit) | (2 << 21);
+		break;
 	case CMDQ_CODE_MOVE:
 		*cmd_ptr++ = arg_b;
 		*cmd_ptr++ = CMDQ_CODE_MOVE << 24 | (arg_a & 0xffffff);
@@ -207,6 +234,8 @@ int cmdq_rec_reset(struct cmdq_rec *handle)
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	if (handle->running_task_ptr)
 		cmdq_rec_stop_running_task(handle);
 
@@ -256,6 +285,8 @@ int cmdq_rec_write(struct cmdq_rec *handle, u32 value, u32 addr)
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	return cmdq_append_command(handle, CMDQ_CODE_WRITE, addr, value);
 }
 
@@ -267,6 +298,8 @@ int cmdq_rec_write_mask(struct cmdq_rec *handle, u32 value,
 
 	if (!cqctx)
 		return -EFAULT;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
 
 	if (mask != 0xffffffff) {
 		status = cmdq_append_command(handle, CMDQ_CODE_MOVE, 0, ~mask);
@@ -290,6 +323,8 @@ int cmdq_rec_wait(struct cmdq_rec *handle, enum cmdq_event event)
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	if (event == CMDQ_SYNC_TOKEN_INVALID || event >= CMDQ_SYNC_TOKEN_MAX ||
 	    event < 0)
 		return -EINVAL;
@@ -304,6 +339,8 @@ int cmdq_rec_disable_prefetch(struct cmdq_rec *handle)
 
 	if (!cqctx)
 		return -EFAULT;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
 
 	if (!handle->finalized) {
 		if (handle->prefetch_count > 0) {
@@ -328,6 +365,7 @@ int cmdq_rec_disable_prefetch(struct cmdq_rec *handle)
 			return status;
 	}
 
+	CMDQ_MSG("cmdq_rec_disable_prefetch, status:%d\n", status);
 	return status;
 }
 
@@ -349,6 +387,7 @@ static int cmdq_rec_finalize_command(struct cmdq_rec *handle)
 			dev_err(dev, "not insert prefetch disble marker ");
 			dev_err(dev, "if prefetch enabled, prefetch_count:%d\n",
 				handle->prefetch_count);
+			cmdq_rec_dump_command(handle);
 
 			status = -EFAULT;
 			return status;
@@ -399,6 +438,8 @@ int cmdq_rec_flush(struct cmdq_rec *handle)
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	ret = cmdq_rec_fill_cmd_desc(handle, &desc);
 	if (ret)
 		return ret;
@@ -430,6 +471,12 @@ static int cmdq_rec_flush_async_cb(struct cmdq_rec *handle,
 	if (ret)
 		return ret;
 
+	CMDQ_MSG("%s scenario: %d, priority: %d, engine: 0x%llx, ",
+		 __func__, handle->scenario, handle->priority,
+		 handle->engine_flag);
+	CMDQ_MSG("buffer: 0x%p, size: %d\n",
+		 handle->buf_ptr, handle->block_size);
+
 	if (task)
 		ret = cmdq_core_auto_release_task(task);
 	else
@@ -445,6 +492,8 @@ int cmdq_rec_flush_async(struct cmdq_rec *handle)
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	return cmdq_rec_flush_async_cb(handle, NULL, NULL, NULL, NULL);
 }
 
@@ -459,8 +508,53 @@ int cmdq_rec_flush_async_callback(struct cmdq_rec *handle,
 	if (!cqctx)
 		return -EFAULT;
 
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
 	return cmdq_rec_flush_async_cb(handle, isr_cb, isr_data,
 				       done_cb, done_data);
+}
+
+/* debug */
+int cmdq_rec_dump_command(struct cmdq_rec *handle)
+{
+	int status = 0;
+	struct cmdq_task *task;
+	struct cmdq_context *cqctx = cmdq_rec_get_valid_ctx(handle);
+
+	if (!cqctx)
+		return -EFAULT;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
+	task = handle->running_task_ptr;
+	if (task) {
+		/* running, so dump from core task direct */
+		status = cmdq_core_debug_dump_command(task);
+	} else {
+		/* not running, dump from rec->buf_ptr */
+		const u32 *cmd_ptr = NULL;
+		static char text_buf[128] = { 0 };
+		int i = 0;
+
+		CMDQ_LOG("======REC 0x%p command buffer:\n", handle->buf_ptr);
+		print_hex_dump(KERN_ERR, "", DUMP_PREFIX_ADDRESS, 16, 4,
+			       handle->buf_ptr, handle->block_size, false);
+
+		CMDQ_LOG("======REC 0x%p command buffer END\n",
+			 handle->buf_ptr);
+		CMDQ_LOG("REC 0x%p command buffer TRANSLATED:\n",
+			 handle->buf_ptr);
+		for (i = 0, cmd_ptr = handle->buf_ptr; i < handle->block_size;
+		     i += 8, cmd_ptr += 2) {
+			cmdq_core_parse_instruction(cmd_ptr, text_buf, 128);
+			CMDQ_LOG("%s", text_buf);
+		}
+		CMDQ_LOG("======REC 0x%p command END\n", handle->buf_ptr);
+
+		return 0;
+	}
+
+	return status;
 }
 
 void cmdq_rec_destroy(struct cmdq_rec *handle)
@@ -469,6 +563,8 @@ void cmdq_rec_destroy(struct cmdq_rec *handle)
 
 	if (!cqctx)
 		return;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
 
 	if (handle->running_task_ptr)
 		cmdq_rec_stop_running_task(handle);

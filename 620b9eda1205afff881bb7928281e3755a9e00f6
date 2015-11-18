@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbe8fb67_48e2b356",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-18T06:26:43Z",
+      "side": 1,
+      "message": "I provide one mechanism that you need not to worry about out of DMA buffer. Creating one fixed-size DMA buffer for each HW thread and do not free it any more. For each task, use vmalloc() to allocate command buffer. When flush task, use CPU to copy task command buffer to HW thread DMA buffer. Maybe CPU copy takes a little time, but you don\u0027t have any risk of running out of DMA buffer. Stability is more important than performance.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 39
+      },
+      "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

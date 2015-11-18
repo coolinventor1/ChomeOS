@@ -222,6 +222,8 @@ static void mtk_ovl_layer_config(void __iomem *ovl_base, unsigned int idx,
 	cmdq_write(handle, size, ovl_base + DISP_REG_OVL_SRC_SIZE(idx));
 	cmdq_write(handle, y << 16 | x, ovl_base + DISP_REG_OVL_OFFSET(idx));
 	cmdq_write(handle, addr, ovl_base + DISP_REG_OVL_ADDR(idx));
+	cmdq_write(handle, 0x1, ovl_base + DISP_REG_OVL_RST);
+	cmdq_write(handle, 0x0, ovl_base + DISP_REG_OVL_RST);
 }
 
 static void mtk_rdma_start(void __iomem *rdma_base, struct cmdq_rec *handle)

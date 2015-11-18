@@ -20,6 +20,7 @@
 #include <linux/suspend.h>
 
 #include "cmdq_core.h"
+#include "cmdq_debug.h"
 #include "cmdq_platform.h"
 
 static const struct of_device_id cmdq_of_ids[] = {
@@ -134,6 +135,8 @@ static int cmdq_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to register cmdq pm notifier\n");
 		goto fail;
 	}
+
+	cmdq_create_debugfs_entries();
 
 	return ret;
 

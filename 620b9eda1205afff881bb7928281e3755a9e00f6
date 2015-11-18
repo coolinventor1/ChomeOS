@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_9edc7962",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-18T12:50:48Z",
+      "side": 1,
+      "message": "I think it the same as emergency buffer, which has already supported.",
+      "parentUuid": "dbe8fb67_48e2b356",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 39
+      },
+      "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_6a21937a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-18T10:40:56Z",
       "side": 1,
       "message": "Why need atomic? Before entering this function, already call mutex_lock(\u0026cqctx-\u003eclock_mutex);. Only this function do inc and dec thread_usage.",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 35
+      },
+      "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_8940c13b",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-18T12:50:48Z",
+      "side": 1,
+      "message": "Suspend and resume need to do atomic_read(\u0026cqctx-\u003ethread_usage).",
+      "parentUuid": "16218a86_6a21937a",
       "range": {
         "startLine": 581,
         "startChar": 0,

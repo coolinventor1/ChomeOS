@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3bf75749_631a36bd",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "Ok, I will use bool.",
+      "parentUuid": "7bf54f3c_1334dcd7",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_f33058e5",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-16T02:04:48Z",
       "side": 1,
       "message": "Is there any hardware that supports \"auto_restart\" but not \"aux_len_reg\", or \"aux_len_reg\" but not \"auto_restart\"?  \n\nIf not, then you don\u0027t need an addition flag for aux_len_reg.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_88d8bba4",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "We don\u0027t have any hardware that supports \"auto_restart\" but not \"aux_len_reg\", or \"aux_len_reg\" but not \"auto_restart\".",
+      "parentUuid": "7bf54f3c_f33058e5",
       "range": {
         "startLine": 182,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_94c21282",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "RS_MUL_CNFG: when we use auto restart, we should set this bit. \nRS_MUL_TRIG: when we start transfer with auto restart, we should set this bit to trigger auto restart transfer. \nRS_MUL_CLR: This bit is not used by SW, HW will use this bit to clear RS_MUL_TRIG bit.",
+      "parentUuid": "9bf20354_26c6826d",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 2
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_bebbb5e5",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-11-16T02:04:48Z",
       "side": 1,
       "message": "completion_done() just checks if the completion is done, but you aren\u0027t checking the return value, so this doesn\u0027t do anything.",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 37
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_2370aee4",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "I will remove completion_done().",
+      "parentUuid": "fb005ff1_bebbb5e5",
       "range": {
         "startLine": 510,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "16218a86_4a5217e8",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "auto restart means HW will send RS pulse between two transfer  in i2c multi transfer.\n\nwhen use auto restart, between every transfer,\ni2c controller will trigger an interrupt and SW need to handle\nit to start new transfer. When doing write-then-read transfer,\ninstead of restart mechanism, using WRRD mode to have controller send both transfer in one request to reduce latency.",
+      "parentUuid": "9bf20354_86c78e6b",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_ff4dbbbe",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2015-11-16T02:04:48Z",
       "side": 1,
       "message": "Is this even possible?  If sending a NULL buf is not allowed, then i2c core should protect against this.\n\nHowever; isn\u0027t it legal to send a 0-length i2c transaction?  This sounds like a \"probe\" that just sends the slave address.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 3
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_dec8c1ce",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "The Linux i2c core doesn\u0027t protect against the NULL buf.\n\nWe don\u0027t support to send a 0-length i2c transaction.",
+      "parentUuid": "1b06130b_ff4dbbbe",
       "range": {
         "startLine": 543,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "bbeb4762_c73d92bb",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "OK, I will modify the code.",
+      "parentUuid": "bbeb4762_64f3645d",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 15
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_85d664e8",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2015-11-16T02:04:48Z",
       "side": 1,
       "message": "If you are doing a multi-transfer transaction (eg, WRRD), then my guess is that the hardware will generate a \"RS_TRANSFER\" irq after the WR, and TRANSAC_COMP after the RD.\n\nIn this case, you don\u0027t want to signal the completion on just the RS_TRANSFER irq, since the transaction is only half complete.\n\nIs the above correct?\n\nHow are you supposed to hande the RD_TRANSFER irq?  My guess would be to update data pointers, and then start then next transfer.",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 31
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_74c66ec0",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1128948
+      },
+      "writtenOn": "2015-11-18T09:46:24Z",
+      "side": 1,
+      "message": "If not handle the RD_TRANSFER irq, we will not know when to start the next transfer.\nOtherwise, we may use polling to know when to start the next transfer, but using irq will be better than polling.",
+      "parentUuid": "dbe8fb67_85d664e8",
       "range": {
         "startLine": 596,
         "startChar": 2,

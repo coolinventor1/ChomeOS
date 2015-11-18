@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b6aafda_793afa19",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-18T23:14:39Z",
+      "side": 1,
+      "message": "We already get a reference to the fence here.  The corresponding put() is in nouveau_free_pushbuf_data().",
+      "range": {
+        "startLine": 1300,
+        "startChar": 16,
+        "endLine": 1300,
+        "endChar": 32
+      },
+      "revId": "6950da49381172aba469fb2743c5922034795d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

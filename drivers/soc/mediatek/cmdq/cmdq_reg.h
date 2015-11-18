@@ -45,4 +45,6 @@
 #define CMDQ_THR_INST_THRESX_OFFSET	0x154
 #define CMDQ_THR_STATUS_OFFSET		0x18c
 
+#define CMDQ_APXGPT2_COUNT		0x10008028	/* each count is 76ns */
+
 #endif	/* __CMDQ_REG_H__ */

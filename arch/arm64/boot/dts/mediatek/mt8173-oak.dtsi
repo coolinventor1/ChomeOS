@@ -13,6 +13,7 @@
 #include <dt-bindings/gpio/gpio.h>
 #include "mt8173.dtsi"
 #include "mt8173-pinfunc.h"
+#include "marvell_cfgdata.dtsi"
 
 / {
 	aliases {

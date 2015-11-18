@@ -2715,6 +2715,30 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_69457d49",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-18T12:50:48Z",
+      "side": 1,
+      "message": "After discussing with display owner, I remove this warning message because it is harmless. The real timeout is 1s. Here is just a pre-warning per 200ms.",
+      "parentUuid": "bbeb4762_84ab08b2",
+      "range": {
+        "startLine": 1332,
+        "startChar": 0,
+        "endLine": 1332,
+        "endChar": 64
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_ea08476f",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1
@@ -3009,6 +3033,30 @@
       "side": 1,
       "message": "Even DRM would create next task, it does not flush until current task is done (task is bound to one thread after flush). And I have measure that cqtd-\u003etask_count is always be 0 or 1. If DRM queue two task in one thread, it makes code more complicated and hard to debug. Of course, you can keep support multiple task in one thread, but it looks hard to debug.",
       "parentUuid": "3bf75749_000248e7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_64a91e50",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-18T12:50:48Z",
+      "side": 1,
+      "message": "Currently, we are still debugging performance issue, so I would like to keep this capability. After we solve performance issue and make sure we don\u0027t need multi tasks in on thread, I can remove it.",
+      "parentUuid": "1b06130b_027c8ec6",
       "range": {
         "startLine": 42,
         "startChar": 0,

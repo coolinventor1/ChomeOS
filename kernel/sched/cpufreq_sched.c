@@ -186,6 +186,11 @@ void cpufreq_sched_set_cap(int cpu, unsigned long capacity)
 	/* Convert the new maximum capacity request into a cpu frequency */
 	freq_new = (capacity * policy->max) / capacity_orig_of(cpu);
 
+	if (freq_new < policy->min)
+		freq_new = policy->min;
+	if (freq_new > policy->max)
+		freq_new = policy->max;
+
 	/* No change in frequency? Bail and return current capacity. */
 	if (freq_new == policy->cur)
 		goto out;

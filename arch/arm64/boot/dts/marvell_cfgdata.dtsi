@@ -1,0 +1,6 @@
+/ {
+	marvell_cfgdata {
+		marvell,hscfg_gpio = <0x03>;
+	};
+};
+

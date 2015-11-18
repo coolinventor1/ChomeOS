@@ -2997,6 +2997,30 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_027c8ec6",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-18T02:34:44Z",
+      "side": 1,
+      "message": "Even DRM would create next task, it does not flush until current task is done (task is bound to one thread after flush). And I have measure that cqtd-\u003etask_count is always be 0 or 1. If DRM queue two task in one thread, it makes code more complicated and hard to debug. Of course, you can keep support multiple task in one thread, but it looks hard to debug.",
+      "parentUuid": "3bf75749_000248e7",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_61c6b6c0",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.h",
         "patchSetId": 1

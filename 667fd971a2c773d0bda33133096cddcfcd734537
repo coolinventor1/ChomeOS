@@ -400,6 +400,24 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_7e3c0da4",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-18T01:26:20Z",
+      "side": 1,
+      "message": "Ah, did not spot that. You are right. (free should be ok though, but we\u0027d also want the spinlock for cmdq_core_init_emergency_buffer).\n\nLeave it like this then.",
+      "parentUuid": "9bf20354_29c6556d",
+      "revId": "667fd971a2c773d0bda33133096cddcfcd734537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_21c0ae9e",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 1

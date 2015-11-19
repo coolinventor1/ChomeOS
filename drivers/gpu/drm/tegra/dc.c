@@ -675,6 +675,7 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 	struct tegra_bo_tiling *tiling = &plane_state->tiling;
 	struct tegra_plane *tegra = to_tegra_plane(plane);
 	struct tegra_dc *dc = to_tegra_dc(state->crtc);
+	uint8_t vert_max_scaling_factor = 4;
 	int err;
 
 	/* no need for further checks if the plane is being disabled */
@@ -706,6 +707,31 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 			DRM_ERROR("unsupported UV-plane configuration\n");
 			return -EINVAL;
 		}
+	}
+
+	/* Horizontal scale-down */
+	if ((state->src_w >> 16) > state->crtc_w * 4) {
+		DRM_INFO("Frame is scaled >4x horizontally, fail\n");
+		return -EINVAL;
+	}
+
+	/* Vertical scale-down */
+	if (state->fb->bits_per_pixel > (2 * 8))
+		vert_max_scaling_factor = 2;
+	if ((state->src_h >> 16) > state->crtc_h * vert_max_scaling_factor) {
+		DRM_INFO("Frame is scaled >%dx vertically, fail\n",
+			 vert_max_scaling_factor);
+		return -EINVAL;
+	}
+
+	/* Scale up */
+	if (state->crtc_w > 4000 * (state->src_w >> 16)) {
+		DRM_INFO("Horizontal scaling >4000x\n");
+		return -EINVAL;
+	}
+	if (state->crtc_h > 4000 * (state->src_h >> 16)) {
+		DRM_INFO("Vertical scaling >4000x\n");
+		return -EINVAL;
 	}
 
 	err = tegra_plane_state_add(tegra, state);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb75bfb9_861d2ff6",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-19T21:58:49Z",
+      "side": 1,
+      "message": "minor nit: make this an array instead:\n\nu32 packed_header[3];",
+      "range": {
+        "startLine": 741,
+        "startChar": 1,
+        "endLine": 741,
+        "endChar": 52
+      },
+      "revId": "4d726a60961b589f8fdbe0d0219284d94ee0951d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

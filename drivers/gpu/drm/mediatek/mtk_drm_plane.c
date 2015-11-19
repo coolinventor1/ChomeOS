@@ -136,7 +136,7 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (!fb)
 		return 0;
 
-	if (!mtk_fb_get_gem_obj(fb, 0)) {
+	if (!mtk_fb_get_gem_obj(fb)) {
 		DRM_DEBUG_KMS("buffer is null\n");
 		return -EFAULT;
 	}
@@ -184,12 +184,9 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	clip.y2 = state->base.crtc->state->mode.vdisplay;
 	drm_rect_intersect(&dest, &clip);
 
-	gem = mtk_fb_get_gem_obj(state->base.fb, 0);
-	mtk_plane->flip_obj = to_mtk_gem_obj(gem);
-	mtk_plane->crtc = crtc;
-
-	if (mtk_plane->flip_obj)
-		mtk_plane_config(mtk_plane, true, mtk_plane->flip_obj->dma_addr,
+	gem = mtk_fb_get_gem_obj(state->base.fb);
+	if (gem)
+		mtk_plane_config(mtk_plane, true, to_mtk_gem_obj(gem)->dma_addr,
 				 &dest);
 }
 

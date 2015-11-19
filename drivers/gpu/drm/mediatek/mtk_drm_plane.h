@@ -17,14 +17,9 @@
 
 #include <drm/drm_crtc.h>
 
-struct mtk_drm_gem_obj;
-
 struct mtk_drm_plane {
 	struct drm_plane		base;
-	struct drm_crtc			*crtc;
 	unsigned int			idx;
-
-	struct mtk_drm_gem_obj		*flip_obj;
 };
 
 struct mtk_plane_state {
@@ -53,7 +48,6 @@ to_mtk_plane_state(struct drm_plane_state *state)
 	return container_of(state, struct mtk_plane_state, base);
 }
 
-void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane);
 int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 		   unsigned long possible_crtcs, enum drm_plane_type type,
 		   unsigned int zpos);

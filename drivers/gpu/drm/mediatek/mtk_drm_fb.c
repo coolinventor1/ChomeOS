@@ -34,13 +34,9 @@ struct mtk_drm_fb {
 
 #define to_mtk_fb(x) container_of(x, struct mtk_drm_fb, base)
 
-struct drm_gem_object *mtk_fb_get_gem_obj(struct drm_framebuffer *fb,
-					  unsigned int plane)
+struct drm_gem_object *mtk_fb_get_gem_obj(struct drm_framebuffer *fb)
 {
 	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
-
-	if (plane > 0)
-		return NULL;
 
 	return mtk_fb->gem_obj;
 }

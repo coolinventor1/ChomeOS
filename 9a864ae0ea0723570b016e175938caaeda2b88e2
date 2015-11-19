@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5c6f36_b0099940",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "why this?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_4d5eb154",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "Do we need a write barrier before this to ensure all previous writes hit memory and will be seen by the irq?\n\nAlso in _commit()",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_c1a10666",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "I think here in .atomic_flush() you want to iterate over the plane_states associated with this crtc\u0027s current atomic_state.  That way you will only update \"pending\" for the changes that are part of this atomic update.",
+      "range": {
+        "startLine": 305,
+        "startChar": 6,
+        "endLine": 305,
+        "endChar": 7
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_2903f59d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "So, if this atomic update is for multiple planes, and the irq occurs right here... the update will not be very atomic.",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 38
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_01980e36",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "should we clear interrupt after handling it?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 32
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_49fe39d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 74
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "move to .c",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_0d64b924",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.h",
+        "patchSetId": 74
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "move to .c",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 54
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_0b6f05d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "This makes me think you want to define a new struct to hold all of these fields.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_cb5918da",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "why is the plane disable path special?  Won\u0027t this happen in the crtc .atomic_flush() later?",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 27
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

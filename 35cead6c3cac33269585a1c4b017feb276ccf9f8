@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16218a86_4d595182",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 73
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "nit alphabetize",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 31
+      },
+      "revId": "35cead6c3cac33269585a1c4b017feb276ccf9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_d00c0d52",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "nak. for all of these DRM_INFO.  If anything they should be DEBUG, but this function tracing isn\u0027t very useful, unless it also prints params, like [CRTC:%d], etc.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 36
+      },
+      "revId": "35cead6c3cac33269585a1c4b017feb276ccf9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_21b30ac4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "Let\u0027s move this into mtk_drm_plane, so this file does not need to know the details.  When the crtc creates its planes, it can pass in an ovl, and its id.",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 3
+      },
+      "revId": "35cead6c3cac33269585a1c4b017feb276ccf9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe8fb67_2b5ac931",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.  The \"pending_*\" variables \u0027accumulate\u0027 all of the atomic updates before an irq, and apply them all at vblank. I think the wait_for_vblank() here forces a single atomic update per vblank - so, running 60 Hz webgl \u0026 moving cursor will give 30 Hz of each.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "35cead6c3cac33269585a1c4b017feb276ccf9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_c380ea66",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T16:46:04Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of using the same helper for enable and disable.  For disable, all you need to do is set:\n\n state-\u003epending_enable \u003d false;\n state-\u003epending_dirty \u003d true;",
+      "range": {
+        "startLine": 206,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "35cead6c3cac33269585a1c4b017feb276ccf9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

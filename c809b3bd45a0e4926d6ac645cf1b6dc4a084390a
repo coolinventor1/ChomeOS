@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf20354_09639190",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,disp.txt",
+        "patchSetId": 36
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:33:48Z",
+      "side": 1,
+      "message": "Do you need to specify power-domains anywhere in the list of Required or Optional properties?",
+      "revId": "c809b3bd45a0e4926d6ac645cf1b6dc4a084390a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_e95f4dbe",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,disp.txt",
+        "patchSetId": 36
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:33:48Z",
+      "side": 1,
+      "message": "Why do only mmsys and mutex have power-domains specified?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 50
+      },
+      "revId": "c809b3bd45a0e4926d6ac645cf1b6dc4a084390a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_e769b63d",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,disp.txt",
+        "patchSetId": 36
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-19T13:33:48Z",
+      "side": 1,
+      "message": "It seems a bit fishy that we need to specify LARB0 as both an iommu parameter and as a separate phandle.\n\nObviously this is an iommu/smi driver issue, not direcly related to drm.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "c809b3bd45a0e4926d6ac645cf1b6dc4a084390a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

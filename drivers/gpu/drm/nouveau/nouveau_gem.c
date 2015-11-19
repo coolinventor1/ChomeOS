@@ -1317,7 +1317,8 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 
 		if (ret) {
 			NV_PRINTK(error, cli, "fence install: %d\n", ret);
-			goto out_fence;
+			nouveau_fence_unref(&fence);
+			goto out_input_fence;
 		}
 	}
 	WARN_ON(nvkm_vm_fence(cli->vm, &fence->base));
@@ -1341,14 +1342,13 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 
 	return ret;
 
-out_fence:
-	nouveau_fence_unref(&fence);
 out_input_fence:
 	if (input_fence)
 		sync_fence_put(input_fence);
 out_validate:
 	if (req->nr_buffers)
 		validate_fini(&pb_data->op, fence, bo);
+	nouveau_fence_unref(&fence);
 out_pb_data:
 	kfree(pb_data);
 out_push_bo:

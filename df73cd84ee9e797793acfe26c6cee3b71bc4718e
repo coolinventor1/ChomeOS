@@ -22,6 +22,30 @@
       "revId": "df73cd84ee9e797793acfe26c6cee3b71bc4718e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db847bce_b74e4912",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-19T22:44:48Z",
+      "side": 1,
+      "message": "Ah, ok.  I believe we\u0027re still using a 32-bit userspace for ARM64, so we might need to keep it around for that.",
+      "parentUuid": "96d1fa8e_8f21877d",
+      "range": {
+        "startLine": 68,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "df73cd84ee9e797793acfe26c6cee3b71bc4718e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

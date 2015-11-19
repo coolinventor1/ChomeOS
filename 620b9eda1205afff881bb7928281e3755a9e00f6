@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_24cc363a",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2015-11-19T02:11:17Z",
+      "side": 1,
+      "message": "Yes, maybe emergency buffer is what I say. So why not directly use emergency buffer? Because now DMA buffer belong to task and task total number has no limitation and this cause it return -ENOMEM in line 246. So I suggest DMA buffer belong to HW thread and its number is fixed in 8 and don\u0027t worry about -ENOMEM and nothing is emergency.",
+      "parentUuid": "fb005ff1_9edc7962",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 39
+      },
+      "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_6a21937a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 4

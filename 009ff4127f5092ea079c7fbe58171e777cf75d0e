@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bfc0b2b_8429ca7b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1126639
+      },
+      "writtenOn": "2015-11-19T06:38:09Z",
+      "side": 1,
+      "message": "Why not remove queue_delayed_work and invoke or cancel anx78xx-\u003ework in anx78xx_cable_isr function?",
+      "revId": "009ff4127f5092ea079c7fbe58171e777cf75d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

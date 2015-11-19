@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "16218a86_edad9dac",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-19T08:30:12Z",
+      "side": 1,
+      "message": "Hmm, yes.\nI will just call kernel_power_off().",
+      "parentUuid": "7b6aafda_19bc1ef6",
+      "revId": "13fdd99fc23a411861ff4a8e5a8646ab80ad2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db847bce_7611aa2d",
         "filename": "drivers/mfd/max77620-core.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-11-19T00:50:43Z",
       "side": 1,
       "message": "We are at low voltage, not necessarily at over-temp, correct?",
+      "range": {
+        "startLine": 515,
+        "startChar": 19,
+        "endLine": 515,
+        "endChar": 31
+      },
+      "revId": "13fdd99fc23a411861ff4a8e5a8646ab80ad2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2597a9_ddee6072",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-19T08:30:12Z",
+      "side": 1,
+      "message": "sorry, will remove it.",
+      "parentUuid": "db847bce_7611aa2d",
       "range": {
         "startLine": 515,
         "startChar": 19,

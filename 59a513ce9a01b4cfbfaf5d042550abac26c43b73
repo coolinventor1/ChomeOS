@@ -22,6 +22,30 @@
       "revId": "59a513ce9a01b4cfbfaf5d042550abac26c43b73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76d4867d_b8b12151",
+        "filename": "drivers/net/wireless/bcmdhd/wl_android.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-19T01:50:36Z",
+      "side": 1,
+      "message": "It should not happen too often and if we pre-calculate it will mess up the elsif flow... It is likely to be optimized out anyway with recent compilers given that we are doing strlen of a constant.",
+      "parentUuid": "76d4867d_a3bbbeff",
+      "range": {
+        "startLine": 1382,
+        "startChar": 31,
+        "endLine": 1382,
+        "endChar": 37
+      },
+      "revId": "59a513ce9a01b4cfbfaf5d042550abac26c43b73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

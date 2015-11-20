@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_89ab21b2",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T01:32:37Z",
+      "side": 1,
+      "message": "If aux_len_reg is only useful for \".auto_restart\", then don\u0027t add this extra flag for .aux_len_reg.",
+      "parentUuid": "dbe8fb67_88d8bba4",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf20354_26c6826d",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "RS_MUL_CNFG: when we use auto restart, we should set this bit. \nRS_MUL_TRIG: when we start transfer with auto restart, we should set this bit to trigger auto restart transfer. \nRS_MUL_CLR: This bit is not used by SW, HW will use this bit to clear RS_MUL_TRIG bit.",
       "parentUuid": "9bf20354_26c6826d",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 2
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_69b0dd1f",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T01:32:37Z",
+      "side": 1,
+      "message": "Does software set RS_MUL_CNFG for every RS transfer or every RS transaction?\n\nDoes software set RS_MUL_TRIG for every RS transfer or every transaction?\n\nWhen does hardware set RS_MUL_CLR -\u003e 1?\nWhen does hardware set RS_MUL_CLR -\u003e 0?\nDo either of these correspond to the RS_TRANSFER interrupt?  \n\nPlease document this here in the driver, and add this information to MT8173 Platform Datasheet.",
+      "parentUuid": "7bf54f3c_94c21282",
       "range": {
         "startLine": 475,
         "startChar": 0,

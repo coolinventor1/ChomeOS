@@ -243,7 +243,6 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	}
 	mtk_disp_mutex_remove_comp(mtk_crtc->mutex, mtk_crtc->ddp_comp[i]->id);
 	mtk_disp_mutex_unprepare(mtk_crtc->mutex);
-	mtk_crtc->mutex = NULL;
 
 	/* disp_mtcmos */
 	pm_runtime_put(drm->dev);

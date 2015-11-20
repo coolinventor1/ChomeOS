@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "5bfc0b2b_e4364e90",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T03:31:52Z",
+      "side": 1,
+      "message": "Understand. Will fix accordingly.",
+      "parentUuid": "16218a86_8a888f0c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_80ff7858",
         "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
         "patchSetId": 3
@@ -167,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "fb005ff1_e182c2b5",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T03:31:52Z",
+      "side": 1,
+      "message": "I will remove the \"_id\" suffix. Is that ok for you?",
+      "parentUuid": "5bfc0b2b_a1dcb861",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3bf75749_60046c2e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
         "patchSetId": 3
@@ -214,6 +262,24 @@
       "side": 1,
       "message": "We must at least skip releasing the mutex at the end, if acquiring was not successful. I suppose that would be safer than just returning, because the code worked mostly fine before, without even trying to acquire it.",
       "parentUuid": "fb005ff1_3ef9e571",
+      "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_a5d16423",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T03:31:52Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "9bf20354_469aa693",
       "revId": "91853fbf24c8cf74b07078fda4a8d7c748d013b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

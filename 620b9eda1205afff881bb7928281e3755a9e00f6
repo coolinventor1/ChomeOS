@@ -117,6 +117,30 @@
       "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_a5ff2481",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-20T06:42:30Z",
+      "side": 1,
+      "message": "Remove atomic",
+      "parentUuid": "9bf20354_8940c13b",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 35
+      },
+      "revId": "620b9eda1205afff881bb7928281e3755a9e00f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

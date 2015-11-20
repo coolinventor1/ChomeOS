@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "7b5c6f36_f03031e5",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T01:45:42Z",
+      "side": 1,
+      "message": "I think the name \"auto_restart\" is very confusing, because it doesn\u0027t sound like anything is \"auto restarted\".  It just sounds like you want the hardware to insert \"Repeated Start\" symbols between each transaction in a transfer.",
+      "parentUuid": "16218a86_4a5217e8",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 18
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_ff4dbbbe",
         "filename": "drivers/i2c/busses/i2c-mt65xx.c",
         "patchSetId": 2
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "The Linux i2c core doesn\u0027t protect against the NULL buf.\n\nWe don\u0027t support to send a 0-length i2c transaction.",
       "parentUuid": "1b06130b_ff4dbbbe",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 3
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_1034e5d7",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T01:45:42Z",
+      "side": 1,
+      "message": "\u003e The Linux i2c core doesn\u0027t protect against the NULL buf.\n\nThis is because it is valid to request a 0-length transaction.  This is how to do a i2c bus probe, for example this is what is needed to support \"i2cdetect -q\".\n\n\u003e We don\u0027t support to send a 0-length i2c transaction\n\nIs this a hardware limitation?  If so, please document it as such.  Is there an existing i2c quirk for this?",
+      "parentUuid": "fb005ff1_dec8c1ce",
       "range": {
         "startLine": 543,
         "startChar": 0,
@@ -414,6 +462,30 @@
       "side": 1,
       "message": "If not handle the RD_TRANSFER irq, we will not know when to start the next transfer.\nOtherwise, we may use polling to know when to start the next transfer, but using irq will be better than polling.",
       "parentUuid": "dbe8fb67_85d664e8",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 31
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16218a86_cd7c619d",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T01:45:42Z",
+      "side": 1,
+      "message": "If doing a mutli-transaction transfer, it should probably just be started here in the irq.\n\nIs that what the \"RS_TRIG\" bit is for?\n\n\nNow that I am understanding your driver a little better, I think what you really want to do, is store a pointer to the  i2c_msg list in mtk_i2c_transfer(), and then kick off the multi-transaction transfer.\n\nOn RS_TRANSFER irq, here in mtk_i2c_irq(), update buffer pointers, change direction if necessary, and re-trigger to send the next message.\n\nFinally, only complete() on the final TRANSAC_COMP irq.",
+      "parentUuid": "7bf54f3c_74c66ec0",
       "range": {
         "startLine": 596,
         "startChar": 2,

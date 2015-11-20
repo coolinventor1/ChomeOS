@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f66dd6b4_4833eb37",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-11-20T02:41:31Z",
+      "side": 1,
+      "message": "Pull this function call out into a local var for readability",
+      "range": {
+        "startLine": 721,
+        "startChar": 6,
+        "endLine": 723,
+        "endChar": 38
+      },
+      "revId": "6aa9bea75dbba1c51810e9dd874e8bfe59761e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16734a96_e94afd58",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-11-20T02:41:31Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 729,
+        "startChar": 6,
+        "endLine": 731,
+        "endChar": 37
+      },
+      "revId": "6aa9bea75dbba1c51810e9dd874e8bfe59761e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

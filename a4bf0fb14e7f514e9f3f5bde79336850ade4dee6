@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bf20354_f43040e5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/clk/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T13:22:24Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to restart sampling here. Can you move it to pmu/gk20a.c?",
+      "revId": "a4bf0fb14e7f514e9f3f5bde79336850ade4dee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb005ff1_616a3297",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T13:22:24Z",
+      "side": 1,
+      "message": "Why is the state added?",
+      "revId": "a4bf0fb14e7f514e9f3f5bde79336850ade4dee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b06130b_457ce099",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2497,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-11-20T13:22:24Z",
+      "side": 1,
+      "message": "I think the scale_{up|down} don\u0027t need the \"state\" argument.",
+      "revId": "a4bf0fb14e7f514e9f3f5bde79336850ade4dee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -61,37 +61,37 @@ static struct target_nrg
 schedtune_target_nrg = {
 
 	/*
-	 * TC2 Min CPUs power:
+	 * OAK Min CPUs power:
 	 * all CPUs idle, all clusters in deep idle:
-	 *   0 * 3 + 0 * 2 + 10 + 25
+	 *   0 * 4 + 0 * 2 + 105 + 231
 	 */
-	.min_power = 35,
+	.min_power = 336,
 
 	/*
-	 * TC2 Max CPUs power:
+	 * OAK Max CPUs power:
 	 * all CPUs fully utilized while running at max OPP:
-	 *   1024 * 3 + 6997 * 2 + 4905 + 15200
+	 *   217 * 2 + 1098 * 2 + 220 + 252
 	 */
 
-	.max_power = 37171,
+	.max_power = 3102,
 
 	/*
 	 * Fast integer division by constant:
-	 *  Constant   : Max - Min       (C) = 37171 - 35 = 37136
+	 *  Constant   : Max - Min       (C) = 3102 - 336 = 2766
 	 *  Precision  : 0.1%            (P) = 0.1
-	 *  Reference  : C * 100 / P     (R) = 3713600
+	 *  Reference  : C * 100 / P     (R) = 2766000
 	 *
 	 * Thus:
-	 *  Shift bifs : ceil(log(R,2))  (S) = 26
-	 *  Mult const : round(2^S/C)    (M) = 1807
+	 *  Shift bifs : ceil(log(R,2))  (S) = 22
+	 *  Mult const : round(2^S/C)    (M) = 1041
 	 *
 	 * This allows to compute the normalized energy:
 	 *   system_energy / C
 	 * as:
 	 *   (system_energy * M) >> S
 	 */
-	.nrg_shift = 26,	/* S */
-	.nrg_mult  = 1807,	/* M */
+	.nrg_shift = 22,	/* S */
+	.nrg_mult  = 1516,	/* M */
 };
 
 /*

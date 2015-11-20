@@ -1,6 +1,11 @@
 #ifndef LUCID_SPI_H_
 #define LUCID_SPI_H_
 
+#ifdef __KERNEL__
+#include <linux/types.h>
+#else
+#include <stdint.h>
+#endif
 
 /*******************************************************************
  * IOCTLs

@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_852308eb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-20T07:27:21Z",
+      "side": 1,
+      "message": "Hmm.  Why setting this to NULL?\nWon\u0027t it cause an oops the next time we call mtk_crtc_ddp_hw_init()?",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 24
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_c1a10666",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 74

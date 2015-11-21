@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb61305_7cb2590f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-21T17:55:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be in the board .dtsi (mt8173-oak.dtsi)?\n\nWill the MT8173 spi-nor always be connected to a jedec,spi-nor?",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 5
+      },
+      "revId": "5c01ba6708ce81a26081f828a4940de72f638293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

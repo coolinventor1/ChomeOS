@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b72f720_85df2228",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-22T15:17:42Z",
+      "side": 1,
+      "message": "! Please discuss this upstream asap.\n\nAccess to PSCI functions needs some coordination and API design.\n\nHaving vendor specific PSCI functions like this is not a very scalable.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 56
+      },
+      "revId": "1135f93eef66cef4a6960603af9266fe9997dba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_44c1ae53",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-22T15:17:42Z",
+      "side": 1,
+      "message": "So the kernel is just going to make a blocking call into unknown firmware?\n\nI don\u0027t think this is going to work so well.\n\nAt least make this an asynchronous operation so we don\u0027t consume the CPU busy-waiting for these waits to finish.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 21
+      },
+      "revId": "1135f93eef66cef4a6960603af9266fe9997dba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

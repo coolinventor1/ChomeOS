@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "9ba203be_607992d6",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:27:54Z",
+      "side": 1,
+      "message": "These kind of verbose logging probably isn\u0027t necessary.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb6bff2e_c3e916d5",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -59,6 +82,30 @@
       "writtenOn": "2015-11-23T02:21:58Z",
       "side": 1,
       "message": "The fact that you have to manually extract these parameters from mtk_larb_data and mtk_smi_data suggests that you probably want a common \"struct mtk_smi\" struct that can be embedded in both.  You could then pass this common \"struct mtk_smi\" to the \"__mtk_smi_get/_put(), like this:\n\nstruct mtk_smi {\n  struct device *dev;\n  struct clk *apb, *smi;\n}\n\nstruct mtk_smi_larb {\n  struct mtk_smi smi;\n  ...\n}\n\nstruct mtk_smi_common {\n  struct mtk_smi smi;\n}\n\nmtk_smi_larb_enable(struct mtk_smi_larb *larb) {\n  struct mtk_smi_common *smi_common;\n  \n  mtk_smi_enable(\u0026smi_common-\u003esmi);\n  mtk_smi_enable(\u0026larb-\u003esmi);\n}",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_8508026f",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:27:54Z",
+      "side": 1,
+      "message": "Or...  even better, just create separate functions for smi_comon and smi_larb:\n\n  mtk_smi_common_enable(struct mtk_smi_common *smi_common)\n  mtk_smi_common_disable(struct mtk_smi_common *smi_common)\n\n  mtk_smi_larb_enable(struct mtk_smi_larb *larb)\n  mtk_smi_larb_disable(struct mtk_smi_larb *larb)\n\nThe compiler will be smart enough to inline all of these static functions anyway.",
+      "parentUuid": "fb6bff2e_c3e916d5",
       "range": {
         "startLine": 87,
         "startChar": 21,

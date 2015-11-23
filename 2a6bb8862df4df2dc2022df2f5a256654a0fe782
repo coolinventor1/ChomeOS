@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_042336ec",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "The few places where I have seen __ have been when there is a driver EXPORT\u0027ing a public \u0027helper\u0027 API.  The canonical/expected/simple user of the API will call functions without \"__\".  The non-\"__\" functions usually \"wrap\" the actual implementation which is handled by the \u0027low-level\u0027 \u0027pseudo-private\u0027 \"__\" functions.  Usually the \"__\" version has some special meaning, like \"must be called in atomic context\", or \"assumes all locks are already held\", etc.\n\nThe \"__\" functions are often *also* exported to enable an advance use case of the API can actually by-pass the convenient helper/wrapper functions.  For example, to change how locking is handled.\n\nFor some examples, look at include/drm/drm_atomic_helper.h, or drivers/base/power/runtime.c.",
+      "parentUuid": "3ba757d3_9d4883b0",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bb61305_fc39c924",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "db98fb91_220a6e34",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "This is not a big deal, but since the caller should definitely check the return code anyway here anyway, this error prints are a bit redundant.",
+      "parentUuid": "7ba54fc6_ffcc1f3f",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb6bff2e_c3e916d5",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -214,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_05d6d2e9",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "Yes, Joerg did suggest to combine them, however, what you have now looks like a layer violation.  An mtk_smi_larb function shouldn\u0027t need to know the details about what\u0027s in mtk_smi_common.  Sure it works, but it looks a bit unclean.\n\nI agree that adding the common-ancestor struct is a bit too complicated in this case, which is why I now suggest the cleanest way is to just make it explicit and type-safe:\n\n mtk_smi_common_enable(struct mtk_smi_common *smi_common);\n mtk_smi_common_disable(struct mtk_smi_common *smi_common);\n\n mtk_smi_larb_enable(struct mtk_smi_larb *larb);\n mtk_smi_larb_disable(struct mtk_smi_larb *larb);\n\nBut, this isn\u0027t a big deal, either.",
+      "parentUuid": "db98fb91_0271aaec",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba54fc6_bf6a17f3",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -261,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_9e6f5d03",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "Hmm.  Well, one thing we could do is just have the caller pass in the set of larb ports (as a bitmask) that they\u0027d like to enable/disable, this can then be and\u0027ed/or\u0027ed the current value in SMI_LARB_MMU_EN.\n\nIf we do this, then we don\u0027t need mmucfg-\u003emmu at all, nor mtk_smi_config_port.\n\nThe rule would be that every call to mtk_smi_larb_enable() must be matched by a corresponding mtk_smi_larb_disable() - for the same portid.  In other words enable/disable() calls do not nest for portids.  However, they would nest for larbs.\n\nIn other words, any of these would be valid:\n\nmtk_smi_larb_enable(larb0, 0);\nmtk_smi_larb_disable(larb0, 0);\n\nmtk_smi_larb_enable(larb0, 0);\nmtk_smi_larb_enable(larb0, 1);\nmtk_smi_larb_disable(larb0, 1);\nmtk_smi_larb_disable(larb0, 0);\n\nmtk_smi_larb_enable(larb0, 0);\nmtk_smi_larb_enable(larb0, 1);\nmtk_smi_larb_disable(larb0, 0);\nmtk_smi_larb_disable(larb0, 1);\n\n\nBut not this:\n\nmtk_smi_larb_enable(larb0, 0);\nmtk_smi_larb_enable(larb0, 0);\nmtk_smi_larb_disable(larb0, 0);\nmtk_smi_larb_disable(larb0, 0);",
+      "parentUuid": "bb9b478c_614bd6aa",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72f720_251aeebb",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -290,6 +386,24 @@
       "side": 1,
       "message": "write SMI_LARB_MMU_EN is not needed here.\n\nThis function will close the larb\u0027s the power-domain, then we don\u0027t need write the again.\n(write also will fail if there is no power-domain.)",
       "parentUuid": "3b72f720_251aeebb",
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_3f9047fe",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "Hmm. I think we should clear SMI_LARB_MMU_EN here, to disable any larbs that were enabled in mtk_smi_larb_get().\n\nI don\u0027t think it is a good idea to rely on the power domain turning off to reset this for us, since runtime_pm will not guarantee to actually turn off the power.\n\n\u003e write also will fail if there is no power-domain\n\nIf there is no power domain, how will this function be called?",
+      "parentUuid": "3ba757d3_5dff9b1b",
       "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -484,6 +598,30 @@
     },
     {
       "key": {
+        "uuid": "db98fb91_02cd2a39",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "\u003e smi will write register which need its power-domain and enable the corresponding clocks\n\nHmm, I don\u0027t see where mtk-smi.c accesses registers during probe().  I just see the typical devm_clk_get() and pm_runtime_enable()?\n\n\nUnfortunately, nobody has reviewed this patch.  Can you ping on list and explain why it is important for this driver?  Also, please ask Sascha@PTX to review it.",
+      "parentUuid": "bb9b478c_a148beaf",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bb61305_dc3e0d0b",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 24
@@ -519,6 +657,30 @@
       "side": 1,
       "message": "This two function is not only enable the iommu for this local arbiter, but also help enable the power-domain and its clocks.\n\nExposing these two functions mainly help enable the smi-larb\u0027s power-domain and clocks.\n\nIf the iommu consumer would like to work, the power-domain and clocks must be enabled!\nso we offer these two functions here.",
       "parentUuid": "1bb61305_dc3e0d0b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_8412c66f",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "Right, but I think this should be done by mtk_iommu itself, when attaching/detaching from an iommu domain, not by the iommu consumer device.\n\nI think domain attach/detach is the first/last time we need to access larb/iommu registers?",
+      "parentUuid": "1b71b31c_64978a2b",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -578,6 +740,30 @@
     },
     {
       "key": {
+        "uuid": "9ba203be_606cf2dc",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "of course, no problem!  Your English is much better than my 中文！",
+      "parentUuid": "fb6bff2e_837b9ecf",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_e18f5ddb",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 24
@@ -613,6 +799,30 @@
       "side": 1,
       "message": "I will add it.\nAnd why the compiler don\u0027t help add \"inline\" automatically here?",
       "parentUuid": "7bf54f3c_e18f5ddb",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_fcfe695b",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:50:14Z",
+      "side": 1,
+      "message": "Because this is a header file that can be included in multiple .c files.  If you don\u0027t have the \u0027inline\u0027 here, a duplicate copy of the function will be created in every .c file that includes this file, which is not what you want.",
+      "parentUuid": "3b72f720_65e5c6cb",
       "range": {
         "startLine": 44,
         "startChar": 7,

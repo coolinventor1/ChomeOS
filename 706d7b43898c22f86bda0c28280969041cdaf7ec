@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db98fb91_02ee4a72",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-23T14:51:54Z",
+      "side": 1,
+      "message": "Done. https://chromium-review.googlesource.com/#/c/312678/17",
+      "parentUuid": "3ba757d3_5d28bb60",
+      "range": {
+        "startLine": 507,
+        "startChar": 18,
+        "endLine": 507,
+        "endChar": 19
+      },
+      "revId": "706d7b43898c22f86bda0c28280969041cdaf7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba203be_e05fe221",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 1

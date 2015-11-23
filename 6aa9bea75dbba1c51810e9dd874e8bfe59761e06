@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_fe142192",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-11-23T02:31:43Z",
+      "side": 1,
+      "message": "Not make sense if adding check for \"crtc_h\u003d0\" here.It will cause the black screen when swiping to play the next video.So need userspace take a look and give some suggestion",
+      "parentUuid": "db98fb91_c21ce2a7",
+      "range": {
+        "startLine": 728,
+        "startChar": 6,
+        "endLine": 728,
+        "endChar": 42
+      },
+      "revId": "6aa9bea75dbba1c51810e9dd874e8bfe59761e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16734a96_e94afd58",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3

@@ -209,6 +209,24 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_806ff6d1",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T10:38:27Z",
+      "side": 1,
+      "message": "Yes.  I like this.  In devicetree, each device can select its iommus:\n\n  iommus \u003d \u003c\u0026iommu M4U_PORT_DISP_OVL0\u003e, etc.;",
+      "parentUuid": "9ba203be_6083d2bb",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

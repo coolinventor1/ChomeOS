@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ba757d3_5d28bb60",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-23T09:23:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t wait for IPI_VDEC_CAPABILITY and IPI_VENC_CAPABILITY. The clock is disabled and VPU may be still processing. As discussed, pass vdec and venc capability by IPI_VPU_INIT. Remove IPI_VDEC_CAPABILITY and IPI_VENC_CAPABILITY.",
+      "range": {
+        "startLine": 507,
+        "startChar": 18,
+        "endLine": 507,
+        "endChar": 19
+      },
+      "revId": "706d7b43898c22f86bda0c28280969041cdaf7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_e05fe221",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-23T09:23:02Z",
+      "side": 1,
+      "message": "Move this after calling ipi handler (line 667). \n\nThis is different from the original behavior. Take h264_dec_vpu_send_msg as an example. h264_dec_vpu_send_msg calls h264_dec_vpu_wait_ack to wait ipi handler. So h264_dec_vpu_send_msg only returns after ipi handler is called.",
+      "range": {
+        "startLine": 664,
+        "startChar": 8,
+        "endLine": 664,
+        "endChar": 18
+      },
+      "revId": "706d7b43898c22f86bda0c28280969041cdaf7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_42a2126b",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-23T09:23:02Z",
+      "side": 1,
+      "message": "Document more.\n\nIPI_VPU_INIT is sent from VPU when firmware is loaded. AP doesn\u0027t need to send IPI_VPU_INIT command to VPU. For other IPI below, AP should send the request to VPU to trigger the interrupt.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "706d7b43898c22f86bda0c28280969041cdaf7ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

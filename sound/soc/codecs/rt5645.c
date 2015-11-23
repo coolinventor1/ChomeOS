@@ -3387,10 +3387,18 @@ static struct dmi_system_id dmi_platform_intel_braswell[] = {
 		},
 	},
 	{
+
 		.ident = "Google Wizpig",
 		.callback = strago_quirk_cb,
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Wizpig"),
+		},
+	},
+	{
+		.ident = "Google Terra",
+		.callback = strago_quirk_cb,
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Terra"),
 		},
 	},
 	{ }

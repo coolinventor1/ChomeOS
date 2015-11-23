@@ -192,6 +192,23 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_6083d2bb",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T09:07:31Z",
+      "side": 1,
+      "message": "Hmm, From the register(MMU_INT_ID), the iommu-cells is 1 look right.(I think that 2 is ok as well..)\n\nif the iommu-cells is 1, then the code I change like below:\n\n#define MTK_M4U_ID(larb, port)  ((larb) \u003c\u003c 5) | (port))\n#define MTK_M4U_TO_LARB(id)  (((id) \u003e\u003e 5) \u0026 0x7)\n#define MTK_M4U_TO_PORT(id)  ((id) \u0026 0x1f)\n\n#define M4U_PORT_DISP_OVL0  MTK_M4U_ID(M4U_LARB0_ID, 0)\n#define M4U_PORT_DISP_RDMA0  MTK_M4U_ID(M4U_LARB0_ID, 1)\n..\nI don\u0027t change the port name.\nAnd all the client devices, video/drm will change back in next time..\nThanks.",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

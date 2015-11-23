@@ -44,8 +44,10 @@
 #include <linux/usb/phy.h>
 #include "hw.h"
 
+#define DWC2_TRACE_SCHEDULER
+
 #ifdef DWC2_TRACE_SCHEDULER
-#define dwc2_scheduler_printk trace_printk
+#define dwc2_scheduler_printk pr_info
 #else
 #define dwc2_scheduler_printk no_printk
 #endif
@@ -664,7 +666,9 @@ struct dwc2_hregs_backup {
  *                      This value is in microseconds per (micro)frame. The
  *                      assumption is that all periodic transfers may occur in
  *                      the same (micro)frame.
- * @frame_usecs:        Internal variable used by the microframe scheduler
+ * @hs_periodic_bitmap: Bitmap used by the microframe scheduler any time the
+ *                      host is in high speed mode; low speed schedules are
+ *                      stored elsewhere since we need one per TT.
  * @frame_number:       Frame number read from the core at SOF. The value ranges
  *                      from 0 to HFNUM_MAX_FRNUM.
  * @periodic_qh_count:  Count of periodic QHs, if using several eps. Used for
@@ -763,6 +767,80 @@ struct dwc2_hsotg {
 #define DWC2_CORE_REV_3_00a	0x4f54300a
 
 #if IS_ENABLED(CONFIG_USB_DWC2_HOST) || IS_ENABLED(CONFIG_USB_DWC2_DUAL_ROLE)
+
+/*
+ * Constants related to high speed scheduling
+ *
+ * We schedule a certain number of microframes at a time and keep a bitmap
+ * of usage.  The amount scheduled must be a multiple of 8 times the
+ * DWC2_LS_SCHEDULE_FRAMES.
+ *
+ * We schedule 100us per uframe or 80% of 125us (the maximum amount you're
+ * supposed to schedule for periodic transfers).
+ *
+ * Note that though we only schedule 80% of each microframe, the schedule is
+ * tightly packed.  That's why we need extra math to get back to real time.
+ *
+ * Requirements for DWC2_HS_SCHEDULE_UFRAMES:
+ * - Must even divide 0x4000 (HFNUM_MAX_FRNUM + 1)
+ * - ...
+ * - ...
+ */
+#define DWC2_US_PER_UFRAME		125
+#define DWC2_HS_PERIODIC_US_PER_UFRAME	100
+
+#define DWC2_HS_SCHEDULE_UFRAMES	8
+#define DWC2_HS_SCHEDULE_US		(DWC2_HS_SCHEDULE_UFRAMES * \
+					 DWC2_HS_PERIODIC_US_PER_UFRAME)
+
+#define DWC2_HS_SCHEDULE_US_TO_UFRAME(us) ((us) / \
+					   DWC2_HS_PERIODIC_US_PER_UFRAME)
+#define DWC2_HS_SCHEDULE_US_TO_US(us)	(DWC2_HS_SCHEDULE_US_TO_UFRAME(us) * \
+					 DWC2_US_PER_UFRAME + \
+					 (us) % DWC2_HS_PERIODIC_US_PER_UFRAME)
+
+
+/*
+ * Constants related to low speed scheduling
+ *
+ * For high speed we schedule every 1us.  For low speed that's a bit overkill,
+ * so we make up a unit called a "slice" that's worth 25us.  There are 40
+ * slices in a full frame and we can schedule 36 of those (90%) for periodic
+ * transfers.
+ *
+ * TODO: more about requirements on us_per_slice
+ * TODO: More about increasing schedule_frames
+ */
+#define DWC2_US_PER_SLICE	25
+#define DWC2_SLICES_PER_UFRAME	(DWC2_US_PER_UFRAME / DWC2_US_PER_SLICE)
+
+#define DWC2_ROUND_US_TO_SLICE(us) \
+				DIV_ROUND_UP((us), DWC2_US_PER_SLICE) * \
+				DWC2_US_PER_SLICE
+
+#define DWC2_LS_PERIODIC_US_PER_FRAME \
+				900
+#define DWC2_LS_PERIODIC_SLICES_PER_FRAME \
+				(DWC2_LS_PERIODIC_US_PER_FRAME / \
+				 DWC2_US_PER_SLICE)
+
+#define DWC2_LS_SCHEDULE_FRAMES	1
+#define DWC2_LS_SCHEDULE_SLICES	(DWC2_LS_SCHEDULE_FRAMES * \
+				 DWC2_LS_PERIODIC_SLICES_PER_FRAME)
+
+#define DWC2_LS_SCHEDULE_US_TO_FRAME(us) \
+				((us) / DWC2_LS_PERIODIC_US_PER_FRAME)
+#define DWC2_LS_SCHEDULE_SLICES_TO_FRAME(slices) \
+				((slices) / DWC2_LS_PERIODIC_SLICES_PER_FRAME)
+
+#define DWC2_LS_SCHEDULE_US_TO_US(us) \
+				(DWC2_LS_SCHEDULE_US_TO_FRAME(us) * \
+				 DWC2_LS_PERIODIC_US_PER_FRAME + \
+				 (us) % DWC2_LS_PERIODIC_US_PER_FRAME)
+#define DWC2_LS_SCHEDULE_SLICES_TO_US(slices) \
+				DWC2_LS_SCHEDULE_US_TO_US((slices) * \
+							  DWC2_US_PER_SLICE)
+
 	union dwc2_hcd_internal_flags {
 		u32 d32;
 		struct {
@@ -785,7 +863,8 @@ struct dwc2_hsotg {
 	struct list_head periodic_sched_assigned;
 	struct list_head periodic_sched_queued;
 	u16 periodic_usecs;
-	u16 frame_usecs[8];
+	unsigned long hs_periodic_bitmap[
+		DIV_ROUND_UP(DWC2_HS_SCHEDULE_US, BITS_PER_LONG)];
 	u16 frame_number;
 	u16 periodic_qh_count;
 	bool bus_suspended;

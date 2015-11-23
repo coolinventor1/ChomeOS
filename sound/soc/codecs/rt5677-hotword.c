@@ -154,9 +154,13 @@ static void rt5677_hotword_setup_audio_path(struct rt5677_priv *rt5677)
 	 * "DSP Capture" is the rt5677-hotword-cpu-dai with a PCM interface.
 	 */
 
-	/* I2S pre divide 2 = /6 (clk_sys2) */
-	regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL1,
-		RT5677_I2S_PD2_MASK, RT5677_I2S_PD2_6);
+	/* I2S pre divide 5 = /6 (clk_sys5) */
+	regmap_update_bits(rt5677->regmap, RT5677_CLK_TREE_CTRL2,
+		RT5677_I2S_PD5_MASK, RT5677_I2S_PD5_6);
+
+	/* Clock source for Mono L ADC = clk_sys5 */
+	rt5677_sel_asrc_clk_src(rt5677->codec, RT5677_AD_MONO_L_FILTER,
+		RT5677_CLK_SEL_SYS5);
 
 	/* System Clock = MCLK1
 	 * Stereo ADC/DAC over sample rate = 128Fs (default)
@@ -165,9 +169,6 @@ static void rt5677_hotword_setup_audio_path(struct rt5677_priv *rt5677)
 
 	/* DSP Clock = MCLK1 (bypassed PLL2) */
 	regmap_write(rt5677->regmap, RT5677_GLB_CLK2, 0x0080);
-
-	/* Clock source for Mono L ADC = clk_sys2 */
-	regmap_update_bits(rt5677->regmap, RT5677_ASRC_6, 0xf000, 0x7000);
 
 	/* Enable Gating Mode with MCLK = enable */
 	regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC, 0x1, 0x1);

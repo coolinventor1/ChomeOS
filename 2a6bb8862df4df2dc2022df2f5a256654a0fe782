@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b71b31c_84df2628",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "The use of __ is not very common for driver-specific functions.",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_fc39c924",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "I\u0027d move the clk_prepare()/_unprepare() to _probe()/_remove(), and just do clk_enable()/_disable() here at runtime.",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_c3e916d5",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "The fact that you have to manually extract these parameters from mtk_larb_data and mtk_smi_data suggests that you probably want a common \"struct mtk_smi\" struct that can be embedded in both.  You could then pass this common \"struct mtk_smi\" to the \"__mtk_smi_get/_put(), like this:\n\nstruct mtk_smi {\n  struct device *dev;\n  struct clk *apb, *smi;\n}\n\nstruct mtk_smi_larb {\n  struct mtk_smi smi;\n  ...\n}\n\nstruct mtk_smi_common {\n  struct mtk_smi smi;\n}\n\nmtk_smi_larb_enable(struct mtk_smi_larb *larb) {\n  struct mtk_smi_common *smi_common;\n  \n  mtk_smi_enable(\u0026smi_common-\u003esmi);\n  mtk_smi_enable(\u0026larb-\u003esmi);\n}",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_bf6a17f3",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "The \"_get\"/\"_put\" semantics implies we are refcounting the larb, since it could be used simulatneous by different consumers.\n\nHowever, this SMI_LARB_MMU_EN register write always happens on each _get, no matter how many mmu\u0027s of this larb are enabled, which suggests that the refcounting model is not quite right.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_251aeebb",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "Yup, the matching clear of SMI_LARB_MMU_EN bits is missing here. Again, suggesting that something is wrong with the refcounting model.",
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_a3dc1a34",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "Using explicit _enable/_disable functions are more clear that a generic \"_config\":\n\n mtk_smi_larb_port_enable()\n mtk_smi_larb_port_disable()",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_64fb0aa2",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "Why not just make \"mmu\" a field in struct mtk_larb_data?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 2
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_624bd6aa",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "Why this complication?  Can\u0027t we just write SMI_LARB_MMU_EN  directly?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 43
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbeb4762_4a94e7b6",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "This isn\u0027t a module, and these must be ready before iommu probe, so subsys_init()?",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_dc3e0d0b",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "This sounds very awkward.  Why must devices manage their own larb?  It sounds like this is just an implementation detail of the devices iommu channel.\n\nWhy can\u0027t we hide the larb behind the mtk_iommu to avoid exposing it to individual mtk_iommu device consumers?\n\nThe mtk_iommu would \u0027enable the larb port\u0027 when a device attaches to the corresponding iommu port, and disable it when the device detaches.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_13598f0b",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "if successful, negative on failure",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bf54f3c_e18f5ddb",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T02:21:58Z",
+      "side": 1,
+      "message": "static inline int",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -507,6 +507,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_64978a2b",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T07:57:32Z",
+      "side": 1,
+      "message": "This two function is not only enable the iommu for this local arbiter, but also help enable the power-domain and its clocks.\n\nExposing these two functions mainly help enable the smi-larb\u0027s power-domain and clocks.\n\nIf the iommu consumer would like to work, the power-domain and clocks must be enabled!\nso we offer these two functions here.",
+      "parentUuid": "1bb61305_dc3e0d0b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_13598f0b",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 24
@@ -530,6 +554,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_837b9ecf",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T07:57:32Z",
+      "side": 1,
+      "message": "Thanks.\nSorry for that my English is not good, the grammar in many places is not good.",
+      "parentUuid": "7b5c6f36_13598f0b",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bf54f3c_e18f5ddb",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 24
@@ -541,6 +589,30 @@
       "writtenOn": "2015-11-23T02:21:58Z",
       "side": 1,
       "message": "static inline int",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_65e5c6cb",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T07:57:32Z",
+      "side": 1,
+      "message": "I will add it.\nAnd why the compiler don\u0027t help add \"inline\" automatically here?",
+      "parentUuid": "7bf54f3c_e18f5ddb",
       "range": {
         "startLine": 44,
         "startChar": 7,

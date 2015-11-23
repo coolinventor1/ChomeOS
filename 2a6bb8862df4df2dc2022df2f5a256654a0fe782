@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_9d4883b0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "this is a internal help funcion, so I add \"__\".\n\nI don\u0027t know in which case \"__\" is used normally, Could you help tell me?\n(I noticed that __ is used for some static function in io_pgtable_arm.c)",
+      "parentUuid": "1b71b31c_84df2628",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bb61305_fc39c924",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_043a5618",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "if we keep the clock prepared after the driver probe, then the clock\u0027s pll will never close! (from JamesJJ)\nIt will affect the power consumption.\n\nso I call clk_prepare runtime.",
+      "parentUuid": "1bb61305_fc39c924",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba203be_607992d6",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -59,6 +107,30 @@
       "writtenOn": "2015-11-23T02:27:54Z",
       "side": 1,
       "message": "These kind of verbose logging probably isn\u0027t necessary.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_ffcc1f3f",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "There is no error log in clk_prepare_enable.\nif we don\u0027t print the error log here, how to know the error happened?\n\nDo you mean that we should ask the user to check the return value?",
+      "parentUuid": "9ba203be_607992d6",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "db98fb91_0271aaec",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "1. In our v4, I wrote them separately, From the code, there are many place looks the same, Joerg suggest to use a help function[1]. so I add __mtk_smi_get in current v5.\n\n2. From your rename for the struction,  you add a common struction for this. is it necessary? Current these two struction is very simple.\n\nstruct mtk_smi_data { /* This is for smi_common */\n\tstruct clk\t\t*clk_apb;\n\tstruct clk\t\t*clk_smi;\n};\n\nstruct mtk_larb_data { /* larb: local arbiter , This is for smi local arbiter. */\n\tvoid __iomem\t\t*base;\n\tstruct clk\t\t*clk_apb;\n\tstruct clk\t\t*clk_smi;\n\tstruct device\t\t*smidev;\n};\nIf it is not readable, we can rename it to struct mtk_smi_common_data and struct mtk_smi_larb_data..\n\nif add a new common struction, it maybe a little complex since there are only 2 items in the new common struction.\n(If the struction is big, then we should use a common struction here.)\n\n[1]: http://lists.linuxfoundation.org/pipermail/iommu/2015-August/014056.html",
+      "parentUuid": "3b72f720_8508026f",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba54fc6_bf6a17f3",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -129,6 +225,30 @@
       "writtenOn": "2015-11-23T02:21:58Z",
       "side": 1,
       "message": "The \"_get\"/\"_put\" semantics implies we are refcounting the larb, since it could be used simulatneous by different consumers.\n\nHowever, this SMI_LARB_MMU_EN register write always happens on each _get, no matter how many mmu\u0027s of this larb are enabled, which suggests that the refcounting model is not quite right.",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_614bd6aa",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "mmucfg-\u003emmu is only initialized in mtk_smi_config_port which will from mtk_iommu probe.\n\nwe only write this register after the power-domain and clockes is enabled.\n\nOriginal we wrote the register in power-domain runtime callback instead here. then we have to enable_clk in runtime callback while may lead to reschedule..",
+      "parentUuid": "7ba54fc6_bf6a17f3",
       "range": {
         "startLine": 97,
         "startChar": 1,
@@ -158,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_5dff9b1b",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "write SMI_LARB_MMU_EN is not needed here.\n\nThis function will close the larb\u0027s the power-domain, then we don\u0027t need write the again.\n(write also will fail if there is no power-domain.)",
+      "parentUuid": "3b72f720_251aeebb",
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb6bff2e_a3dc1a34",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -169,6 +307,30 @@
       "writtenOn": "2015-11-23T02:21:58Z",
       "side": 1,
       "message": "Using explicit _enable/_disable functions are more clear that a generic \"_config\":\n\n mtk_smi_larb_port_enable()\n mtk_smi_larb_port_disable()",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba757d3_3d0ccf16",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "mtk_smi_config_port is very simple, why should separate it?\n\nAnd if it\u0027s needed, change it to:(add \"iommu\" for more readable)\nint mtk_smi_larb_port_iommu_enable(struce device *larbdev, unsigned int larbportid)\nvoid mtk_smi_larb_port_iommu_disable(struce device *larbdev, unsigned int larbportid)",
+      "parentUuid": "fb6bff2e_a3dc1a34",
       "range": {
         "startLine": 115,
         "startChar": 0,
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "1bb61305_7c65b921",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "I also would like move \"mmu\" field into the struct mtk_larb_data.\nBut this function is called from mtk-iommu while will run before smi-probe!.at that time, we don\u0027t have mtk_larb_data!.\n\nso I have to add it another field which is different from driver data. here I use platform_data.\n\nIf the smi-probe always run before mtk-iommu, then we can move it into mtk_larb_data.",
+      "parentUuid": "1b71b31c_64fb0aa2",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 2
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db98fb91_624bd6aa",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -227,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "1bb61305_3c5f3150",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "I know you are right!, I also would like to write it directly!\n\nBut: if SMI_LARB_MMU_EN is wrote, the larb\u0027s power-domain and clocks is needed.. but this funtion is called after mtk_iommu probe. it\u0027s very earlier than smi probe and scp_init..\n\nso i have to work around like this: record the iommu information and config the register after power-domain and clocks is ready.",
+      "parentUuid": "db98fb91_624bd6aa",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 43
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_4a94e7b6",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -238,6 +448,30 @@
       "writtenOn": "2015-11-23T02:21:58Z",
       "side": 1,
       "message": "This isn\u0027t a module, and these must be ready before iommu probe, so subsys_init()?",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_a148beaf",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T06:30:00Z",
+      "side": 1,
+      "message": "Since scp_init is module_init currently. so I move mtk probe late from subsys_init to module_init!. smi will write register which need its power-domain and enable the corresponding clockes.\n\nso I request JamesJJ send this patch[0] which I don\u0027t know its state right now.\n\n[0]:http://lists.infradead.org/pipermail/linux-mediatek/2015-October/002706.html",
+      "parentUuid": "bbeb4762_4a94e7b6",
       "range": {
         "startLine": 274,
         "startChar": 0,

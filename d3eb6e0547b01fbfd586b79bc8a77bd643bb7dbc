@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_dd196bc8",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-23T04:10:41Z",
+      "side": 1,
+      "message": "Thanks for the link!  That is very useful.\n\nIt looks like Tomasz main concern and question was: \"This looks like some artificial indexing. Does it have any correspondence with actual hardware configuration?\"\n\nI agree with him that the numbering in the old version of the patch was arbitrary.\n\nHowever, it need not be.  In fact, the choice of larb and portid are not arbitrary, they are instead properties of the hardware.\n\nIn fact, there is a natural choice for mapping the larb:portid to a single ID, it is the value of the REG_MMU_INT_ID register:\n\n#define F_MMU0_INT_ID_LARB_ID(a)  (((a) \u003e\u003e 7) \u0026 0x7)\n#define F_MMU0_INT_ID_PORT_ID(a)  (((a) \u003e\u003e 2) \u0026 0x1f)\n\n larb \u003d F_MMU0_INT_ID_LARB_ID(regval);\n port \u003d F_MMU0_INT_ID_PORT_ID(regval);\n\nor, \n mmu_int_id \u003d readl(REG_MMU_INT_ID);\n iommu_id \u003d (mmu_int_id \u003e\u003e 2) \u0026 0xff;\n\nAnd:\n\n#define MTK_M4U_ID(larb, port)  ((larb) \u003c\u003c 5) | (port))\n#define MTK_M4U_TO_LARB(id)  (((id) \u003e\u003e 5) \u0026 0x7)\n#define MTK_M4U_TO_PORT(id)  ((id) \u0026 0x1f)\n\nWith this hardware defined mapping, I believe a single iommu ID is preferable.\n\nFurthermore, I also do not yet see the reason why iommu consumers must also specify their larb.  The larbs that service a device are uniquely determined by the iommu channels that the device requires.  I think the management of the larb itself could be hidden by the mtk_iommu rather than exposing it to the device.  But, perhaps I am missing something.",
+      "parentUuid": "3b72f720_45444a9d",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_a58cc4e7",
         "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
         "patchSetId": 24

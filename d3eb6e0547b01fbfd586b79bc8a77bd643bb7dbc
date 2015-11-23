@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_253f4e09",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T03:47:06Z",
+      "side": 1,
+      "message": "Thanks． I will update this.",
+      "parentUuid": "fb005ff1_415f36f3",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_c58fd0db",
         "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
         "patchSetId": 24
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_be0e997a",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T03:47:06Z",
+      "side": 1,
+      "message": "Thanks. I will fix this.",
+      "parentUuid": "7b5c6f36_b33643bd",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfc0b2b_07093c71",
         "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
         "patchSetId": 24
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_45444a9d",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T03:47:06Z",
+      "side": 1,
+      "message": "I think that both the iommu-cells is 1 or 2 are ok. Both are workable.\n\nBut from our hardware diagram, we have two cells(larb_id and port_id) factor which could configure the iommu information, why not respect the hardware design here.\nso I keep 2 here, is it ok?\n\nActually, I changed the iommu-cells from 1 to 2 according to this comment:\nhttp://lists.linuxfoundation.org/pipermail/iommu/2015-May/013155.html",
+      "parentUuid": "5bfc0b2b_07093c71",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b06130b_a58cc4e7",
         "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
         "patchSetId": 24
@@ -87,6 +147,24 @@
       "writtenOn": "2015-11-23T02:22:18Z",
       "side": 1,
       "message": "Please also include an example consumer.\n\n ovl0 {\n  iommus \u003d \u003c\u0026iommu M4U_DISP_OVL0\u003e;\n };",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_6414ea8e",
+        "filename": "Documentation/devicetree/bindings/iommu/mediatek,iommu.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-23T03:47:06Z",
+      "side": 1,
+      "message": "Thanks, I will add it this next time.",
+      "parentUuid": "1b06130b_a58cc4e7",
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

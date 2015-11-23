@@ -22,6 +22,30 @@
       "revId": "5c01ba6708ce81a26081f828a4940de72f638293",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_803496d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 21
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1130392
+      },
+      "writtenOn": "2015-11-23T13:41:32Z",
+      "side": 1,
+      "message": "Hi Daniel, These lines represent a subnode to represent the flash separately from the controller. So I think this should be in board.dtsi. and Brain also recommended to do so. Thanks!",
+      "parentUuid": "1bb61305_7cb2590f",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 5
+      },
+      "revId": "5c01ba6708ce81a26081f828a4940de72f638293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

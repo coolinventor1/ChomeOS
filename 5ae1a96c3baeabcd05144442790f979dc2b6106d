@@ -22,6 +22,30 @@
       "revId": "5ae1a96c3baeabcd05144442790f979dc2b6106d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_c22f4233",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T06:29:15Z",
+      "side": 1,
+      "message": "No. It\u0027s our chip\u0027s GPIO pin used for host wakeup purpose upon bluetooth activity.",
+      "parentUuid": "1b06130b_65a35cc3",
+      "range": {
+        "startLine": 111,
+        "startChar": 20,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "5ae1a96c3baeabcd05144442790f979dc2b6106d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

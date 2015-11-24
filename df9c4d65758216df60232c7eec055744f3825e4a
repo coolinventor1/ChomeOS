@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9b478c_415d72c4",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-24T09:53:20Z",
+      "side": 1,
+      "message": "Hmm, it would be great to figure out how to remove this variable completely (aka allow PVRSRVInit to be called on each probe()/remove() cycle.\n\nBut, this change is fine for now.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "df9c4d65758216df60232c7eec055744f3825e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

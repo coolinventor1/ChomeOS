@@ -227,6 +227,24 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_4311a62d",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T06:41:40Z",
+      "side": 1,
+      "message": "Locally I have changed like this, but I met a problem while build.\n\nMy code is: \n#define MTK_M4U_ID(larb, port)  ((larb) \u003c\u003c 5) | (port))\n#define M4U_LARB0_ID        0\n#define M4U_PORT_DISP_OVL0  MTK_M4U_ID(M4U_LARB0_ID, 0)\n\nthen in the dtsi,\ndisptest{\n   iommu \u003d \u003c\u0026iommu  M4U_PORT_DISP_OVL0\u003e;\n}\n\nIt will build fail: \nxxx/arch/arm64/boot/dts/mediatek/mt8173.dtsi:629.25-16 syntax error\nFATAL ERROR: Unable to parse input tree\n\nIf I change it to:\n#define M4U_PORT_DISP_OVL0  ((0\u003c\u003c5) | 0)\nthen it could build pass!\n\nIt seems that I can\u0027t use the macro in the header file in include/dt-binding.",
+      "parentUuid": "9ba203be_806ff6d1",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

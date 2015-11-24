@@ -52,6 +52,8 @@ struct mtk_drm_crtc {
 	bool				enabled;
 
 	bool				do_flush;
+	bool				pending_needs_vblank;
+	struct drm_pending_vblank_event	*event;
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 
@@ -101,24 +103,21 @@ static struct mtk_drm_crtc *mtk_crtc_by_comp(struct mtk_drm_private *priv,
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	unsigned long flags;
 
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-	drm_send_vblank_event(crtc->dev, state->event->pipe, state->event);
+	drm_send_vblank_event(crtc->dev, mtk_crtc->event->pipe, mtk_crtc->event);
 	drm_crtc_vblank_put(crtc);
-	state->event = NULL;
+	mtk_crtc->event = NULL;
 	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 }
 
 static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
-	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
-
 	drm_handle_vblank(mtk_crtc->base.dev, mtk_crtc->pipe);
-	if (state->pending_needs_vblank) {
+	if (mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
-		state->pending_needs_vblank = false;
+		mtk_crtc->pending_needs_vblank = false;
 	}
 }
 
@@ -381,11 +380,15 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 				      struct drm_crtc_state *old_crtc_state)
 {
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (mtk_crtc->event && state->base.event)
+		DRM_ERROR("there is pending & new event\n");
 
 	if (state->base.event) {
 		state->base.event->pipe = drm_crtc_index(crtc);
 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
-		state->event = state->base.event;
+		mtk_crtc->event = state->base.event;
 		state->base.event = NULL;
 	}
 }
@@ -409,12 +412,11 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 
 void mtk_drm_crtc_check_flush(struct drm_crtc *crtc)
 {
-	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
 	if (mtk_crtc->do_flush) {
-		if (state->event)
-			state->pending_needs_vblank = true;
+		if (mtk_crtc->event)
+			mtk_crtc->pending_needs_vblank = true;
 		mtk_drm_crtc_commit(crtc);
 		mtk_crtc->do_flush = false;
 	}

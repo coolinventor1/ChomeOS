@@ -52,3 +52,5 @@ obj-y	+= omap/
 ccflags-y += -I$(srctree)/drivers/media/i2c
 
 obj-$(CONFIG_MEDIATEK_VPU)		+= mtk-vpu/
+
+obj-$(CONFIG_ARCH_MEDIATEK)		+= mtk-vcodec/

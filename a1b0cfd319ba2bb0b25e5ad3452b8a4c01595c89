@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "368beea4_86e890d1",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc0b2b_c10a24a4",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb005ff1_9e6599f2",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2015-11-17T09:04:57Z",
       "side": 1,
       "message": "The state will probably be wrong on resume, you need to reset the state (can be done in poweroff).",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bb2aff7_faffa57f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb005ff1_9e6599f2",
       "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5bc96b78_991cff55",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb4762_0737fa26",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b5c6f36_bb3dffbb",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2015-11-17T08:33:01Z",
       "side": 1,
       "message": "A cleaner option is to call that variable last_block, and use \u003c\u003d in the loop. That way you don\u0027t need to increment.",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d67c5259_ab15591d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5c6f36_bb3dffbb",
       "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "db11db43_0387f480",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf75749_60546ca8",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb4762_e733f636",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2015-11-17T09:04:57Z",
       "side": 1,
       "message": "So there is no IRQ line coming from the chip? We _need_ to poll to figure out if there is an event to process? (apart from cable plug...)\n\nThis might be right, be it would be sad...",
+      "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bc96b78_d924b78f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "No, this is only an explanation on how it works currently. If I\u0027m not mistaken there is an INTP pin that is able to notify the application processor if an interrupt event has happened.\n\nOriginal driver uses polling and I don\u0027t know if the oak board has this pin connected. I don\u0027t have the schematics.",
+      "parentUuid": "bbeb4762_e733f636",
       "revId": "a1b0cfd319ba2bb0b25e5ad3452b8a4c01595c89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bbc4277e_9ffd1b5f",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T08:59:04Z",
+      "side": 1,
+      "message": "Thanks for review.\nThis is used to avoid a NULL pointer dereference in corner case when sysfs command is issued while driver unload/chip power cycle/chip removal is in progress.",
+      "parentUuid": "3b167790_74f636bd",
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf69f9c_9abb11ff",
         "filename": "drivers/bluetooth/btmrvl_sysfs.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9b2123e5_e58c31e9",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T08:59:04Z",
+      "side": 1,
+      "message": "Our intention is to fix corner case NULL pointer dereference. Let me know if we miss anything.",
+      "parentUuid": "fbf69f9c_9abb11ff",
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b153384_53c6ae6d",
         "filename": "drivers/bluetooth/btmrvl_sysfs.c",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2015-11-23T21:32:36Z",
       "side": 1,
       "message": "Why do we check for 0? What happens if we write a non-zero value and then quickly \"replace\" it with 0? What happens if there are several btmrvl_prepare_command() executing simultaneously? Do we need any kind of locking/command completion?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b1b2bb8_b0aef5a3",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T08:59:04Z",
+      "side": 1,
+      "message": "The reason we check for 0 is btmrvl_prepare_command() resets the flag immediately after request is received. btmrvl_prepare_command() serves the commands based on these flags.\n\n\u003e\u003eWhat happens if we write a non-zero value and then quickly \"replace\" it with 0? \n\nFirst sysfs call would trigger hscfg command download procedure and second sysfs call won\u0027t do anything.\n\n\u003e\u003eWhat happens if there are several btmrvl_prepare_command() executing simultaneously? Do we need any kind of locking/command completion?\n\nbtmrvl_prepare_command() just adds a command into queue and wait for it\u0027s completion. Another thread is supposed to dequeue and download the command to firmware. skb_queue_head()/skb_dequeue() APIs provides internal locking. Simultaneous btmrvl_prepare_command() calls should not have problem.",
+      "parentUuid": "1b153384_53c6ae6d",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -104,6 +164,30 @@
       "writtenOn": "2015-11-23T21:32:36Z",
       "side": 1,
       "message": "Maybe use attribute group instead of creating/removing attributes one-by-one?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbb05f0b_0fff9559",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T08:59:04Z",
+      "side": 1,
+      "message": "Sure. We will submit updated version with this change.",
+      "parentUuid": "fbb05f0b_feaaddad",
       "range": {
         "startLine": 126,
         "startChar": 0,

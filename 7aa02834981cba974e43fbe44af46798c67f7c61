@@ -34,6 +34,24 @@
       "revId": "7aa02834981cba974e43fbe44af46798c67f7c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_c33d96bb",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2015-11-24T03:34:05Z",
+      "side": 1,
+      "message": "Ah I see, thanks!",
+      "parentUuid": "1b153384_5e16b527",
+      "revId": "7aa02834981cba974e43fbe44af46798c67f7c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

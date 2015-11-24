@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fbb05f0b_af98a1e9",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-11-24T17:20:41Z",
+      "side": 1,
+      "message": "No, it does not. sysfs code guarantees that once sysfs_remove_file is done then there are no more processes executing show() and store() methods of remove attribute and that there will be no new readers or writers.\n\nThe issue you are thinking about was fixed in 2007 and the check would not have helped anyway (since the other thread could have invalidated the pointer at any time).",
+      "parentUuid": "bbc4277e_9ffd1b5f",
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf69f9c_9abb11ff",
         "filename": "drivers/bluetooth/btmrvl_sysfs.c",
         "patchSetId": 1

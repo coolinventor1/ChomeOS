@@ -15,6 +15,8 @@
 #define _MTK_DSI_H_
 
 #include <drm/drm_crtc.h>
+#include <drm/drm_mipi_dsi.h>
+#include <video/videomode.h>
 
 struct phy;
 
@@ -51,4 +53,6 @@ static inline struct mtk_dsi *connector_to_dsi(struct drm_connector *c)
 	return container_of(c, struct mtk_dsi, conn);
 }
 
+int mtk_dsi_poweron_ext(void *priv);
+void mtk_dsi_poweroff_ext(void *priv);
 #endif

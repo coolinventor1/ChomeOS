@@ -931,6 +931,9 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 					drm_vblank_count(dev, i),
 				msecs_to_jiffies(50));
 
+		if (!ret)
+			printk("drm_atomic_helper_wait_for_vblanks: Timeout!!!\n");
+
 		drm_crtc_vblank_put(crtc);
 	}
 }

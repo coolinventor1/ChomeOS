@@ -161,6 +161,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	struct drm_device *dev = dsi->drm_dev;
 
+	printk("_mtk_dsi_poweron\n");
+
 	/**
 	 * data_rate = (pixel_clock / 1000) * pixel_dipth * mipi_ratio;
 	 * pixel_clock unit is Khz, data_rata unit is MHz, so need divide 1000.
@@ -390,6 +392,8 @@ static void mtk_dsi_start(struct mtk_dsi *dsi)
 
 static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 {
+	printk("_mtk_dsi_poweroff\n");
+
 	mtk_dsi_clk_disable(dsi);
 
 	clk_disable_unprepare(dsi->dsi0_engine_clk_cg);
@@ -398,7 +402,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	phy_power_off(dsi->phy);
 }
 
-static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
+static void _mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
 
@@ -411,6 +415,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 			return;
 		}
 	}
+
+	printk("mtk_output_dsi_enable\n");
 
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0) {
@@ -430,13 +436,12 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 
 	dsi_set_mode(dsi);
 	dsi_clk_hs_mode(dsi, 1);
-
 	mtk_dsi_start(dsi);
 
 	dsi->enabled = true;
 }
 
-static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
+static void _mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
 	if (!dsi->enabled)
 		return;
@@ -448,12 +453,59 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 		}
 	}
 
+	printk("mtk_output_dsi_disable\n");
+
 	dsi_lane0_ulp_mode_enter(dsi);
 	dsi_clk_ulp_mode_enter(dsi);
 	mtk_dsi_poweroff(dsi);
 
 	dsi->enabled = false;
 }
+
+static int mtk_dsi_power_cnt = 0;
+extern int mtk_mipi_tx_power_on_signal(struct phy *phy);
+static int mtk_output_dsi_enable(struct mtk_dsi *dsi)
+{
+	int ret = 0;
+
+	printk("mtk_output_dsi_enable\n");
+
+	if (mtk_dsi_power_cnt == 0) {
+		_mtk_output_dsi_enable(dsi);
+	} else {
+		dsi_clk_hs_mode(dsi, 0);
+		mtk_mipi_tx_power_on_signal(dsi->phy);
+		dsi_clk_hs_mode(dsi, 1);
+	}
+
+	mtk_dsi_power_cnt++;
+
+	return ret;
+}
+
+extern int mtk_mipi_tx_power_off_signal(struct phy *phy);
+static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
+{
+	printk("mtk_output_dsi_disable\n");
+
+	mtk_dsi_power_cnt--;
+
+	if (mtk_dsi_power_cnt == 0)
+		_mtk_output_dsi_disable(dsi);
+	else
+		mtk_mipi_tx_power_off_signal(dsi->phy);
+}
+
+int mtk_dsi_poweron_ext(void *priv)
+{
+	return mtk_output_dsi_enable((struct mtk_dsi *)priv);
+}
+
+void mtk_dsi_poweroff_ext(void *priv)
+{
+	mtk_output_dsi_disable((struct mtk_dsi *)priv);
+}
+
 
 static void mtk_dsi_encoder_destroy(struct drm_encoder *encoder)
 {

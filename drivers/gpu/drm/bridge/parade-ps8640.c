@@ -211,6 +211,8 @@ static void ps8640_enable(struct drm_bridge *bridge)
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
 	int err;
 
+	printk("ps8640_enable\n");
+
 	ps8640_bdg_enable(ps_bridge);
 
 	err = drm_panel_enable(ps_bridge->panel);
@@ -225,6 +227,8 @@ static void ps8640_disable(struct drm_bridge *bridge)
 
 	if (!ps_bridge->enabled)
 		return;
+
+	printk("ps8640_disable\n");
 
 	ps_bridge->enabled = false;
 

@@ -893,6 +893,7 @@
 			clocks = <&mmsys CLK_MM_DISP_OVL0>;
 			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0>;
 			mediatek,larb = <&larb0>;
+			clock-src = <&dsi0>;
 		};
 
 		ovl1: ovl@1400d000 {
@@ -902,6 +903,7 @@
 			clocks = <&mmsys CLK_MM_DISP_OVL1>;
 			iommus = <&iommu M4U_LARB4_ID M4U_PORT_DISP_OVL1>;
 			mediatek,larb = <&larb4>;
+			clock-src = <&dpi0>;
 		};
 
 		rdma0: rdma@1400e000 {

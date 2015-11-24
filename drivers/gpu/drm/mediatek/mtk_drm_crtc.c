@@ -25,12 +25,14 @@
 #include <linux/reservation.h>
 #include <soc/mediatek/cmdq/cmdq_record.h>
 
+#include "mtk_dpi.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_dsi.h"
 
 struct mtk_crtc_ddp_context;
 
@@ -74,6 +76,9 @@ struct mtk_crtc_ddp_context {
 	struct mtk_drm_crtc		*crtc;
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	int				pipe;
+	void				*clock_src_priv;
+	int				(*clock_src_on)(void *);
+	void				(*clock_src_off)(void *);
 
 	void __iomem			*config_regs;
 	struct device			*mutex_dev;
@@ -306,9 +311,12 @@ static int ddp_cmdq_cb(void *data)
 static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_crtc_ddp_context *ctx = mtk_crtc->ctx;
 
 	if (WARN_ON(mtk_crtc->enabled))
 		return;
+
+	ctx->clock_src_on(ctx->clock_src_priv);
 
 	mtk_crtc_ddp_hw_init(mtk_crtc);
 
@@ -323,6 +331,7 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_crtc_ddp_context *ctx = mtk_crtc->ctx;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	struct platform_device *pdev = priv->gce_pdev;
 
@@ -337,6 +346,8 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	drm_crtc_vblank_off(crtc);
 
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+
+	ctx->clock_src_off(ctx->clock_src_priv);
 
 	mtk_crtc->enabled = false;
 }
@@ -535,6 +546,13 @@ static irqreturn_t mtk_crtc_ddp_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_crtc_ddp_context *ctx = dev_id;
 	struct mtk_ddp_comp *ovl = &ctx->ddp_comp[0];
+	static int cnt = 0;
+
+	cnt++;
+	if (cnt == 20) {
+		printk("mtk_crtc_ddp_irq_handler\n");
+		cnt = 0;
+	}
 
 	if (ovl->funcs->comp_clear_vblank)
 		ovl->funcs->comp_clear_vblank(ovl->regs, NULL);
@@ -647,8 +665,21 @@ static int mtk_crtc_ddp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_crtc_ddp_context *ctx;
+	struct device_node *clock_src_node = NULL;
+	struct platform_device *pdev_clock_src;
+	void *clock_src_priv;
 	int irq;
 	int ret;
+
+	clock_src_node = of_parse_phandle(dev->of_node, "clock-src", 0);
+	if (!clock_src_node) {
+		dev_err(dev, "Failed to clock source node: %d\n", ret);
+		return ret;
+	}
+	pdev_clock_src = of_find_device_by_node(clock_src_node);
+	clock_src_priv = platform_get_drvdata(pdev_clock_src);
+	if (clock_src_priv == NULL)
+		return -EPROBE_DEFER;
 
 	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
@@ -663,6 +694,15 @@ static int mtk_crtc_ddp_probe(struct platform_device *pdev)
 	if (ret < 0) {
 		dev_err(dev, "Failed to request irq %d: %d\n", irq, ret);
 		return -ENXIO;
+	}
+
+	ctx->clock_src_priv = clock_src_priv;
+	if (strcmp(clock_src_node->name, "dsi") == 0) {
+		ctx->clock_src_on = mtk_dsi_poweron_ext;
+		ctx->clock_src_off = mtk_dsi_poweroff_ext;
+	} else if (strcmp(clock_src_node->name, "dpi") == 0) {
+		ctx->clock_src_on = mtk_dpi_power_on_ext;
+		ctx->clock_src_off = mtk_dpi_power_off_ext;
 	}
 
 	platform_set_drvdata(pdev, ctx);

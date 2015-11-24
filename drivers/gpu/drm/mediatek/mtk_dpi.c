@@ -302,7 +302,7 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 	}
 }
 
-static int mtk_dpi_power_off(struct mtk_dpi *dpi)
+static int _mtk_dpi_power_off(struct mtk_dpi *dpi)
 {
 	mtk_dpi_disable(dpi);
 	clk_disable_unprepare(dpi->pixel_clk);
@@ -310,7 +310,7 @@ static int mtk_dpi_power_off(struct mtk_dpi *dpi)
 	return 0;
 }
 
-static int mtk_dpi_power_on(struct mtk_dpi *dpi)
+static int _mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
@@ -322,6 +322,40 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	mtk_dpi_enable(dpi);
 
 	return 0;
+}
+
+static int mtk_dpi_power_cnt = 0;
+static int mtk_dpi_power_off(struct mtk_dpi *dpi)
+{
+	int ret = 0;
+
+	mtk_dpi_power_cnt--;
+	if (mtk_dpi_power_cnt == 0)
+		ret = _mtk_dpi_power_off(dpi);
+
+	return ret;
+}
+
+static int mtk_dpi_power_on(struct mtk_dpi *dpi)
+{
+	int ret = 0;
+	
+	if (mtk_dpi_power_cnt == 0)
+		ret = _mtk_dpi_power_on(dpi);
+
+	mtk_dpi_power_cnt++;
+
+	return ret;
+}
+
+void mtk_dpi_power_off_ext(void *priv)
+{
+	mtk_dpi_power_off((struct mtk_dpi *)priv);
+}
+
+int mtk_dpi_power_on_ext(void *priv)
+{
+	return mtk_dpi_power_on((struct mtk_dpi *)priv);
 }
 
 int mtk_dpi_set_display_mode(struct mtk_dpi *dpi, struct drm_display_mode *mode)

@@ -77,4 +77,6 @@ static inline struct mtk_dpi *mtk_dpi_from_encoder(struct drm_encoder *e)
 int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 			     struct drm_display_mode *mode);
 
+int mtk_dpi_power_on_ext(void *priv);
+void mtk_dpi_power_off_ext(void *priv);
 #endif /* _MTK_DPI_H */

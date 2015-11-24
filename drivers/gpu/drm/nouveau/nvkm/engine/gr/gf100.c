@@ -684,7 +684,7 @@ gf100_gr_wait_idle(struct gf100_gr_priv *priv)
 		nv_rd32(priv, 0x400700);
 
 		gr_enabled = nv_rd32(priv, 0x200) & 0x1000;
-		ctxsw_active = nv_rd32(priv, 0x2640) & 0x8000;
+		ctxsw_active = nv_rd32(priv, 0x2640) & 0x60000;
 		gr_busy = nv_rd32(priv, 0x40060c) & 0x1;
 
 		if (!gr_enabled || (!gr_busy && !ctxsw_active))

@@ -43,7 +43,7 @@ gm20b_grctx_generate_main(struct gf100_gr_priv *priv, struct gf100_grctx *info)
 
 	gf100_gr_mmio(priv, priv->fuc_sw_ctx);
 
-	gf100_gr_wait_idle(priv);
+	gk104_gr_wait_idle(priv);
 
 	idle_timeout_save = nv_rd32(priv, 0x404154);
 	nv_wr32(priv, 0x404154, 0x00000000);
@@ -75,13 +75,13 @@ gm20b_grctx_generate_main(struct gf100_gr_priv *priv, struct gf100_grctx *info)
 	gm204_grctx_generate_405b60(priv);
 	/* End init_fs_state (ctx_state_floorsweep) */
 
-	gf100_gr_wait_idle(priv);
+	gk104_gr_wait_idle(priv);
 
 	nv_wr32(priv, 0x404154, idle_timeout_save);
-	gf100_gr_wait_idle(priv);
+	gk104_gr_wait_idle(priv);
 
 	gf100_gr_mthd(priv, priv->fuc_method);
-	gf100_gr_wait_idle(priv);
+	gk104_gr_wait_idle(priv);
 
 	gf100_gr_icmd(priv, priv->fuc_bundle);
 	/* commit_global_ctx_buffers */

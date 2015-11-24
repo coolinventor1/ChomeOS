@@ -47,7 +47,7 @@ gk20a_gr_engine_wait_idle(struct nvkm_gr *gr)
 {
 	struct gf100_gr_priv *priv = (void *)gr;
 
-	return gf100_gr_wait_idle(priv);
+	return gk104_gr_wait_idle(priv);
 }
 
 static u32 gk20a_ctx_check_opcode(u32 opc, u32 reg, u32 value,
@@ -519,7 +519,7 @@ gk20a_gr_init(struct nvkm_object *object)
 	if (ret)
 		return ret;
 
-	ret = gf100_gr_wait_idle(priv);
+	ret = gk104_gr_wait_idle(priv);
 	if (ret)
 		return ret;
 

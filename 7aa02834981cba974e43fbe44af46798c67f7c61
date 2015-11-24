@@ -16,6 +16,24 @@
       "revId": "7aa02834981cba974e43fbe44af46798c67f7c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b153384_5e16b527",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-11-24T03:23:15Z",
+      "side": 1,
+      "message": "We want to divide the actual clock frequency by 6. The register field value to set for doing this is 4.\n\nHere are all the options {1, 2, 3, 4, 6, 8, 12, 16}, and \"6\" is at index 4. The array of options is defined in rl6231_get_clk_info.",
+      "parentUuid": "1bb61305_5c6c3ddc",
+      "revId": "7aa02834981cba974e43fbe44af46798c67f7c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

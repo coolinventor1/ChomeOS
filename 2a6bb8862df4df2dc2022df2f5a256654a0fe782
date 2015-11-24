@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_dea8454f",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "Thanks very much. learn it:)",
+      "parentUuid": "1b71b31c_042336ec",
+      "range": {
+        "startLine": 45,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bb61305_fc39c924",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_43552602",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "if  the caller always check the return value, I should delete it here!.",
+      "parentUuid": "db98fb91_220a6e34",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 51
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb6bff2e_c3e916d5",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -286,6 +334,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_459a8a93",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "It is more clear. and I also need use a help function.\nthen the code will be like this:\n\nint mtk_smi_common_enable(struct mtk_smi_common *smi_common)\n{\n  mtk_smi_enable(smicommon_dev, clk_apb, clk_smi);\n}\nint mtk_smi_larb_enable(struct mtk_smi_larb *larb)\n{\n  mtk_smi_enable(smilarb_dev, clk_apb, clk_smi);\n}",
+      "parentUuid": "3b72f720_05d6d2e9",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba54fc6_bf6a17f3",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -357,6 +429,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_e36532f1",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "I am not sure i follow this exactly.\n\nthen the interface exposting to iommu is this:\nint mtk_smi_larb_enable(struce device* larbdev, u32 portmask)\n{\n   /* 1. enable power-domain and clocks\n    * 2. read SMI_LARB_MMU_EN, and/or portmask, then rewrite to the register.\n    */\n}\n\nint mtk_smi_larb_disable(struce device* larbdev, u32 portmask)\n{\n   /* \n    * 1. read SMI_LARB_MMU_EN, and/or portmask, then rewrite to the register.\n    * 2. close the clocks and disable power-domain.\n    */\n}\n\nis it right?",
+      "parentUuid": "5bac0bb5_9e6f5d03",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 63
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72f720_251aeebb",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 24
@@ -404,6 +500,24 @@
       "side": 1,
       "message": "Hmm. I think we should clear SMI_LARB_MMU_EN here, to disable any larbs that were enabled in mtk_smi_larb_get().\n\nI don\u0027t think it is a good idea to rely on the power domain turning off to reset this for us, since runtime_pm will not guarantee to actually turn off the power.\n\n\u003e write also will fail if there is no power-domain\n\nIf there is no power domain, how will this function be called?",
       "parentUuid": "3ba757d3_5dff9b1b",
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_61ff561c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "I will notice this.\nAfter the external interface(mtk_smi_larb_enable) is fixed, I will rewrite it here.",
+      "parentUuid": "7ba54fc6_3f9047fe",
       "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -622,6 +736,30 @@
     },
     {
       "key": {
+        "uuid": "9ba203be_003c06a2",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "1. there is no access register while smi probe. it is only happened while smi_larb_get. or bandwidth setting interface in the further.\n\n2. Thanks. I will send the next version after Robin\u0027s reposting Short-descriptor, maybe in the next week.\nI will ask him help at that time.\nAnd before I send in next week, I would like to send a temp patch here for your confirm, is it ok?",
+      "parentUuid": "db98fb91_02cd2a39",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bb61305_dc3e0d0b",
         "filename": "include/soc/mediatek/smi.h",
         "patchSetId": 24
@@ -681,6 +819,30 @@
       "side": 1,
       "message": "Right, but I think this should be done by mtk_iommu itself, when attaching/detaching from an iommu domain, not by the iommu consumer device.\n\nI think domain attach/detach is the first/last time we need to access larb/iommu registers?",
       "parentUuid": "1b71b31c_64978a2b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_803016c6",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "I think that I has followed you:\n\nwhile iommu_attach, we call the mtk_smi_larb_get to enable power and clocks, then set the register.\nwhile iommu_detach, we call mtk_smi_larb_put to reset the register and disable the power\u0026clocks.\n\nThere are 2 questions,\n1.the iommu_detach will detach whole the iommu group instead of the definite device[1].\n  In our case, there are many devices in a iommu-group.\nIt don\u0027t work as our expect currently.\n\n2.we should enable the larb\u0027s power\u0026clock even though the larb don\u0027t enable iommu(It access continuous memory.)\n  That means the consumer should call the mtk_smi_larb_get even if he don\u0027t use iommu.\n\n[1]:http://lists.linuxfoundation.org/pipermail/iommu/2015-November/014962.html",
+      "parentUuid": "1b71b31c_8412c66f",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -823,6 +985,30 @@
       "side": 1,
       "message": "Because this is a header file that can be included in multiple .c files.  If you don\u0027t have the \u0027inline\u0027 here, a duplicate copy of the function will be created in every .c file that includes this file, which is not what you want.",
       "parentUuid": "3b72f720_65e5c6cb",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "2a6bb8862df4df2dc2022df2f5a256654a0fe782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_01176a26",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-24T03:18:18Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "1bb61305_fcfe695b",
       "range": {
         "startLine": 44,
         "startChar": 7,

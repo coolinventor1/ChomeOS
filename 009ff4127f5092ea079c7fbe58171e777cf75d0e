@@ -16,6 +16,24 @@
       "revId": "009ff4127f5092ea079c7fbe58171e777cf75d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bc96b78_b9fe1b1e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-11-24T18:07:20Z",
+      "side": 1,
+      "message": "My guess is that we need to call the workqueue at least once in probe to setup initial status.\n\nIf you boot with cable plugged you won\u0027t see anything if you don\u0027t run the workqueue, because no interrupt happens until you unplug the cable.",
+      "parentUuid": "5bfc0b2b_8429ca7b",
+      "revId": "009ff4127f5092ea079c7fbe58171e777cf75d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

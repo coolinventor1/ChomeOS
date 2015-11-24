@@ -22,6 +22,30 @@
       "revId": "099b02558c6736155680dc5c071d9c7116735b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_e4137a40",
+        "filename": "arch/arm64/boot/dts/marvell_cfgdata.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-24T06:28:35Z",
+      "side": 1,
+      "message": "No. It\u0027s our chip\u0027s GPIO pin used for host wakeup purpose upon WLAN activity.",
+      "parentUuid": "5bfc0b2b_2499d6ec",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "099b02558c6736155680dc5c071d9c7116735b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

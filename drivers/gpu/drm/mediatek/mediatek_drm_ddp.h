@@ -20,5 +20,8 @@ void mediatek_ddp_ext_path_setup(struct device *dev);
 void mediatek_ddp_clock_on(struct device *dev);
 void mediatek_ddp_clock_off(struct device *dev);
 
+int mediatek_disp_path_get_mutex(int mutexID, struct device *dev);
+int mediatek_disp_path_release_mutex(int mutexID, struct device *dev);
+
 #endif /* MEDIATEK_DRM_DDP_H */
 

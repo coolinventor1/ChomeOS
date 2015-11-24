@@ -19,9 +19,8 @@
 #include <drm/drm_atomic_helper.h>
 #include <linux/of_platform.h>
 #include <linux/component.h>
-#include <linux/mtk-smi.h>
+#include <soc/mediatek/smi.h>
 #include <linux/pm_runtime.h>
-#include <linux/dma-iommu.h>
 #include <drm/mediatek_drm.h>
 
 #include "mediatek_drm_ddp.h"
@@ -78,7 +77,6 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	err = component_bind_all(dev->dev, dev);
 	if (err)
 		goto err_crtc;
-
 	/*
 	 * We don't use the drm_irq_install() helpers provided by the DRM
 	 * core, so we need to set this manually in order to allow the
@@ -92,20 +90,6 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 	drm_kms_helper_poll_init(dev);
 
 	node = of_parse_phandle(dev->dev->of_node, "larb", 0);
-	if (!node)
-		return 0;
-
-	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev)) {
-		of_node_put(node);
-		return -EINVAL;
-	}
-
-	err = mtk_smi_larb_get(&pdev->dev);
-	if (err)
-		DRM_ERROR("mtk_smi_larb_get fail %d\n", err);
-
-	node = of_parse_phandle(dev->dev->of_node, "larb", 1);
 	if (!node)
 		return 0;
 
@@ -450,7 +434,7 @@ static const struct dev_pm_ops mediatek_drm_pm_ops = {
 };
 
 static const struct of_device_id mediatek_drm_of_ids[] = {
-	{ .compatible = "mediatek,mt8173-drm", },
+	{ .compatible = "mediatek,mt2701-drm", },
 	{ }
 };
 

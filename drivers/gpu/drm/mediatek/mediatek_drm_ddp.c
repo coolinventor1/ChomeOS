@@ -22,10 +22,10 @@
 #include "mediatek_drm_ddp.h"
 
 
-#define DISP_REG_CONFIG_DISP_OVL0_MOUT_EN	0x040
+#define DISP_REG_CONFIG_DISP_OVL0_MOUT_EN	0x030
 #define DISP_REG_CONFIG_DISP_OVL1_MOUT_EN	0x044
 #define DISP_REG_CONFIG_DISP_OD_MOUT_EN		0x048
-#define DISP_REG_CONFIG_DISP_GAMMA_MOUT_EN	0x04c
+#define DISP_REG_CONFIG_DISP_OUT_SEL		0x04c
 #define DISP_REG_CONFIG_DISP_UFOE_MOUT_EN	0x050
 #define DISP_REG_CONFIG_DISP_COLOR0_SEL_IN	0x084
 #define DISP_REG_CONFIG_DISP_COLOR1_SEL_IN	0x088
@@ -33,17 +33,20 @@
 #define DISP_REG_CONFIG_DISP_PATH1_SOUT_SEL_IN	0x0c8
 #define DISP_REG_CONFIG_MMSYS_CG_CON0		0x100
 
+#define DISP_REG_CONFIG_MUTEX_INTEN	  0x0
+#define DISP_REG_CONFIG_MUTEX_INTSTA	  0x4
 #define DISP_REG_CONFIG_MUTEX_EN(n)      (0x20 + 0x20 * n)
+#define DISP_REG_CONFIG_MUTEX(n)	 (0x24 + 0x20 * n)
 #define DISP_REG_CONFIG_MUTEX_MOD(n)     (0x2c + 0x20 * n)
 #define DISP_REG_CONFIG_MUTEX_SOF(n)     (0x30 + 0x20 * n)
 
-#define MUTEX_MOD_OVL0		11
-#define MUTEX_MOD_RDMA0		13
-#define MUTEX_MOD_COLOR0	18
-#define MUTEX_MOD_AAL		20
-#define MUTEX_MOD_UFOE		22
-#define MUTEX_MOD_PWM0		23
-#define MUTEX_MOD_OD		25
+#define MUTEX_MOD_OVL0		3
+#define MUTEX_MOD_RDMA0		10
+#define MUTEX_MOD_COLOR0	7
+#define MUTEX_MOD_BLS		9
+#define MUTEX_MOD_UFOE		13
+#define MUTEX_MOD_PWM0		0
+#define MUTEX_MOD_OD		0
 
 #define MUTEX_SOF_DSI0		1
 
@@ -83,25 +86,58 @@ static void disp_config_main_path_connection(void __iomem *disp_base)
 {
 	writel(OVL0_MOUT_EN_COLOR0,
 		disp_base + DISP_REG_CONFIG_DISP_OVL0_MOUT_EN);
-	writel(OD_MOUT_EN_RDMA0, disp_base + DISP_REG_CONFIG_DISP_OD_MOUT_EN);
-	writel(UFOE_MOUT_EN_DSI0,
-		disp_base + DISP_REG_CONFIG_DISP_UFOE_MOUT_EN);
-	writel(COLOR0_SEL_IN_OVL0,
-		disp_base + DISP_REG_CONFIG_DISP_COLOR0_SEL_IN);
+	writel(0x80, disp_base + DISP_REG_CONFIG_DISP_OUT_SEL);
 }
 
 static void disp_config_main_path_mutex(void __iomem *mutex_base)
 {
 	unsigned int id = 0;
 
+	/* ovl, rdma0, color, bls *//* ufoe? */
 	writel((1 << MUTEX_MOD_OVL0 | 1 << MUTEX_MOD_RDMA0 |
-		1 << MUTEX_MOD_COLOR0 | 1 << MUTEX_MOD_AAL |
-		1 << MUTEX_MOD_UFOE | 1 << MUTEX_MOD_PWM0 |
-		1 << MUTEX_MOD_OD),
+		1 << MUTEX_MOD_COLOR0 | 1 << MUTEX_MOD_BLS),
 		mutex_base + DISP_REG_CONFIG_MUTEX_MOD(id));
 
 	writel(MUTEX_SOF_DSI0, mutex_base + DISP_REG_CONFIG_MUTEX_SOF(id));
+	writel((1 << id), mutex_base + DISP_REG_CONFIG_MUTEX_INTSTA);
+	writel(0x1e0f, mutex_base + DISP_REG_CONFIG_MUTEX_INTEN); /* bit 0.1.2.3. 9.10.11.12 */
 	writel(1, mutex_base + DISP_REG_CONFIG_MUTEX_EN(id));
+}
+
+int mediatek_disp_path_get_mutex(int mutexID, struct device *dev)
+{
+	struct ddp_context *ddp = dev_get_drvdata(dev);
+	void __iomem *mutex_base = ddp->mutex_regs;
+	unsigned int cnt = 0;
+	unsigned int reg;
+
+	writel(1, mutex_base + DISP_REG_CONFIG_MUTEX_EN(mutexID));
+	writel(1, mutex_base + DISP_REG_CONFIG_MUTEX(mutexID));
+	reg = readl(mutex_base + DISP_REG_CONFIG_MUTEX_INTSTA);
+	reg &= ~(0x1U);
+	writel(reg, mutex_base + DISP_REG_CONFIG_MUTEX_INTSTA);
+
+	while (((readl(mutex_base + DISP_REG_CONFIG_MUTEX(mutexID)) & 0x2) !=
+		0x2)) {
+		cnt++;
+		udelay(1);
+		if (cnt > 10000) {
+			DRM_ERROR("disp_path_get_mutex() %d timeout!\n", mutexID);
+			break;
+		}
+	}
+
+	return 0;
+}
+
+int mediatek_disp_path_release_mutex(int mutexID, struct device *dev)
+{
+	struct ddp_context *ddp = dev_get_drvdata(dev);
+	void __iomem *mutex_base = ddp->mutex_regs;
+
+	writel(0, mutex_base + DISP_REG_CONFIG_MUTEX(mutexID));
+
+	return 0;
 }
 
 void mediatek_ddp_main_path_setup(struct device *dev)
@@ -118,7 +154,7 @@ static void disp_config_ext_path_connection(void __iomem *disp_base)
 	writel(0x1, disp_base + DISP_REG_CONFIG_DISP_OVL1_MOUT_EN);
 
 	/* GAMME output to RDMA1 */
-	writel(0x1, disp_base + DISP_REG_CONFIG_DISP_GAMMA_MOUT_EN);
+	writel(0x1, disp_base + DISP_REG_CONFIG_DISP_OUT_SEL);
 
 	/* PATH1 output to DPI */
 	writel(0x2, disp_base + DISP_REG_CONFIG_DISP_PATH1_SOUT_SEL_IN);
@@ -226,7 +262,7 @@ static int ddp_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id ddp_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8173-ddp" },
+	{ .compatible = "mediatek,mt2701-ddp" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, ddp_driver_dt_match);

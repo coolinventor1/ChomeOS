@@ -364,7 +364,7 @@ static int mtk_hdmi_bind(struct device *dev, struct device *master, void *data)
 
 	hdmi_context->audio_pdev_info.parent = dev;
 	hdmi_context->audio_pdev_info.id = PLATFORM_DEVID_NONE;
-	hdmi_context->audio_pdev_info.name = "mediatek,mt8173-hdmi-audio";
+	hdmi_context->audio_pdev_info.name = "mediatek,mt2701-hdmi-audio";
 	hdmi_context->audio_pdev_info.dma_mask = DMA_BIT_MASK(32);
 
 	hdmi_context->audio_data.irq = hdmi_context->irq;
@@ -666,7 +666,7 @@ static const struct dev_pm_ops mediatek_hdmi_pm_ops = {
 #endif
 
 static const struct of_device_id mediatek_drm_hdmi_of_ids[] = {
-	{.compatible = "mediatek,mt8173-hdmi",},
+	{.compatible = "mediatek,mt2701-hdmi",},
 	{}
 };
 

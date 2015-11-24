@@ -124,7 +124,7 @@ static int mtk_hdmi_dpi_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mediatek_hdmi_dpi_of_ids[] = {
-	{.compatible = "mediatek,mt8173-hdmi-dpi",},
+	{.compatible = "mediatek,mt2701-hdmi-dpi",},
 	{}
 };
 

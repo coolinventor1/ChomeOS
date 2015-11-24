@@ -41,16 +41,14 @@ struct crtc_main_context {
 	struct clk		*ovl0_disp_clk;
 	struct clk		*rdma0_disp_clk;
 	struct clk		*color0_disp_clk;
-	struct clk		*aal_disp_clk;
 	struct clk		*ufoe_disp_clk;
-	struct clk		*od_disp_clk;
+	struct clk		*bls_disp_clk;
 
 	void __iomem		*ovl0_regs;
 	void __iomem		*rdma0_regs;
 	void __iomem		*color0_regs;
-	void __iomem		*aal_regs;
 	void __iomem		*ufoe_regs;
-	void __iomem		*od_regs;
+	void __iomem		*bls_regs;
 
 	bool			pending_config;
 	unsigned int		pending_width;
@@ -170,13 +168,13 @@ void __iomem *gdrm_disp_base[8];
 void __iomem *gdrm_hdmi_base[6];
 int gdrm_disp_table[8] = {
 	0x14000000,
-	0x1400c000,	/* OVL0 */
-	0x1400e000,	/* RDMA0 */
-	0x14013000,	/* COLOR0 */
-	0x14015000,	/* AAL */
-	0x1401a000,	/* UFOE */
-	0x14020000,
-	0x14023000	/* OD */
+	0x14007000,	/* OVL0 */
+	0x14008000,	/* RDMA0 */
+	0x1400b000,	/* COLOR0 */
+	0,		/* AAL */
+	0x14013000,	/* UFOE */
+	0x1400e000,	/* MUTEX */
+	0x1400a000	/* BLS */
 };
 
 int gdrm_hdmi_table[6] = {
@@ -299,7 +297,14 @@ static void process_dbg_opt(const char *opt)
 		int i;
 
 		/* CONFIG */
-		for (i = 0; i < 0x120; i += 16)
+		for (i = 0; i < 0xe0; i += 16)
+			DRM_INFO("CFG   0x%08X: %08X %08X %08X %08X\n",
+			gdrm_disp_table[0] + i,
+			readl(gdrm_disp_base[0] + i),
+			readl(gdrm_disp_base[0] + i + 4),
+			readl(gdrm_disp_base[0] + i + 8),
+			readl(gdrm_disp_base[0] + i + 12));
+		for (i = 0x100; i < 0x120; i += 16)
 			DRM_INFO("CFG   0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[0] + i,
 			readl(gdrm_disp_base[0] + i),
@@ -308,14 +313,7 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_disp_base[0] + i + 12));
 
 		/* OVL */
-		for (i = 0; i < 0x260; i += 16)
-			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[1] + i,
-			readl(gdrm_disp_base[1] + i),
-			readl(gdrm_disp_base[1] + i + 4),
-			readl(gdrm_disp_base[1] + i + 8),
-			readl(gdrm_disp_base[1] + i + 12));
-		for (i = 0xf40; i < 0xfc0; i += 16)
+		for (i = 0; i < 0xe0; i += 16)
 			DRM_INFO("OVL   0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[1] + i,
 			readl(gdrm_disp_base[1] + i),
@@ -324,7 +322,7 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_disp_base[1] + i + 12));
 
 		/* RDMA */
-		for (i = 0; i < 0x100; i += 16)
+		for (i = 0; i < 0x50; i += 16)
 			DRM_INFO("RDMA  0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[2] + i,
 			readl(gdrm_disp_base[2] + i),
@@ -333,32 +331,23 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_disp_base[2] + i + 12));
 
 		/* COLOR0 */
-		for (i = 0x400; i < 0x500; i += 16)
+		for (i = 0x400; i < 0x430; i += 16)
 			DRM_INFO("COLOR 0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[3] + i,
 			readl(gdrm_disp_base[3] + i),
 			readl(gdrm_disp_base[3] + i + 4),
 			readl(gdrm_disp_base[3] + i + 8),
 			readl(gdrm_disp_base[3] + i + 12));
-		for (i = 0xC00; i < 0xD00; i += 16)
+		for (i = 0x0f00; i < 0x0f10; i += 16)
 			DRM_INFO("COLOR 0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[3] + i,
 			readl(gdrm_disp_base[3] + i),
 			readl(gdrm_disp_base[3] + i + 4),
 			readl(gdrm_disp_base[3] + i + 8),
 			readl(gdrm_disp_base[3] + i + 12));
-
-		/* AAL */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("AAL   0x%08X: %08X %08X %08X %08X\n",
-			gdrm_disp_table[4] + i,
-			readl(gdrm_disp_base[4] + i),
-			readl(gdrm_disp_base[4] + i + 4),
-			readl(gdrm_disp_base[4] + i + 8),
-			readl(gdrm_disp_base[4] + i + 12));
 
 		/* UFOE */
-		for (i = 0; i < 0x100; i += 16)
+		for (i = 0; i < 48; i += 16)
 			DRM_INFO("UFOE  0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[5] + i,
 			readl(gdrm_disp_base[5] + i),
@@ -367,7 +356,7 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_disp_base[5] + i + 12));
 
 		/* MUTEX */
-		for (i = 0; i < 0x100; i += 16)
+		for (i = 0; i < 0x40; i += 16)
 			DRM_INFO("MUTEX 0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[6] + i,
 			readl(gdrm_disp_base[6] + i),
@@ -375,9 +364,9 @@ static void process_dbg_opt(const char *opt)
 			readl(gdrm_disp_base[6] + i + 8),
 			readl(gdrm_disp_base[6] + i + 12));
 
-		/* OD */
-		for (i = 0; i < 0x100; i += 16)
-			DRM_INFO("OD    0x%08X: %08X %08X %08X %08X\n",
+		/* BLS */
+		for (i = 0; i < 48; i += 16)
+			DRM_INFO("BLS    0x%08X: %08X %08X %08X %08X\n",
 			gdrm_disp_table[7] + i,
 			readl(gdrm_disp_base[7] + i),
 			readl(gdrm_disp_base[7] + i + 4),
@@ -517,7 +506,6 @@ void mediatek_drm_debugfs_init(struct drm_device *dev)
 	struct mtk_drm_private *priv = dev->dev_private;
 	struct mtk_drm_crtc *mtk_crtc;
 	struct crtc_main_context *ctx0;
-	struct crtc_ext_context  *ctx1;
 	struct ddp_context *ddp;
 
 	struct device_node *node;
@@ -548,18 +536,10 @@ void mediatek_drm_debugfs_init(struct drm_device *dev)
 	gdrm_disp_base[1] = ctx0->ovl0_regs;
 	gdrm_disp_base[2] = ctx0->rdma0_regs;
 	gdrm_disp_base[3] = ctx0->color0_regs;
-	gdrm_disp_base[4] = ctx0->aal_regs;
+	/* gdrm_disp_base[4] = ctx0->aal_regs; */
 	gdrm_disp_base[5] = ctx0->ufoe_regs;
 	gdrm_disp_base[6] = ddp->mutex_regs;
-	gdrm_disp_base[7] = ctx0->od_regs;
-
-	mtk_crtc = to_mtk_crtc(priv->crtc[1]);
-	ctx1 = (struct crtc_ext_context *)mtk_crtc->ctx;
-	gdrm_hdmi_base[0] = ddp->config_regs;
-	gdrm_hdmi_base[1] = ctx1->ovl1_regs;
-	gdrm_hdmi_base[2] = ctx1->rdma1_regs;
-	gdrm_hdmi_base[3] = ctx1->color1_regs;
-	gdrm_hdmi_base[4] = ctx1->gamma_regs;
+	gdrm_disp_base[7] = ctx0->bls_regs;
 }
 
 void mediatek_drm_debugfs_deinit(void)

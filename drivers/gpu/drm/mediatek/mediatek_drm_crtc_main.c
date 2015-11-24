@@ -40,16 +40,14 @@ struct crtc_main_context {
 	struct clk		*ovl0_disp_clk;
 	struct clk		*rdma0_disp_clk;
 	struct clk		*color0_disp_clk;
-	struct clk		*aal_disp_clk;
 	struct clk		*ufoe_disp_clk;
-	struct clk		*od_disp_clk;
+	struct clk		*bls_disp_clk;
 
 	void __iomem		*ovl0_regs;
 	void __iomem		*rdma0_regs;
 	void __iomem		*color0_regs;
-	void __iomem		*aal_regs;
 	void __iomem		*ufoe_regs;
-	void __iomem		*od_regs;
+	void __iomem		*bls_regs;
 
 	bool			pending_config;
 	unsigned int		pending_width;
@@ -111,30 +109,22 @@ static void crtc_main_power_on(struct crtc_main_context *ctx)
 		goto err_color0;
 	}
 
-	ret = clk_enable(ctx->aal_disp_clk);
-	if (ret != 0) {
-		DRM_ERROR("clk_enable(ctx->aal_disp_clk) error!\n");
-		goto err_aal;
-	}
-
 	ret = clk_enable(ctx->ufoe_disp_clk);
 	if (ret != 0) {
 		DRM_ERROR("clk_enable(ctx->ufoe_disp_clk) error!\n");
 		goto err_ufoe;
 	}
 
-	ret = clk_enable(ctx->od_disp_clk);
+	ret = clk_enable(ctx->bls_disp_clk);
 	if (ret != 0) {
-		DRM_ERROR("clk_enable(ctx->od_disp_clk) error!\n");
-		goto err_od;
+		DRM_ERROR("clk_enable(ctx->bls_disp_clk) error!\n");
+		goto err_bls;
 	}
 
 	return;
-err_od:
+err_bls:
 	clk_disable(ctx->ufoe_disp_clk);
 err_ufoe:
-	clk_disable(ctx->aal_disp_clk);
-err_aal:
 	clk_disable(ctx->color0_disp_clk);
 err_color0:
 	clk_disable(ctx->rdma0_disp_clk);
@@ -153,16 +143,17 @@ static void crtc_main_power_off(struct crtc_main_context *ctx)
 
 	clk_disable(ctx->color0_disp_clk);
 
-	clk_disable(ctx->aal_disp_clk);
-
 	clk_disable(ctx->ufoe_disp_clk);
 
-	clk_disable(ctx->od_disp_clk);
+	clk_disable(ctx->bls_disp_clk);
 }
 
 static void crtc_main_hw_init(struct crtc_main_context *ctx)
 {
 	unsigned int width, height;
+
+	ctx->crtc->base.mode.hdisplay=1080;
+	ctx->crtc->base.mode.vdisplay=1920;
 
 	width = ctx->crtc->base.mode.hdisplay;
 	height = ctx->crtc->base.mode.vdisplay;
@@ -170,12 +161,17 @@ static void crtc_main_hw_init(struct crtc_main_context *ctx)
 	DRM_INFO("crtc_main_hw_init\n");
 	crtc_main_power_on(ctx);
 
+	mediatek_disp_path_get_mutex(0, ctx->ddp_dev);
+
 	DRM_INFO("mediatek_ddp_main_path_setup\n");
 	mediatek_ddp_main_path_setup(ctx->ddp_dev);
 
 	DRM_INFO("main_disp_path_power_on %dx%d\n", width, height);
+
 	main_disp_path_power_on(width, height, ctx->ovl0_regs, ctx->rdma0_regs,
-			ctx->color0_regs, ctx->ufoe_regs, ctx->od_regs);
+			ctx->color0_regs, ctx->ufoe_regs, ctx->bls_regs);
+
+	mediatek_disp_path_release_mutex(0, ctx->ddp_dev);
 }
 
 static void crtc_main_hw_fini(struct crtc_main_context *ctx)
@@ -210,7 +206,7 @@ static int crtc_main_enable_vblank(struct mtk_drm_crtc *crtc)
 {
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 
-	mediatek_od_enable_vblank(ctx->od_regs);
+	mediatek_ovl_enable_vblank(ctx->ovl0_regs);
 
 	return 0;
 }
@@ -219,14 +215,15 @@ static void crtc_main_disable_vblank(struct mtk_drm_crtc *crtc)
 {
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 
-	mediatek_od_disable_vblank(ctx->od_regs);
+	mediatek_ovl_disable_vblank(ctx->ovl0_regs);
 }
 
 static void crtc_main_commit(struct mtk_drm_crtc *crtc)
 {
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 
-	ctx->pending_ovl_config = true;
+	mediatek_disp_path_get_mutex(0, ctx->ddp_dev);
+	mediatek_disp_path_release_mutex(0, ctx->ddp_dev);
 }
 
 static void crtc_main_config(struct mtk_drm_crtc *crtc,
@@ -234,9 +231,10 @@ static void crtc_main_config(struct mtk_drm_crtc *crtc,
 {
 	struct crtc_main_context *ctx = (struct crtc_main_context *)crtc->ctx;
 
-	ctx->pending_width = width;
-	ctx->pending_height = height;
-	ctx->pending_config = true;
+	mediatek_ovl_layer_off(ctx->ovl0_regs);
+	mediatek_ovl_config(ctx->ovl0_regs,
+		width,
+		height);
 }
 
 static void crtc_main_plane_config(struct mtk_drm_crtc *crtc,
@@ -256,13 +254,23 @@ static void crtc_main_plane_config(struct mtk_drm_crtc *crtc,
 	} else
 		enable = false;
 
-	ctx->pending_ovl_enable = enable;
-	ctx->pending_ovl_addr = addr;
-	ctx->pending_ovl_width = width;
-	ctx->pending_ovl_height = height;
-	ctx->pending_ovl_pitch = pitch;
 	if (crtc->base.primary && crtc->base.primary->fb)
 		ctx->pending_ovl_format = crtc->base.primary->fb->pixel_format;
+
+	if (!enable)
+		mediatek_ovl_layer_off(ctx->ovl0_regs);
+
+	mediatek_ovl_layer_config(ctx->ovl0_regs,
+		addr,
+		width,
+		height,
+		pitch,
+		ctx->pending_ovl_format);
+
+	if (enable)
+		mediatek_ovl_layer_on(ctx->ovl0_regs);
+
+
 }
 
 static void crtc_main_ovl_layer_config_cursor(struct mtk_drm_crtc *crtc,
@@ -293,46 +301,6 @@ static void crtc_main_irq(struct crtc_main_context *ctx)
 	struct mtk_drm_crtc *mtk_crtc = ctx->crtc;
 	unsigned long flags;
 
-	if (ctx->pending_ovl_config) {
-		ctx->pending_ovl_config = false;
-
-		if (!ctx->pending_ovl_enable)
-			mediatek_ovl_layer_off(ctx->ovl0_regs);
-
-		mediatek_ovl_layer_config(ctx->ovl0_regs,
-			ctx->pending_ovl_addr,
-			ctx->pending_ovl_width,
-			ctx->pending_ovl_height,
-			ctx->pending_ovl_pitch,
-			ctx->pending_ovl_format);
-
-		if (ctx->pending_ovl_enable)
-			mediatek_ovl_layer_on(ctx->ovl0_regs);
-	}
-
-	if (ctx->pending_ovl_cursor_config) {
-		ctx->pending_ovl_cursor_config = false;
-
-		mediatek_ovl_layer_config_cursor(ctx->ovl0_regs,
-			ctx->pending_ovl_cursor_enable,
-			ctx->pending_ovl_cursor_addr,
-			ctx->pending_ovl_cursor_x,
-			ctx->pending_ovl_cursor_y,
-			ctx->pending_ovl_width,
-			ctx->pending_ovl_height);
-	}
-
-	if (ctx->pending_config) {
-		ctx->pending_config = false;
-
-		mediatek_ovl_layer_off(ctx->ovl0_regs);
-		mediatek_ovl_layer_config_cursor(ctx->ovl0_regs,
-			false, 0, 0, 0, 0, 0);
-
-		mediatek_ovl_config(ctx->ovl0_regs,
-			ctx->pending_width,
-			ctx->pending_height);
-	}
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
 	spin_lock_irqsave(&dev->event_lock, flags);
@@ -347,7 +315,7 @@ irqreturn_t crtc_main_irq_handler(int irq, void *dev_id)
 {
 	struct crtc_main_context *ctx = (struct crtc_main_context *)dev_id;
 
-	mediatek_od_clear_vblank(ctx->od_regs);
+	mediatek_ovl_clear_vblank(ctx->ovl0_regs);
 
 	if (ctx->pipe < 0 || !ctx->drm_dev)
 		goto out;
@@ -460,13 +428,6 @@ static int crtc_main_probe(struct platform_device *pdev)
 		goto err;
 	}
 
-	ctx->aal_disp_clk = devm_clk_get(dev, "aal_disp");
-	if (IS_ERR(ctx->aal_disp_clk)) {
-		dev_err(dev, "crtc_main_probe: Get aal_disp_clk fail.\n");
-		ret = PTR_ERR(ctx->aal_disp_clk);
-		goto err;
-	}
-
 	ctx->ufoe_disp_clk = devm_clk_get(dev, "ufoe_disp");
 	if (IS_ERR(ctx->ufoe_disp_clk)) {
 		dev_err(dev, "crtc_main_probe: Get ufoe_disp_clk fail.\n");
@@ -474,10 +435,10 @@ static int crtc_main_probe(struct platform_device *pdev)
 		goto err;
 	}
 
-	ctx->od_disp_clk = devm_clk_get(dev, "od_disp");
-	if (IS_ERR(ctx->od_disp_clk)) {
-		dev_err(dev, "crtc_main_probe: Get od_disp_clk fail.\n");
-		ret = PTR_ERR(ctx->od_disp_clk);
+	ctx->bls_disp_clk = devm_clk_get(dev, "bls_disp");
+	if (IS_ERR(ctx->bls_disp_clk)) {
+		dev_err(dev, "crtc_main_probe: Get bls_disp_clk fail.\n");
+		ret = PTR_ERR(ctx->bls_disp_clk);
 		goto err;
 	}
 
@@ -492,24 +453,19 @@ static int crtc_main_probe(struct platform_device *pdev)
 		return PTR_ERR(ctx->rdma0_regs);
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 2);
+	ctx->bls_regs = devm_ioremap_resource(dev, regs);
+	if (IS_ERR(ctx->bls_regs))
+		return PTR_ERR(ctx->bls_regs);
+
+	regs = platform_get_resource(pdev, IORESOURCE_MEM, 3);
 	ctx->color0_regs = devm_ioremap_resource(dev, regs);
 	if (IS_ERR(ctx->color0_regs))
 		return PTR_ERR(ctx->color0_regs);
-
-	regs = platform_get_resource(pdev, IORESOURCE_MEM, 3);
-	ctx->aal_regs = devm_ioremap_resource(dev, regs);
-	if (IS_ERR(ctx->aal_regs))
-		return PTR_ERR(ctx->aal_regs);
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 4);
 	ctx->ufoe_regs = devm_ioremap_resource(dev, regs);
 	if (IS_ERR(ctx->ufoe_regs))
 		return PTR_ERR(ctx->ufoe_regs);
-
-	regs = platform_get_resource(pdev, IORESOURCE_MEM, 5);
-	ctx->od_regs = devm_ioremap_resource(dev, regs);
-	if (IS_ERR(ctx->od_regs))
-		return PTR_ERR(ctx->od_regs);
 
 	ret = clk_prepare(ctx->ovl0_disp_clk);
 	if (ret != 0)
@@ -523,17 +479,13 @@ static int crtc_main_probe(struct platform_device *pdev)
 	if (ret != 0)
 		DRM_ERROR("clk_prepare(ctx->color0_disp_clk) error!\n");
 
-	ret = clk_prepare(ctx->aal_disp_clk);
-	if (ret != 0)
-		DRM_ERROR("clk_prepare(ctx->aal_disp_clk) error!\n");
-
 	ret = clk_prepare(ctx->ufoe_disp_clk);
 	if (ret != 0)
 		DRM_ERROR("clk_prepare(ctx->ufoe_disp_clk) error!\n");
 
-	ret = clk_prepare(ctx->od_disp_clk);
+	ret = clk_prepare(ctx->bls_disp_clk);
 	if (ret != 0)
-		DRM_ERROR("clk_prepare(ctx->od_disp_clk) error!\n");
+		DRM_ERROR("clk_prepare(ctx->bls_disp_clk) error!\n");
 
 	irq = platform_get_irq(pdev, 0);
 	ret = devm_request_irq(dev, irq, crtc_main_irq_handler,
@@ -571,17 +523,15 @@ static int crtc_main_remove(struct platform_device *pdev)
 
 	clk_unprepare(ctx->color0_disp_clk);
 
-	clk_unprepare(ctx->aal_disp_clk);
-
 	clk_unprepare(ctx->ufoe_disp_clk);
 
-	clk_unprepare(ctx->od_disp_clk);
+	clk_unprepare(ctx->bls_disp_clk);
 
 	return 0;
 }
 
 static const struct of_device_id crtc_main_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8173-crtc-main" },
+	{ .compatible = "mediatek,mt2701-crtc-main" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, crtc_main_driver_dt_match);

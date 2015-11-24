@@ -232,8 +232,6 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 
 	if (mtk_crtc->ops && mtk_crtc->ops->plane_config)
 		mtk_crtc->ops->plane_config(mtk_crtc, false, 0);
-
-	mediatek_drm_crtc_pending_ovl_cursor_config(mtk_crtc, false, 0);
 }
 
 static void mtk_crtc_atomic_begin(struct drm_crtc *crtc)

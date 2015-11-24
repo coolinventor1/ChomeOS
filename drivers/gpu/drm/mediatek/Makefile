@@ -14,7 +14,8 @@ mediatek-drm-objs := mediatek_drm_drv.o \
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 
 ccflags-y += \
- -Idrivers/gpu/drm
+ -Idrivers/gpu/drm \
+ -Iinclude/soc/mediatek
 
 mediatek-drm-hdmi-objs := mediatek_hdmi_display_core.o \
                   mediatek_drm_hdmi_drv.o \

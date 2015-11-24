@@ -46,6 +46,30 @@
       "revId": "099b02558c6736155680dc5c071d9c7116735b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_e51930c8",
+        "filename": "arch/arm64/boot/dts/marvell_cfgdata.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-24T14:59:24Z",
+      "side": 1,
+      "message": "So does this really need to be in a separate dtsi file?\n\nI\u0027m not sure about other parameters you mention in the commit message, but I guess that at least the gpio setting _might_ be board-specific?",
+      "parentUuid": "1b71b31c_e4137a40",
+      "range": {
+        "startLine": 3,
+        "startChar": 23,
+        "endLine": 3,
+        "endChar": 30
+      },
+      "revId": "099b02558c6736155680dc5c071d9c7116735b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

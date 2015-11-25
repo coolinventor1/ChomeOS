@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_67adccaa",
+        "filename": "drivers/bluetooth/btmrvl_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-11-25T07:27:41Z",
+      "side": 1,
+      "message": "Actually we were trying to avoid below corner case\n1) Unload/remove thread has cleared hdev\u0027s drvdata at the beginning (i.e. hci_get_drvdata would return NULL) itself, but not yet called sysfs_remove_file()\n2) Meanwhile user has issued sysfs command.\n\nHowever unlike WLAN driver, here sysfs file is removed early in unload path. So NULL checks won\u0027t help.\n\nWe will remove these checks in updated version.",
+      "parentUuid": "fbb05f0b_af98a1e9",
+      "revId": "fa7070eda050fc26fa880f652da23395592fda4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbf69f9c_9abb11ff",
         "filename": "drivers/bluetooth/btmrvl_sysfs.c",
         "patchSetId": 1

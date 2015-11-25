@@ -2087,6 +2087,12 @@ int gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
 
+	if (!priv->allow_elpg) {
+		priv->elpg_disable_depth--;
+		nv_warn(priv, "ELPG prohibited by debugging flags, skipping enable\n");
+		return 0;
+	}
+
 	mutex_lock(&priv->elpg_mutex);
 
 	if (!priv->elpg_disable_depth) {
@@ -2156,6 +2162,12 @@ int gk20a_pmu_disable_elpg(struct nvkm_pmu *pmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
+
+	if (!priv->allow_elpg) {
+		priv->elpg_disable_depth++;
+		nv_warn(priv, "ELPG prohibited by debugging flags, skipping disable\n");
+		return 0;
+	}
 
 	mutex_lock(&priv->elpg_mutex);
 
@@ -3180,7 +3192,10 @@ gk20a_pmu_init(struct nvkm_object *object)
 	nvkm_timer_alarm(priv, PMU_DVFS_INTERVAL, &priv->alarm);
 
 	mutex_lock(&priv->elpg_mutex);
-	priv->elpg_disable_depth = 0;
+	if (!priv->allow_elpg)
+		priv->elpg_disable_depth = 1;
+	else
+		priv->elpg_disable_depth = 0;
 	mutex_unlock(&priv->elpg_mutex);
 
 	mutex_lock(&priv->clk_gating_mutex);
@@ -3201,10 +3216,6 @@ gk20a_pmu_fini(struct nvkm_object *object, bool suspend)
 
 	cancel_work_sync(&priv->base.recv.work);
 	cancel_work_sync(&priv->pg_init);
-
-	mutex_lock(&priv->elpg_mutex);
-	priv->elpg_disable_depth = 0;
-	mutex_unlock(&priv->elpg_mutex);
 
 	mutex_lock(&priv->clk_gating_mutex);
 	priv->clk_gating_disable_depth = 0;

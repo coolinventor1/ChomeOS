@@ -16,8 +16,6 @@
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
-#include <linux/dma-buf.h>
-#include <linux/reservation.h>
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
@@ -50,11 +48,8 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 				  struct drm_plane_state *state)
 {
 	struct drm_framebuffer *fb = state->fb;
-	struct drm_gem_object *gem;
-	struct reservation_object *resv;
 	struct drm_crtc_state *crtc_state;
 	bool visible;
-	int ret;
 	struct drm_rect dest = {
 		.x1 = state->crtc_x,
 		.y1 = state->crtc_y,
@@ -88,25 +83,11 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	clip.x2 = crtc_state->mode.hdisplay;
 	clip.y2 = crtc_state->mode.vdisplay;
 
-	ret = drm_plane_helper_check_update(plane, state->crtc, fb,
+	return drm_plane_helper_check_update(plane, state->crtc, fb,
 					    &src, &dest, &clip,
 					    DRM_PLANE_HELPER_NO_SCALING,
 					    DRM_PLANE_HELPER_NO_SCALING,
 					    true, true, &visible);
-	if (ret)
-		return ret;
-
-	/* Find pending fence from incoming FB, if any, and stash in state */
-	gem = mtk_fb_get_gem_obj(fb, 0);
-	if (!gem->dma_buf || !gem->dma_buf->resv)
-		return 0;
-
-	resv = gem->dma_buf->resv;
-	ww_mutex_lock(&resv->lock, NULL);
-	state->fence = fence_get(reservation_object_get_excl(resv));
-	ww_mutex_unlock(&resv->lock);
-
-	return 0;
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,

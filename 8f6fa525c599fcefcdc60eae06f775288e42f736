@@ -2194,6 +2194,24 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_fef3010c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-25T08:10:43Z",
+      "side": 1,
+      "message": "We have a solution in vpu firmware code under testing. For now, it works.",
+      "parentUuid": "1bb61305_1cefd518",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56c6a231_3477b81f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vpu_core.c",
         "patchSetId": 95

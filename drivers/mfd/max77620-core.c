@@ -500,6 +500,37 @@ static int max77620_read_es_version(struct max77620_chip *chip)
 	return ret;
 }
 
+static void max77620_init_mbattlow(struct max77620_chip *chip,
+				struct device *dev)
+{
+	u8 lbdac;
+	u32 val;
+	int ret;
+
+	ret = of_property_read_u32(dev->of_node,
+				   "maxim,lb-threshold-vol", &val);
+	if (ret)
+		return;
+
+	switch (val) {
+	case 2700: lbdac = 0x0; break;
+	case 2800: lbdac = 0x2; break;
+	case 2900: lbdac = 0x4; break;
+	case 3000: lbdac = 0x6; break;
+	case 3100: lbdac = 0x8; break;
+	case 3200: lbdac = 0xa; break;
+	case 3300: lbdac = 0xc; break;
+	case 3400: lbdac = 0xe; break;
+	default:
+		dev_err(dev,
+			"Low-Battery threshold invalid, use default value.");
+		return;
+	};
+
+	max77620_reg_update(dev, MAX77620_PWR_SLAVE, MAX77620_REG_CNFGGLBL1,
+			    MAX77620_CNFGGLBL1_LBDAC, lbdac);
+}
+
 static irqreturn_t max77620_mbattlow_irq(int irq, void *data)
 {
 	struct max77620_chip *max77620 = data;
@@ -613,6 +644,7 @@ static int max77620_probe(struct i2c_client *client,
 		goto fail_free_irq;
 	}
 
+	max77620_init_mbattlow(chip, &client->dev);
 	chip->irq_mbattlow = max77620_irq_get_virq(chip->dev,
 					MAX77620_IRQ_LBT_MBATLOW);
 	if (chip->irq_mbattlow) {

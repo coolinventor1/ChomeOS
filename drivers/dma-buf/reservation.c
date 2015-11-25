@@ -35,6 +35,9 @@
 #include <linux/reservation.h>
 #include <linux/export.h>
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/reservation.h>
+
 DEFINE_WW_CLASS(reservation_ww_class);
 EXPORT_SYMBOL(reservation_ww_class);
 
@@ -197,6 +200,8 @@ void reservation_object_add_shared_fence(struct reservation_object *obj,
 		reservation_object_add_shared_inplace(obj, old, fence);
 	} else
 		reservation_object_add_shared_replace(obj, old, fobj, fence);
+
+	trace_reservation_add_shared_fence(obj);
 }
 EXPORT_SYMBOL(reservation_object_add_shared_fence);
 
@@ -230,6 +235,8 @@ void reservation_object_add_excl_fence(struct reservation_object *obj,
 
 	if (old_fence)
 		fence_put(old_fence);
+
+	trace_reservation_add_excl_fence(obj);
 }
 EXPORT_SYMBOL(reservation_object_add_excl_fence);
 
@@ -306,6 +313,8 @@ int reservation_object_get_fences_rcu(struct reservation_object *obj,
 unlock:
 		rcu_read_unlock();
 	}
+	trace_reservation_get_fences(obj);
+
 	*pshared_count = shared_count;
 	if (shared_count)
 		*pshared = shared;
@@ -326,6 +335,8 @@ long reservation_object_wait_timeout_rcu(struct reservation_object *obj,
 	struct fence *fence;
 	unsigned seq, shared_count, i = 0;
 	long ret = timeout;
+
+	trace_reservation_wait_start(obj);
 
 retry:
 	fence = NULL;
@@ -386,6 +397,7 @@ retry:
 		if (ret > 0 && wait_all && (i + 1 < shared_count))
 			goto retry;
 	}
+	trace_reservation_wait_end(obj);
 	return ret;
 
 unlock_retry:

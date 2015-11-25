@@ -2087,6 +2087,11 @@ int gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu)
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
 
+	if (!priv->allow_elpg) {
+		nv_warn(priv, "ELPG prohibited by debugging flags, skipping enable\n");
+		return 0;
+	}
+
 	mutex_lock(&priv->elpg_mutex);
 
 	if (!priv->elpg_disable_depth) {
@@ -2156,6 +2161,11 @@ int gk20a_pmu_disable_elpg(struct nvkm_pmu *pmu)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
 	int ret;
+
+	if (!priv->allow_elpg) {
+		nv_warn(priv, "ELPG prohibited by debugging flags, skipping disable\n");
+		return 0;
+	}
 
 	mutex_lock(&priv->elpg_mutex);
 

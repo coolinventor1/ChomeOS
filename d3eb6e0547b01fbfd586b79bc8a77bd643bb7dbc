@@ -281,6 +281,24 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_d3915438",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-26T12:30:01Z",
+      "side": 1,
+      "message": "So sorry for the big mistake!\nI copied the macro from the comment above directly, don\u0027t check further!!!!",
+      "parentUuid": "7bbe2fe4_37d63874",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

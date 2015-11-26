@@ -245,6 +245,24 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_440c6017",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-11-26T07:18:02Z",
+      "side": 1,
+      "message": "Hi Daniel,\n   Is there any suggestion here?\n   If it build fail, I can not change the iommu-cells from 2 to 1.",
+      "parentUuid": "fb6bff2e_4311a62d",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

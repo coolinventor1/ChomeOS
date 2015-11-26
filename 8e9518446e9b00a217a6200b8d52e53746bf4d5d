@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_200824aa",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_0173ea86",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_3e9049fe",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-26T07:11:22Z",
       "side": 1,
       "message": "remove. Just use the ret value of vpu_clock_enable.",
+      "range": {
+        "startLine": 283,
+        "startChar": 9,
+        "endLine": 283,
+        "endChar": 14
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_218388ea",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_3e9049fe",
       "range": {
         "startLine": 283,
         "startChar": 9,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "bb9b478c_445340ec",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba757d3_5d60bb81",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb9b478c_813a5a73",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 3
@@ -76,6 +142,24 @@
       "writtenOn": "2015-11-26T07:11:22Z",
       "side": 1,
       "message": "Use ETIME to be consistent with vpu_load_firmware. Or use EIO.",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_c16aa4f4",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_813a5a73",
       "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "9ba203be_034f7013",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "ok. thanks.",
+      "parentUuid": "7ba54fc6_82d6dc43",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba203be_632d1c68",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 3
@@ -110,6 +212,30 @@
       "writtenOn": "2015-11-26T07:11:22Z",
       "side": 1,
       "message": "We need to wake up wq here.",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 18
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_649be4e4",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "I will fix this tomorrow.",
+      "parentUuid": "9ba203be_632d1c68",
       "range": {
         "startLine": 694,
         "startChar": 8,
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "bb9b478c_048ad892",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_c12f4233",
+      "range": {
+        "startLine": 718,
+        "startChar": 1,
+        "endLine": 718,
+        "endChar": 9
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_3e6969cc",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 3
@@ -156,6 +306,30 @@
       "writtenOn": "2015-11-26T07:11:22Z",
       "side": 1,
       "message": "This should be done before line 719 (vpu_cfg_readl).",
+      "range": {
+        "startLine": 720,
+        "startChar": 12,
+        "endLine": 720,
+        "endChar": 15
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_e175a0d8",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-11-26T14:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_3e6969cc",
       "range": {
         "startLine": 720,
         "startChar": 12,

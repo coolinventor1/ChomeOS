@@ -101,6 +101,18 @@ static void skl_set_pcm_constrains(struct hdac_ext_bus *ebus,
 				     20, 178000000);
 }
 
+static void skl_set_stream_dpib(struct snd_pcm_substream *substream,
+					struct hdac_ext_bus *ebus)
+{
+	struct hdac_ext_stream *stream = get_hdac_ext_stream(substream);
+	struct hdac_bus *bus = &ebus->bus;
+
+	stream->dpib = readl(bus->remap_addr + AZX_REG_VS_SDXDPIB_XBASE +
+			 (AZX_REG_VS_SDXDPIB_XINTERVAL * hdac_stream(stream)->index));
+
+	return;
+}
+
 static enum hdac_ext_stream_type skl_get_host_stream_type(struct hdac_ext_bus *ebus)
 {
 	if (ebus->ppcap)
@@ -380,6 +392,12 @@ static int skl_pcm_trigger(struct snd_pcm_substream *substream, int cmd,
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_RESUME:
 		skl_pcm_prepare(substream, dai);
+		/* enable DMA Resume enable bit for the stream, set the dpib &
+		 * lpib position to resune before starting the DMA.
+		 */
+		snd_hdac_ext_stream_drsm_enable(ebus, true, hdac_stream(stream)->index);
+		snd_hdac_ext_stream_set_dpibr(ebus, stream, stream->dpib);
+		snd_hdac_ext_stream_set_lpib(stream, stream->lpib);
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 		/*
@@ -408,8 +426,12 @@ static int skl_pcm_trigger(struct snd_pcm_substream *substream, int cmd,
 			return ret;
 
 		ret = skl_decoupled_trigger(substream, cmd);
-		if (cmd == SNDRV_PCM_TRIGGER_SUSPEND)
+		if (cmd == SNDRV_PCM_TRIGGER_SUSPEND) {
+			/* save the dpib and lpib positions */
+			skl_set_stream_dpib(substream, ebus);
+			stream->lpib = snd_hdac_stream_get_pos_lpib(hdac_stream(stream));
 			snd_hdac_ext_stream_decouple(ebus, stream, false);
+		}
 		break;
 
 	default:

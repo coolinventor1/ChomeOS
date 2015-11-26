@@ -608,6 +608,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, dpi);
 
 	clk_prepare_enable(dpi->engine_clk);
+	clk_prepare_enable(dpi->pixel_clk);
 
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret) {
@@ -622,6 +623,7 @@ static int mtk_dpi_remove(struct platform_device *pdev)
 {
 	struct mtk_dpi *dpi = platform_get_drvdata(pdev);
 
+	clk_disable_unprepare(dpi->pixel_clk);
 	clk_disable_unprepare(dpi->engine_clk);
 
 	component_del(&pdev->dev, &mtk_dpi_component_ops);

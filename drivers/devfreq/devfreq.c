@@ -25,6 +25,7 @@
 #include <linux/list.h>
 #include <linux/printk.h>
 #include <linux/hrtimer.h>
+#include <trace/events/power.h>
 #include "governor.h"
 
 static struct class *devfreq_class;
@@ -196,6 +197,9 @@ int update_devfreq(struct devfreq *devfreq)
 	err = devfreq->profile->target(devfreq->dev.parent, &freq, flags);
 	if (err)
 		return err;
+
+	if (devfreq->previous_freq != freq)
+		trace_device_frequency(devfreq->dev.parent, freq);
 
 	if (devfreq->profile->freq_table)
 		if (devfreq_update_status(devfreq, freq))

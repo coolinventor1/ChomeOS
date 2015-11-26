@@ -127,6 +127,26 @@ DEFINE_EVENT(cpu, cpu_capacity,
 	TP_ARGS(capacity, cpu_id)
 );
 
+TRACE_EVENT(device_frequency,
+
+	TP_PROTO(struct device *dev, unsigned int freq),
+
+	TP_ARGS(dev, freq),
+
+	TP_STRUCT__entry(
+		__string(device, dev_name(dev))
+		__field(unsigned int, freq)
+	),
+
+	TP_fast_assign(
+		__assign_str(device, dev_name(dev));
+		__entry->freq = freq;
+	),
+
+	TP_printk("device=%s freq=%u", __get_str(device), __entry->freq)
+);
+
+
 TRACE_EVENT(device_pm_callback_start,
 
 	TP_PROTO(struct device *dev, const char *pm_ops, int event),

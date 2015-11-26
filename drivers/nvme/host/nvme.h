@@ -36,6 +36,18 @@ enum {
 #define NVME_QUIRK_DELAY_AMOUNT		2000
 
 /*
+ * List of workarounds for devices that required behavior not specified in
+ * the standard.
+ */
+enum nvme_quirks {
+	/*
+	 * Prefers I/O aligned to a stripe size specified in a vendor
+	 * specific Identify field.
+	 */
+	NVME_QUIRK_STRIPE_SIZE			= (1 << 0),
+};
+
+/*
  * Represents an NVM Express device.  Each nvme_dev is a PCI function.
  */
 struct nvme_dev {
@@ -107,6 +119,8 @@ struct nvme_dev {
 	u32 hmmin;
 	u32 hmminds;
 	u16 hmmaxd;
+
+	unsigned long quirks;
 };
 
 /*

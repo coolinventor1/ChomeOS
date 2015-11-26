@@ -263,6 +263,24 @@
       "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_37d63874",
+        "filename": "include/dt-bindings/memory/mt8173-larb-port.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-26T09:24:22Z",
+      "side": 1,
+      "message": "you probably have a syntax error.  Are you sure you have the correct number of () ?\n\nFor example, the above is missing \u0027(\u0027 before \u0027(larb)\u0027:\n #define MTK_M4U_ID(larb, port)  ((larb) \u003c\u003c 5) | (port))",
+      "parentUuid": "bb9b478c_440c6017",
+      "revId": "d3eb6e0547b01fbfd586b79bc8a77bd643bb7dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

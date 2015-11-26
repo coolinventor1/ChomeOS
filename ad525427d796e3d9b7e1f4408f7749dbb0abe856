@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_40a8d0f7",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:35:05Z",
+      "side": 1,
+      "message": "Ok, will fix it.",
+      "parentUuid": "1bea93c4_9f869782",
+      "range": {
+        "startLine": 503,
+        "startChar": 7,
+        "endLine": 503,
+        "endChar": 11
+      },
+      "revId": "ad525427d796e3d9b7e1f4408f7749dbb0abe856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_e31b6c4e",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:35:05Z",
+      "side": 1,
+      "message": "yes, will remove it.",
+      "parentUuid": "fbe4dff8_47ffe158",
+      "range": {
+        "startLine": 503,
+        "startChar": 35,
+        "endLine": 503,
+        "endChar": 62
+      },
+      "revId": "ad525427d796e3d9b7e1f4408f7749dbb0abe856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bea93c4_7f72ab7f",
         "filename": "drivers/mfd/max77620-core.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2015-11-25T21:36:34Z",
       "side": 1,
       "message": "given that LBDAC_EN is OTP set-able (CID4\u003d0x35 its asserted) I think we should assert explicitly here to make function not rely on OTP value.  What do you think?",
+      "range": {
+        "startLine": 530,
+        "startChar": 1,
+        "endLine": 531,
+        "endChar": 40
+      },
+      "revId": "ad525427d796e3d9b7e1f4408f7749dbb0abe856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba757d3_20a5c41f",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:35:05Z",
+      "side": 1,
+      "message": "Yeah, it make sense, will add it.",
+      "parentUuid": "1bea93c4_7f72ab7f",
       "range": {
         "startLine": 530,
         "startChar": 1,
@@ -105,6 +177,30 @@
       "writtenOn": "2015-11-25T21:36:34Z",
       "side": 1,
       "message": "nit, \u0027B\u0027",
+      "range": {
+        "startLine": 266,
+        "startChar": 28,
+        "endLine": 266,
+        "endChar": 29
+      },
+      "revId": "ad525427d796e3d9b7e1f4408f7749dbb0abe856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_a8e65f66",
+        "filename": "include/linux/mfd/max77620.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:35:05Z",
+      "side": 1,
+      "message": "Hmm, you read so carefully, will fix it :)",
+      "parentUuid": "1bea93c4_1f3c47a3",
       "range": {
         "startLine": 266,
         "startChar": 28,

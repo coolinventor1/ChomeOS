@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_86364c28",
+        "filename": "Documentation/devicetree/bindings/mfd/max77620.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:29:07Z",
+      "side": 1,
+      "message": "Yeah, will add it.",
+      "parentUuid": "5be08be0_2740183a",
+      "range": {
+        "startLine": 178,
+        "startChar": 18,
+        "endLine": 178,
+        "endChar": 19
+      },
+      "revId": "42374dfabeab985654eba02eea38663820d5df1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bea93c4_dfa73f28",
         "filename": "Documentation/devicetree/bindings/mfd/max77620.txt",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-11-25T21:35:22Z",
       "side": 1,
       "message": "default is governed by OTP settings from my reading.",
+      "range": {
+        "startLine": 178,
+        "startChar": 49,
+        "endLine": 179,
+        "endChar": 28
+      },
+      "revId": "42374dfabeab985654eba02eea38663820d5df1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_ff71bbc5",
+        "filename": "Documentation/devicetree/bindings/mfd/max77620.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000376
+      },
+      "writtenOn": "2015-11-26T05:29:07Z",
+      "side": 1,
+      "message": "Yes, will change it.",
+      "parentUuid": "1bea93c4_dfa73f28",
       "range": {
         "startLine": 178,
         "startChar": 49,

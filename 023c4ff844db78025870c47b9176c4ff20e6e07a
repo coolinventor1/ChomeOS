@@ -16,6 +16,23 @@
       "revId": "023c4ff844db78025870c47b9176c4ff20e6e07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_e127e0f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-26T08:47:11Z",
+      "side": 1,
+      "message": "Yeah, we should, down here:\n\n\u003cMT8173_PIN_98_URTS1__FUNC_GPIO98\u003e\n\nGPIO98 is the default function (00), so everything probably just works without it.",
+      "revId": "023c4ff844db78025870c47b9176c4ff20e6e07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

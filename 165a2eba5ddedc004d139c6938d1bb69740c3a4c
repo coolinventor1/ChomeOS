@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b72f720_9fe92ba8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_debugfs.c",
+        "patchSetId": 156
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-26T09:43:28Z",
+      "side": 1,
+      "message": "gdrm_hdmi_table?",
+      "range": {
+        "startLine": 293,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 16
+      },
+      "revId": "165a2eba5ddedc004d139c6938d1bb69740c3a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

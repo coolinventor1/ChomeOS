@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb9b478c_0173ea86",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "add comment for |ipi_id_ack|",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 5
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_3e9049fe",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "remove. Just use the ret value of vpu_clock_enable.",
+      "range": {
+        "startLine": 283,
+        "startChar": 9,
+        "endLine": 283,
+        "endChar": 14
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba757d3_5d60bb81",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "Client should call vpu_ipi_send with IPI_VPU_INIT. Make sure id \u003e IPI_VPU_INIT in line 271. So we don\u0027t need the check here and line 327.",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_813a5a73",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "Use ETIME to be consistent with vpu_load_firmware. Or use EIO.",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_82d6dc43",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "We need to do error handling if wait_event times out or is interrupted. Let\u0027s discuss offline about how to do it. Basically we have to reset the hardware here.",
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_632d1c68",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "We need to wake up wq here.",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 18
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_c12f4233",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "Add a comment.\n\n// Clock should have been enabled already. Enable again in case vpu_ipi_send times out and has disabled the clock.",
+      "range": {
+        "startLine": 718,
+        "startChar": 1,
+        "endLine": 718,
+        "endChar": 9
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_3e6969cc",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "This should be done before line 719 (vpu_cfg_readl).",
+      "range": {
+        "startLine": 720,
+        "startChar": 12,
+        "endLine": 720,
+        "endChar": 15
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_02c1aaa6",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "As discussed, remove IPI_VDEC_CAPABILITY and IPI_VENC_CAPABILITY.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db98fb91_e2c5a6b2",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-11-26T07:11:22Z",
+      "side": 1,
+      "message": "We need to update the comment.\n\nThis function is synchronous and blocks until VPU finishes the processing and calls IPI handler registered vpu_ipi_register in interrupt context. Then the function will return.\n\nVPU can do decode, encode, and image processing at the same time. But it cannot do two decodes or encodes simultaneously. For example, two clients can call vpu_ipi_send with IPI_VDEC_VP8 and IPI_VENC_VP8 simultaneously, but not IPI_VDEC_VP8 and IPI_VDEC_VP9.",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 30
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

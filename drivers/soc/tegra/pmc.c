@@ -123,6 +123,19 @@
 #define PMC_WAKE2_STATUS		0x168
 #define PMC_SW_WAKE2_STATUS		0x16c
 
+#define PMC_OSC_EDPD_OVER		0x1a4
+#define  OSC_EDPD_CLK_OK		(0x1 << 23)
+#define  OSC_EDPD_OSC_CTRL_SELECT_PMC	(0x1 << 22)
+#define  OSC_EDPD_XO_LP0_MODE_MASK	(0x3 << 20)
+#define  OSC_EDPD_XO_LP0_MODE_ON	(0x2 << 20)
+
+#define PMC_CLK_OUT_CNTRL		0x1a8
+#define  PMC_CLK_OUT_CLK1_SRC_SEL_MASK	(0x3 << 6)
+#define  PMC_CLK_OUT_CLK1_SRC_SEL_DIV2	(0x1 << 6)
+#define  PMC_CLK_OUT_CLK1_FORCE_EN	(0x1 << 2)
+#define  PMC_CLK_OUT_CLK1_ACCEPT_REQ	(0x1)
+#define  PMC_CLK_OUT_CLK1_IDLE_STATE_MASK	(0x3 << 4)
+
 #define PMC_SENSOR_CTRL			0x1b0
 #define PMC_SENSOR_CTRL_SCRATCH_WRITE	(1 << 2)
 #define PMC_SENSOR_CTRL_ENABLE_RST	(1 << 1)
@@ -1951,8 +1964,33 @@ static int tegra_pmc_suspend(void)
 #ifdef CONFIG_ARM
 	tegra_pmc_writel(virt_to_phys(tegra_resume), PMC_SCRATCH41);
 #else /* CONFIG_ARM64 */
+	u32 val;
+
 	enum tegra_suspend_mode mode = tegra_pmc_get_suspend_mode();
 	tegra_pmc_enter_suspend_mode(mode);
+
+	/* keep pmc_clk_out on */
+	val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
+	val &= ~(PMC_CLK_OUT_CLK1_SRC_SEL_MASK);
+	tegra_pmc_writel(val, PMC_CLK_OUT_CNTRL);
+
+	val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
+	val &= ~(PMC_CLK_OUT_CLK1_IDLE_STATE_MASK);
+	tegra_pmc_writel(val, PMC_CLK_OUT_CNTRL);
+
+	val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
+	val |= PMC_CLK_OUT_CLK1_ACCEPT_REQ;
+	tegra_pmc_writel(val, PMC_CLK_OUT_CNTRL);
+
+	val = tegra_pmc_readl(PMC_CLK_OUT_CNTRL);
+	val |= PMC_CLK_OUT_CLK1_FORCE_EN;
+	tegra_pmc_writel(val, PMC_CLK_OUT_CNTRL);
+
+	val = tegra_pmc_readl(PMC_OSC_EDPD_OVER);
+	val &= ~(OSC_EDPD_XO_LP0_MODE_MASK);
+	val |= OSC_EDPD_CLK_OK | OSC_EDPD_OSC_CTRL_SELECT_PMC |
+	       OSC_EDPD_XO_LP0_MODE_ON;
+	tegra_pmc_writel(val, PMC_OSC_EDPD_OVER);
 #endif
 
 	return 0;

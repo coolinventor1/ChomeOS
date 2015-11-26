@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb6bff2e_c657644e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-11-26T04:58:32Z",
+      "side": 1,
+      "message": "Any reason we do not have a pinmux entry for pin 98?",
+      "revId": "023c4ff844db78025870c47b9176c4ff20e6e07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -186,6 +186,52 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_c6f3e495",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-26T09:41:34Z",
+      "side": 1,
+      "message": "Is this necessary?\nmtk_disp_mutex_prepare: clk_prepare_enable\nmtk_disp_mutex_unprepare: clk_disable_unprepare\n\nmtk_disp_mutex_get: clk_prepare_enable\nmtk_disp_mutex_put: N/A",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 36
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_d7c5bcb2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-26T09:41:34Z",
+      "side": 1,
+      "message": "ddp_od?",
+      "range": {
+        "startLine": 331,
+        "startChar": 41,
+        "endLine": 331,
+        "endChar": 48
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe8fb67_0b6f05d4",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 74

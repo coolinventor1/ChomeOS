@@ -119,6 +119,8 @@
 		nvidia,dmic-clk-en-gpios = <&rt5677 2 GPIO_ACTIVE_HIGH>;
 		nvidia,num-codec-link = <1>;
 		edp-consumer-name = "codec+speaker";
+		nvidia,pmc-wakeup = <&pmc
+				PMC_WAKE_TYPE_EVENT 61 PMC_TRIGGER_TYPE_HIGH>;
 
 		clocks = <&tegra_car TEGRA210_CLK_PLL_A>,
 		         <&tegra_car TEGRA210_CLK_PLL_A_OUT0>,

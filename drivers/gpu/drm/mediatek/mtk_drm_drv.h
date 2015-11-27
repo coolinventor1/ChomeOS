@@ -40,6 +40,7 @@ struct mtk_drm_private {
 	struct drm_property *plane_zpos_property;
 	unsigned int pipe;
 
+	struct platform_device *gce_pdev;
 	struct device_node *larb_node[MAX_CRTC];
 	struct device *larb_dev[MAX_CRTC];
 	struct device_node *mutex_node;

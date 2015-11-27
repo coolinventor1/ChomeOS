@@ -143,25 +143,9 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	mtk_drm_crtc_check_flush(crtc);
 }
 
-static void mtk_plane_atomic_disable(struct drm_plane *plane,
-				     struct drm_plane_state *old_state)
-{
-	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
-	struct drm_crtc *crtc = old_state->crtc;
-
-	if (!crtc)
-		return;
-
-	mtk_drm_crtc_plane_config(crtc, mtk_plane->idx, false, 0);
-
-	mtk_drm_crtc_commit(crtc);
-
-}
-
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
 	.atomic_check = mtk_plane_atomic_check,
 	.atomic_update = mtk_plane_atomic_update,
-	.atomic_disable = mtk_plane_atomic_disable,
 };
 
 static void mtk_plane_attach_zpos_property(struct drm_plane *plane,

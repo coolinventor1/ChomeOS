@@ -3061,10 +3061,10 @@ bool sp_main_process(struct anx78xx *anx78xx)
 		if (sp_hdcp_repeater_mode(anx78xx))
 			sp_hdcp_repeater_reauth(anx78xx);
 
-		if (!sp.hdcp_enabled) {
+/*		if (!sp.hdcp_enabled) {
 			sp_set_system_state(anx78xx, STATE_HDCP_AUTH);
 			sp.hdcp_enabled = true;
-		}
+		}*/
 	}
 
 	/*

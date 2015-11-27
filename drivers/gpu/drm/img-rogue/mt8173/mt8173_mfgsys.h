@@ -30,6 +30,8 @@
 
 struct mtk_mfg {
 	struct device *dev;
+	struct device *pm_2d_dev;
+	struct device *pm_async_dev;
 
 	struct clk **top_clk;
 	void __iomem *reg_base;

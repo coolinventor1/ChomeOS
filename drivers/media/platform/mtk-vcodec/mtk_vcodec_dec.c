@@ -1306,8 +1306,8 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 				 ctx->idx, q->type, ctx->state, retry);
 		retry++;
 	}
-
-	if (!(ctx->state & MTK_STATE_FLUSH))
+        if (!(ctx->state & MTK_STATE_FLUSH) &&
+                (ctx->state & MTK_STATE_INIT))
 		mtk_vdec_flush_decoder(ctx);
 
 	mtk_v4l2_debug(1, "[%d] (%d) state=(%x)",

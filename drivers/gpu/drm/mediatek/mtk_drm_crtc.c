@@ -372,8 +372,9 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 		mtk_crtc->cmdq_wait = false;
 		if (mtk_crtc->cmdq_set == true) {
 			mtk_crtc->cmdq_set = false;
-			cmdq_rec_flush(handle);
-			ddp_cmdq_cb(ctx);
+			mtk_crtc->cmdq_busy = true;
+			reinit_completion(&mtk_crtc->cmdq_completion);
+			cmdq_rec_flush_async_callback(handle, ddp_cmdq_cb, ctx);
 			cmdq_rec_destroy(handle);
 		} else {
 			mtk_crtc->cmdq_busy = true;

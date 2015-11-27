@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5bac0bb5_c154e408",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114732
+      },
+      "writtenOn": "2015-11-27T08:59:30Z",
+      "side": 1,
+      "message": "Looks like it is used but never assigned.\nIt is used in mtk_crtc_ddp_irq() to get index of CRTC.",
+      "range": {
+        "startLine": 51,
+        "startChar": 16,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9a864ae0ea0723570b016e175938caaeda2b88e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_4d5eb154",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 74

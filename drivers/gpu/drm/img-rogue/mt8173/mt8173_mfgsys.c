@@ -35,6 +35,9 @@ static const char * const top_mfg_clk_name[] = {
 
 #define MAX_TOP_MFG_CLK ARRAY_SIZE(top_mfg_clk_name)
 
+static struct platform_device *sMFGASYNCDev;
+static struct platform_device *sMFG2DDev;
+
 #define REG_MFG_AXI BIT(0)
 #define REG_MFG_MEM BIT(1)
 #define REG_MFG_G3D BIT(2)
@@ -80,6 +83,48 @@ static void mtk_mfg_unprepare_clock(struct mtk_mfg *mfg)
 
 	for (i = MAX_TOP_MFG_CLK - 1; i >= 0; i--)
 		clk_unprepare(mfg->top_clk[i]);
+}
+
+static int mtk_mfg_pm_runtime_get(struct device *dev)
+{
+	int ret;
+	unsigned long timeout = jiffies + HZ;
+
+	do {
+		ret = pm_runtime_get_sync(dev);
+		if (ret != -EAGAIN)
+			break;
+
+		cpu_relax();
+		if (time_after(jiffies, timeout)) {
+			dev_err(dev, "timed out enabling pm domain\n");
+			break;
+		}
+
+	} while (ret < 0);
+
+	return ret;
+}
+
+static int mtk_mfg_pm_runtime_put(struct device *dev)
+{
+	int ret;
+	unsigned long timeout = jiffies + HZ;
+
+	do {
+		ret = pm_runtime_put_sync(dev);
+		if (ret != -EAGAIN)
+			break;
+
+		cpu_relax();
+		if (time_after(jiffies, timeout)) {
+			dev_err(dev, "timed out disabling pm domain\n");
+			break;
+		}
+
+	} while (ret < 0);
+
+	return ret;
 }
 
 static int mtk_mfg_enable_clock(struct mtk_mfg *mfg)
@@ -141,9 +186,15 @@ int mtk_mfg_enable(struct mtk_mfg *mfg)
 	if (ret)
 		return ret;
 
-	ret = pm_runtime_get_sync(mfg->dev);
-	if (ret)
+	ret = mtk_mfg_pm_runtime_get(mfg->pm_async_dev);
+	if (ret < 0)
 		goto err_regulator_disable;
+	ret = mtk_mfg_pm_runtime_get(mfg->pm_2d_dev);
+	if (ret < 0)
+		goto err_set_pm_async_dev;
+	ret = mtk_mfg_pm_runtime_get(mfg->dev);
+	if (ret < 0)
+		goto err_set_pm_2d_dev;
 
 	ret = mtk_mfg_enable_clock(mfg);
 	if (ret)
@@ -156,9 +207,14 @@ int mtk_mfg_enable(struct mtk_mfg *mfg)
 	return 0;
 
 err_pm_runtime_put:
-	pm_runtime_put_sync(mfg->dev);
+	mtk_mfg_pm_runtime_put(mfg->dev);
+err_set_pm_2d_dev:
+	mtk_mfg_pm_runtime_put(mfg->pm_2d_dev);
+err_set_pm_async_dev:
+	mtk_mfg_pm_runtime_put(mfg->pm_async_dev);
 err_regulator_disable:
 	regulator_disable(mfg->vgpu);
+	dev_err(mfg->dev, "mtk_mfg_enable failed (%d)\n", ret);
 	return ret;
 }
 
@@ -166,7 +222,9 @@ void mtk_mfg_disable(struct mtk_mfg *mfg)
 {
 	mtk_mfg_disable_hw_apm(mfg);
 	mtk_mfg_disable_clock(mfg);
-	pm_runtime_put_sync(mfg->dev);
+	mtk_mfg_pm_runtime_put(mfg->dev);
+	mtk_mfg_pm_runtime_put(mfg->pm_2d_dev);
+	mtk_mfg_pm_runtime_put(mfg->pm_async_dev);
 	regulator_disable(mfg->vgpu);
 
 	dev_dbg(mfg->dev, "Disabled\n");
@@ -256,6 +314,12 @@ static int mtk_mfg_bind_device_resource(struct mtk_mfg *mfg)
 		return err;
 	}
 
+	if (!sMFGASYNCDev || !sMFG2DDev) {
+		dev_err(dev, "Failed to sMFGASYNCDev || sMFG2DDev\n");
+		return -EPROBE_DEFER;
+	}
+	mfg->pm_2d_dev = &sMFG2DDev->dev;
+	mfg->pm_async_dev = &sMFGASYNCDev->dev;
 	pm_runtime_enable(dev);
 
 	return 0;
@@ -307,6 +371,102 @@ void MTKMFGBaseDeInit(struct device *dev)
 	struct mtk_mfg *mfg = dev_get_platdata(dev);
 
 	mtk_mfg_unprepare_clock(mfg);
-
 	mtk_mfg_unbind_device_resource(mfg);
 }
+
+static int mtk_mfg_async_probe(struct platform_device *pdev)
+{
+	pr_info("mtk_mfg_async_probe\n");
+
+	if (!pdev->dev.pm_domain) {
+		dev_err(&pdev->dev, "Failed to get dev->pm_domain\n");
+		return -EPROBE_DEFER;
+	}
+
+	sMFGASYNCDev = pdev;
+	pm_runtime_enable(&pdev->dev);
+	return 0;
+}
+
+static int mtk_mfg_async_remove(struct platform_device *pdev)
+{
+	pm_runtime_disable(&pdev->dev);
+	return 0;
+}
+
+static const struct of_device_id mtk_mfg_async_of_ids[] = {
+	{ .compatible = "mediatek,mt8173-mfg-async",},
+	{}
+};
+
+static struct platform_driver mtk_mfg_async_driver = {
+	.probe  = mtk_mfg_async_probe,
+	.remove = mtk_mfg_async_remove,
+	.driver = {
+		.name = "mfg-async",
+		.of_match_table = mtk_mfg_async_of_ids,
+	}
+};
+
+static int __init mtk_mfg_async_init(void)
+{
+	int ret;
+
+	ret = platform_driver_register(&mtk_mfg_async_driver);
+	if (ret != 0) {
+		pr_err("Failed to register mfg async driver\n");
+		return ret;
+	}
+
+	return ret;
+}
+module_init(mtk_mfg_async_init);
+
+static int mtk_mfg_2d_probe(struct platform_device *pdev)
+{
+	pr_info("mtk_mfg_2d_probe\n");
+
+	if (!pdev->dev.pm_domain) {
+		dev_err(&pdev->dev, "Failed to get dev->pm_domain\n");
+		return -EPROBE_DEFER;
+	}
+
+	sMFG2DDev = pdev;
+	pm_runtime_enable(&pdev->dev);
+	return 0;
+}
+
+static int mtk_mfg_2d_remove(struct platform_device *pdev)
+{
+	pm_runtime_disable(&pdev->dev);
+	return 0;
+}
+
+static const struct of_device_id mtk_mfg_2d_of_ids[] = {
+	{ .compatible = "mediatek,mt8173-mfg-2d",},
+	{}
+};
+
+static struct platform_driver mtk_mfg_2d_driver = {
+	.probe  = mtk_mfg_2d_probe,
+	.remove = mtk_mfg_2d_remove,
+	.driver = {
+		.name = "mfg-2d",
+		.of_match_table = mtk_mfg_2d_of_ids,
+	}
+};
+
+static int __init mtk_mfg_2d_init(void)
+{
+	int ret;
+
+	ret = platform_driver_register(&mtk_mfg_2d_driver);
+	if (ret != 0) {
+		pr_err("Failed to register mfg async driver\n");
+		return ret;
+	}
+
+	return ret;
+}
+
+module_init(mtk_mfg_2d_init);

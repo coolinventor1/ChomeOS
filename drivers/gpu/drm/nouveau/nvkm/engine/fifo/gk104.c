@@ -162,10 +162,15 @@ gk104_fifo_chan_kick(struct gk104_fifo_chan *chan)
 	struct nvkm_pmu *pmu = nvkm_pmu(priv);
 	u32 token = 0;
 	int ret = 0, mutex_ret;
+	int mutex_locked;
 
 	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
 	if (mutex_ret)
 		nv_warn(priv, "failed to acquire PMU FIFO mutex\n");
+
+	mutex_locked = mutex_is_locked(&nv_subdev(priv)->mutex);
+	if (!mutex_locked)
+		mutex_lock(&nv_subdev(priv)->mutex);
 
 	nv_wr32(priv, 0x002634, chan->base.chid);
 	if (!nv_wait(priv, 0x002634, 0x100000, 0x000000)) {
@@ -173,6 +178,9 @@ gk104_fifo_chan_kick(struct gk104_fifo_chan *chan)
 			 chan->base.chid, nvkm_client_name(chan));
 		ret = -EBUSY;
 	}
+
+	if (!mutex_locked)
+		mutex_unlock(&nv_subdev(priv)->mutex);
 
 	if (!mutex_ret)
 		pmu->release_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);

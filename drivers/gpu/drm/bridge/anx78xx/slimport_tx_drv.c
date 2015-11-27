@@ -1316,8 +1316,9 @@ static int sp_tx_bw_lc_sel(struct anx78xx *anx78xx)
 
 	if (sp_get_link_bw(anx78xx) != link) {
 		sp.changed_bandwidth = link;
-		dev_dbg(dev,
-			"different bandwidth between sink and video %.2x",
+		dev_err(dev,
+			"different bandwidth between sink and video %.2x %.2x",
+			sp_get_link_bw(anx78xx), link);
 		return -1;
 	}
 	return 0;

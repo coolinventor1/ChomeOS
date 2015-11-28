@@ -663,6 +663,167 @@
     },
     {
       "key": {
+        "uuid": "7bbe2fe4_da1ba14e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "no need to set these to 0.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_410c5417",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "nor these",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_21094807",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "we just initialized buf_ptr to NULL and buf_size to 0, so there is nothing to \u0027realloc\u0027.  we just want to alloc here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_93d62c44",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 50
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_b3d0104b",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "BEGINNING?",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 12
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_ba10ed2b",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "in what scenario is this possible?  (here and elsewhere)",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 17
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_44e0e018",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-28T19:06:11Z",
+      "side": 1,
+      "message": "These three functions are nearly identical; try refactoring the common parts.",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 1
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72f720_8e5ada2f",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
         "patchSetId": 10

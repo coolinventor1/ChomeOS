@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_a6e4283f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_faed4576",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b71b31c_c78da055",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_ca0cc752",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b71b31c_c78da055",
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b71b31c_e78a9c3a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -53,6 +95,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "use int for return values, with \u00270\u0027 being sucess, and standard \u003c 0 linux error code on failure.",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 11
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_a66332c0",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b71b31c_e78a9c3a",
       "range": {
         "startLine": 66,
         "startChar": 7,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_c6f12400",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b72f720_4e60e2e5",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_c1f74446",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -99,6 +189,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "phys_addr should use phys_addr_t",
+      "range": {
+        "startLine": 155,
+        "startChar": 59,
+        "endLine": 155,
+        "endChar": 62
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_e12a4025",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "That phys_addr is for CMDQ.",
+      "parentUuid": "5bac0bb5_c1f74446",
       "range": {
         "startLine": 155,
         "startChar": 59,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_51c6c7bf",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_84d6e843",
+      "range": {
+        "startLine": 157,
+        "startChar": 11,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_daf28158",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -145,6 +283,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "If this -1 is coming from cmdq_subsys_base_addr_to_id(), that is wrong.  Please use standard linux error codes.",
+      "range": {
+        "startLine": 161,
+        "startChar": 18,
+        "endLine": 161,
+        "endChar": 20
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_71bbc332",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_daf28158",
       "range": {
         "startLine": 161,
         "startChar": 18,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "7ba54fc6_6e317fe7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2496,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6bff2e_a627c891",
+      "range": {
+        "startLine": 2493,
+        "startChar": 0,
+        "endLine": 2496,
+        "endChar": 11
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba757d3_8334a2d9",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_ea09833f",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2498,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba757d3_8334a2d9",
+      "range": {
+        "startLine": 2498,
+        "startChar": 9,
+        "endLine": 2498,
+        "endChar": 20
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb9b478c_a4d0cc4a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 10
@@ -214,6 +424,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "clk_disable_unprepare()",
+      "range": {
+        "startLine": 2519,
+        "startChar": 2,
+        "endLine": 2519,
+        "endChar": 13
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_07153a8c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_a4d0cc4a",
       "range": {
         "startLine": 2519,
         "startChar": 2,
@@ -272,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "3ba757d3_e3f806e9",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba203be_66e76ad3",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_81025ce6",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
         "patchSetId": 10
@@ -283,6 +541,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "there is nothing to cleanup, so just return -ENOMEM.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb6bff2e_e6ee201b",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_81025ce6",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -341,6 +623,30 @@
     },
     {
       "key": {
+        "uuid": "7ba54fc6_2e3b77c7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba757d3_633196e7",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb6bff2e_c624c48f",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_device.h",
         "patchSetId": 10
@@ -352,6 +658,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "why these?  I don\u0027t see them used in this file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_0aa41f7a",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6bff2e_c624c48f",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -387,6 +717,30 @@
     },
     {
       "key": {
+        "uuid": "fb6bff2e_061dfcf3",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba203be_46f4667e",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_9afc092a",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
         "patchSetId": 10
@@ -410,6 +764,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_91c03fa1",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_9afc092a",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba54fc6_13c21c84",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
         "patchSetId": 10
@@ -421,6 +799,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "| IRQF_SHARED",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 24
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_3af29d04",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba54fc6_13c21c84",
       "range": {
         "startLine": 119,
         "startChar": 8,
@@ -479,6 +881,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_f1aed3eb",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_baf7cd46",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_61ff501c",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
         "patchSetId": 10
@@ -490,6 +916,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "do not include NULL members",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 17
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_62d87247",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_61ff501c",
       "range": {
         "startLine": 177,
         "startChar": 0,
@@ -525,6 +975,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_2aa9db50",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_a12798a3",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 6
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_1a091907",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_event.c",
         "patchSetId": 10
@@ -536,6 +1010,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "static const struct",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_1aefd918",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_event.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_1a091907",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -571,6 +1069,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_4aae175a",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_event.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b71b31c_47737033",
+      "range": {
+        "startLine": 72,
+        "startChar": 48,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ba54fc6_f3c69895",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_event.c",
         "patchSetId": 10
@@ -582,6 +1104,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "-2 for invalid and max?\n\nAnd what about GPR_SET?  you don\u0027t really want to set them to 0, right?",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 19
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_71302397",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_event.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done.\nSet events in front of CMDQ_MAX_HW_EVENT_COUNT to 0.",
+      "parentUuid": "7ba54fc6_f3c69895",
       "range": {
         "startLine": 84,
         "startChar": 5,
@@ -617,6 +1163,30 @@
     },
     {
       "key": {
+        "uuid": "1bb61305_42d5760d",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_platform.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_fa166528",
+      "range": {
+        "startLine": 68,
+        "startChar": 8,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72f720_ae6eb6d4",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_platform.c",
         "patchSetId": 10
@@ -628,6 +1198,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "NAK. these are specific to MT8173, and defined in devicetree.\n\nYou need to find a different way to do this.",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 16
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_6ab3d3c2",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_platform.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done.\nThis is debug purpose, so I move it to debug patch.",
+      "parentUuid": "3b72f720_ae6eb6d4",
       "range": {
         "startLine": 119,
         "startChar": 6,
@@ -663,6 +1257,30 @@
     },
     {
       "key": {
+        "uuid": "3b72f720_91359f88",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb61305_1fefc718",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_da1ba14e",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
         "patchSetId": 10
@@ -674,6 +1292,30 @@
       "writtenOn": "2015-11-28T19:06:11Z",
       "side": 1,
       "message": "no need to set these to 0.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_c12f4433",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe2fe4_da1ba14e",
       "range": {
         "startLine": 95,
         "startChar": 0,
@@ -709,6 +1351,30 @@
     },
     {
       "key": {
+        "uuid": "1bb61305_22d26a27",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_410c5417",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac0bb5_21094807",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
         "patchSetId": 10
@@ -720,6 +1386,30 @@
       "writtenOn": "2015-11-28T19:06:11Z",
       "side": 1,
       "message": "we just initialized buf_ptr to NULL and buf_size to 0, so there is nothing to \u0027realloc\u0027.  we just want to alloc here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_8a972f09",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_21094807",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -778,6 +1468,30 @@
     },
     {
       "key": {
+        "uuid": "1b71b31c_aa94eb04",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba54fc6_b3d0104b",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 12
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_ba10ed2b",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
         "patchSetId": 10
@@ -789,6 +1503,30 @@
       "writtenOn": "2015-11-28T19:06:11Z",
       "side": 1,
       "message": "in what scenario is this possible?  (here and elsewhere)",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 17
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba757d3_c3fd0ad7",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "This is a protection to prevent misuse, e.g. using CMDQ handle before initializing or using CMDQ handle after releasing.",
+      "parentUuid": "7bbe2fe4_ba10ed2b",
       "range": {
         "startLine": 274,
         "startChar": 0,
@@ -824,6 +1562,30 @@
     },
     {
       "key": {
+        "uuid": "bb9b478c_e71936c8",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_record.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_44e0e018",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 1
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b72f720_8e5ada2f",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
         "patchSetId": 10
@@ -835,6 +1597,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "These functions provide no value. Just use readl/writel (or, probably: readl_relaxed(), writel_relaxed()) directly.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 1
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b72f720_f14333ef",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_reg.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b72f720_8e5ada2f",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -870,6 +1656,30 @@
     },
     {
       "key": {
+        "uuid": "9ba203be_86594e0e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_subsys.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba203be_26f1628e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba203be_06ff7e59",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_subsys.c",
         "patchSetId": 10
@@ -881,6 +1691,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "-ENOENT",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_0e29d379",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_subsys.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done by -EFAULT",
+      "parentUuid": "9ba203be_06ff7e59",
       "range": {
         "startLine": 33,
         "startChar": 10,
@@ -916,6 +1750,30 @@
     },
     {
       "key": {
+        "uuid": "bb9b478c_c70e327c",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_subsys.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b72f720_6e559e02",
+      "range": {
+        "startLine": 64,
+        "startChar": 44,
+        "endLine": 64,
+        "endChar": 45
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba757d3_433e9ab7",
         "filename": "include/soc/mediatek/cmdq/cmdq_def.h",
         "patchSetId": 10
@@ -927,6 +1785,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "why?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_02ec0ee8",
+        "filename": "include/soc/mediatek/cmdq/cmdq_def.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ba757d3_433e9ab7",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -956,6 +1838,24 @@
     },
     {
       "key": {
+        "uuid": "7ba54fc6_ee2d8f85",
+        "filename": "include/soc/mediatek/cmdq/cmdq_def.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6bff2e_063c1ca3",
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_7a0255e9",
         "filename": "include/soc/mediatek/cmdq/cmdq_event.h",
         "patchSetId": 10
@@ -967,6 +1867,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "where do these numbers come from?\nWhy are there so many gaps?\nAre there more events not defined in this file?",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bac0bb5_a134388a",
+        "filename": "include/soc/mediatek/cmdq/cmdq_event.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-11-30T14:34:40Z",
+      "side": 1,
+      "message": "These events are defined by hardware. There are more events, but not for display or CMDQ. Therefore, I don\u0027t list them down to prevent misuse.",
+      "parentUuid": "7bbe2fe4_7a0255e9",
       "range": {
         "startLine": 20,
         "startChar": 28,

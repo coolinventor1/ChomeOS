@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bd59733_cddac90b",
+        "filename": "include/linux/mtd/nand.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-11-30T18:25:30Z",
+      "side": 1,
+      "message": "The NAND subsystem did not support \u0027flash_node\u0027 in 3.18. That\u0027s a more recent addition. So this won\u0027t compile.\n\nWe should just BACKPORT this patch without the NAND changes.",
+      "range": {
+        "startLine": 713,
+        "startChar": 7,
+        "endLine": 713,
+        "endChar": 17
+      },
+      "revId": "b285ec2d5090c5b8edf4294534ce456405ad0152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -519,6 +519,30 @@
       "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbe2fe4_3a53bded",
+        "filename": "drivers/i2c/busses/i2c-mt65xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T03:31:00Z",
+      "side": 1,
+      "message": "Can you investigate replacing the current \"complete on each transfer\" structure:\n\n\nirq()\n{\n  if (I2C_TRANSAC_COMP | I2C_RS_TRANSFER)\n    complete();\n}\n\nmtk_i2c_transfer()\n{\n  while (left_num--) {\n    prepare_next_transfer();\n    wait_for_completion_timeout();\n  }\n}\n\nWith an approach that sends the next transfer in the interrupt handler, and only signals complete() when the entire transaction has completed:\n\nirq()\n{\n  if (I2C_RS_TRANSFER \u0026\u0026 left_num--)\n    prepare_next_transfer();\n  if (I2C_TRANSAC_COMP)\n    complete();\n}\n\n\nmtk_i2c_transfer()\n{\n  prepare_first_transaction();\n  wait_for_completion_timeout();\n}",
+      "parentUuid": "16218a86_cd7c619d",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 31
+      },
+      "revId": "e299be1b74c1102c8ad99e3e849c4473c67adde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb61305_02c76e6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T11:02:42Z",
+      "side": 1,
+      "message": "don\u0027t need this anymore.  This should be a blank line as in the upstream commit.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "3988037ddb565ee534018569fc63e4de4af369f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_e7f016c2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T11:02:42Z",
+      "side": 1,
+      "message": "Please send a fixed version of this patch to the list that moves flash@0 to mt8173-evb.dts (or removes it if mt8173-evb doesn\u0027t have a spi flash).",
+      "range": {
+        "startLine": 650,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 5
+      },
+      "revId": "3988037ddb565ee534018569fc63e4de4af369f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1be45325_acdf83f9",
+        "filename": "drivers/mfd/max77620-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-11-30T17:56:27Z",
+      "side": 1,
+      "message": "nit, add \u0027\\n\u0027",
+      "range": {
+        "startLine": 532,
+        "startChar": 53,
+        "endLine": 532,
+        "endChar": 54
+      },
+      "revId": "ce9a03bb7321b40ac6a7303bdc43898253324009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

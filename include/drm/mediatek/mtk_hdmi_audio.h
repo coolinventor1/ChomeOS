@@ -134,4 +134,17 @@ struct hdmi_audio_param {
 	u8 hdmi_r_channel_state[6];
 };
 
+struct mtk_hdmi;
+
+struct mtk_hdmi_audio_data {
+	int irq;
+	struct mtk_hdmi *mtk_hdmi;
+	int (*detect_dvi_monitor)(struct mtk_hdmi *hctx);
+	int (*hpd_detect)(struct mtk_hdmi *hctx);
+	void (*enable)(struct mtk_hdmi *hctx);
+	void (*disable)(struct mtk_hdmi *hctx);
+	int (*set_audio_param)(struct mtk_hdmi *hctx,
+				struct hdmi_audio_param *param);
+};
+
 #endif /* _MTK_HDMI_AUDIO_H */

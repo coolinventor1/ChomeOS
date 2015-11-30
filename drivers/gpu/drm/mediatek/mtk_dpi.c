@@ -91,16 +91,16 @@ static void mtk_dpi_config_vsync(struct mtk_dpi *dpi,
 {
 	mtk_dpi_mask(dpi, width_addr,
 		     sync->sync_width << VSYNC_WIDTH_SHIFT,
-		VSYNC_WIDTH_MASK);
+		     VSYNC_WIDTH_MASK);
 	mtk_dpi_mask(dpi, width_addr,
 		     sync->shift_half_line << VSYNC_HALF_LINE_SHIFT,
-		VSYNC_HALF_LINE_MASK);
+		     VSYNC_HALF_LINE_MASK);
 	mtk_dpi_mask(dpi, porch_addr,
 		     sync->back_porch << VSYNC_BACK_PORCH_SHIFT,
-		VSYNC_BACK_PORCH_MASK);
+		     VSYNC_BACK_PORCH_MASK);
 	mtk_dpi_mask(dpi, porch_addr,
 		     sync->front_porch << VSYNC_FRONT_PORCH_SHIFT,
-		VSYNC_FRONT_PORCH_MASK);
+		     VSYNC_FRONT_PORCH_MASK);
 }
 
 static void mtk_dpi_config_vsync_lodd(struct mtk_dpi *dpi,

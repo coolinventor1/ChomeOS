@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "7ba54fc6_4e90fbfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-30T11:03:51Z",
+      "side": 1,
+      "message": "This is still in a maintainer\u0027s tree.  Please include the git remote address.  In this case:\n\n(cherry picked from commit e410037d4abf6b073a54a03ad73cf5912d077e42\n https://github.com/mbgg/linux-mediatek)",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "3988037ddb565ee534018569fc63e4de4af369f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb9b478c_e7f016c2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 1

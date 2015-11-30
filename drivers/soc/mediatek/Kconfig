@@ -36,3 +36,10 @@ config MTK_CMDQ
 	depends on ARCH_MEDIATEK
 	help
 	  Say yes here to add support for the MediaTek CMDQ driver.
+
+config MTK_SIP
+        bool "Mediatek SIP Support"
+	depends on ARCH_MEDIATK || HAVE_SMCCC
+	help
+	Say yes here to add support for the MediaTek SIP call.
+

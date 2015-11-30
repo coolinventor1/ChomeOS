@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bbe2fe4_178b3441",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Using a signed and not explicitly sized type for low level values is not a good idea. I suppose u32 should be used here (if registers are 32-bit wide).",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_6437648d",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 13,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_7fb5ab3b",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Why removed inline? (Even though it shouldn\u0027t matter, it isn\u0027t a good practice to introduce unnecessary changes into a CL focused on a specific feature...)",
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bb61305_3f8e0351",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Note that \"result\" will contain only the return value of vi_checkwd() from last iteration of the loop, while all previous iterations will be ignored. I don\u0027t think this is desired because of the return value of the whole handler shouldn\u0027t be IRQ_NONE if there was any interrupt event handled inside.",
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba203be_e676dabb",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Accessing mfi_callback and mfi_callback_arg without taking the mutex?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb9b478c_e47db4ff",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Accessing mfi_callback without taking the mutex?",
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ba54fc6_0e9e7378",
+        "filename": "drivers/gpu/drm/tegra/vi.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-11-30T05:46:33Z",
+      "side": 1,
+      "message": "Why are these moved here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "76ccfda7c6779a07774b508548130f575d9fe4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

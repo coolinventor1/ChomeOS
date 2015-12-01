@@ -16,6 +16,24 @@
       "revId": "8edc75caf3e136be8352b2431d3ed7efc2d6284b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bc96b78_1f728fc9",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-12-01T09:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb61305_7fcc8be1",
+      "revId": "8edc75caf3e136be8352b2431d3ed7efc2d6284b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

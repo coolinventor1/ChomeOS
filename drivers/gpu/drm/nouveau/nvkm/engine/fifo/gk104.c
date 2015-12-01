@@ -84,7 +84,8 @@ gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 
 	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
 	if (mutex_ret)
-		nv_warn(priv, "failed to acquire PMU FIFO mutex\n");
+		nv_error(priv, "runlist update acquire mutex failed: %d\n",
+				mutex_ret);
 
 	mutex_lock(&nv_subdev(priv)->mutex);
 	cur = engn->runlist[engn->cur_runlist];
@@ -166,7 +167,8 @@ gk104_fifo_chan_kick(struct gk104_fifo_chan *chan)
 
 	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
 	if (mutex_ret)
-		nv_warn(priv, "failed to acquire PMU FIFO mutex\n");
+		nv_error(priv, "channel kick acquire mutex failed: %d\n",
+				mutex_ret);
 
 	mutex_locked = mutex_is_locked(&nv_subdev(priv)->mutex);
 	if (!mutex_locked)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fba69f26_2bdb3946",
+        "filename": "net/netfilter/nft_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-01T19:23:37Z",
+      "side": 1,
+      "message": "The formatting is different from mainline (\u0027void *parent\u0027 - no space between * and parent).",
+      "revId": "453768eb9876440f2fae804a7f1e46cbf807bb71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

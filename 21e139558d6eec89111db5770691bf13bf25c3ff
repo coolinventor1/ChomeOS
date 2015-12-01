@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b0c6fc0_4710ee67",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2015-12-01T09:12:43Z",
+      "side": 1,
+      "message": "To be honest I don\u0027t quite understand why this delay and check the gpio 10 times is required, and yes I think it\u0027s possible use the interrupt here. But before change I\u0027d like to understand better the code. I included this code like it is because was in the original driver.\n\nNicolas Boichat\nNov 3 12:43 PM\nWhy is the GPIO so noisy? Did anyone look at what is going on with an oscilloscope?\n\nSo is anyone who knows why is checking the gpio state 10 times?\nChengxiang, maybe you can add some info here?",
+      "parentUuid": "1b59b3e9_44db2e45",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "21e139558d6eec89111db5770691bf13bf25c3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16218a86_44b84e03",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 7

@@ -81,10 +81,16 @@ gk104_fifo_runlist_update(struct gk104_fifo_priv *priv, u32 engine)
 	int i, p;
 	u32 token = 0;
 	int mutex_ret;
+	u32 token_read;
 
 	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
 	if (mutex_ret)
-		nv_warn(priv, "failed to acquire PMU FIFO mutex\n");
+		nv_error(priv, "runlist update acquire mutex failed: %d\n",
+				mutex_ret);
+	token_read = nv_rd32(pmu, 0x0010a580 + PMU_MUTEX_ID_FIFO * 4);
+	if (token_read != token)
+		nv_error(priv, "runlist update: token mismatch: %u:%u\n",
+				token, token_read);
 
 	mutex_lock(&nv_subdev(priv)->mutex);
 	cur = engn->runlist[engn->cur_runlist];
@@ -163,10 +169,16 @@ gk104_fifo_chan_kick(struct gk104_fifo_chan *chan)
 	u32 token = 0;
 	int ret = 0, mutex_ret;
 	int mutex_locked;
+	u32 token_read;
 
 	mutex_ret = pmu->acquire_mutex(pmu, PMU_MUTEX_ID_FIFO, &token);
 	if (mutex_ret)
-		nv_warn(priv, "failed to acquire PMU FIFO mutex\n");
+		nv_error(priv, "channel kick acquire mutex failed: %d\n",
+				mutex_ret);
+	token_read = nv_rd32(pmu, 0x0010a580 + PMU_MUTEX_ID_FIFO * 4);
+	if (token_read != token)
+		nv_error(priv, "channel kick: token mismatch: %u:%u\n",
+				token, token_read);
 
 	mutex_locked = mutex_is_locked(&nv_subdev(priv)->mutex);
 	if (!mutex_locked)

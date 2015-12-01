@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb20a72e_392e4fcc",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-01T08:52:13Z",
+      "side": 1,
+      "message": "nit: No need to check !irq_handled.",
+      "revId": "2e38383473044c5924a90a60069d74f88f6d6e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b5fabcb_06f45a7d",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-01T08:52:13Z",
+      "side": 1,
+      "message": "nit: This can be rewritten to:\n\nreturn irq_handled ? IRQ_HANDLED : IRQ_NONE;\n\nOR actually I have a better idea now, you could just make another variable of irqreturn_t type, initialized to IRQ_NONE and assign it to IRQ_HANDLED from the loop, instead of bool/false/true.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "2e38383473044c5924a90a60069d74f88f6d6e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

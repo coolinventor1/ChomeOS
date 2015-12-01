@@ -22,6 +22,30 @@
       "revId": "9fd5c7eaf18c35963f2b389b8029ed612e54baf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b5af7dd_25f14e8e",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-01T06:39:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3b711754_ad80bdb0",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "9fd5c7eaf18c35963f2b389b8029ed612e54baf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

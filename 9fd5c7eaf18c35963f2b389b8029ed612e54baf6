@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b711754_ad80bdb0",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-01T03:35:32Z",
+      "side": 1,
+      "message": "This is still not good, because clear_interrupts() will clear all the interrupts, even those not yet handled.\n\nYou might rather want to add a bool handled, initialize it to false, set it to true if any vi_checkwd() returns IRQ_HANDLED and then determine return value of the whole handler based on it.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "9fd5c7eaf18c35963f2b389b8029ed612e54baf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

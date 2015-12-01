@@ -16,6 +16,24 @@
       "revId": "f241cf051ff5823c4937acc20299c79ccc7fb3a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b1763d8_7e3109e7",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-12-01T01:17:12Z",
+      "side": 1,
+      "message": "Here is the entire path:\n\n\"Int Mic\" (snd_soc_dapm_mic. This is a source widget.)\n\"DMIC L1\" (snd_soc_dapm_input)\n\"DMIC1\"\n\"Mono DMIC L Mux\"\n\"Mono ADC2 L Mux\"\n\"Mono ADC MIXL\"\n\"VAD ADC Mux\"\n\"IB01 Mux\"\n\"IB01 Bypass Mux\"\n\"DSPTX\" (snd_soc_dapm_aif_out)\n\"DSP Buffer\" (snd_soc_dapm_dai_out. This is a sink widget on the codec dai side.)\n\"DSP Capture\" (snd_soc_dapm_dai_out. This is a sink widget on the cpu dai side.)",
+      "parentUuid": "bbe987fc_9715ec1b",
+      "revId": "f241cf051ff5823c4937acc20299c79ccc7fb3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -39,6 +39,30 @@
       "revId": "2e38383473044c5924a90a60069d74f88f6d6e54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb6ee778_c98731fa",
+        "filename": "drivers/gpu/drm/tegra/vi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-01T09:28:42Z",
+      "side": 1,
+      "message": "Yes, that\u0027s better. Done.",
+      "parentUuid": "5b5fabcb_06f45a7d",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 17
+      },
+      "revId": "2e38383473044c5924a90a60069d74f88f6d6e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

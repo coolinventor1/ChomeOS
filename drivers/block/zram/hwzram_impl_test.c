@@ -1,6 +1,11 @@
 /*
  * Hardware Compressed RAM block device
- * Copyright (C) 2015 Google Inc.
+ * GOOGLE INC CONFIDENTIAL PROPRIETARY
+ * Copyright 2015 Google Inc. All Rights Reserved.
+ *
+ * This file contains information which is the proprietary property
+ * of Google Inc.  This file is confidential and its contents may not
+ * be disclosed without the expressed written consent of Google Inc.
  *
  * This file contains the tests
  *
@@ -26,13 +31,27 @@
 #include <asm/irqflags.h>
 #include <asm/page.h>
 #include "hwzram_impl.h"
+#include "zram_test_api.h"
+#include "zram_test_kernel_api.h"
 
+static unsigned int zram_test_iter = 1024;
 
-
-static int continuous_test(struct hwzram_impl *hwz, unsigned int iterations)
+static int zram_long_test(struct hwzram *hwz, unsigned int iterations)
 {
+	int ret;
 	pr_devel("%s: running\n", __func__);
-	return 0;
+	hwzram_impl_raw_test_prepare(hwz);
+	ret = zram_test_api_init(hwz, hwz);
+	if (ret) {
+		pr_devel("%s: zram_test_api_init() returned %d\n", __func__,
+			 ret);
+		return ret;
+	}
+	num_pages = iterations;
+	ret = zram_test();
+	zram_test_api_destroy();
+	hwzram_impl_raw_test_reinit(hwz);
+	return ret;
 }
 
 static void single_compress_test_cb(struct hwzram_impl_completion *cmpl)
@@ -178,23 +197,25 @@ static int __init hwzram_impl_test_init(void)
 		ret = -ENODEV;
 		goto out;
 	}
+
+	if ((ret = zram_long_test(hwz, zram_test_iter)))
+		goto out;
+
 	if ((ret = single_compress_test(hwz)))
 		goto out;
 
 	if ((ret = combined_decompress_atomic_test(hwz)))
 		goto out;
 
-	if ((ret = continuous_test(hwz, 1000000)))
-		goto out;
-
-
 	pr_info("all tests completed\n");
 out:
 	if (hwz)
 		hwzram_return_impl(hwz);
 
-	if (ret)
+	if (ret) {
 		pr_info("test failed with %d\n", ret);
+		ret = -EIO;
+	}
 
 	return ret;
 }
@@ -203,6 +224,9 @@ static void __exit hwzram_impl_test_exit(void)
 {
 }
 
+module_param(zram_test_iter, uint, 0644);
 module_init(hwzram_impl_test_init);
 module_exit(hwzram_impl_test_exit);
-MODULE_LICENSE("GPL");
+
+MODULE_AUTHOR("Sonny Rao");
+MODULE_DESCRIPTION("Google Hardware Memory compression accelerator test");

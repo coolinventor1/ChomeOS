@@ -39,9 +39,16 @@ config HWZRAM_IMPL
        default y
 
 config HWZRAM_IMPL_TEST
+       depends on HWZRAM_IMPL
        tristate "Tests for hardware version of ZRAM"
-       default n
+       default y
 
 config HWZRAM_DRV
+       depends on HWZRAM_IMPL
        tristate "Block device on top of hardware version of ZRAM"
        default y
+
+config HWZRAM_DEBUG
+       bool "enable debugging for hwzram"
+       depends on HWZRAM_IMPL
+       default n

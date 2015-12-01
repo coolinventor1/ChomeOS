@@ -363,6 +363,10 @@ struct regmap *__regmap_init_ac97(struct snd_ac97 *ac97,
 				  const struct regmap_config *config,
 				  struct lock_class_key *lock_key,
 				  const char *lock_name);
+struct regmap *__regmap_init_mfi(struct device *dev,
+				 const struct regmap_config *config,
+				 struct lock_class_key *lock_key,
+				 const char *lock_name);
 
 struct regmap *__devm_regmap_init(struct device *dev,
 				  const struct regmap_bus *bus,
@@ -396,6 +400,10 @@ struct regmap *__devm_regmap_init_ac97(struct snd_ac97 *ac97,
 				       const struct regmap_config *config,
 				       struct lock_class_key *lock_key,
 				       const char *lock_name);
+struct regmap *__devm_regmap_init_mfi(struct device *dev,
+				      const struct regmap_config *config,
+				      struct lock_class_key *lock_key,
+				      const char *lock_name);
 
 /*
  * Wrapper for regmap_init macros to include a unique lockdep key and name
@@ -442,6 +450,9 @@ int regmap_attach_dev(struct device *dev, struct regmap *map,
 #define regmap_init_ac97(ac97, config)					\
 	__regmap_lockdep_wrapper(__regmap_init_ac97, #config,		\
 				ac97, config)
+#define regmap_init_mfi(dev, config)					\
+	__regmap_lockdep_wrapper(__regmap_init_mfi, #config,		\
+				dev, config)
 bool regmap_ac97_default_volatile(struct device *dev, unsigned int reg);
 
 #define devm_regmap_init(dev, bus, bus_context, config)			\
@@ -465,7 +476,9 @@ bool regmap_ac97_default_volatile(struct device *dev, unsigned int reg);
 #define devm_regmap_init_ac97(ac97, config)				\
 	__regmap_lockdep_wrapper(__devm_regmap_init_ac97, #config,	\
 				ac97, config)
-
+#define devm_regmap_init_mfi(dev, config)				\
+	__regmap_lockdep_wrapper(__devm_regmap_init_mfi, #config,	\
+				dev, config)
 /**
  * regmap_init_mmio(): Initialise register map
  *
@@ -492,6 +505,12 @@ bool regmap_ac97_default_volatile(struct device *dev, unsigned int reg);
  */
 #define devm_regmap_init_mmio(dev, regs, config)		\
 	devm_regmap_init_mmio_clk(dev, NULL, regs, config)
+
+/**
+ * regmap_mfi initialize and callback functions.
+ */
+int regmap_mfi_initialize(void);
+void regmap_mfi_cb(void *stub);
 
 void regmap_exit(struct regmap *map);
 int regmap_reinit_cache(struct regmap *map,

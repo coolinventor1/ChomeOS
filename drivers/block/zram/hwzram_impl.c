@@ -187,7 +187,7 @@ static int hwzram_allocator_init(struct hwzram_impl_allocator *allocator,
 	return 0;
 }
 
-static void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
+void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 				  uint64_t val)
 {
 	if (!hwz->full_width_reg_access) {
@@ -203,8 +203,9 @@ static void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 #endif
 	}
 }
+EXPORT_SYMBOL(hwzram_write_register);
 
-static uint64_t hwzram_read_register(struct hwzram_impl *hwz,
+uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 				     unsigned int offset)
 {
 	uint64_t ret;
@@ -223,6 +224,7 @@ static uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 
 	return ret;
 }
+EXPORT_SYMBOL(hwzram_read_register);
 
 static void hwzram_impl_dump_regs(struct hwzram_impl *hwz)
 {
@@ -619,64 +621,28 @@ void hwzram_return_impl(struct hwzram_impl *hwz)
 EXPORT_SYMBOL(hwzram_return_impl);
 
 /* initialize hardware zram block */
-struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
-				     phys_addr_t regs, int *irqs, int irq_count)
+static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
+					      uint16_t fifo_size,
+					      int *irqs, int irq_count)
 {
-	struct hwzram_impl *hwz;
 	int ret, i;
 	uint64_t hwid, hwfeatures, hwfeatures2;
 	unsigned int desc_size;
 	int expected_irq_count = 1;
 
-	/* verify fifo_size is a power of two and less than 32k */
-	if (!fifo_size ||
-	    ffs(fifo_size) != fls(fifo_size) ||
-	    (fifo_size > HWZRAM_MAX_FIFO_SIZE)) {
-		pr_err("invalid fifo size %u\n", fifo_size);
-		return ERR_PTR(-EINVAL);
-	}
-
-	hwz = devm_kzalloc(dev, sizeof(*hwz), GFP_KERNEL);
-	if (!hwz) {
-		pr_err("unable to allocate hwzram_impl object\n");
-		return ERR_PTR(-ENOMEM);
-	}
-	hwz->dev = dev;
 	hwz->fifo_size = fifo_size;
 	hwz->fifo_index_mask = fifo_size - 1;
 	hwz->fifo_color_mask = (fifo_size << 1) - 1;
 	hwz->write_index = hwz->complete_index = 0;
 
-	hwz->completions = devm_kzalloc(dev,
+	hwz->completions = devm_kzalloc(hwz->dev,
 					fifo_size *
 					sizeof(struct hwzram_impl_completion*),
 					GFP_KERNEL);
 	if (!hwz->completions) {
 		pr_err("unable to allocate completions array\n");
-		devm_kfree(dev, hwz);
+		devm_kfree(hwz->dev, hwz);
 		return ERR_PTR(-ENOMEM);
-	}
-
-	hwz->id = ida_simple_get(&hwzram_ida, 0, 0, GFP_KERNEL);
-	if (hwz->id < 0) {
-		pr_err("unable to get id\n");
-		ret = -ENOMEM;
-		goto out_free_completions;
-	}
-
-	snprintf(hwz->name, HWZRAM_IMPL_MAX_NAME, "hwzram%u", hwz->id);
-	pr_devel("%s: probing zram device\n", hwz->name);
-
-	INIT_LIST_HEAD(&hwz->hwzram_list);
-	spin_lock(&hwzram_list_lock);
-	list_add_tail(&hwz->hwzram_list, &hwzram_list);
-	spin_unlock(&hwzram_list_lock);
-
-	hwz->regs = devm_ioremap(hwz->dev, regs, HWZRAM_REGS_SIZE);
-	if (!hwz->regs) {
-		pr_err("%s: ioremap failed\n", hwz->name);
-		ret = -EINVAL;
-		goto out_free_id;
 	}
 
 	hwid = hwzram_read_register(hwz, ZRAM_HWID);
@@ -686,7 +652,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	if (ZRAM_FEATURES2_FIFOS(hwfeatures2) < 1) {
 		pr_err("unexpected zram device with 0 fifos\n");
 		ret = -ENODEV;
-		goto out_unmap_regs;
+		goto out_free_completions;
 	}
 
 
@@ -732,14 +698,14 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 	if (!hwz->max_buffer_count) {
 		pr_err("%s: max buffer count is 0!\n", hwz->name);
 		ret = -ENODEV;
-		goto out_unmap_regs;
+		goto out_free_completions;
 	}
 
 	if (!hwz->decompr_cmd_count) {
 		pr_err("%s: error: no decompression engines found!\n",
 		       hwz->name);
 		ret = -ENODEV;
-		goto out_unmap_regs;
+		goto out_free_completions;
 	}
 
 	hwz->decompr_cmd_used = devm_kzalloc(hwz->dev,
@@ -750,7 +716,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		pr_err("%s unable to allocate memory for decompression\n",
 			hwz->name);
 		ret = -ENOMEM;
-		goto out_unmap_regs;
+		goto out_free_completions;
 	}
 
 	for (i = 0; i < hwz->decompr_cmd_count; i++)
@@ -860,7 +826,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 			}
 			hwz->error_irq = irqs[irq_index];
 			irq_index++;
-		} else { 
+		} else {
 			/* first the error interrupt */
 			ret = devm_request_irq(hwz->dev, irqs[irq_index],
 					       error_irq_handler, 0,
@@ -954,26 +920,88 @@ out_free_mem:
 	}
 	if (hwz->fifo_alloc)
 		devm_kfree(hwz->dev, hwz->fifo_alloc);
+
 	if (hwz->fifo_fixed)
 		devm_iounmap(hwz->dev, hwz->fifo);
 
 	if (hwz->decompr_cmd_used)
 		devm_kfree(hwz->dev, hwz->decompr_cmd_used);
 
-out_unmap_regs:
-	devm_iounmap(hwz->dev, hwz->regs);
+out_free_completions:
+	devm_kfree(hwz->dev, hwz->completions);
+
+	return ERR_PTR(ret);
+}
+
+struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
+				     phys_addr_t regs, int *irqs,
+				     int irq_count)
+{
+	struct hwzram_impl *ret;
+	struct hwzram_impl *hwz;
+
+	/* verify fifo_size is a power of two and less than 32k */
+	if (!fifo_size ||
+	    ffs(fifo_size) != fls(fifo_size) ||
+	    (fifo_size > HWZRAM_MAX_FIFO_SIZE)) {
+		pr_err("invalid fifo size %u\n", fifo_size);
+		return ERR_PTR(-EINVAL);
+	}
+
+	hwz = devm_kzalloc(dev, sizeof(*hwz), GFP_KERNEL);
+	if (!hwz) {
+		pr_err("unable to allocate hwzram_impl object\n");
+		return ERR_PTR(-ENOMEM);
+	}
+	hwz->dev = dev;
+	hwz->regs = devm_ioremap(hwz->dev, regs, HWZRAM_REGS_SIZE);
+	if (!hwz->regs) {
+		pr_err("%s: ioremap failed\n", hwz->name);
+		ret = ERR_PTR(-EINVAL);
+		goto out_free;
+	}
+
+	hwz->id = ida_simple_get(&hwzram_ida, 0, 0, GFP_KERNEL);
+	if (hwz->id < 0) {
+		pr_err("unable to get id\n");
+		ret = ERR_PTR(-ENOMEM);
+		goto out_free_regs;
+	}
+
+	snprintf(hwz->name, HWZRAM_IMPL_MAX_NAME, "hwzram%u", hwz->id);
+	pr_devel("%s: probing zram device\n", hwz->name);
+
+	INIT_LIST_HEAD(&hwz->hwzram_list);
+	spin_lock(&hwzram_list_lock);
+	list_add_tail(&hwz->hwzram_list, &hwzram_list);
+	spin_unlock(&hwzram_list_lock);
+
+	ret = __hwzram_impl_init(hwz, fifo_size, irqs, irq_count);
+	if (IS_ERR(ret)) {
+		goto out_free_id;
+	}
+
+	/* save these for possible re-initialization later */
+	hwz->irq_count = irq_count;
+	memcpy(hwz->irqs_copy, irqs, sizeof(int) * irq_count);
+
+
+	return hwz;
 
 out_free_id:
 	ida_simple_remove(&hwzram_ida, hwz->id);
 
-out_free_completions:
-	devm_kfree(dev, hwz->completions);
+out_free_regs:
+	devm_iounmap(dev, hwz->regs);
 
-	return ERR_PTR(ret);
+out_free:
+	devm_kfree(dev, hwz);
+
+	return ret;
 }
 EXPORT_SYMBOL(hwzram_impl_init);
 
-void hwzram_impl_destroy(struct hwzram_impl *hwz)
+static void __hwzram_impl_destroy(struct hwzram_impl *hwz)
 {
 	int i;
 
@@ -1008,9 +1036,14 @@ void hwzram_impl_destroy(struct hwzram_impl *hwz)
 	}
 	if (hwz->fifo_fixed)
 		devm_iounmap(hwz->dev, hwz->fifo);
-	devm_iounmap(hwz->dev, hwz->regs);
-	ida_simple_remove(&hwzram_ida, hwz->id);
 	devm_kfree(hwz->dev, hwz->completions);
+}
+
+void hwzram_impl_destroy(struct hwzram_impl *hwz)
+{
+	__hwzram_impl_destroy(hwz);
+	ida_simple_remove(&hwzram_ida, hwz->id);
+	devm_iounmap(hwz->dev, hwz->regs);
 	devm_kfree(hwz->dev, hwz);
 }
 EXPORT_SYMBOL(hwzram_impl_destroy);
@@ -1603,7 +1636,7 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 		pr_info("%s: all cmd sets are busy\n", __func__);
 		return -EAGAIN;
 	}
-	
+
 	pr_devel("%s: cmd set [%u] size 0x%x dest %pa\n",
 		 __func__, index, compr_size, &page_phys);
 
@@ -1776,6 +1809,27 @@ out:
 	return ret;
 }
 EXPORT_SYMBOL(hwzram_impl_copy_buf);
+
+void hwzram_impl_raw_test_prepare(struct hwzram_impl *hwz)
+{
+	__hwzram_impl_destroy(hwz);
+}
+EXPORT_SYMBOL(hwzram_impl_raw_test_prepare);
+
+int hwzram_impl_raw_test_reinit(struct hwzram_impl *hwz)
+{
+	struct hwzram_impl *ret = __hwzram_impl_init(hwz,
+						     hwz->fifo_size,
+						     hwz->irqs_copy,
+						     hwz->irq_count);
+	if (IS_ERR(ret)) {
+		devm_kfree(hwz->dev, hwz);
+		return PTR_ERR_OR_ZERO(ret);
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(hwzram_impl_raw_test_reinit);
 
 module_param(hwzram_force_non_coherent, bool, 0644);
 module_param(hwzram_force_4B_reg_access, bool, 0644);

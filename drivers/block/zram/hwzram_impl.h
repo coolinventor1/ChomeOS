@@ -72,7 +72,6 @@ struct hwzram_impl_completion {
 
 	/* copy of dma mapped source buffers */
 	dma_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
-
 };
 
 #define HWZRAM_IMPL_MAX_NAME 8
@@ -116,7 +115,7 @@ struct hwzram_impl {
 
 	/* how many compression fifos are implemented */
 	unsigned int compr_fifo_count;
-	
+
 	/* relating to the fifo and masks used to do related calculations */
 	uint16_t fifo_size;
 	uint16_t fifo_index_mask;
@@ -168,7 +167,7 @@ struct hwzram_impl {
 	 */
 	int error_irq;
 	int compr_irq;
-	
+
 	int decompr_irqs[HWZRAM_IMPL_MAX_DCMD];
 	/* int decompr_irqs_count; */
 
@@ -176,6 +175,13 @@ struct hwzram_impl {
 #define HWZRAM_TIMER_DELAY 100
 	bool need_timer;
 	struct timer_list timer;
+
+	/*
+	 * copy of initialization paramters so we can tear down run some raw
+	 * tests and re-init later
+	 */
+	int irq_count;
+	int irqs_copy[HWZRAM_IMPL_MAX_DCMD * 2];
 };
 
 /* find an already probed hwzram instance */
@@ -224,5 +230,13 @@ int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs);
 
 uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz);
+
+/* test only APIs */
+void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
+			   uint64_t val);
+uint64_t hwzram_read_register(struct hwzram_impl *hwz,
+			      unsigned int offset);
+void hwzram_impl_raw_test_prepare(struct hwzram_impl *hwz);
+int hwzram_impl_raw_test_reinit(struct hwzram_impl *hwz);
 
 #endif /* _HWZRAM_IMPL_H_ */

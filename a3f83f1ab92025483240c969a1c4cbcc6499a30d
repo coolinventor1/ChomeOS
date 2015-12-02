@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1deb19_7f58437e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-12-02T16:16:59Z",
+      "side": 1,
+      "message": "That\u0027s Windows USB driver notation,\nnot terribly appropriate here",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b1deb19_1f4b0fab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-12-02T16:16:59Z",
+      "side": 1,
+      "message": "you don\u0027t want a pseudo separator\n(it\u0027s not a proper annotation either)",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbb18759_a51916c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-12-02T16:16:59Z",
+      "side": 1,
+      "message": "IMO should be in the TEST\u003d below",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bac5306_b5a30273",
+        "filename": "drivers/net/usb/ax88179_178a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-12-02T16:16:59Z",
+      "side": 1,
+      "message": "GX3 is probably supposed to be lowercase",
+      "range": {
+        "startLine": 1711,
+        "startChar": 40,
+        "endLine": 1711,
+        "endChar": 43
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

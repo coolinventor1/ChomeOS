@@ -23,7 +23,7 @@
 // TODO(cecille): Add a new device / read / poll / mmap function for feature
 // data, along with a separate wait queue and buffer.
 
-#define DEBUG 1
+#define DEBUG 0
 
 // Theoretical max from Myriad 2 Datasheet boot table (section 2.2) is 10.5 MHz.
 // Because the host SPI can only use a discrete set of clock rates, setting

@@ -62,6 +62,33 @@ enum dw_hdmi_hdcp_state {
 	DW_HDMI_HDCP_STATE_ENCRY_EN,
 };
 
+struct hdmi_audio_tmds_n {
+	unsigned long tmds;
+	/* 1 entry each for 32KHz, 44.1KHz, and 48KHz */
+	unsigned int n[3];
+};
+
+/*
+ * HACK: There are some rates that would be ranged for better clock jitter
+ * at Chrome OS tree, like 25.175Mhz would range to 25.170732Mhz. But due
+ * to the clock is aglined to KHz in struct drm_display_mode, this would
+ * bring some inaccurate error if we still run the compute_n math, so let's
+ * just code an const table for it until we can actually get the right clock
+ * rate.
+ */
+static const struct hdmi_audio_tmds_n werid_tmds_n_table[] = {
+	{ .tmds = 25170000,  { 5675,  7384, 17025, } },
+	{ .tmds = 57290000,  {10149, 11875,  4464, } },
+	{ .tmds = 73263000,  { 3040,  5586,  4256, } },
+	{ .tmds = 88695000,  { 7146, 16327, 10719, } },
+	{ .tmds = 97714000,  { 6015, 11443, 18941, } },
+	{ .tmds = 101052000, { 2736, 14913,  4104, } },
+	{ .tmds = 118666000, { 3072, 14396,  4608, } },
+	{ .tmds = 121714000, { 3584, 10909,  4480, } },
+	{ .tmds = 297000000, { 3073,  4704,  5120, } },
+	{ .tmds = 594000000, { 3073,  9408, 10240, } },
+};
+
 static const u16 csc_coeff_default[3][4] = {
 	{ 0x2000, 0x0000, 0x0000, 0x0000 },
 	{ 0x0000, 0x2000, 0x0000, 0x0000 },
@@ -593,8 +620,52 @@ static void hdmi_set_clock_regenerator(struct dw_hdmi *hdmi,
 	hdmi_writeb(hdmi, n & 0xff, HDMI_AUD_N1);
 }
 
+static int hdmi_match_tmds_n_table(unsigned int freq,  unsigned long pixel_clk)
+{
+	int n;
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(werid_tmds_n_table); i++) {
+		if (pixel_clk == werid_tmds_n_table[i].tmds)
+			break;
+	}
+
+	if (i >= ARRAY_SIZE(werid_tmds_n_table))
+		return -ENOENT;
+
+	switch (freq) {
+	case 32000:
+		n = werid_tmds_n_table[i].n[0];
+		break;
+	case 44100:
+	case 88200:
+	case 176400:
+		n = werid_tmds_n_table[i].n[1];
+		n = (freq / 44100) * n;
+		break;
+	case 48000:
+	case 96000:
+	case 192000:
+		n = werid_tmds_n_table[i].n[2];
+		n = (freq / 48000) * n;
+		break;
+	default:
+		return -ENOENT;
+	}
+
+	return n;
+}
+
 static unsigned int hdmi_compute_n(unsigned int freq, unsigned long pixel_clk)
 {
+	unsigned int min_n = DIV_ROUND_UP((128 * freq), 1500);
+	unsigned int max_n = (128 * freq) / 300;
+	unsigned int tmds = (pixel_clk / 1000) * 1000;
+	unsigned int ideal_n = (128 * freq) / 1000;
+	u64 best_diff = 0xFFFFFFFFFFFFFFFF;
+	unsigned int best_n = 0;
+	int n;
+
 	/*
 	 * Most of the complicated formulas in the HDMI spec are all trying to
 	 * deal with reducing error as much as possible if we know the exact
@@ -602,34 +673,35 @@ static unsigned int hdmi_compute_n(unsigned int freq, unsigned long pixel_clk)
 	 *
 	 * We only know our clock to the kHz right now and that's not enough
 	 * for so much error reduction.  Just do the simple calculations.
-	 *
-	 * Note: for 297 MHz+ there's apparently some other rule for setting N
-	 * that's not just about keeping CTS integral, so keep the special cases
-	 * for 297.
 	 */
-	if (pixel_clk == 297000000) {
-		switch (freq) {
-		case 32000:
-			return (128 * freq) / 1333;
-		case 44100:
-		case 48000:
-		case 88200:
-		case 96000:
-		case 176400:
-			return (128 * freq) / 1200;
-		}
-	} else if (pixel_clk == 594000000) {
-		switch (freq) {
-		case 32000:
-			return (128 * freq) / 1333;
-		case 44100:
-		case 88200:
-		case 176400:
-			return (128 * freq) / 600;
+	for (n = min_n; n <= max_n; n++) {
+		u64 diff;
+		u64 cts;
+
+		cts = (u64)pixel_clk * n;
+		do_div(cts, 128 * freq);
+
+		diff = (u64)tmds * n - (u64)cts * (128 * freq);
+
+		if (diff < best_diff || (diff == best_diff &&
+		    abs(n - ideal_n) < abs(best_n - ideal_n))) {
+			best_diff = diff;
+			best_n = n;
 		}
 	}
 
-	return (128 * freq) / 1000;
+	return best_n;
+}
+
+static unsigned int hdmi_find_n(unsigned int freq, unsigned long pixel_clk)
+{
+	int n;
+
+	n = hdmi_match_tmds_n_table(freq, pixel_clk);
+	if (n > 0)
+		return n;
+
+	return hdmi_compute_n(freq, pixel_clk);
 }
 
 static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
@@ -639,7 +711,7 @@ static void hdmi_set_clk_regenerator(struct dw_hdmi *hdmi,
 	unsigned int clk_n, clk_cts;
 	u64 tmp;
 
-	clk_n = hdmi_compute_n(hdmi->sample_rate, pixel_clk);
+	clk_n = hdmi_find_n(hdmi->sample_rate, pixel_clk);
 	/*
 	 * Compute the CTS value from the N value.  Note that CTS and N
 	 * can be up to 20 bits in total, so we need 64-bit math.  Also

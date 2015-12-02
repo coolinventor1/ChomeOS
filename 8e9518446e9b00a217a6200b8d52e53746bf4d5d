@@ -248,6 +248,54 @@
     },
     {
       "key": {
+        "uuid": "3b8bd7a4_3de7cfd3",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-12-02T13:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9b478c_649be4e4",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 18
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb94dfc2_7b0a3f35",
+        "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1129175
+      },
+      "writtenOn": "2015-12-02T13:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba203be_632d1c68",
+      "range": {
+        "startLine": 694,
+        "startChar": 8,
+        "endLine": 694,
+        "endChar": 18
+      },
+      "revId": "8e9518446e9b00a217a6200b8d52e53746bf4d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb9b478c_c12f4233",
         "filename": "drivers/media/platform/mtk-vpu/mtk_vpu_core.c",
         "patchSetId": 3

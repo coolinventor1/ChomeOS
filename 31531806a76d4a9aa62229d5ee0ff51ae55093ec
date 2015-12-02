@@ -34,6 +34,24 @@
       "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b21b386_64838ae9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-12-02T11:48:12Z",
+      "side": 1,
+      "message": "Oh, right. I\u0027ve never yet understood these omthd calls properly. I\u0027m guessing that a suitable one *should* be found, nobody has really tried this before, and the definition is just missing somewhere?\n\nI\u0027d printk() those oclasses all over the call trace and see where it goes wrong (which definition is missing that). For example, should gf100_grctx_oclass have this? And what\u0027s sclass (I\u0027ve only seen it used in the parent layer) in gf100_gr_oclass exactly? :P",
+      "parentUuid": "1b9a93ee_bcda010a",
+      "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

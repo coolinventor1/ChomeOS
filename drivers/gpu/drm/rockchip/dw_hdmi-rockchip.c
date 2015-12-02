@@ -84,6 +84,43 @@ static const int dw_hdmi_rates[] = {
 	162000000,
 };
 
+/*
+ * HACK: There are some rates that would be ranged for better clock jitter
+ * at Chrome OS tree, like 25.175Mhz would range to 25.170732Mhz. But due
+ * to the clock is aglined to KHz in struct drm_display_mode, this would
+ * bring some inaccurate error if we still run the compute_n math, so let's
+ * just code an const table for it until we can actually get the right clock
+ * rate.
+ */
+static const struct dw_hdmi_audio_tmds_n rockchip_werid_tmds_n_table[] = {
+	/* 25170732 for 25.175 MHz */
+	{ .tmds = 25171000, .n_32k = 5675, .n_44k1 = 7384, .n_48k = 17025, },
+	/* 57290323 for 57.284 MHz */
+	{ .tmds = 57291000, .n_32k = 10149, .n_44k1 = 11875, .n_48k = 4464, },
+	/* 73263158 for 73.25 MHz */
+	{ .tmds = 73264000, .n_32k = 3040, .n_44k1 = 5586, .n_48k = 4256, },
+	/* 74400000 for 74.44 MHz */
+	{ .tmds = 74400000, .n_32k = 4096, .n_44k1 = 5586, .n_48k = 6144, },
+	/* 78720000 for 78.75 MHz */
+	{ .tmds = 78720000, .n_32k = 4096, .n_44k1 = 5586, .n_48k = 6144, },
+	/* 83520000 for 83.5 MHz */
+	{ .tmds = 83520000, .n_32k = 4096, .n_44k1 = 5635, .n_48k = 6144, },
+	/* 88695653 for 88.75 MHz */
+	{ .tmds = 88696000, .n_32k = 7146, .n_44k1 = 16327, .n_48k = 10719, },
+	/* 97714285 for 97.75 MHz */
+	{ .tmds = 97715000, .n_32k = 6015, .n_44k1 = 11443, .n_48k = 18941, },
+	/* 101052632 for 101.00 MHz */
+	{ .tmds = 101053000, .n_32k = 2736, .n_44k1 = 14913, .n_48k = 4104, },
+	/* 118666667 for 118.68 MHz */
+	{ .tmds = 118667000, .n_32k = 3072, .n_44k1 = 14396, .n_48k = 4608, },
+	/* 121714286 for 121.75 MHz */
+	{ .tmds = 121715000, .n_32k = 3584, .n_44k1 = 10909, .n_48k = 4480, },
+	/* 136800000 for 136.75 MHz */
+	{ .tmds = 136800000, .n_32k = 4096, .n_44k1 = 5684, .n_48k = 6144, },
+	/* End of table */
+	{ .tmds = ~0UL,      .n_32k = ~0UL, .n_44k1 = ~0UL, .n_48k = ~0UL, },
+};
+
 static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 	{
 		30666000, {
@@ -401,6 +438,7 @@ static const struct dw_hdmi_plat_data rockchip_hdmi_drv_data = {
 	.cur_ctr    = rockchip_cur_ctr,
 	.phy_config = rockchip_phy_config,
 	.dev_type   = RK3288_HDMI,
+	.tmds_n_table = rockchip_werid_tmds_n_table,
 };
 
 static const struct of_device_id dw_hdmi_rockchip_ids[] = {

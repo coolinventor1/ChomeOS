@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb113f0a_e271587b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-12-02T18:56:11Z",
+      "side": 1,
+      "message": "Vincent, do you prefer \"lsusb\" style format be used?\n(e.g. \"04b4:3610\")\n\nI didn\u0027t think it really mattered since this is a comment, not code.",
+      "parentUuid": "5b1deb19_7f58437e",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b1deb19_1f4b0fab",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fba69f26_1f8313bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-12-02T18:56:11Z",
+      "side": 1,
+      "message": "Vincent is correct. The \"---\" is only used for submitting patches to mailing lists (and only needed to separate commit message from \"meta\" patch information - e.g. changes to different versions of the patch or \"--stat\" output for that patch).\n\nWe only want the commit message here. Please remove \u0027---\u0027.",
+      "parentUuid": "5b1deb19_1f4b0fab",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 3
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbb18759_a51916c9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2015-12-02T16:16:59Z",
       "side": 1,
       "message": "IMO should be in the TEST\u003d below",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "a3f83f1ab92025483240c969a1c4cbcc6499a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fba69f26_1f6cb3db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-12-02T18:56:11Z",
+      "side": 1,
+      "message": "Yup - please replace my previous suggestion for TEST\u003d with this text:\n   TEST\u003dverified x86 Linux kernel 4.1.6 system with Cypress\n        GX3 SuperSpeed to Gigabit Ethernet Controller (04b4:3610) dongle.",
+      "parentUuid": "bbb18759_a51916c9",
       "range": {
         "startLine": 13,
         "startChar": 0,

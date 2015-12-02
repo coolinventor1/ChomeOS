@@ -16,6 +16,24 @@
       "revId": "7babdcea42ba1c4be7fa08c5157e7b7d5899594f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b8bd7a4_7d2eb7cc",
+        "filename": "drivers/gpu/drm/tegra/camera/imx219.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1131214
+      },
+      "writtenOn": "2015-12-02T07:28:38Z",
+      "side": 1,
+      "message": "Actually never mind, don\u0027t need it here.",
+      "parentUuid": "9bf20354_34b348c4",
+      "revId": "7babdcea42ba1c4be7fa08c5157e7b7d5899594f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

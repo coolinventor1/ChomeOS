@@ -285,6 +285,12 @@ config ARCH_MSM8994_V1_TLBI_WA
 	  [39:38] bits of VA are tied to zero and due to which TLBI
 	  operations with VA or ASID will not work.
 
+config ARCH_GOOGLE_A00
+	bool "Enable support for Google A00 board"
+	depends on ARCH_MSM8996
+	help
+	  This enables support for Google's A00 board. If your kernel is not
+	  intended to support this board, say 'N'.
 endmenu
 
 menu "Bus support"

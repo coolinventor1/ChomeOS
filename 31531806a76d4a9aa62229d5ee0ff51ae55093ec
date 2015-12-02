@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb36e7c5_2906cd62",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-12-02T10:51:12Z",
+      "side": 1,
+      "message": "If namedb can only contain one class even if we\u0027d support several, this class comparison here might be okay.\n\nHowever, would it be possible to remove the hard-coded mthd value by doing nv_call(engctx, mthd, data) if the class matches? On a quick look, it seems that handle-\u003eobject would just be engctx here.",
+      "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

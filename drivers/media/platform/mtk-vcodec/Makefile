@@ -5,5 +5,6 @@ obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk_vcodec_intr.o \
 				       mtk_vcodec_enc_pm.o \
 				       venc_drv_if.o
 
-ccflags-y += -I$(srctree)/drivers/media/platform/mtk-vcodec\
-	     -I$(srctree)/drivers/media/platform/mtk-vpu
+obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += vp8_enc/
+
+ccflags-y += -I$(srctree)/drivers/media/platform/mtk-vpu

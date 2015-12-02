@@ -2949,6 +2949,23 @@ intel_dp_probe_oui(struct intel_dp *intel_dp)
 	ironlake_edp_panel_vdd_off(intel_dp, false);
 }
 
+static void
+intel_dp_probe_version(struct intel_dp *intel_dp)
+{
+	u8 buf[2];
+
+	if (!intel_dp->dpcd[DP_DOWN_STREAM_PORT_COUNT])
+		return;
+
+	ironlake_edp_panel_vdd_on(intel_dp);
+
+	if (intel_dp_dpcd_read_wake(&intel_dp->aux, 0x50a, buf, 2) == 2)
+		DRM_DEBUG_KMS("Sink FW version: %d.%d\n",
+			      buf[0], buf[1]);
+
+	ironlake_edp_panel_vdd_off(intel_dp, false);
+}
+
 static bool
 intel_dp_get_sink_irq(struct intel_dp *intel_dp, u8 *sink_irq_vector)
 {
@@ -3031,6 +3048,7 @@ intel_dp_detect_dpcd(struct intel_dp *intel_dp)
 		return connector_status_disconnected;
 
 	intel_dp_probe_oui(intel_dp);
+	intel_dp_probe_version(intel_dp);
 
 	/* if there's no downstream port, we're done */
 	if (!(dpcd[DP_DOWNSTREAMPORT_PRESENT] & DP_DWN_STRM_PORT_PRESENT))

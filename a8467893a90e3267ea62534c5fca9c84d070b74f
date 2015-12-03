@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b3ecb9c_ae1b974e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "* Why missing entries like \"28320000\" ?\n* Unless we\u0027re somehow dealing with rates that are non-kHz, I\u0027d expect that we only need entries for 44.1 and multiples.  ...but I\u0027m OK with having the 32 and 48 to help future proof us better.\n\nNOTE: We could put (well documented) hacks in this table to deal with our weird clock rates.  You could do the math based on \"25170732\" for instance, then put values under 25170000 or 25171000 (whichever it maps to).  DOCUMENT very clearly that it\u0027s a hack only relevant for the Chrome OS tree until we can actually get the right clock rate.",
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb4d075c_91c0bca4",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "These make no sense to me.  Please double check.  Higher than max.  Also wouldn\u0027t expect special values for 32 / 48.",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b74b77a_f54d7817",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "Just use pixel_clk.  Due to other parts of the driver pixel_clk is already always an exact kHz.  If/when that gets fixed we\u0027d want to be able to handle other cases.",
+      "range": {
+        "startLine": 669,
+        "startChar": 1,
+        "endLine": 669,
+        "endChar": 47
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b796b72_590d874a",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "It\u0027s 64-bit, so probably 0xffffffffffffffff ?",
+      "range": {
+        "startLine": 672,
+        "startChar": 17,
+        "endLine": 672,
+        "endChar": 27
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b796b72_790a4335",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "No need to look up in table here.  Just return.\n\n...or even better just add these cases directly into the table above and remove this whole chunk of code.\n\nNot that we support these rates anyway.",
+      "range": {
+        "startLine": 688,
+        "startChar": 1,
+        "endLine": 708,
+        "endChar": 2
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b54c3e5_1059240c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T00:07:11Z",
+      "side": 1,
+      "message": "I haven\u0027t checked this over yet and compared to python.  Someone else is free to check or I\u0027ll check on Friday.",
+      "range": {
+        "startLine": 712,
+        "startChar": 1,
+        "endLine": 726,
+        "endChar": 2
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

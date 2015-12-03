@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9b54c3e5_10ccc4e0",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-03T02:46:39Z",
+      "side": 1,
+      "message": "The table is really just an optimization, at least for all the values that are here in your patch now.  Unless we add values that don\u0027t match best_n math then we could remove it.  It would be interesting to use ftrace to see how long the best_n function takes.  It\u0027s iterating roughly 10000 - 20000 times.\n\nIn other words:\n\nFirst, I guess choices are:\n* If best_n is slow, include cache for ALL clocks in dw_hdmi-rockchip.c.  Document which values are just caches.\n* If best_n is fast, don\u0027t include any cache values.\n\nSecond, decide if we should just put 297 and 594 values here (presuming that they aren\u0027t just caches).  I think it makes sense.  Document that these aren\u0027t caches and come from the HDMI spec.\n\nThird, decide if we should put ChromeOS hacks here.  AKA add an entry for 25170000 (or 25171000?) but do the math based on 25170732 to come up with the values.  If they are added, document these as hacks.",
+      "parentUuid": "5b908bca_de48a50a",
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb4d075c_91c0bca4",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1

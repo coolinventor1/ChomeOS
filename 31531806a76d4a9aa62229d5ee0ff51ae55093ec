@@ -52,6 +52,24 @@
       "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b89cfa7_bf44b74e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-03T10:57:12Z",
+      "side": 1,
+      "message": "My understanding is, when we create a GR object, we can choose one sub-class from gm20b_gr_sclass, and the handle is determined at gr allocation time. We always choose MAXWELL_A in our user space for GM20B. No one ever creates a GR object for MAXWELL_COMPUTE_B thru ioctl. Therefore we could never get a handle for compute class here. And that makes sense because an instance of class X should not be able to call class Y\u0027s methods by the instance\u0027s handle.",
+      "parentUuid": "1b21b386_64838ae9",
+      "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -55,6 +55,42 @@
     },
     {
       "key": {
+        "uuid": "7b89cfa7_bf03d725",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T03:48:28Z",
+      "side": 1,
+      "message": "Hmmm, Did you mean that this hack table should store some weird rate like 25170732, not the common is-Khz clock (like 148.5Mhz). I agree this point, but don\u0027t know whether this meet your words, maybe you could show me some exact changes :-D",
+      "parentUuid": "5b3ecb9c_ae1b974e",
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b868395_c340c81c",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T03:48:28Z",
+      "side": 1,
+      "message": "Okay, so it\u0027s better to rename this table to hdmi_audio_werid_tmds_n_table.\n+static const struct hdmi_audio_tmds_n werid_tmds_n_table[] \u003d {\n+       { .tmds \u003d 25170000,  { 5675,  7384, 17025, } },\n+       { .tmds \u003d 57290000,  {10149, 11875,  4464, } },\n+       { .tmds \u003d 73263000,  { 3040,  5586,  4256, } },\n+       { .tmds \u003d 88695000,  { 7146, 16327, 10719, } },\n+       { .tmds \u003d 97714000,  { 6015, 11443, 18941, } },\n+       { .tmds \u003d 101052000, { 2736, 14913,  4104, } },\n+       { .tmds \u003d 118666000, { 3072, 14396,  4608, } },\n+       { .tmds \u003d 121714000, { 3584, 10909,  4480, } },\n+       { .tmds \u003d 297000000, { 3073,  4704,  5120, } },\n+       { .tmds \u003d 594000000, { 3073,  9408, 10240, } },\n+};\n\nBut how can I move it to dw_hdmi-rockchip.c ? I guess this should exist in dw_hdmi.c",
+      "parentUuid": "9b54c3e5_10ccc4e0",
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb4d075c_91c0bca4",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1

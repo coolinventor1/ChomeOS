@@ -1,0 +1,42 @@
+/* Copyright (c) 2015, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+/* Corresponds to msm8996-v3-pmi8994-cdp.dts.dts */
+
+
+/dts-v1/;
+
+#include "msm8996-v3-a00.dtsi"
+#include "msm8996-a00.dtsi"
+
+// FIXME: change these to Google A00-specific settings. We are lying right
+// by supplying Qualcomm board information but for a board-id that Qualcomm
+// is not *yet* using.
+/ {
+	model = "Google, Inc. MSM 8996 v3 + PMI8994 A00";
+	compatible = "qcom,msm8996-a00", "qcom,msm8996", "qcom,a00",
+		"goog,msm8996-a00", "goog,msm8996", "goog,a00";
+	// FIXME: drop the qcom, definition here, leaving the goog, version
+	qcom,board-id = <1 0>, <0x01000001 0>;
+
+	// FIXME: what should this be?
+	// Original Qualcomm:
+	// qcom,board-id = <1 0>, <0x01000001 0>;
+	// The board ID is made up of two tuples, each of which are:
+	//	<variant_id platform_subtype>
+	// As the qcom, board-id = <0xSSPMPmPH, 0x0>
+	// SS -- Subtype
+	// PM -- Platform major version
+	// Pm -- Platform minor version
+	// PH -- Platform hardware CDP/MTP
+	// The platform ID is in "qcom,msm-id"
+	goog,board-id = <1 0>, <0x01000001 0>;
+};

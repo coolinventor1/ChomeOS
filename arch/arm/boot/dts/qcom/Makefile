@@ -1,3 +1,16 @@
+# Temporarily dropped until Google A00 bootloader changes are disseminated
+#	msm8996-v3.0-pmi8994-cdp.dtb \
+#	msm8996-v3-pmi8994-cdp.dtb \
+#	msm8996-v3-pmi8994-pmk8001-cdp.dtb \
+#	msm8996-v3-pmi8994-pm8004-cdp.dtb \
+#	msm8996-v3-pmi8994-pm8004-pmk8001-cdp.dtb \
+#	msm8996-v3.0-pmi8994-pmk8001-cdp.dtb \
+#	msm8996-v3-pmi8996-cdp.dtb \
+#	msm8996-v3.0-pmi8996-cdp.dtb \
+#	msm8996-v3.0-pmi8994-pm8004-cdp.dtb \
+#	msm8996-v3.0-pmi8994-pm8004-pmk8001-cdp.dtb \
+#
+
 dtb-$(CONFIG_ARCH_MSM8996) += msm8996-v2-pmi8994-cdp.dtb \
 	msm8996-v2-pmi8994-mtp.dtb \
 	msm8996-v2-pmi8994-pmk8001-cdp.dtb \
@@ -9,15 +22,10 @@ dtb-$(CONFIG_ARCH_MSM8996) += msm8996-v2-pmi8994-cdp.dtb \
 	msm8996-v2-fluid.dtb \
 	msm8996-v2-liquid.dtb \
 	msm8996-v2-dtp.dtb \
-	msm8996-v3-pmi8994-cdp.dtb \
 	msm8996-v3-pmi8994-mtp.dtb \
-	msm8996-v3-pmi8994-pmk8001-cdp.dtb \
 	msm8996-v3-pmi8994-pmk8001-mtp.dtb \
-	msm8996-v3-pmi8994-pm8004-cdp.dtb \
 	msm8996-v3-pmi8994-pm8004-mtp.dtb \
-	msm8996-v3-pmi8994-pm8004-pmk8001-cdp.dtb \
 	msm8996-v3-pmi8994-pm8004-pmk8001-mtp.dtb \
-	msm8996-v3-pmi8996-cdp.dtb \
 	msm8996-v3-pmi8996-mtp.dtb \
 	msm8996-v3-pmi8996-pmk8001-cdp.dtb \
 	msm8996-v3-pmi8996-pmk8001-mtp.dtb \
@@ -40,11 +48,7 @@ dtb-$(CONFIG_ARCH_MSM8996) += msm8996-v2-pmi8994-cdp.dtb \
 	msm8996pro-pmi8996-pmk8001-mtp.dtb \
 	msm8996-v3.0-pmi8994-cdp.dtb \
 	msm8996-v3.0-pmi8994-mtp.dtb \
-	msm8996-v3.0-pmi8994-pm8004-cdp.dtb \
 	msm8996-v3.0-pmi8994-pm8004-mtp.dtb \
-	msm8996-v3.0-pmi8994-pm8004-pmk8001-cdp.dtb \
-	msm8996-v3.0-pmi8994-pmk8001-cdp.dtb \
-	msm8996-v3.0-pmi8996-cdp.dtb \
 	msm8996-v3.0-pmi8996-mtp.dtb \
 	msm8996-v3.0-fluid.dtb \
 	msm8996-v3.0-liquid.dtb \
@@ -159,6 +163,8 @@ dtb-$(CONFIG_ARCH_MSM8916) += msm8952-qrd-skum.dtb \
 dtb-$(CONFIG_ARCH_MSM8909) += msm8909-pm8916-mtp.dtb \
 	msm8909w-wtp.dtb \
 	apq8009w-wtp.dtb
+
+dtb-$(CONFIG_ARCH_GOOGLE_A00) += msm8996-v3-pmi8994-a00.dtb
 
 ifeq ($(CONFIG_ARM64),y)
 always          := $(dtb-y)

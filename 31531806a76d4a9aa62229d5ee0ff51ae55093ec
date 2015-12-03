@@ -106,6 +106,24 @@
       "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b2da379_e84d9317",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2015-12-03T11:41:11Z",
+      "side": 1,
+      "message": "Hmm. At some point earlier I was looking at nv_call and was thinking something like the following: nv_exec is just passing the object given to it to the called function (such as, gf100_gr_set_shader_exceptions). Since that\u0027s called here explicitly with \"engctx\" as the first parameter, would calling nv_exec work as-is?\n\nOr should engctx have some subobjects inside it with the omthds pointer really set? It\u0027d be silly for nvkm_handle_get_class() to just work as a complicated check for the correct class id. Looks like engctx is a namedb here that would contain the handle, but what would be handle-\u003eobject then? Just thinking out loud here.\n\nAnyway, this patch is fine to me. I\u0027m just curious how this method mechanism works and what upstream would do here.",
+      "parentUuid": "1b9a93ee_fc9809eb",
+      "revId": "31531806a76d4a9aa62229d5ee0ff51ae55093ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

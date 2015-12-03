@@ -482,6 +482,8 @@ static int imx208_power_off(struct imx208_power_rail *pw)
 		return 0;
 	}
 
+	regmap_reinit_cache(info->regmap, &sensor_regmap_config);
+
 	/* Frame output end -> XCLR falling/INCK end (min. 128 INCK cycles). */
 	usleep_range(1, 2);
 

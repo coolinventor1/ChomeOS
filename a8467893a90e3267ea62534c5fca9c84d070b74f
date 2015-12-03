@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5b908bca_de48a50a",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "Hmmm... sorry, I didn\u0027t understand. Did you want me to add some documents for this table, and add \"28320\"/\"25171\" to this table.\n\nActually I do have a question for this table. Hmmm.... this table just come from the best_n math, so why we need this table :(",
+      "parentUuid": "5b3ecb9c_ae1b974e",
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb4d075c_91c0bca4",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-12-03T00:07:11Z",
       "side": 1,
       "message": "These make no sense to me.  Please double check.  Higher than max.  Also wouldn\u0027t expect special values for 32 / 48.",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb94dfc2_3bbef77f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "Okay, you got it, this should be 4096, 12854, 6144",
+      "parentUuid": "bb4d075c_91c0bca4",
       "range": {
         "startLine": 72,
         "startChar": 22,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9b868395_c3a8c84f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b74b77a_f54d7817",
+      "range": {
+        "startLine": 669,
+        "startChar": 1,
+        "endLine": 669,
+        "endChar": 47
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b796b72_590d874a",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2015-12-03T00:07:11Z",
       "side": 1,
       "message": "It\u0027s 64-bit, so probably 0xffffffffffffffff ?",
+      "range": {
+        "startLine": 672,
+        "startChar": 17,
+        "endLine": 672,
+        "endChar": 27
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b62afc1_f74ae036",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b796b72_590d874a",
       "range": {
         "startLine": 672,
         "startChar": 17,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9b868395_035ab031",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b796b72_790a4335",
+      "range": {
+        "startLine": 688,
+        "startChar": 1,
+        "endLine": 708,
+        "endChar": 2
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b54c3e5_1059240c",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2015-12-03T00:07:11Z",
       "side": 1,
       "message": "I haven\u0027t checked this over yet and compared to python.  Someone else is free to check or I\u0027ll check on Friday.",
+      "range": {
+        "startLine": 712,
+        "startChar": 1,
+        "endLine": 726,
+        "endChar": 2
+      },
+      "revId": "a8467893a90e3267ea62534c5fca9c84d070b74f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b908bca_7e4151e7",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T02:30:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether this have been well checked. But I have tested this math with 148.5MHz/48KHz and 148.5MHz/44.1KHz, the best_n just the same to the hack table.",
+      "parentUuid": "9b54c3e5_1059240c",
       "range": {
         "startLine": 712,
         "startChar": 1,

@@ -365,6 +365,24 @@
     },
     {
       "key": {
+        "uuid": "9bf20354_69db3d10",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Let\u0027s keep it. I think it\u0027s fine to upstream it after addressing Daniel\u0027s comments. Also, a performance issue was just filed. https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d47778. We need this code to measure the performance soon.",
+      "parentUuid": "36892e3b_2291f477",
+      "revId": "143cd5b0ecd00457da84b360bd697d1f9652d248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1698aa84_02a3136d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 96

@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60c67c32_6e76cfbb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Why do we have this? Are you measuring the performance with and without the thread? What are the considerations you have? We need to decide one. If encoder doesn\u0027t use workqueue, decoder and MDP shouldn\u0027t either.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80dff0f1_8f2d35d5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "s/create/is created/",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_086067b4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "s/init/initialized/",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00cb003e_4b72e5ef",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "vdec had sps/pps header parsed or venc had sps/pps header encoded.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20d004e4_ac85a3ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "This is also for encoder. s/vdec is decoding/vcodec is decoding or encoding/",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80dff0f1_ef30812a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Some states are also for encoder. s/vdec/vcodec/ for MTK_STATE_CREATE, MTK_STATE_INIT, MTK_STATE_RUNNING, and MTK_STATE_ERROR.",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40c17818_6dda550c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Merge MTK_STATE_CREATE and MTK_STATE_CONFIG to MTK_STATE_INIT.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0be4890_8909b944",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Not used. Remove.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0bb4c9e_4a397321",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "It seems this can be removed.",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 17
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c67c32_aeb83790",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "Merge MTK_STATE_ERROR to MTK_STATE_ABORT. The comment in line 99 should become \"vcodec should be aborted\".",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_c859ef0b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "With the right synchronization code, we don\u0027t need retry. Remove |retry|. Same for vb2ops_vdec_stop_streaming.",
+      "range": {
+        "startLine": 1156,
+        "startChar": 5,
+        "endLine": 1156,
+        "endChar": 10
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60af5c62_269a3651",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-04T09:12:10Z",
+      "side": 1,
+      "message": "If we use workqueue (USE_ENCODE_THREAD\u003d1), we can use flush_workqueue and wait until all the works are aborted.\n\nIf we don\u0027t use workqueue (USE_ENCODE_THREAD\u003d0), when this function is called, v4l2-mem2mem.c has already cancelled the jobs (see v4l2_m2m_cancel_job() in v4l2-mem2mem.c). There\u0027s no need to wait.\n\nSo MTK_STATE_RUNNING can be removed completely. Right?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

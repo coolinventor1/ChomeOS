@@ -22,6 +22,30 @@
       "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8091b00f_5357e407",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-12-04T18:39:10Z",
+      "side": 1,
+      "message": "I didn\u0027t think there was really a significant difference, but since you pointed it out, I guess there might be.  There\u0027s the possibility that the sensor gets powered off, and then someone tries to write some register.  I expect this register write to fail of course, but I\u0027m not sure how regmap handles that.  I assume regmap will not cache that written value, but I\u0027m not absolutely sure.\n\nIs there some other scenario I\u0027m missing?",
+      "parentUuid": "009dc025_afecc1e7",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 57
+      },
+      "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

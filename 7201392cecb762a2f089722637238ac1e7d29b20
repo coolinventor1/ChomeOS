@@ -46,6 +46,30 @@
       "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e06d0cee_8f2a2527",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-04T23:12:03Z",
+      "side": 1,
+      "message": "Ah, in that case I think the proper thing to do is regcache_cache_only(true) on suspend and then regcache_cache_only(false) on resume.  Then on resume you can call regcache_sync() to sync back the changes from the cache or regcache_reinit_cache() to just re-initialize the cache with whatever is in hardware.  Not sure which is the most appropriate in this case, but most codec drivers appear to use regcache_sync().",
+      "parentUuid": "8091b00f_5357e407",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 57
+      },
+      "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

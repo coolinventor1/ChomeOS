@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0842cce_2b018995",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T14:40:21Z",
+      "side": 1,
+      "message": "These two aren\u0027t hack rates, though, right?  Separate comment for them?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40933818_6c432349",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T14:40:21Z",
+      "side": 1,
+      "message": "How slow is this function, anyway?",
+      "range": {
+        "startLine": 659,
+        "startChar": 20,
+        "endLine": 659,
+        "endChar": 34
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40933818_cc6277e9",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T14:40:21Z",
+      "side": 1,
+      "message": "Just use tmds \u003d pixel_clk.  If we ever fix pixel_clk to be exact we want to take advantage of it.",
+      "range": {
+        "startLine": 663,
+        "startChar": 21,
+        "endLine": 663,
+        "endChar": 46
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

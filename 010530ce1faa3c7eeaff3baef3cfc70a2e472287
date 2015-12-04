@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "e06d0cee_49572d08",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "You never index over these, so why make them an array.  Just have 3 fields, like:\n n_32000\n n_44100\n n_48800",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a9e45f_479df079",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "Separate into two CLs.  The first has the logic change and the 297 / 594 rates only.  Then add a separate HACK CL that adds the ChromeOS HACK.  That way we can just revert the ChromeOS one later...",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a9e45f_c46d5e4e",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "Please put the true rate you used to calculate in a comment, like:\n\n { .tmds \u003d 25170000,  { 5675,  7384, 17025, } }, /* 25170732 */",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00486077_9d147328",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "Nearly all of these entries are wrong.  I assume you didn\u0027t actually test any of them?  :(\n\nCheck dw_hdmi_rockchip_encoder_mode_fixup().  We use DIV_ROUND_UP when we divide by 1000, so all of these rates need to be bumped up by 1kHz.",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0842cce_2b018995",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -48,6 +128,30 @@
     },
     {
       "key": {
+        "uuid": "404ed883_948d7258",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "I ran tests with ftrace.  It appears to be quite slow, taking ~2ms - 4ms.  Yikes!  That\u0027s not terribly surprising given the number of loops here.\n\nIt also appears to be called a lot of times in a row.  I tend to see 2-3 calls with the same value.  \n\nIt is probably worth caching in a table to avoid these long calculations.  Having the big loop for the fallback is fine, but perhaps there should be a warning in the logs noting that we\u0027re using the fallback?\n\nI ran:\n\n  cd /sys/kernel/debug/tracing\n  echo 0 \u003e tracing_on\n  echo \"\" \u003e trace\n  echo nop \u003e current_tracer\n  echo function_graph \u003e current_tracer\n  echo hdmi_compute_n \u003e set_ftrace_filter\n  echo funcgraph-abstime \u003e trace_options\n  echo 1 \u003e /sys/kernel/debug/tracing/tracing_on\n  # change res a few times\n  cat trace",
+      "parentUuid": "40933818_6c432349",
+      "range": {
+        "startLine": 659,
+        "startChar": 20,
+        "endLine": 659,
+        "endChar": 34
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40933818_cc6277e9",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -63,6 +167,69 @@
         "startLine": 663,
         "startChar": 21,
         "endLine": 663,
+        "endChar": 46
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a2c463_e600af46",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "* You could easily short circuit if the ideal_n gives you perfection (if diff \u003d\u003d 0 for ideal_n).\n* You could cut the loop short if best_diff \u003d\u003d 0 and distance (AKA abs(n - ideal_n)) \u003e best_distance (see below).",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0842cce_dccea582",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "As per above, don\u0027t round tmds and just use pixel_clock everywhere.  Then you should save \"tmds * n\" instead of calculating it twice.",
+      "range": {
+        "startLine": 684,
+        "startChar": 9,
+        "endLine": 684,
+        "endChar": 22
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a2c463_c6033351",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-04T23:13:27Z",
+      "side": 1,
+      "message": "Cache this as \"best_distance\" ?",
+      "range": {
+        "startLine": 687,
+        "startChar": 25,
+        "endLine": 687,
         "endChar": 46
       },
       "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",

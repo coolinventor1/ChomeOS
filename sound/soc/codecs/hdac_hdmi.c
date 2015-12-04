@@ -224,7 +224,7 @@ static int hdac_hdmi_setup_audio_infoframe(struct hdac_ext_device *hdac,
 	struct dp_audio_infoframe dp_ai;
 	struct hdac_hdmi_priv *hdmi = hdac->private_data;
 	struct hdac_hdmi_pin *pin;
-	u8 *dip = (u8 *)&frame;
+	u8 *dip;
 	int ret;
 	int i;
 	const u8 *eld_buf;
@@ -263,7 +263,7 @@ static int hdac_hdmi_setup_audio_infoframe(struct hdac_ext_device *hdac,
 		dp_ai.CC02_CT47	= channels - 1;
 		dp_ai.CA	= 0;
 
-		dip = (u8 *)&dip;
+		dip = (u8 *)&dp_ai;
 	} else {
 		dev_err(&hdac->hdac.dev, "Invalid connection type: %d\n", conn_type);
 		return -EIO;
@@ -277,7 +277,7 @@ static int hdac_hdmi_setup_audio_infoframe(struct hdac_ext_device *hdac,
 
 	/*  Fill infoframe. Index auto-incremented */
 	hdac_hdmi_set_dip_index(hdac, pin_nid, 0x0, 0x0);
-	if (conn_type == 0) {
+	if (conn_type == DRM_ELD_CONN_TYPE_HDMI) {
 		for (i = 0; i < sizeof(frame); i++)
 			snd_hdac_codec_write(&hdac->hdac, pin_nid, 0,
 				AC_VERB_SET_HDMI_DIP_DATA, dip[i]);

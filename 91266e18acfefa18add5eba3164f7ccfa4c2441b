@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0bb4c9e_ea30672a",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "LIST_HEAD() already takes care of list head initialization.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80b8d0a7_0724d6a0",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "Maybe we could make the callback take a pointer to regmap_mfi_context struct and just perform write back for given mfi ctx?\n\nI would see the caller of this regmap_mfi_cb() receiving all the mfi contexts of its interest by some way and then just call this in a loop on all the contexts it has.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c67c32_0e24eba0",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "This shouldn\u0027t happen so I don\u0027t think we have to care.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_28a20bce",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "When this can happen?",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40c17818_ede5e5cb",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "Why do we have to iterate over the list and look for mfi context if we already get it as an argument?",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c67c32_2e29a779",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "When can this happen?",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_c886cf3c",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40c17818_8df2218f",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "Missing mutex_unlock().\n\nAlso this function in general creates a race condition, because multiple threads running it at the same time might create multiple contexts for the same name.\n\nIn general checking for duplicate and adding new context to the list if no duplicates found should be atomic.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00cb003e_aba10966",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "No need to initialize head of list entry before list_add().",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80dff0f1_4fd50dd9",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "nit: This is already taken care of by kzalloc() which zeroes the struct.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_e8839329",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "In general, the function above should be merged with regmap_mfi_get_ctx() and perform at least checking for duplicates and list_add() atomically.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0b5d4ad_8890d76c",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "Don\u0027t you also need .write and .read? Read would be analogous to gather_write with the difference that only single register would be written, while .read could just call regmap_read() on the original regmap and return directly.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00cb003e_4bce653b",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-04T16:31:53Z",
+      "side": 1,
+      "message": "This function doesn\u0027t implement devm semantics properly. I don\u0027t see how regmap_mfi_get_ctx() and regmap_mfi_add_ctx() can be undone automatically on devm release.\n\nI believe this function should rather wrap __regmap_init_mfi() with necessary extra code to handle resource management. Please see devm_clk_get() (http://lxr.free-electrons.com/source/drivers/clk/clk-devres.c#L17) for an example.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 42
+      },
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

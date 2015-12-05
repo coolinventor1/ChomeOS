@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "e06d0cee_44106f97",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-05T04:56:30Z",
+      "side": 1,
+      "message": "AKA: put a table to handle all the rates that are currently listed in dw_hdmi_rockchip.c.  ...but _don\u0027t_ get rid of the hdmi_compute_n() function.  We never expect it to be called now (because we have every expected rate in the table), but if someone ever adds a rate in the table then using the function is better than failing.  AKA: the function is a fallback for when the table doesn\u0027t have a rate.  The function also documents how the table was created.  Presumably since we don\u0027t expect the function to get called, it could print a warning so we know when we forgot to add an entry to the table...",
+      "parentUuid": "e027ccf2_cab783f6",
+      "range": {
+        "startLine": 659,
+        "startChar": 20,
+        "endLine": 659,
+        "endChar": 34
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40933818_cc6277e9",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3

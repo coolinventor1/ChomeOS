@@ -79,8 +79,14 @@ struct compr_desc_0 {
   /* 6 bits indicating which of the 6 buffers were used */
   unsigned int buf_sel:6;
 
-  /* 10 bits reserved for future use*/
-  unsigned int reserved1:10;
+  /* 3 bits for selecting the hash algorithm */
+  unsigned int hash_algo:3;
+
+  /* 3 bits for selecting the encryption algorithm */
+  unsigned int enc_algo:3;
+
+  /* 4 bits reserved for future use*/
+  unsigned int reserved1:4;
 
   /* 16 bits for compressed length*/
   uint16_t compr_len;
@@ -97,8 +103,14 @@ struct compr_desc_0 {
       /* 3 bits for status */
       enum desc_status status:3;
 
+      /* 4 bits to select compression algorithm */
+      unsigned int compr_algo:4;
+
+      /* 2 bits to select number of buffers to use */
+      unsigned int max_buf:2;
+
       /* pad out the rest of the word */
-      uint64_t padding:60;
+      uint64_t padding:54;
     } s1;
 #define ZRAM_COMPR_DESC_0_SRC_MASK ~(0xFULL)
     uint64_t src_addr;
@@ -205,6 +217,8 @@ struct compr_desc_1 {
   (((val) >> (uint64_t)shift) & (uint64_t)(mask))
 
 /* meanings of some of the register bits for global */
+#define ZRAM_FEATURES2_RESULT_WRITE_SHIFT      23ULL
+#define ZRAM_FEATURES2_WIDE_REG_SHIFT          22ULL
 #define ZRAM_FEATURES2_DESC_FIXED_SHIFT        21ULL
 #define ZRAM_FEATURES2_BUF_MAX_SHIFT          16ULL
 #define ZRAM_FEATURES2_BUF_MAX_MASK          0x7ULL
@@ -259,6 +273,8 @@ struct compr_desc_1 {
 
 #define ZRAM_HWID_VENDOR(val)           SHIFT_AND_MASK(val, 16, 0xFFFF)
 #define ZRAM_HWID_DEVICE(val)           SHIFT_AND_MASK(val,  0, 0xFFFF)
+#define ZRAM_FEATURES2_RESULT_WR(val)   SHIFT_AND_MASK(val, 23, 0x1)
+#define ZRAM_FEATURES2_WIDE_REG(val)    SHIFT_AND_MASK(val, 22, 0x1)
 #define ZRAM_FEATURES2_DESC_FIXED(val)  SHIFT_AND_MASK(val, 21, 0x1)
 #define ZRAM_FEATURES2_WR_COHERENT(val) SHIFT_AND_MASK(val, 20, 0x1)
 #define ZRAM_FEATURES2_RD_COHERENT(val) SHIFT_AND_MASK(val, 19, 0x1)

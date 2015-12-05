@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "802450f4_47ac2eb2",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06d0cee_49572d08",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20a9e45f_479df079",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2015-12-04T23:13:27Z",
       "side": 1,
       "message": "Separate into two CLs.  The first has the logic change and the 297 / 594 rates only.  Then add a separate HACK CL that adds the ChromeOS HACK.  That way we can just revert the ChromeOS one later...",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_68a783cf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a9e45f_479df079",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "20fc847c_0ca257bf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a9e45f_c46d5e4e",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00486077_9d147328",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_6ba781cf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "I didn\u0027t test this array directly, i just test the audio function with 25.175Mhz(640x480@60Hz) and 74.25Mhz(1280x720@60Hz) and 101Mhz(1400x1050@60Hz) and 119Mhz(1680x1050@60Hz).\n\nOkay, I may just print out the tmds directly, and fix this.",
+      "parentUuid": "00486077_9d147328",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0842cce_2b018995",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -93,6 +177,30 @@
       "writtenOn": "2015-12-04T14:40:21Z",
       "side": 1,
       "message": "These two aren\u0027t hack rates, though, right?  Separate comment for them?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 48
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_b4b0c002",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0842cce_2b018995",
       "range": {
         "startLine": 88,
         "startChar": 1,
@@ -152,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "e027ccf2_cab783f6",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Thank you for detail explain, yes, this function would be called for several times. Hmmm... it\u0027s better to collect some common rates to table like 480p/ 720p / 1080p, for some vga rates just leave to this math.\n\nAnd sorry, I don\u0027t understand the \"fallback\" comments. I don\u0027t know what the fallback is, do you mean the common HDMI rates?",
+      "parentUuid": "404ed883_948d7258",
+      "range": {
+        "startLine": 659,
+        "startChar": 20,
+        "endLine": 659,
+        "endChar": 34
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40933818_cc6277e9",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -163,6 +295,30 @@
       "writtenOn": "2015-12-04T14:40:21Z",
       "side": 1,
       "message": "Just use tmds \u003d pixel_clk.  If we ever fix pixel_clk to be exact we want to take advantage of it.",
+      "range": {
+        "startLine": 663,
+        "startChar": 21,
+        "endLine": 663,
+        "endChar": 46
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_6ca79bcf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40933818_cc6277e9",
       "range": {
         "startLine": 663,
         "startChar": 21,
@@ -192,6 +348,24 @@
     },
     {
       "key": {
+        "uuid": "606d9c10_f656c04f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a2c463_e600af46",
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0842cce_dccea582",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -215,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "c02ac8be_69a785cf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0842cce_dccea582",
+      "range": {
+        "startLine": 684,
+        "startChar": 9,
+        "endLine": 684,
+        "endChar": 22
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20a2c463_c6033351",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3
@@ -226,6 +424,30 @@
       "writtenOn": "2015-12-04T23:13:27Z",
       "side": 1,
       "message": "Cache this as \"best_distance\" ?",
+      "range": {
+        "startLine": 687,
+        "startChar": 25,
+        "endLine": 687,
+        "endChar": 46
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_67a7b2cf",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-05T04:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a2c463_c6033351",
       "range": {
         "startLine": 687,
         "startChar": 25,

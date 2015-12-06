@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "606d9c10_569a1451",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 147
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T13:12:50Z",
+      "side": 1,
+      "message": "s/void */struct vdec_h264_inst */\n\nSame for vdec_h264_vpu_dec_start, vdec_h264_vpu_dec_end,  vdec_h264_vpu_deinit, and vdec_h264_vpu_reset.\n\nSee my reason in https://chromium-review.googlesource.com/#/c/296186/76/drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h.",
+      "revId": "88bdf2dc998ad770a4214f696633dbc10753aabf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

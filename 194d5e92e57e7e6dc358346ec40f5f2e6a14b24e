@@ -233,6 +233,40 @@
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_e8ba53e0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T08:42:42Z",
+      "side": 1,
+      "message": "alloc_ordered_workqueue(MTK_VCODEC_ENC_NAME, WQ_MEM_RECLAIM | WQ_FREEZABLE);\nSame for the decoder and mdp.\n\nWe need WQ_FREEZABLE to handle suspend / resume more easily. See my comment in mtk_vcodec_venc_suspend().\n\ncreate_singlethread_workqueue also has WQ_MEM_RECLAIM. I think we need it. WQ_MEM_RECLAIM means a workqueue will have a rescue thread during memory claim. vcodec uses lots of memory and stop_streaming needs to wait until the workqueue finishes. Memory claim may block on stop_streaming.\n\nSee rescuer_thread() in workqueue.c for the detail.\n\nWQ_MEM_RECLAIM:\nAll wq which might be used in the memory reclaim paths _MUST_ have this flag set.  The wq is guaranteed to have at least one execution context regardless of memory pressure.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_29390d23",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T08:42:42Z",
+      "side": 1,
+      "message": "We should set WQ_FREEZABLE flag to the workqueue. When mtk_vcodec_venc_suspend is called, the works of all freezable workqueues have finished and new works are put in a delayed list. So we don\u0027t need to do anything in suspend / resume. Remove mtk_vcodec_venc_suspend, mtk_vcodec_venc_resume, mtk_vcodec_venc_pm_ops, mtk_vcodec_clean_dev_int_flags, mtk_vcodec_dev.enter_suspend, and MTK_INST_WORK_THREAD_SUSPEND_DONE. Same for the decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

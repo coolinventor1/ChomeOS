@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "c02ac8be_c953115e",
+        "filename": "drivers/media/platform/mtk-vcodec/common/vdec_drv_if.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T16:19:14Z",
+      "side": 1,
+      "message": "Merge vdec_if_create to vdec_if_init. Merge vdec_if_release to vdec_if_deinit.\n\nSee the reason in https://chromium-review.googlesource.com/#/c/269928/123/drivers/media/platform/mtk-vcodec/common/venc_drv_if.c.",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_30fcc862",
+        "filename": "drivers/media/platform/mtk-vcodec/common/vdec_drv_if.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T16:19:14Z",
+      "side": 1,
+      "message": "Remove struct vdec_handle. See the reason in https://chromium-review.googlesource.com/#/c/269928/123/drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a02154e4_48c39f5d",
         "filename": "drivers/media/platform/mtk-vcodec/common/vdec_drv_if.c",
         "patchSetId": 60

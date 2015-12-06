@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_8bd46d12",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "e0842cce_97c796bb",
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8091b00f_54482ab1",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "606d9c10_7695901f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8091b00f_54482ab1",
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00486077_6fc9fc7e",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2015-12-06T05:40:15Z",
       "side": 1,
       "message": "Optional: put this _after_ the platform data loop and skip this loop if the platform data had a match.  This will avoid looping through all the common rates if there\u0027s a platform rate (though it\u0027s probably pretty quick).",
+      "range": {
+        "startLine": 637,
+        "startChar": 1,
+        "endLine": 642,
+        "endChar": 2
+      },
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_08c9a77f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00486077_6fc9fc7e",
       "range": {
         "startLine": 637,
         "startChar": 1,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a02154e4_28c46b67",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06d0cee_a4e06b4f",
+      "range": {
+        "startLine": 644,
+        "startChar": 13,
+        "endLine": 644,
+        "endChar": 42
+      },
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40933818_3cb1c8b7",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 4
@@ -93,6 +177,24 @@
       "writtenOn": "2015-12-06T05:40:15Z",
       "side": 1,
       "message": "Optional: just return and remove the \"n\" variable.",
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_68be63d3",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40933818_3cb1c8b7",
       "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -122,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "e027ccf2_aad7af15",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0842cce_37bc8a28",
+      "range": {
+        "startLine": 675,
+        "startChar": 7,
+        "endLine": 675,
+        "endChar": 14
+      },
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00486077_4fbe40d3",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 4
@@ -133,6 +259,30 @@
       "writtenOn": "2015-12-06T05:40:15Z",
       "side": 1,
       "message": "Nice clean solution!  Very good.  Assuming we ever get upstream and ChromeOS working happily together this is the kind of solution that upstream might be interested in taking!  :)\n\n...but put this Rockchip change in its own CL.  That will also force you to check for NULL in the other file (see comment there).",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "8491fc888a003fe7f75324cc46306175ca9f17b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_a7d7ea15",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "00486077_4fbe40d3",
       "range": {
         "startLine": 87,
         "startChar": 0,

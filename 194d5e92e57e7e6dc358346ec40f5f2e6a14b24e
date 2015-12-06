@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "20fc847c_2cc47367",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Move enable_irq and disable_irq to h264_enc_encode and vp8_enc_encode. This file shouldn\u0027t know anything codec specific.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_2aef3fe3",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Set h-\u003edrv_handle to NULL to be symmetric to venc_if_init. Also, it\u0027s a good practice to set a pointer to NULL after free.\n\nif h-\u003edrv_handle is NULL, there is no need to call deinit.\nAdd this in line 125.\nif (h-\u003edrv_handle \u003d\u003d NULL) return 0;\n\nThen we can remove MTK_STATE_DEINIT.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c67c32_6e76cfbb",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -87,6 +121,23 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "This is also for encoder. s/vdec is decoding/vcodec is decoding or encoding/",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_c8ce6f82",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Let\u0027s document this is only used by decoder. Same for MTK_STATE_RES_CHANGE.\n\n@MTK_STATE_FLUSH - vdec is flushing. Only used by decoder.\n@MTK_STATE_RES_CHANGE - vdec detect resolution change. Only used by decoder.",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -196,6 +247,91 @@
     },
     {
       "key": {
+        "uuid": "e027ccf2_cace6382",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "What does \"lt\" stand for? What\u0027s the difference between encoder and encoder lt?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_d68584ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Do we need this? I cannot think of a situation the state is not ERROR/ABORT and it\u0027s not FREE. If ctx-\u003eh_enc is not NULL (venc_if_release not called), it should be a bug?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_f6888008",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Combine line 1098-1130 with line 1088-1095. I think MTK_STATE_CONFIG can be removed.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_44c38e5d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Remove |hdr| completely. Use |fourcc| should be enough.\nif (ctx-\u003eq_data[MTK_Q_DATA_DST].fmt-\u003efourcc \u003d\u003d V4L2_PIX_FMT_H264)",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_f0f2408f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "All the errors should already return early in this function. This check is not needed? Please explain why if we need this.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b5d4ad_c859ef0b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -230,6 +366,91 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "If we use workqueue (USE_ENCODE_THREAD\u003d1), we can use flush_workqueue and wait until all the works are aborted.\n\nIf we don\u0027t use workqueue (USE_ENCODE_THREAD\u003d0), when this function is called, v4l2-mem2mem.c has already cancelled the jobs (see v4l2_m2m_cancel_job() in v4l2-mem2mem.c). There\u0027s no need to wait.\n\nSo MTK_STATE_RUNNING can be removed completely. Right?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_0cc9b77f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "Call venc_if_release if ctx-\u003eh_enc !\u003d NULL. Remove MTK_STATE_CREATE completely.\n\nif (ctx-\u003eh_enc) {\n  ret \u003d venc_if_release(ctx-\u003eh_enc);\n  ctx-\u003eh_enc \u003d 0;\n  if (ret) {\n    ...\n  }\n}",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_967b0cce",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "No need to check fourcc again. We should already verify the format in venc_if_create. Remove the switch / case. Call venc_if_release directly.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_d0ef3ca9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "I don\u0027t completely understand MTK_STATE_ERROR/MTK_STATE_ABORT. Is it persistent? Can we start_streaming again after ERROR or ABORT happens? If we set the state to FREE, ERROR or ABORT will be gone. Is this what we want?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_8cd48712",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "s/MTK_STATE_CONFIG/MTK_STATE_INIT/ after removing MTK_STATE_CONFIG.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_3672f8ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:51Z",
+      "side": 1,
+      "message": "|state| is 0 by default. This can be removed.",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

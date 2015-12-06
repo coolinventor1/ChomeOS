@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "606d9c10_b67e08be",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/vdec_vp9_vpu.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T13:12:56Z",
+      "side": 1,
+      "message": "Remove. Not used in this file. Move this to .c if needed.",
+      "revId": "50b4f3fd3850e0f62607c6059482cb0cbdb6d942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_e7d1e220",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/vdec_vp9_vpu.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T13:12:56Z",
+      "side": 1,
+      "message": "s/void */struct vdec_vp9_inst */\n\nSame for vp9_dec_vpu_start, vp9_dec_vpu_end, vp9_dec_vpu_reset, and vp9_dec_vpu_deinit.\n\nSee my reason in https://chromium-review.googlesource.com/#/c/296186/76/drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+      "revId": "50b4f3fd3850e0f62607c6059482cb0cbdb6d942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

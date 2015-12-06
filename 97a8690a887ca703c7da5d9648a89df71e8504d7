@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c02ac8be_a94cddc5",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T13:12:45Z",
+      "side": 1,
+      "message": "s/void *handle/struct venc_h264_handle */.\n\nThe caller in h264_enc_init() uses the struct venc_h264_handle *. h264_enc_vpu_init() casts it back to  struct venc_h264_handle * immediately. I don\u0027t see a reason to use void *.\n\nSame for h264_enc_vpu_set_param, h264_enc_vpu_encode, and h264_enc_vpu_deinit.",
+      "revId": "97a8690a887ca703c7da5d9648a89df71e8504d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

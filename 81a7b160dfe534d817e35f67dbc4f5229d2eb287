@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a02154e4_48c39f5d",
+        "filename": "drivers/media/platform/mtk-vcodec/common/vdec_drv_if.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:59Z",
+      "side": 1,
+      "message": "Set drv_handle to NULL. See my reason in https://chromium-review.googlesource.com/#/c/269928/123/drivers/media/platform/mtk-vcodec/common/venc_drv_if.c.\n\nCan we just use if (h-\u003edrv_handle) in line 153? Then we can remove |drv_init_flag|.",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_6cbe7bd3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:59Z",
+      "side": 1,
+      "message": "Why do we need to check MTK_STATE_RUNNING here?",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_a4d7e215",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:59Z",
+      "side": 1,
+      "message": "s/set/get/",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_a8d7bb15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:59Z",
+      "side": 1,
+      "message": "Change this to check ctx-\u003eh_dec. Remove MTK_STATE_CREATE completely.\n\nif (!ctx-\u003eh_dec) {\n  mtk_v4l2_err(...);\n  return -EINVAL;\n}",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_0af4fbaf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T14:50:59Z",
+      "side": 1,
+      "message": "|state| is 0 by default. This can be removed.",
+      "revId": "81a7b160dfe534d817e35f67dbc4f5229d2eb287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

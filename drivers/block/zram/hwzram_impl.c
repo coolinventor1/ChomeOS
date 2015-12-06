@@ -32,7 +32,7 @@
 #include <asm/irqflags.h>
 #include <asm/page.h>
 #include "hwzram_impl.h"
-
+#include "ufozip.h"
 
 /* global ID number for zram devices */
 static DEFINE_IDA(hwzram_ida);
@@ -561,6 +561,222 @@ static int hwzram_reset(struct hwzram_impl *hwz)
 	return 0;
 }
 
+static
+void set_apb_default_normal(struct hwzram_impl *hwz, UFOZIP_CONFIG *uzcfg)
+{
+	int val;
+	int axi_max_rout,axi_max_wout;
+
+	pr_devel("ENC_CUT_BLKSIZE=%x\n",ENC_CUT_BLKSIZE);
+	pr_devel("ENC_DCM=%x\n",ENC_DCM);
+	pr_devel("uzcfg->hwcfg.lenpos_max=%x\n",uzcfg->hwcfg.lenpos_max);
+	pr_devel("uzcfg->limitSize=%x\n",uzcfg->limitSize);
+
+	hwzram_write_register(hwz, ENC_DCM, 1);
+	hwzram_write_register(hwz, DEC_DCM, 1);
+	hwzram_write_register(hwz,
+			      ENC_CUT_BLKSIZE,(uzcfg->blksize >> 4) |
+			      (uzcfg->cutValue << 20) |
+			      (uzcfg->componly_mode << 26) |
+			      (uzcfg->compress_level << 28) |
+			      (uzcfg->refbyte_flag << 27) |
+			      (uzcfg->hybrid_decode << 31));
+	//UFOZIP_REG_PRT(fp_apb,"ini set %03x\tsign %08x\n",0xfff,0xffffffff);
+	hwzram_write_register(hwz, ENC_LIMIT_LENPOS,
+			      (uzcfg->limitSize << 8) |
+			      uzcfg->hwcfg.lenpos_max);
+	//ligzh, fix default value of usmin and intf_us_margin
+	if (uzcfg->hwcfg.usmin<0x120){
+		uzcfg->hwcfg.usmin = 0x120;
+	}
+	else if (uzcfg->hwcfg.usmin > 0xecf){
+		uzcfg->hwcfg.usmin = 0xecf;
+	}
+	hwzram_write_register(hwz,
+			      ENC_DSUS,(uzcfg->hwcfg.dsmax << 16) |
+			      (uzcfg->hwcfg.usmin));
+	if (uzcfg->hwcfg.enc_intf_usmargin < (uzcfg->hwcfg.usmin + 0x111)) {
+		uzcfg->hwcfg.enc_intf_usmargin = uzcfg->hwcfg.usmin + 0x111;
+	}
+	else if (uzcfg->hwcfg.enc_intf_usmargin > 0xfa0) {
+		uzcfg->hwcfg.enc_intf_usmargin	= 0xfa0;
+	}
+	hwzram_write_register(hwz, ENC_INTF_USMARGIN,
+			      uzcfg->hwcfg.enc_intf_usmargin);
+	//hwzram_write_register(hwz, ENC_DSUS,dsmx_usmin);
+	//intf_us_margin = dsmx_usmin
+	//hwzram_write_register(hwz, ENC_INTF_USMARGIN,0xfe0);
+	/*hwzram_write_register(hwz, ENC_INTF_RD_THR,block_size+(block_size>>2));  //1.25*blksize
+	  hwzram_write_register(hwz, ENC_INTF_WR_THR,block_size+(block_size>>2));*/
+	hwzram_write_register(hwz, ENC_INTF_RD_THR, uzcfg->blksize + 128);
+	val = (uzcfg->limitSize+128) >= 0x20000 ? 0x1ffff :
+		(uzcfg->limitSize+128);
+	hwzram_write_register(hwz, ENC_INTF_WR_THR,val);
+
+	//hwzram_write_register(hwz, ENC_TMO_THR,0xFFFFFFFF);  // for latency test
+	//hwzram_write_register(hwz, DEC_TMO_THR,0xFFFFFFFF);  // for latency test
+
+	if (uzcfg->hybrid_decode){
+		hwzram_write_register(hwz, DEC_TMO_THR,0xFFFFFFFF);
+	}
+#if defined(MT5891)
+			      hwzram_write_register(hwz, ENC_AXI_PARAM0,0x01023023);
+	hwzram_write_register(hwz, DEC_AXI_PARAM0, 0x01023023);
+	hwzram_write_register(hwz, ENC_AXI_PARAM1, 0x1);
+	hwzram_write_register(hwz, DEC_AXI_PARAM1, 0x1);
+	hwzram_write_register(hwz, ENC_AXI_PARAM2, 0x100);
+	hwzram_write_register(hwz, DEC_AXI_PARAM2, 0x100);
+	hwzram_write_register(hwz, ENC_INTF_BUS_BL, 0x0404);
+	hwzram_write_register(hwz, DEC_INTF_BUS_BL, 0x0404);
+#else	    // end 5891 axi parameters
+	hwzram_write_register(hwz, ENC_AXI_PARAM1, 0x10);
+	hwzram_write_register(hwz, DEC_AXI_PARAM1, 0x10);
+
+#endif
+
+	hwzram_write_register(hwz, ENC_INT_MASK, 0x4); //mask exceed limitsize irq for simu
+
+	switch(uzcfg->hwcfg_sel){
+	case HWCFG_INTF_BUS_BL:
+		hwzram_write_register(hwz,
+				      ENC_INTF_BUS_BL,
+				      uzcfg->hwcfg.intf_bus_bl);
+		hwzram_write_register(hwz,
+				      DEC_INTF_BUS_BL,
+				      uzcfg->hwcfg.intf_bus_bl);
+		break;
+	case HWCFG_TMO_THR:
+		hwzram_write_register(hwz, ENC_TMO_THR,uzcfg->hwcfg.tmo_thr);
+		hwzram_write_register(hwz, DEC_TMO_THR,uzcfg->hwcfg.tmo_thr);
+		break;
+	case HWCFG_ENC_DSUS:
+		hwzram_write_register(hwz, ENC_DSUS,uzcfg->hwcfg.enc_dsus);
+		break;
+	case HWCFG_ENC_LIMIT_LENPOS:
+		hwzram_write_register(hwz, ENC_LIMIT_LENPOS,
+				      (uzcfg->limitSize << 8) |
+				      uzcfg->hwcfg.lenpos_max);
+		hwzram_write_register(hwz, ENC_INT_MASK,0x4);
+		break;
+	case HWCFG_ENC_INTF_USMARGIN:
+		hwzram_write_register(hwz, ENC_INTF_USMARGIN,
+				      uzcfg->hwcfg.enc_intf_usmargin);
+		break;
+	case HWCFG_AXI_MAX_OUT:
+		axi_max_rout = (uzcfg->hwcfg.axi_max_out & 0xFF000000) |
+			0x00023023; //0x00023023:default value in [23:0]
+		axi_max_wout = uzcfg->hwcfg.axi_max_out & 0x000000FF;
+		hwzram_write_register(hwz, ENC_AXI_PARAM0,axi_max_rout);
+		hwzram_write_register(hwz, DEC_AXI_PARAM0,axi_max_rout);
+		hwzram_write_register(hwz, ENC_AXI_PARAM1,axi_max_wout);
+		hwzram_write_register(hwz, DEC_AXI_PARAM1,axi_max_wout);
+		break;
+	case HWCFG_INTF_SYNC_VAL:
+		hwzram_write_register(hwz, ENC_INTF_SYNC_VAL,
+				      uzcfg->hwcfg.intf_sync_val);
+		hwzram_write_register(hwz, DEC_INTF_SYNC_VAL,
+				      uzcfg->hwcfg.intf_sync_val);
+		break;
+	case HWCFG_DEC_DBG_INBUF_SIZE:
+		hwzram_write_register(hwz, DEC_DBG_INBUF_SIZE,
+				      (uzcfg->hwcfg.dec_dbg_inbuf_size &
+				       0x1FFFF));
+		break;
+	case HWCFG_DEC_DBG_OUTBUF_SIZE:
+		hwzram_write_register(hwz, DEC_DBG_OUTBUF_SIZE,
+				      (uzcfg->hwcfg.dec_dbg_outbuf_size &
+				       0x1FFFF));
+		break;
+	case HWCFG_DEC_DBG_INNERBUF_SIZE:
+		hwzram_write_register(hwz, DEC_DBG_INNERBUF_SIZE,
+				      (uzcfg->hwcfg.dec_dbg_innerbuf_size &
+				       0x7F));
+		break;
+	case HWCFG_CORNER_CASE:
+	{
+		UInt32	lenpos_max;
+
+		//UFOZIP_REG_PRT(fp_apb,"ini set %03x\tsign %08x\n",0xfff,0xffffffff);
+		hwzram_write_register(hwz, ENC_DCM,1);
+		lenpos_max = 0x2;
+		hwzram_write_register(hwz, ENC_LIMIT_LENPOS,
+				      (uzcfg->limitSize << 8)|lenpos_max);
+		hwzram_write_register(hwz, ENC_INTF_RD_THR,
+				      uzcfg->blksize + 128);
+		val = (uzcfg->limitSize + 128) >= 0x20000 ? 0x1ffff :
+			(uzcfg->limitSize + 128);
+		hwzram_write_register(hwz, ENC_INTF_WR_THR,val);
+
+		//hwzram_write_register(hwz, ENC_TMO_THR,0xFFFFFFFF);  // for latency test
+		//hwzram_write_register(hwz, DEC_TMO_THR,0xFFFFFFFF);  // for latency test
+
+#if defined(MT5891)
+		hwzram_write_register(hwz, ENC_AXI_PARAM0, 0x08023023);
+		hwzram_write_register(hwz, DEC_AXI_PARAM0, 0x08023023);
+		hwzram_write_register(hwz, ENC_AXI_PARAM1, 0x1);
+		hwzram_write_register(hwz, DEC_AXI_PARAM1, 0x1);
+		hwzram_write_register(hwz, ENC_AXI_PARAM2, 0x100);
+		hwzram_write_register(hwz, DEC_AXI_PARAM2, 0x100);
+		hwzram_write_register(hwz, ENC_INTF_BUS_BL, 0x0404);
+		hwzram_write_register(hwz, DEC_INTF_BUS_BL, 0x0404);
+#else	    // end 5891 axi parameters
+		hwzram_write_register(hwz, ENC_AXI_PARAM1, 0x10);
+		hwzram_write_register(hwz, DEC_AXI_PARAM1, 0x10);
+#endif
+
+		hwzram_write_register(hwz, ENC_INT_MASK, 0x4); //mask exceed limitsize irq for simu
+
+		hwzram_write_register(hwz, ENC_INTF_BUS_BL, 0x0202);
+		hwzram_write_register(hwz, DEC_INTF_BUS_BL, 0x0202);
+
+		axi_max_rout = 0x01023023; //0x01000000 | 0x00023023; //0x00023023:default value in [23:0]
+		axi_max_wout = 0x1; //tc_data & 0x000000FF;
+		hwzram_write_register(hwz, ENC_AXI_PARAM0, axi_max_rout);
+		hwzram_write_register(hwz, DEC_AXI_PARAM0, axi_max_rout);
+		hwzram_write_register(hwz, ENC_AXI_PARAM1, axi_max_wout);
+		hwzram_write_register(hwz, DEC_AXI_PARAM1, axi_max_wout);
+
+
+		hwzram_write_register(hwz, DEC_DBG_INBUF_SIZE, 0x130);
+		hwzram_write_register(hwz, DEC_DBG_OUTBUF_SIZE, 0x330);
+		hwzram_write_register(hwz, DEC_DBG_INNERBUF_SIZE, 0x2);
+
+		hwzram_write_register(hwz, DEC_INT_MASK, 0xFFFFFFDE);  // open only dec done and rst_done
+		hwzram_write_register(hwz, ENC_INT_MASK, 0xFFFFFFDE);  // open only dec done and rst_done
+	}
+	break;
+	}
+	if (uzcfg->hybrid_decode){
+		uzcfg->dictsize	= DEC_DICTSIZE;
+	} else{
+		if (uzcfg->dictsize >
+		    (USBUF_SIZE-uzcfg->hwcfg.enc_intf_usmargin)){
+			uzcfg->dictsize	= USBUF_SIZE -
+				uzcfg->hwcfg.enc_intf_usmargin - 48;
+		}
+	}
+	hwzram_write_register(hwz, DEC_CONFIG,(uzcfg->blksize >> 4) |
+			      (uzcfg->refbyte_flag << 20) |
+			      (uzcfg->hybrid_decode << 21));
+  hwzram_write_register(hwz, DEC_CONFIG2,uzcfg->dictsize);
+
+  hwzram_write_register(hwz, DEC_DBG_INBUF_SIZE,uzcfg->hwcfg.dec_dbg_inbuf_size);
+	hwzram_write_register(hwz, DEC_INT_MASK,0xFFFFFFDA);  // open only dec done dec_error and rst_done
+	if(uzcfg->batch_mode==3)
+    {
+hwzram_write_register(hwz, ENC_INT_MASK,0xFFFFFF9E);
+}  // open only enc done and rst_done
+  else
+    {
+hwzram_write_register(hwz, ENC_INT_MASK,0xFFFFFFDE);
+}  // open only enc done and rst_done
+
+hwzram_write_register(hwz, ENC_PROB_STEP ,(uzcfg->dictsize<<15)|(uzcfg->hashmask<<2)|uzcfg->probstep);
+	hwzram_write_register(hwz, DEC_PROB_STEP ,uzcfg->probstep);
+
+}
+
+
 static void hwzram_platform_init(struct hwzram_impl *hwz,
 				 unsigned int vendor, unsigned int device)
 {
@@ -571,6 +787,45 @@ static void hwzram_platform_init(struct hwzram_impl *hwz,
 		hwzram_write_register(hwz, ZRAM_BUSCFG, 0x0030030030030000LL);
 		hwzram_write_register(hwz, ZRAM_PROT, 0);
 		hwzram_write_register(hwz, 0x118, 0x188LL);
+	} else if (vendor == ZRAM_VENDOR_ID_MEDIATEK) {
+		u32 batch_blocknum = 16;
+		int zip_blksize = 4096;
+		u32 limit_ii;
+
+		UFOZIP_CONFIG   uzip_config;
+		pr_devel("ufozip_hwInit start ...");
+
+		limit_ii = 4096;
+		pr_devel("UFOZIP test blksize=%x,limitsize=%x",
+			 zip_blksize,limit_ii);
+
+		uzip_config.compress_level  =   1;
+		//#if   NO_UNMATCH_BYTE
+		//  uzip_config.refbyte_flag    =   0;
+		//#else
+		uzip_config.refbyte_flag    =   1;
+		//#endif
+		uzip_config.hwcfg.lenpos_max    =   0x7e;
+		uzip_config.hwcfg.dsmax     =   0xff0;
+		uzip_config.hwcfg.usmin     =   0x0120;
+		uzip_config.hwcfg.enc_intf_usmargin =   uzip_config.hwcfg.usmin + 0x111;
+		uzip_config.hwcfg.dec_dbg_inbuf_size = 0x400;
+		uzip_config.componly_mode   =   0;
+		uzip_config.cutValue        =   8;//2;//zip_cutvalue;
+		uzip_config.blksize         =   zip_blksize;
+		uzip_config.dictsize        =   1<<10;
+		uzip_config.hashmask        =   2*1024-1;//HMASK;
+		uzip_config.limitSize       =   limit_ii;//4096;//uzip_config.blksize*2 - 1;
+		uzip_config.batch_mode      =   3;
+		//uzip_config.addrq_mode        =   1;
+		uzip_config.batch_blocknum  =   batch_blocknum;
+		uzip_config.batch_srcbuflen =   16*4096;
+		//uzip_config.batch_dstbuflen   =   7;
+		uzip_config.hwcfg_sel       =   HWCFG_NONE;
+		uzip_config.hwcfg.intf_bus_bl=  0x00000404;
+		uzip_config.probstep        =   0;
+		uzip_config.hybrid_decode = 0;
+		set_apb_default_normal(hwz, &uzip_config);
 	}
 
 }

@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "802450f4_c7b77ef6",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-06T12:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06d0cee_44106f97",
+      "range": {
+        "startLine": 659,
+        "startChar": 20,
+        "endLine": 659,
+        "endChar": 34
+      },
+      "revId": "010530ce1faa3c7eeaff3baef3cfc70a2e472287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40933818_cc6277e9",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 3

@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "20672434_b4e280f2",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 123
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T16:19:07Z",
+      "side": 1,
+      "message": "I agree with the upstream comments from Daniel Thompson that there are lots of folders here. Let\u0027s remove common/ and include/ first.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_67f972a8",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T16:19:07Z",
+      "side": 1,
+      "message": "I agree with the upstream comment that venc_if_create and venc_if_init can be combined. This function simply allocate the memory. This almost won\u0027t fail.\n\nMerge venc_if_create to venc_if_init. Merge venc_if_release to venc_if_deinit. Same for the decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_d4e9fcd6",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T16:19:07Z",
+      "side": 1,
+      "message": "There are so many layers. It\u0027s hard to understand the code.\n\nstruct mtk_vcodec_ctx {\n  unsigned long h_enc;\n}\n\nstruct venc_handle {\n  unsigned long drv_handle;\n};\n\nstruct venc_h264_handle {\n  struct venc_h264_vpu_inst vpu_inst;\n}\n\nstruct venc_h264_vpu_inst {\n  struct venc_h264_vpu_drv *drv;\n};\n\nLet\u0027s remove venc_handle. This will also be helpful if we want to remove venc_drv_if.c in the future. \n- mtk_vcodec_ctx.h_enc stores struct venc_h264_handle or venc_vp8_handle.\n- Move struct venc_common_if *enc_if to mtk_vcodec_ctx.\n- Pass struct mtk_vcodec_ctx* to venc_if_init, venc_if_encode, venc_if_deinit, and venc_if_release.\n- Remove venc_handle.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20fc847c_2cc47367",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 123

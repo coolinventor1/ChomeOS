@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e027ccf2_ead1a720",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 131
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-06T13:12:48Z",
+      "side": 1,
+      "message": "s/void */struct venc_vp8_handle */\n\nSame for vp8_enc_vpu_set_param, vp8_enc_vpu_encode, and vp8_enc_vpu_deinit.\n\nSee my reason in https://chromium-review.googlesource.com/#/c/296186/76/drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+      "revId": "f58511ac2ee89fd47378c990c5cbfb0896331a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

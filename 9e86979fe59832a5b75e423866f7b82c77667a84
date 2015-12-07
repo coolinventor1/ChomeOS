@@ -46,6 +46,100 @@
       "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_c98b11d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T04:41:57Z",
+      "side": 1,
+      "message": "Actually, yes, I like to see a link to the maintainer\u0027s \u0027stable\u0027 tree in \"UPSTREAM (but not yet landed in Linus\u0027 tree\" patches.  This tells me the remote I should add to find the patch.\n\nThe idea is these branches are \"stable\", and the git hashes will not change once merged in Linus\u0027 tree.  At least, that is what usually happens, unless the maintainer has to rebase for some reason before posting a PULL request.\n\nThe git hashes in linux-next are, by definition, less stable, and are more likely to disappear from the linux-next tree.",
+      "parentUuid": "1b80d34d_6c62db1c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_14da540a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T04:41:57Z",
+      "side": 1,
+      "message": "Actually, yes, we do want this URL here for patches that have been \"accepted into an upstream maintainer\u0027s stable branch, but not yet merged into linus\u0027s tree\".  The idea is that the SHA here should not change - it will be the same even after the maintainer posts a PULL REQUEST, and it is merged by Linus.  The url here let\u0027s us find the patch and verify it until the PR is posted and merged.\n\nThe SHA in linux-next are notoriously unstable, so the maintainer\u0027s tree is preferred.\n\nOf course, the maintainer may still need to rebase and/or otherwise change their branch, so these not-yet-merged SHA\u0027s may actually change... but it shouldn\u0027t be that big a deal, this is really just some \u0027best effort\u0027 documentation so our future selves can figure out the history/origin of the patch.",
+      "parentUuid": "1b80d34d_6c62db1c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_ac334335",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T04:41:57Z",
+      "side": 1,
+      "message": "tiny nit - can you indent the url by one more space:\n\n(cherry picked ...\n https://...\n)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_0ada3b0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T04:41:57Z",
+      "side": 1,
+      "message": "nit: it would be helpful to explicitly state the exact commands used to test your patches, and the expected output, so somebody can reproduce your test and see the same results.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

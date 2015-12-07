@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "802450f4_27f77af8",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-12-07T09:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802450f4_e75f224c",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20156484_441f0e99",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 77
@@ -82,6 +106,30 @@
       "writtenOn": "2015-12-07T03:11:56Z",
       "side": 1,
       "message": "If these functions are all provided via venc_h264_if they can all be static.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 3
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_16f25c55",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-12-07T09:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20156484_441f0e99",
       "range": {
         "startLine": 264,
         "startChar": 0,

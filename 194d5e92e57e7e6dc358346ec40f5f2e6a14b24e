@@ -298,6 +298,23 @@
     },
     {
       "key": {
+        "uuid": "802450f4_4729ce78",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-07T06:22:27Z",
+      "side": 1,
+      "message": "union h_enc {\n  venc_h264_handle *h264e;\n  venc_vp8_handle *vp8e;\n}\nWe can use union. Then there\u0027s no need to use unsigned long and casting. Is there a reason to use pointer and not plain data here? That is,\nunion h_enc {\n  venc_h264_handle h264e;\n  venc_vp8_handle vp8e;\n}\nThought?\n\n\nSame for h_dec for the decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e027ccf2_cace6382",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123

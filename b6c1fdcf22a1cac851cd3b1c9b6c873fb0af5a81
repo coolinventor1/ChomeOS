@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20672434_541fac98",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "Please do not use \"unsigned long *handle\" like this.\nJust define a common struct that encoders can define.",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_29ce2d3a",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/mtk_vpu_venc_h264.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "Hmm.  Maybe these should be explicitly annotaded as \u0027packed\u0027 if the byte structure is shared between different processors.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_e75f224c",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "Use inline functions, or nothing at all since these helpers do not provide much value.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_441f0e99",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "If these functions are all provided via venc_h264_if they can all be static.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 3
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_ec038b50",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 478,
+        "endChar": 7
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_081b67bf",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t look very useful.  Just export the struct if you need it to be global... although, I doubt this is really what we want.\n\nI think this approach is backwards;  mtk_venc_h264, like the other codecs should be registering itself with a common mtk-vcodec layer, and passing in its callbacks (\u0026venc_h264_if) and its general \"mtk_codec\" struct.  Common layer code can then call these handlers as it needs, passing back in the provided context struct.  This context struct would be a member of the per-codec struct (struct mtk_venc_h264), and the handlers would restore the struct mtk_venc_h264 using container_of().",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 1
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_c453fe5d",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "This isn\u0027t a \"handle\", just call this:\n\nstruct mtk_venc_h264",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f7809a_eb037150",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "Use struct device *dev everywhere, not platform_device.\nIt should not matter, except during probe(), that this device was a platform_device.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_28162b97",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T03:11:56Z",
+      "side": 1,
+      "message": "These functions should all probably be named something like:\n\n mtk_venc_h264_*()",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

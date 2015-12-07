@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_53a5c4db",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36892e3b_76bf461f",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 23
+      },
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_454a8da9",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 95
@@ -367,6 +391,24 @@
       "writtenOn": "2015-11-03T03:46:48Z",
       "side": 1,
       "message": "80-cols please",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bf20354_26e562cc",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161fca56_454a8da9",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -390,6 +432,24 @@
     },
     {
       "key": {
+        "uuid": "7bf54f3c_13d61c46",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63612de_7c966671",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63612de_bcb4ce0d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 95
@@ -401,6 +461,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "remove",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfc0b2b_e16be0c3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63612de_bcb4ce0d",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -424,6 +502,24 @@
     },
     {
       "key": {
+        "uuid": "1b06130b_1f97472c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 95
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "It is security information.\nWe can only document bit that enable/disable 4k decoder.",
+      "parentUuid": "765c8636_562dba84",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7643a650_c72c59d6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 95
@@ -435,6 +531,24 @@
       "writtenOn": "2015-11-03T02:02:51Z",
       "side": 1,
       "message": "Can encoder work without VPU? If not, we should remove these ifdef CONFIG_MEDIATEK_VPU.",
+      "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf75749_40ae105a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7643a650_c72c59d6",
       "revId": "8f6fa525c599fcefcdc60eae06f775288e42f736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

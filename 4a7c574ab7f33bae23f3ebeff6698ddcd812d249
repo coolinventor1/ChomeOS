@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20eac4c4_1f3fe798",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-12-07T19:51:03Z",
+      "side": 1,
+      "message": "I think this should be a BACKPORT patch since it\u0027s not the same as the UPSTREAM one (changes in drivers/mmc/core/mmc_ops.c)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "4a7c574ab7f33bae23f3ebeff6698ddcd812d249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

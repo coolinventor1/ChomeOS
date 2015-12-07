@@ -201,6 +201,12 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 /* tear down hardware block */
 void hwzram_impl_destroy(struct hwzram_impl *hwz);
 
+/* returns true if this implementation supports compression */
+bool hwzram_impl_supports_compr(struct hwzram_impl *hwz);
+
+/* returns true if this implementation supports decompression */
+bool hwzram_impl_supports_decompr(struct hwzram_impl *hwz);
+
 
 /*
  * start a compression, returns non-zero if fifo is full

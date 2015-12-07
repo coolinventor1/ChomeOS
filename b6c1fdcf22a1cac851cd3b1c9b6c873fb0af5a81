@@ -254,6 +254,30 @@
       "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_d63904ad",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-12-07T12:02:56Z",
+      "side": 1,
+      "message": "I think these keep original named are better. Because these function are written in venc_h264_vpu.c. We can easy to trace these function code in venc_h264_vpu.c clearly.",
+      "parentUuid": "a02154e4_28162b97",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

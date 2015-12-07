@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20fc847c_6c6cbb13",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-12-07T08:41:14Z",
+      "side": 1,
+      "message": "Bit 15 seems to be undefined for Fermi. And anyway this function is not called outside of gk20a/gm20b, so you can just rename this function to have a gk104 prefix (and move it to the correct file) and just discard the gf100 support.",
+      "revId": "01b0cc233579eb7cd09106a6318a880b099bad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f7809a_eb09b143",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gk104.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2015-12-07T08:41:14Z",
+      "side": 1,
+      "message": "This should be 0x8000 really. State CTX_STATUS_VALID (0x1 \u003c\u003c 13) is not considered to be an active state, contrary to the (CTXSW_LOAD, CTXSW_SAVE and CTXSW_SWITCH states. So 0x8000 is the correct value here.",
+      "range": {
+        "startLine": 214,
+        "startChar": 41,
+        "endLine": 214,
+        "endChar": 47
+      },
+      "revId": "01b0cc233579eb7cd09106a6318a880b099bad17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

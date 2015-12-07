@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "c02ac8be_69494546",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "802450f4_67f972a8",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20672434_d4e9fcd6",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 123
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "e027ccf2_aa4ccfc5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Our first version use do not use encode thread and has flag to  switch to use encode thread.\nI will remove this.\nWe need this for multiple instances, so qbuf will not be blocked in waiting encode HW.",
+      "parentUuid": "60c67c32_6e76cfbb",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80dff0f1_8f2d35d5",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -115,6 +151,30 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "s/create/is created/",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_09ac0963",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80dff0f1_8f2d35d5",
       "range": {
         "startLine": 89,
         "startChar": 52,
@@ -144,6 +204,24 @@
     },
     {
       "key": {
+        "uuid": "606d9c10_b60f2849",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b5d4ad_086067b4",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00cb003e_4b72e5ef",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -155,6 +233,24 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "vdec had sps/pps header parsed or venc had sps/pps header encoded.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20156484_242012df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00cb003e_4b72e5ef",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -178,6 +274,24 @@
     },
     {
       "key": {
+        "uuid": "20156484_042516ef",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d004e4_ac85a3ee",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a02154e4_c8ce6f82",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -189,6 +303,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "Let\u0027s document this is only used by decoder. Same for MTK_STATE_RES_CHANGE.\n\n@MTK_STATE_FLUSH - vdec is flushing. Only used by decoder.\n@MTK_STATE_RES_CHANGE - vdec detect resolution change. Only used by decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_69b145b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02154e4_c8ce6f82",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -218,6 +350,30 @@
     },
     {
       "key": {
+        "uuid": "20156484_641a0aab",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80dff0f1_ef30812a",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40c17818_6dda550c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -229,6 +385,24 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "Merge MTK_STATE_CREATE and MTK_STATE_CONFIG to MTK_STATE_INIT.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_707bf0a1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c17818_6dda550c",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -252,6 +426,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_ab4cc9c5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0be4890_8909b944",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0bb4c9e_4a397321",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -263,6 +455,30 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "It seems this can be removed.",
+      "range": {
+        "startLine": 112,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 17
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f7809a_8b490db6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "e0bb4c9e_4a397321",
       "range": {
         "startLine": 112,
         "startChar": 1,
@@ -298,6 +514,30 @@
     },
     {
       "key": {
+        "uuid": "20672434_d42a9cb9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c67c32_aeb83790",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 16
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802450f4_4729ce78",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123
@@ -309,6 +549,24 @@
       "writtenOn": "2015-12-07T06:22:27Z",
       "side": 1,
       "message": "union h_enc {\n  venc_h264_handle *h264e;\n  venc_vp8_handle *vp8e;\n}\nWe can use union. Then there\u0027s no need to use unsigned long and casting. Is there a reason to use pointer and not plain data here? That is,\nunion h_enc {\n  venc_h264_handle h264e;\n  venc_vp8_handle vp8e;\n}\nThought?\n\n\nSame for h_dec for the decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_68c8232b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "The purpose to use unsigned long is that we don\u0027t want mtk_vcodec_drv.h include venc_h264_if.h and and venc_vp8_if.h\nSub-driver include v4l2 codec driver layer header file but v4l2 codec driver has no need to include sub-driver layer header file.\nWhen there is new sub-driver add-on, we only need to change venc_drv_if layer.",
+      "parentUuid": "802450f4_4729ce78",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -332,6 +590,24 @@
     },
     {
       "key": {
+        "uuid": "20672434_f4887808",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "One is for h264 encoder, one is for vp8 encoder\nThey use two different irq",
+      "parentUuid": "e027ccf2_cace6382",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "606d9c10_d68584ee",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -343,6 +619,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "Do we need this? I cannot think of a situation the state is not ERROR/ABORT and it\u0027s not FREE. If ctx-\u003eh_enc is not NULL (venc_if_release not called), it should be a bug?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_901ad454",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "In case user space continue calling start_streaming for a specific ctx instance.\nIt could prevent driver continue create handle",
+      "parentUuid": "606d9c10_d68584ee",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -366,6 +660,24 @@
     },
     {
       "key": {
+        "uuid": "606d9c10_362af871",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606d9c10_f6888008",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20156484_44c38e5d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -383,6 +695,24 @@
     },
     {
       "key": {
+        "uuid": "20fc847c_cc2a0fba",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20156484_44c38e5d",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0087464_f0f2408f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -394,6 +724,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "All the errors should already return early in this function. This check is not needed? Please explain why if we need this.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_f4099843",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "will remove it",
+      "parentUuid": "a0087464_f0f2408f",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -423,6 +771,30 @@
     },
     {
       "key": {
+        "uuid": "c02ac8be_e917f52a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b5d4ad_c859ef0b",
+      "range": {
+        "startLine": 1156,
+        "startChar": 5,
+        "endLine": 1156,
+        "endChar": 10
+      },
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60af5c62_269a3651",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -434,6 +806,24 @@
       "writtenOn": "2015-12-04T09:12:10Z",
       "side": 1,
       "message": "If we use workqueue (USE_ENCODE_THREAD\u003d1), we can use flush_workqueue and wait until all the works are aborted.\n\nIf we don\u0027t use workqueue (USE_ENCODE_THREAD\u003d0), when this function is called, v4l2-mem2mem.c has already cancelled the jobs (see v4l2_m2m_cancel_job() in v4l2-mem2mem.c). There\u0027s no need to wait.\n\nSo MTK_STATE_RUNNING can be removed completely. Right?",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_e96535f3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Since encode work thread shared with all encode instance.\nIt cannot just flush_workqueue.\nI change to queue a job for stopping ctx, after work thread process that job, it will send signal to stop_streaming.",
+      "parentUuid": "60af5c62_269a3651",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -457,6 +847,24 @@
     },
     {
       "key": {
+        "uuid": "a02154e4_68df83fa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fc847c_0cc9b77f",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "606d9c10_967b0cce",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -468,6 +876,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "No need to check fourcc again. We should already verify the format in venc_if_create. Remove the switch / case. Call venc_if_release directly.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f7809a_cb85d5ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606d9c10_967b0cce",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -491,6 +917,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_6b6ca113",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Original design that after ERROR/ABORT, it means that something wrong happen in hw.\nThe only way to recover is close and open ctx again.\nBut reviewer mention that cleanup-on-error in start/stop streaming function.\nI think MTK_STATE_FREE is still needed here in case that user space call call start_streaming after stop_streaming without close ctx",
+      "parentUuid": "a0087464_d0ef3ca9",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20fc847c_8cd48712",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 123
@@ -502,6 +946,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "s/MTK_STATE_CONFIG/MTK_STATE_INIT/ after removing MTK_STATE_CONFIG.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "606d9c10_162ffc81",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fc847c_8cd48712",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -525,6 +987,24 @@
     },
     {
       "key": {
+        "uuid": "20fc847c_4c9a9f51",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606d9c10_3672f8ee",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a02154e4_e8ba53e0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 123
@@ -542,6 +1022,24 @@
     },
     {
       "key": {
+        "uuid": "a0087464_f0b52009",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02154e4_e8ba53e0",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c02ac8be_29390d23",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 123
@@ -553,6 +1051,24 @@
       "writtenOn": "2015-12-06T08:42:42Z",
       "side": 1,
       "message": "We should set WQ_FREEZABLE flag to the workqueue. When mtk_vcodec_venc_suspend is called, the works of all freezable workqueues have finished and new works are put in a delayed list. So we don\u0027t need to do anything in suspend / resume. Remove mtk_vcodec_venc_suspend, mtk_vcodec_venc_resume, mtk_vcodec_venc_pm_ops, mtk_vcodec_clean_dev_int_flags, mtk_vcodec_dev.enter_suspend, and MTK_INST_WORK_THREAD_SUSPEND_DONE. Same for the decoder.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a02154e4_c8a14f66",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-07T09:00:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02ac8be_29390d23",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

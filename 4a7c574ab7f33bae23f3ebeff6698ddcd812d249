@@ -22,6 +22,30 @@
       "revId": "4a7c574ab7f33bae23f3ebeff6698ddcd812d249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0b50cdb_bde52bcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-07T20:14:47Z",
+      "side": 1,
+      "message": "I left the commit message in-tact since it\u0027s a cherry-pick from ToT.  Anyway, it\u0027s really a test-only patch for the stabilize branch.",
+      "parentUuid": "20eac4c4_1f3fe798",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "4a7c574ab7f33bae23f3ebeff6698ddcd812d249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

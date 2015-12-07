@@ -94,6 +94,30 @@
       "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40db3839_fdf167fb",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-12-07T19:03:05Z",
+      "side": 1,
+      "message": "I think the only thing regcache saves us is some register writes if, for example, userspace sets the same mode back to back.\n\nI\u0027d also be okay turning off regcache for this driver.",
+      "parentUuid": "20156484_8462a619",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 57
+      },
+      "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

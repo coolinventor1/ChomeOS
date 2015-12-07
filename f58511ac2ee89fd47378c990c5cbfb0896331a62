@@ -16,6 +16,24 @@
       "revId": "f58511ac2ee89fd47378c990c5cbfb0896331a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c02ac8be_a9e85da5",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 131
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-12-07T02:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e027ccf2_ead1a720",
+      "revId": "f58511ac2ee89fd47378c990c5cbfb0896331a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

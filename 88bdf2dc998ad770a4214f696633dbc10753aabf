@@ -16,6 +16,24 @@
       "revId": "88bdf2dc998ad770a4214f696633dbc10753aabf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_6cf95ba8",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_vpu.h",
+        "patchSetId": 147
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2015-12-07T02:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606d9c10_569a1451",
+      "revId": "88bdf2dc998ad770a4214f696633dbc10753aabf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

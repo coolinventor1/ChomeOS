@@ -141,6 +141,30 @@
       "revId": "1135f93eef66cef4a6960603af9266fe9997dba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20fc847c_0c2537ef",
+        "filename": "drivers/soc/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-07T04:28:19Z",
+      "side": 1,
+      "message": "If this can be accepted upstream, then I have no additional problem with this.\n\nBe sure to note this data in the commit message.",
+      "parentUuid": "60af5c62_8688ca07",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 21
+      },
+      "revId": "1135f93eef66cef4a6960603af9266fe9997dba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

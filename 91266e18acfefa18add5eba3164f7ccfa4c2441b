@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a02154e4_08488762",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-07T12:17:30Z",
+      "side": 1,
+      "message": "OK. Will remove.",
+      "parentUuid": "e0bb4c9e_ea30672a",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80b8d0a7_0724d6a0",
         "filename": "drivers/base/regmap/regmap-mfi.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-04T16:31:53Z",
       "side": 1,
       "message": "Maybe we could make the callback take a pointer to regmap_mfi_context struct and just perform write back for given mfi ctx?\n\nI would see the caller of this regmap_mfi_cb() receiving all the mfi contexts of its interest by some way and then just call this in a loop on all the contexts it has.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "802450f4_2a161f97",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-07T12:17:30Z",
+      "side": 1,
+      "message": "Actually as per the requirements, caller has no direct mapping with MFI clients, on each cb trigger, we have to perform write-back on all the registered MFI clients, so running the loop here only.\n\nAnd moving loop to the caller won\u0027t need \"struct regmap_mfi_context\" to be public (regmap.h)?",
+      "parentUuid": "80b8d0a7_0724d6a0",
       "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +117,24 @@
       "writtenOn": "2015-12-04T16:31:53Z",
       "side": 1,
       "message": "Why do we have to iterate over the list and look for mfi context if we already get it as an argument?",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_946824cd",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-07T12:17:30Z",
+      "side": 1,
+      "message": "Agreed, will remove.",
+      "parentUuid": "40c17818_ede5e5cb",
       "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_4b80c5b0",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-07T12:17:30Z",
+      "side": 1,
+      "message": "Duplicate entry check is there @L142 above in regmap_mfi_get_ctx(), but yes, its needed here too.\n\nI thought to merge both the functions, but \"regmap\" is not available at that time, so calling it after \" __regmap_init\" call.",
+      "parentUuid": "a0b5d4ad_e8839329",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b5d4ad_8890d76c",
         "filename": "drivers/base/regmap/regmap-mfi.c",
         "patchSetId": 3
@@ -200,6 +272,24 @@
       "writtenOn": "2015-12-04T16:31:53Z",
       "side": 1,
       "message": "Don\u0027t you also need .write and .read? Read would be analogous to gather_write with the difference that only single register would be written, while .read could just call regmap_read() on the original regmap and return directly.",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_8abe2b7d",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1120708
+      },
+      "writtenOn": "2015-12-07T12:17:30Z",
+      "side": 1,
+      "message": "I think regmap core driver, falls back to default direct regmap functions, if it doesn\u0027t find its backend implementations. Isn\u0027t it correct?",
+      "parentUuid": "a0b5d4ad_8890d76c",
       "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

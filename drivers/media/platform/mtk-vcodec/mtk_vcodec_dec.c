@@ -258,18 +258,15 @@ static void mtk_vdec_flush_decoder(struct mtk_vcodec_ctx *ctx)
 	bool res_chg;
 	int ret = 0;
 
-	mtk_v4l2_debug(1, "[%d]", ctx->idx);
-
 	ret = vdec_if_decode(ctx, NULL, NULL, &res_chg);
 	if (ret)
 		mtk_v4l2_err("DecodeFinal failed");
 
 	clean_display_buffer(ctx);
 	clean_free_buffer(ctx);
-	ctx->state = MTK_STATE_FLUSH;
 }
 
-static bool mtk_vdec_check_res_change(struct mtk_vcodec_ctx *ctx)
+static bool mtk_vdec_pic_info_update(struct mtk_vcodec_ctx *ctx)
 {
 	int dpbsize;
 
@@ -281,13 +278,6 @@ static bool mtk_vdec_check_res_change(struct mtk_vcodec_ctx *ctx)
 		return false;
 	}
 
-	mtk_v4l2_debug(1,
-			 "[%d]->new(%d,%d), old(%d,%d), real(%d,%d)\n",
-			 ctx->idx, ctx->last_decoded_picinfo.pic_w,
-			 ctx->last_decoded_picinfo.pic_h,
-			 ctx->picinfo.pic_w, ctx->picinfo.pic_h,
-			 ctx->last_decoded_picinfo.buf_w,
-			 ctx->last_decoded_picinfo.buf_h);
 	if (ctx->last_decoded_picinfo.pic_w == 0 ||
 		ctx->last_decoded_picinfo.pic_h == 0 ||
 		ctx->last_decoded_picinfo.buf_w == 0 ||
@@ -309,8 +299,6 @@ static bool mtk_vdec_check_res_change(struct mtk_vcodec_ctx *ctx)
 		if (dpbsize == 0)
 			dpbsize = 1;
 		ctx->dpb_count = dpbsize;
-		ctx->state = MTK_STATE_RES_CHANGE;
-
 		return true;
 	}
 
@@ -442,7 +430,21 @@ void mtk_vdec_worker(struct work_struct *work)
 		clean_free_buffer(ctx);
 
 		if ((ret == 0) && (res_chg == true)) {
-			mtk_vdec_check_res_change(ctx);
+			mtk_vdec_pic_info_update(ctx);
+			/*
+			  * On encountering a resolution change in the stream. The
+			  * driver must first process and decode all remaining buffers
+			  * from before the resolution change point, so call flush
+			  * decode here
+			  */
+			mtk_vdec_flush_decoder(ctx);
+			/*
+			  * After all buffers containing decoded frames from
+			  * before the resolution change point ready to be
+			  * dequeued on the CAPTURE queue, the driver sends a
+			  * V4L2_EVENT_SOURCE_CHANGE event for source change
+			  * type V4L2_EVENT_SRC_CH_RESOLUTION
+			  */
 			mtk_vdec_queue_res_chg_event(ctx);
 		}
 	}
@@ -1186,11 +1188,14 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 	mtk_v4l2_debug(1, "[%d] (%d) state=(%x) ctx->decoded_frame_cnt=%d",
 			ctx->idx, q->type, ctx->state, ctx->decoded_frame_cnt);
 
-	mtk_vdec_flush_decoder(ctx);
-
 	if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		int i;
 		struct mtk_video_buf *buf;
+
+		if (ctx->state >= MTK_STATE_HEADER)
+			mtk_vdec_flush_decoder(ctx);
+
+		ctx->state = MTK_STATE_FLUSH;
 
 		dst_buf = v4l2_m2m_dst_buf_remove(ctx->m2m_ctx);
 		while (dst_buf) {
@@ -1243,6 +1248,11 @@ static int m2mops_vdec_job_ready(void *m2m_priv)
 
 	if (ctx->state == MTK_STATE_ABORT)
 		return 0;
+
+	if ((ctx->last_decoded_picinfo.pic_w != ctx->picinfo.pic_w) ||
+	    (ctx->last_decoded_picinfo.pic_h != ctx->picinfo.pic_h)) {
+		return 0;
+	}
 
 	return 1;
 }

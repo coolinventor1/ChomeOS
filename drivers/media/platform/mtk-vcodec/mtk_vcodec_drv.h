@@ -94,8 +94,6 @@ enum mtk_instance_type {
  * @MTK_STATE_HEADER - vdec had sps/pps header parsed or venc
  *			had sps/pps header encoded
  * @MTK_STATE_FLUSH - vdec is flushing. Only used by decoder
- * @MTK_STATE_RES_CHANGE - vdec detect resolution change.
- * 			Only used by decoder
  * @MTK_STATE_ABORT - vcodec should be aborted
  */
 enum mtk_instance_state {
@@ -103,8 +101,7 @@ enum mtk_instance_state {
 	MTK_STATE_INIT = 1,
 	MTK_STATE_HEADER = 2,
 	MTK_STATE_FLUSH = 3,
-	MTK_STATE_RES_CHANGE = 4,
-	MTK_STATE_ABORT = 5,
+	MTK_STATE_ABORT = 4,
 };
 
 /**

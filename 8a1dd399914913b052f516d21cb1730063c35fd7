@@ -34,6 +34,24 @@
       "revId": "8a1dd399914913b052f516d21cb1730063c35fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a00954b1_2bd26525",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-12-08T19:45:41Z",
+      "side": 0,
+      "message": "Yes, this is power related.\n\nCould you please contact tbroch@ to check what is power usage with DSP enabled? We need numbers to learn how this feature affects battery life.",
+      "parentUuid": "6003dc91_c6c622bf",
+      "revId": "8a1dd399914913b052f516d21cb1730063c35fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

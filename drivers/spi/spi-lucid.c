@@ -168,7 +168,7 @@ static int lucid_spi_read_from_spi(struct spi_device *spi_dev, void* buffer,
  * @lucid_spi:			Driver data structure.
  *
  */
-static void lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
+static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
 {
 	int fill_buffer_id;
 	struct lucid_sensor_hub_raw_double_buffer *accel =
@@ -225,6 +225,7 @@ static void lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
 	wmb();
 
 	mutex_unlock(&lucid_spi->imu_lock);
+	return 0;
 }
 
 /**
@@ -237,15 +238,13 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 {
 	switch (lucid_spi->imu_packet->header.packet_type) {
 	case LUCID_SPI_PACKET_TYPE_IMU_DATA:
-		lucid_spi_fill_imu(lucid_spi);
-		break;
+		return lucid_spi_fill_imu(lucid_spi);
 	case LUCID_SPI_PACKET_TYPE_LEFT_FEATURE:
 	case LUCID_SPI_PACKET_TYPE_RIGHT_FEATURE:
 	case LUCID_SPI_PACKET_TYPE_FRAME_TIME:
 	default:
-		break;
+		return -EIO;
 	}
-	return 0;
 }
 
 /**
@@ -272,7 +271,9 @@ void lucid_spi_wq_func(struct work_struct *work)
 		lucid_spi->char_buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;
 		lucid_spi_debug("Myriad output: %s\n", lucid_spi->char_buffer);
 	} else {
-		lucid_spi_parse_packet(lucid_spi);
+		int ret = lucid_spi_parse_packet(lucid_spi);
+		if (ret)
+			return;
 	}
 	lucid_spi->data_ready = true;
 	wake_up_poll(&lucid_spi->wait_queue_poll, POLLIN);
@@ -539,6 +540,7 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	// Wait until data is ready.
 	wait_event_interruptible(lucid_spi->wait_queue_read,
 				 lucid_spi->data_ready);
+	lucid_spi->data_ready = false;
 
 	if (lucid_spi->factory_test) {
 		int string_len = strlen(lucid_spi->buffer) + 1;
@@ -572,7 +574,6 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 		uncopied_bytes = copy_to_user(buf, &out, sizeof(out));
 		mutex_unlock(&lucid_spi->imu_lock);
 	}
-	lucid_spi->data_ready = false;
 	return len - uncopied_bytes;
 }
 

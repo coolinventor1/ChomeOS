@@ -42,7 +42,7 @@
 
 /* Globals */
 static int hwzram_major;
-static struct hwzram *hwzram_devices;
+static struct hwzram_drv *hwzram_devices;
 
 /* Module params (documentation at end) */
 static unsigned int num_devices = 1;
@@ -51,27 +51,27 @@ static unsigned int num_devices = 1;
 static ssize_t hwzram_attr_##name##_show(struct device *d,		\
 				struct device_attribute *attr, char *b)	\
 {									\
-	struct hwzram *hwzram = dev_to_hwzram(d);				\
+	struct hwzram_drv *hwzram = dev_to_hwzram(d);				\
 	return scnprintf(b, PAGE_SIZE, "%llu\n",			\
 		(u64)atomic64_read(&hwzram->stats.name));			\
 }									\
 static struct device_attribute dev_attr_##name =			\
 	__ATTR(name, S_IRUGO, hwzram_attr_##name##_show, NULL);
 
-static inline int init_done(struct hwzram *hwzram)
+static inline int init_done(struct hwzram_drv *hwzram)
 {
 	return hwzram->meta != NULL;
 }
 
-static inline struct hwzram *dev_to_hwzram(struct device *dev)
+static inline struct hwzram_drv *dev_to_hwzram(struct device *dev)
 {
-	return (struct hwzram *)dev_to_disk(dev)->private_data;
+	return (struct hwzram_drv *)dev_to_disk(dev)->private_data;
 }
 
 static ssize_t disksize_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	return scnprintf(buf, PAGE_SIZE, "%llu\n", hwzram->disksize);
 }
@@ -80,7 +80,7 @@ static ssize_t initstate_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	u32 val;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	down_read(&hwzram->init_lock);
 	val = init_done(hwzram);
@@ -92,7 +92,7 @@ static ssize_t initstate_show(struct device *dev,
 static ssize_t orig_data_size_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	return scnprintf(buf, PAGE_SIZE, "%llu\n",
 		(u64)(atomic64_read(&hwzram->stats.pages_stored)) << PAGE_SHIFT);
@@ -102,13 +102,13 @@ static ssize_t mem_used_total_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	u64 val = 0;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram)) {
-		/* struct hwzram_meta *meta = hwzram->meta; */
+		/* struct hwzram_drv_meta *meta = hwzram->meta; */
 		/* val = zs_get_total_pages(meta->mem_pool); */
-		val = hwzram_impl_get_total_used(hwzram->hwz);
+		val = hwzram_get_total_used(hwzram->hwz);
 	}
 	up_read(&hwzram->init_lock);
 
@@ -119,7 +119,7 @@ static ssize_t mem_limit_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	u64 val;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	down_read(&hwzram->init_lock);
 	val = hwzram->limit_pages;
@@ -133,7 +133,7 @@ static ssize_t mem_limit_store(struct device *dev,
 {
 	u64 limit;
 	char *tmp;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	limit = memparse(buf, &tmp);
 	if (buf == tmp) /* no chars parsed, invalid input */
@@ -150,7 +150,7 @@ static ssize_t mem_used_max_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	u64 val = 0;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	down_read(&hwzram->init_lock);
 	if (init_done(hwzram))
@@ -165,7 +165,7 @@ static ssize_t mem_used_max_store(struct device *dev,
 {
 	int err;
 	unsigned long val;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 
 	err = kstrtoul(buf, 10, &val);
 	if (err || val != 0)
@@ -222,7 +222,7 @@ static inline int is_partial_io(struct bio_vec *bvec)
 /*
  * Check if request is within bounds and aligned on hwzram logical blocks.
  */
-static inline int valid_io_request(struct hwzram *hwzram, struct bio *bio)
+static inline int valid_io_request(struct hwzram_drv *hwzram, struct bio *bio)
 {
 	u64 start, end, bound;
 
@@ -301,7 +301,7 @@ static void handle_zero_page(struct bio_vec *bvec)
  * caller should hold this table index entry's bit_spinlock to
  * indicate this index entry is accessing.
  */
-static void hwzram_free_page(struct hwzram *hwzram, size_t index)
+static void hwzram_free_page(struct hwzram_drv *hwzram, size_t index)
 {
 	struct hwzram_meta *meta = hwzram->meta;
 
@@ -313,8 +313,8 @@ static void hwzram_free_page(struct hwzram *hwzram, size_t index)
 	}
 
 	if (hwzram_get_obj_size(meta, index)) {
-		hwzram_impl_free_buffers(hwzram->hwz,
-				 meta->table[index].compressed_buffers);
+		hwzram_free_buffers(hwzram->hwz,
+				    meta->table[index].compressed_buffers);
 		memset(meta->table[index].compressed_buffers, 0,
 		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
@@ -347,7 +347,7 @@ static void hwzram_impl_decompr_cb(struct hwzram_impl_completion *cmpl)
 	kfree(cmpl);
 }
 
-static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
+static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 			    u32 index, int offset, struct bio *bio,
 			    bool last)
 {
@@ -387,8 +387,8 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 		 hwzram_get_obj_size(meta, index), copied);
 
 	if (copied)
-		ret = hwzram_impl_copy_buf(hwzram->hwz, page,
-				   meta->table[index].compressed_buffers);
+		ret = hwzram_copy_buf(hwzram->hwz, page,
+				      meta->table[index].compressed_buffers);
 	else {
 		int ret;
 		struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),
@@ -409,7 +409,7 @@ static int hwzram_bvec_read(struct hwzram *hwzram, struct bio_vec *bvec,
 		memcpy(cmpl->buffers, meta->table[index].compressed_buffers,
 		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
-		ret = hwzram_impl_decompress_page(hwzram->hwz, page, cmpl);
+		ret = hwzram_decompress_page(hwzram->hwz, page, cmpl);
 	}
 out:
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
@@ -417,7 +417,7 @@ out:
 	return ret;
 }
 
-static inline void update_used_max(struct hwzram *hwzram,
+static inline void update_used_max(struct hwzram_drv *hwzram,
 					const unsigned long pages)
 {
 	int old_max, cur_max;
@@ -434,7 +434,7 @@ static inline void update_used_max(struct hwzram *hwzram,
 
 static void hwzram_impl_compr_cb(struct hwzram_impl_completion *cmpl)
 {
-	struct hwzram *hwzram = cmpl->hwzram;
+	struct hwzram_drv *hwzram = cmpl->hwzram;
 	struct bio *bio = cmpl->data;
 	struct hwzram_meta *meta = hwzram->meta;
 	u32 index = cmpl->index;
@@ -481,7 +481,7 @@ static void hwzram_impl_compr_cb(struct hwzram_impl_completion *cmpl)
 	kfree(cmpl);
 }
 
-static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
+static int hwzram_bvec_write(struct hwzram_drv *hwzram, struct bio_vec *bvec, u32 index,
 			     int offset, struct bio *bio, bool last)
 {
 	int ret;
@@ -501,12 +501,12 @@ static int hwzram_bvec_write(struct hwzram *hwzram, struct bio_vec *bvec, u32 in
 	cmpl->hwzram = hwzram;
 	cmpl->data = bio;
 	cmpl->callback = hwzram_impl_compr_cb;
-	ret = hwzram_impl_compress_page(hwzram->hwz, bvec->bv_page, cmpl);
+	ret = hwzram_compress_page(hwzram->hwz, bvec->bv_page, cmpl);
 out:
 	return ret;
 }
 
-static int hwzram_bvec_rw(struct hwzram *hwzram, struct bio_vec *bvec, u32 index,
+static int hwzram_bvec_rw(struct hwzram_drv *hwzram, struct bio_vec *bvec, u32 index,
 			  int offset, struct bio *bio, bool last)
 {
 	int ret;
@@ -535,7 +535,7 @@ static int hwzram_bvec_rw(struct hwzram *hwzram, struct bio_vec *bvec, u32 index
  * @index: physical block index in PAGE_SIZE units
  * @offset: byte offset within physical block
  */
-static void hwzram_bio_discard(struct hwzram *hwzram, u32 index,
+static void hwzram_bio_discard(struct hwzram_drv *hwzram, u32 index,
 			     int offset, struct bio *bio)
 {
 	size_t n = bio->bi_iter.bi_size;
@@ -569,7 +569,7 @@ static void hwzram_bio_discard(struct hwzram *hwzram, u32 index,
 	}
 }
 
-static void hwzram_reset_device(struct hwzram *hwzram, bool reset_capacity)
+static void hwzram_reset_device(struct hwzram_drv *hwzram, bool reset_capacity)
 {
 	size_t index;
 	struct hwzram_meta *meta;
@@ -586,8 +586,8 @@ static void hwzram_reset_device(struct hwzram *hwzram, bool reset_capacity)
 	meta = hwzram->meta;
 	/* Free all pages that are still in this hwzram device */
 	for (index = 0; index < hwzram->disksize >> PAGE_SHIFT; index++) {
-		hwzram_impl_free_buffers(hwzram->hwz,
-					 meta->table[index].compressed_buffers);
+		hwzram_free_buffers(hwzram->hwz,
+				    meta->table[index].compressed_buffers);
 	}
 
 	hwzram_meta_free(hwzram->meta);
@@ -615,7 +615,7 @@ static ssize_t disksize_store(struct device *dev,
 {
 	u64 disksize;
 	struct hwzram_meta *meta;
-	struct hwzram *hwzram = dev_to_hwzram(dev);
+	struct hwzram_drv *hwzram = dev_to_hwzram(dev);
 	int err;
 
 	disksize = memparse(buf, NULL);
@@ -660,7 +660,7 @@ static ssize_t reset_store(struct device *dev,
 {
 	int ret;
 	unsigned short do_reset;
-	struct hwzram *hwzram;
+	struct hwzram_drv *hwzram;
 	struct block_device *bdev;
 
 	hwzram = dev_to_hwzram(dev);
@@ -696,7 +696,7 @@ out:
 	return ret;
 }
 
-static int __hwzram_make_request(struct hwzram *hwzram, struct bio *bio)
+static int __hwzram_make_request(struct hwzram_drv *hwzram, struct bio *bio)
 {
 	int offset;
 	u32 index;
@@ -774,7 +774,7 @@ out:
  */
 static void hwzram_make_request(struct request_queue *queue, struct bio *bio)
 {
-	struct hwzram *hwzram = queue->queuedata;
+	struct hwzram_drv *hwzram = queue->queuedata;
 
 	down_read(&hwzram->init_lock);
 	if (unlikely(!init_done(hwzram)))
@@ -798,7 +798,7 @@ error:
 static void hwzram_slot_free_notify(struct block_device *bdev,
 				unsigned long index)
 {
-	struct hwzram *hwzram;
+	struct hwzram_drv *hwzram;
 	struct hwzram_meta *meta;
 
 	hwzram = bdev->bd_disk->private_data;
@@ -812,13 +812,13 @@ static void hwzram_slot_free_notify(struct block_device *bdev,
 
 static void hwzram_release(struct gendisk *disk, fmode_t mode)
 {
-	struct hwzram *hwzram = disk->private_data;
+	struct hwzram_drv *hwzram = disk->private_data;
 	atomic_dec(&hwzram->nr_opens);
 }
 
 static int hwzram_open(struct block_device *bdev, fmode_t mode)
 {
-	struct hwzram *hwzram = bdev->bd_disk->private_data;
+	struct hwzram_drv *hwzram = bdev->bd_disk->private_data;
 	/*
 	 * Chromium OS specific behavior:
 	 * sys_swapon opens the device once to populate its swapinfo->swap_file
@@ -896,8 +896,8 @@ static struct attribute_group hwzram_disk_attr_group = {
 	.attrs = hwzram_disk_attrs,
 };
 
-static int create_device(struct hwzram *hwzram, int device_id,
-			 struct hwzram_impl *hwz)
+static int create_device(struct hwzram_drv *hwzram, int device_id,
+			 struct hwzram *hwz)
 {
 	int ret = -ENOMEM;
 
@@ -981,7 +981,7 @@ out:
 	return ret;
 }
 
-static void destroy_device(struct hwzram *hwzram)
+static void destroy_device(struct hwzram_drv *hwzram)
 {
 
 	if (!hwzram)
@@ -998,7 +998,7 @@ static void destroy_device(struct hwzram *hwzram)
 		blk_cleanup_queue(hwzram->queue);
 
 	if (hwzram->hwz)
-		hwzram_return_impl(hwzram->hwz);
+		hwzram_return(hwzram->hwz);
 }
 
 
@@ -1012,16 +1012,16 @@ int hwzram_create_devices(int num_devices)
 		return 0;
 	}
 	for (dev_id = 0; dev_id < max_num_devices; dev_id++) {
-		struct hwzram_impl *hwz;
+		struct hwzram *hwz;
 		if (hwzram_devices[dev_id].used)
 			continue;
 
-		hwz = hwzram_get_impl();
-		if (hwz) {
+		hwz = hwzram_get();
+		if (!IS_ERR(hwz)) {
 			ret = create_device(&hwzram_devices[dev_id], dev_id,
 					    hwz);
 			if (ret) {
-				hwzram_return_impl(hwz);
+				hwzram_return(hwz);
 				continue;
 			}
 			hwzram_devices[dev_id].used = true;
@@ -1053,7 +1053,7 @@ static int __init hwzram_init(void)
 	}
 
 	/* Allocate the device array and initialize each one */
-	hwzram_devices = kzalloc(num_devices * sizeof(struct hwzram), GFP_KERNEL);
+	hwzram_devices = kzalloc(num_devices * sizeof(struct hwzram_drv), GFP_KERNEL);
 	if (!hwzram_devices) {
 		ret = -ENOMEM;
 		goto unregister;
@@ -1073,7 +1073,7 @@ out:
 static void __exit hwzram_exit(void)
 {
 	int i;
-	struct hwzram *hwzram;
+	struct hwzram_drv *hwzram;
 
 	for (i = 0; i < num_devices; i++) {
 		hwzram = &hwzram_devices[i];

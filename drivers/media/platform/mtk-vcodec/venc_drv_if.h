@@ -87,6 +87,8 @@ enum venc_set_param_type {
  * @height: image height
  * @buf_width: buffer width
  * @buf_height: buffer height
+ * @crop_width: crop width
+ * @crop_height: crop height
  * @frm_rate: frame rate
  * @intra_period: intra frame period
  * @bitrate: target bitrate in kbps
@@ -99,6 +101,8 @@ struct venc_enc_prm {
 	unsigned int height;
 	unsigned int buf_width;
 	unsigned int buf_height;
+	unsigned int crop_width;
+	unsigned int crop_height;
 	unsigned int frm_rate;
 	unsigned int intra_period;
 	unsigned int bitrate;

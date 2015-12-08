@@ -754,7 +754,7 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 {
 	struct lucid_spi *lucid_spi;
 	int err;
-	lucid_spi_debug("SPI probe");
+	lucid_spi_info("SPI probe");
 
 	// Allocate space for our data.
 	lucid_spi = devm_kzalloc(&spi_dev->dev,
@@ -837,7 +837,7 @@ undo_cdev:
 static int lucid_spi_remove(struct spi_device *spi_dev)
 {
 	struct lucid_spi *lucid_spi = spi_get_drvdata(spi_dev);
-	lucid_spi_debug("SPI remove");
+	lucid_spi_info("SPI remove");
 	lucid_spi_undo_gpio(lucid_spi);
 	return 0;
 }
@@ -845,7 +845,7 @@ static int __init lucid_spi_init(void)
 {
 	int err;
 	err = spi_register_driver(&lucid_spi_driver);
-	lucid_spi_debug("SPI init %d", err);
+	lucid_spi_info("SPI init %d", err);
 	return err;
 }
 static void __exit lucid_spi_exit(void)

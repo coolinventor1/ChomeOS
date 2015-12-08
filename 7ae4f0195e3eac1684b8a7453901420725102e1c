@@ -421,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "e027ccf2_ea21a77e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-08T06:04:58Z",
+      "side": 1,
+      "message": "Do you mean this?\nlockdep_assert_held(\u0026cqctx-\u003etask_mutex);\nThanks.",
+      "parentUuid": "20672434_54cdec38",
+      "range": {
+        "startLine": 418,
+        "startChar": 23,
+        "endLine": 418,
+        "endChar": 29
+      },
+      "revId": "7ae4f0195e3eac1684b8a7453901420725102e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c02ac8be_29146d1d",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 19

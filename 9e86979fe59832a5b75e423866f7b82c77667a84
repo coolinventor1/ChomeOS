@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "e0b50cdb_4e19b354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2015-12-08T18:04:50Z",
+      "side": 1,
+      "message": "Well, that line is wrong anyway. That commit is in l2-mtd.git, not linux-mediatek...",
+      "parentUuid": "c02ac8be_c98b11d1",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "9e86979fe59832a5b75e423866f7b82c77667a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e027ccf2_0ada3b0a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

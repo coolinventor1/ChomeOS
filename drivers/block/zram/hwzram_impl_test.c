@@ -40,8 +40,8 @@ static int zram_long_test(struct hwzram *hwz, unsigned int iterations)
 {
 	int ret;
 	pr_devel("%s: running\n", __func__);
-	hwzram_impl_raw_test_prepare(hwz);
-	ret = zram_test_api_init(hwz, hwz);
+	hwzram_raw_test_prepare(hwz);
+	ret = zram_test_api_init(hwz->c_hwz, hwz->d_hwz);
 	if (ret) {
 		pr_devel("%s: zram_test_api_init() returned %d\n", __func__,
 			 ret);
@@ -50,7 +50,7 @@ static int zram_long_test(struct hwzram *hwz, unsigned int iterations)
 	num_pages = iterations;
 	ret = zram_test();
 	zram_test_api_destroy();
-	hwzram_impl_raw_test_reinit(hwz);
+	hwzram_raw_test_reinit(hwz);
 	return ret;
 }
 
@@ -59,8 +59,7 @@ static void single_compress_test_cb(struct hwzram_impl_completion *cmpl)
 	complete_all(cmpl->data);
 }
 
-
-static int __single_compress_test(struct hwzram_impl *hwz,
+static int __single_compress_test(struct hwzram *hwz,
 				  struct page *src_page,
 				  struct hwzram_impl_completion *cmpl)
 {
@@ -72,7 +71,7 @@ static int __single_compress_test(struct hwzram_impl *hwz,
 	cmpl->data = &compress_completion;
 	cmpl->callback = &single_compress_test_cb;
 
-	ret = hwzram_impl_compress_page(hwz, src_page, cmpl);
+	ret = hwzram_compress_page(hwz, src_page, cmpl);
 	if (ret)
 		goto out;
 
@@ -88,7 +87,7 @@ out:
 	return ret;
 }
 
-static int single_compress_test(struct hwzram_impl *hwz)
+static int single_compress_test(struct hwzram *hwz)
 {
 	struct hwzram_impl_completion cmpl;
 	int ret;
@@ -105,14 +104,14 @@ static int single_compress_test(struct hwzram_impl *hwz)
 	if (ret)
 		goto out;
 
-	hwzram_impl_free_buffers(hwz, cmpl.buffers);
+	hwzram_free_buffers(hwz, cmpl.buffers);
 out:
 	free_page((unsigned long)page_addr);
 
 	return ret;
 }
 
-static int combined_decompress_atomic_test(struct hwzram_impl *hwz)
+static int combined_decompress_atomic_test(struct hwzram *hwz)
 {
 	struct hwzram_impl_completion cmpl;
 	int ret;
@@ -152,13 +151,13 @@ static int combined_decompress_atomic_test(struct hwzram_impl *hwz)
 		ret = -1;
 		break;
 	case HWZRAM_COMPRESSED:
-		ret = hwzram_impl_decompress_page_atomic(hwz, dest_page,
+		ret = hwzram_decompress_page_atomic(hwz, dest_page,
 							 &cmpl);
 		/* TODO(sonnyrao) !!! do something with the result */
 		break;
 
 	case HWZRAM_COPIED:
-		ret = hwzram_impl_copy_buf(hwz, dest_page, cmpl.buffers);
+		ret = hwzram_copy_buf(hwz, dest_page, cmpl.buffers);
 		break;
 
 	case HWZRAM_ZERO:
@@ -176,7 +175,7 @@ static int combined_decompress_atomic_test(struct hwzram_impl *hwz)
 	}
 
 free_buffers:
-	hwzram_impl_free_buffers(hwz, cmpl.buffers);
+	hwzram_free_buffers(hwz, cmpl.buffers);
 
 free_src:
 	free_page((unsigned long)src_map);
@@ -190,9 +189,9 @@ free_dest:
 static int __init hwzram_impl_test_init(void)
 {
 	int ret = 0;
-	struct hwzram_impl *hwz = hwzram_get_impl();
+	struct hwzram *hwz = hwzram_get();
 
-	if (!hwz) {
+	if (IS_ERR(hwz)) {
 		pr_info("no zram implementations found\n");
 		ret = -ENODEV;
 		goto out;
@@ -209,12 +208,11 @@ static int __init hwzram_impl_test_init(void)
 
 	pr_info("all tests completed\n");
 out:
-	if (hwz)
-		hwzram_return_impl(hwz);
+	if (!IS_ERR(hwz))
+		hwzram_return(hwz);
 
 	if (ret) {
 		pr_info("test failed with %d\n", ret);
-		ret = -EIO;
 	}
 
 	return ret;

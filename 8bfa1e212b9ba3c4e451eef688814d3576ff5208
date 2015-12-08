@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60c91c79_0aa24b69",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-12-08T05:31:30Z",
+      "side": 1,
+      "message": "I do not think this is quite right: the workqueue code clears the pending bit before executing work\u0027s function. That means that work_pending() will return false when init it executing (as opposed to it still being scheduled). I think you want unconditional \"flush_work()\" here and in write as well.\n\nAlso, what happens if we try to suspend \"too soon\" after boot, while init is still executing?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "8bfa1e212b9ba3c4e451eef688814d3576ff5208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

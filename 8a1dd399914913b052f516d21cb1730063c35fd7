@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6003dc91_c6c622bf",
+        "filename": "sound/soc/tegra-alt/tegra_t210ref_mobile_rt5677_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-12-08T19:35:00Z",
+      "side": 0,
+      "message": "Anatol, was this here for power reasons?\n\nBen, can we keep this if hotwording is not enabled?",
+      "revId": "8a1dd399914913b052f516d21cb1730063c35fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

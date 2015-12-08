@@ -466,9 +466,9 @@
 			interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_LOW>;
 			clocks = <&infracfg CLK_INFRA_M4U>;
 			clock-names = "bclk";
-			mediatek,larb = <&larb0 &larb1 &larb2
-					 &larb3 &larb4 &larb5>;
-			#iommu-cells = <2>;
+			mediatek,larbs = <&larb0 &larb1 &larb2
+					  &larb3 &larb4 &larb5>;
+			#iommu-cells = <1>;
 		};
 
 		apmixedsys: clock-controller@10209000 {
@@ -1093,7 +1093,7 @@
 		};
 
 		smi_common: smi@14022000 {
-			compatible = "mediatek,mt8173-smi";
+			compatible = "mediatek,mt8173-smi-common";
 			reg = <0 0x14022000 0 0x1000>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_SMI_COMMON>,

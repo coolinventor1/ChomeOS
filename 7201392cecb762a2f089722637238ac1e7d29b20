@@ -118,6 +118,30 @@
       "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c91c79_057b1c55",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-08T18:27:44Z",
+      "side": 1,
+      "message": "\u003e I\u0027d also be okay turning off regcache for this driver.\n\nYeah, I think that\u0027s a reasonable solution as well.",
+      "parentUuid": "40db3839_fdf167fb",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 57
+      },
+      "revId": "7201392cecb762a2f089722637238ac1e7d29b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

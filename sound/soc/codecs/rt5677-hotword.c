@@ -477,11 +477,22 @@ static void rt5677_hotword_work(struct work_struct *work)
 static irqreturn_t rt5677_hotword_irq(int unused, void *data)
 {
 	struct rt5677_dsp *dsp = data;
+	struct rt5677_priv *rt5677 = dsp->priv;
+	int ret;
 	mutex_lock(&dsp->lock);
 	dev_info(dsp->spi, "Hotword irq: %d\n", dsp->state);
 	if (dsp->state == RT5677_HOTWORD_ARMED) {
-		dsp->state = RT5677_HOTWORD_FIRED;
-		schedule_delayed_work(&dsp->work, 0);
+		/* DSP fw drove GPIO1 high to signal hotword fired.
+		 * ACK the irq by driving GPIO1 low.
+		 */
+		ret = regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL2,
+			RT5677_GPIO1_OUT_MASK, RT5677_GPIO1_OUT_LO);
+		if (ret) {
+			dev_err(dsp->spi, "Failed to set GPIO1 low %d", ret);
+		} else {
+			dsp->state = RT5677_HOTWORD_FIRED;
+			schedule_delayed_work(&dsp->work, 0);
+		}
 	}
 	mutex_unlock(&dsp->lock);
 	return IRQ_HANDLED;
@@ -503,6 +514,14 @@ static int rt5677_hotword_init_irq(struct snd_soc_pcm_runtime *rtd)
 		ret = -ENODEV;
 		goto done;
 	}
+
+	/* Drive GPIO1 low so we don't get spurious irqs before hotword fires */
+	regmap_update_bits(priv->regmap, RT5677_GPIO_CTRL2,
+		RT5677_GPIO1_DIR_MASK | RT5677_GPIO1_OUT_MASK,
+		RT5677_GPIO1_DIR_OUT | RT5677_GPIO1_OUT_LO);
+	regmap_update_bits(priv->regmap, RT5677_GPIO_CTRL1,
+		RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_GPIO1);
+
 	ret = devm_request_threaded_irq(&i2c->dev, i2c->irq, NULL,
 			rt5677_hotword_irq, IRQF_TRIGGER_RISING | IRQF_ONESHOT,
 			"rt5677", dsp);

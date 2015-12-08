@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_eb7d314a",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-08T08:24:15Z",
+      "side": 1,
+      "message": "Do you mean this?\ncqctx-\u003eemergency_buf[i].used \u003d false;\ncqctx-\u003eemergency_buf[i].va \u003d NULL;\ncqctx-\u003eemergency_buf[i].pa \u003d 0;\nThanks.",
+      "parentUuid": "c02ac8be_89fd9924",
+      "revId": "7ae4f0195e3eac1684b8a7453901420725102e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f7809a_4be445d1",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 19

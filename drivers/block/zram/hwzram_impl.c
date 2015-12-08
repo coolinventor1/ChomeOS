@@ -69,7 +69,7 @@ static dma_addr_t hwzram_alloc_size(struct hwzram_impl *hwz, uint16_t size,
 				    gfp_t gfp_flags)
 {
 	unsigned int index = ffs(size) - 1 - ZRAM_MIN_SIZE_SHIFT;
-	struct kmem_cache *cache = hwz->allocator.size_allocator[index];
+	struct kmem_cache *cache = hwz->allocator->size_allocator[index];
 	void *virt;
 
 	pr_devel("[%s] %s %s size %u (idx %u) cache %p\n", current->comm,
@@ -77,7 +77,7 @@ static dma_addr_t hwzram_alloc_size(struct hwzram_impl *hwz, uint16_t size,
 
 	virt = kmem_cache_alloc(cache, gfp_flags);
 	if (virt) {
-		atomic64_inc(&hwz->allocator.size_count[index]);
+		atomic64_inc(&hwz->allocator->size_count[index]);
 		if (hwzram_non_coherent(hwz)) {
 			dma_addr_t daddr = dma_map_single(hwz->dev,
 							  virt,
@@ -117,7 +117,7 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs)
 		addr = ENCODED_ADDR_TO_PHYS(addr);
 		BUG_ON(!size);
 		index = ffs(size) - 1 - ZRAM_MIN_SIZE_SHIFT;
-		cache = hwz->allocator.size_allocator[index];
+		cache = hwz->allocator->size_allocator[index];
 
 		pr_devel("%s: freeing encoded %pa size %u addr %pa "
 			" cache %p\n",
@@ -125,7 +125,7 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs)
 
 
 		kmem_cache_free(cache, phys_to_virt(addr));
-		atomic64_dec(&hwz->allocator.size_count[index]);
+		atomic64_dec(&hwz->allocator->size_count[index]);
 	}
 }
 EXPORT_SYMBOL(hwzram_impl_free_buffers);
@@ -136,7 +136,7 @@ uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz)
 	int i;
 	uint64_t tmp, total = 0;
 	for (i = 0; i < ZRAM_NUM_OF_POSSIBLE_SIZES; i++) {
-		tmp = atomic64_read(&hwz->allocator.size_count[i]);
+		tmp = atomic64_read(&hwz->allocator->size_count[i]);
 		pr_devel("%s: size(%u) count 0x%llx total 0x%llx\n",
 			 __func__,
 			 (1 << (i + ZRAM_MIN_SIZE_SHIFT)),
@@ -181,7 +181,8 @@ static int hwzram_allocator_init(struct hwzram_impl_allocator *allocator,
 
 		}
 		atomic64_set(&allocator->size_count[i], 0);
-		pr_devel("created slab %s at %p\n", name, allocator->size_allocator[i]);
+		pr_devel("created slab %s at %p\n", name,
+			 allocator->size_allocator[i]);
 	}
 
 	return 0;
@@ -349,7 +350,7 @@ static void hwzram_impl_complete_decompression(struct hwzram_impl *hwz,
 
 	BUG_ON(!cmpl);
 	cmpl->decompr_status = status;
-	atomic64_inc(&hwz->stats.total_decompr_commands);
+	atomic64_inc(&hwz->stats->total_decompr_commands);
 
 	pr_devel("%s: [%u] status = %u\n",
 		 hwz->name, index, status);
@@ -592,23 +593,60 @@ static void hwzram_compr_fifo_init(struct hwzram_impl *hwz)
 	hwzram_write_register(hwz, ZRAM_CDESC_CTRL, data);
 }
 
-struct hwzram_impl *hwzram_get_impl(void)
+struct hwzram_impl *hwzram_get_impl(enum hwzram_impl_type type)
 {
 	unsigned long flags;
-	struct hwzram_impl *hwz = NULL;
+	struct hwzram_impl *ret = NULL;
+	struct list_head *cur;
 
 	spin_lock_irqsave(&hwzram_list_lock, flags);
-	if (!list_empty(&hwzram_list)) {
-		hwz = container_of(hwzram_list.next, struct hwzram_impl,
-				   hwzram_list);
-		list_del(hwzram_list.next);
-		pr_devel("%s: found impl %s\n", __func__, hwz->name);
-	} else {
-		pr_devel("%s: no hwzram_impl found\n", __func__);
+	list_for_each(cur, &hwzram_list) {
+		struct hwzram_impl *impl;
+		impl = list_entry(cur, struct hwzram_impl,
+				 hwzram_list);
+		pr_devel("%s: testing %s\n", __func__, impl->name);
+		switch(type) {
+		case HWZRAM_COMPR:
+			if (hwzram_impl_supports_compr(impl)) {
+				ret = impl;
+				list_del(cur);
+				pr_devel("%s: found compr %s\n",
+					 __func__, ret->name);
+			}
+			break;
+		case HWZRAM_DECOMPR:
+			if (hwzram_impl_supports_decompr(impl)) {
+				ret = impl;
+				list_del(cur);
+				pr_devel("%s: found decompr %s\n",
+					 __func__, ret->name);
+
+			}
+			break;
+		case HWZRAM_BOTH:
+			if (hwzram_impl_supports_compr(impl) &&
+			    hwzram_impl_supports_decompr(impl)) {
+				ret = impl;
+				list_del(cur);
+				pr_devel("%s: found both %s\n",
+					 __func__, ret->name);
+
+			}
+			break;
+		}
+
+		if (ret)
+			break;
 	}
 	spin_unlock_irqrestore(&hwzram_list_lock, flags);
 
-	return hwz;
+	if (!ret) {
+		pr_info("%s: unable to find desired implementation\n",
+			__func__);
+		ret = ERR_PTR(-ENODEV);
+	}
+
+	return ret;
 }
 EXPORT_SYMBOL(hwzram_get_impl);
 
@@ -622,6 +660,69 @@ void hwzram_return_impl(struct hwzram_impl *hwz)
 }
 EXPORT_SYMBOL(hwzram_return_impl);
 
+struct hwzram *hwzram_get(void)
+{
+	int ret;
+	struct hwzram_impl *c_hwz = NULL, *d_hwz = NULL;
+	struct hwzram *hwz = kzalloc(sizeof(*hwz), GFP_KERNEL);
+	if (!hwz)
+		return ERR_PTR(-ENOMEM);
+
+	/*
+	 * try to get one implementation that can handle both, but if
+	 * that doesn't work, then try to get separate compressor and
+	 * decompressor.
+	 */
+	c_hwz = hwzram_get_impl(HWZRAM_BOTH);
+	if (IS_ERR(c_hwz)) {
+		c_hwz = hwzram_get_impl(HWZRAM_COMPR);
+		d_hwz = hwzram_get_impl(HWZRAM_DECOMPR);
+	} else {
+		d_hwz = c_hwz;
+	}
+
+	if (IS_ERR(c_hwz) && IS_ERR(d_hwz)) {
+		pr_info("unable to find a complete hwzram implementation\n");
+		ret = -ENODEV;
+		goto out_cleanup;
+	}
+
+	hwz->c_hwz = c_hwz;
+	hwz->d_hwz = d_hwz;
+	if (hwzram_allocator_init(&hwz->allocator, 0)) {
+		ret = -ENOMEM;
+		goto out_cleanup;
+	}
+	hwz->c_hwz->allocator = &hwz->allocator;
+	hwz->c_hwz->stats = &hwz->stats;
+	hwz->d_hwz->stats = &hwz->stats;
+
+	return hwz;
+
+out_cleanup:
+	if (!IS_ERR(c_hwz))
+		hwzram_return_impl(c_hwz);
+
+	if (!IS_ERR(d_hwz))
+		hwzram_return_impl(d_hwz);
+
+	kfree(hwz);
+
+	return ERR_PTR(ret);
+}
+EXPORT_SYMBOL(hwzram_get);
+
+void hwzram_return(struct hwzram *hwz)
+{
+	hwzram_impl_fifo_cleanup(hwz->c_hwz);
+	hwzram_allocator_destroy(&hwz->allocator);
+	hwzram_return_impl(hwz->c_hwz);
+	if (hwz->c_hwz != hwz->d_hwz) {
+		hwzram_return_impl(hwz->d_hwz);
+	}
+	kfree(hwz);
+}
+EXPORT_SYMBOL(hwzram_return);
 
 /* cleanup compression related stuff */
 static void __hwzram_impl_compr_destroy(struct hwzram_impl *hwz)
@@ -926,9 +1027,6 @@ static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
 		}
 	}
 
-	if (hwzram_allocator_init(&hwz->allocator, hwz->id))
-		goto out_cleanup;
-
 	/* reset the block */
 	hwzram_reset(hwz);
 
@@ -1042,7 +1140,6 @@ static void __hwzram_impl_destroy(struct hwzram_impl *hwz)
 	if (hwz->fifo)
 		hwzram_impl_fifo_cleanup(hwz);
 
-	hwzram_allocator_destroy(&hwz->allocator);
 	__hwzram_impl_compr_destroy(hwz);
 	__hwzram_impl_decompr_destroy(hwz);
 
@@ -1413,7 +1510,7 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 		pr_devel("%s: stalling new_write %u complete %u\n",
 			 hwz->name, new_write_index,
 			 hwz->complete_index);
-		hwz->stats.fifo_full_stalls++;
+		hwz->stats->fifo_full_stalls++;
 		spin_unlock_irqrestore(&hwz->fifo_lock, flags);
 		return -EBUSY;
 	}
@@ -1466,7 +1563,7 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 
 	pr_devel("%s: desc 0x%x submitted\n", hwz->name, hwz->write_index);
 	hwz->write_index = new_write_index;
-	hwz->stats.compr_total_commands++;
+	hwz->stats->compr_total_commands++;
 
 	hwzram_impl_rearm_timer(hwz);
 
@@ -1645,7 +1742,7 @@ out_dma_unmap:
 			DMA_FROM_DEVICE);
 	}
 
-	atomic64_inc(&hwz->stats.total_decompr_commands);
+	atomic64_inc(&hwz->stats->total_decompr_commands);
 	return ret;
 }
 EXPORT_SYMBOL(hwzram_impl_decompress_page_atomic);
@@ -1868,6 +1965,37 @@ int hwzram_impl_raw_test_reinit(struct hwzram_impl *hwz)
 	return 0;
 }
 EXPORT_SYMBOL(hwzram_impl_raw_test_reinit);
+
+void hwzram_raw_test_prepare(struct hwzram *hwz)
+{
+	hwzram_impl_raw_test_prepare(hwz->c_hwz);
+	if (hwz->c_hwz != hwz->d_hwz)
+		hwzram_impl_raw_test_prepare(hwz->d_hwz);
+}
+EXPORT_SYMBOL(hwzram_raw_test_prepare);
+
+int hwzram_raw_test_reinit(struct hwzram *hwz)
+{
+	int ret = hwzram_impl_raw_test_reinit(hwz->c_hwz);
+	if (ret) {
+		pr_err("%s: failed to reinit compress\n", __func__);
+		if (hwz->c_hwz != hwz->d_hwz)
+			hwzram_impl_destroy(hwz->d_hwz);
+		return ret;
+	}
+	if (hwz->c_hwz != hwz->d_hwz) {
+		ret = hwzram_impl_raw_test_reinit(hwz->d_hwz);
+		if (ret) {
+			pr_err("%s: failed to reinit decompress\n", __func__);
+			hwzram_impl_destroy(hwz->c_hwz);
+			return ret;
+		}
+	}
+	return 0;
+}
+EXPORT_SYMBOL(hwzram_raw_test_reinit);
+
+
 
 module_param(hwzram_force_non_coherent, bool, 0644);
 module_param(hwzram_force_4B_reg_access, bool, 0644);

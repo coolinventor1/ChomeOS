@@ -156,8 +156,9 @@ struct hwzram_impl {
 	/* parent device */
 	struct device *dev;
 
-	struct hwzram_impl_allocator allocator;
-	struct hwzram_impl_stats stats;
+	/* pointers to allocator and stats, might be shared */
+	struct hwzram_impl_allocator *allocator;
+	struct hwzram_impl_stats *stats;
 
 	/*
 	 * interrupts:
@@ -184,11 +185,26 @@ struct hwzram_impl {
 	int irqs_copy[HWZRAM_IMPL_MAX_DCMD * 2];
 };
 
-/* find an already probed hwzram instance */
-struct hwzram_impl *hwzram_get_impl(void);
+/*
+ * Structure to hide the internal implementation of the hardware.
+ * some vendors implement both functions in a combined block while
+ * others separate the functions.
+ */
+struct hwzram {
+	struct hwzram_impl *c_hwz;
+	struct hwzram_impl *d_hwz;
 
-/* return an hzram instance */
-void hwzram_return_impl(struct hwzram_impl *hwz);
+	/* shared software structures */
+	struct hwzram_impl_allocator allocator;
+	struct hwzram_impl_stats stats;
+
+};
+
+/* find an already probed hwzram instance */
+struct hwzram *hwzram_get(void);
+
+/* return an hzram instance that was aquired by hwzram_get */
+void hwzram_return(struct hwzram *hwz);
 
 /*
  * initialize hardware block - mostly meant to be used by hardware probe
@@ -198,7 +214,7 @@ void hwzram_return_impl(struct hwzram_impl *hwz);
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 				     phys_addr_t regs, int *irqs, int irq_count);
 
-/* tear down hardware block */
+/* tear down hardware block, mostly done when hwzram_impl is unloaded */
 void hwzram_impl_destroy(struct hwzram_impl *hwz);
 
 /* returns true if this implementation supports compression */
@@ -218,6 +234,7 @@ bool hwzram_impl_supports_decompr(struct hwzram_impl *hwz);
 int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 			      struct hwzram_impl_completion *cmpl);
 
+
 int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 				struct page *page,
 				struct hwzram_impl_completion *cmpl);
@@ -229,6 +246,39 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 			 phys_addr_t *buf);
 
+
+/* non "impl" versions of the functions */
+static inline int hwzram_compress_page(struct hwzram *hwz,
+				       struct page *page,
+				       struct hwzram_impl_completion *cmpl)
+{
+	return hwzram_impl_compress_page(hwz->c_hwz, page, cmpl);
+}
+
+
+static inline int hwzram_decompress_page(struct hwzram *hwz,
+					 struct page *page,
+					 struct hwzram_impl_completion *cmpl)
+{
+	return hwzram_impl_decompress_page(hwz->d_hwz, page, cmpl);
+}
+
+static inline
+int hwzram_decompress_page_atomic(struct hwzram *hwz,
+				  struct page *page,
+				  struct hwzram_impl_completion *cmpl)
+{
+	return hwzram_impl_decompress_page_atomic(hwz->d_hwz, page, cmpl);
+}
+
+static inline
+int hwzram_copy_buf(struct hwzram *hwz, struct page *page,
+			 phys_addr_t *buf)
+{
+	return hwzram_impl_copy_buf(hwz->c_hwz, page, buf);
+}
+
+
 /*
  * free a set of buffers which were returned through a compression
  * command completion
@@ -237,12 +287,43 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs);
 
 uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz);
 
+static inline void hwzram_free_buffers(struct hwzram *hwz, phys_addr_t *bufs)
+{
+	hwzram_impl_free_buffers(hwz->c_hwz, bufs);
+}
+
+static inline
+uint64_t hwzram_get_total_used(struct hwzram *hwz)
+{
+	return hwzram_impl_get_total_used(hwz->c_hwz);
+}
+
 /* test only APIs */
+enum hwzram_impl_type {
+	HWZRAM_COMPR,
+	HWZRAM_DECOMPR,
+	HWZRAM_BOTH,
+};
+
+/* find an already probed hwzram instance */
+struct hwzram_impl *hwzram_impl_get(enum hwzram_impl_type type);
+
+/* return a hwzram instance that was aquired by hwzram_impl_get */
+void hwzram_return_impl(struct hwzram_impl *hwz);
+
+/*
+ * register function can be used by "raw" tests after
+ * hwzram_raw_test_prepare
+ */
 void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 			   uint64_t val);
 uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 			      unsigned int offset);
 void hwzram_impl_raw_test_prepare(struct hwzram_impl *hwz);
 int hwzram_impl_raw_test_reinit(struct hwzram_impl *hwz);
+
+void hwzram_raw_test_prepare(struct hwzram *hwz);
+int hwzram_raw_test_reinit(struct hwzram *hwz);
+
 
 #endif /* _HWZRAM_IMPL_H_ */

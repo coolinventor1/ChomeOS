@@ -87,12 +87,12 @@ struct hwzram_meta {
 	struct hwzram_table_entry *table;
 };
 
-struct hwzram {
+struct hwzram_drv {
 	bool used;
 	struct hwzram_meta *meta;
 	struct request_queue *queue;
 	struct gendisk *disk;
-	struct hwzram_impl *hwz;
+	struct hwzram *hwz;
 
 	/* Prevent concurrent execution of device init, reset and R/W request */
 	struct rw_semaphore init_lock;

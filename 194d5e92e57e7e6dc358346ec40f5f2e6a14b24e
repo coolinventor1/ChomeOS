@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "20fc847c_ecbb8b8b",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 123
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-08T03:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20672434_b4e280f2",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "802450f4_67f972a8",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 123
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "00f7809a_4b29e578",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-08T03:38:40Z",
+      "side": 1,
+      "message": "For \"mtk_vcodec_ctx.h_enc stores struct venc_h264_handle or venc_vp8_handle\", because vp8 nad h264 share common interface \"struct venc_common_if\".\nv4l2 driver layer cannot directly call with specific venc_h264_handle or venc_vp8_handle to driver common interface",
+      "parentUuid": "20672434_d4e9fcd6",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20fc847c_2cc47367",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 123
@@ -88,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "20fc847c_6cf67b82",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-08T03:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fc847c_2cc47367",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e027ccf2_2aef3fe3",
         "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
         "patchSetId": 123
@@ -99,6 +153,24 @@
       "writtenOn": "2015-12-06T14:50:51Z",
       "side": 1,
       "message": "Set h-\u003edrv_handle to NULL to be symmetric to venc_if_init. Also, it\u0027s a good practice to set a pointer to NULL after free.\n\nif h-\u003edrv_handle is NULL, there is no need to call deinit.\nAdd this in line 125.\nif (h-\u003edrv_handle \u003d\u003d NULL) return 0;\n\nThen we can remove MTK_STATE_DEINIT.",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20672434_b46ba0c8",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 123
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-08T03:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e027ccf2_2aef3fe3",
       "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

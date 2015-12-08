@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60dafc65_ce7643e1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-12-08T18:37:16Z",
+      "side": 1,
+      "message": "Can this race with pmu_{init,fini}?",
+      "range": {
+        "startLine": 1034,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 17
+      },
+      "revId": "26d9e9eead4f1f7746fea6c14e6428bb29214e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

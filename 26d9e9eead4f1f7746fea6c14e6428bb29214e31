@@ -22,6 +22,30 @@
       "revId": "26d9e9eead4f1f7746fea6c14e6428bb29214e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80bb703a_af15798b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-09T01:36:44Z",
+      "side": 1,
+      "message": "I know what you\u0027re worrying about. According to my test, it will not. When suspend, GR/fifo\u0027s .fini is called before PMU\u0027s and when resume, pmu\u0027s .init is called before GR/fifo\u0027s. So it should be safe.\nBesides, we have a \"WARN_ON\" here and the error checking when calling gk20a_pmu_mutex_acquire, so if something is wrong, we should get clues from dmesg which I didn\u0027t observe that yet.",
+      "parentUuid": "60dafc65_ce7643e1",
+      "range": {
+        "startLine": 1034,
+        "startChar": 0,
+        "endLine": 1035,
+        "endChar": 17
+      },
+      "revId": "26d9e9eead4f1f7746fea6c14e6428bb29214e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

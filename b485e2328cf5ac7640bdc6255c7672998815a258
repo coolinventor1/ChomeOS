@@ -22,6 +22,30 @@
       "revId": "b485e2328cf5ac7640bdc6255c7672998815a258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80bb703a_2f7fc9bc",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-09T03:05:38Z",
+      "side": 1,
+      "message": "I don\u0027t have exynos4210 spec. Now I\u0027m sure 5250 has this problem and it affects daisy series.",
+      "parentUuid": "80b290f4_eb099943",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b485e2328cf5ac7640bdc6255c7672998815a258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

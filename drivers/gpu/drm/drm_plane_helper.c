@@ -378,7 +378,7 @@ struct drm_plane *drm_primary_helper_create_plane(struct drm_device *dev,
 	ret = drm_universal_plane_init(dev, primary, 0,
 				       &drm_primary_helper_funcs,
 				       formats, num_formats,
-				       DRM_PLANE_TYPE_PRIMARY);
+				       DRM_PLANE_TYPE_PRIMARY, NULL);
 	if (ret) {
 		kfree(primary);
 		primary = NULL;

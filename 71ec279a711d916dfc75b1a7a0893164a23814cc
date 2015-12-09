@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "806290be_f7b580a3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "Make mtk_instance_state a mutual exclusive state instead of flags.\nMTK_STATE_FREE \u003d 0,\nMTK_STATE_INIT \u003d 1,\nMTK_STATE_HEADER \u003d 2,\nMTK_STATE_FLUSH \u003d 3,\nMTK_STATE_RES_CHANGE \u003d 4,\nMTK_STATE_ABORT \u003d 5,",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a05f94f8_58049d59",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "As discussed, MTK_STATE_RUNNING can be completely removed for encoder and decoder.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60791c73_b6f308c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "Remove while loop. We\u0027ll queue a work. Waiting once is enough. If it takes longer than 500ms, something is wrong. Same for the decoder.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4074187b_f51e589b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "All other use 1000 or 2000 timeout. Let\u0027s use WAIT_INTR_TIMEOUT for now so it\u0027s also 1000. Same for the decoder.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4074187b_d56b1cfa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "Document the number of levels are \n// Debug log level is from 0 to 3. Higher number shows more logs.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a05f94f8_f847319f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "Let\u0027s reduce debug levels. Now we have 0, 1, 2, 3, 5, and 8. Change all 5 and 8 to 3.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

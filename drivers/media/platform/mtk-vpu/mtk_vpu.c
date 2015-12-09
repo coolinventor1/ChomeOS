@@ -699,6 +699,9 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 
 	dev_dbg(&pdev->dev, "initialization\n");
 
+	if (!iommu_present(&platform_bus_type))
+		return -EPROBE_DEFER;
+
 	dev = &pdev->dev;
 	vpu = devm_kzalloc(dev, sizeof(*vpu), GFP_KERNEL);
 	if (!vpu)

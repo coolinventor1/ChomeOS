@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "404338e2_5db1bb04",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-12-09T01:44:00Z",
+      "side": 1,
+      "message": "Oh, sorry, I see your patch for re-enabling dc suspend now.",
+      "parentUuid": "c00c88f0_59b803e8",
+      "range": {
+        "startLine": 1436,
+        "startChar": 0,
+        "endLine": 1437,
+        "endChar": 30
+      },
+      "revId": "688e6dde1a71327b842aa8a91ac704d1549a3c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40efb832_9d1a83b9",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40efb832_6340b6e5",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-12-09T03:18:33Z",
+      "side": 1,
+      "message": "add\n\n  hs_cfg.conditions \u003d adapter-\u003ehs_cfg.conditions;\n\nwithout this it breaks wake on wifi.",
+      "revId": "e88bc5bf0f51337440eb6a5c81b6aec0e86d84f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "006ea0b0_93153c8c",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2015-12-09T05:44:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20156484_c453fe5d",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00f7809a_eb037150",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
         "patchSetId": 77

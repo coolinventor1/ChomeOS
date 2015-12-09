@@ -19,6 +19,7 @@
 #include <drm/drm_gem.h>
 #include <linux/component.h>
 #include <linux/dma-iommu.h>
+#include <linux/iommu.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
@@ -129,6 +130,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct platform_device *pdev;
 	int ret;
 	int i;
+
+	if (!iommu_present(&platform_bus_type))
+		return -EPROBE_DEFER;
 
 	pdev = of_find_device_by_node(private->mutex_node);
 	if (!pdev) {

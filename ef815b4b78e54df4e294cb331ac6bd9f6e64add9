@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "454eea83_a8601313",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-12-09T20:24:43Z",
+      "side": 1,
+      "message": "While you\u0027re here, can you add the new attributes :\nBARRIER... (2) , CMDQ.. (3), CACHE FLUSH POLICY, STROBE_SUPPROT and SECURE_WP_INFO",
+      "revId": "ef815b4b78e54df4e294cb331ac6bd9f6e64add9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

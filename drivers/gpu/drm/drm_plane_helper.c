@@ -406,7 +406,7 @@ int drm_crtc_init(struct drm_device *dev, struct drm_crtc *crtc,
 	struct drm_plane *primary;
 
 	primary = drm_primary_helper_create_plane(dev, NULL, 0);
-	return drm_crtc_init_with_planes(dev, crtc, primary, NULL, funcs);
+	return drm_crtc_init_with_planes(dev, crtc, primary, NULL, funcs, NULL);
 }
 EXPORT_SYMBOL(drm_crtc_init);
 

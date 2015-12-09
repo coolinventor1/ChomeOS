@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0095c0bc_1b377bdb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T14:23:31Z",
+      "side": 1,
+      "message": "Let\u0027s try simplifying the locks. Now we have encode_param_mutex, vb2_mutex, dev_mutex, and enc_mutex. Try removing encode_param_mutex, vb2_mutex, and enc_mutex completely. Hold dev_mutex in mtk_venc_worker() entirely. Do you think it can work? Measure the performance and make sure we don\u0027t have a regression.\n\ndev_mutex makes sure there\u0027s only one v4l2 ioctl call at a time. We also need to synchronize between v4l2 thread and worker thread. We can use the same dev_mutex for that. Since we hold dev_mutex when calling all venc_drv_if.c functions, enc_mutex shouldn\u0027t be needed.\n\nFor vb2_mutex, if we don\u0027t set vb2_queue.lock, vb2 core will use dev_mutex instead. I think that will work.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "006ea0b0_d3f5f474",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T14:23:31Z",
+      "side": 1,
+      "message": "mutex_lock(\u0026ctx-\u003edev-\u003edev_mutex);",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0095c0bc_3b3437d4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1428,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T14:23:31Z",
+      "side": 1,
+      "message": "mutex_unlock(\u0026ctx-\u003edev-\u003edev_mutex);\n\nAlso add this before every return.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

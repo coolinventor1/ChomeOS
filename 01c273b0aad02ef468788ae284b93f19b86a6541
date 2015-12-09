@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2052c4ad_9ca665d1",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-09T00:04:04Z",
+      "side": 1,
+      "message": "I\u0027d prefer these names (I like \u003cscope\u003e_\u003cobject\u003e_\u003caction\u003e style):\n  cmdq_emergency_buf_get()\n  cmdq_emergency_buf_put()",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 30
+      },
+      "revId": "01c273b0aad02ef468788ae284b93f19b86a6541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -645,6 +645,24 @@
     },
     {
       "key": {
+        "uuid": "20672434_3443104a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 123
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T09:17:17Z",
+      "side": 1,
+      "message": "You can add the following in line 246 and you don\u0027t need to include venc_h264_if.h and and venc_vp8_if.h.\nstruct venc_h264_handle;\nstruct venc_vp8_handle;\n\nThen here you can use\nunion {\n  venc_h264_handle *h264e;\n  venc_vp8_handle *vp8e;\n} h_enc;",
+      "parentUuid": "a02154e4_68c8232b",
+      "revId": "194d5e92e57e7e6dc358346ec40f5f2e6a14b24e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e027ccf2_cace6382",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 123

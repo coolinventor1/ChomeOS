@@ -50,6 +50,23 @@
       "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "806290be_f764a0ca",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-09T14:35:41Z",
+      "side": 1,
+      "message": "Is it OK to enable and disable encoder clock in h264_enc_vpu_send_msg and vp8_enc_vpu_send_msg (around vpu_ipi_send)? If we can replace enc_mutex  with dev_mutex and move mtk_vcodec_enc_clock_on to h264_enc_vpu_send_msg, we can remove venc_drv_if.c completely.\n\nSame for the decoder.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

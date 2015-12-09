@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c00c88f0_59b803e8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-12-09T01:34:13Z",
+      "side": 1,
+      "message": "Thanks, Puthikorn\n\nThe reason why I duplicate this code here is I am not sure whether/when the \"TEGRA_DC_ENABLE_STANDY\" will be removed. If not duplicating these code, we need to set \"TEGRA_DC_ENABLE_STANDBY\" to 1 to verify this patch",
+      "parentUuid": "00f940fe_bbee67e3",
+      "range": {
+        "startLine": 1436,
+        "startChar": 0,
+        "endLine": 1437,
+        "endChar": 30
+      },
+      "revId": "688e6dde1a71327b842aa8a91ac704d1549a3c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40efb832_9d1a83b9",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 4

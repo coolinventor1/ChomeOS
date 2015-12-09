@@ -390,6 +390,30 @@
     },
     {
       "key": {
+        "uuid": "404338e2_9da663d1",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-09T00:04:04Z",
+      "side": 1,
+      "message": "AFAICT, this lock is only taken in two places:\n  cmdq_core_get_emergency_buffer()\n  cmdq_core_put_emergency_buffer()\n\n* get finds the first available buffer and marks it as unavailable.\n\n_get_ does:\n  lock\n  if (!used)\n    used \u003d true;\n  unlock\n\n* put makes a buf available.\n\n_put_ does:\n  lock\n  used \u003d false;\n  unlock\n\nThere is no race condition here; multiple calls to put can occur at the same time since they will all act on a different buf.  Furthermore, they can occur simultaneously with get(), since there is no race condition where the order between put() and get() matters.\n\nHowever, you do still need to handle the case where multiple simultaneous calls to get(), since it traverses the whole list.  For this, you might want to make \"used\" an atomic_t and use atomic_cmpxchg [0], rather than a spinlock.\n\n[0] http://lxr.free-electrons.com/ident?i\u003datomic_cmpxchg",
+      "parentUuid": "802450f4_adb5093c",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 37
+      },
+      "revId": "7ae4f0195e3eac1684b8a7453901420725102e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0087464_d008dcaf",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_core.c",
         "patchSetId": 19

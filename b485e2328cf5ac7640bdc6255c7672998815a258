@@ -46,6 +46,30 @@
       "revId": "b485e2328cf5ac7640bdc6255c7672998815a258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f940fe_e147a29f",
+        "filename": "arch/arm/boot/dts/exynos5250.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-09T05:46:10Z",
+      "side": 1,
+      "message": "Is 5250 documented as not being able to handle errors, or is it an errata?  If it\u0027s documented as not being able to handle errors and you can see from the code that 4210 has the same register map / programming model, then presumably 4210 would have the same restrictions, right?",
+      "parentUuid": "80bb703a_2f7fc9bc",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "b485e2328cf5ac7640bdc6255c7672998815a258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

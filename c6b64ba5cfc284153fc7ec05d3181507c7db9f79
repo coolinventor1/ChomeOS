@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8057f0e8_cf51bd15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a054f4e4_104da4c0",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5e8be67_22c42e65",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 129
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-10T01:47:33Z",
       "side": 1,
       "message": "return -EINVAL;\nWe cannot crash the driver.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8057f0e8_af5c792e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e8be67_22c42e65",
       "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "457c2aa4_5517cc93",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "050152f3_dbd5730f",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "603e7c9d_6ecfef7e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 129
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "c539fad1_b1552047",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603e7c9d_6ecfef7e",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00430035_abf389c8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 129
@@ -81,6 +153,24 @@
       "writtenOn": "2015-12-10T01:35:55Z",
       "side": 1,
       "message": "The codec type may be valid but ctx-\u003eenc_if-\u003einit failed. Combine these two v4l2_err so it\u0027s more clear.\n\nv4l2_err(v4l2_dev, \"venc_if_create failed\u003d%d, codec\u003d%x\\n\",\nret, ctx-\u003eq_data[MTK_Q_DATA_DST].fmt-\u003efourcc);",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8057f0e8_0f6ca5df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00430035_abf389c8",
       "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -149,6 +239,24 @@
       "writtenOn": "2015-12-09T14:35:41Z",
       "side": 1,
       "message": "Is it OK to enable and disable encoder clock in h264_enc_vpu_send_msg and vp8_enc_vpu_send_msg (around vpu_ipi_send)? If we can replace enc_mutex  with dev_mutex and move mtk_vcodec_enc_clock_on to h264_enc_vpu_send_msg, we can remove venc_drv_if.c completely.\n\nSame for the decoder.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2048044f_ccde2ffd",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "It will have more than one ipi message to complete an encode frame.\nWe cannot turn of hw clock between ipi message",
+      "parentUuid": "806290be_f764a0ca",
       "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "a054f4e4_104da4c0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-10T01:47:33Z",
+      "side": 1,
+      "message": "In general, do not use BUG() in the driver.\nhttp://yarchive.net/comp/linux/BUG.html\n\nif (V4L2_TYPE_IS_OUTPUT(type)\n  return \u0026ctx-\u003eq_data[MTK_Q_DATA_SRC];\nelse\n  return \u0026ctx-\u003eq_data[MTK_Q_DATA_DST];",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e8be67_22c42e65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-10T01:47:33Z",
+      "side": 1,
+      "message": "return -EINVAL;\nWe cannot crash the driver.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "050152f3_dbd5730f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 129

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "254d7687_f81ed949",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-12-10T02:28:07Z",
+      "side": 1,
+      "message": "Even if no one can test these fixes on Chell in the near future I think it\u0027s worth linking to 47647 anyway since it looks so similar. So:\n\n BUG\u003dchrome-os-partner:40410,chrome-os-partner:47647",
+      "parentUuid": "65984e34_07cb5ccc",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3f16fd9a8df66e40a8054ce833444301653baba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5596647_517826cc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "Same as above. If I add chell, I need someone else who have access to chell to verify.",
       "parentUuid": "a5596647_517826cc",
+      "revId": "3f16fd9a8df66e40a8054ce833444301653baba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "454eea83_8e843ff3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-12-10T02:28:07Z",
+      "side": 1,
+      "message": "Fair point: let\u0027s hope someone with a Chell will volunteer real soon - make sure you advertise these reviews in 47647.  If no one does I agree Kunimitsu shouldn\u0027t be blocked by Chell.",
+      "parentUuid": "454eea83_0bcf21ab",
       "revId": "3f16fd9a8df66e40a8054ce833444301653baba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

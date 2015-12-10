@@ -113,6 +113,8 @@ struct tegra_drm_client_ops {
 	int (*submit)(struct tegra_drm_context *context,
 		      struct drm_tegra_submit *args, struct drm_device *drm,
 		      struct drm_file *file);
+	void (*set_iso_bw)(struct tegra_drm_client *client,
+				struct drm_tegra_set_iso_bw *iso_bw);
 };
 
 int tegra_drm_submit(struct tegra_drm_context *context,

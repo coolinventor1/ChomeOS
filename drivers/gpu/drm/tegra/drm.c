@@ -1051,6 +1051,25 @@ static int tegra_set_clk_constraint(struct drm_device *drm, void *data,
 				      args->index, args->rate, args->type);
 }
 
+static int tegra_set_iso_bw(struct drm_device *drm, void *data,
+				    struct drm_file *file)
+{
+	struct tegra_drm_file *fpriv = file->driver_priv;
+	struct drm_tegra_set_iso_bw *args = data;
+	struct tegra_drm *tegra = drm->dev_private;
+	struct tegra_drm_client *client;
+
+	list_for_each_entry(client, &tegra->clients, list) {
+		if (!client->ops || !client->ops->set_iso_bw) {
+			DRM_INFO("%s: No ops to set emc iso\n", __func__);
+			return -EINVAL;
+		}
+		return client->ops->set_iso_bw(client, args);
+	}
+
+	return -EINVAL;
+}
+
 #endif
 
 static const struct drm_ioctl_desc tegra_drm_ioctls[] = {
@@ -1075,6 +1094,7 @@ static const struct drm_ioctl_desc tegra_drm_ioctls[] = {
 	DRM_IOCTL_DEF_DRV(TEGRA_STOP_KEEPON, tegra_stop_keepon, DRM_UNLOCKED|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(TEGRA_GET_CLK_CONSTRAINT, tegra_get_clk_constraint, DRM_UNLOCKED|DRM_RENDER_ALLOW),
 	DRM_IOCTL_DEF_DRV(TEGRA_SET_CLK_CONSTRAINT, tegra_set_clk_constraint, DRM_UNLOCKED|DRM_RENDER_ALLOW),
+	DRM_IOCTL_DEF_DRV(TEGRA_SET_ISO_BW, tegra_set_iso_bw, DRM_UNLOCKED|DRM_RENDER_ALLOW),
 #endif
 };
 
@@ -1372,6 +1392,7 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 	{ .compatible = "nvidia,tegra210-nvdec", },
 	{ .compatible = "nvidia,tegra210-isp", },
 	{ .compatible = "nvidia,tegra210-vi", },
+	{ .compatible = "nvidia, tegra-camera-ctrl" },
 	{ /* sentinel */ }
 };
 

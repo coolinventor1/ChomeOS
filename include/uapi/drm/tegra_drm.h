@@ -209,6 +209,13 @@ struct drm_tegra_keepon {
 	__u64 context;
 };
 
+struct drm_tegra_set_iso_bw {
+	/* iso type: ISO or NON-ISO */
+	__u8 is_iso;
+	/* numeric value for iso type */
+	__u64 bw;
+};
+
 #define DRM_TEGRA_GEM_CREATE		0x00
 #define DRM_TEGRA_GEM_MMAP		0x01
 #define DRM_TEGRA_SYNCPT_READ		0x02
@@ -250,5 +257,5 @@ struct drm_tegra_keepon {
 #define DRM_IOCTL_TEGRA_STOP_KEEPON DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_STOP_KEEPON, struct drm_tegra_keepon)
 #define DRM_IOCTL_TEGRA_GET_CLK_CONSTRAINT DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_GET_CLK_CONSTRAINT, struct drm_tegra_constraint)
 #define DRM_IOCTL_TEGRA_SET_CLK_CONSTRAINT DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_SET_CLK_CONSTRAINT, struct drm_tegra_constraint)
-
+#define DRM_IOCTL_TEGRA_SET_ISO_BW DRM_IOWR(DRM_COMMAND_BASE + DRM_TEGRA_SET_ISO_BW, struct drm_tegra_set_iso_bw)
 #endif

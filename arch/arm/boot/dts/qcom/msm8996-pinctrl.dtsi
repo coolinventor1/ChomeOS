@@ -2561,6 +2561,19 @@
 			};
 		};
 
+		lucidsensorhub_int_out_active: lucidsensoryhub_int_out {
+			mux {
+				pins = "gpio25";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio25";
+				bias-pull-up;
+				drive-strength = <12>;
+				output-high;
+			};
+		};
+
 		lucidsensorhub_int_active: lucidsensorhub_int {
 			mux {
 				pins = "gpio120";

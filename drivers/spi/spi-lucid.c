@@ -57,8 +57,8 @@
 #define LUCID_SPI_MAJOR 153
 
 #define LUCID_SPI_MAX_BUFFER_SIZE 1024
-#define LUCID_SPI_PACKET_SIZE 192
-
+#define LUCID_SPI_PACKET_SIZE 1000
+#define LUCID_SPI_PACKET_START_CODE 0xDEADBEEF
 
 enum lucid_spi_packet_type {
 	LUCID_SPI_PACKET_TYPE_LEFT_FEATURE,
@@ -97,6 +97,7 @@ struct lucid_spi {
 	int reset_gpio_num;		// GPIO line used for reset (from dts).
 	int irq_gpio_num;		// GPIO line number for IRQ (from dts).
 	int board_id_gpio_num[2];	// GPIO line number for board ID.
+	int irq_out_gpio_num;		// GPIO line used to interrupt Myriad.
 	int irq;			// IRQ number from irq_gpio_num.
 	volatile bool boot_mode;	// Next IRQ signals boot completion.
 	struct work_struct work;	// Used for bottom half of IRQ
@@ -228,6 +229,13 @@ static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
 	return 0;
 }
 
+bool check_start_code(uint8_t* test) {
+	uint32_t *test_32 = (uint32_t *)test;
+	if (*test_32 == 0xDEADBEEF)
+		return true;
+	return false;
+}
+
 /**
  * lucid_spi_parse_packet() -	Puts data read from buffer into MMAP area.
  * @lucid_spi:			Driver data structure.
@@ -236,6 +244,18 @@ static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
  */
 static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 {
+	uint8_t* test = lucid_spi->buffer;
+	bool found = false;
+	int to_check = LUCID_SPI_PACKET_SIZE - sizeof(struct lucid_spi_imu_packet) -
+		       sizeof(uint32_t);
+	lucid_spi->imu_packet = NULL;
+	while(!(found = check_start_code(test)) && test < lucid_spi->buffer + to_check) {
+		test++;
+	}
+	if (!found) {
+		return -EIO;
+	}
+	lucid_spi->imu_packet = (struct lucid_spi_imu_packet *)(test + sizeof(uint32_t));
 	switch (lucid_spi->imu_packet->header.packet_type) {
 	case LUCID_SPI_PACKET_TYPE_IMU_DATA:
 		return lucid_spi_fill_imu(lucid_spi);
@@ -245,6 +265,19 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 	default:
 		return -EIO;
 	}
+}
+
+/**
+ * lucid_spi_send_interrupt() -	Sends interrupt to device.
+ * @lucid_spi:			Driver data structure.
+ */
+static void lucid_spi_send_interrupt(struct lucid_spi *lucid_spi)
+{
+	gpio_set_value(lucid_spi->irq_out_gpio_num, 0);
+	usleep_range(10,20);
+	gpio_set_value(lucid_spi->irq_out_gpio_num, 1);
+	usleep_range(10,20);
+	gpio_set_value(lucid_spi->irq_out_gpio_num, 0);
 }
 
 /**
@@ -263,7 +296,8 @@ void lucid_spi_wq_func(struct work_struct *work)
 		size = LUCID_SPI_MAX_BUFFER_SIZE;
 
 	lucid_spi_debug("in the wq");
-	usleep_range(10000,20000);
+	if (lucid_spi->boot_mode)
+		usleep_range(10000, 20000);
 
 	lucid_spi_read_from_spi(lucid_spi->spi_dev, lucid_spi->buffer,
 				LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_RUN_FREQ);
@@ -271,7 +305,9 @@ void lucid_spi_wq_func(struct work_struct *work)
 		lucid_spi->char_buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;
 		lucid_spi_debug("Myriad output: %s\n", lucid_spi->char_buffer);
 	} else {
-		int ret = lucid_spi_parse_packet(lucid_spi);
+		int ret;
+		lucid_spi_send_interrupt(lucid_spi);
+		ret = lucid_spi_parse_packet(lucid_spi);
 		if (ret)
 			return;
 	}
@@ -319,6 +355,7 @@ static void lucid_spi_reset(struct lucid_spi *lucid_spi)
 	// Unclear why such a large sleep is needed - 10000 is too fast.
 	usleep_range(15000,20000);
 }
+
 /**
  * lucid_spi_boot_from_os() -	Boots myriad using FW found by request_firmware.
  * @lucid_spi:			Driver data.
@@ -624,7 +661,7 @@ static struct spi_driver lucid_spi_driver = {
 
 static int lucid_spi_get_gpio(struct lucid_spi *lucid_spi,
 			      const char *of_name, int of_num, bool output,
-			      int *gpio_num)
+			      int output_value, int *gpio_num)
 {
 	int err;
 	*gpio_num = of_get_named_gpio(lucid_spi->spi_dev->dev.of_node,
@@ -643,7 +680,7 @@ static int lucid_spi_get_gpio(struct lucid_spi *lucid_spi,
 	}
 
 	if (output) {
-		err = gpio_direction_output(*gpio_num, 1);
+		err = gpio_direction_output(*gpio_num, output_value);
 		if (err) {
 			lucid_spi_err("Unable to set %s %d GPIO to output",
 				      of_name, of_num);
@@ -683,6 +720,7 @@ static void lucid_spi_undo_gpio(struct lucid_spi *lucid_spi)
 	lucid_spi_gpio_free_single(&lucid_spi->irq_gpio_num);
 	lucid_spi_gpio_free_single(&lucid_spi->board_id_gpio_num[0]);
 	lucid_spi_gpio_free_single(&lucid_spi->board_id_gpio_num[1]);
+	lucid_spi_gpio_free_single(&lucid_spi->irq_out_gpio_num);
 }
 
 static int lucid_spi_gpio_setup(struct lucid_spi *lucid_spi)
@@ -711,13 +749,15 @@ static int lucid_spi_gpio_setup(struct lucid_spi *lucid_spi)
 	// function checks for non-negative values, so the error checking can
 	// be grouped.
 	err = lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,reset-gpio", 0,
-				 true, &lucid_spi->reset_gpio_num);
+				 true, 1, &lucid_spi->reset_gpio_num);
 	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,int-gpio", 0,
-				  false, &lucid_spi->irq_gpio_num);
+				  false, 0, &lucid_spi->irq_gpio_num);
 	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,board_id-gpio", 0,
-				  false, &lucid_spi->board_id_gpio_num[0]);
+				  false, 0, &lucid_spi->board_id_gpio_num[0]);
 	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,board_id-gpio", 1,
-				  false, &lucid_spi->board_id_gpio_num[1]);
+				  false, 0, &lucid_spi->board_id_gpio_num[1]);
+	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,int_out-gpio", 0,
+				  true, 0, &lucid_spi->irq_out_gpio_num);
 	if (err) {
 		lucid_spi_undo_gpio(lucid_spi);
 		return err;

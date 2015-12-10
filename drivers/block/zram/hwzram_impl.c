@@ -5,7 +5,7 @@
  * Sonny Rao <sonnyrao@chromium.org>
  *
  */
-#define CONFIG_HWZRAM_DEBUG
+
 #ifdef CONFIG_HWZRAM_DEBUG
 #define DEBUG
 #endif

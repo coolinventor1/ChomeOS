@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "050152f3_dbd5730f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-10T01:35:55Z",
+      "side": 1,
+      "message": "Move this check before line 1057. Otherwise the first queue will start streaming successfully and the second will fail.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "603e7c9d_6ecfef7e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-10T01:35:55Z",
+      "side": 1,
+      "message": "I don\u0027t think the state can be INIT or HEADER. If the state is INIT or HEADER, both streams are started and vb2ops_venc_start_streaming won\u0027t be called. Right? Remove this check.",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00430035_abf389c8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 129
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-10T01:35:55Z",
+      "side": 1,
+      "message": "The codec type may be valid but ctx-\u003eenc_if-\u003einit failed. Combine these two v4l2_err so it\u0027s more clear.\n\nv4l2_err(v4l2_dev, \"venc_if_create failed\u003d%d, codec\u003d%x\\n\",\nret, ctx-\u003eq_data[MTK_Q_DATA_DST].fmt-\u003efourcc);",
+      "revId": "c6b64ba5cfc284153fc7ec05d3181507c7db9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0095c0bc_1b377bdb",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 129

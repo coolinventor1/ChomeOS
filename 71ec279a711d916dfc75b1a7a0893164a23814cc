@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "856aa2d7_97600414",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806290be_f7b580a3",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a05f94f8_58049d59",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 127
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-09T09:17:17Z",
       "side": 1,
       "message": "As discussed, MTK_STATE_RUNNING can be completely removed for encoder and decoder.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5e8be67_0235aa1a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 127
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05f94f8_58049d59",
       "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "2048044f_ece3ebc7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60791c73_b6f308c9",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4074187b_f51e589b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 127
@@ -64,6 +118,24 @@
       "writtenOn": "2015-12-09T09:17:17Z",
       "side": 1,
       "message": "All other use 1000 or 2000 timeout. Let\u0027s use WAIT_INTR_TIMEOUT for now so it\u0027s also 1000. Same for the decoder.",
+      "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2048044f_2ce6d3d7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 127
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-10T07:51:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4074187b_f51e589b",
       "revId": "71ec279a711d916dfc75b1a7a0893164a23814cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

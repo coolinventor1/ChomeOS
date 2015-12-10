@@ -246,6 +246,17 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 int hwzram_impl_copy_buf(struct hwzram_impl *hwz, struct page *page,
 			 phys_addr_t *buf);
 
+/* returns the currently set fifo size */
+static inline uint16_t hwzram_impl_get_fifo_size(struct hwzram_impl *hwz)
+{
+	return hwz->fifo_size;
+}
+
+/* returns the number of supported decompression command sets */
+static inline uint16_t hwzram_impl_get_dcmd_count(struct hwzram_impl *hwz)
+{
+	return hwz->decompr_cmd_count;
+}
 
 /* non "impl" versions of the functions */
 static inline int hwzram_compress_page(struct hwzram *hwz,
@@ -276,6 +287,17 @@ int hwzram_copy_buf(struct hwzram *hwz, struct page *page,
 			 phys_addr_t *buf)
 {
 	return hwzram_impl_copy_buf(hwz->c_hwz, page, buf);
+}
+
+static inline uint16_t hwzram_get_fifo_size(struct hwzram *hwz)
+{
+	return hwzram_impl_get_fifo_size(hwz->c_hwz);
+}
+
+/* returns the number of supported decompression command sets */
+static inline uint16_t hwzram_get_dcmd_count(struct hwzram *hwz)
+{
+	return hwzram_impl_get_dcmd_count(hwz->d_hwz);
 }
 
 

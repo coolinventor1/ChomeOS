@@ -362,6 +362,8 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 	compr_size = hwzram_get_obj_size(meta, index);
 	if (hwzram_test_flag(meta, index, HWZRAM_DRV_ZERO) ||
 	    !compr_size) {
+		pr_devel("%s: index %u offset %d last %d got a zero page\n", __func__,
+			 index, offset, (int)last);
 		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 		handle_zero_page(bvec);
 		if (last) {
@@ -386,10 +388,10 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		 __func__, index, offset, buf_count,
 		 hwzram_get_obj_size(meta, index), copied);
 
-	if (copied)
+	if (copied) {
 		ret = hwzram_copy_buf(hwzram->hwz, page,
 				      meta->table[index].compressed_buffers);
-	else {
+	} else {
 		int ret;
 		struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),
 							      GFP_ATOMIC);
@@ -410,9 +412,25 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
 		ret = hwzram_decompress_page(hwzram->hwz, page, cmpl);
+		/* !!! TODO(sonnyrao) handle errors here */
+		if (ret) {
+			pr_err("Error %d from hwzram_decompress_page "
+			       "not handled!!!\n", ret);
+			goto out;
+		}
+
 	}
 out:
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
+
+	if (copied) {
+		if (ret) {
+			bio_io_error(bio);
+		} else {
+			set_bit(BIO_UPTODATE, &bio->bi_flags);
+			bio_endio(bio, 0);
+		}
+	}
 
 	return ret;
 }
@@ -496,6 +514,11 @@ static int hwzram_bvec_write(struct hwzram_drv *hwzram, struct bio_vec *bvec, u3
 
 	if (last)
 		cmpl->flags = 1;
+
+	pr_devel("%s: index %u offset %d last %d\n", __func__,
+		 index, offset, (int)last);
+
+
 	cmpl->index = index;
 	cmpl->compr_status = HWZRAM_IDLE;
 	cmpl->hwzram = hwzram;
@@ -708,7 +731,9 @@ static int __hwzram_make_request(struct hwzram_drv *hwzram, struct bio *bio)
 		  (SECTORS_PER_PAGE - 1)) << SECTOR_SHIFT;
 
 	if (unlikely(bio->bi_rw & REQ_DISCARD)) {
+		pr_devel("%s: index %u REQ_DISCARD \n", __func__, index);
 		hwzram_bio_discard(hwzram, index, offset, bio);
+		set_bit(BIO_UPTODATE, &bio->bi_flags); /* !!! experiment */
 		bio_endio(bio, 0);
 		return 0;
 	}
@@ -726,10 +751,10 @@ static int __hwzram_make_request(struct hwzram_drv *hwzram, struct bio *bio)
 		if (iter.bi_size == bvec.bv_len)
 			last = true;
 
-		pr_devel("%s: segment %d bvec.bv_len = %u iter.bi_sector = %lu "
-			 "iter.bi_size = %u iter.bi_idx = %u iter.bi_bvec_done = %u last = %u\n",
-			 __func__, segment, bvec.bv_len, iter.bi_sector, iter.bi_size,
-			 iter.bi_idx, iter.bi_bvec_done, last);
+		/* pr_devel("%s: segment %d bvec.bv_len = %u iter.bi_sector = %lu " */
+		/*	 "iter.bi_size = %u iter.bi_idx = %u iter.bi_bvec_done = %u last = %u\n", */
+		/*	 __func__, segment, bvec.bv_len, iter.bi_sector, iter.bi_size, */
+		/*	 iter.bi_idx, iter.bi_bvec_done, last); */
 
 		if (bvec.bv_len > max_transfer_size) {
 			/*
@@ -900,6 +925,7 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 			 struct hwzram *hwz)
 {
 	int ret = -ENOMEM;
+	unsigned int queue_depth;
 
 	hwzram->hwz = hwz;
 	init_rwsem(&hwzram->init_lock);
@@ -928,6 +954,21 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 	hwzram->disk->queue = hwzram->queue;
 	hwzram->disk->private_data = hwzram;
 	snprintf(hwzram->disk->disk_name, 16, "hwzram%d", device_id);
+
+	/*
+	 * for now let's limit the queue depth to the number of decompression
+	 * command sets.
+	 * TODO(sonnyrao) implement a queue in software to handle up to compression fifo size
+	 * number of decompression requests
+	 */
+	queue_depth = hwzram_get_dcmd_count(hwz);
+	pr_info("%s: queue depth %u", hwzram->disk->disk_name, queue_depth);
+
+	/* set max request size to one page */
+	blk_queue_max_hw_sectors(hwzram->disk->queue, PAGE_SIZE >> 9);
+
+	/* set max queue size */
+	blk_queue_max_segments(hwzram->disk->queue, queue_depth);
 
 	/* Actual capacity set using syfs (/sys/block/hwzram<id>/disksize */
 	set_capacity(hwzram->disk, 0);

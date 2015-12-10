@@ -362,6 +362,7 @@ struct tegra_xudc_request {
 	size_t buf_queued;
 	unsigned int trbs_queued;
 	unsigned int trbs_needed;
+	bool need_zlp;
 
 	struct tegra_xudc_trb *first_trb;
 	struct tegra_xudc_trb *last_trb;
@@ -863,7 +864,7 @@ static unsigned int ep_available_trbs(struct tegra_xudc_ep *ep)
 static void tegra_xudc_queue_one_trb(struct tegra_xudc_ep *ep,
 				     struct tegra_xudc_request *req,
 				     struct tegra_xudc_trb *trb,
-				     bool ioc)
+				     bool ioc, bool last)
 {
 	struct tegra_xudc *xudc = ep->xudc;
 	dma_addr_t buf_addr;
@@ -881,7 +882,7 @@ static void tegra_xudc_queue_one_trb(struct tegra_xudc_ep *ep,
 	trb_write_transfer_len(trb, len);
 	trb_write_td_size(trb, req->trbs_needed - req->trbs_queued - 1);
 
-	if (req->trbs_queued == req->trbs_needed - 1)
+	if (last)
 		trb_write_chain(trb, 0);
 	else
 		trb_write_chain(trb, 1);
@@ -930,12 +931,25 @@ static unsigned int tegra_xudc_queue_trbs(struct tegra_xudc_ep *ep,
 					  struct tegra_xudc_request *req)
 {
 	unsigned int i, count, available;
+	bool append_zlp = false;
 
 	available = ep_available_trbs(ep);
 	count = req->trbs_needed - req->trbs_queued;
 	if (available < count) {
 		count = available;
 		ep->ring_full = true;
+	} else {
+		/* Need a zero-length TD to generate ZLP on the bus */
+		if (req->need_zlp && count > 1) {
+			if (usb_endpoint_xfer_control(ep->desc))
+				count--;
+			else {
+				/* Append a zero-length TD for bulk and
+				 * interrupt endpoint */
+				append_zlp = true;
+				req->need_zlp = false;
+			}
+		}
 	}
 
 	if (!req->first_trb)
@@ -944,11 +958,24 @@ static unsigned int tegra_xudc_queue_trbs(struct tegra_xudc_ep *ep,
 	for (i = 0; i < count; i++) {
 		struct tegra_xudc_trb *trb = &ep->transfer_ring[ep->enq_ptr];
 		bool ioc = false;
+		bool last = false;
 
 		if (i == count - 1)
 			ioc = true;
 
-		tegra_xudc_queue_one_trb(ep, req, trb, ioc);
+		/* Mark last TRB in TD in following 3 cases:
+		 * 1. normal case.
+		 * 2. for bulk/interrupt transfer, set 1st TD's CH=0, 2nd TD's
+		 *    CH=0 is covered in case 1.
+		 * 3. for control transfer, set 1st TD's CH=0, 2nd TD (for ZLP)
+		 *    will be queued after 1st TD gets completed.
+		 */
+		if ((req->trbs_queued == req->trbs_needed - 1) ||
+			(append_zlp && i == count - 2) ||
+			(req->need_zlp && i == count - 1))
+			last = true;
+
+		tegra_xudc_queue_one_trb(ep, req, trb, ioc, last);
 		req->last_trb = trb;
 
 		ep->enq_ptr++;
@@ -1032,14 +1059,17 @@ __tegra_xudc_ep_queue(struct tegra_xudc_ep *ep, struct tegra_xudc_request *req)
 	req->last_trb = NULL;
 	req->buf_queued = 0;
 	req->trbs_queued = 0;
+	req->need_zlp = false;
 	req->trbs_needed = DIV_ROUND_UP(req->usb_req.length,
 					XUDC_TRB_MAX_BUFFER_SIZE);
 	if (req->usb_req.length == 0)
 		req->trbs_needed++;
 	if (!usb_endpoint_xfer_isoc(ep->desc) &&
 	    req->usb_req.zero && (req->usb_req.length != 0) &&
-	    ((req->usb_req.length % ep->usb_ep.maxpacket) == 0))
+	    ((req->usb_req.length % ep->usb_ep.maxpacket) == 0)) {
 		req->trbs_needed++;
+		req->need_zlp = true;
+	}
 
 	req->usb_req.status = -EINPROGRESS;
 	req->usb_req.actual = 0;
@@ -2305,16 +2335,19 @@ static void tegra_xudc_handle_transfer_completion(struct tegra_xudc *xudc,
 		struct tegra_xudc_trb *last = req->last_trb;
 		unsigned int residual;
 
-		residual = trb_read_transfer_len(event);
-		req->usb_req.actual = req->usb_req.length - residual;
+		if (!req->need_zlp || short_packet) {
+			residual = trb_read_transfer_len(event);
+			req->usb_req.actual = req->usb_req.length - residual;
 
-		dev_dbg(xudc->dev, "bytes transfered %u / %u\n",
-			req->usb_req.actual, req->usb_req.length);
+			dev_dbg(xudc->dev, "bytes transfered %u / %u\n",
+				req->usb_req.actual, req->usb_req.length);
 
-		tegra_xudc_req_done(ep, req, 0);
+			tegra_xudc_req_done(ep, req, 0);
 
-		if (usb_endpoint_xfer_control(ep->desc))
-			tegra_xudc_ep0_req_done(xudc);
+			if (usb_endpoint_xfer_control(ep->desc))
+				tegra_xudc_ep0_req_done(xudc);
+		}
+		req->need_zlp = false;
 
 		/*
 		 * Advance the dequeue pointer past the end of the current TD

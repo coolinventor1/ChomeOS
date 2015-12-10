@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e8be67_a2b6fefa",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2092,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-10T00:53:24Z",
+      "side": 1,
+      "message": "So this \"cpu_freq_hz\" means the clock rate which PMU falcon runs at, right? Could you describe it\u0027s usage more in the commit message? I mean, when we set it to 0, what will happen?\nBesides, it seems that this patch needs rebase.",
+      "revId": "6df9482c76820b3e39e97c199d2cc8da54ba9e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

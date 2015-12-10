@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "65984e34_58a865b4",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-12-10T23:08:18Z",
+      "side": 1,
+      "message": "Looks like we also need the retries.\ncan we use this to count reties ?\nif tries \u003d\u003d 0 , does it mean the PPDU failed completely.\nif so can we se this info to increment the tx retries count ?",
+      "parentUuid": "b66efe78_cc15ff1c",
+      "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36ef6e34_3d2a4f5c",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
         "patchSetId": 1

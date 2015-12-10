@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6553ee27_9a091db3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1108879
+      },
+      "writtenOn": "2015-12-10T01:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6553ee27_5a296531",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 40
+      },
+      "revId": "a5f52cc8d690ad411f55631c85d4e212c3596753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "254d7687_2d943524",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-12-10T01:09:32Z",
       "side": 1,
       "message": "spurious whitespace",
+      "range": {
+        "startLine": 20,
+        "startChar": 57,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "a5f52cc8d690ad411f55631c85d4e212c3596753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a567a60d_5ef605fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1108879
+      },
+      "writtenOn": "2015-12-10T01:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254d7687_2d943524",
       "range": {
         "startLine": 20,
         "startChar": 57,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "a5596647_51438628",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1108879
+      },
+      "writtenOn": "2015-12-10T01:23:05Z",
+      "side": 1,
+      "message": "I will add chell if someone can verify on it.",
+      "parentUuid": "855c6237_5026e2fd",
+      "revId": "a5f52cc8d690ad411f55631c85d4e212c3596753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "253496db_b5d7426d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -99,6 +165,24 @@
       "writtenOn": "2015-12-10T01:09:32Z",
       "side": 1,
       "message": "Nit: I find nicer to have the cherry-picker name right after the \"cherry picked from...\" line",
+      "revId": "a5f52cc8d690ad411f55631c85d4e212c3596753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5596647_f1315ac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1108879
+      },
+      "writtenOn": "2015-12-10T01:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253496db_b5d7426d",
       "revId": "a5f52cc8d690ad411f55631c85d4e212c3596753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6553ee27_0f33ada1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-12-10T01:09:20Z",
+      "side": 1,
+      "message": "chromeos-os-partner:47647 is IMHO the most relevant (and should be enough).",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3f16fd9a8df66e40a8054ce833444301653baba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5596647_517826cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-12-10T01:09:20Z",
+      "side": 1,
+      "message": "+ TEST\u003dchell (see 47647)",
+      "revId": "3f16fd9a8df66e40a8054ce833444301653baba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

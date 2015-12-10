@@ -2696,7 +2696,10 @@ gk20a_pmu_init_vm(struct gk20a_pmu_priv *priv, const struct firmware *fw)
 	struct nvkm_device *device = nv_device(&priv->base);
 	struct nvkm_vm *vm;
 	struct nvkm_pmu *pmu = &priv->base;
+	struct nvkm_mmu *mmu = nvkm_mmu(priv);
 	const u64 pmu_area_len = 300*1024;
+	u32 pde_bits = mmu->lpg_shift + 10;
+	u32 pgd_size = (ALIGN(pmu_area_len, pde_bits) >> pde_bits) * 8;
 
 	/* mem for inst blk*/
 	ret = nvkm_gpuobj_new(nv_object(priv), NULL, 0x1000, 0, 0, &pmuvm->mem);
@@ -2704,7 +2707,7 @@ gk20a_pmu_init_vm(struct gk20a_pmu_priv *priv, const struct firmware *fw)
 		return ret;
 
 	/* mem for pgd*/
-	ret = nvkm_gpuobj_new(nv_object(priv), NULL, 0x8000, 0, 0, &pmuvm->pgd);
+	ret = nvkm_gpuobj_new(nv_object(priv), NULL, pgd_size, 0, 0, &pmuvm->pgd);
 	if (ret)
 		return ret;
 

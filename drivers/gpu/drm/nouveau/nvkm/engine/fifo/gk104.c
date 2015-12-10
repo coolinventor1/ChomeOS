@@ -460,6 +460,9 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 			struct nvkm_object **pobject)
 {
 	struct gk104_fifo_base *base;
+	struct nvkm_mmu *mmu = nvkm_mmu(parent);
+	u32 pgd_size = (1 << (mmu->dma_bits - (mmu->lpg_shift + 10))) * 8;
+	u64 limit = (0x1ULL << mmu->dma_bits) - 1;
 	int ret;
 
 	ret = nvkm_fifo_context_create(parent, engine, oclass, NULL, 0x1000,
@@ -468,15 +471,15 @@ gk104_fifo_context_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	if (ret)
 		return ret;
 
-	ret = nvkm_gpuobj_new(nv_object(base), NULL, 0x10000, 0x1000, 0,
+	ret = nvkm_gpuobj_new(nv_object(base), NULL, pgd_size, 0x1000, 0,
 			      &base->pgd);
 	if (ret)
 		return ret;
 
 	nv_wo32(base, 0x0200, lower_32_bits(base->pgd->addr));
 	nv_wo32(base, 0x0204, upper_32_bits(base->pgd->addr));
-	nv_wo32(base, 0x0208, 0xffffffff);
-	nv_wo32(base, 0x020c, 0x000000ff);
+	nv_wo32(base, 0x0208, lower_32_bits(limit));
+	nv_wo32(base, 0x020c, upper_32_bits(limit));
 
 	ret = nvkm_vm_ref(nvkm_client(parent)->vm, &base->vm, base->pgd);
 	if (ret)

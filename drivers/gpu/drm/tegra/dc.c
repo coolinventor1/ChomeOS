@@ -459,7 +459,11 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	tegra_dc_writel(dc, v_offset, DC_WINBUF_ADDR_V_OFFSET);
 
 	if (dc->soc->supports_block_linear) {
+/* remove tiling to access the surface directly from software */
+#define FORCE_NO_TILING
+#ifndef FORCE_NO_TILING
 		unsigned long height = window->tiling.value;
+#endif /* FORCE_NO_TILING */
 
 		switch (window->tiling.mode) {
 		case TEGRA_BO_TILING_MODE_PITCH:
@@ -471,8 +475,12 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 			break;
 
 		case TEGRA_BO_TILING_MODE_BLOCK:
+#ifdef FORCE_NO_TILING
+			value = DC_WINBUF_SURFACE_KIND_PITCH;
+#else /* !FORCE_NO_TILING */
 			value = DC_WINBUF_SURFACE_KIND_BLOCK_HEIGHT(height) |
 				DC_WINBUF_SURFACE_KIND_BLOCK;
+#endif /* FORCE_NO_TILING */
 			break;
 		}
 

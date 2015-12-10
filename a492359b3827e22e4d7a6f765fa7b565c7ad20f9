@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e55fde25_34991d5b",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-12-10T22:42:03Z",
+      "side": 1,
+      "message": "must set pattern_idx to -1:\n  wakeup_report.pattern_idx \u003d -1;\n\ncfg80211_report_wowlan_wakeup use pattern_idx to detemine if it\u0027s wake on pattern:\n\n  if (wakeup-\u003epattern_idx \u003e\u003d 0 \u0026\u0026                                                                                                                                                \n        nla_put_u32(msg, NL80211_WOWLAN_TRIG_PKT_PATTERN,                                                                                                                         \n        wakeup-\u003epattern_idx))                                                                                                                                                     \n      goto free_msg;",
+      "revId": "a492359b3827e22e4d7a6f765fa7b565c7ad20f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e55fde25_34723ded",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-12-10T22:42:03Z",
+      "side": 1,
+      "message": "this is NULL for some reason in my test, please fix it.\n\nin cfg80211_report_wowlan_wakeup:\n\n    if (wakeup-\u003enet_detect \u0026\u0026                                                                                                                                                     \n        cfg80211_net_detect_results(msg, wakeup))                                                                                                                                 \n        goto free_msg;\n\nif netdetect \u003d\u003d NULL then the wakeup reason will not be set.",
+      "range": {
+        "startLine": 2816,
+        "startChar": 30,
+        "endLine": 2816,
+        "endChar": 46
+      },
+      "revId": "a492359b3827e22e4d7a6f765fa7b565c7ad20f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

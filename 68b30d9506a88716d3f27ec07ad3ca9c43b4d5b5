@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4568aa02_95d5c410",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-12-11T19:42:32Z",
+      "side": 1,
+      "message": "This is a convenience item to make moving to the 1.7 DDK easier.  In the reworked DDK, the System an Device init functions are called separately to allow for systems with multiple devices.",
+      "parentUuid": "9ba203be_86ea6e99",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 78
+      },
+      "revId": "68b30d9506a88716d3f27ec07ad3ca9c43b4d5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bbe2fe4_3a173d31",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_sysconfig.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-12-10T17:58:43Z",
       "side": 1,
       "message": "Maybe just keep this part of the patch, where we move this down here where we set the rest of gsSysConfig.",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 83
+      },
+      "revId": "68b30d9506a88716d3f27ec07ad3ca9c43b4d5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "254e56ac_dccf6d7c",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_sysconfig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-12-11T19:42:32Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "7bbe2fe4_3a173d31",
       "range": {
         "startLine": 315,
         "startChar": 0,

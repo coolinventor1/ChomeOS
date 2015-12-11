@@ -1217,6 +1217,10 @@ static int __i915_spin_request(struct drm_i915_gem_request *req, int state)
 	if (!i915_gem_request_started(req, true))
 		return -EAGAIN;
 
+	/* Only spin if we know the GPU is processing this request */
+	if (!i915_gem_request_started(req, true))
+		return -EAGAIN;
+
 	timeout = local_clock_us(&cpu) + 5;
 	while (!need_resched()) {
 		if (i915_gem_request_completed(req, true))

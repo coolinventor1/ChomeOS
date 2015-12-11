@@ -192,7 +192,7 @@
 	status = "okay";
 };
 
-&hdmi_pll {
+&hdmi_phy {
 	mediatek,ibias = <0x2e>;
 };
 

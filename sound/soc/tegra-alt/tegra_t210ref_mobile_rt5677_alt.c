@@ -103,7 +103,7 @@ static int tegra_t210ref_dai_init(struct snd_soc_pcm_runtime *rtd,
 	pr_debug("Setting pll_a = %d Hz clk_out = %d Hz\n",
 			mclk, clk_out_rate);
 	err = tegra_alt_asoc_utils_set_rate(&machine->audio_clock,
-				rate, mclk, clk_out_rate);
+				rate, RT5677_SYSCLK, RT5677_SYSCLK);
 	if (err < 0) {
 		dev_err(card->dev, "Can't configure clocks\n");
 		return err;
@@ -486,7 +486,7 @@ static int tegra_t210ref_set_mclk(struct tegra_t210ref *machine, struct device *
 	pr_debug("Setting pll_a = %d Hz clk_out = %d Hz\n",
 			mclk, clk_out_rate);
 	err = tegra_alt_asoc_utils_set_rate(&machine->audio_clock,
-				rate, mclk, clk_out_rate);
+				rate, RT5677_SYSCLK, RT5677_SYSCLK);
 	if (err < 0) {
 		dev_err(dev, "Can't configure clocks\n");
 		return err;

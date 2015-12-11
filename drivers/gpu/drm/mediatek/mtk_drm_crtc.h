@@ -47,8 +47,8 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 	return container_of(s, struct mtk_crtc_state, base);
 }
 
-int mtk_drm_crtc_enable_vblank(struct drm_device *drm, int pipe);
-void mtk_drm_crtc_disable_vblank(struct drm_device *drm, int pipe);
+int mtk_drm_crtc_enable_vblank(struct drm_device *drm, unsigned int pipe);
+void mtk_drm_crtc_disable_vblank(struct drm_device *drm, unsigned int pipe);
 void mtk_drm_crtc_check_flush(struct drm_crtc *crtc);
 void mtk_drm_crtc_plane_config(struct drm_crtc *crtc, unsigned int idx,
 			       bool enable, dma_addr_t addr);

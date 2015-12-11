@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5e8be67_021fea47",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-11T05:11:25Z",
+      "side": 1,
+      "message": "We have not defined a call back for PMU_AP_CMD_ID_INIT but for PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL, we have one.\n\nSo we will be getting response for PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL.\nNOTE: THIS callback is just like an ack from PMU side.\nDEfining it for the second command is sufficient here.\n\n\nYes,\nWe just need to send these commands, rest of things will be handled by PMU firmware.",
+      "parentUuid": "2048044f_4cd95fa0",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856aa2d7_77769074",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "050152f3_fb602f86",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-11T05:11:25Z",
+      "side": 1,
+      "message": "ok.\nThough it is correct as pmu_ap_cmd is a union.\n\nPlease refer its full definition.\n\nSo, filling the cmn(pmu_ap_cmd_common) structure is actually same as if you are filling any other members of union pmu_ap_cmd i.e. pmu_ap_cmd_init \u0026 pmu_ap_cmd_init_and_enable_ctrl, because they have first two members common everywhere.\ni.e.\ncmd_type \u0026 cmd_id.\n\nSo,\ncmd.cmd.pg.ap_cmd.cmn.cmd_id \u003d p_ap_cmd-\u003ecmn.cmd_id;\nis same as\ncmd.cmd.pg.ap_cmd.init.cmd_id \u003d p_ap_cmd-\u003ecmn.cmd_id;\nis same as\ncmd.cmd.pg.ap_cmd.init_and_enable_ctrl.cmd_id \u003d p_ap_cmd-\u003ecmn.cmd_id;\n\nor vice-versa.\n\nAnyways, I have removed this cmn struct to avoid confusion.",
+      "parentUuid": "856aa2d7_77769074",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "856aa2d7_37701873",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-12-11T02:09:42Z",
       "side": 1,
       "message": "A side question: what\u0027s PMU_COMMAND_QUEUE_HPQ, what\u0027s the difference with PMU_COMMAND_QUEUE_LPQ?",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "457c2aa4_55ecac7b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-11T05:11:25Z",
+      "side": 1,
+      "message": "HPQ -\u003e stands for High Priority Queue   - index 0\nLPQ -\u003e stands for Low Priority Queue    - index 1\n\nThese are basically queues(queue ids) defined by PMU firmware for posting commands by nouveau.\n\nA queue is nothing but an offset along with a size.\n\nQueue info like:\n- its offset in DMEM.\n- its size in DMEM.\n\nis passed by the PMU to kernel in a pmu_message\ncontained in the INIT ACK(sent to kernel when PMU boots up successfully) from PMU.\n\nSo basically, this queue_id will be used by driver to write command at an offset corresponding to that queue.\n\nIf written @ HPQ, then PMU firmware will process the command @ higher priority.",
+      "parentUuid": "856aa2d7_37701873",
       "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

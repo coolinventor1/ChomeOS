@@ -114,6 +114,7 @@ int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 	static IMG_BOOL bCalledSysInit = IMG_FALSE;
 
 	struct platform_device *pDevice = pDrmDevice->platformdev;
+	PVRSRV_ERROR err;
 
 	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
 
@@ -122,8 +123,13 @@ int PVRSRVSystemInit(struct drm_device *pDrmDevice)
 		gpsPVRLDMDev = pDevice;
 		bCalledSysInit = IMG_TRUE;
 
-		if (PVRSRVInit(pDevice) != PVRSRV_OK)
-			return -ENODEV;
+		err = PVRSRVInit(pDevice);
+		if (err) {
+			if (err == PVRSRV_ERROR_PROBE_DEFER)
+				return -EPROBE_DEFER;
+			else
+				return -ENODEV;
+		}
 	}
 
 	return 0;

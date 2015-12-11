@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "e5e8be67_22978eba",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-11T08:22:23Z",
+      "side": 1,
+      "message": "What are those requirements?\n\nAnyway, even so, then users of MFI-backed regmap could specify which MFI trigger to use when creating their MFI regmap in probe time. Or even better, that could be automatically parsed from a phandle in DT.\n\nAnswering your question about struct regmap_mfi_context, the caller wouldn\u0027t need the full definition, just a forward declaration. The structure would be opaque for it.",
+      "parentUuid": "802450f4_2a161f97",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c67c32_0e24eba0",
         "filename": "drivers/base/regmap/regmap-mfi.c",
         "patchSetId": 3
@@ -261,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "8057f0e8_12c20a09",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-11T08:22:23Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. Then I guess you could just paste both regmap_mfi_get_ctx() and regmap_mfi_add_ctx() directly into __regmap_init_mfi() and be done with it. Especially since the whole operation needs to be atomic.",
+      "parentUuid": "00f7809a_4b80c5b0",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0b5d4ad_8890d76c",
         "filename": "drivers/base/regmap/regmap-mfi.c",
         "patchSetId": 3
@@ -290,6 +326,24 @@
       "side": 1,
       "message": "I think regmap core driver, falls back to default direct regmap functions, if it doesn\u0027t find its backend implementations. Isn\u0027t it correct?",
       "parentUuid": "a0b5d4ad_8890d76c",
+      "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c539fad1_31f6d04a",
+        "filename": "drivers/base/regmap/regmap-mfi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-11T08:22:23Z",
+      "side": 1,
+      "message": "What do you mean by direct regmap functions? The core driver doesn\u0027t know that MFI backend is wrapping another regmap, so how can it call functions of that regmap?",
+      "parentUuid": "e027ccf2_8abe2b7d",
       "revId": "91266e18acfefa18add5eba3164f7ccfa4c2441b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

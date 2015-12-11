@@ -1,6 +1,11 @@
 /*
  * Hardware Compressed RAM block device
- * Copyright (C) 2015 Google Inc.
+ * GOOGLE INC CONFIDENTIAL PROPRIETARY
+ * Copyright 2015 Google Inc. All Rights Reserved.
+ *
+ * This file contains information which is the proprietary property
+ * of Google Inc.  This file is confidential and its contents may not
+ * be disclosed without the expressed written consent of Google Inc.
  *
  * Sonny Rao <sonnyrao@chromium.org>
  *

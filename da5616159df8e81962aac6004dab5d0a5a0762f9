@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2048044f_4cd95fa0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-11T02:09:42Z",
+      "side": 1,
+      "message": "So we\u0027ll send 2 commands to PMU to enable AELPG:\nPMU_AP_CMD_ID_INIT and PMU_AP_CMD_ID_INIT_AND_ENABLE_CTRL, and we\u0027ll get 2 response here? Or just once?\nAfter sending these 2 commands, then SW is done? All AELPG things will be handled by pmu firmware, right?",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "856aa2d7_77769074",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-11T02:09:42Z",
+      "side": 1,
+      "message": "I didn\u0027t see we set \"p_ap_cmd-\u003ecmn.cmd_id\" in \"gk20a_aelpg_init\", so it should be zero, is this expected?\nIf zero is right, can we set it explicitly to avoid confusion?",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "856aa2d7_37701873",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1854,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-11T02:09:42Z",
+      "side": 1,
+      "message": "A side question: what\u0027s PMU_COMMAND_QUEUE_HPQ, what\u0027s the difference with PMU_COMMAND_QUEUE_LPQ?",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00430035_cbb0d5b6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-12-11T02:09:42Z",
+      "side": 1,
+      "message": "I understand the big picture of AELPG, but could you explain in detail about these 4 params? I mean, although there is comment here but I still can\u0027t get it..",
+      "revId": "da5616159df8e81962aac6004dab5d0a5a0762f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

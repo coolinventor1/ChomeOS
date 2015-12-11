@@ -483,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "00430035_0b39fd7e",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-11T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac0bb5_a1fc3829",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ba203be_66e76ad3",
         "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
         "patchSetId": 10
@@ -588,6 +612,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "this should be in whatever file has .remove()",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5bb5e9e_6aa1d7ba",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_device.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-11T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba54fc6_330880aa",
       "range": {
         "startLine": 73,
         "startChar": 5,
@@ -846,6 +894,30 @@
       "writtenOn": "2015-11-28T18:50:38Z",
       "side": 1,
       "message": "should be static in this file, and propagate its error.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 26
+      },
+      "revId": "5859c1f05dfeca010b3ebde55109e0e49fdde6e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "403978b3_6da45525",
+        "filename": "drivers/soc/mediatek/cmdq/cmdq_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-11T11:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6bff2e_e621c07c",
       "range": {
         "startLine": 128,
         "startChar": 5,

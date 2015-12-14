@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d6c60a_20172a95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T03:28:02Z",
+      "side": 1,
+      "message": "Please use this bug for all patches to enable high-speed i2c:\n\nBUG\u003dchrome-os-partner:48485\n\nThese patches also needs a TEST\u003d lines...\n\nTEST\u003d ? How can we verify that this patch (or patch set) is working as intended ?",
+      "revId": "a6fa5723903608cb62b7ef5cf76aafa8b1e6733d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25c3b65c_f48a58cc",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T18:36:51Z",
+      "side": 1,
+      "message": "What is the point of this check anyway?\n\nThe only time we would call PVRSRVInit() a second time is in the -EPROBE_DEFER case - and that is allowed, so, why this check?",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "20575f2d0deaa61ce44793129b6bcef64dd33b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

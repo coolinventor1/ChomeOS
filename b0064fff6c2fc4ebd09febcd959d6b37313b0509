@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb61305_3ff28304",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T13:44:44Z",
+      "side": 1,
+      "message": "Why are we calling this \"CMDQ\" if it is actually the \"Global Command Engine\" (GCE)?\n\nCan we just call use \"GCE\" everywhere (filenames, in this file, Kconfig, etc.) instead of \"CMDQ\"?",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

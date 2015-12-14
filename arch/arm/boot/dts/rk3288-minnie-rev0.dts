@@ -58,6 +58,70 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&gpio_prochot>;
 	};
+
+	aliases {
+		spi10 = &spi_bitbang;
+	};
+
+	spi_bitbang: spi-bitbang {
+		pinctrl-names = "default";
+		pinctrl-0 = <&spiclk &mosi &miso &cs_n>;
+
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0>;
+
+		gpio-sck = <&gpio6 20 0>;
+		gpio-miso = <&gpio6 17 0>;
+		gpio-mosi = <&gpio6 18 0>;
+		cs-gpios = <&gpio6 16 0>;
+		num-chipselects = <1>;
+
+		/* clients */
+		spidev@0 {
+			compatible = "spidev";
+			spi-max-frequency = <500000>;
+			reg = <0>;
+		};
+	};
+};
+
+&sdmmc {
+	status = "disabled";
+};
+
+&vcc33_sd {
+	regulator-always-on;
+	regulator-boot-on;
+};
+
+&vccio_sd {
+	regulator-always-on;
+	regulator-boot-on;
+};
+
+&pinctrl {
+	spi-over-sd {
+		spiclk: spiclk {
+			/* sdmmc_clk */
+			rockchip,pins = <6 20 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+
+		mosi: mosi {
+			/* sdmmc_d2 */
+			rockchip,pins = <6 18 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+
+		miso: miso {
+			/* sdmmc_d1 */
+			rockchip,pins = <6 17 RK_FUNC_GPIO &pcfg_pull_down>;
+		};
+
+		cs_n: cs-n {
+			/* sdmmc_d0 */
+			rockchip,pins = <6 16 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
 };
 
 &gpio_keys {

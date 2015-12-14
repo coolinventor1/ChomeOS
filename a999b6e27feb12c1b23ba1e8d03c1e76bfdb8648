@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "25c3b65c_3475b0ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T14:03:56Z",
+      "side": 1,
+      "message": "There is no driver matching this compatible.\nAFAICT, it is still called mediatek,mt8173-hdmi-phy",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c501fa3e_b15a80fc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 17

@@ -16,6 +16,69 @@
       "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c501fa3e_b15a80fc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T14:01:08Z",
+      "side": 1,
+      "message": "no space",
+      "range": {
+        "startLine": 484,
+        "startChar": 3,
+        "endLine": 484,
+        "endChar": 4
+      },
+      "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "658e8e43_f101824a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T14:01:08Z",
+      "side": 1,
+      "message": "space after ,",
+      "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c501fa3e_f15408d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T14:01:08Z",
+      "side": 1,
+      "message": "this is awkward.  It made more sense when the phandle was called hdmi_phys.\n\nNow that it is a clock provider do you still need this node?",
+      "range": {
+        "startLine": 1114,
+        "startChar": 12,
+        "endLine": 1114,
+        "endChar": 20
+      },
+      "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

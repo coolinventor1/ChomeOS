@@ -304,9 +304,6 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 static int mtk_dpi_power_off(struct mtk_dpi *dpi)
 {
-	if (WARN_ON(dpi->refcount == 0))
-		return -EINVAL;
-
 	if (--dpi->refcount != 0)
 		return 0;
 
@@ -666,7 +663,6 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, dpi);
-
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret) {
 		dev_err(dev, "Failed to add component: %d\n", ret);
@@ -679,7 +675,6 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 static int mtk_dpi_remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mtk_dpi_component_ops);
-
 	return 0;
 }
 

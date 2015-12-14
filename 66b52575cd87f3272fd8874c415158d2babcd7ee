@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5afa68e_98d31553",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T13:34:12Z",
+      "side": 1,
+      "message": "This needs a commit message to explain what the problem is that you are trying to fix.",
+      "revId": "66b52575cd87f3272fd8874c415158d2babcd7ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

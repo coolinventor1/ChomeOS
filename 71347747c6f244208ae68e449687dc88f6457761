@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5b51edb_3ad92115",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-14T07:51:30Z",
+      "side": 1,
+      "message": "Do you need to send an update that addresses kbuild build error:\n\nAll errors (new ones prefixed by \u003e\u003e):\n\n   drivers/gpu/drm/bridge/parade-ps8640.c: In function \u0027ps8640_prepare\u0027:\n\u003e\u003e drivers/gpu/drm/bridge/parade-ps8640.c:183:2: error: implicit declaration of function \u0027gpiod_set_value\u0027 [-Werror\u003dimplicit-function-declaration]\n     gpiod_set_value(ps_bridge-\u003egpio_slp_n, 1);\n     ^\n   drivers/gpu/drm/bridge/parade-ps8640.c: In function \u0027ps8640_probe\u0027:\n\u003e\u003e drivers/gpu/drm/bridge/parade-ps8640.c:399:31: error: implicit declaration of function \u0027devm_gpiod_get\u0027 [-Werror\u003dimplicit-function-declaration]\n     ps_bridge-\u003egpio_mode_sel_n \u003d devm_gpiod_get(\u0026client-\u003edev, \"mode-sel\",\n                                  ^\n\u003e\u003e drivers/gpu/drm/bridge/parade-ps8640.c:400:11: error: \u0027GPIOD_OUT_HIGH\u0027 undeclared (first use in this function)\n              GPIOD_OUT_HIGH);\n              ^\n   drivers/gpu/drm/bridge/parade-ps8640.c:400:11: note: each undeclared identifier is reported only once for each function it appears in\n   cc1: some warnings being treated as errors",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "71347747c6f244208ae68e449687dc88f6457761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5afa68e_fba08b63",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T16:25:45Z",
+      "side": 1,
+      "message": "remove extra space",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 7
+      },
+      "revId": "dd1e167bdecfea0a401253526c39da1e9b3d4c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25c3b65c_34fbf0e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T16:25:45Z",
+      "side": 1,
+      "message": "The reg value should match whatever is after @ in the name.\nIn this case, the calibration is 12 bytes long starting at 0x528, right?\n\nSo, perhaps:\n\n thermal_calibration: calib@528",
+      "range": {
+        "startLine": 479,
+        "startChar": 7,
+        "endLine": 479,
+        "endChar": 10
+      },
+      "revId": "dd1e167bdecfea0a401253526c39da1e9b3d4c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

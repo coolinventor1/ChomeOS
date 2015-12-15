@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b2a2f4_fa07a52c",
+        "filename": "sound/core/pcm_compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000853
+      },
+      "writtenOn": "2015-12-15T12:23:04Z",
+      "side": 1,
+      "message": "In this case data.fifo_size will be initialized with the value combined from data32-\u003efifo_size and the first four bytes of data32-\u003ereserved, is that acceptable?",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 52
+      },
+      "revId": "c72c184ed6591c50eb5661042ed54564e29de9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

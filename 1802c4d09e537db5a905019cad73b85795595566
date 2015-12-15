@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "658e8e43_1467dcd2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T14:26:51Z",
+      "side": 1,
+      "message": "Is it better to change param after we are sure there\u0027s at least one dst_buf? Move it to line 1348.",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c49a7f_d9d85313",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T14:26:51Z",
+      "side": 1,
+      "message": "No need to use switch case if there\u0027s only one case.\nif (enc_result.msg \u003d\u003d VENC_MESSAGE_OK) {\n  ...\n} else {\n  ...\n}",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c49a7f_f9d317f6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T14:26:51Z",
+      "side": 1,
+      "message": "Extract this line and line 1392 to line 1384.",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

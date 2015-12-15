@@ -22,6 +22,30 @@
       "revId": "8bfa1e212b9ba3c4e451eef688814d3576ff5208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e598be91_08154b1a",
+        "filename": "drivers/char/tpm/tpm_i2c_infineon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-12-15T01:18:09Z",
+      "side": 1,
+      "message": "Ah, I see the race.  process_one_work() calls set_work_pool_and_clear_pending() before calling current_func().  So another thread seeing !work_pending() might imply the work is done, when it really only means it was about to be started.  It might be complete, but not necessarily so.\n\nThis is a race not only seen in our original TPM workqueue CL (recall this is a rebase of the change reverted in crosreview.com/316531), but also in about a dozen other places in the kernel.\n\nMy inclination is to leave this code as-is in this CL since it is already checked in.  I will add another CL to fix it so it does not get lost in this rebase.",
+      "parentUuid": "60c91c79_0aa24b69",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "8bfa1e212b9ba3c4e451eef688814d3576ff5208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

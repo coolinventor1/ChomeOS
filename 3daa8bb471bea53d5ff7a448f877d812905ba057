@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5a246bd_2016ea30",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T15:15:03Z",
+      "side": 1,
+      "message": "dev-\u003ecurr_ctx \u003d -1;",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5afa68e_9b994f3c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T15:15:03Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "658e8e43_346cd8b2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T15:15:03Z",
+      "side": 1,
+      "message": "if (dev-\u003ecurr_ctx \u003d\u003d -1) {\n  mtk_v4l2_err(\"curr_ctx \u003d -1\");\n  return IRQ_HANDLED;\n}\n\nSame for mtk_vcodec_dec_irq_handler in decoder.",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5afa68e_7bb55ba3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T15:15:03Z",
+      "side": 1,
+      "message": "print curr_ctx",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "658e8e43_f43890a8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
         "patchSetId": 137

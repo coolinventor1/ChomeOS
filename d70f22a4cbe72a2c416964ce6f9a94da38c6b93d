@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45db4a39_d2bf3278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:38:57Z",
+      "side": 1,
+      "message": "same here as other patches, s/Corrects/Correct/",
+      "revId": "d70f22a4cbe72a2c416964ce6f9a94da38c6b93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

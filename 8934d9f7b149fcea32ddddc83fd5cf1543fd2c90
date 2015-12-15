@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5a246bd_c01a9ea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ead6c4_0b532961",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e598be91_a879bf10",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-15T03:11:36Z",
       "side": 1,
       "message": "nit: why double blank line?",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5afa68e_bbd53310",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e598be91_a879bf10",
       "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "a5a246bd_604992b2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e598be91_0b9c257c",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65e04ee1_92204cdf",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2015-12-15T03:11:36Z",
       "side": 1,
       "message": "you should turn this the other way to reduce indentation:\n\nif (status)\n    return;",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65c92e79_b669c8d0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e04ee1_92204cdf",
       "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "c59bba8b_01a64a85",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e598be91_886f1b44",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e598be91_eba0e1b9",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2015-12-15T03:11:36Z",
       "side": 1,
       "message": "you are relying on the struct layout aren\u0027t you? if so you probably need to declare your packing explicitly",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5088664_700f700b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-15T06:08:07Z",
+      "side": 1,
+      "message": "Right now, \nThe layout and size of all types is same in kernel \u0026 firmware.\n\nThis will be a big change as there are a many structures being used between Kernel \u0026 Firmware.\n\nAlso we need to ensure similar packing in firmware as we do in kernel.",
+      "parentUuid": "e598be91_eba0e1b9",
       "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

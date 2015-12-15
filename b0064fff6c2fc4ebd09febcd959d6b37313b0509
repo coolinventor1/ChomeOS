@@ -70,6 +70,30 @@
       "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c501fa3e_342b1e76",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-15T13:06:49Z",
+      "side": 1,
+      "message": "I mean CMDQ stands for driver and GCE stands for hardware. Now, I got your idea. I will change this file to just describe the hardware part (GCE). But, if I keep driver part as CMDQ, should I change Kconfig into MTK_GCE? I think Kconfig is how kernel uses this driver, so MTK_CMDQ seems more suitable for the config name.",
+      "parentUuid": "25c3b65c_54bdcc22",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85a702bf_8f601586",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mtk_module.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-12-15T12:11:21Z",
+      "side": 1,
+      "message": "This is a holdover from when services used to be able to manange multiple devices.  We can probably just remove it.  (In fact Frank has already removed it from 1.7 DDK.)",
+      "parentUuid": "25c3b65c_f48a58cc",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "20575f2d0deaa61ce44793129b6bcef64dd33b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c501fa3e_b19ba0e1",
         "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a5532654_be0a6166",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_dvfs_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-12-15T12:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c501fa3e_b19ba0e1",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 11
+      },
+      "revId": "20575f2d0deaa61ce44793129b6bcef64dd33b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "658e8e43_51425694",
         "filename": "drivers/gpu/drm/img-rogue/pvrsrv.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2015-12-14T18:38:59Z",
       "side": 1,
       "message": "fix up these indentations too?",
+      "range": {
+        "startLine": 767,
+        "startChar": 1,
+        "endLine": 770,
+        "endChar": 4
+      },
+      "revId": "20575f2d0deaa61ce44793129b6bcef64dd33b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65acceb5_5ecb15cc",
+        "filename": "drivers/gpu/drm/img-rogue/pvrsrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1107229
+      },
+      "writtenOn": "2015-12-15T12:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e8e43_51425694",
       "range": {
         "startLine": 767,
         "startChar": 1,

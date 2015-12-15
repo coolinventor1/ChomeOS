@@ -304,9 +304,6 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 static int mtk_dpi_power_off(struct mtk_dpi *dpi)
 {
-	if (WARN_ON(dpi->refcount == 0))
-		return -EINVAL;
-
 	if (--dpi->refcount != 0)
 		return 0;
 
@@ -321,7 +318,7 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
-	if (dpi->refcount++ != 1)
+	if (++dpi->refcount != 1)
 		return 0;
 
 	ret = clk_prepare_enable(dpi->engine_clk);

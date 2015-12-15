@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e598be91_a879bf10",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:11:36Z",
+      "side": 1,
+      "message": "nit: why double blank line?",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e598be91_0b9c257c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:11:36Z",
+      "side": 1,
+      "message": "you probably want to return if msg is NULL:\n\nif (WARN_ON())\n    return;",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65e04ee1_92204cdf",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:11:36Z",
+      "side": 1,
+      "message": "you should turn this the other way to reduce indentation:\n\nif (status)\n    return;",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e598be91_886f1b44",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:11:36Z",
+      "side": 1,
+      "message": "nit: why double blank line?",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e598be91_eba0e1b9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-15T03:11:36Z",
+      "side": 1,
+      "message": "you are relying on the struct layout aren\u0027t you? if so you probably need to declare your packing explicitly",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

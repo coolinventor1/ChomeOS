@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25157684_b8bc21f7",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-15T00:27:00Z",
+      "side": 1,
+      "message": "Please make the list_for_each_entry_safe change as requested on the lists.",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 50
+      },
+      "revId": "f8001d92c0209e1e271d20e6ae3e46a28306055e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -94,6 +94,30 @@
       "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "658e8e43_b42e0866",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T13:13:42Z",
+      "side": 1,
+      "message": "I agree, MTK_CMDQ is ok with current unified \"mtk-cmdq\" driver.",
+      "parentUuid": "c501fa3e_342b1e76",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

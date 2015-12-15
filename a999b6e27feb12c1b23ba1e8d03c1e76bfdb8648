@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "a5a246bd_80e256f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-12-15T01:11:12Z",
+      "side": 1,
+      "message": "actually, a new source file, clk-hdmi-mt8173.c, was added to drivers/clk/mediatek directory, in which it contains matched compatible name.",
+      "parentUuid": "25c3b65c_3475b0ae",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "a999b6e27feb12c1b23ba1e8d03c1e76bfdb8648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c501fa3e_b15a80fc",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
         "patchSetId": 17

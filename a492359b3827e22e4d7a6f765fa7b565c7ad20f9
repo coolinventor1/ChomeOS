@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "05e5d2f2_2a70dfbd",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-12-15T14:44:58Z",
+      "side": 1,
+      "message": "Thanks. I have included this change in V2",
+      "parentUuid": "e55fde25_34991d5b",
+      "revId": "a492359b3827e22e4d7a6f765fa7b565c7ad20f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e55fde25_34723ded",
         "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2015-12-10T22:42:03Z",
       "side": 1,
       "message": "this is NULL for some reason in my test, please fix it.\n\nin cfg80211_report_wowlan_wakeup:\n\n    if (wakeup-\u003enet_detect \u0026\u0026                                                                                                                                                     \n        cfg80211_net_detect_results(msg, wakeup))                                                                                                                                 \n        goto free_msg;\n\nif netdetect \u003d\u003d NULL then the wakeup reason will not be set.",
+      "range": {
+        "startLine": 2816,
+        "startChar": 30,
+        "endLine": 2816,
+        "endChar": 46
+      },
+      "revId": "a492359b3827e22e4d7a6f765fa7b565c7ad20f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c59bba8b_a1655ec7",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-12-15T14:44:58Z",
+      "side": 1,
+      "message": "Firmware has same reason code for wakeup on disconnect and SSID match.\n\nI think, in your case device has woken up due to disconnect, hence we didn\u0027t enter in \"else\" part.\n\nIn V2 patch, I have change \"if; else;\" condition to \"if; if;\". It will take case of a case in which user has configured disconnect as well as net_detect.",
+      "parentUuid": "e55fde25_34723ded",
       "range": {
         "startLine": 2816,
         "startChar": 30,

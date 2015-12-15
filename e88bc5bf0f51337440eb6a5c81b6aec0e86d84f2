@@ -16,6 +16,24 @@
       "revId": "e88bc5bf0f51337440eb6a5c81b6aec0e86d84f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05e5d2f2_0aba4387",
+        "filename": "drivers/net/wireless/mwifiex/cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2015-12-15T14:37:16Z",
+      "side": 1,
+      "message": "Thanks for review and tests.\nV2 patch takes care of this.",
+      "parentUuid": "40efb832_6340b6e5",
+      "revId": "e88bc5bf0f51337440eb6a5c81b6aec0e86d84f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

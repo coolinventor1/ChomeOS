@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5a246bd_601cf250",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T13:52:53Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:48485\n\nThese patches also need TEST\u003d lines...\n\nTEST\u003d please specify exact steps to verify patch works as intended",
+      "revId": "4a48b6c793f14f4d13f34aabd0daa8f9ddbb7fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

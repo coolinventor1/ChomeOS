@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "658e8e43_f43890a8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-15T14:26:51Z",
+      "side": 1,
+      "message": "We should not use global variable to access pm. Pass struct mtk_vcodec_dev *dev to mtk_vcodec_enc_clock_on and mtk_vcodec_enc_clock_off. Use dev-\u003epm in those two functions.\n\nSame for the decoder. Remove static struct mtk_vcodec_pm *pm; in mtk_vcodec_dec_pm.c.",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

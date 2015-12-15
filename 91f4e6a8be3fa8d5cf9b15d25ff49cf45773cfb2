@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c59bba8b_012bea75",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:33:40Z",
+      "side": 1,
+      "message": "Ping.",
+      "parentUuid": "ee6fade4_cd46e9e9",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 706,
+        "endChar": 29
+      },
+      "revId": "91f4e6a8be3fa8d5cf9b15d25ff49cf45773cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ec55126_b195fa2c",
         "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-09-29T08:17:06Z",
       "side": 1,
       "message": "Also to allow solving the above issue cleanly, I\u0027d suggest moving this to a separate function and using goto to jump to power off in case of error.",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 2
+      },
+      "revId": "91f4e6a8be3fa8d5cf9b15d25ff49cf45773cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c49a7f_19536b62",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-15T08:33:40Z",
+      "side": 1,
+      "message": "Ping.",
+      "parentUuid": "8ec55126_b195fa2c",
       "range": {
         "startLine": 697,
         "startChar": 0,

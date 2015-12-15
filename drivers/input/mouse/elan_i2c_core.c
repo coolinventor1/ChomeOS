@@ -40,7 +40,11 @@
 #include "elan_i2c.h"
 
 #define DRIVER_NAME		"elan_i2c"
+<<<<<<< HEAD   (d75f03 CHROMIUM: arm64: dts: mt8173-hana: add g2 hid-over-i2c touch)
 #define ELAN_DRIVER_VERSION	"1.6.0"
+=======
+#define ELAN_DRIVER_VERSION	"1.6.1"
+>>>>>>> CHANGE (40e02b UPSTREAM: Input: elan_i2c - set input device's vendor and pr)
 #define ELAN_VENDOR_ID		0x04f3
 #define ETP_MAX_PRESSURE	255
 #define ETP_FWIDTH_REDUCE	90

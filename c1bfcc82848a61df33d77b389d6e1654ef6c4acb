@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5cc3e7f_e90d2650",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000620
+      },
+      "writtenOn": "2015-12-15T23:28:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be different from the if statement two lines above. Why not combine them?",
+      "range": {
+        "startLine": 794,
+        "startChar": 1,
+        "endLine": 794,
+        "endChar": 48
+      },
+      "revId": "c1bfcc82848a61df33d77b389d6e1654ef6c4acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

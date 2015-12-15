@@ -46,6 +46,30 @@
       "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25c3b65c_54bdcc22",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-15T12:36:15Z",
+      "side": 1,
+      "message": "Oh, this was an old comment that was stuck as a \"Draft\" - that\u0027s why it is here on PS#5.\n\nAnyway, I think this document could be called \"gce.txt\", and discuss the \"Global Command Engine\" binding, since this binding is for hardware (the GCE) not software (how we use it as a command queue).\n\nThat is independent of whether we split the driver or not.\n\nI don\u0027t know what you mean by \"may I keep both of them\".",
+      "parentUuid": "a5a246bd_a0467aa4",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

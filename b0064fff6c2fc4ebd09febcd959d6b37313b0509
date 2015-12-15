@@ -22,6 +22,30 @@
       "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a246bd_a0467aa4",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-15T04:09:08Z",
+      "side": 1,
+      "message": "If I split this driver into CMDQ lib and GCE driver, as your comment in CMDQ driver, may I keep both of them? Thanks.",
+      "parentUuid": "1bb61305_3ff28304",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "b0064fff6c2fc4ebd09febcd959d6b37313b0509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -233,28 +233,26 @@ static int snd_pcm_ioctl_hw_params_compat(struct snd_pcm_substream *substream,
 					  int refine, 
 					  struct snd_pcm_hw_params32 __user *data32)
 {
-	struct snd_pcm_hw_params *data;
+	struct snd_pcm_hw_params data;
 	struct snd_pcm_runtime *runtime;
 	int err;
 
 	if (! (runtime = substream->runtime))
 		return -ENOTTY;
 
-	/* only fifo_size is different, so just copy all */
-	data = memdup_user(data32, sizeof(*data32));
-	if (IS_ERR(data))
-		return PTR_ERR(data);
+	/* only fifo_size (write-only) is different, so just copy all. */
+	if (copy_from_user(&data, data32, sizeof(*data32)))
+		return -EFAULT;
 
 	if (refine)
-		err = snd_pcm_hw_refine(substream, data);
+		err = snd_pcm_hw_refine(substream, &data);
 	else
-		err = snd_pcm_hw_params(substream, data);
+		err = snd_pcm_hw_params(substream, &data);
 	if (err < 0)
-		goto error;
-	if (copy_to_user(data32, data, sizeof(*data32)) ||
-	    put_user(data->fifo_size, &data32->fifo_size)) {
-		err = -EFAULT;
-		goto error;
+		return err;
+	if (copy_to_user(data32, &data, sizeof(*data32)) ||
+	    put_user(data.fifo_size, &data32->fifo_size)) {
+		return -EFAULT;
 	}
 
 	if (! refine) {
@@ -262,9 +260,8 @@ static int snd_pcm_ioctl_hw_params_compat(struct snd_pcm_substream *substream,
 		if (new_boundary)
 			runtime->boundary = new_boundary;
 	}
- error:
-	kfree(data);
-	return err;
+
+	return 0;
 }
 
 

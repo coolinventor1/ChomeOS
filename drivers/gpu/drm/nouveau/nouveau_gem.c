@@ -1168,8 +1168,8 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 
 	while (1) {
 		ret = wait_event_interruptible(chan->pushbuf_waitqueue,
-			(pb_data = nouveau_gem_pushbuf_queue_head(chan))
-			|| kthread_should_stop());
+			(pb_data = nouveau_gem_pushbuf_queue_head(chan)) ||
+			kthread_should_park() || kthread_should_stop());
 		if (ret) {
 			NV_ERROR(chan->drm,
 				 "PB thread interrupted on channel %s\n",
@@ -1177,13 +1177,13 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 			break;
 		}
 
-		/*
-		 * We can break out of the wait_event() above with !pb_data
-		 * only if kthread_should_stop() is true. Otherwise we need
-		 * to loop until there are no more pushbuffers in the queue.
-		 */
-		if (unlikely(!pb_data))
+		if (kthread_should_stop())
 			break;
+
+		if (kthread_should_park()) {
+			kthread_parkme();
+			continue;
+		}
 
 		fence = pb_data->input_fence;
 		if (fence) {

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05f872d1_464914b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131479
+      },
+      "writtenOn": "2015-12-16T11:30:44Z",
+      "side": 1,
+      "message": "I think it maybe was the timing issue, because we don\u0027t check the state again after write 1 to vldclr when finish the read command.",
+      "parentUuid": "054dd20f_1b61fb16",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "75dc2105498547fbdb8a3b7c21ff69c9c63de937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2552d6ad_3f02a34f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2015-12-16T09:34:23Z",
       "side": 1,
       "message": "Please add BUG\u003d \u0026 TEST\u003d so we can track this patch.",
+      "revId": "75dc2105498547fbdb8a3b7c21ff69c9c63de937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "054dd20f_9bf66b80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131479
+      },
+      "writtenOn": "2015-12-16T11:30:44Z",
+      "side": 1,
+      "message": "It was the issue 47471.\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d47471",
+      "parentUuid": "2552d6ad_3f02a34f",
       "revId": "75dc2105498547fbdb8a3b7c21ff69c9c63de937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

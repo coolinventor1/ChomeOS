@@ -63,6 +63,7 @@
 				slave = <&secondary_panel>;
 				panel-boot-on;
 				touch = <&touchscreen>;
+				ts-reset-gpio = <&gpio TEGRA_GPIO(V, 6) GPIO_ACTIVE_LOW>;
 			};
 		};
 	};

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8541c2d9_7f64af27",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a246bd_2016ea30",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5afa68e_9b994f3c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 137
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-15T15:15:03Z",
       "side": 1,
       "message": "remove",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5373a6a_01d98a14",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5afa68e_9b994f3c",
       "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "e51d1ef8_3aef21ab",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e8e43_346cd8b2",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5afa68e_7bb55ba3",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 137
@@ -64,6 +118,24 @@
       "writtenOn": "2015-12-15T15:15:03Z",
       "side": 1,
       "message": "print curr_ctx",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2552d6ad_bffc7397",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5afa68e_7bb55ba3",
       "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +171,42 @@
       "side": 1,
       "message": "Passing struct mtk_vcodec_pm *pm to mtk_vcodec_enc_clock_on and mtk_vcodec_enc_clock_off should be simpler than passing struct mtk_vcodec_dev *.",
       "parentUuid": "658e8e43_f43890a8",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8541c2d9_3f5e2750",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e8e43_f43890a8",
+      "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8541c2d9_dfd37bf6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c3b65c_f457b8a2",
       "revId": "3daa8bb471bea53d5ff7a448f877d812905ba057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -50,6 +50,7 @@ struct io_pgtable_cfg {
 	#define IO_PGTABLE_QUIRK_ARM_NS		BIT(0) /* Set NS bit in PTEs */
 	#define IO_PGTABLE_QUIRK_NO_PERMS	BIT(1) /* No AP/XN bits */
 	#define IO_PGTABLE_QUIRK_TLBI_ON_MAP	BIT(2) /* TLB Inv. on map */
+	#define IO_PGTABLE_QUIRK_MTK_4GB_EXT	BIT(3) /* MTK 4GB Mode */
 	int				quirks;
 	unsigned long			pgsize_bitmap;
 	unsigned int			ias;

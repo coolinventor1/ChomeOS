@@ -29,6 +29,7 @@
 #include <linux/slab.h>
 #include <linux/export.h>
 #include <linux/mutex.h>
+#include <linux/pm_dark_resume.h>
 #include <drm/drmP.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
@@ -1299,13 +1300,18 @@ static void _ironlake_edp_backlight_on(struct intel_dp *intel_dp)
 /* Enable backlight PWM and backlight PP control. */
 void ironlake_edp_backlight_on(struct intel_dp *intel_dp)
 {
+	struct drm_device *dev;
 	if (!is_edp(intel_dp))
 		return;
 
 	DRM_DEBUG_KMS("\n");
 
+	dev = intel_dp_to_dev(intel_dp);
 	intel_panel_enable_backlight(intel_dp->attached_connector);
-	_ironlake_edp_backlight_on(intel_dp);
+	if (!dev_dark_resume_active(dev->dev))
+		_ironlake_edp_backlight_on(intel_dp);
+	else
+		DRM_INFO("Leaving backlight off for dark resume\n");
 }
 
 /* Disable backlight in the panel power control. */

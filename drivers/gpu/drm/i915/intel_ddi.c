@@ -29,6 +29,7 @@
 #include "intel_drv.h"
 #include "linux/dmi.h"
 #include "linux/mfd/cros_ec_pd_update.h"
+#include <linux/pm_dark_resume.h>
 
 /* HDMI/DVI modes ignore everything but the last 2 items. So we share
  * them for both DP and FDI transports, allowing those ports to
@@ -1346,7 +1347,8 @@ static void intel_enable_ddi(struct intel_encoder *intel_encoder)
 		if (port == PORT_A)
 			intel_dp_stop_link_train(intel_dp);
 
-		ironlake_edp_backlight_on(intel_dp);
+		if (!dev_dark_resume_active(&dev->dev))
+			ironlake_edp_backlight_on(intel_dp);
 		intel_edp_psr_enable(intel_dp);
 		intel_edp_dbc_enable(intel_dp);
 	}

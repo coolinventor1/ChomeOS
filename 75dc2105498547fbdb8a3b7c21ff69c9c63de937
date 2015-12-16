@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "054dd20f_1b61fb16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-16T09:34:23Z",
+      "side": 1,
+      "message": "Why?  Is this a PMIC hardware issue?  Or a PMIC wrapper issue?  Or a driver issue?",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "75dc2105498547fbdb8a3b7c21ff69c9c63de937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2552d6ad_3f02a34f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-16T09:34:23Z",
+      "side": 1,
+      "message": "Please add BUG\u003d \u0026 TEST\u003d so we can track this patch.",
+      "revId": "75dc2105498547fbdb8a3b7c21ff69c9c63de937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

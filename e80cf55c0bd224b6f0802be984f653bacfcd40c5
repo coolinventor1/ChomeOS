@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e51d1ef8_dac4e56a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-16T01:40:46Z",
+      "side": 1,
+      "message": "Oh, sorry.  I actually already fixed this in PS#3.\n\nDon\u0027t worry about this gerrit change now.\nJust send the fixed one (from Patch Set #3) to the public list for review.",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 5
+      },
+      "revId": "e80cf55c0bd224b6f0802be984f653bacfcd40c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

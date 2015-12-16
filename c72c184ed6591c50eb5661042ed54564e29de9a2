@@ -22,6 +22,30 @@
       "revId": "c72c184ed6591c50eb5661042ed54564e29de9a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5201a30_79d6071c",
+        "filename": "sound/core/pcm_compat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-16T02:50:05Z",
+      "side": 1,
+      "message": "Yes, because fifo_size is write-only from the kernel side (the value coming from user-space is irrelevant). Maybe the comment about should specify \"written by kernel only\" to make it a bit clearer..\n\nAlso, data\u0027s last 4 bytes will contain garbage from the stack, but I think that\u0027s also acceptable (we don\u0027t copy that data back to user-space).",
+      "parentUuid": "85b2a2f4_fa07a52c",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 244,
+        "endChar": 52
+      },
+      "revId": "c72c184ed6591c50eb5661042ed54564e29de9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c5201a30_39a16f66",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e8e43_1467dcd2",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c49a7f_d9d85313",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 138
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c5201a30_19a4ab75",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c49a7f_d9d85313",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5c49a7f_f9d317f6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 138
@@ -47,6 +83,24 @@
       "writtenOn": "2015-12-15T14:26:51Z",
       "side": 1,
       "message": "Extract this line and line 1392 to line 1384.",
+      "revId": "1802c4d09e537db5a905019cad73b85795595566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45434ae2_9daf4356",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-16T09:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c49a7f_f9d317f6",
       "revId": "1802c4d09e537db5a905019cad73b85795595566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

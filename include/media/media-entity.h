@@ -29,7 +29,13 @@
 #include <linux/list.h>
 #include <linux/media.h>
 
+/**
+ * struct media_pipeline - Media pipeline related information
+ *
+ * @streaming_count:	Streaming start count - streaming stop count
+ */
 struct media_pipeline {
+	int streaming_count;
 };
 
 struct media_link {

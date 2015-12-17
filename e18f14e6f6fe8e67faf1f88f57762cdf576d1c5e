@@ -16,6 +16,24 @@
       "revId": "e18f14e6f6fe8e67faf1f88f57762cdf576d1c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8589c2aa_5fd80b9c",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2015-12-17T20:37:30Z",
+      "side": 1,
+      "message": "true enough, thanks.",
+      "parentUuid": "0512320e_87699640",
+      "revId": "e18f14e6f6fe8e67faf1f88f57762cdf576d1c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

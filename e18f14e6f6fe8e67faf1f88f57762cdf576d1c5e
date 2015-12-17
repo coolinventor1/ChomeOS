@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0512320e_87699640",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2015-12-17T19:58:50Z",
+      "side": 1,
+      "message": "You can optimize it by ORing the 2 bits then ANDing with status.",
+      "revId": "e18f14e6f6fe8e67faf1f88f57762cdf576d1c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

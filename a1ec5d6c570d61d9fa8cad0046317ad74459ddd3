@@ -51,6 +51,23 @@
       "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0512320e_592c83d4",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2964,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-12-17T00:33:38Z",
+      "side": 1,
+      "message": "To avoid overwriting other pktlog filter mask, line 2964 should be changed to: \nar-\u003edebug.pktlog_filter |\u003d ATH10K_PKTLOG_TX;\nath10k_wmi_pdev_pktlog_enable(ar,ar-\u003edebug.pktlog_filter);\n\nif Tx pktlog is disabled somewhere for some reason, the following needs to be added where it is disable:\nar-\u003edebug.pktlog_filter \u0026\u003d ~ATH10K_PKTLOG_TX;\nath10k_wmi_pdev_pktlog_enable(ar,ar-\u003edebug.pktlog_filter);",
+      "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

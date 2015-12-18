@@ -54,6 +54,8 @@
 #include "core.h"
 #include "hcd.h"
 
+static struct dwc2_hsotg *dwc2_hcd_to_hsotg(struct usb_hcd *hcd);
+
 /**
  * dwc2_dump_channel_info() - Prints the state of a host channel
  *
@@ -752,7 +754,8 @@ static void dwc2_free_dma_aligned_buffer(struct urb *urb)
 	urb->transfer_flags &= ~URB_ALIGNED_TEMP_BUFFER;
 }
 
-static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+static int dwc2_alloc_dma_aligned_buffer(struct dwc2_hsotg *hsotg,
+					 struct urb *urb, gfp_t mem_flags)
 {
 	struct dma_aligned_buffer *temp, *kmalloc_ptr;
 	size_t kmalloc_size;
@@ -766,9 +769,12 @@ static int dwc2_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
 	kmalloc_size = urb->transfer_buffer_length +
 		sizeof(struct dma_aligned_buffer) + DWC2_USB_DMA_ALIGN - 1;
 
-	kmalloc_ptr = kmalloc(kmalloc_size, mem_flags);
-	if (!kmalloc_ptr)
+	kmalloc_ptr = kmalloc(kmalloc_size, mem_flags | __GFP_NOWARN);
+	if (!kmalloc_ptr) {
+		dev_warn(hsotg->dev, "Failed to alloc %d byte bounce buffer\n",
+			 kmalloc_size);
 		return -ENOMEM;
+	}
 
 	/* Position our struct dma_aligned_buffer such that data is aligned */
 	temp = PTR_ALIGN(kmalloc_ptr + 1, DWC2_USB_DMA_ALIGN) - 1;
@@ -793,7 +799,8 @@ static int dwc2_map_urb_for_dma(struct usb_hcd *hcd, struct urb *urb,
 	WARN_ON_ONCE(urb->setup_dma &&
 		     (urb->setup_dma & (DWC2_USB_DMA_ALIGN - 1)));
 
-	ret = dwc2_alloc_dma_aligned_buffer(urb, mem_flags);
+	ret = dwc2_alloc_dma_aligned_buffer(dwc2_hcd_to_hsotg(hcd),
+					    urb, mem_flags);
 	if (ret)
 		return ret;
 

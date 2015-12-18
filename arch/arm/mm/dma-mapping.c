@@ -1090,6 +1090,30 @@ static inline void __free_iova(struct dma_iommu_mapping *mapping,
 	spin_unlock_irqrestore(&mapping->lock, flags);
 }
 
+static int
+__count_64k_matches(struct page **pages, size_t size)
+{
+	unsigned int count = PAGE_ALIGN(size) >> PAGE_SHIFT;
+	int i;
+	int matches = 0;
+
+	for (i = 0; i < count; ) {
+		unsigned int next_pfn = page_to_pfn(pages[i]) + 1;
+		unsigned int len, j;
+
+		for (j = i + 1; j < count; j++, next_pfn++)
+			if (page_to_pfn(pages[j]) != next_pfn)
+				break;
+
+		matches += (j - i) / 16;
+
+		len = (j - i) << PAGE_SHIFT;
+		i = ((j + 15) / 16) * 16;
+	}
+
+	return matches;
+}
+
 static int cmp_pfns(const void *a, const void *b)
 {
 	unsigned long a_pfn;
@@ -1203,10 +1227,19 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
 	 * physical pages aligned with each other.  As it is we often get
 	 * lucky and get the needed alignment but we're not guaranteed.
 	 */
-	if (first_order_zero >= 0)
+	if (first_order_zero >= 0) {
+		int matches1, matches2;
+
+		matches1 = __count_64k_matches(pages, size);
+
 		sort(pages + first_order_zero,
 		     (size >> PAGE_SHIFT) - first_order_zero, sizeof(*pages),
 		     cmp_pfns, NULL);
+
+		matches2 = __count_64k_matches(pages, size);
+
+		dev_info(dev, "Sorting %d => %d\n", matches1, matches2);
+	}
 
 	return pages;
 error:

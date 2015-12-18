@@ -85,6 +85,24 @@
       "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea36cbdd_d21c245a",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2015-12-18T07:09:51Z",
+      "side": 1,
+      "message": "Hi Oliver,\n\nYes you are correct. This shouldn\u0027t affect smart antenna functionality.\n\nSrini Duvvuri have already pointed out the concern we have which should be addressed.\n\nThanks,\nAshok\nPS: review notifications are going to codeaurora mailbox which I don\u0027t check often. Have changed preferences now and hopefully will get back faster for the review comments ;-)",
+      "parentUuid": "4518aa2c_d86ff193",
+      "revId": "a1ec5d6c570d61d9fa8cad0046317ad74459ddd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

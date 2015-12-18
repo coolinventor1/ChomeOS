@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0a487f77_c391f617",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-18T13:28:08Z",
+      "side": 1,
+      "message": "In what scenario are the emergency buffers used?",
+      "parentUuid": "0a1a3f67_d3e314c0",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a246bd_40ba0ee2",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 28
@@ -835,6 +859,30 @@
       "side": 1,
       "message": "Because we try do turn on/off clock dynamically for power saving, we call it to prevent from incorrect events.",
       "parentUuid": "c501fa3e_91fc9c26",
+      "range": {
+        "startLine": 1127,
+        "startChar": 0,
+        "endLine": 1127,
+        "endChar": 26
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a1f0357_14485442",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-18T13:28:08Z",
+      "side": 1,
+      "message": "\"prevent from incorrect events\" \u003d\u003e what incorrect events?\nHow can this happen?",
+      "parentUuid": "4a20b791_15e294bf",
       "range": {
         "startLine": 1127,
         "startChar": 0,

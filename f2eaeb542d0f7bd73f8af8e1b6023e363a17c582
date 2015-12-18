@@ -16,6 +16,24 @@
       "revId": "f2eaeb542d0f7bd73f8af8e1b6023e363a17c582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea6debed_5a2615f8",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/cmdq.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-18T13:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c501fa3e_716138ba",
+      "revId": "f2eaeb542d0f7bd73f8af8e1b6023e363a17c582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

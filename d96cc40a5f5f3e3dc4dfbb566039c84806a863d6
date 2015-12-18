@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1f0357_f42cb86c",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-18T13:28:08Z",
+      "side": 1,
+      "message": "Hmm. What is the use case for suspending a disabled thread?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1126,
+        "endChar": 35
+      },
+      "revId": "d96cc40a5f5f3e3dc4dfbb566039c84806a863d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

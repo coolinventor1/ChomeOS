@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ca3907d2_91333cc9",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6debed_1a973d30",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4ef783_a59efe25",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -53,6 +77,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "This is only for JPEG format.",
+      "range": {
+        "startLine": 233,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 24
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a4ef783_a5da7e99",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4ef783_a59efe25",
       "range": {
         "startLine": 233,
         "startChar": 2,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "ea6debed_5a77f5b4",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Change to only reset the attribute if it is less than decode parameter.",
+      "parentUuid": "ea36cbdd_52ccb4b9",
+      "range": {
+        "startLine": 248,
+        "startChar": 3,
+        "endLine": 250,
+        "endChar": 45
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3907d2_31ab7047",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "aa405343_f3528a63",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3907d2_31ab7047",
+      "range": {
+        "startLine": 254,
+        "startChar": 21,
+        "endLine": 254,
+        "endChar": 52
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a1f0357_d4509ce4",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -122,6 +218,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "Why do we need this? I think vq-\u003etype is already f-\u003etype. Otherwise, you cannot find it in v4l2_m2m_get_vq.",
+      "range": {
+        "startLine": 321,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 20
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea6debed_bab2d1ab",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1f0357_d4509ce4",
       "range": {
         "startLine": 321,
         "startChar": 1,
@@ -180,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "aa405343_d34f86b9",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a257b9f_762c3087",
+      "range": {
+        "startLine": 355,
+        "startChar": 1,
+        "endLine": 355,
+        "endChar": 4
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4ef783_65c8062f",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -191,6 +335,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "bool is enough",
+      "range": {
+        "startLine": 487,
+        "startChar": 7,
+        "endLine": 487,
+        "endChar": 19
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea36cbdd_b5074a30",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4ef783_65c8062f",
       "range": {
         "startLine": 487,
         "startChar": 7,
@@ -226,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "ca3907d2_b13640b9",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "If set state error to this buffer here, device_run() will not be called after both queue are stream-on. Besides, userspace program will keep waiting for dequeue buffer. \nSo my solution is to queue the buffer still and check flag \"header_valid\" and set state in device_run().",
+      "parentUuid": "aa405343_b0b1984b",
+      "range": {
+        "startLine": 489,
+        "startChar": 8,
+        "endLine": 489,
+        "endChar": 18
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3907d2_f194c809",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -237,6 +429,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "s/MTK_JPEG_RESOLUTION_CHANGE/MTK_JPEG_SOURCE_CHANGE/. Because you have resolution and pixelformat two events.",
+      "range": {
+        "startLine": 508,
+        "startChar": 17,
+        "endLine": 508,
+        "endChar": 43
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a4ef783_c5cd7ae3",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3907d2_f194c809",
       "range": {
         "startLine": 508,
         "startChar": 17,
@@ -272,6 +488,30 @@
     },
     {
       "key": {
+        "uuid": "ea6debed_7a7c3998",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a257b9f_563134dd",
+      "range": {
+        "startLine": 543,
+        "startChar": 39,
+        "endLine": 543,
+        "endChar": 49
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a20b791_35ab5047",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 3
@@ -283,6 +523,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "s/resolution/source/",
+      "range": {
+        "startLine": 584,
+        "startChar": 9,
+        "endLine": 584,
+        "endChar": 19
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a20b791_950584f1",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a20b791_35ab5047",
       "range": {
         "startLine": 584,
         "startChar": 9,
@@ -312,6 +576,24 @@
     },
     {
       "key": {
+        "uuid": "0a1a3f67_9316bc34",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "larb is SMI device, not clock. Fixed.",
+      "parentUuid": "4a4ef783_c591fa17",
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea36cbdd_92021c8e",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
         "patchSetId": 3
@@ -323,6 +605,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "remove these since structure doesn\u0027t have these members.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a4ef783_65c486ba",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea36cbdd_92021c8e",
       "range": {
         "startLine": 116,
         "startChar": 4,
@@ -358,6 +664,30 @@
     },
     {
       "key": {
+        "uuid": "2a1f0357_341230e7",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea36cbdd_32d13052",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 6
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca3907d2_11b06caf",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_hw.c",
         "patchSetId": 3
@@ -369,6 +699,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "Does jpeg driver support 411 subsampling?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a4ef783_45c98ad0",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_hw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "driver does not support 411 subsampling.",
+      "parentUuid": "ca3907d2_11b06caf",
       "range": {
         "startLine": 25,
         "startChar": 1,
@@ -404,6 +758,30 @@
     },
     {
       "key": {
+        "uuid": "aa405343_532b96be",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a257b9f_b642c83e",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a4ef783_859b0236",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
         "patchSetId": 3
@@ -427,6 +805,30 @@
     },
     {
       "key": {
+        "uuid": "0a1a3f67_73eb2060",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4ef783_859b0236",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a20b791_15b054af",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
         "patchSetId": 3
@@ -438,6 +840,30 @@
       "writtenOn": "2015-12-19T10:40:10Z",
       "side": 1,
       "message": "We don\u0027t log the return value. I think use bool is enough.",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 12
+      },
+      "revId": "e65ba279d68f9c91043da89563c487a78db0c546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6aaf3b62_e6d97e48",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-12-21T09:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a20b791_15b054af",
       "range": {
         "startLine": 157,
         "startChar": 2,

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a20b791_d522dc7c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-21T10:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa405343_332012d7",
+      "revId": "21c3ae42040ad4abf9c0c62d561b829d1fe8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a20b791_15117430",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
         "patchSetId": 88
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6a257b9f_564ff416",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-21T10:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a20b791_15117430",
+      "revId": "21c3ae42040ad4abf9c0c62d561b829d1fe8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a1f0357_14adf4bf",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
         "patchSetId": 88
@@ -47,6 +83,24 @@
       "writtenOn": "2015-12-21T10:15:23Z",
       "side": 1,
       "message": "do not set +x bit.",
+      "revId": "21c3ae42040ad4abf9c0c62d561b829d1fe8ca79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea6debed_da8a25d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 88
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-12-21T10:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1f0357_14adf4bf",
       "revId": "21c3ae42040ad4abf9c0c62d561b829d1fe8ca79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

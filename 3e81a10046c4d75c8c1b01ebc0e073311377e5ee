@@ -22,6 +22,30 @@
       "revId": "3e81a10046c4d75c8c1b01ebc0e073311377e5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a257b9f_5617f427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1130392
+      },
+      "writtenOn": "2015-12-21T03:54:20Z",
+      "side": 1,
+      "message": "hi Daniel, there is no flashrom command to check this problem, and we just added a unit test code for nor flash driver read \u0026 write, and we found if  we write a buffer with character \"123456\" to nor flash, but read the area where we written is 012345. So this patch fixed this problem. Thanks!",
+      "parentUuid": "ca3907d2_d191c417",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "3e81a10046c4d75c8c1b01ebc0e073311377e5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

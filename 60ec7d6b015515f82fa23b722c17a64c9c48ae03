@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa405343_70c7b097",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-21T04:23:34Z",
+      "side": 1,
+      "message": "It is useful to know why we are being probe deferred, so:\n\n  dev_warn(dev, \"Deferring until panel %s is found.\\n\",\n         panel_node-\u003efull_name);",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 24
+      },
+      "revId": "60ec7d6b015515f82fa23b722c17a64c9c48ae03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

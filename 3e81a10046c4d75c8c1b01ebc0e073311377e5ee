@@ -46,6 +46,30 @@
       "revId": "3e81a10046c4d75c8c1b01ebc0e073311377e5ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a257b9f_360c7818",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-21T04:09:40Z",
+      "side": 1,
+      "message": "OK. Sounds good.  Please restore your +1 V \u0026 +1 Code-Revies tags.",
+      "parentUuid": "6a257b9f_5617f427",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "3e81a10046c4d75c8c1b01ebc0e073311377e5ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -202,6 +202,44 @@ static const struct of_device_id mtk_i2c_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, mtk_i2c_of_match);
 
+static inline u16 i2c_readw(struct mtk_i2c *i2c, u8 offset)
+{
+	return readw(i2c->base + offset);
+}
+
+static void i2c_dump_info(struct mtk_i2c *i2c)
+{
+	dev_err(i2c->dev,
+		"I2C register:\nSLAVE_ADDR %x\nINTR_MASK %x\n",
+		(i2c_readw(i2c, OFFSET_SLAVE_ADDR)),
+		(i2c_readw(i2c, OFFSET_INTR_MASK)));
+	dev_err(i2c->dev,
+		"I2C register:\nINTR_STAT %x\nCONTROL %x\n",
+		(i2c_readw(i2c, OFFSET_INTR_STAT)),
+		(i2c_readw(i2c, OFFSET_CONTROL)));
+	dev_err(i2c->dev,
+		"I2C register:\nTRANSFER_LEN %x\nTRANSAC_LEN %x\n",
+		(i2c_readw(i2c, OFFSET_TRANSFER_LEN)),
+		(i2c_readw(i2c, OFFSET_TRANSAC_LEN)));
+	dev_err(i2c->dev,
+		"I2C register:\nDELAY_LEN %x\nTIMING %x\n",
+		(i2c_readw(i2c, OFFSET_DELAY_LEN)),
+		(i2c_readw(i2c, OFFSET_TIMING)));
+	dev_err(i2c->dev,
+		"I2C register:\nSTART %x\nFIFO_STAT %x\n",
+		(i2c_readw(i2c, OFFSET_START)),
+		(i2c_readw(i2c, OFFSET_FIFO_STAT)));
+	dev_err(i2c->dev,
+		"I2C register:\nIO_CONFIG %x\nHS %x\n",
+		(i2c_readw(i2c, OFFSET_IO_CONFIG)),
+		(i2c_readw(i2c, OFFSET_HS)));
+	dev_err(i2c->dev,
+		"I2C register:\nDEBUGSTAT %x\nEXT_CONF %x\nPATH_DIR %x\n",
+		(i2c_readw(i2c, OFFSET_DEBUGSTAT)),
+		(i2c_readw(i2c, OFFSET_EXT_CONF)),
+		(i2c_readw(i2c, OFFSET_PATH_DIR)));
+}
+
 static int mtk_i2c_clock_enable(struct mtk_i2c *i2c)
 {
 	int ret;
@@ -491,7 +529,8 @@ static int mtk_i2c_do_transfer(struct mtk_i2c *i2c, struct i2c_msg *msgs,
 	}
 
 	if (ret == 0) {
-		dev_dbg(i2c->dev, "addr: %x, transfer timeout\n", msgs->addr);
+		dev_err(i2c->dev, "addr: %x, transfer timeout\n", msgs->addr);
+		i2c_dump_info(i2c);   //add this line
 		mtk_i2c_init_hw(i2c);
 		return -ETIMEDOUT;
 	}
@@ -559,6 +598,7 @@ static irqreturn_t mtk_i2c_irq(int irqno, void *dev_id)
 	u16 restart_flag = 0;
 	u16 intr_stat;
 
+	//dev_err(i2c->dev, "### transfer irq ###\n");
 	if (i2c->dev_comp->auto_restart)
 		restart_flag = I2C_RS_TRANSFER;
 
@@ -700,7 +740,7 @@ static int mtk_i2c_probe(struct platform_device *pdev)
 	mtk_i2c_clock_disable(i2c);
 
 	ret = devm_request_irq(&pdev->dev, irq, mtk_i2c_irq,
-			       IRQF_TRIGGER_NONE, I2C_DRV_NAME, i2c);
+			       IRQF_TRIGGER_NONE | IRQF_NO_SUSPEND, I2C_DRV_NAME, i2c);
 	if (ret < 0) {
 		dev_err(&pdev->dev,
 			"Request I2C IRQ %d fail\n", irq);

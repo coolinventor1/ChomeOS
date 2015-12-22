@@ -365,7 +365,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 
 	arch_suspend_disable_irqs();
 	BUG_ON(!irqs_disabled());
-
+	printk("irq disabled\n");
 	error = syscore_suspend();
 	if (!error) {
 		*wakeup = pm_wakeup_pending();

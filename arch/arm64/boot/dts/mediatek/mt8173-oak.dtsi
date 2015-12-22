@@ -250,7 +250,6 @@
 				regulator-min-microvolt = < 600000>;
 				regulator-max-microvolt = <1400000>;
 				regulator-ramp-delay = <10000>;
-				regulator-always-on;
 			};
 			mt6311_ldo_reg: VBIASN {
 				regulator-name = "VBIASN";
@@ -721,7 +720,6 @@
 				regulator-min-microvolt = < 700000>;
 				regulator-max-microvolt = <1350000>;
 				regulator-ramp-delay = <12500>;
-				regulator-always-on;
 			};
 
 			mt6397_vsramca7_reg: buck_vsramca7 {

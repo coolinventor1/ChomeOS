@@ -730,10 +730,14 @@ static int i2c_device_pm_suspend(struct device *dev)
 {
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 
-	if (pm)
+	if (pm){
+		printk("i2c pm_generic_suspend\n");
 		return pm_generic_suspend(dev);
-	else
+		}
+	else {
+		printk("i2c_legacy_suspend\n");
 		return i2c_legacy_suspend(dev, PMSG_SUSPEND);
+		}
 }
 
 static int i2c_device_pm_resume(struct device *dev)

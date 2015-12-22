@@ -563,6 +563,69 @@ static struct cpufreq_driver mt8173_cpufreq_driver = {
 	.attr = cpufreq_generic_attr,
 };
 
+static int __cpuinit extbuck_cpu_callback(struct notifier_block *nfb,
+                                          unsigned long action, void *hcpu)
+{
+	unsigned int cpu = (unsigned long)hcpu;
+	struct device *dev;
+	struct mtk_cpu_dvfs_info *info;
+	int ret;
+
+	dev = get_cpu_device(cpu);
+	if (dev) {
+		switch (action) {
+		case CPU_DEAD:
+		case CPU_DEAD_FROZEN:
+			if (cpu == 3) {
+				info = mtk_cpu_dvfs_info_lookup(cpu);
+				if (info == NULL){
+					pr_err("dvfs info for cpu 2 is not initialized.\n");
+					return -EINVAL;
+
+				}
+				printk("CPU_DEAD, big?\n");
+				ret = regulator_disable(info->sram_reg);
+				if (ret) {
+					pr_err("Failed to disable g_big_vsram %d\n", ret);
+					return ret;
+				}
+				ret = regulator_disable(info->proc_reg);
+				if (ret) {
+					pr_err("Failed to disable g_big_vproc %d\n", ret);
+					return ret;
+				}
+			}
+			break;
+		case CPU_UP_PREPARE:
+		case CPU_UP_PREPARE_FROZEN:
+			if (cpu == 3) {
+				info = mtk_cpu_dvfs_info_lookup(cpu);
+				if (info == NULL) {
+					pr_err("dvfs info for cpu2 is not initialized.");
+					return -EINVAL;
+				}
+				printk("CPU_UP_PREPARE\n");
+				ret = regulator_enable(info->sram_reg);
+				if (ret) {
+					pr_err("Failed to enable g_big_vsram %d\n", ret);
+					return ret;
+				}
+				ret = regulator_enable(info->proc_reg);
+				if (ret) {
+					pr_err("Failed to enable g_big_vproc %d\n", ret);
+					return ret;
+				}
+			}
+			break;
+		}
+	}
+	return NOTIFY_OK;
+}
+
+static struct notifier_block __refdata extbuck_cpu_notifier = {
+        .notifier_call = extbuck_cpu_callback,
+};
+
 static int mt8173_cpufreq_probe(struct platform_device *pdev)
 {
 	struct mtk_cpu_dvfs_info *info;
@@ -592,6 +655,7 @@ static int mt8173_cpufreq_probe(struct platform_device *pdev)
 	}
 
 	ret = cpufreq_register_driver(&mt8173_cpufreq_driver);
+	register_hotcpu_notifier(&extbuck_cpu_notifier);
 	if (ret) {
 		dev_err(&pdev->dev, "failed to register mtk cpufreq driver\n");
 		goto release_dvfs_info_list;

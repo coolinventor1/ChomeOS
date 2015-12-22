@@ -16,6 +16,24 @@
       "revId": "86a7d172a70f68470de3756be2a13a8ac8a2e30d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4adb5739_bd919f18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-22T14:41:05Z",
+      "side": 1,
+      "message": "Part of the original commit message...\n\nAnd hence, picked up by git cherry-pick -x -s",
+      "parentUuid": "2a154384_44c70e1c",
+      "revId": "86a7d172a70f68470de3756be2a13a8ac8a2e30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

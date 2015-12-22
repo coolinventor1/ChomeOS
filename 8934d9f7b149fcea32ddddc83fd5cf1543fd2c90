@@ -209,6 +209,24 @@
       "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a1bbbb8_a671a6b5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-22T03:47:16Z",
+      "side": 1,
+      "message": "I am not talking about changing the layout. I am saying that you could use attribute packed to ensure that the layout is predictable and consistent across compiler versions...",
+      "parentUuid": "a5088664_700f700b",
+      "revId": "8934d9f7b149fcea32ddddc83fd5cf1543fd2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

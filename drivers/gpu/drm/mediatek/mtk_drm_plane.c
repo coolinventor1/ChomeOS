@@ -24,6 +24,9 @@
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
 
+extern unsigned long dump_buf_count;
+extern unsigned long dump_pipe;
+
 static const uint32_t formats[] = {
 	DRM_FORMAT_XRGB8888,
 	DRM_FORMAT_ARGB8888,
@@ -183,6 +186,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	struct drm_gem_object *gem;
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
+
 	struct drm_rect dest = {
 		.x1 = state->base.crtc_x,
 		.y1 = state->base.crtc_y,
@@ -190,6 +194,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		.y2 = state->base.crtc_y + state->base.crtc_h,
 	};
 	struct drm_rect clip = { 0, };
+
 
 	if (!crtc)
 		return;
@@ -200,6 +205,26 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	gem = mtk_fb_get_gem_obj(state->base.fb);
 	mtk_gem = to_mtk_gem_obj(gem);
+
+	if (dump_buf_count != 0 && drm_crtc_index(crtc) == dump_pipe) {
+		char filename[256];
+		mm_segment_t old_fs;
+		struct file *file;
+		loff_t pos = 0;
+
+		old_fs = get_fs();
+		set_fs(get_ds());
+		sprintf(filename, "/tmp/screen%lu.bin", dump_buf_count);
+		file = filp_open(filename, O_WRONLY|O_CREAT, 0644);
+		if (file) {
+			vfs_write(file, mtk_gem->kvaddr,
+				mtk_gem->base.size, &pos);
+			filp_close(file, NULL);
+		}
+		set_fs(old_fs);
+		dump_buf_count--;
+	}
+
 	mtk_plane_enable(mtk_plane, true, mtk_gem->dma_addr, &dest);
 
 	mtk_drm_crtc_check_flush(crtc);

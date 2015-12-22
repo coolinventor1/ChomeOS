@@ -21,6 +21,9 @@
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_drv.h"
 
+unsigned long dump_buf_count = 0;
+unsigned long dump_pipe = 0;
+
 struct mtk_drm_debugfs_table {
 	int comp_id;
 	char name[8];
@@ -236,6 +239,17 @@ static void process_dbg_opt(const char *opt)
 					mtk_crtc->cmdq_wait,
 					mtk_crtc->cmdq_handle);
 		}
+	} else if (0 == strncmp(opt, "dumpbuf:", 8)) {
+		char *p = (char *)opt + 8;
+		char *np;
+
+		np = strsep(&p, ",");
+		if (kstrtoul(np, 10, &dump_pipe))
+			goto error;
+		np = strsep(&p, ",");
+		if (kstrtoul(np, 10, &dump_buf_count))
+			goto error;
+
 	} else {
 	    goto error;
 	}

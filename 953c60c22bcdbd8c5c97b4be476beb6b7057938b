@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4adb5739_5da5fbbe",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-22T02:09:15Z",
+      "side": 1,
+      "message": "Rewrite it to command buffer pool as default command buffer usage. Please see cmdq_core_task_realloc_buffer_size() for details.",
+      "parentUuid": "0a487f77_c391f617",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 42
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5a246bd_40ba0ee2",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 28
@@ -671,6 +695,30 @@
       "writtenOn": "2015-12-14T11:31:41Z",
       "side": 1,
       "message": "__GFP_NO_KSWAPD does not exist in v4.4-rc1, so there must be some other way to acheive what you are trying to do here.",
+      "range": {
+        "startLine": 727,
+        "startChar": 41,
+        "endLine": 727,
+        "endChar": 56
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aeaa3c4_fcb5e9ed",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-22T02:09:15Z",
+      "side": 1,
+      "message": "Done.\nWe decide to remove __GFP_NO_KSWAPD and let emergency buffer to become default buffer usage. So, I rename emergency buffer to command buffer pool.",
+      "parentUuid": "c59bba8b_614996b2",
       "range": {
         "startLine": 727,
         "startChar": 41,
@@ -1716,6 +1764,30 @@
     },
     {
       "key": {
+        "uuid": "4a16f790_25c2ce5e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-22T02:09:15Z",
+      "side": 1,
+      "message": "If timeout, that means we don\u0027t have IRQ, so we cannot do this in ISR.",
+      "parentUuid": "c501fa3e_5114f41b",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1742,
+        "endChar": 31
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "658e8e43_ce0ce3c4",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 28
@@ -2466,6 +2538,30 @@
       "writtenOn": "2015-12-14T11:31:41Z",
       "side": 1,
       "message": "...  I think we should just wait for all tasks to finish before suspend, right?\n\nWhy not?",
+      "range": {
+        "startLine": 2560,
+        "startChar": 0,
+        "endLine": 2562,
+        "endChar": 27
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_9fae93a2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2562,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2015-12-22T02:09:15Z",
+      "side": 1,
+      "message": "This is because CMDQ allow tasks to wait events, and sometimes it needs long time to wait events. Even worse, if display is suspended, events will never be triggered. We don\u0027t want to wait so long time, and we also don\u0027t need these tasks to be finished. So, we just kill all tasks.",
+      "parentUuid": "a5088664_90965409",
       "range": {
         "startLine": 2560,
         "startChar": 0,

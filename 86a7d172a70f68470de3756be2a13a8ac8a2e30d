@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a154384_44c70e1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-22T14:39:14Z",
+      "side": 1,
+      "message": "What\u0027s up with the extra blank line?",
+      "revId": "86a7d172a70f68470de3756be2a13a8ac8a2e30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

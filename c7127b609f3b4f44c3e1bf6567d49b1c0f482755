@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a107f94_83d29e29",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-12-22T01:59:23Z",
+      "side": 1,
+      "message": "why don\u0027t use of_parse_phandle function to obtain cec device node, but using of_find_compatible function ?. that leads to this solution can only be used to MT8173, it\u0027s not great for expansibility.",
+      "revId": "c7127b609f3b4f44c3e1bf6567d49b1c0f482755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_e1b8e6e8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-12-22T01:59:23Z",
+      "side": 1,
+      "message": "only when target board has an HDMI bridge IC connected to AP, it can work fine. it\u0027s not great for expansibility, due to other boards may have no HDMI bridge IC",
+      "revId": "c7127b609f3b4f44c3e1bf6567d49b1c0f482755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad6930a_a0aedaa1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_hdmi_drv.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1130399
+      },
+      "writtenOn": "2015-12-22T01:59:23Z",
+      "side": 1,
+      "message": "i was wondering that, why obtaining ddc node from HDMI bridge IC, anx7814. if another board has no HDMI bridge IC, how it works?",
+      "revId": "c7127b609f3b4f44c3e1bf6567d49b1c0f482755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

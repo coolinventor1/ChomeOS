@@ -1325,6 +1325,8 @@ u32 cmdq_core_subsys_to_reg_addr(u32 arg_a)
 const char *cmdq_core_parse_op(u32 op_code)
 {
 	switch (op_code) {
+	case CMDQ_CODE_POLL:
+		return "POLL";
 	case CMDQ_CODE_WRITE:
 		return "WRIT";
 	case CMDQ_CODE_WFE:
@@ -1542,6 +1544,7 @@ static void cmdq_core_parse_error(struct cmdq_task *task, u32 thread,
 		arg_b = insts[0];
 
 		switch (op) {
+		case CMDQ_CODE_POLL:
 		case CMDQ_CODE_WRITE:
 			addr = cmdq_core_subsys_to_reg_addr(arg_a);
 			module = cmdq_core_parse_module_from_reg_addr(addr);
@@ -3557,6 +3560,19 @@ static int cmdq_append_command(struct cmdq_rec *handle, enum cmdq_code code,
 		*cmd_ptr++ = (CMDQ_CODE_MOVE << CMDQ_OP_CODE_SHIFT) |
 			     (arg_a & CMDQ_ARG_A_MASK);
 		break;
+	case CMDQ_CODE_POLL:
+		subsys = cmdq_subsys_from_phys_addr(cqctx, arg_a);
+		if (subsys == -1) {
+			dev_err(dev,
+				"unsupported memory base address 0x%08x\n",
+				arg_a);
+			return -EFAULT;
+		}
+		*cmd_ptr++ = arg_b;
+		*cmd_ptr++ = (CMDQ_CODE_POLL << CMDQ_OP_CODE_SHIFT) |
+			     (arg_a & CMDQ_ARG_A_POLL_MASK) |
+			     ((subsys & CMDQ_SUBSYS_MASK) << CMDQ_SUBSYS_LSB);
+		break;
 	case CMDQ_CODE_WRITE:
 		subsys = cmdq_subsys_from_phys_addr(cqctx, arg_a);
 		if (subsys < 0) {
@@ -3685,12 +3701,36 @@ int cmdq_rec_write_mask(struct cmdq_rec *handle, u32 value,
 		if (ret)
 			return ret;
 
-		addr = addr | 0x1;
+		addr = addr | CMDQ_ENABLE_MASK;
 	}
 
 	return cmdq_append_command(handle, CMDQ_CODE_WRITE, addr, value);
 }
 EXPORT_SYMBOL(cmdq_rec_write_mask);
+
+int cmdq_rec_poll(struct cmdq_rec *handle, u32 value, u32 addr, u32 mask)
+{
+	int ret;
+	struct cmdq *cqctx = cmdq_rec_get_valid_ctx(handle);
+
+	if (!cqctx)
+		return -EFAULT;
+
+	CMDQ_API("handle=0x%p tid=%d\n", handle, current->pid);
+
+	ret = cmdq_append_command(handle, CMDQ_CODE_MOVE, 0, ~mask);
+	if (ret)
+		return ret;
+
+	ret = cmdq_append_command(handle, CMDQ_CODE_POLL,
+				  (addr | CMDQ_ENABLE_MASK),
+				  value);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+EXPORT_SYMBOL(cmdq_rec_poll);
 
 int cmdq_rec_wait(struct cmdq_rec *handle, enum cmdq_event event)
 {

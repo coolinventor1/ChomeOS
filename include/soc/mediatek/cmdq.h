@@ -149,6 +149,18 @@ int cmdq_rec_write_mask(struct cmdq_rec *handle, u32 value,
 			u32 addr, u32 mask);
 
 /**
+ * cmdq_rec_poll() - append poll command with mask to the command queue
+ *		     recorder
+ * @handle:	the command queue recorder handle
+ * @value:	the specified target register value
+ * @addr:	the specified target register physical address
+ * @mask:	the specified target register mask
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_rec_poll(struct cmdq_rec *handle, u32 value, u32 addr, u32 mask);
+
+/**
  * cmdq_rec_wait() - append wait command to the command queue recorder
  * @handle:	the command queue recorder handle
  * @event:	the desired event type to "wait and CLEAR"

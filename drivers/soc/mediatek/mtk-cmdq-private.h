@@ -119,6 +119,7 @@
 #define CMDQ_ARG_A_MASK			0xffffff
 #define CMDQ_ARG_A_READ_MASK		0xffff
 #define CMDQ_ARG_A_WRITE_MASK		0xffff
+#define CMDQ_ARG_A_POLL_MASK		0xffff
 #define CMDQ_ARG_A_SUBSYS_MASK		0x1f0000
 #define CMDQ_SUBSYS_MASK		0x1f
 
@@ -141,6 +142,8 @@
 #define CMDQ_EOC_IRQ_EN			BIT(0)
 
 #define CMDQ_READ_TO_GPR		BIT(22) /* 54 - 32 = 22 */
+
+#define CMDQ_ENABLE_MASK		BIT(0)
 
 /* get lsb for subsys encoding in arg_a (range: 0 - 31) */
 #define CMDQ_SUBSYS_LSB	16
@@ -265,6 +268,7 @@ enum cmdq_code {
 	CMDQ_CODE_READ = 0x01,
 	CMDQ_CODE_MOVE = 0x02,
 	CMDQ_CODE_WRITE = 0x04,
+	CMDQ_CODE_POLL = 0x08,
 	CMDQ_CODE_JUMP = 0x10,
 	CMDQ_CODE_WFE = 0x20,	/* wait for event (and clear) */
 	CMDQ_CODE_EOC = 0x40,	/* end of command */

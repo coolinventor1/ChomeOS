@@ -171,6 +171,9 @@ enum wmi_service {
 	WMI_SERVICE_ADJ_RADIO_SPECTRAL_INTERFRC,
 	WMI_SERVICE_ADJ_RADIO_SURVEY_INTERFRC,
 	WMI_SERVICE_64BITS_COUNTER,
+	WMI_SERVICE_EXT_RES_CFG_SUPPORT,
+	WMI_SERVICE_MESH,
+	WMI_SERVICE_PEER_STATS,
 
 	/* keep last */
 	WMI_SERVICE_MAX,
@@ -205,6 +208,9 @@ enum wmi_10x_service {
 	WMI_10X_SERVICE_ADJ_RADIO_SPECTRAL_INTERFRC,
 	WMI_10X_SERVICE_ADJ_RADIO_SURVEY_INTERFRC,
 	WMI_10X_SERVICE_64BITS_COUNTER,
+	WMI_10X_SERVICE_MESH,
+	WMI_10X_SERVICE_EXT_RES_CFG_SUPPORT,
+	WMI_10X_SERVICE_PEER_STATS,
 };
 
 enum wmi_main_service {
@@ -326,6 +332,9 @@ static inline char *wmi_service_name(int service_id)
 	SVCSTR(WMI_SERVICE_ADJ_RADIO_SPECTRAL_INTERFRC);
 	SVCSTR(WMI_SERVICE_ADJ_RADIO_SURVEY_INTERFRC);
 	SVCSTR(WMI_SERVICE_64BITS_COUNTER);
+	SVCSTR(WMI_SERVICE_EXT_RES_CFG_SUPPORT);
+	SVCSTR(WMI_SERVICE_MESH);
+	SVCSTR(WMI_SERVICE_PEER_STATS);
 
 	default:
 		return NULL;
@@ -400,6 +409,12 @@ static inline void wmi_10x_svc_map(const __le32 *in, unsigned long *out,
 	       WMI_SERVICE_ADJ_RADIO_SURVEY_INTERFRC, len);
 	SVCMAP(WMI_10X_SERVICE_64BITS_COUNTER,
 	       WMI_SERVICE_64BITS_COUNTER, len);
+	SVCMAP(WMI_10X_SERVICE_MESH,
+	       WMI_SERVICE_MESH, len);
+	SVCMAP(WMI_10X_SERVICE_EXT_RES_CFG_SUPPORT,
+	       WMI_SERVICE_EXT_RES_CFG_SUPPORT, len);
+	SVCMAP(WMI_10X_SERVICE_PEER_STATS,
+	       WMI_SERVICE_PEER_STATS, len);
 }
 
 static inline void wmi_main_svc_map(const __le32 *in, unsigned long *out,
@@ -2008,12 +2023,13 @@ struct wmi_resource_config_10x {
 } __packed;
 
 enum wmi_10_2_feature_mask {
-	WMI_10_2_RX_BATCH_MODE = BIT(0),
-	WMI_10_2_ATF_CONFIG    = BIT(1),
-	WMI_10_2_COEX_GPIO     = BIT(3),
+	WMI_10_2_RX_BATCH_MODE			= BIT(0),
+	WMI_10_2_ATF_CONFIG			= BIT(1),
+	WMI_10_2_COEX_GPIO			= BIT(3),
 	WMI_10_2_ADJ_RADIO_SPECTRAL_INTERFRC	= BIT(4),
 	WMI_10_2_ADJ_RADIO_SURVEY_INTERFRC	= BIT(5),
 	WMI_10_2_BSS_CHANNEL_INFO_64		= BIT(6),
+	WMI_10_2_PEER_STATS			= BIT(7),
 };
 
 struct wmi_resource_config_10_2 {
@@ -3303,7 +3319,13 @@ struct wmi_10_2_peer_stats {
 
 struct wmi_10_2_4_peer_stats {
 	struct wmi_10_2_peer_stats common;
-	__le32 unknown_value; /* FIXME: what is this word? */
+	__le32 peer_rssi_changed;
+} __packed;
+
+struct wmi_10_2_4_ext_peer_stats {
+	struct wmi_10_2_peer_stats common;
+	__le32 peer_rssi_changed;
+	__le32 rx_duration;
 } __packed;
 
 struct wmi_10_2_pdev_ext_stats {

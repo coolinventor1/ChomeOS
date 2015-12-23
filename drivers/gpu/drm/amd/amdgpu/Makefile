@@ -96,7 +96,7 @@ ifneq ($(CONFIG_DRM_AMD_ACP),)
 amdgpu-y += amdgpu_acp.o
 
 AMDACPPATH := ../acp
-include $(FULL_AMD_PATH)/acp/Makefile
+include drivers/gpu/drm/amd/acp/Makefile
 
 amdgpu-y += $(AMD_ACP_FILES)
 endif

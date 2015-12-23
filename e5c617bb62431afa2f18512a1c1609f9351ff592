@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea27abf2_b071e0b5",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-23T03:59:15Z",
+      "side": 1,
+      "message": "Does this get leaked? soc_pcm_hw_params (which calls into this) says that it can be called multiple times. The snd_pcm_lib_malloc_pages which is intended to be used by hw_params functions seems to handles the case where a buffer already is allocated.",
+      "revId": "e5c617bb62431afa2f18512a1c1609f9351ff592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1bbbb8_2cebd760",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-23T04:32:49Z",
+      "side": 1,
+      "message": "This CL just marks the machine as fully routed. It seems that fixing the map already happened in a previous patch? Should be resolved or a Conflicts section should be added to the commit message to explain this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "b54ad07cd03c4078ab19c9b970a1452d0318ae64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

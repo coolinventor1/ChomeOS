@@ -236,6 +236,7 @@ struct pmu_perfmon_counter_gk20a {
 	u8 valid;
 	u16 upper_threshold; /* units of 0.01% */
 	u16 lower_threshold; /* units of 0.01% */
+	u32 scale;
 };
 
 struct pmu_gk20a_data {

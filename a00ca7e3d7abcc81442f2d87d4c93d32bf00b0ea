@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "cacf4771_2123ae4f",
+        "filename": "drivers/gpu/drm/tegra/vi-irq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-12-24T10:18:40Z",
+      "side": 1,
+      "message": "It sounded fine considering current design of the camera stack, but now as I think of it, it will break compatibility with old userspace.\n\nPlease consider following sequence:\n1) we land this CL (in fact we\u0027ve landed it already),\n2) we land MFI changes to focuser driver,\n3) we land DT updates to enable MFI,\n4) we land new userspace which includes interrupt unmask in pushbuffers.\n\nNow after 3), but before 4), the focuser driver will be broken, because it will write registers using MFI, but no interrupts will fire.\n\nShould we instead enable MFI in focuser driver at runtime, by a new IOCTL, which is called by new userspace supporting this feature?",
+      "parentUuid": "b620be2e_02f2f0c7",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "a00ca7e3d7abcc81442f2d87d4c93d32bf00b0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b65c3e65_42788810",
         "filename": "drivers/gpu/drm/tegra/vi-irq.c",
         "patchSetId": 3

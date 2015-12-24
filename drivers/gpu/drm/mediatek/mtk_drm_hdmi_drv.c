@@ -121,7 +121,7 @@ static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
 	if (!edid)
 		return -ENODEV;
 
-	hdmi->dvi_mode = !drm_detect_hdmi_monitor(edid);
+	hdmi->dvi_mode = !drm_detect_monitor_audio(edid);
 
 	drm_mode_connector_update_edid_property(conn, edid);
 	hdmi_event_new_edid(hdmi->dev, edid, sizeof(*edid));

@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eacc0b7f_259bb88e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "The load should be an unsigned integer IMO. Could you explain the purpose of this change?",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4adb5739_9d0b03af",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "This change may break polling mode DVFS.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eacc0b7f_e269c639",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "This function is used by polling mode as well, so don\u0027t just change the name for perfmon.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_7fad4fbf",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "Why do you want to check the user state here? I think it\u0027s not proper to do this.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_5fa88bb0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "You can\u0027t just comment out this line to disable polling driven DVFS.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4adb5739_7d1717d6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "As I said before, you should have some flag to tell if we should use polling or interrupt driven mode DVFS instead of just making polling mode not to work anymore.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_8149da11",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "The same as above.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad6930a_6044d2f8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "The same as above.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aeaa3c4_5f816fb6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-25T02:40:01Z",
+      "side": 1,
+      "message": "The same as above.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad9cf40_624938b8",
+        "filename": "drivers/net/wireless/mwifiex/platform_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-12-25T11:17:46Z",
+      "side": 1,
+      "message": "irq settings are now under the \u0027host_wakeup\u0027 sub-node, so this will fail.",
+      "range": {
+        "startLine": 52,
+        "startChar": 17,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "37bcd45976d4394207597ec2353d11739a0c583a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

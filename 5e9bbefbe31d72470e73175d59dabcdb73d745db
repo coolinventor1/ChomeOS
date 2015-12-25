@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a107f94_86290c5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-25T04:07:33Z",
+      "side": 1,
+      "message": "No leading spaces here.\n\nAlso, the most important reason for this patch is the second sentence - that this change is *required* to enable doing the status check.  So, I think you should just remove the first  sentence.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 2
+      },
+      "revId": "5e9bbefbe31d72470e73175d59dabcdb73d745db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

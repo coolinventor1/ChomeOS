@@ -56,11 +56,6 @@
 		pinctrl-0 = <&bl_fixed_pins>;
 	};
 
-	btmrvl {
-		compatible = "btmrvl,cfgdata";
-		btmrvl,gpio-gap = <0x0d64>;
-	};
-
 	chosen {
 		linux,stdout-path = &uart0;
 	};
@@ -395,6 +390,22 @@
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;
 	non-removable;
+	cap-power-off-card;
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+	btmrvl: btmrvl@3 {
+		compatible = "marvell,bt-sd8897";
+		reg = <2>;
+		interrupt-parent = <&pio>;
+		interrupts = <119 IRQ_TYPE_LEVEL_LOW>;
+
+		//btmrvl,cal-data = /bits/ 8 <
+		//	0x37 0x01 0x1c 0x00 0xff 0xff 0xff 0xff 0x01 0x7f 0x04 0x02
+		//	0x00 0x00 0xba 0xce 0xc0 0xc6 0x2d 0x00 0x00 0x00 0x00 0x00
+		//	0x00 0x00 0xf0 0x00>;
+		btmrvl,wakeuppin-gap = <0x0d64>;
+	};
 };
 
 &nor_flash {
@@ -706,6 +717,13 @@
 			pinmux = <MT8173_PIN_101_MSDC2_DAT1__FUNC_GPIO101>;
 			output-high;
 			bias-disable;
+		};
+	};
+
+	bt_wake_pins: bt_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
 		};
 	};
 };

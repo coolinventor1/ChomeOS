@@ -406,6 +406,17 @@
 		//	0x00 0x00 0xf0 0x00>;
 		btmrvl,wakeuppin-gap = <0x0d64>;
 	};
+
+	mwifiex: mwifiex@3 {
+		compatible = "marvell,sd8897";
+		reg = <1>;
+		interrupt-parent = <&pio>;
+		interrupts = <38 IRQ_TYPE_LEVEL_LOW>;
+
+//		marvell,caldata_00_txpwrlimit_2g_cfg_set = /bits/ 8 <
+//	0x01 0x00 0x06 0x00 0x08 0x02 0x89 0x01>;
+		marvell,wakeup-pin = <3>;
+	};
 };
 
 &nor_flash {
@@ -723,6 +734,13 @@
 	bt_wake_pins: bt_wake_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
+		};
+	};
+
+	wifi_wake_pins: wifi_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>;
 			bias-pull-up;
 		};
 	};

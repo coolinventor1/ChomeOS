@@ -75,6 +75,8 @@
 
 	gpio-keys {
 		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&volume_pins>;
 
 		power {
 			label = "Power";
@@ -91,6 +93,20 @@
 			linux,input-type = <5>; /* EV_SW */
 			debounce-interval = <1>;
 			gpio-key,wakeup;
+		};
+
+		volume_up {
+			label = "Volume_up";
+			gpios = <&pio 123 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_VOLUMEUP>;
+			debounce-interval = <100>;
+		};
+
+		volume_down {
+			label = "Volume_down";
+			gpios = <&pio 124 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_VOLUMEDOWN>;
+			debounce-interval = <100>;
 		};
 	};
 
@@ -655,6 +671,14 @@
 			pinmux = <MT8173_PIN_101_MSDC2_DAT1__FUNC_GPIO101>;
 			output-high;
 			bias-disable;
+		};
+	};
+
+	volume_pins: volume_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_123_KPCOL1__FUNC_GPIO123>,
+				 <MT8173_PIN_124_KPCOL2__FUNC_GPIO124>;
+			bias-pull-up;
 		};
 	};
 };

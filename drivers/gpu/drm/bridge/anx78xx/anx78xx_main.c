@@ -11,6 +11,8 @@
  * GNU General Public License for more details.
  *
  */
+#include <drm/drm_dp_helper.h>
+
 #include <linux/async.h>
 #include <linux/delay.h>
 #include <linux/err.h>
@@ -63,13 +65,6 @@ static int anx78xx_init_gpio(struct anx78xx *anx78xx)
 	struct device *dev = &anx78xx->client->dev;
 	struct anx78xx_platform_data *pdata = anx78xx->pdata;
 
-	/* gpio for cable detection */
-	pdata->gpiod_cable_det = devm_gpiod_get(dev, "cable-det", GPIOD_IN);
-	if (IS_ERR(pdata->gpiod_cable_det)) {
-		dev_err(dev, "unable to claim cable-det gpio\n");
-		return PTR_ERR(pdata->gpiod_cable_det);
-	}
-
 	/* gpio for chip power down */
 	pdata->gpiod_pd = devm_gpiod_get(dev, "pd", GPIOD_OUT_HIGH);
 	if (IS_ERR(pdata->gpiod_pd)) {
@@ -92,19 +87,6 @@ static int anx78xx_init_gpio(struct anx78xx *anx78xx)
 	}
 
 	return 0;
-}
-
-bool anx78xx_cable_is_detected(struct anx78xx *anx78xx)
-{
-	int i, count = 0;
-
-	for (i = 0; i < 10; i++) {
-		if (gpiod_get_value(anx78xx->pdata->gpiod_cable_det))
-			count++;
-		mdelay(5);
-	}
-
-	return (count > 5);
 }
 
 /*
@@ -153,21 +135,22 @@ static bool anx78xx_bridge_mode_fixup(struct drm_bridge *bridge,
 				      struct drm_display_mode *adjusted_mode)
 {
 	struct anx78xx *anx78xx = bridge_to_anx78xx(bridge);
-
+/*
 	dev_dbg(&anx78xx->client->dev, "mode_fixup %d<%d; %d; %d\n",
-		sp_get_link_bandwidth(anx78xx), SP_LINK_5P4G,
+		sp_get_link_bandwidth_from_edid(anx78xx), DP_LINK_BW_5_4,
 		mode->clock, mode->flags & DRM_MODE_FLAG_INTERLACE);
+*/
 
 	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return false;
 
-	/* Max 720p at 2.7 Ghz, one lane */
-	if (sp_get_link_bandwidth(anx78xx) < SP_LINK_5P4G &&
-	    mode->clock > 74250)
-		return false;
-
 	/* Max 1200p at 5.4 Ghz, one lane */
 	if (mode->clock > 154000)
+		return false;
+
+	/* Max 720p at 2.7 Ghz, one lane */
+	if (sp_get_link_bandwidth_from_edid(anx78xx) < DP_LINK_BW_5_4 &&
+	    mode->clock > 74250)
 		return false;
 
 	return true;
@@ -248,17 +231,10 @@ static int anx78xx_i2c_probe(struct i2c_client *client,
 		goto fail_free_wq;
 	}
 
-	client->irq = gpiod_to_irq(anx78xx->pdata->gpiod_cable_det);
-	if (client->irq < 0) {
-		dev_err(&client->dev, "failed to get irq: %d\n", client->irq);
-		ret = client->irq;
-		goto fail_free_wq;
-	}
-
-	ret = request_threaded_irq(client->irq, NULL, anx78xx_cable_isr,
-				   IRQF_TRIGGER_RISING |
-				   IRQF_TRIGGER_FALLING |
-				   IRQF_ONESHOT, "anx78xx", anx78xx);
+	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
+					anx78xx_cable_isr,
+					IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+					"anx78xx-cable-det", anx78xx);
 	if (ret) {
 		dev_err(&client->dev, "failed to request threaded irq\n");
 		goto fail_free_wq;
@@ -303,12 +279,11 @@ static int anx78xx_i2c_suspend(struct device *dev)
 	struct i2c_client *client = container_of(dev, struct i2c_client, dev);
 	struct anx78xx *anx78xx = i2c_get_clientdata(client);
 
-	if (anx78xx_cable_is_detected(anx78xx)) {
-		cancel_delayed_work_sync(&anx78xx->work);
-		flush_workqueue(anx78xx->workqueue);
-		anx78xx_poweroff(anx78xx);
-		sp_variable_init(anx78xx);
-	}
+	/* REVISIT: suspend */
+	cancel_delayed_work_sync(&anx78xx->work);
+	flush_workqueue(anx78xx->workqueue);
+	anx78xx_poweroff(anx78xx);
+	sp_variable_init(anx78xx);
 
 	return 0;
 }
@@ -345,10 +320,8 @@ static struct i2c_driver anx78xx_driver = {
 	.driver = {
 		   .name = "anx7814",
 		   .pm = &anx78xx_i2c_pm_ops,
-#ifdef CONFIG_OF
 		   .of_match_table = of_match_ptr(anx78xx_match_table),
-#endif
-		   },
+		  },
 	.probe = anx78xx_i2c_probe,
 	.remove = anx78xx_i2c_remove,
 	.id_table = anx78xx_id,

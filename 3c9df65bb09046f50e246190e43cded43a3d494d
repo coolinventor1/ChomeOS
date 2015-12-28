@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2a98e384_0c7437d7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-28T10:34:57Z",
+      "side": 1,
+      "message": "Oh, I had a typo. What I meant was actually \"The load should NOT be an unsigned integer IMO\".",
+      "parentUuid": "4a16f790_e807eb2e",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4adb5739_9d0b03af",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "we are checking user state here, because i dnt want perfmon to send me decrease events if the ustate-\u003emin is not zero.\n\nLet\u0027s say, ustate-\u003emin is 2.\ntherefore pstate sets to be 2 as well, now\nlet\u0027s say astate\naccording to utilization counters, the astate should be less than 2.\nSo, in that case, perfmon will keep on sending decrease events \u0026 ustate-\u003emin will keep on setting pstate to 2.\n\nSo, there will be a war, and we may get an interrupt storm there.\n\nTo void that, i am checking here ustate \u0026 accordingly specifying the EVENT flags to be used by PERFMON task.",
       "parentUuid": "8ad9cf40_7fad4fbf",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a154384_a7bb648c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-12-28T10:34:57Z",
+      "side": 1,
+      "message": "I still think that\u0027s not a good reason to access the ustate here. The sampling period is 16.7ms, right? That can\u0027t cause interrupt storm actually. Should we consider dropping the use of ustate-\u003emin because perfmon can increase the frequency in time?",
+      "parentUuid": "ea988b91_82537a68",
       "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

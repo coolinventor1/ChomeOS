@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a16f790_e807eb2e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "data-\u003eavg_load  -  data-\u003ep_load_target, was giving very high positive values when data-\u003eavg_load \u003c data-\u003ep_load_target, due to unsigned data type.\n\nAnyways, used a local variable int avg_load in functions where i was using directly data-\u003eavg_load to calculate the jump factor.",
+      "parentUuid": "eacc0b7f_259bb88e",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4adb5739_9d0b03af",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-12-25T02:40:01Z",
       "side": 1,
       "message": "This change may break polling mode DVFS.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a154384_67c20c0e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "4adb5739_9d0b03af",
       "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4a899739_0d26f1f6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eacc0b7f_e269c639",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ad9cf40_7fad4fbf",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2015-12-25T02:40:01Z",
       "side": 1,
       "message": "Why do you want to check the user state here? I think it\u0027s not proper to do this.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea988b91_82537a68",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "we are checking user state here, because i dnt want perfmon to send me decrease events if the ustate-\u003emin is not zero.\n\nLet\u0027s say, ustate-\u003emin is 2.\ntherefore pstate sets to be 2 as well, now\nlet\u0027s say astate\naccording to utilization counters, the astate should be less than 2.\nSo, in that case, perfmon will keep on sending decrease events \u0026 ustate-\u003emin will keep on setting pstate to 2.\n\nSo, there will be a war, and we may get an interrupt storm there.\n\nTo void that, i am checking here ustate \u0026 accordingly specifying the EVENT flags to be used by PERFMON task.",
+      "parentUuid": "8ad9cf40_7fad4fbf",
       "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "2a98e384_ec87ebf5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad9cf40_5fa88bb0",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4adb5739_7d1717d6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2015-12-25T02:40:01Z",
       "side": 1,
       "message": "As I said before, you should have some flag to tell if we should use polling or interrupt driven mode DVFS instead of just making polling mode not to work anymore.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_44ee00e0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4adb5739_7d1717d6",
       "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "2a154384_47c7101c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacf4771_8149da11",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aad6930a_6044d2f8",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "aad6930a_43eef8df",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2691,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad6930a_6044d2f8",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aeaa3c4_5f816fb6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 4
@@ -149,6 +293,24 @@
       "writtenOn": "2015-12-25T02:40:01Z",
       "side": 1,
       "message": "The same as above.",
+      "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_64f304c7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-12-28T10:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aeaa3c4_5f816fb6",
       "revId": "3c9df65bb09046f50e246190e43cded43a3d494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

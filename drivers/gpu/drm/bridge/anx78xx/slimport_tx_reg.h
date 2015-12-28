@@ -129,6 +129,11 @@
 #define SP_VIDEO_STATUS_REG		0x70
 #define SP_COLOR_DEPTH_MASK		0xf0
 #define SP_COLOR_DEPTH_SHIFT		4
+#  define SP_COLOR_DEPTH_MODE_LEGACY	0x00
+#  define SP_COLOR_DEPTH_MODE_24BIT	0x04
+#  define SP_COLOR_DEPTH_MODE_30BIT	0x05
+#  define SP_COLOR_DEPTH_MODE_36BIT	0x06
+#  define SP_COLOR_DEPTH_MODE_48BIT	0x07
 
 /* Video Data Range Control Register */
 #define SP_VID_DATA_RANGE_CTRL_REG	0x83
@@ -142,7 +147,7 @@
  */
 
 /* Number of Audio Channels Status Registers */
-#define SP_AUD_CH_STATUS_REG_NUM	5
+#define SP_AUD_CH_STATUS_REG_NUM	6
 
 /* Audio IN S/PDIF Channel Status Registers */
 #define SP_AUD_SPDIF_CH_STATUS_BASE	0xc7
@@ -189,9 +194,8 @@
  * InfoFrame and Control Packet Registers
  */
 
-#define SP_COLORSPACE_RGB		0x00
-#define SP_COLORSPACE_YCBCR422		0x01
-#define SP_COLORSPACE_YCBCR444		0x02
+/* AVI InfoFrame packet checksum */
+#define SP_AVI_INFOFRAME_CHECKSUM	0xa3
 
 /* AVI InfoFrame Registers */
 #define SP_AVI_INFOFRAME_DATA_BASE	0xa4
@@ -205,6 +209,9 @@
 
 /* MPEG/HDMI Vendor Specific InfoFrame Packet type code */
 #define SP_MPEG_VS_INFOFRAME_TYPE_REG	0xe0
+
+/* MPEG/HDMI Vendor Specific InfoFrame Packet length */
+#define SP_MPEG_VS_INFOFRAME_LEN_REG	0xe2
 
 /* MPEG/HDMI Vendor Specific InfoFrame Packet version number */
 #define SP_MPEG_VS_INFOFRAME_VER_REG	0xe1
@@ -324,10 +331,6 @@
 /* DP Main Link Bandwidth Setting Register */
 #define SP_DP_MAIN_LINK_BW_SET_REG	0xa0
 #define SP_LINK_BW_SET_MASK		0x1f
-#  define SP_LINK_6P75G			0x19
-#  define SP_LINK_5P4G			0x14
-#  define SP_LINK_2P7G			0x0a
-#  define SP_LINK_1P62G			0x06
 #define SP_INITIAL_SLIM_M_AUD_SEL	BIT(5)
 
 /* DP Training Pattern Set Register */
@@ -637,7 +640,7 @@
 #define SP_INFOFRAME_MPEG_DB0_REG	0xb3
 
 /* Audio Channel Status Registers */
-#define SP_AUD_CH_STATUS_BASE		(0xd0 - 1)
+#define SP_AUD_CH_STATUS_BASE		0xd0
 
 /* Audio Channel Num Register 5 */
 #define SP_I2S_CHANNEL_NUM_MASK		0xe0
@@ -730,26 +733,5 @@
 
 /* Firmware Version Register */
 #define SP_FW_VER_REG			0xb7
-
-/***************************************************************/
-/* Definition of DPCD                                          */
-/***************************************************************/
-#define SP_DPCD_MAX_LINK_RATE		0x01
-
-#define SP_DPCD_MAX_LANE_COUNT		0x02
-#define SP_ENHANCED_FRAME_CAP		0x80
-
-#define SP_DPCD_LANE_COUNT_SET		0x01
-#define SP_ENHANCED_FRAME_EN		0x80
-
-#define SP_DPCD_DOWNSPREADING_CTRL	0x07
-#define SP_SPREAD_AMPLITUDE		0x10
-
-#define SP_DPCD_SINK_COUNT		0x00
-#define SP_DPCD_SERVICE_IRQ_VECTOR	0x01
-#define SP_TEST_IRQ			0x02
-#define SP_CP_IRQ			0x04
-
-#define SP_TEST_ACK			0x01
 
 #endif

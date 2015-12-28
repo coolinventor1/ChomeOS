@@ -52,6 +52,24 @@
       "revId": "e5c617bb62431afa2f18512a1c1609f9351ff592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0af79f9a_d43f32ad",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-12-28T22:34:37Z",
+      "side": 1,
+      "message": "In this case, hw_free wouldn\u0027t be called in between the 2 calls to hw_params.",
+      "parentUuid": "4aed17c9_9c915119",
+      "revId": "e5c617bb62431afa2f18512a1c1609f9351ff592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

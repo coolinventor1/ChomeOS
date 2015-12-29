@@ -212,20 +212,6 @@ struct cmdq_print {
 
 /* debug - end */
 
-enum cmdq_data_register {
-	/*
-	 * Value Reg, we use 32-bit, Rx
-	 * Address Reg, we use 64-bit, Px
-	 * (R1 cannot be used. Reserved.)
-	 */
-
-	CMDQ_DATA_REG_R0 = 0x00,
-	CMDQ_DATA_REG_P1 = 0x11,
-
-	/* invalid register ID */
-	CMDQ_DATA_REG_INVALID = -1,
-};
-
 enum cmdq_eng {
 	CMDQ_ENG_DISP_UFOE = 0,
 	CMDQ_ENG_DISP_AAL,

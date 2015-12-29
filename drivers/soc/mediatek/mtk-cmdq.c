@@ -3669,6 +3669,34 @@ int cmdq_rec_write(struct cmdq_rec *handle, u32 value, u32 addr)
 }
 EXPORT_SYMBOL(cmdq_rec_write);
 
+int cmdq_rec_read_to_gpr(struct cmdq_rec *handle, u32 reg,
+			 enum cmdq_data_register gpr)
+{
+	struct cmdq *cqctx = cmdq_rec_get_valid_ctx(handle);
+
+	if (!cqctx)
+		return -EFAULT;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
+	return cmdq_append_command(handle, CMDQ_CODE_READ, reg, gpr);
+}
+EXPORT_SYMBOL(cmdq_rec_read_to_gpr);
+
+void __iomem *cmdq_dbg_gpr_addr(struct cmdq_rec *handle,
+				enum cmdq_data_register gpr)
+{
+	struct cmdq *cqctx = cmdq_rec_get_valid_ctx(handle);
+
+	if (!cqctx)
+		return NULL;
+
+	CMDQ_API("handle=0x%p pid=%d\n", handle, current->pid);
+
+	return cqctx->base_va + 0x4 * gpr + 0x80;
+}
+EXPORT_SYMBOL(cmdq_dbg_gpr_addr);
+
 int cmdq_rec_write_mask(struct cmdq_rec *handle, u32 value,
 			u32 addr, u32 mask)
 {

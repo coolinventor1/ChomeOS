@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a98e384_ac29635b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 145
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-12-29T14:47:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand V4L2_SEL_TGT_COMPOSE completely. But the following should work. Same for other g/s_crop.\n\nstatic int vidioc_venc_g_selection(struct file *file, void *fh,\n                                        struct v4l2_selection *s)\n{\n  struct mtk_vcodec_ctx *ctx \u003d fh_to_ctx(fh);\n  struct mtk_q_data *q_data;\n\n  if (V4L2_TYPE_IS_OUTPUT(p-\u003etype)) {\n    if (s-\u003etaget !\u003d  V4L2_SEL_TGT_COMPOSE) return -EINVAL;\n  } else {\n    if (s-\u003etarget !\u003d V4L2_SEL_TGT_CROP) return -EINVAL;\n  }\n\n  if (s-\u003er.left || s-\u003er.top)\n     return -EINVAL;\n\n  q_data \u003d mtk_venc_get_q_data(ctx, s-\u003etype);\n  if (!q_data)\n     return -EINVAL;\n\n  s-\u003er.width \u003d q_data-\u003ewidth;\n  s-\u003er.height \u003d q_data-\u003eheight;\n\n  return 0;\n}",
+      "revId": "8b0c02299d3b0241e2388ba7edc2f0fde6f5f3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

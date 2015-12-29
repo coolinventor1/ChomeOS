@@ -70,6 +70,24 @@
       "revId": "e5c617bb62431afa2f18512a1c1609f9351ff592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a154384_67f5ec39",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1142954
+      },
+      "writtenOn": "2015-12-29T10:29:23Z",
+      "side": 1,
+      "message": "Yes got it. Need to add a check if it is already allocated.",
+      "parentUuid": "0af79f9a_d43f32ad",
+      "revId": "e5c617bb62431afa2f18512a1c1609f9351ff592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

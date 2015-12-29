@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1bbbb8_ba71b9b5",
+        "filename": "drivers/gpu/drm/i915/intel_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-12-29T03:21:17Z",
+      "side": 1,
+      "message": "The upstream version has:\n\n       if (dev_priv-\u003ecsr.dmc_payload)\n               intel_csr_load_program(dev_priv);\n\nyou probably shuffled the patch order which made this disappear?",
+      "range": {
+        "startLine": 1962,
+        "startChar": 1,
+        "endLine": 1962,
+        "endChar": 23
+      },
+      "revId": "90268570360d43640792932cfca95f9b92ddb065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

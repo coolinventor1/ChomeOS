@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aad6930a_a3bb448c",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-12-30T02:00:31Z",
+      "side": 1,
+      "message": "align at host-\u003edev",
+      "revId": "caaa6477578cb92ae37454c20a72787b867cd520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a899739_ed9b6534",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2015-12-30T02:00:31Z",
+      "side": 1,
+      "message": "Do not change this.",
+      "revId": "caaa6477578cb92ae37454c20a72787b867cd520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

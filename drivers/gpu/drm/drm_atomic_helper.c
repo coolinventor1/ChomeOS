@@ -838,8 +838,8 @@ void drm_atomic_helper_commit_modeset_enables(struct drm_device *dev,
 }
 EXPORT_SYMBOL(drm_atomic_helper_commit_modeset_enables);
 
-static void wait_for_fences(struct drm_device *dev,
-			    struct drm_atomic_state *state)
+void drm_atomic_helper_wait_for_fences(struct drm_device *dev,
+				       struct drm_atomic_state *state)
 {
 	struct drm_plane *plane;
 	struct drm_plane_state *plane_state;
@@ -856,6 +856,7 @@ static void wait_for_fences(struct drm_device *dev,
 		plane->state->fence = NULL;
 	}
 }
+EXPORT_SYMBOL(drm_atomic_helper_wait_for_fences);
 
 static bool framebuffer_changed(struct drm_device *dev,
 				struct drm_atomic_state *old_state,
@@ -985,7 +986,7 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 	 * current layout.
 	 */
 
-	wait_for_fences(dev, state);
+	drm_atomic_helper_wait_for_fences(dev, state);
 
 	drm_atomic_helper_commit_modeset_disables(dev, state);
 
@@ -1901,6 +1902,7 @@ int drm_atomic_helper_page_flip(struct drm_crtc *crtc,
 	struct drm_atomic_state *state;
 	struct drm_plane_state *plane_state;
 	struct drm_crtc_state *crtc_state;
+	struct drm_framebuffer *old_fb;
 	int ret = 0;
 
 	if (flags & DRM_MODE_PAGE_FLIP_ASYNC)
@@ -1928,11 +1930,16 @@ retry:
 	ret = drm_atomic_set_crtc_for_plane(plane_state, crtc);
 	if (ret != 0)
 		goto fail;
-	drm_atomic_set_fb_for_plane(plane_state, fb);
+	old_fb = plane_state->fb;
+	if (fb)
+		drm_framebuffer_reference(fb);
+	plane_state->fb = fb;
 
-	ret = drm_atomic_async_commit(state);
+	ret = drm_atomic_commit(state);
 	if (ret != 0)
 		goto fail;
+	if (old_fb)
+		drm_framebuffer_unreference(old_fb);
 
 	/* TODO: ->page_flip is the only driver callback where the core
 	 * doesn't update plane->fb. For now patch it up here. */

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aad6930a_c3b84892",
+        "filename": "drivers/cpufreq/cpufreq_interactive.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-30T03:08:53Z",
+      "side": 1,
+      "message": "You have a problem here if 2 threads reach this point before the reference count is increased below: your input handler will be registered twice.\n\nThought you could do it with an atomic, now I think you might need a mutex to prevent races...",
+      "revId": "20c82a834ace809a47a3c44316128cfbd227e546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -717,7 +717,7 @@ static int mtk_mdp_m2m_open(struct file *file)
 	if (mdp->m2m.refcnt++ == 0) {
 		set_bit(ST_M2M_OPEN, &mdp->state);
 
-		ret = vpu_load_firmware(mdp->vpu_dev);
+		ret = vpu_load_firmware(mdp->vpu_dev, false);
 		if (ret < 0) {
 			dev_err(&mdp->pdev->dev,
 				"vpu_load_firmware failed\n");

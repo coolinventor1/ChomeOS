@@ -105,6 +105,30 @@ struct vpu_regs {
 };
 
 /**
+ * struct vpu_wdt_handler - VPU watchdog reset handler
+ *
+ * @reset_func:	reset handler
+ * @priv:	private data
+ */
+struct vpu_wdt_handler {
+	void (*reset_func)(void *);
+	void *priv;
+};
+
+/**
+ * struct vpu_wdt - VPU watchdog workqueue
+ *
+ * @handler:	VPU watchdog reset handler
+ * @ws:		workstruct for VPU watchdog
+ * @wq:		workqueue for VPU watchdog
+ */
+struct vpu_wdt {
+	struct vpu_wdt_handler handler[VPU_RST_MAX];
+	struct work_struct ws;
+	struct workqueue_struct *wq;
+};
+
+/**
  * struct vpu_run - VPU initialization status
  *
  * @signaled:		the signal of vpu initialization completed
@@ -178,6 +202,7 @@ struct mtk_vpu {
 	struct vpu_mem extmem[2];
 	struct vpu_regs reg;
 	struct vpu_run run;
+	struct vpu_wdt wdt;
 	struct vpu_ipi_desc ipi_desc[IPI_MAX];
 	struct share_obj *recv_buf;
 	struct share_obj *send_buf;
@@ -332,6 +357,51 @@ clock_disable:
 	return ret;
 }
 
+static void vpu_wdt_reset_func(struct work_struct *ws)
+{
+	struct vpu_wdt *wdt = container_of(ws, struct vpu_wdt, ws);
+	struct mtk_vpu *vpu = container_of(wdt, struct mtk_vpu, wdt);
+	struct platform_device *pdev =  to_platform_device(vpu->dev);
+	struct vpu_wdt_handler *handler = wdt->handler;
+	int index;
+
+	dev_info(vpu->dev, "vpu reset\n");
+	mutex_lock(&vpu->vpu_mutex);
+	for (index = 0; index < VPU_RST_MAX; index++) {
+		if (handler[index].reset_func) {
+			handler[index].reset_func(handler[index].priv);
+			dev_dbg(vpu->dev, "wdt handler func %d\n", index);
+		}
+	}
+	mutex_unlock(&vpu->vpu_mutex);
+	vpu_load_firmware(pdev, true);
+}
+
+int vpu_wdt_reg_handler(struct platform_device *pdev,
+			void wdt_reset(void *),
+			void *priv, enum rst_id id)
+{
+	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
+	struct vpu_wdt_handler *handler = vpu->wdt.handler;
+
+	if (!vpu) {
+		dev_err(vpu->dev, "vpu device in not ready\n");
+		return -EPROBE_DEFER;
+	}
+
+	if (id < VPU_RST_MAX && wdt_reset != NULL) {
+		dev_dbg(vpu->dev, "wdt register id %d\n", id);
+		mutex_lock(&vpu->vpu_mutex);
+		handler[id].reset_func = wdt_reset;
+		handler[id].priv = priv;
+		mutex_unlock(&vpu->vpu_mutex);
+		return 0;
+	}
+
+	dev_err(vpu->dev, "register vpu wdt handler failed\n");
+	return -EINVAL;
+}
+
 unsigned int vpu_get_vdec_hw_capa(struct platform_device *pdev)
 {
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
@@ -456,7 +526,7 @@ static int load_requested_vpu(struct mtk_vpu *vpu,
 	return 0;
 }
 
-int vpu_load_firmware(struct platform_device *pdev)
+int vpu_load_firmware(struct platform_device *pdev, bool force)
 {
 	struct mtk_vpu *vpu = platform_get_drvdata(pdev);
 	struct device *dev = &pdev->dev;
@@ -477,7 +547,7 @@ int vpu_load_firmware(struct platform_device *pdev)
 		goto OUT_LOAD_FW;
 	}
 
-	if (vpu_running(vpu)) {
+	if (!force && vpu_running(vpu)) {
 		vpu_clock_disable(vpu);
 		mutex_unlock(&vpu->vpu_mutex);
 		dev_warn(dev, "vpu is running already\n");
@@ -733,15 +803,13 @@ static irqreturn_t vpu_irq_handler(int irq, void *priv)
 		return IRQ_NONE;
 	}
 	vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
-	if (vpu_to_host & VPU_IPC_INT)
+	if (vpu_to_host & VPU_IPC_INT) {
 		vpu_ipi_handler(vpu);
-	else
-	/*
-	 * TO DO:
-	 * Reset video hardware
-	 * Reset and redownload vpu firmware
-	 */
+	} else {
 		dev_err(vpu->dev, "vpu watchdog timeout! 0x%x", vpu_to_host);
+		if (vpu->wdt.wq)
+			queue_work(vpu->wdt.wq, &vpu->wdt.ws);
+	}
 
 	/* VPU won't send another interrupt until we set VPU_TO_HOST to 0. */
 	vpu_cfg_writel(vpu, 0x0, VPU_TO_HOST);
@@ -796,10 +864,19 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 		dev_err(dev, "prepare vpu clock failed\n");
 		return ret;
 	}
+
+	/* VPU watchdog */
+	vpu->wdt.wq = create_singlethread_workqueue("vpu_wdt");
+	if (!vpu->wdt.wq) {
+		dev_err(dev, "initialize wdt workqueue failed\n");
+		return -ENOMEM;
+	}
+	INIT_WORK(&vpu->wdt.ws, vpu_wdt_reset_func);
+
 	ret = vpu_clock_enable(vpu);
 	if (ret) {
 		dev_err(dev, "enable vpu clock failed\n");
-		return ret;
+		goto workqueue_destroy;
 	}
 
 	dev_dbg(dev, "vpu ipi init\n");
@@ -877,6 +954,8 @@ vpu_mutex_destroy:
 	mutex_destroy(&vpu->vpu_mutex);
 disable_vpu_clk:
 	vpu_clock_disable(vpu);
+workqueue_destroy:
+	destroy_workqueue(vpu->wdt.wq);
 
 	return ret;
 }
@@ -896,6 +975,10 @@ static int mtk_vpu_remove(struct platform_device *pdev)
 #ifdef CONFIG_DEBUG_FS
 	debugfs_remove(vpu_debugfs);
 #endif
+	if (vpu->wdt.wq) {
+		flush_workqueue(vpu->wdt.wq);
+		destroy_workqueue(vpu->wdt.wq);
+	}
 	vpu_free_ext_mem(vpu, P_FW);
 	vpu_free_ext_mem(vpu, D_FW);
 	mutex_destroy(&vpu->vpu_mutex);

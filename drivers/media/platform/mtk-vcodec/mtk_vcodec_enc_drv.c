@@ -188,7 +188,7 @@ static int fops_vcodec_open(struct file *file)
 	dev->num_instances++;
 
 	if (dev->num_instances == 1) {
-		ret = vpu_load_firmware(dev->vpu_plat_dev);
+		ret = vpu_load_firmware(dev->vpu_plat_dev, false);
 		if (ret < 0) {
 				mtk_v4l2_err("vpu_load_firmware failed!\n");
 			goto err_load_fw;

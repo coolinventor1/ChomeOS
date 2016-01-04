@@ -24,6 +24,7 @@
 // data, along with a separate wait queue and buffer.
 
 #define DEBUG 0
+//#define DEBUG_PACKET_STATS
 
 // Theoretical max from Myriad 2 Datasheet boot table (section 2.2) is 10.5 MHz.
 // Because the host SPI can only use a discrete set of clock rates, setting
@@ -113,6 +114,10 @@ struct lucid_spi {
 	bool factory_test;		// If true, loads different FW, expects
 					// test results rather than packets.
 	struct mutex imu_lock;		// Read/IRQ lock on imu buffer.
+#ifdef DEBUG_PACKET_STATS
+	struct timespec packet_stats_time;	// Last time stats were logged.
+	int packet_stats_count;		// Number of packets since last log.
+#endif
 };
 
 /**
@@ -246,16 +251,31 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 {
 	uint8_t* test = lucid_spi->buffer;
 	bool found = false;
-	int to_check = LUCID_SPI_PACKET_SIZE - sizeof(struct lucid_spi_imu_packet) -
-		       sizeof(uint32_t);
+	int to_check = LUCID_SPI_PACKET_SIZE -
+		       sizeof(struct lucid_spi_imu_packet) - sizeof(uint32_t);
 	lucid_spi->imu_packet = NULL;
-	while(!(found = check_start_code(test)) && test < lucid_spi->buffer + to_check) {
+	while(!(found = check_start_code(test)) &&
+	      test < lucid_spi->buffer + to_check) {
 		test++;
 	}
 	if (!found) {
 		return -EIO;
 	}
-	lucid_spi->imu_packet = (struct lucid_spi_imu_packet *)(test + sizeof(uint32_t));
+	lucid_spi->imu_packet =
+		(struct lucid_spi_imu_packet *)(test + sizeof(uint32_t));
+#ifdef DEBUG_PACKET_STATS
+	{
+		struct timespec now;
+		getnstimeofday(&now);
+		lucid_spi->packet_stats_count++;
+		if ((now.tv_sec - lucid_spi->packet_stats_time.tv_sec) >= 1) {
+			lucid_spi_info("Packets per second = %d\n",
+				       lucid_spi->packet_stats_count);
+			lucid_spi->packet_stats_time = now;
+			lucid_spi->packet_stats_count = 0;
+		}
+	}
+#endif
 	switch (lucid_spi->imu_packet->header.packet_type) {
 	case LUCID_SPI_PACKET_TYPE_IMU_DATA:
 		return lucid_spi_fill_imu(lucid_spi);

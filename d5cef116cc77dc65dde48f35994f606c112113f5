@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad9cf40_05b6b6f9",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-01-04T07:43:41Z",
+      "side": 1,
+      "message": "should be\n  if (dt_node) {",
+      "range": {
+        "startLine": 538,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 13
+      },
+      "revId": "d5cef116cc77dc65dde48f35994f606c112113f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

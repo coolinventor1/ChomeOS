@@ -538,6 +538,8 @@ static int lucid_spi_test(struct spi_device *spi_dev, char *test_str)
 	spi_message_add_tail(&t, &m);
 	spi_sync(spi_dev, &m);
 
+	spi_dev->mode &= ~SPI_LOOP;
+
 	// Null terminate the rx_buf string just in case.
 	str_rx[buf_size-1] = 0;
 	lucid_spi_info("SPI test returned value: %s", str_rx);

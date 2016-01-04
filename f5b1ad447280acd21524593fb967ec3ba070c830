@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a16f790_a80b33ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-01-04T02:40:35Z",
+      "side": 1,
+      "message": "this patch is not yet in Linus\u0027 tree yet. Please list the maintainer\u0027s git repo for reference.\n\n(cherry picked from commit xxxx\n http://some/repo.git branch_name)",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "f5b1ad447280acd21524593fb967ec3ba070c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a80ef14_aa64ef21",
+        "filename": "sound/soc/mediatek/mt8173-hdmi-card.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2016-01-04T02:33:38Z",
+      "side": 1,
+      "message": "why set in machine driver? you should do this in platform driver probe",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 32
+      },
+      "revId": "d99b8f0d7275ac519bb25dfe9549533a40d21b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a98e384_2fa005b0",
+        "filename": "sound/soc/mediatek/mt8173-rt5650-rt5676.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2016-01-04T02:33:38Z",
+      "side": 1,
+      "message": "why set in machine driver? you should do this in platform driver probe",
+      "range": {
+        "startLine": 213,
+        "startChar": 7,
+        "endLine": 213,
+        "endChar": 32
+      },
+      "revId": "d99b8f0d7275ac519bb25dfe9549533a40d21b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_44e28052",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2016-01-04T02:33:38Z",
+      "side": 1,
+      "message": "you should do this in probe",
+      "range": {
+        "startLine": 605,
+        "startChar": 7,
+        "endLine": 605,
+        "endChar": 32
+      },
+      "revId": "d99b8f0d7275ac519bb25dfe9549533a40d21b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cacf4771_64e78461",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2016-01-04T02:33:38Z",
+      "side": 1,
+      "message": "lower case",
+      "range": {
+        "startLine": 616,
+        "startChar": 55,
+        "endLine": 616,
+        "endChar": 65
+      },
+      "revId": "d99b8f0d7275ac519bb25dfe9549533a40d21b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

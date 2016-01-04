@@ -234,11 +234,15 @@ static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
 	return 0;
 }
 
-bool check_start_code(uint8_t* test) {
-	uint32_t *test_32 = (uint32_t *)test;
-	if (*test_32 == 0xDEADBEEF)
-		return true;
-	return false;
+/**
+ * lucid_spi_check_start_code() -	Checks if the pointer is a start code.
+ * @test:				Buffer location to check.
+ *
+ * Return:				True if start code, false otherwise.
+ */
+static bool lucid_spi_check_start_code(uint8_t* test) {
+	return (test[3] == 0xDE && test[2] == 0xAD && test[1] == 0xBE &&
+		test[0] == 0xEF);
 }
 
 /**
@@ -254,7 +258,7 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 	int to_check = LUCID_SPI_PACKET_SIZE -
 		       sizeof(struct lucid_spi_imu_packet) - sizeof(uint32_t);
 	lucid_spi->imu_packet = NULL;
-	while(!(found = check_start_code(test)) &&
+	while(!(found = lucid_spi_check_start_code(test)) &&
 	      test < lucid_spi->buffer + to_check) {
 		test++;
 	}

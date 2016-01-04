@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa085364_99d79f43",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "AFAICT, this follows the dc power state. Let\u0027s try to avoid adding additional state.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a6cff46_a94f99b9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "Why this value?",
+      "range": {
+        "startLine": 162,
+        "startChar": 31,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a562f44_9dd9634a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "Use a goto",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 9
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a670334_9733069b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "Move outside the if",
+      "range": {
+        "startLine": 205,
+        "startChar": 3,
+        "endLine": 205,
+        "endChar": 35
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca86672d_cff05188",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "move outside the if",
+      "range": {
+        "startLine": 218,
+        "startChar": 3,
+        "endLine": 218,
+        "endChar": 31
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a68b702_3b2c9f86",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "Why delay?",
+      "range": {
+        "startLine": 1498,
+        "startChar": 43,
+        "endLine": 1498,
+        "endChar": 46
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a68b702_1b31e3de",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "IIUC, we\u0027re relying on the vblank_put to disable the clocks if appropriate. So why not wire it up so vblank_get enables them?",
+      "range": {
+        "startLine": 2746,
+        "startChar": 0,
+        "endLine": 2747,
+        "endChar": 49
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a71c31c_87ae48a2",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "It seems like there\u0027s only a very small window where we might have dpms \u003d\u003d DPMS_STANDBY and dc-\u003evblank_enabled. This feels like a dicey race mitigation check.\n\nI think we should acquire the correct lock here instead of counting on the state handling to be consistent going forward.",
+      "range": {
+        "startLine": 2768,
+        "startChar": 1,
+        "endLine": 2769,
+        "endChar": 25
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a562f44_9d00434a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-01-04T21:17:52Z",
+      "side": 1,
+      "message": "Are you sure we need another lock here? Can you provide justification for it?",
+      "range": {
+        "startLine": 3751,
+        "startChar": 17,
+        "endLine": 3751,
+        "endChar": 25
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

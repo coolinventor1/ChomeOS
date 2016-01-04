@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a80ef14_aae30fc0",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2016-01-04T06:30:18Z",
+      "side": 1,
+      "message": "I think maybe \"msb_at_bit33\" is more clear.",
+      "range": {
+        "startLine": 597,
+        "startChar": 5,
+        "endLine": 597,
+        "endChar": 12
+      },
+      "revId": "28634c653ad870e2902a06aec2d33618af380095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

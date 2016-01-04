@@ -558,6 +558,15 @@ static int lucid_spi_test(struct spi_device *spi_dev, char *test_str)
 /***********************************************************
  * Userspace access functions.
  **********************************************************/
+/**
+ * lucid_spi_open() -	Sets private data for the file.
+ * @node:		Inode structure that contains the char device.
+ * @filep:		File the user is opening.
+ *
+ * Returns:		Linux error code.
+ *
+ * Function is called when user opens the file.
+ */
 static int lucid_spi_open(struct inode *node, struct file *filep)
 {
 	struct lucid_spi *lucid_spi =
@@ -566,6 +575,13 @@ static int lucid_spi_open(struct inode *node, struct file *filep)
 	return 0;
 }
 
+/**
+ * lucid_spi_poll() -	Returns with POLLIN event once data is available.
+ * @filep:		File pointer - contains lucid_spi in private_data.
+ * @poll_table:		Poll events the user is waiting on.
+ *
+ * Returns:		Poll event code.
+ */
 static unsigned int lucid_spi_poll(struct file *filep,
 				   struct poll_table_struct *poll_table)
 {
@@ -640,6 +656,14 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	return len - uncopied_bytes;
 }
 
+/**
+ * lucid_spi_ioctl() -	Handles IOCLT calls.
+ * @filep:		File pointer - contains lucid_spi in private_data.
+ * @cmd:		IOCTL number.
+ * @arg:		Pointer to IOCTL-specific parameters in user mem.
+ *
+ * Returns:		Linux error code.
+ */
 static long lucid_spi_ioctl(struct file *filep, unsigned int cmd,
 			    unsigned long arg)
 {
@@ -685,6 +709,17 @@ static struct spi_driver lucid_spi_driver = {
 	},
 };
 
+/**
+ * lucid_spi_get_gpio() -	Sets up the GPIO pin specified by of_name.
+ * @lucid_spi:			Driver data.
+ * @of_name:			Name of GPIOs specified in the DTS.
+ * @of_num:			Index of the GPIOs with of_name.
+ * @output:			If this GPIO should be set as output.
+ * @output_val:			Output value to set if this is an output.
+ * @gpio_num:			Place to return GPIO num from gpio driver.
+ *
+ * Returns:			Linux error code.
+ */
 static int lucid_spi_get_gpio(struct lucid_spi *lucid_spi,
 			      const char *of_name, int of_num, bool output,
 			      int output_value, int *gpio_num)
@@ -731,6 +766,10 @@ undo_gpio_request:
 
 }
 
+/**
+ * lucid_spi_gpio_free_single() -	Frees the given GPIO.
+ * @gpio_num:				Pointer to the GPIO to free.
+ */
 static void lucid_spi_gpio_free_single(int *gpio_num)
 {
 	if (*gpio_num > 0) {
@@ -739,6 +778,10 @@ static void lucid_spi_gpio_free_single(int *gpio_num)
 	*gpio_num = -1;
 }
 
+/**
+ * lucid_spio_undo_gpio() -	Frees all the GPIOs.
+ * @lucid_spi:			Driver data.
+ */
 static void lucid_spi_undo_gpio(struct lucid_spi *lucid_spi)
 {
 	free_irq(lucid_spi->irq, lucid_spi);
@@ -749,6 +792,12 @@ static void lucid_spi_undo_gpio(struct lucid_spi *lucid_spi)
 	lucid_spi_gpio_free_single(&lucid_spi->irq_out_gpio_num);
 }
 
+/**
+ * lucid_spi_gpio_setup() -	Sets up all the named GPIOs from the DTS.
+ * @lucid_spi:			Driver data.
+ *
+ * Returns:			Linux error code.
+ */
 static int lucid_spi_gpio_setup(struct lucid_spi *lucid_spi)
 {
 	int err;
@@ -807,6 +856,10 @@ static int lucid_spi_gpio_setup(struct lucid_spi *lucid_spi)
 	return 0;
 }
 
+/**
+ * lucid_spi_set_board_rev() -	Reads/stores the board revision from the GPIOs.
+ * @lucid_spi:			Driver data.
+ */
 static void lucid_spi_set_board_rev(struct lucid_spi *lucid_spi)
 {
 	int msb = gpio_get_value(lucid_spi->board_id_gpio_num[0]);
@@ -816,6 +869,15 @@ static void lucid_spi_set_board_rev(struct lucid_spi *lucid_spi)
 	lucid_spi->board_rev = (msb << 1) | lsb;
 }
 
+/**
+ * lucid_spi_probe() -	Initializes the driver and sets up the char device.
+ * @spi_dev:		Base SPI driver data.
+ *
+ * Returns:		Linux error code.
+ *
+ * Called by the kernel when it finds a device in the DTS that matches the
+ * compatible string in the of_match_table.
+ */
 static int lucid_spi_probe(struct spi_device *spi_dev)
 {
 	struct lucid_spi *lucid_spi;
@@ -900,6 +962,12 @@ undo_cdev:
 	return err;
 }
 
+/**
+ * lucid_spi_remove() -	Undoes all initialization from the probe function.
+ * @spi_dev:		Base SPI driver data.
+ *
+ * Returns:		Linux error code.
+ */
 static int lucid_spi_remove(struct spi_device *spi_dev)
 {
 	struct lucid_spi *lucid_spi = spi_get_drvdata(spi_dev);
@@ -907,6 +975,14 @@ static int lucid_spi_remove(struct spi_device *spi_dev)
 	lucid_spi_undo_gpio(lucid_spi);
 	return 0;
 }
+
+/**
+ * lucid_spi_init() -	Registers the driver.
+ *
+ * Returns:		Linux error code.
+ *
+ * Called during boot, before probe.
+ */
 static int __init lucid_spi_init(void)
 {
 	int err;
@@ -914,11 +990,16 @@ static int __init lucid_spi_init(void)
 	lucid_spi_info("SPI init %d", err);
 	return err;
 }
+
+/**
+ * lucid_spi_exit() -	Unregisters the driver.
+ */
 static void __exit lucid_spi_exit(void)
 {
 	spi_unregister_driver(&lucid_spi_driver);
 	lucid_spi_debug("SPI exit");
 }
+
 module_init(lucid_spi_init);
 module_exit(lucid_spi_exit);
 MODULE_DEVICE_TABLE(of, lucid_spi_of_match);

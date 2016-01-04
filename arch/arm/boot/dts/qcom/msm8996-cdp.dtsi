@@ -782,8 +782,6 @@
 };
 
 &spi_0 {
-	/delete-property/ qcom,use-bam;
-
 	lucidsensorhub@0 {
 		compatible = "qcom,lucidsensorhub";
 		spi-max-frequency = <19200000>;

@@ -485,9 +485,8 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 		lucid_spi_err("Could not read boot parameters from user");
 		return -EINVAL;
 	}
-	lucid_spi->factory_test = params.factory_test;
 
-	if (params.fd < 0)
+	if (params.fd <= 0)
 		err = lucid_spi_boot_from_os(lucid_spi);
 	else
 		err = lucid_spi_boot_from_file(lucid_spi, params.fd);
@@ -671,11 +670,17 @@ static long lucid_spi_ioctl(struct file *filep, unsigned int cmd,
 	switch(cmd) {
 	case LUCID_SPI_TEST_RW:
 		return lucid_spi_test(lucid_spi->spi_dev, "SPI loopback test");
-	case LUCID_SPI_WRITE_FILE:
+	case LUCID_SPI_BOOT_FACTORY_TEST:
+		lucid_spi->factory_test = true;
 		lucid_spi_reset(lucid_spi);
 		return lucid_spi_boot(lucid_spi,
 			(struct lucid_spi_boot_params __user *) arg);
-	case LUCID_SPI_READ:
+	case LUCID_SPI_BOOT:
+		lucid_spi->factory_test = false;
+		lucid_spi_reset(lucid_spi);
+		return lucid_spi_boot(lucid_spi,
+			(struct lucid_spi_boot_params __user *) arg);
+	case LUCID_SPI_FORCE_SPI_READ:
 		schedule_work(&lucid_spi->work);
 		return 0;
 	}

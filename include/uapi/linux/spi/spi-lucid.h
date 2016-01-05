@@ -12,12 +12,12 @@
  ******************************************************************/
 struct lucid_spi_boot_params {
   int fd;
-  bool factory_test;
 };
 
-#define LUCID_SPI_TEST_RW    _IO('L', 0)
-#define LUCID_SPI_WRITE_FILE _IOW('L', 1, struct lucid_spi_boot_params)
-#define LUCID_SPI_READ       _IO('L', 2)
+#define LUCID_SPI_TEST_RW _IO('L', 0)
+#define LUCID_SPI_BOOT _IOW('L', 1, struct lucid_spi_boot_params)
+#define LUCID_SPI_BOOT_FACTORY_TEST _IOW('L', 2, struct lucid_spi_boot_params)
+#define LUCID_SPI_FORCE_SPI_READ _IO('L', 3)
 
 /*******************************************************************
  * MMAP

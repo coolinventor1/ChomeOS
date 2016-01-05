@@ -74,6 +74,11 @@ struct lucid_spi_packet_header {
 	uint16_t checksum;
 } __attribute__((packed));
 
+struct lucid_spi_generic_packet {
+	struct lucid_spi_packet_header header;
+	uint8_t data[188];
+} __attribute__((packed));
+
 struct lucid_spi_packet_imu_xyz {
 	uint32_t x;
 	uint32_t y;
@@ -87,6 +92,12 @@ struct lucid_spi_imu_packet {
 	uint64_t accel_timestamp;
 	uint64_t gyro_timestamp;
 } __attribute__((packed));
+
+struct lucid_spi_data_ready_queues {
+	wait_queue_head_t read;		// Signals read ready.
+	wait_queue_head_t poll;		// Signals poll ready.
+	volatile bool data_ready;	// Data available and unread.
+};
 
 struct lucid_spi {
 	struct spi_device *spi_dev;	// Spi device from base driver.
@@ -104,13 +115,11 @@ struct lucid_spi {
 	struct work_struct work;	// Used for bottom half of IRQ
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
-	volatile bool data_ready;	// SPI data available and unread.
-	wait_queue_head_t wait_queue_read;  // Signal SPI data ready for read.
-	wait_queue_head_t wait_queue_poll;  // Signal SPI data ready for poll.
+	struct lucid_spi_data_ready_queues imu_ready;  // IMU data available.
 	uint8_t buffer[LUCID_SPI_MAX_BUFFER_SIZE];  // Space for SPI data.
+	wait_queue_head_t boot_ack;	// Signals boot ack has been received.
 	struct lucid_sensor_hub_mmap_memory imu_data;  // MMAPable area.
 	char *char_buffer;		// Points at buffer.
-	struct lucid_spi_imu_packet *imu_packet;  // Points at buffer.
 	bool factory_test;		// If true, loads different FW, expects
 					// test results rather than packets.
 	struct mutex imu_lock;		// Read/IRQ lock on imu buffer.
@@ -174,7 +183,8 @@ static int lucid_spi_read_from_spi(struct spi_device *spi_dev, void* buffer,
  * @lucid_spi:			Driver data structure.
  *
  */
-static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
+static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi,
+			      struct lucid_spi_imu_packet *imu_packet)
 {
 	int fill_buffer_id;
 	struct lucid_sensor_hub_raw_double_buffer *accel =
@@ -194,38 +204,29 @@ static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
 
 	// Accel.
 	fill_buffer_id = accel->valid_buffer_num == 0 ?  1 : 0;
-	accel->buffer[fill_buffer_id].timestamp =
-			lucid_spi->imu_packet->accel_timestamp;
+	accel->buffer[fill_buffer_id].timestamp = imu_packet->accel_timestamp;
 	wmb();
-	accel->buffer[fill_buffer_id].x =
-			lucid_spi->imu_packet->accel_data.x;
-	accel->buffer[fill_buffer_id].y =
-			lucid_spi->imu_packet->accel_data.y;
-	accel->buffer[fill_buffer_id].z =
-			lucid_spi->imu_packet->accel_data.z;
+	accel->buffer[fill_buffer_id].x = imu_packet->accel_data.x;
+	accel->buffer[fill_buffer_id].y = imu_packet->accel_data.y;
+	accel->buffer[fill_buffer_id].z = imu_packet->accel_data.z;
 	accel->buffer[fill_buffer_id].error_code = 0;
 	wmb();
 	accel->buffer[fill_buffer_id].timestamp_end =
-			lucid_spi->imu_packet->accel_timestamp;
+			imu_packet->accel_timestamp;
 	wmb();
 	accel->valid_buffer_num = fill_buffer_id;
 	wmb();
 
 	// Gyro.
 	fill_buffer_id = gyro->valid_buffer_num == 0 ?  1 : 0;
-	gyro->buffer[fill_buffer_id].timestamp =
-			lucid_spi->imu_packet->gyro_timestamp;
+	gyro->buffer[fill_buffer_id].timestamp = imu_packet->gyro_timestamp;
 	wmb();
-	gyro->buffer[fill_buffer_id].x =
-			lucid_spi->imu_packet->gyro_data.x;
-	gyro->buffer[fill_buffer_id].y =
-			lucid_spi->imu_packet->gyro_data.y;
-	gyro->buffer[fill_buffer_id].z =
-			lucid_spi->imu_packet->gyro_data.z;
+	gyro->buffer[fill_buffer_id].x = imu_packet->gyro_data.x;
+	gyro->buffer[fill_buffer_id].y = imu_packet->gyro_data.y;
+	gyro->buffer[fill_buffer_id].z = imu_packet->gyro_data.z;
 	gyro->buffer[fill_buffer_id].error_code = 0;
 	wmb();
-	gyro->buffer[fill_buffer_id].timestamp_end =
-			lucid_spi->imu_packet->gyro_timestamp;
+	gyro->buffer[fill_buffer_id].timestamp_end = imu_packet->gyro_timestamp;
 	wmb();
 	gyro->valid_buffer_num = fill_buffer_id;
 	wmb();
@@ -240,7 +241,8 @@ static int lucid_spi_fill_imu(struct lucid_spi *lucid_spi)
  *
  * Return:				True if start code, false otherwise.
  */
-static bool lucid_spi_check_start_code(uint8_t* test) {
+static bool lucid_spi_check_start_code(uint8_t* test)
+{
 	return (test[3] == 0xDE && test[2] == 0xAD && test[1] == 0xBE &&
 		test[0] == 0xEF);
 }
@@ -249,15 +251,17 @@ static bool lucid_spi_check_start_code(uint8_t* test) {
  * lucid_spi_parse_packet() -	Puts data read from buffer into MMAP area.
  * @lucid_spi:			Driver data structure.
  *
- * Return:			Linux error code.
+ * Return:			Packet type parsed or -ve value for error.
  */
 static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 {
 	uint8_t* test = lucid_spi->buffer;
 	bool found = false;
+	struct lucid_spi_generic_packet *generic_packet;
 	int to_check = LUCID_SPI_PACKET_SIZE -
-		       sizeof(struct lucid_spi_imu_packet) - sizeof(uint32_t);
-	lucid_spi->imu_packet = NULL;
+		       sizeof(struct lucid_spi_generic_packet) -
+		       sizeof(uint32_t);
+
 	while(!(found = lucid_spi_check_start_code(test)) &&
 	      test < lucid_spi->buffer + to_check) {
 		test++;
@@ -265,8 +269,9 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 	if (!found) {
 		return -EIO;
 	}
-	lucid_spi->imu_packet =
-		(struct lucid_spi_imu_packet *)(test + sizeof(uint32_t));
+	test += sizeof(uint32_t); // Move past start code.
+	generic_packet = (struct lucid_spi_generic_packet *) test;
+
 #ifdef DEBUG_PACKET_STATS
 	{
 		struct timespec now;
@@ -280,15 +285,25 @@ static int lucid_spi_parse_packet(struct lucid_spi *lucid_spi)
 		}
 	}
 #endif
-	switch (lucid_spi->imu_packet->header.packet_type) {
+
+	switch (generic_packet->header.packet_type) {
 	case LUCID_SPI_PACKET_TYPE_IMU_DATA:
-		return lucid_spi_fill_imu(lucid_spi);
+		{
+			struct lucid_spi_imu_packet *imu_packet =
+					(struct lucid_spi_imu_packet *) test;
+			int err = lucid_spi_fill_imu(lucid_spi, imu_packet);
+			if (err)
+				return err;
+		}
+		break;
 	case LUCID_SPI_PACKET_TYPE_LEFT_FEATURE:
 	case LUCID_SPI_PACKET_TYPE_RIGHT_FEATURE:
 	case LUCID_SPI_PACKET_TYPE_FRAME_TIME:
 	default:
 		return -EIO;
 	}
+
+	return generic_packet->header.packet_type;
 }
 
 /**
@@ -302,6 +317,16 @@ static void lucid_spi_send_interrupt(struct lucid_spi *lucid_spi)
 	gpio_set_value(lucid_spi->irq_out_gpio_num, 1);
 	usleep_range(10,20);
 	gpio_set_value(lucid_spi->irq_out_gpio_num, 0);
+}
+
+/**
+ * lucid_spi_signal_ready() -	Wakes up the poll and read work queues.
+ * @queues:			Work queues to wake.
+ */
+static void lucid_spi_signal_ready(struct lucid_spi_data_ready_queues *queues) {
+	queues->data_ready = true;
+	wake_up_poll(&queues->poll, POLLIN);
+	wake_up_interruptible(&queues->read);
 }
 
 /**
@@ -328,16 +353,23 @@ void lucid_spi_wq_func(struct work_struct *work)
 	if (lucid_spi->factory_test) {
 		lucid_spi->char_buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;
 		lucid_spi_debug("Myriad output: %s\n", lucid_spi->char_buffer);
+		// Factory test runs from IMU file (for now).
+		lucid_spi_signal_ready(&lucid_spi->imu_ready);
 	} else {
 		int ret;
 		lucid_spi_send_interrupt(lucid_spi);
 		ret = lucid_spi_parse_packet(lucid_spi);
-		if (ret)
+		if (ret < 0)
 			return;
+
+		switch (ret) {
+		case LUCID_SPI_PACKET_TYPE_IMU_DATA:
+			lucid_spi_signal_ready(&lucid_spi->imu_ready);
+			return;
+		default:
+			return;
+		}
 	}
-	lucid_spi->data_ready = true;
-	wake_up_poll(&lucid_spi->wait_queue_poll, POLLIN);
-	wake_up_interruptible(&lucid_spi->wait_queue_read);
 }
 
 /**
@@ -358,7 +390,7 @@ static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 	if (lucid_spi->boot_mode) {
 		// This is the boot ack.
 		lucid_spi->boot_mode = false;
-		wake_up_interruptible(&lucid_spi->wait_queue_read);
+		wake_up_interruptible(&lucid_spi->boot_ack);
 		return IRQ_HANDLED;
 	}
 	// Board wants to send us information - read from SPI in workqueue.
@@ -497,7 +529,7 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 	}
 
 	// Wait for the boot completion ack - timeout 1s (HZ = jiffies/sec).
-	time_left = wait_event_interruptible_timeout(lucid_spi->wait_queue_read,
+	time_left = wait_event_interruptible_timeout(lucid_spi->boot_ack,
 			 (lucid_spi->boot_mode == false), HZ);
 	if (time_left == 0) {
 		// Timed out - board did not boot.
@@ -555,18 +587,18 @@ static int lucid_spi_test(struct spi_device *spi_dev, char *test_str)
 }
 
 /***********************************************************
- * Userspace access functions.
+ * Generic and helper functions for user space access.
  **********************************************************/
 /**
- * lucid_spi_open() -	Sets private data for the file.
- * @node:		Inode structure that contains the char device.
- * @filep:		File the user is opening.
+ * lucid_spi_generic_open() -	Sets private data for the file.
+ * @node:			Inode structure that contains the char device.
+ * @filep:			File the user is opening.
  *
- * Returns:		Linux error code.
+ * Returns:			Linux error code.
  *
  * Function is called when user opens the file.
  */
-static int lucid_spi_open(struct inode *node, struct file *filep)
+static int lucid_spi_generic_open(struct inode *node, struct file *filep)
 {
 	struct lucid_spi *lucid_spi =
 			container_of(node->i_cdev, struct lucid_spi, cdev);
@@ -581,12 +613,26 @@ static int lucid_spi_open(struct inode *node, struct file *filep)
  *
  * Returns:		Poll event code.
  */
+static int lucid_spi_generic_poll(struct file *filep,
+				  struct poll_table_struct *poll_table,
+				  struct lucid_spi_data_ready_queues *queues)
+{
+	poll_wait(filep, &queues->poll, poll_table);
+	return queues->data_ready ? POLLIN : 0;
+}
+
+/**
+ * lucid_spi_poll() -	Returns with POLLIN event once data is available.
+ * @filep:		File pointer - contains lucid_spi in private_data.
+ * @poll_table:		Poll events the user is waiting on.
+ *
+ * Returns:		Poll event code.
+ */
 static unsigned int lucid_spi_poll(struct file *filep,
 				   struct poll_table_struct *poll_table)
 {
 	struct lucid_spi *lucid_spi = filep->private_data;
-	poll_wait(filep, &lucid_spi->wait_queue_poll, poll_table);
-	return lucid_spi->data_ready ? POLLIN : 0;
+	return lucid_spi_generic_poll(filep, poll_table, &lucid_spi->imu_ready);
 }
 
 /**
@@ -610,15 +656,15 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	struct lucid_spi *lucid_spi = filep->private_data;
 	int uncopied_bytes;
 
-	if ((filep->f_flags && O_NONBLOCK) && !lucid_spi->data_ready)
+	if ((filep->f_flags && O_NONBLOCK) && !lucid_spi->imu_ready.data_ready)
 		return -EAGAIN;
 
 	len = len > LUCID_SPI_MAX_BUFFER_SIZE ? LUCID_SPI_MAX_BUFFER_SIZE : len;
 
 	// Wait until data is ready.
-	wait_event_interruptible(lucid_spi->wait_queue_read,
-				 lucid_spi->data_ready);
-	lucid_spi->data_ready = false;
+	wait_event_interruptible(lucid_spi->imu_ready.read,
+				 lucid_spi->imu_ready.data_ready);
+	lucid_spi->imu_ready.data_ready = false;
 
 	if (lucid_spi->factory_test) {
 		int string_len = strlen(lucid_spi->buffer) + 1;
@@ -694,7 +740,7 @@ static int lucid_spi_probe(struct spi_device *spi_dev);
 static int lucid_spi_remove(struct spi_device *spi_dev);
 
 static struct file_operations lucid_spi_fops = {
-	.open = lucid_spi_open,
+	.open = lucid_spi_generic_open,
 	.unlocked_ioctl = lucid_spi_ioctl,
 	.read = lucid_spi_read,
 	.poll = lucid_spi_poll,
@@ -875,6 +921,17 @@ static void lucid_spi_set_board_rev(struct lucid_spi *lucid_spi)
 }
 
 /**
+ * lucid_spi_init_queue() -	Initializes the data ready queue.
+ * @queue:			Data ready queue struct to initialize.
+ */
+static void lucid_spi_init_queue(struct lucid_spi_data_ready_queues *queue)
+{
+	queue->data_ready = false;
+	init_waitqueue_head(&queue->read);
+	init_waitqueue_head(&queue->poll);
+}
+
+/**
  * lucid_spi_probe() -	Initializes the driver and sets up the char device.
  * @spi_dev:		Base SPI driver data.
  *
@@ -933,9 +990,6 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 		goto undo_class;
 	}
 
-	lucid_spi->data_ready = false;
-	init_waitqueue_head(&lucid_spi->wait_queue_read);
-	init_waitqueue_head(&lucid_spi->wait_queue_poll);
 
 	err = lucid_spi_gpio_setup(lucid_spi);
 	if (err)
@@ -943,9 +997,10 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 
 	lucid_spi_set_board_rev(lucid_spi);
 
+	lucid_spi_init_queue(&lucid_spi->imu_ready);
+	init_waitqueue_head(&lucid_spi->boot_ack);
+
 	lucid_spi->char_buffer = (char *)lucid_spi->buffer;
-	lucid_spi->imu_packet =
-			(struct lucid_spi_imu_packet *)lucid_spi->buffer;
 	mutex_init(&lucid_spi->imu_lock);
 
 	lucid_spi->boot_mode = false;

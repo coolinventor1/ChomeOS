@@ -398,6 +398,30 @@
       "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7b1f38_eb431198",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3751,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-01-05T11:29:52Z",
+      "side": 1,
+      "message": "Hmm..., this lock can not be removed because the \"tegra_dc_force_update\" may be called by the dsi transaction that does not hold the \"tegra-\u003ecommit.lock\", such as adjusting the display brightness",
+      "parentUuid": "eacc0b7f_68abd745",
+      "range": {
+        "startLine": 3751,
+        "startChar": 17,
+        "endLine": 3751,
+        "endChar": 25
+      },
+      "revId": "4c762e9f1cdb6aab27c68133386ec4609a3128ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

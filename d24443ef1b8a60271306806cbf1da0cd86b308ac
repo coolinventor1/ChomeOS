@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a4357e2_dda06b64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1103939
+      },
+      "writtenOn": "2016-01-05T16:42:55Z",
+      "side": 1,
+      "message": "Where\u0027s the output from cherry-pick -x ? Please provide proper accounting for this patch.",
+      "revId": "d24443ef1b8a60271306806cbf1da0cd86b308ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

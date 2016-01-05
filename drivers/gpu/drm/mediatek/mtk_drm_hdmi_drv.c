@@ -482,44 +482,30 @@ static int mtk_hdmi_audio_hw_params(struct device *dev,
 	case 32000:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_32000;
 		hdmi_params.iec_frame_fs = HDMI_IEC_32K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0x3;
 		break;
 	case 44100:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_44100;
 		hdmi_params.iec_frame_fs = HDMI_IEC_44K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0;
 		break;
 	case 48000:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
 		hdmi_params.iec_frame_fs = HDMI_IEC_48K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0x2;
 		break;
 	case 88200:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_88200;
 		hdmi_params.iec_frame_fs = HDMI_IEC_88K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0x8;
 		break;
 	case 96000:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_96000;
 		hdmi_params.iec_frame_fs = HDMI_IEC_96K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0xa;
 		break;
 	case 176400:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_176400;
 		hdmi_params.iec_frame_fs = HDMI_IEC_176K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0xc;
 		break;
 	case 192000:
 		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_192000;
 		hdmi_params.iec_frame_fs = HDMI_IEC_192K;
-		/* channel status byte 3: fs and clock accuracy */
-		hdmi_params.hdmi_l_channel_state[3] = 0xe;
 		break;
 	default:
 		dev_err(hdmi->dev, "rate[%d] not supported!\n",
@@ -541,18 +527,8 @@ static int mtk_hdmi_audio_hw_params(struct device *dev,
 		return -EINVAL;
 	}
 
-	/* channel status */
-	/* byte 0: no copyright is asserted, mode 0 */
-	hdmi_params.hdmi_l_channel_state[0] = 1 << 2;
-	/* byte 1: category code */
-	hdmi_params.hdmi_l_channel_state[1] = 0;
-	/* byte 2: source/channel number don't take into account */
-	hdmi_params.hdmi_l_channel_state[2] = 0;
-	/* byte 4: word length 16bits */
-	hdmi_params.hdmi_l_channel_state[4] = 0x2;
-	memcpy(hdmi_params.hdmi_r_channel_state,
-	       hdmi_params.hdmi_l_channel_state,
-	       sizeof(hdmi_params.hdmi_l_channel_state));
+	memcpy(hdmi_params.iec_channel_state, params->iec.status,
+	       sizeof(hdmi_params.iec_channel_state));
 
 	mtk_hdmi_audio_set_param(hdmi, &hdmi_params);
 

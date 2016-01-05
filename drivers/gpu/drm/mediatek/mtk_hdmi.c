@@ -254,16 +254,6 @@ static int mtk_hdmi_aud_set_src(struct mtk_hdmi *hdmi,
 	return 0;
 }
 
-static int mtk_hdmi_aud_set_chnl_status(struct mtk_hdmi *hdmi)
-{
-	mtk_hdmi_hw_aud_set_channel_status(
-		hdmi,
-	   hdmi->aud_param.hdmi_l_channel_state,
-	   hdmi->aud_param.hdmi_r_channel_state,
-	   hdmi->aud_param.aud_hdmi_fs);
-	return 0;
-}
-
 static int mtk_hdmi_aud_output_config(struct mtk_hdmi *hdmi,
 				      struct drm_display_mode *display_mode)
 {
@@ -272,7 +262,8 @@ static int mtk_hdmi_aud_output_config(struct mtk_hdmi *hdmi,
 
 	mtk_hdmi_aud_set_input(hdmi);
 	mtk_hdmi_aud_set_src(hdmi, display_mode);
-	mtk_hdmi_aud_set_chnl_status(hdmi);
+	mtk_hdmi_hw_aud_set_channel_status(hdmi,
+					   hdmi->aud_param.iec_channel_state);
 
 	usleep_range(50, 100);
 
@@ -422,8 +413,7 @@ int mtk_hdmi_output_init(struct mtk_hdmi *hdmi)
 	aud_param->aud_mclk = HDMI_AUD_MCLK_128FS;
 	aud_param->iec_frame_fs = HDMI_IEC_48K;
 	aud_param->aud_input_chan_type = HDMI_AUD_CHAN_TYPE_2_0;
-	aud_param->hdmi_l_channel_state[2] = 2;
-	aud_param->hdmi_r_channel_state[2] = 2;
+	aud_param->iec_channel_state[2] = 2;
 	hdmi->init = true;
 
 	return 0;

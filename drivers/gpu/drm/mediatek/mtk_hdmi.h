@@ -158,8 +158,7 @@ struct hdmi_audio_param {
 	enum hdmi_aud_mclk aud_mclk;
 	enum hdmi_aud_iec_frame_rate iec_frame_fs;
 	enum hdmi_aud_channel_type aud_input_chan_type;
-	u8 hdmi_l_channel_state[6];
-	u8 hdmi_r_channel_state[6];
+	u8 iec_channel_state[6];
 };
 
 struct mtk_hdmi {

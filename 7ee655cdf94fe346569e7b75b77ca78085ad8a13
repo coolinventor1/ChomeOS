@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca202730_d9a07364",
+        "filename": "drivers/clk/rockchip/clk-rk3288.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-05T23:13:40Z",
+      "side": 1,
+      "message": "Rather than change the parent list, just change \"mux_pll_src_cpll_gpll_usb_dmynpll_p\" like CL:233226 did.\n\nYou had:\n\n PNAME(mux_pll_src_cpll_gpll_usb_dmynpll_p) \u003d \n    { \"cpll\", \"gpll\", \"usbphy480m_src\", \"dummy_npll\" };\n\nNow:\n\n PNAME(mux_pll_src_cpll_gpll_dmyusb_dmynpll_p) \u003d \n    { \"cpll\", \"gpll\", \"dummy_usbphy480m_src\", \"dummy_npll\" };\n\nGiven what we now know, the basic justification here is that the USB PLLs don\u0027t seem robust enough to use as a clock source for other parts of the system.  Unless a workaround can be found we should forbid using that PLL.\n\nNote that this is probably related to CL:229554.  ...which, by the way, we can revert after we switch to using the fractional clock.",
+      "range": {
+        "startLine": 547,
+        "startChar": 27,
+        "endLine": 547,
+        "endChar": 50
+      },
+      "revId": "7ee655cdf94fe346569e7b75b77ca78085ad8a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

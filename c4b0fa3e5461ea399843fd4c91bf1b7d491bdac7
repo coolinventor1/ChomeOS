@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "aad6930a_e3daac9a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-01-05T03:37:20Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "ca9bc78b_4193327f",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "c4b0fa3e5461ea399843fd4c91bf1b7d491bdac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_25749ad7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-01-05T03:37:20Z",
+      "side": 1,
+      "message": "Agree. Thanks",
+      "parentUuid": "ca86672d_cc693f3a",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "c4b0fa3e5461ea399843fd4c91bf1b7d491bdac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca86672d_8fe659d1",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2016-01-04T20:56:57Z",
       "side": 1,
       "message": "Where does this number come from? Is it always going to be correct for each soc that uses this driver?",
+      "range": {
+        "startLine": 3091,
+        "startChar": 1,
+        "endLine": 3097,
+        "endChar": 34
+      },
+      "revId": "c4b0fa3e5461ea399843fd4c91bf1b7d491bdac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_05887606",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-01-05T03:37:20Z",
+      "side": 1,
+      "message": "Actually, the \"480000000\"  is not really used here, and it will be overridden to \"482498437\" in normal use. \n\nTo be honest, I am not sure it is always correct for each soc. I planned to set the minimum rate that is available for dvfs, but I have not find such function to do this. Do you have any suggestion?",
+      "parentUuid": "ca86672d_8fe659d1",
       "range": {
         "startLine": 3091,
         "startChar": 1,

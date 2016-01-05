@@ -109,48 +109,46 @@ struct rockchip_clk_frac {
 	struct clk_fractional_divider		div;
 	struct clk_gate				gate;
 
+	int (*frac_rate)(struct clk_hw *hw, unsigned long rate,
+			 unsigned long parent_rate);
+
 	struct clk_mux				mux;
 	const struct clk_ops			*mux_ops;
 	int					mux_frac_idx;
 
-	bool					rate_change_remuxed;
 	int					rate_change_idx;
+	int					rate_change_remuxed;
 };
 
-#define to_rockchip_clk_frac_nb(nb) \
-			container_of(nb, struct rockchip_clk_frac, clk_nb)
+#define to_rockchip_clk_frac(div) \
+			container_of(div, struct rockchip_clk_frac, div)
+#define to_clk_fd(_hw) container_of(_hw, struct clk_fractional_divider, hw)
 
-static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
-					 unsigned long event, void *data)
+static int rockchip_clk_frac_set_rate(struct clk_hw *hw, unsigned long rate,
+				      unsigned long parent_rate)
 {
-	struct clk_notifier_data *ndata = data;
-	struct rockchip_clk_frac *frac = to_rockchip_clk_frac_nb(nb);
+	struct clk_fractional_divider *div = to_clk_fd(hw);
+	struct rockchip_clk_frac *frac = to_rockchip_clk_frac(div);
 	struct clk_mux *frac_mux = &frac->mux;
-	int ret = 0;
+	int ret;
 
-	pr_debug("%s: event %lu, old_rate %lu, new_rate: %lu\n",
-		 __func__, event, ndata->old_rate, ndata->new_rate);
-	if (event == PRE_RATE_CHANGE) {
-		frac->rate_change_idx = frac->mux_ops->get_parent(&frac_mux->hw);
-		if (frac->rate_change_idx != frac->mux_frac_idx) {
-			frac->mux_ops->set_parent(&frac_mux->hw, frac->mux_frac_idx);
-			frac->rate_change_remuxed = 1;
-		}
-	} else if (event == POST_RATE_CHANGE) {
-		/*
-		 * The POST_RATE_CHANGE notifier runs directly after the
-		 * divider clock is set in clk_change_rate, so we'll have
-		 * remuxed back to the original parent before clk_change_rate
-		 * reaches the mux itself.
-		 */
-		if (frac->rate_change_remuxed) {
-			frac->mux_ops->set_parent(&frac_mux->hw, frac->rate_change_idx);
-			frac->rate_change_remuxed = 0;
-		}
+	frac->rate_change_idx = frac->mux_ops->get_parent(&frac_mux->hw);
+	if (frac->rate_change_idx != frac->mux_frac_idx) {
+		frac->mux_ops->set_parent(&frac_mux->hw, frac->mux_frac_idx);
+		frac->rate_change_remuxed = 1;
 	}
 
-	return notifier_from_errno(ret);
+	ret = frac->frac_rate(hw, rate, parent_rate);
+
+	if (frac->rate_change_remuxed) {
+		frac->mux_ops->set_parent(&frac_mux->hw, frac->rate_change_idx);
+		frac->rate_change_remuxed = 0;
+	}
+
+	return ret;
 }
+
+struct clk_ops clk_fracmux_ops;
 
 static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		const char **parent_names, u8 num_parents, void __iomem *base,
@@ -164,6 +162,8 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 	struct clk_gate *gate = NULL;
 	struct clk_fractional_divider *div = NULL;
 	const struct clk_ops *div_ops = NULL, *gate_ops = NULL;
+
+	clk_fracmux_ops = clk_fractional_divider_ops;
 
 	if (muxdiv_offset < 0)
 		return ERR_PTR(-EINVAL);
@@ -195,6 +195,9 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 	div->nshift = 0;
 	div->nmask = 0xffff;
 	div->lock = lock;
+
+	frac->frac_rate = clk_fracmux_ops.set_rate;
+	clk_fracmux_ops.set_rate = rockchip_clk_frac_set_rate;
 	div_ops = &clk_fractional_divider_ops;
 
 	clk = clk_register_composite(NULL, name, parent_names, num_parents,
@@ -211,7 +214,7 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		struct clk_mux *frac_mux = &frac->mux;
 		struct clk_init_data init;
 		struct clk *mux_clk;
-		int i, ret;
+		int i;
 
 		frac->mux_frac_idx = -1;
 		for (i = 0; i < child->num_parents; i++) {
@@ -224,7 +227,6 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 		}
 
 		frac->mux_ops = &clk_mux_ops;
-		frac->clk_nb.notifier_call = rockchip_clk_frac_notifier_cb;
 
 		frac_mux->reg = base + child->muxdiv_offset;
 		frac_mux->shift = child->mux_shift;
@@ -244,17 +246,6 @@ static struct clk *rockchip_clk_register_frac_branch(const char *name,
 			return clk;
 
 		rockchip_clk_add_lookup(mux_clk, child->id);
-
-		/* notifier on the fraction divider to catch rate changes */
-		if (frac->mux_frac_idx >= 0) {
-			ret = clk_notifier_register(clk, &frac->clk_nb);
-			if (ret)
-				pr_err("%s: failed to register clock notifier for %s\n",
-						__func__, name);
-		} else {
-			pr_warn("%s: could not find %s as parent of %s, rate changes may not work\n",
-				__func__, name, child->name);
-		}
 	}
 
 	return clk;

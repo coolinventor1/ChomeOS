@@ -59,6 +59,7 @@ struct bluedroid_pm_data {
 	struct delayed_work retry_work;
 };
 
+static struct bluedroid_pm_data *bluedroid_pm;
 static struct tty_ldisc_ops bluedroid_pm_ldisc_ops;
 
 static irqreturn_t bluedroid_pm_hostwake_isr(int irq, void *dev_id)
@@ -103,7 +104,6 @@ static int bluedroid_pm_tty_ioctl(struct tty_struct *tty, struct file *file,
 	if (!tty || tty->magic != TTY_MAGIC)
 		return -ENODEV;
 
-	bluedroid_pm = tty->driver_data;
 	if (!bluedroid_pm)
 		return -ENODEV;
 
@@ -210,7 +210,6 @@ MODULE_DEVICE_TABLE(of, bluedroid_match);
 
 static int bluedroid_pm_probe(struct platform_device *pdev)
 {
-	static struct bluedroid_pm_data *bluedroid_pm;
 	int ret;
 
 	bluedroid_pm = devm_kzalloc(&pdev->dev, sizeof(*bluedroid_pm),

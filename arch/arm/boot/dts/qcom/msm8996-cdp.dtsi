@@ -794,6 +794,8 @@
 };
 
 &spi_0 {
+	/delete-property/ qcom,use-bam;
+
 	ethernet@2 {
 		compatible = "micrel,ks8851";
 		reg = <2>;

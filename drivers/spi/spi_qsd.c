@@ -1285,17 +1285,6 @@ msm_spi_use_dma(struct msm_spi *dd, struct spi_transfer *tr, u8 bpw)
 			return false;
 	}
 
-	if (tr->tx_buf) {
-		if (!virt_addr_valid(tr->tx_buf) ||
-		    !virt_addr_valid(tr->tx_buf + dd->write_len - 1))
-			return false;
-	}
-	if (tr->rx_buf) {
-			if (!virt_addr_valid(tr->rx_buf) ||
-			    !virt_addr_valid(tr->rx_buf + dd->read_len - 1))
-				return false;
-	}
-
 	return true;
 }
 

@@ -36,13 +36,6 @@ enum mtk_hdmi_clk_id {
 	MTK_HDMI_CLK_COUNT
 };
 
-enum hdmi_display_color_depth {
-	HDMI_DEEP_COLOR_24BITS,
-	HDMI_DEEP_COLOR_30BITS,
-	HDMI_DEEP_COLOR_36BITS,
-	HDMI_DEEP_COLOR_48BITS,
-};
-
 enum hdmi_aud_input_type {
 	HDMI_AUD_INPUT_I2S = 0,
 	HDMI_AUD_INPUT_SPDIF,
@@ -187,7 +180,6 @@ struct mtk_hdmi {
 	unsigned int sys_offset;
 	void __iomem *regs;
 	bool init;
-	enum hdmi_display_color_depth depth;
 	enum hdmi_colorspace csp;
 	bool audio_enable;
 	bool output;

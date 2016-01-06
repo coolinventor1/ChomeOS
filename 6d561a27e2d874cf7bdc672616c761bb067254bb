@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea1debf7_f43e9808",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-01-06T18:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a52a3ad_e5a02c64",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 112,
+        "endChar": 63
+      },
+      "revId": "6d561a27e2d874cf7bdc672616c761bb067254bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a41cfd9_e594b26d",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-01-06T00:04:33Z",
       "side": 1,
       "message": "Why is this necessary?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 46
+      },
+      "revId": "6d561a27e2d874cf7bdc672616c761bb067254bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a4ddf0f_af11a1e3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-01-06T18:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a41cfd9_e594b26d",
       "range": {
         "startLine": 117,
         "startChar": 0,

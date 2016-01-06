@@ -611,6 +611,12 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		goto err_hw_probe;
 	}
 
+	/*
+	 * We'll do mostly sequential access, so sacrifice TLB efficiency for
+	 * faster allocation.
+	 */
+	dma_set_attr(DMA_ATTR_SEQUENTIAL, &attrs_novm);
+
 	dma_set_attr(DMA_ATTR_NO_KERNEL_MAPPING, &attrs_novm);
 	vpu->alloc_ctx = vb2_dma_contig_init_ctx_attrs(&pdev->dev,
 								&attrs_novm);

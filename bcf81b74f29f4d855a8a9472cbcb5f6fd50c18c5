@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea824b50_929e3c8a",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-01-07T10:07:48Z",
+      "side": 1,
+      "message": "Should we do the same with alloc_ctx_vm? Even though it\u0027s used only for encoder destination, it might make sense to also speed up the allocation for it.",
+      "revId": "bcf81b74f29f4d855a8a9472cbcb5f6fd50c18c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

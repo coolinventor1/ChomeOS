@@ -22,6 +22,30 @@
       "revId": "d96cc40a5f5f3e3dc4dfbb566039c84806a863d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea824b50_32675065",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "If GCE thread is reset, this enable flag will be cleared.",
+      "parentUuid": "2a1f0357_f42cb86c",
+      "range": {
+        "startLine": 1123,
+        "startChar": 0,
+        "endLine": 1126,
+        "endChar": 35
+      },
+      "revId": "d96cc40a5f5f3e3dc4dfbb566039c84806a863d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa03f3bd_db7247e9",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-01-07T09:21:45Z",
+      "side": 1,
+      "message": "s/bug/big/ I suppose :)",
+      "range": {
+        "startLine": 1130,
+        "startChar": 36,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "ec3e21016683a5c87973cf135ab195718dd7b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

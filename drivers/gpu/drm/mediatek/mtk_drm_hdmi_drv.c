@@ -480,32 +480,12 @@ static int mtk_hdmi_audio_hw_params(struct device *dev,
 
 	switch (params->sample_rate) {
 	case 32000:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_32000;
-		hdmi_params.iec_frame_fs = HDMI_IEC_32K;
-		break;
 	case 44100:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_44100;
-		hdmi_params.iec_frame_fs = HDMI_IEC_44K;
-		break;
 	case 48000:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
-		hdmi_params.iec_frame_fs = HDMI_IEC_48K;
-		break;
 	case 88200:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_88200;
-		hdmi_params.iec_frame_fs = HDMI_IEC_88K;
-		break;
 	case 96000:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_96000;
-		hdmi_params.iec_frame_fs = HDMI_IEC_96K;
-		break;
 	case 176400:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_176400;
-		hdmi_params.iec_frame_fs = HDMI_IEC_176K;
-		break;
 	case 192000:
-		hdmi_params.aud_hdmi_fs = HDMI_AUDIO_SAMPLE_FREQUENCY_192000;
-		hdmi_params.iec_frame_fs = HDMI_IEC_192K;
 		break;
 	default:
 		dev_err(hdmi->dev, "rate[%d] not supported!\n",
@@ -522,13 +502,13 @@ static int mtk_hdmi_audio_hw_params(struct device *dev,
 		hdmi_params.aud_mclk = HDMI_AUD_MCLK_128FS;
 		break;
 	default:
-		dev_err(hdmi->dev, "%s: Invalid format %d\n", __func__,
+		dev_err(hdmi->dev, "%s: Invalid DAI format %d\n", __func__,
 			daifmt->fmt);
 		return -EINVAL;
 	}
 
-	memcpy(hdmi_params.iec_channel_state, params->iec.status,
-	       sizeof(hdmi_params.iec_channel_state));
+	memcpy(&hdmi_params.codec_params, params,
+	       sizeof(hdmi_params.codec_params));
 
 	mtk_hdmi_audio_set_param(hdmi, &hdmi_params);
 

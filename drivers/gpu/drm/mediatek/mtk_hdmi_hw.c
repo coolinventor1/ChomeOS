@@ -619,10 +619,11 @@ static void do_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi,
 		mtk_hdmi_write(hdmi, GRL_NCTS, val[i]);
 }
 
-void mtk_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi,
-			      enum hdmi_audio_sample_frequency freq, int clock)
+void mtk_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi, unsigned int sample_rate,
+			      int clock)
 {
-	int pix = 0;
+	int pix;
+	enum hdmi_audio_sample_frequency sample_frequency;
 
 	switch (clock) {
 	case 27000:
@@ -645,7 +646,33 @@ void mtk_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi,
 		break;
 	}
 
+	switch (sample_rate) {
+	case 32000:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_32000;
+		break;
+	case 44100:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_44100;
+		break;
+	case 48000:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_48000;
+		break;
+	case 88200:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_88200;
+		break;
+	case 96000:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_96000;
+		break;
+	case 176400:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_176400;
+		break;
+	case 192000:
+		sample_frequency = HDMI_AUDIO_SAMPLE_FREQUENCY_192000;
+		break;
+	default:
+		return;
+	}
+
 	mtk_hdmi_mask(hdmi, DUMMY_304, AUDIO_I2S_NCTS_SEL_64,
 		      AUDIO_I2S_NCTS_SEL);
-	do_hdmi_hw_aud_set_ncts(hdmi, freq, pix);
+	do_hdmi_hw_aud_set_ncts(hdmi, sample_frequency, pix);
 }

@@ -22,6 +22,30 @@
       "revId": "f5b1ad447280acd21524593fb967ec3ba070c830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa65b397_68e2c32f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-01-07T10:30:56Z",
+      "side": 1,
+      "message": "I have included these details in updated version",
+      "parentUuid": "4a16f790_a80b33ae",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "f5b1ad447280acd21524593fb967ec3ba070c830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -943,6 +943,30 @@
     },
     {
       "key": {
+        "uuid": "aa65b397_680963b5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "If clk off -\u003e receive event -\u003e clk on, that event will be triggered immediately. But, this is not what we want. The expected behavior is to run commands after next coming event.",
+      "parentUuid": "2a1f0357_14485442",
+      "range": {
+        "startLine": 1127,
+        "startChar": 0,
+        "endLine": 1127,
+        "endChar": 26
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5afa68e_78c2c1ab",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 28
@@ -1718,6 +1742,30 @@
     },
     {
       "key": {
+        "uuid": "ca85875a_543a020b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "Please see patch set 35. There is no any infinite loop now. Most of code inside this spinlock is for error handling, and the flow cannot be break. In normal case, the code will not take long time to execute. The main purpose of this spinlock is to protect task_state and cmdq_thread_(suspend|resume|reset|disable) functions, which are used to access hardware.",
+      "parentUuid": "c59bba8b_a1155e89",
+      "range": {
+        "startLine": 1696,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 45
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5088664_d0a0dc63",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 28
@@ -1729,6 +1777,30 @@
       "writtenOn": "2015-12-14T11:31:41Z",
       "side": 1,
       "message": "Everything else in this infinite loop is error handling?!",
+      "range": {
+        "startLine": 1706,
+        "startChar": 0,
+        "endLine": 1709,
+        "endChar": 27
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7b1f38_8b9e0d8a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "Yes. Rewrite it as a helper function.",
+      "parentUuid": "a5088664_d0a0dc63",
       "range": {
         "startLine": 1706,
         "startChar": 0,
@@ -1799,6 +1871,30 @@
       "writtenOn": "2015-12-14T11:31:41Z",
       "side": 1,
       "message": "Use a helper function to do error handling, not a do { } while (0);",
+      "range": {
+        "startLine": 1882,
+        "startChar": 1,
+        "endLine": 1882,
+        "endChar": 13
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa65b397_480c9fc6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658e8e43_ce0ce3c4",
       "range": {
         "startLine": 1882,
         "startChar": 1,
@@ -2280,6 +2376,30 @@
       "writtenOn": "2015-12-14T11:31:41Z",
       "side": 1,
       "message": "looks like too much work is done while holding this spinlock.",
+      "range": {
+        "startLine": 2133,
+        "startChar": 0,
+        "endLine": 2133,
+        "endChar": 45
+      },
+      "revId": "953c60c22bcdbd8c5c97b4be476beb6b7057938b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca85875a_f491b63b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-07T13:35:03Z",
+      "side": 1,
+      "message": "Please see the discussion at line 1696.",
+      "parentUuid": "c59bba8b_c1418290",
       "range": {
         "startLine": 2133,
         "startChar": 0,

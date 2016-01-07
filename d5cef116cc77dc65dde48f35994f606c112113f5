@@ -22,6 +22,30 @@
       "revId": "d5cef116cc77dc65dde48f35994f606c112113f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a062fce_57d8cca1",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-01-07T10:35:02Z",
+      "side": 1,
+      "message": "Addressed this in updated patch",
+      "parentUuid": "8ad9cf40_05b6b6f9",
+      "range": {
+        "startLine": 538,
+        "startChar": 5,
+        "endLine": 538,
+        "endChar": 13
+      },
+      "revId": "d5cef116cc77dc65dde48f35994f606c112113f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

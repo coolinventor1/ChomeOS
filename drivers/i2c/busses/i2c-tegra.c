@@ -137,6 +137,9 @@
 #define I2C_SLV_CONFIG_LOAD			(1 << 1)
 #define I2C_TIMEOUT_CONFIG_LOAD			(1 << 2)
 
+#define I2C_CLKEN_OVERRIDE			0x090
+#define I2C_MST_CORE_CLKEN_OVR			(1 << 0)
+
 #define DPAUX_HYBRID_PADCTL			0x124
 #define DPAUX_MODE_I2C				(1 << 0)
 #define DPAUX_I2C_SCL_INPUT_RCV			(1 << 14)
@@ -199,6 +202,7 @@ struct tegra_i2c_hw_feature {
 	int clk_divisor_std_fast_mode;
 	u16 clk_divisor_fast_plus_mode;
 	bool multi_master_mode_en;
+	bool has_slcg_override_reg;
 };
 
 /**
@@ -246,6 +250,7 @@ struct tegra_i2c_dev {
 	u32 bus_clk_rate;
 	u16 clk_divisor_non_hs_mode;
 	bool is_suspended;
+	bool is_multimaster_mode;
 	int scl_gpio;
 	int sda_gpio;
 };
@@ -631,6 +636,17 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
 	if (tegra_i2c_flush_fifos(i2c_dev))
 		err = -ETIMEDOUT;
 
+	if (i2c_dev->is_multimaster_mode) {
+		err = tegra_i2c_clock_enable(i2c_dev);
+		if (err < 0) {
+			dev_err(i2c_dev->dev, "Clock enable failed %d\n", err);
+			return err;
+		}
+		if (i2c_dev->hw->has_slcg_override_reg)
+			i2c_writel(i2c_dev, I2C_MST_CORE_CLKEN_OVR,
+					I2C_CLKEN_OVERRIDE);
+	}
+
 	if (i2c_dev->hw->has_config_load_reg) {
 		i2c_writel(i2c_dev, I2C_MSTR_CONFIG_LOAD, I2C_CONFIG_LOAD);
 		timeout = jiffies + msecs_to_jiffies(1000);
@@ -969,6 +985,20 @@ static u32 tegra_i2c_func(struct i2c_adapter *adap)
 	return ret;
 }
 
+static void tegra_i2c_parse_dt(struct tegra_i2c_dev *i2c_dev)
+{
+	struct device_node *np = i2c_dev->dev->of_node;
+	int ret;
+
+	ret = of_property_read_u32(np, "clock-frequency",
+			&i2c_dev->bus_clk_rate);
+	if (ret)
+		i2c_dev->bus_clk_rate = 100000; /* default clock rate */
+
+	i2c_dev->is_multimaster_mode = of_property_read_bool(np,
+			"nvidia,multimaster-mode");
+}
+
 static const struct i2c_algorithm tegra_i2c_algo = {
 	.master_xfer	= tegra_i2c_xfer,
 	.functionality	= tegra_i2c_func,
@@ -984,6 +1014,7 @@ static const struct tegra_i2c_hw_feature tegra20_i2c_hw = {
 	.has_config_load_reg = false,
 	.has_hw_arb_support = false,
 	.multi_master_mode_en = false,
+	.has_slcg_override_reg = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra30_i2c_hw = {
@@ -996,6 +1027,7 @@ static const struct tegra_i2c_hw_feature tegra30_i2c_hw = {
 	.has_config_load_reg = false,
 	.has_hw_arb_support = false,
 	.multi_master_mode_en = false,
+	.has_slcg_override_reg = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra114_i2c_hw = {
@@ -1008,6 +1040,7 @@ static const struct tegra_i2c_hw_feature tegra114_i2c_hw = {
 	.has_config_load_reg = false,
 	.has_hw_arb_support = true,
 	.multi_master_mode_en = false,
+	.has_slcg_override_reg = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra124_i2c_hw = {
@@ -1020,6 +1053,7 @@ static const struct tegra_i2c_hw_feature tegra124_i2c_hw = {
 	.has_config_load_reg = true,
 	.has_hw_arb_support = true,
 	.multi_master_mode_en = false,
+	.has_slcg_override_reg = true,
 };
 
 static const struct tegra_i2c_hw_feature tegra210_i2c_hw = {
@@ -1032,6 +1066,7 @@ static const struct tegra_i2c_hw_feature tegra210_i2c_hw = {
 	.has_config_load_reg = true,
 	.has_hw_arb_support = true,
 	.multi_master_mode_en = true,
+	.has_slcg_override_reg = true,
 };
 
 static const struct tegra_i2c_hw_feature tegra210_i2c_vi_hw = {
@@ -1048,6 +1083,7 @@ static const struct tegra_i2c_hw_feature tegra210_i2c_vi_hw = {
 	.is_vi = true,
 	.has_hw_arb_support = true,
 	.multi_master_mode_en = true,
+	.has_slcg_override_reg = true,
 };
 
 static const struct tegra_i2c_hw_feature tegra210_i2c_dpaux_hw = {
@@ -1062,6 +1098,7 @@ static const struct tegra_i2c_hw_feature tegra210_i2c_dpaux_hw = {
 	.powergate_id = TEGRA_POWERGATE_SOR,
 	.is_dpaux = true,
 	.multi_master_mode_en = true,
+	.has_slcg_override_reg = true,
 };
 
 /* Match table for of_platform binding */
@@ -1126,10 +1163,7 @@ static int tegra_i2c_probe(struct platform_device *pdev)
 		return PTR_ERR(i2c_dev->rst);
 	}
 
-	ret = of_property_read_u32(i2c_dev->dev->of_node, "clock-frequency",
-					&i2c_dev->bus_clk_rate);
-	if (ret)
-		i2c_dev->bus_clk_rate = 100000; /* default clock rate */
+	tegra_i2c_parse_dt(i2c_dev);
 
 	i2c_dev->hw = &tegra20_i2c_hw;
 

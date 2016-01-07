@@ -21,6 +21,7 @@
 #include <drm/drm_fb_helper.h>
 #include <drm/drm_sync_helper.h>
 #include <linux/dma-mapping.h>
+#include <linux/pm_dark_resume.h>
 #include <linux/pm_runtime.h>
 #include <linux/of_graph.h>
 #include <linux/component.h>
@@ -348,6 +349,11 @@ static int rockchip_drm_sys_resume(struct device *dev)
 	if (!drm)
 		return 0;
 
+	if (dev_dark_resume_active(dev)) {
+		dev_info(dev, "disabled for dark resume");
+		return 0;
+	}
+
 	drm_modeset_lock_all(drm);
 	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
 		int desired_mode = connector->dpms;
@@ -550,12 +556,16 @@ static int rockchip_drm_platform_probe(struct platform_device *pdev)
 		of_node_put(port);
 	}
 
+	dev_dark_resume_add_consumer(&pdev->dev);
+
 	return component_master_add_with_match(dev, &rockchip_drm_ops, match);
 }
 
 static int rockchip_drm_platform_remove(struct platform_device *pdev)
 {
 	component_master_del(&pdev->dev, &rockchip_drm_ops);
+
+	dev_dark_resume_remove_consumer(&pdev->dev);
 
 	return 0;
 }

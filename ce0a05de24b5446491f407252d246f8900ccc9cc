@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa8cd387_70b5d035",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1126319
+      },
+      "writtenOn": "2016-01-07T01:15:18Z",
+      "side": 1,
+      "message": "dev_dbg is better ?",
+      "revId": "ce0a05de24b5446491f407252d246f8900ccc9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

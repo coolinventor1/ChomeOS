@@ -52,8 +52,7 @@ void mtk_hdmi_hw_aud_set_mclk(struct mtk_hdmi *hdmi, enum hdmi_aud_mclk mclk);
 void mtk_hdmi_hw_aud_src_off(struct mtk_hdmi *hdmi);
 void mtk_hdmi_hw_aud_src_reenable(struct mtk_hdmi *hdmi);
 void mtk_hdmi_hw_aud_aclk_inv_enable(struct mtk_hdmi *hdmi, bool enable);
-void mtk_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi,
-			      enum hdmi_audio_sample_frequency freq,
+void mtk_hdmi_hw_aud_set_ncts(struct mtk_hdmi *hdmi, unsigned int sample_rate,
 			      int clock);
 bool mtk_hdmi_hw_is_hpd_high(struct mtk_hdmi *hdmi);
 void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable);

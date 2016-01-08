@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8abb8f3a_2f26a992",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-08T11:53:57Z",
+      "side": 1,
+      "message": "Please change your git settings to avoid making source code files executable.",
+      "revId": "b15f961bd83f029146894b0bb651083c215ea834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6acbbbe2_06ac7aa8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-08T14:49:59Z",
+      "side": 1,
+      "message": "This line is the workaround in CL:270751.\n\nSince we will not want this from -rev5 onward, I think we should remove this line from mt8173-oak.dtsi, and add it to mt8173-oak-rev[1-4].dts",
+      "revId": "eacfd8807ae7ba570217f3c6253cc4a810c66f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

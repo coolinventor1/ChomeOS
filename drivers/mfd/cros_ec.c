@@ -408,7 +408,7 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	struct cros_ec_device *ec_dev = data;
 	int ret;
 
-	if (device_may_wakeup(ec_dev->dev))
+	if (ec_dev->wake_enabled)
 		pm_wakeup_event(ec_dev->dev, 0);
 
 	if (ec_dev->mkbp_event_supported)
@@ -633,7 +633,6 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
 
 	disable_irq(ec_dev->irq);
-	ec_dev->was_wake_device = ec_dev->wake_enabled;
 	ec_dev->suspended = true;
 
 	return 0;

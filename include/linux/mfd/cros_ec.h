@@ -102,8 +102,6 @@ struct cros_ec_dev {
  *
  * @phys_name: name of physical comms layer (e.g. 'i2c-4')
  * @dev: Device pointer for physical comms device
- * @was_wake_device: true if this device was set to wake the system from
- * sleep at the last suspend
  *
  * @priv: Private data
  * @irq: Interrupt to use
@@ -140,7 +138,6 @@ struct cros_ec_device {
 	/* These are used by other drivers that want to talk to the EC */
 	const char *phys_name;
 	struct device *dev;
-	bool was_wake_device;
 	struct class *cros_class;
 
 	/* These are used to implement the platform-specific interface */

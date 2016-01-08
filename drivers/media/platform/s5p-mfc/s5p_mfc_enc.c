@@ -267,13 +267,8 @@ static struct mfc_control controls[] = {
 		.default_value = 1,
 	},
 	{
-		.id = V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE,
-		.type = V4L2_CTRL_TYPE_MENU,
-		.name = "Force frame type",
-		.minimum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
-		.maximum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_NOT_CODED,
-		.default_value = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
-		.menu_skip_mask = 0,
+		.id = V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME,
+		.type = V4L2_CTRL_TYPE_BUTTON,
 	},
 	{
 		.id = V4L2_CID_MPEG_VIDEO_VBV_SIZE,
@@ -709,17 +704,9 @@ static const char * const *mfc51_get_menu(u32 id)
 		"VBV/CPB Limit",
 		NULL,
 	};
-	static const char * const mfc51_video_force_frame[] = {
-		"Disabled",
-		"I Frame",
-		"Not Coded",
-		NULL,
-	};
 	switch (id) {
 	case V4L2_CID_MPEG_MFC51_VIDEO_FRAME_SKIP_MODE:
 		return mfc51_video_frame_skip;
-	case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
-		return mfc51_video_force_frame;
 	}
 	return NULL;
 }
@@ -1449,10 +1436,11 @@ static int s5p_mfc_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_MFC51_VIDEO_RC_REACTION_COEFF:
 		p->rc_reaction_coeff = ctrl->val;
 		break;
-	case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
+	case V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME:
 		p->codec.runtime.params_changed |=
 			(1 << MFC_ENC_FRAME_INSERTION);
-		p->codec.runtime.force_frame_type = ctrl->val;
+		p->codec.runtime.force_frame_type =
+			V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_I_FRAME;
 		break;
 	case V4L2_CID_MPEG_VIDEO_VBV_SIZE:
 		p->vbv_size = ctrl->val;
@@ -2155,12 +2143,6 @@ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
 		memcpy(&mfc_buf->runtime_enc_params, runtime_params,
 			sizeof(mfc_buf->runtime_enc_params));
 		runtime_params->params_changed = 0;
-		/* force_frame_type needs to revert to 0 after being sent. */
-		if (runtime_params->force_frame_type != 0) {
-			v4l2_ctrl_s_ctrl(v4l2_ctrl_find(&ctx->ctrl_handler,
-				V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE),
-				V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED);
-		}
 		mfc_buf->flags &= ~MFC_BUF_FLAG_USED;
 		spin_lock_irqsave(&dev->irqlock, flags);
 		list_add_tail(&mfc_buf->list, &ctx->src_queue);

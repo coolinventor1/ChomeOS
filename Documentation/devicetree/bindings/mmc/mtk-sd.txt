@@ -21,6 +21,7 @@ Optional properties:
 - assigned-clocks: PLL of the source clock
 - assigned-clock-parents: parent of source clock, used for HS400 mode to get 400Mhz source clock
 - hs400-ds-delay: HS400 DS delay setting
+- sdr104-clk-delay: SDR104 clock delay setting, used for SDIO3.0
 
 Examples:
 mmc0: mmc@11230000 {
@@ -38,4 +39,5 @@ mmc0: mmc@11230000 {
 	assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>;
 	assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_D2>;
 	hs400-ds-delay = <0x14015>;
+	sdr104-clk-delay = <0>;
 };

@@ -22,6 +22,30 @@
       "revId": "ec3e21016683a5c87973cf135ab195718dd7b73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a4357e2_ba1d5855",
+        "filename": "arch/arm/mm/dma-mapping.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-08T00:51:03Z",
+      "side": 1,
+      "message": "Changed the comment.  Done.",
+      "parentUuid": "aa03f3bd_db7247e9",
+      "range": {
+        "startLine": 1130,
+        "startChar": 36,
+        "endLine": 1130,
+        "endChar": 39
+      },
+      "revId": "ec3e21016683a5c87973cf135ab195718dd7b73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

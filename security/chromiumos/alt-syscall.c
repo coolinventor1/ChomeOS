@@ -158,6 +158,7 @@ static asmlinkage long alt_sys_prctl(int option, unsigned long arg2,
 #define __NR_compat_sched_setscheduler	__NR_ia32_sched_setscheduler
 #define __NR_compat_sched_yield	__NR_ia32_sched_yield
 #define __NR_compat_set_tid_address	__NR_ia32_set_tid_address
+#define __NR_compat_set_thread_area	__NR_ia32_set_thread_area
 #define __NR_compat_setgid	__NR_ia32_setgid
 #define __NR_compat_setgroups	__NR_ia32_setgroups
 #define __NR_compat_setitimer	__NR_ia32_setitimer
@@ -417,6 +418,11 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(statfs64),
 	SYSCALL_ENTRY(ugetrlimit),
 #endif
+
+	/* X86-specific syscalls. */
+#ifdef CONFIG_X86
+	SYSCALL_ENTRY(set_thread_area),
+#endif
 };
 
 #ifdef CONFIG_COMPAT
@@ -521,6 +527,7 @@ static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(sched_setscheduler),
 	COMPAT_SYSCALL_ENTRY(sched_yield),
 	COMPAT_SYSCALL_ENTRY(set_tid_address),
+	COMPAT_SYSCALL_ENTRY(set_thread_area),
 	COMPAT_SYSCALL_ENTRY(setgid),
 	COMPAT_SYSCALL_ENTRY(setgroups),
 	COMPAT_SYSCALL_ENTRY(setitimer),

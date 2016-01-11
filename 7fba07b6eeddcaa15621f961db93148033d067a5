@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea7c0b59_a211fe35",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2016-01-11T09:07:59Z",
+      "side": 1,
+      "message": "upstream is \"changed \u003d ctrl_changed \u003d true;\" Do we merge two CLs?",
+      "range": {
+        "startLine": 1275,
+        "startChar": 3,
+        "endLine": 1275,
+        "endChar": 11
+      },
+      "revId": "7fba07b6eeddcaa15621f961db93148033d067a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

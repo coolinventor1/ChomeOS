@@ -1,33 +1,57 @@
 /*
- * EMIF driver
+ * MTK_EMI driver
  *
- * Copyright (C) 2012 Texas Instruments, Inc.
- *
- * Aneesh V <aneesh@ti.com>
- * Santosh Shilimkar <santosh.shilimkar@ti.com>
+ * Copyright (C) 2012 Mediatek, Inc.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
  * published by the Free Software Foundation.
  */
-#include <linux/err.h>
 #include <linux/kernel.h>
-#include <linux/reboot.h>
-#include <linux/platform_data/emif_plat.h>
-#include <linux/io.h>
 #include <linux/device.h>
-#include <linux/platform_device.h>
-#include <linux/interrupt.h>
-#include <linux/slab.h>
-#include <linux/of.h>
-#include <linux/debugfs.h>
-#include <linux/seq_file.h>
 #include <linux/module.h>
-#include <linux/list.h>
-#include <linux/spinlock.h>
-#include <linux/pm.h>
-#include <memory/jedec_ddr.h>
-#include "emif.h"
-#include "of_memory.h"
-#include "jedec_ddr.h"
+#include <linux/vmalloc.h>
+#include <linux/memblock.h>
+#include <linux/sched.h>
+#include <linux/delay.h>
+#include <linux/of.h>
+#include <linux/of_address.h>
+#include <linux/clk.h>
 
+static void __iomem *VCORE_DVFS_ACCESS_BASE_ADDR;
+
+static int __init dram_test_init(void)
+{
+	struct device_node *node;
+	
+	node = of_find_compatible_node(NULL, NULL, "vcore_dvfs-reserve-memory");
+	if (node) {
+		VCORE_DVFS_ACCESS_BASE_ADDR = of_iomap(node, 0);
+		pr_err("[DRAMC]get vcore_dvfs-reserve-memory @ %p\n", VCORE_DVFS_ACCESS_BASE_ADDR);
+	} else {
+		pr_err("[DRAMC]can't find VCORE_DVFS_ACCESS_BASE_ADDR compatible node\n");
+		/* return -1; */
+	}
+	return 0;
+}
+void dummy_read_for_vcorefs(int loops)
+{
+	int i , j;
+	unsigned int dummy_read_value;
+
+	for (j = 0 ; j < loops ; j++) {
+		for (i = 0 ; i < 100 ; i++)
+			dummy_read_value = *(volatile unsigned int *)(VCORE_DVFS_ACCESS_BASE_ADDR + 0xe50);
+
+		for (i = 0 ; i < 100 ; i++)
+			dummy_read_value = *(volatile unsigned int *)(VCORE_DVFS_ACCESS_BASE_ADDR + 0xf50);
+
+		for (i = 0 ; i < 100 ; i++)
+			dummy_read_value = *(volatile unsigned int *)(VCORE_DVFS_ACCESS_BASE_ADDR + 0x1050);
+
+		for (i = 0 ; i < 100 ; i++)
+			dummy_read_value = *(volatile unsigned int *)(VCORE_DVFS_ACCESS_BASE_ADDR + 0x1150);
+	}
+}
+
+arch_initcall(dram_test_init);

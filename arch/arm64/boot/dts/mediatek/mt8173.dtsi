@@ -1134,6 +1134,18 @@
 			};
 		};
 
+		reserved-memory {
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
+
+			vcore_dvfs_reserved: dumyreadbuffer@5ffff000 {
+				compatible = "vcore_dvfs-reserve-memory";
+				reg = <0 0x5ffff000 0 0x2000>;
+				no-map;
+			};
+		};
+		
 		larb4: larb@14027000 {
 			compatible = "mediatek,mt8173-smi-larb";
 			reg = <0 0x14027000 0 0x1000>;

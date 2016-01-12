@@ -3663,6 +3663,10 @@ static int mdss_mdp_ctl_start_sub(struct mdss_mdp_ctl *ctl, bool handoff)
 	writel_relaxed(temp, ctl->mdata->mdp_base +
 		MDSS_MDP_REG_DISP_INTF_SEL);
 
+	/* select external vsync signal for panel sync */
+	writel_relaxed(0x02000, ctl->mdata->mdp_base +
+		MDSS_MDP_REG_VSYNC_SEL);
+
 	mixer = ctl->mixer_left;
 	if (mixer) {
 		struct mdss_panel_info *pinfo = &ctl->panel_data->panel_info;

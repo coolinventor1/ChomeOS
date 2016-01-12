@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27673e34_e33efcb0",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2016-01-12T22:09:48Z",
+      "side": 1,
+      "message": "ew, really? Oh well. several bugs have hidden behind this call in the past. I thought it was only needed by 16-bit stuff, though?",
+      "revId": "d4da433396fab3a4e0db099944b88cb79ebe7945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

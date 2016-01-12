@@ -34,6 +34,24 @@
       "revId": "d4da433396fab3a4e0db099944b88cb79ebe7945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27673e34_63c4acb8",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-12T22:54:09Z",
+      "side": 1,
+      "message": "Yeah, this is definitely one we need to revisit at some point.",
+      "parentUuid": "e759a674_d4261493",
+      "revId": "d4da433396fab3a4e0db099944b88cb79ebe7945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

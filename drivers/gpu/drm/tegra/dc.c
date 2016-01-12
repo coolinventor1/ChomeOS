@@ -1556,6 +1556,7 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	if (err < 0)
 		return err;
 
+	tegra_dc_powergate_locked(dc);
 	tegra_dc_unpowergate_locked(dc);
 
 	dc->clk = devm_clk_get(&pdev->dev, NULL);

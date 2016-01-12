@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87d9ca40_7fc8ef2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Add \"TEST-ONLY:\" in the beginning",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67af7662_a6e06614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Why we need this patch ? What\u0027s the purpose",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7d6ce0a_c034bed6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Please move this node after CPU node",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07cb1a3e_6b7b21a0",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "2016",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07cb1a3e_0b805db3",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Please sort include file in alphabetic order",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67af7662_c6d9e278",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Do you really need delay.h ?",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671bf6b8_c6b302b1",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Do you really need clk.h ?",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671bf6b8_267656ba",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Move this function near arch_init",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47aa7254_653266e6",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "Remove unnecessary code",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07107a94_c381366d",
+        "filename": "drivers/memory/mtk-emi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2016-01-12T09:25:11Z",
+      "side": 1,
+      "message": "How do you export this function to other module ?",
+      "revId": "4311e2a1d4e8631e9589049da3bc4a93f1f32b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

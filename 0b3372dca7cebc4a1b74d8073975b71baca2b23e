@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c75ca266_2508f906",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-13T21:01:38Z",
+      "side": 1,
+      "message": "Please create a chrome-os-partner bug describing the issue, and link it to this CL:\n\nBUG\u003dchrome-os-partner:\n\nAlso provide a TEST\u003d line describing how to verify that this patch works.\n\nLastly, you also need a Signed-off-by line, which should have been reported by \"repo upload\".  Please do not use \"--no-verify\" for repo upload unless absolutely necessary.",
+      "revId": "0b3372dca7cebc4a1b74d8073975b71baca2b23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

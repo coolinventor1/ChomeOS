@@ -25,6 +25,7 @@
 
 static DEFINE_MUTEX(dpaux_lock);
 static LIST_HEAD(dpaux_list);
+static bool probed;
 
 struct tegra_dpaux {
 	struct drm_dp_aux aux;
@@ -358,6 +359,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	mutex_unlock(&dpaux_lock);
 
 	platform_set_drvdata(pdev, dpaux);
+	probed = true;
 
 	return 0;
 }
@@ -574,4 +576,9 @@ int tegra_dpaux_train(struct tegra_dpaux *dpaux, struct drm_dp_link *link,
 		return err;
 
 	return 0;
+}
+
+bool tegra_dpaux_probed(void)
+{
+	return  probed;
 }

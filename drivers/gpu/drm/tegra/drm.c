@@ -716,6 +716,11 @@ static const struct of_device_id host1x_drm_subdevs[] = {
 
 static int tegra_drm_platform_probe(struct platform_device *pdev)
 {
+	/* HACK: wait until dc.0/dc.1/dpaux/sor/hdmi probe finished. */
+	if ((drm_host1x_get_clients_num() < 4) || !tegra_dpaux_probed()) {
+		return -EPROBE_DEFER;
+	}
+
 	return drm_platform_init(&tegra_drm_driver, pdev);
 }
 

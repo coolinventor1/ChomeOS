@@ -266,6 +266,7 @@ void drm_host1x_exit(struct drm_driver *driver, struct host1x_device *device);
 int drm_host1x_register(struct host1x_client *client);
 int drm_host1x_unregister(struct host1x_client *client);
 int drm_host1x_device_init(struct drm_device *drm, struct host1x_device *device);
+int drm_host1x_get_clients_num(void);
 
 /* from rgb.c */
 int tegra_dc_rgb_probe(struct tegra_dc *dc);
@@ -292,6 +293,7 @@ int tegra_dpaux_disable(struct tegra_dpaux *dpaux);
 int tegra_dpaux_prepare(struct tegra_dpaux *dpaux, u8 encoding);
 int tegra_dpaux_train(struct tegra_dpaux *dpaux, struct drm_dp_link *link,
 		      u8 pattern);
+bool tegra_dpaux_probed(void);
 
 /* from fb.c */
 struct tegra_bo *tegra_fb_get_plane(struct drm_framebuffer *framebuffer,

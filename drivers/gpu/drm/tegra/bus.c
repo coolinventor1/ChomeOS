@@ -96,4 +96,14 @@ int drm_host1x_device_exit(struct host1x_device *device)
 	return 0;
 }
 
+int drm_host1x_get_clients_num(void)
+{
+	int i = 0;
+	struct host1x_client *client;
+
+	list_for_each_entry(client, &clients, list)
+		i++;
+
+	return i;
+}
 

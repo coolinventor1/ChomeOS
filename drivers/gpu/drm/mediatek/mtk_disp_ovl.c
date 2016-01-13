@@ -99,21 +99,11 @@ static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp,
 
 static void mtk_ovl_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	if (handle == NULL) {
-		writel_relaxed(0x1, comp->regs + DISP_REG_OVL_EN);
-		return;
-	}
-
 	cmdq_write(handle, 0x1, comp->regs + DISP_REG_OVL_EN);
 }
 
 static void mtk_ovl_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	if (handle == NULL) {
-		writel_relaxed(0x0, comp->regs + DISP_REG_OVL_EN);
-		return;
-	}
-
 	cmdq_write(handle, 0x0, comp->regs + DISP_REG_OVL_EN);
 }
 
@@ -121,15 +111,6 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
 			   struct cmdq_rec *handle)
 {
-	if (handle == NULL) {
-		writel_relaxed(h << 16 | w, comp->regs + DISP_REG_OVL_ROI_SIZE);
-		writel_relaxed(0x0, comp->regs + DISP_REG_OVL_ROI_BGCLR);
-
-		writel(0x1, comp->regs + DISP_REG_OVL_RST);
-		writel(0x0, comp->regs + DISP_REG_OVL_RST);
-		return;
-	}
-
 	cmdq_write(handle, h << 16 | w, comp->regs + DISP_REG_OVL_ROI_SIZE);
 	cmdq_write(handle, 0x0, comp->regs + DISP_REG_OVL_ROI_BGCLR);
 

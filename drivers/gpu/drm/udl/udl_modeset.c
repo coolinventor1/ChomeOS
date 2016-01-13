@@ -306,6 +306,7 @@ udl_pipe_set_base(struct drm_crtc *crtc, int x, int y,
 
 struct udl_flip_queue {
 	struct mutex lock;
+	struct mutex transfer_lock;
 	struct workqueue_struct *wq;
 	struct delayed_work work;
 	struct drm_crtc *crtc;
@@ -366,10 +367,15 @@ static int udl_crtc_mode_set(struct drm_crtc *crtc,
 		mutex_lock(&flip_queue->lock);
 		flip_queue->vblank_interval = HZ / mode->vrefresh;
 		mutex_unlock(&flip_queue->lock);
+		mutex_lock(&flip_queue->transfer_lock);
 	}
 
 	/* damage all of it */
 	udl_handle_damage(ufb, 0, 0, ufb->base.width, ufb->base.height);
+
+	if (flip_queue)
+		mutex_unlock(&flip_queue->transfer_lock);
+
 	return 0;
 }
 
@@ -403,8 +409,10 @@ static void udl_sched_page_flip(struct work_struct *work)
 	flip_queue->event = NULL;
 	mutex_unlock(&flip_queue->lock);
 
+	mutex_lock(&flip_queue->transfer_lock);
 	if (fb)
 		udl_handle_damage(to_udl_fb(fb), 0, 0, fb->width, fb->height);
+	mutex_unlock(&flip_queue->transfer_lock);
 	if (event) {
 		unsigned long flags;
 		spin_lock_irqsave(&dev->event_lock, flags);
@@ -560,6 +568,7 @@ static void udl_flip_workqueue_init(struct drm_device *dev)
 		kzalloc(sizeof(struct udl_flip_queue), GFP_KERNEL);
 	BUG_ON(!flip_queue);
 	mutex_init(&flip_queue->lock);
+	mutex_init(&flip_queue->transfer_lock);
 	flip_queue->wq = create_singlethread_workqueue("flip");
 	BUG_ON(!flip_queue->wq);
 	INIT_DELAYED_WORK(&flip_queue->work, udl_sched_page_flip);
@@ -578,6 +587,7 @@ static void udl_flip_workqueue_cleanup(struct drm_device *dev)
 		flush_workqueue(flip_queue->wq);
 		destroy_workqueue(flip_queue->wq);
 	}
+	mutex_destroy(&flip_queue->transfer_lock);
 	mutex_destroy(&flip_queue->lock);
 	kfree(flip_queue);
 }
@@ -624,7 +634,11 @@ void udl_modeset_restore(struct drm_device *dev)
 		return;
 	udl_crtc_commit(udl->crtc);
 	ufb = to_udl_fb(udl->crtc->primary->fb);
+	if (udl->flip_queue)
+		mutex_lock(&udl->flip_queue->transfer_lock);
 	udl_handle_damage(ufb, 0, 0, ufb->base.width, ufb->base.height);
+	if (udl->flip_queue)
+		mutex_unlock(&udl->flip_queue->transfer_lock);
 }
 
 void udl_modeset_cleanup(struct drm_device *dev)

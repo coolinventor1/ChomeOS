@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7cc467f_65a4e0c5",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-01-13T11:18:50Z",
+      "side": 0,
+      "message": "nit: looks better to move this in line 500 (before if (num_planes \u003d\u003d 0))",
+      "revId": "52a47b96dbab723ff039f4683ccbf795a9bc2a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -494,6 +494,10 @@ static int put_v4l2_buffer32(struct v4l2_buffer *kp, struct v4l2_buffer32 __user
 			return -EFAULT;
 
 	if (V4L2_TYPE_IS_MULTIPLANAR(kp->type)) {
+
+		if (put_user(kp->length, &up->length))
+			return -EFAULT;
+
 		num_planes = kp->length;
 		if (num_planes == 0)
 			return 0;

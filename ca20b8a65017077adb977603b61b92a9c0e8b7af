@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07623a24_bc3420d5",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2016-01-13T21:51:59Z",
+      "side": 1,
+      "message": "i2c_clock is already enabled in line 589.",
+      "range": {
+        "startLine": 640,
+        "startChar": 8,
+        "endLine": 640,
+        "endChar": 30
+      },
+      "revId": "ca20b8a65017077adb977603b61b92a9c0e8b7af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07107a94_46d5543d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-13T12:20:20Z",
+      "side": 1,
+      "message": "Add short description below, to explain why this is a backport, e.g.:\n[glider: Minor conflict in arch/arm64/Kconfig because ...]",
+      "revId": "f7d7245707f697eb5b23a90dfc03c3e5a097cef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

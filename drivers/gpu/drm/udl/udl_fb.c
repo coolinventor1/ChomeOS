@@ -211,15 +211,16 @@ int udl_handle_damage(struct udl_framebuffer *fb, int x, int y,
 	spin_unlock_irqrestore(&fb->dirty_lock, flags);
 	start_cycles = get_cycles();
 
+	mutex_lock(&dev->struct_mutex);
 	urb = udl_get_urb(dev);
-	if (!urb)
+	if (!urb) {
+		mutex_unlock(&dev->struct_mutex);
 		return 0;
+	}
 	cmd = urb->transfer_buffer;
 
-	mutex_lock(&dev->struct_mutex);
 	if (udl_cursor_alloc(&cursor_copy) == 0)
 		udl_cursor_copy(cursor_copy, udl->cursor);
-	mutex_unlock(&dev->struct_mutex);
 
 	for (i = y; i <= y2 ; i++) {
 		const int line_offset = fb->base.pitches[0] * i;
@@ -244,6 +245,7 @@ int udl_handle_damage(struct udl_framebuffer *fb, int x, int y,
 		udl_urb_completion(urb);
 
 error:
+	mutex_unlock(&dev->struct_mutex);
 	if (cursor_copy)
 		udl_cursor_free(cursor_copy);
 	atomic_add(bytes_sent, &udl->bytes_sent);

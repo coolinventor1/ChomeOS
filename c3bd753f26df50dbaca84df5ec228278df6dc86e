@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07107a94_26c6589c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-13T12:19:23Z",
+      "side": 1,
+      "message": "I know gerrit complains about it, but don\u0027t split the first line, it makes grepping harder (if we ever have to figure out if a patch was backported or not).",
+      "revId": "c3bd753f26df50dbaca84df5ec228278df6dc86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

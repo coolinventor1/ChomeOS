@@ -48,6 +48,7 @@ struct mtk_drm_crtc {
 	bool				do_flush;
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
+	struct completion		completion;
 
 	bool				cmdq_busy;
 	bool				cmdq_wait;
@@ -247,6 +248,7 @@ static int ddp_cmdq_cb(void *data)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
 	mtk_crtc->cmdq_busy = false;
+	complete(&mtk_crtc->completion);
 
 	if (mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
@@ -401,8 +403,12 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	}
 	mtk_crtc->pending_planes = true;
 
+	flush_work(&mtk_crtc->cmdq_wait_work);
+	wait_for_completion(&mtk_crtc->completion);
+
 	/* Wait for planes to be disabled */
-	drm_crtc_wait_one_vblank(crtc);
+	mtk_drm_crtc_commit(crtc);
+	wait_for_completion(&mtk_crtc->completion);
 
 	cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario, &mtk_crtc->cmdq_handle);
 
@@ -443,11 +449,13 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy) {
 		mtk_crtc->cmdq_busy = true;
 		mtk_crtc->cmdq_wait = false;
+		reinit_completion(&mtk_crtc->completion);
 		cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario,
 				&mtk_crtc->cmdq_handle);
 		cmdq_rec_clear_event(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_rec_wait(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
 	} else {
+		reinit_completion(&mtk_crtc->completion);
 		mtk_crtc->cmdq_wait = true;
 		return;
 	}
@@ -647,6 +655,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
+
+	init_completion(&mtk_crtc->completion);
+	complete(&mtk_crtc->completion);
 
 	if (drm_crtc_index(&mtk_crtc->base) == 0) {
 		mtk_crtc->cmdq_scenario = CMDQ_SCENARIO_PRIMARY_DISP;

@@ -241,9 +241,29 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_drm_crtc *mtk_crtc)
 		clk_disable(mtk_crtc->ddp_comp[i]->clk);
 }
 
+static int ddp_cmdq_cb(void *data)
+{
+	struct drm_crtc *crtc = data;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	mtk_crtc->cmdq_busy = false;
+
+	if (mtk_crtc->pending_needs_vblank) {
+		mtk_drm_crtc_finish_page_flip(mtk_crtc);
+		mtk_crtc->pending_needs_vblank = false;
+	}
+
+	if (mtk_crtc->cmdq_wait)
+		schedule_work(&mtk_crtc->cmdq_wait_work);
+
+	return 0;
+}
+
 static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
+	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
+	struct platform_device *pdev = priv->gce_pdev;
 	unsigned int width, height, vrefresh;
 	int ret;
 	int i;
@@ -286,13 +306,18 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	mtk_disp_mutex_enable(mtk_crtc->mutex);
 
 	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
+	cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario, &mtk_crtc->cmdq_handle);
+	cmdq_rec_clear_event(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
+	cmdq_rec_wait(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
 
 		mtk_ddp_comp_config(comp, width, height, vrefresh,
-				    NULL);
-		mtk_ddp_comp_start(comp, NULL);
+				    mtk_crtc->cmdq_handle);
+		mtk_ddp_comp_start(comp, mtk_crtc->cmdq_handle);
 	}
+	cmdq_rec_flush_async_callback(mtk_crtc->cmdq_handle, ddp_cmdq_cb, crtc, NULL, NULL);
+	cmdq_rec_destroy(mtk_crtc->cmdq_handle);
 
 	return 0;
 
@@ -310,7 +335,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 
 	DRM_DEBUG_DRIVER("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
-		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], NULL);
+		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], mtk_crtc->cmdq_handle);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_disp_mutex_remove_comp(mtk_crtc->mutex,
 					   mtk_crtc->ddp_comp[i]->id);
@@ -327,24 +352,6 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	mtk_disp_mutex_unprepare(mtk_crtc->mutex);
 
 	pm_runtime_put(drm->dev);
-}
-
-static int ddp_cmdq_cb(void *data)
-{
-	struct drm_crtc *crtc = data;
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-
-	mtk_crtc->cmdq_busy = false;
-
-	if (mtk_crtc->pending_needs_vblank) {
-		mtk_drm_crtc_finish_page_flip(mtk_crtc);
-		mtk_crtc->pending_needs_vblank = false;
-	}
-
-	if (mtk_crtc->cmdq_wait)
-		schedule_work(&mtk_crtc->cmdq_wait_work);
-
-	return 0;
 }
 
 static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
@@ -375,6 +382,8 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
+	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
+	struct platform_device *pdev = priv->gce_pdev;
 	int i;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
@@ -394,6 +403,8 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 
 	/* Wait for planes to be disabled */
 	drm_crtc_wait_one_vblank(crtc);
+
+	cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario, &mtk_crtc->cmdq_handle);
 
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);

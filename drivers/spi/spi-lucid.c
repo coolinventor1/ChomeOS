@@ -58,7 +58,7 @@
 #define LUCID_SPI_MAJOR 153
 
 #define LUCID_SPI_MAX_BUFFER_SIZE 1024
-#define LUCID_SPI_PACKET_SIZE 1000
+#define LUCID_SPI_PACKET_SIZE 196
 #define LUCID_SPI_PACKET_START_CODE 0xDEADBEEF
 
 enum lucid_spi_packet_type {
@@ -349,7 +349,7 @@ void lucid_spi_wq_func(struct work_struct *work)
 		usleep_range(10000, 20000);
 
 	lucid_spi_read_from_spi(lucid_spi->spi_dev, lucid_spi->buffer,
-				LUCID_SPI_MAX_BUFFER_SIZE, LUCID_SPI_RUN_FREQ);
+				size, LUCID_SPI_RUN_FREQ);
 	if (lucid_spi->factory_test) {
 		lucid_spi->char_buffer[LUCID_SPI_MAX_BUFFER_SIZE-1] = 0;
 		lucid_spi_debug("Myriad output: %s\n", lucid_spi->char_buffer);

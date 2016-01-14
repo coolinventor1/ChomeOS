@@ -22,11 +22,8 @@
 
 #define FW_VERSION	0x23
 
-#define HDMI_INFOFRAME_TYPE_MPEG	0x85
-#define HDMI_MPEG_INFOFRAME_SIZE	10
-#define HDMI_VSI_INFOFRAME_SIZE		10
-
 enum sp_tx_state {
+	STATE_CABLE_UNPLUGGED,
 	STATE_WAITING_CABLE_PLUG,
 	STATE_SP_INITIALIZED,
 	STATE_SINK_CONNECTION,
@@ -46,14 +43,6 @@ enum sp_tx_power_block {
 	SP_TX_PWR_LINK = SP_LINK_PD,
 	SP_TX_PWR_TOTAL = SP_TOTAL_PD,
 	SP_TX_PWR_NUMS
-};
-
-enum hdmi_color_depth {
-	HDMI_LEGACY = 0x00,
-	HDMI_24BIT = 0x04,
-	HDMI_30BIT = 0x05,
-	HDMI_36BIT = 0x06,
-	HDMI_48BIT = 0x07,
 };
 
 enum sp_tx_lt_status {
@@ -97,33 +86,6 @@ enum audio_output_status {
 	AO_OUTPUT,
 };
 
-struct packet_audio {
-	struct hdmi_any_infoframe infoframe;
-	u8 data[HDMI_AUDIO_INFOFRAME_SIZE];
-};
-
-struct packet_avi {
-	struct hdmi_any_infoframe infoframe;
-	u8 data[HDMI_AVI_INFOFRAME_SIZE];
-};
-
-struct packet_mpeg {
-	struct hdmi_any_infoframe infoframe;
-	u8 data[HDMI_MPEG_INFOFRAME_SIZE];
-};
-
-struct packet_vsi {
-	struct hdmi_any_infoframe infoframe;
-	u8 data[HDMI_VSI_INFOFRAME_SIZE];
-};
-
-enum packets_type {
-	AVI_PACKETS,
-	MPEG_PACKETS,
-	VSI_PACKETS,
-	AUDIF_PACKETS
-};
-
 enum sp_ssc_dep {
 	SSC_DEP_DISABLE = 0x0,
 	SSC_DEP_500PPM,
@@ -143,6 +105,6 @@ enum sp_ssc_dep {
 bool sp_main_process(struct anx78xx *anx78xx);
 int sp_system_init(struct anx78xx *anx78xx);
 void sp_variable_init(struct anx78xx *anx78xx);
-u8 sp_get_link_bandwidth(struct anx78xx *anx78xx);
+u8 sp_get_link_bandwidth_from_edid(struct anx78xx *anx78xx);
 
 #endif

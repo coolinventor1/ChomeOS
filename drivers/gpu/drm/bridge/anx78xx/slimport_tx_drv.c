@@ -11,12 +11,12 @@
  * GNU General Public License for more details.
  *
  */
-#define DEBUG
 #include <drm/drm_crtc.h>
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_edid.h>
 
 #include <linux/delay.h>
+#include <linux/hdmi.h>
 #include <linux/types.h>
 
 #include "anx78xx.h"
@@ -24,6 +24,8 @@
 
 #define XTAL_27M	270
 #define XTAL_CLK	XTAL_27M
+
+#define AUX_CH_BUFFER_SIZE	16
 
 struct slimport {
 	bool	hdcp_enabled;	/* HDCP control enable/ disable from AP */
@@ -40,16 +42,13 @@ struct slimport {
 	u8	hdcp_fail_count;
 	u8	audio_stable_count;	/* Audio stable counter */
 
-	u8	edid_blocks[2*EDID_LENGTH];
+	u8	edid_blocks[2 * EDID_LENGTH];
 
 	bool	read_edid_flag;
-
 	bool	down_sample_en;
 
-	struct packet_audio	tx_packet_audio;
-	struct packet_avi	tx_packet_avi;
-	struct packet_mpeg	tx_packet_mpeg;
-	struct packet_vsi	tx_packet_vsi;
+	/* Infoframes */
+	union hdmi_infoframe	frame;
 
 	/* Interrupt status registers */
 	u8	common_int[4];
@@ -76,13 +75,15 @@ static const u16 chipid_list[] = {
 	0x7818,
 };
 
+static void sp_hdmi_audio_samplechg_int(struct anx78xx *anx78xx);
+static void sp_hdmi_new_avi_int(struct anx78xx *anx78xx);
 static void sp_hdmi_new_vsi_int(struct anx78xx *anx78xx);
 static void sp_print_system_state(struct anx78xx *anx78xx,
 				  enum sp_tx_state state);
 static void sp_show_information(struct anx78xx *anx78xx);
 
 /**
- * sp_reg_read: Read ai value from a single register.
+ * sp_reg_read: Read a value from a single register.
  *
  * @anx78xx: Device to read from.
  * @addr: Address to read from.
@@ -234,12 +235,12 @@ static inline void sp_addronly_set(struct anx78xx *anx78xx, bool enable)
 				  SP_ADDR_ONLY);
 }
 
-static inline void sp_set_link_bw(struct anx78xx *anx78xx, u8 bw)
+static inline void sp_set_link_bandwidth(struct anx78xx *anx78xx, u8 bw)
 {
 	sp_reg_write(anx78xx, TX_P0, SP_DP_MAIN_LINK_BW_SET_REG, bw);
 }
 
-static inline u8 sp_get_link_bw(struct anx78xx *anx78xx)
+static inline u8 sp_get_link_bandwidth(struct anx78xx *anx78xx)
 {
 	u8 val;
 
@@ -383,44 +384,29 @@ static inline void sp_reg_hardware_reset(struct anx78xx *anx78xx)
 	msleep(500);
 }
 
-static inline void sp_write_dpcd_addr(struct anx78xx *anx78xx, u8 addrh,
-				      u8 addrm, u8 addrl)
-{
-	sp_reg_write(anx78xx, TX_P0, SP_AUX_ADDR_7_0_REG, addrl);
-	sp_reg_write(anx78xx, TX_P0, SP_AUX_ADDR_15_8_REG, addrm);
-
-	/*
-	 * DP AUX CH Address Register #2, only update bits[3:0]
-	 * [7:4] RESERVED
-	 * [3:0] AUX_ADDR[19:16], Register control AUX CH address.
-	 */
-	sp_reg_update_bits(anx78xx, TX_P0, SP_AUX_ADDR_19_16_REG,
-			   SP_AUX_ADDR_19_16_MASK, addrh);
-}
-
 static int sp_wait_aux_op_finish(struct anx78xx *anx78xx)
 {
-	u8 errcnt;
+	u8 retry_cnt;
 	u8 val;
 	struct device *dev = &anx78xx->client->dev;
 
-	errcnt = 150;
-	while (errcnt--) {
+	retry_cnt = 150;
+	while (--retry_cnt) {
 		sp_reg_read(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, &val);
 		if (!(val & SP_AUX_EN))
 			break;
 		usleep_range(2000, 4000);
 	}
 
-	if (!errcnt) {
+	if (retry_cnt == 0) {
 		dev_err(dev, "aux operate failed!\n");
-		return -1;
+		return -ETIMEDOUT;
 	}
 
 	sp_reg_read(anx78xx, TX_P0, SP_AUX_CH_STATUS_REG, &val);
 	if (val & SP_AUX_STATUS) {
 		dev_err(dev, "wait aux operation status %.2x\n", val);
-		return -1;
+		return -ETIMEDOUT;
 	}
 
 	return 0;
@@ -429,40 +415,21 @@ static int sp_wait_aux_op_finish(struct anx78xx *anx78xx)
 static void sp_print_system_state(struct anx78xx *anx78xx,
 				  enum sp_tx_state state)
 {
-	struct device *dev = &anx78xx->client->dev;
+	static const char *const name[] = {
+		[STATE_CABLE_UNPLUGGED]		= "Cable is pulled out",
+		[STATE_WAITING_CABLE_PLUG]	= "Waiting cable plug",
+		[STATE_SP_INITIALIZED]		= "SlimPort initialized",
+		[STATE_SINK_CONNECTION]		= "Sink connection",
+		[STATE_PARSE_EDID]		= "Parse EDID",
+		[STATE_LINK_TRAINING]		= "Link training",
+		[STATE_VIDEO_OUTPUT]		= "Video output",
+		[STATE_HDCP_AUTH]		= "HDCP authentication",
+		[STATE_AUDIO_OUTPUT]		= "Audio output",
+		[STATE_PLAY_BACK]		= "Playback",
+	};
 
-	switch (state) {
-	case STATE_WAITING_CABLE_PLUG:
-		dev_dbg(dev, "new state: Waiting cable plug\n");
-		break;
-	case STATE_SP_INITIALIZED:
-		dev_dbg(dev, "new state: SP initialized\n");
-		break;
-	case STATE_SINK_CONNECTION:
-		dev_dbg(dev, "new state: Sink connection\n");
-		break;
-	case STATE_PARSE_EDID:
-		dev_dbg(dev, "new state: Parse EDID\n");
-		break;
-	case STATE_LINK_TRAINING:
-		dev_dbg(dev, "new state: Link training\n");
-		break;
-	case STATE_VIDEO_OUTPUT:
-		dev_dbg(dev, "new state: Video output\n");
-		break;
-	case STATE_HDCP_AUTH:
-		dev_dbg(dev, "new state: HDCP auth\n");
-		break;
-	case STATE_AUDIO_OUTPUT:
-		dev_dbg(dev, "new state: Audio output\n");
-		break;
-	case STATE_PLAY_BACK:
-		dev_dbg(dev, "new state: Playback\n");
-		break;
-	default:
-		dev_err(dev, "new state: Unknown!\n");
-		break;
-	}
+	dev_dbg(&anx78xx->client->dev, "SlimPort state: %s\n",
+		(state < ARRAY_SIZE(name)) ? name[state] : "INVALID");
 }
 
 static void sp_reset_aux(struct anx78xx *anx78xx)
@@ -471,27 +438,43 @@ static void sp_reset_aux(struct anx78xx *anx78xx)
 	sp_reg_clear_bits(anx78xx, TX_P2, SP_RESET_CTRL2_REG, SP_AUX_RST);
 }
 
-static u8 sp_aux_dpcdread_bytes(struct anx78xx *anx78xx, u8 addrh,
-				u8 addrm, u8 addrl, u8 count, u8 *buf)
+static void sp_write_dpcd_addr(struct anx78xx *anx78xx, unsigned int addr)
+{
+	sp_reg_write(anx78xx, TX_P0, SP_AUX_ADDR_7_0_REG, addr & 0xff);
+	sp_reg_write(anx78xx, TX_P0, SP_AUX_ADDR_15_8_REG,
+		     (addr & 0xff00) >> 8);
+
+	/*
+	 * DP AUX CH Address Register #2, only update bits[3:0]
+	 * [7:4] RESERVED
+	 * [3:0] AUX_ADDR[19:16], Register control AUX CH address.
+	 */
+	sp_reg_update_bits(anx78xx, TX_P0, SP_AUX_ADDR_19_16_REG,
+			   SP_AUX_ADDR_19_16_MASK, (addr & 0xf0000) >> 16);
+}
+
+static int sp_dp_read_bytes_from_dpcd(struct anx78xx *anx78xx,
+				      unsigned int addr, u8 count, u8 *buf)
 {
 	u8 val, val1, i;
-	struct device *dev = &anx78xx->client->dev;
 
+	if (count > AUX_CH_BUFFER_SIZE)
+		return -EINVAL;
+
+	/* Clear AUX CH data buffer */
 	sp_reg_write(anx78xx, TX_P0, SP_BUF_DATA_COUNT_REG, SP_BUF_CLR);
-
 	sp_reg_write(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL1_REG,
 		     ((count - 1) << SP_AUX_LENGTH_SHIFT) | 0x09);
-	sp_write_dpcd_addr(anx78xx, addrh, addrm, addrl);
+	sp_write_dpcd_addr(anx78xx, addr);
 	sp_reg_set_bits(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, SP_AUX_EN);
 	usleep_range(2000, 4000);
 
 	if (sp_wait_aux_op_finish(anx78xx)) {
-		dev_err(dev, "aux read failed\n");
 		sp_reg_read(anx78xx, TX_P2, SP_DP_INT_STATUS_REG, &val);
 		sp_reg_read(anx78xx, TX_P0, SP_DP_DEBUG1_REG, &val1);
 		if (!(val1 & SP_POLLING_EN) || (val & SP_POLLING_ERR))
 			sp_reset_aux(anx78xx);
-		return -1;
+		return -ETIMEDOUT;
 	}
 
 	for (i = 0; i < count; i++) {
@@ -502,15 +485,18 @@ static u8 sp_aux_dpcdread_bytes(struct anx78xx *anx78xx, u8 addrh,
 	return 0;
 }
 
-static int sp_aux_dpcdwrite_bytes(struct anx78xx *anx78xx, u8 addrh,
-				  u8 addrm, u8 addrl, u8 count, u8 *buf)
+static int sp_dp_write_bytes_to_dpcd(struct anx78xx *anx78xx,
+				     unsigned int addr, u8 count, u8 *buf)
 {
 	int i;
 
+	if (count > AUX_CH_BUFFER_SIZE)
+		return -EINVAL;
+
 	sp_reg_write(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL1_REG,
 		     ((count - 1) << SP_AUX_LENGTH_SHIFT) | 0x08);
-	sp_write_dpcd_addr(anx78xx, addrh, addrm, addrl);
-	for (i = 0; i < count && i < 16; i++)
+	sp_write_dpcd_addr(anx78xx, addr);
+	for (i = 0; i < count; i++)
 		sp_reg_write(anx78xx, TX_P0, SP_DP_BUF_DATA0_REG + i, buf[i]);
 
 	sp_reg_set_bits(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, SP_AUX_EN);
@@ -548,7 +534,7 @@ void sp_variable_init(struct anx78xx *anx78xx)
 	sp.repeater_state = HDCP_DONE;
 	sp.tx_vo_state = VO_WAIT_VIDEO_STABLE;
 	sp.tx_ao_state = AO_INIT;
-	sp.changed_bandwidth = SP_LINK_5P4G;
+	sp.changed_bandwidth = DP_LINK_BW_5_4;
 
 	sp.hdcp_error_count = 0;
 	sp.hdcp_fail_count = 0;
@@ -656,7 +642,7 @@ void sp_tx_initialization(struct anx78xx *anx78xx)
 	sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL8_REG, SP_VID_VRES_TH);
 
 	/*
-	 * DP HDCP auto authentication wai timer (when downstream starts to
+	 * DP HDCP auto authentication wait timer (when downstream starts to
 	 * auth, DP side will wait for this period then do auth automatically)
 	 */
 	sp_reg_write(anx78xx, TX_P0, SP_HDCP_AUTO_TIMER_REG, 0x00);
@@ -703,13 +689,12 @@ static bool is_anx_dongle(struct anx78xx *anx78xx)
 {
 	u8 buf[3];
 
-	/* DPCD 400 show ANX-dongle */
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x04, 0x00, 3, buf);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_SINK_OUI, 3, buf);
 	if (!memcmp(buf, anx_oui, 3))
 		return true;
 
 	/* 0x0500~0x0502: BRANCH_IEEE_OUI */
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x05, 0x00, 3, buf);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_BRANCH_OUI, 3, buf);
 	if (!memcmp(buf, anx_oui, 3))
 		return true;
 
@@ -718,7 +703,7 @@ static bool is_anx_dongle(struct anx78xx *anx78xx)
 
 static const u8 anx7750[4] = {0x37, 0x37, 0x35, 0x30};
 
-static u8 sp_get_rx_bw(struct anx78xx *anx78xx)
+static u8 sp_dp_get_max_rx_bandwidth(struct anx78xx *anx78xx)
 {
 	u8 bandwidth, max_link_rate;
 	u8 buf[4];
@@ -729,16 +714,20 @@ static u8 sp_get_rx_bw(struct anx78xx *anx78xx)
 	 * 6.75G because ANX7750 DPCD 0x052x is not available.
 	 */
 	if (is_anx_dongle(anx78xx)) {
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x05, 0x03, 4, buf);
+		/*
+		 * 00503h - 005FFh: RESERVED for Branch Device vendor-specific
+		 * usage
+		 */
+		sp_dp_read_bytes_from_dpcd(anx78xx, 0x503, 4, buf);
 		if (!memcmp(buf, anx7750, sizeof(anx7750)))
-			bandwidth = SP_LINK_6P75G;
+			bandwidth = DP_LINK_BW_6_75;
 		else
-			sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x05, 0x21,
-					      1, &bandwidth);
+			sp_dp_read_bytes_from_dpcd(anx78xx, 0x521,
+						   1, &bandwidth);
 	}
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x00, SP_DPCD_MAX_LINK_RATE,
-			      1, &max_link_rate);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_MAX_LINK_RATE, 1,
+				   &max_link_rate);
 	if (bandwidth < max_link_rate)
 		bandwidth = max_link_rate;
 
@@ -749,18 +738,17 @@ static bool sp_get_dp_connection(struct anx78xx *anx78xx)
 {
 	u8 val;
 
-	if (sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, SP_DPCD_SINK_COUNT, 1,
-				  &val))
+	if (sp_dp_read_bytes_from_dpcd(anx78xx, DP_SINK_COUNT, 1, &val))
 		return false;
 
-	if (!(val & 0x1f))
+	if (!DP_GET_SINK_COUNT(val))
 		return false;
 
-	if (sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x00, 0x04, 1, &val))
+	if (sp_dp_read_bytes_from_dpcd(anx78xx, DP_NORP, 1, &val))
 		return false;
 
 	if (val & 0x20) {
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x06, 0x00, 1, &val);
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_SET_POWER, 1, &val);
 		/*
 		 * Bit 5 = SET_DN_DEVICE_DP_PWR_5V
 		 * Bit 6 = SET_DN_DEVICE_DP_PWR_12V
@@ -768,13 +756,12 @@ static bool sp_get_dp_connection(struct anx78xx *anx78xx)
 		 */
 		val &= 0x1f;
 		val |= 0x20;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x06, 0x00, 1, &val);
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_SET_POWER, 1, &val);
 	}
 
 	return true;
 }
 
-/******************start EDID process********************/
 static void sp_enable_video_input(struct anx78xx *anx78xx, bool enable)
 {
 	struct device *dev = &anx78xx->client->dev;
@@ -797,13 +784,13 @@ static u8 sp_get_edid_bandwidth(u8 *data)
 
 	pclk = ((u16)data[1] << 8) | ((u16)data[0] & 0xff);
 	if (pclk <= 5300)
-		return SP_LINK_1P62G;
+		return DP_LINK_BW_1_62;
 	else if (pclk <= 8900)
-		return SP_LINK_2P7G;
+		return DP_LINK_BW_2_7;
 	else if (pclk <= 18000)
-		return SP_LINK_5P4G;
+		return DP_LINK_BW_5_4;
 	else
-		return SP_LINK_6P75G;
+		return DP_LINK_BW_6_75;
 }
 
 static u8 sp_parse_edid_to_get_bandwidth(struct anx78xx *anx78xx)
@@ -811,7 +798,7 @@ static u8 sp_parse_edid_to_get_bandwidth(struct anx78xx *anx78xx)
 	int i;
 	u8 bandwidth, temp;
 
-	bandwidth = SP_LINK_1P62G;
+	bandwidth = DP_LINK_BW_1_62;
 	for (i = 0; i < 4; i++) {
 		if (sp.edid_blocks[0x36 + 0x12 * i] == 0)
 			break;
@@ -820,14 +807,14 @@ static u8 sp_parse_edid_to_get_bandwidth(struct anx78xx *anx78xx)
 			temp);
 		if (bandwidth < temp)
 			bandwidth = temp;
-		if (bandwidth >= SP_LINK_6P75G)
+		if (bandwidth >= DP_LINK_BW_6_75)
 			break;
 	}
 
 	return bandwidth;
 }
 
-u8 sp_get_link_bandwidth(struct anx78xx *anx78xx)
+u8 sp_get_link_bandwidth_from_edid(struct anx78xx *anx78xx)
 {
 	return sp.changed_bandwidth;
 }
@@ -874,7 +861,7 @@ static int sp_edid_read(struct anx78xx *anx78xx, u8 offset,
 			if (errcnt++ <= 2)
 				sp_reset_aux(anx78xx);
 			else
-				return -1;
+				return -ETIMEDOUT;
 		}
 		/* read 16 - data_cnt bytes (MOT = 1) */
 		val = DP_AUX_I2C_MOT | DP_AUX_I2C_READ |
@@ -903,7 +890,7 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 			    u8 segment, u8 offset)
 {
 	struct device *dev = &anx78xx->client->dev;
-	u8 val, errcnt;
+	u8 val, retry_cnt;
 	int i;
 
 	sp_reg_write(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL1_REG, 0x04);
@@ -913,7 +900,7 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 			SP_ADDR_ONLY | SP_AUX_EN);
 
 	if (sp_wait_aux_op_finish(anx78xx))
-		return -1;
+		return -ETIMEDOUT;
 
 	sp_reg_write(anx78xx, TX_P0, SP_DP_BUF_DATA0_REG, segment);
 	sp_reg_write(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL1_REG, 0x04);
@@ -921,19 +908,19 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 	sp_reg_update_bits(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG,
 			   SP_ADDR_ONLY | SP_AUX_EN, SP_AUX_EN);
 
-	errcnt = 10;
-	while (errcnt--) {
+	retry_cnt = 10;
+	while (--retry_cnt) {
 		sp_reg_read(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, &val);
 		if (!(val & SP_AUX_EN))
 			break;
 		usleep_range(1000, 2000);
 	}
 
-	if (!errcnt) {
+	if (retry_cnt == 0) {
 		dev_err(dev,
 			"failed to read DP AUX Channel Control Register 2\n");
 		sp_reset_aux(anx78xx);
-		return -1;
+		return -ETIMEDOUT;
 	}
 
 	sp_reg_write(anx78xx, TX_P0, SP_AUX_ADDR_7_0_REG, SP_I2C_EXTRA_ADDR);
@@ -942,8 +929,8 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 	sp_tx_aux_rd(anx78xx, 0xf0 | DP_AUX_I2C_MOT | DP_AUX_I2C_READ);
 
 	for (i = 0; i < 16; i++) {
-		errcnt = 10;
-		while (errcnt--) {
+		retry_cnt = 10;
+		while (--retry_cnt) {
 			sp_reg_read(anx78xx, TX_P0, SP_BUF_DATA_COUNT_REG,
 				    &val);
 			if (val & SP_BUF_DATA_COUNT_MASK)
@@ -951,11 +938,11 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 			usleep_range(2000, 4000);
 		}
 
-		if (!errcnt) {
+		if (retry_cnt == 0) {
 			dev_err(dev,
 				"failed to read DP Buffer Data Count Register\n");
 			sp_reset_aux(anx78xx);
-			return -1;
+			return -ETIMEDOUT;
 		}
 
 		sp_reg_read(anx78xx, TX_P0, SP_DP_BUF_DATA0_REG + i, &val);
@@ -968,19 +955,19 @@ static int sp_seg_edid_read(struct anx78xx *anx78xx,
 			  SP_ADDR_ONLY);
 	sp_reg_read(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, &val);
 
-	errcnt = 10;
-	while (errcnt--) {
+	retry_cnt = 10;
+	while (--retry_cnt) {
 		sp_reg_read(anx78xx, TX_P0, SP_DP_AUX_CH_CTRL2_REG, &val);
 		if (!(val & SP_AUX_EN))
 			break;
 		usleep_range(1000, 2000);
 	}
 
-	if (!errcnt) {
+	if (retry_cnt) {
 		dev_err(dev,
 			"failed to read DP AUX Channel Control Register 2\n");
 		sp_reset_aux(anx78xx);
-		return -1;
+		return -ETIMEDOUT;
 	}
 
 	return 0;
@@ -1010,7 +997,7 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 			SP_AUX_EN | SP_ADDR_ONLY);
 
 	if (sp_wait_aux_op_finish(anx78xx))
-		return -1;
+		return -ETIMEDOUT;
 
 	sp_addronly_set(anx78xx, false);
 
@@ -1032,7 +1019,7 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 			for (i = 0; i < 8; i++) {
 				offset = (i + count * 8) * 16;
 				if (sp_edid_read(anx78xx, offset, buf))
-					return -1;
+					return -EINVAL;
 				for (j = 0; j < 16; j++)
 					sp.edid_blocks[offset + j] = buf[j];
 			}
@@ -1043,11 +1030,9 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 			for (j = 0; j < 8; j++) {
 				if (sp_seg_edid_read(anx78xx, count / 2,
 						     offset))
-					return -1;
+					return -EINVAL;
 				offset = offset + 0x10;
 			}
-			break;
-		default:
 			break;
 		}
 	}
@@ -1056,18 +1041,19 @@ static int sp_tx_edid_read(struct anx78xx *anx78xx)
 
 	if (!drm_edid_block_valid(sp.edid_blocks, 0, true, NULL)) {
 		dev_err(dev, "EDID block is invalid\n");
-		return -1;
+		return -EINVAL;
 	}
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x18, 1, &val);
-	if (val & 0x04) {
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_REQUEST, 1, &val);
+	if (val & DP_TEST_LINK_EDID_READ) {
+		dev_dbg(dev, "EDID test requested\n");
 		val = sp_edid_block_checksum(sp.edid_blocks);
 		dev_dbg(dev, "EDID checksum is %d\n", val);
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02, 0x61, 1, &val);
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_TEST_EDID_CHECKSUM, 1,
+					  &val);
 		sp.tx_test_edid = true;
-		val = 0x04;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02, 0x60, 1, &val);
-		dev_dbg(dev, "test EDID done\n");
+		val = DP_TEST_EDID_CHECKSUM_WRITE;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_TEST_RESPONSE, 1, &val);
 	}
 
 	return 0;
@@ -1092,12 +1078,9 @@ static bool sp_check_with_pre_edid(struct anx78xx *anx78xx)
 	if (sp_edid_read(anx78xx, 0x70, buf))
 		goto return_point;
 
-	for (i = 0; i < 16; i++) {
-		if (sp.edid_blocks[0x70 + i] != buf[i]) {
-			dev_dbg(dev, "%s\n",
-				"different checksum and blocks num\n");
-			goto return_point;
-		}
+	if (memcmp(&sp.edid_blocks[0x70], buf, 16) != 0) {
+		dev_dbg(dev, "different checksum and blocks num\n");
+		goto return_point;
 	}
 
 	if (sp_edid_read(anx78xx, 0x08, buf))
@@ -1152,7 +1135,7 @@ static bool sp_edid_process(struct anx78xx *anx78xx)
 		sp_hdmi_set_termination(anx78xx, true);
 	}
 
-	bw = sp_get_rx_bw(anx78xx);
+	bw = sp_dp_get_max_rx_bandwidth(anx78xx);
 	dev_dbg(dev, "RX BW %x\n", bw);
 
 	edid_bw = sp_parse_edid_to_get_bandwidth(anx78xx);
@@ -1165,37 +1148,29 @@ static bool sp_edid_process(struct anx78xx *anx78xx)
 	return true;
 }
 
-/******************End EDID process********************/
-
-/******************start Link training process********************/
 static void sp_lvttl_bit_mapping(struct anx78xx *anx78xx)
 {
 	struct device *dev = &anx78xx->client->dev;
-	u8 val, colorspace;
+	u8 val;
 	u8 vid_bit;
-
-	vid_bit = 0;
-	sp_reg_read(anx78xx, RX_P1, SP_AVI_INFOFRAME_DATA_BASE, &colorspace);
-	colorspace &= SP_AVI_COLOR_F_MASK;
-	colorspace >>= SP_AVI_COLOR_F_SHIFT;
 
 	sp_reg_read(anx78xx, RX_P0, SP_VIDEO_STATUS_REG, &val);
 	switch ((val & SP_COLOR_DEPTH_MASK) >> SP_COLOR_DEPTH_SHIFT) {
 	default:
-	case HDMI_LEGACY:
+	case SP_COLOR_DEPTH_MODE_LEGACY:
 		val = SP_IN_BPC_8BIT;
 		vid_bit = 0;
 		break;
-	case HDMI_24BIT:
+	case SP_COLOR_DEPTH_MODE_24BIT:
 		val = SP_IN_BPC_8BIT;
-		if (colorspace == SP_COLORSPACE_YCBCR422)
+		if (sp.frame.avi.colorspace == HDMI_COLORSPACE_YUV422)
 			vid_bit = 5;
 		else
 			vid_bit = 1;
 		break;
-	case HDMI_30BIT:
+	case SP_COLOR_DEPTH_MODE_30BIT:
 		val = SP_IN_BPC_10BIT;
-		if (colorspace == SP_COLORSPACE_YCBCR422)
+		if (sp.frame.avi.colorspace == HDMI_COLORSPACE_YUV422)
 			vid_bit = 6;
 		else
 			vid_bit = 2;
@@ -1206,9 +1181,9 @@ static void sp_lvttl_bit_mapping(struct anx78xx *anx78xx)
 		if (sp.down_sample_en)
 			vid_bit = 3;
 		break;
-	case HDMI_36BIT:
+	case SP_COLOR_DEPTH_MODE_36BIT:
 		val = SP_IN_BPC_12BIT;
-		if (colorspace == SP_COLORSPACE_YCBCR422)
+		if (sp.frame.avi.colorspace == HDMI_COLORSPACE_YUV422)
 			vid_bit = 6;
 		else
 			vid_bit = 3;
@@ -1222,7 +1197,8 @@ static void sp_lvttl_bit_mapping(struct anx78xx *anx78xx)
 	if (!sp.down_sample_en)
 		sp_reg_update_bits(anx78xx, TX_P2, SP_VID_CTRL2_REG,
 				   SP_IN_BPC_MASK | SP_IN_COLOR_F_MASK,
-				   (val << SP_IN_BPC_SHIFT) | colorspace);
+				   (val << SP_IN_BPC_SHIFT) |
+				   sp.frame.avi.colorspace);
 
 	sp_reg_write(anx78xx, TX_P2, SP_BIT_CTRL_SPECIFIC_REG,
 		     SP_ENABLE_BIT_CTRL | vid_bit << SP_BIT_CTRL_SELECT_SHIFT);
@@ -1235,7 +1211,7 @@ static void sp_lvttl_bit_mapping(struct anx78xx *anx78xx)
 		dev_dbg(dev, "color space is set to 6 bpc (18 bpp)\n");
 	}
 
-	if (colorspace) {
+	if (sp.frame.avi.colorspace) {
 		/*
 		 * Set video values to default of channel 0, 1 and 2 for HDCP
 		 * embedded "blue screen" when HDCP authentication failed.
@@ -1282,42 +1258,42 @@ static int sp_tx_bw_lc_sel(struct anx78xx *anx78xx)
 
 	sp_reg_read(anx78xx, RX_P0, SP_VIDEO_STATUS_REG, &val);
 	switch ((val & SP_COLOR_DEPTH_MASK) >> SP_COLOR_DEPTH_SHIFT) {
-	case HDMI_LEGACY:
-	case HDMI_24BIT:
+	case SP_COLOR_DEPTH_MODE_LEGACY:
+	case SP_COLOR_DEPTH_MODE_24BIT:
 	default:
 		break;
-	case HDMI_30BIT:
+	case SP_COLOR_DEPTH_MODE_30BIT:
 		pixel_clk = (pixel_clk * 5) >> 2;
 		break;
-	case HDMI_36BIT:
+	case SP_COLOR_DEPTH_MODE_36BIT:
 		pixel_clk = (pixel_clk * 3) >> 1;
 		break;
 	}
 
 	sp.down_sample_en = false;
 	if (pixel_clk <= 530) {
-		link = SP_LINK_1P62G;
+		link = DP_LINK_BW_1_62;
 	} else if (pixel_clk <= 890) {
-		link = SP_LINK_2P7G;
+		link = DP_LINK_BW_2_7;
 	} else if (pixel_clk <= 1800) {
-		link = SP_LINK_5P4G;
+		link = DP_LINK_BW_5_4;
 	} else {
-		link = SP_LINK_6P75G;
+		link = DP_LINK_BW_6_75;
 		if (pixel_clk > 2240)
 			sp.down_sample_en = true;
 	}
 
-	if (sp_get_link_bw(anx78xx) != link) {
+	if (sp_get_link_bandwidth(anx78xx) != link) {
 		sp.changed_bandwidth = link;
 		dev_err(dev,
-			"different bandwidth between sink and video %.2x %.2x",
-			sp_get_link_bw(anx78xx), link);
-		return -1;
+			"different bandwidth between sink and video %.2x",
+			link);
+		return -EINVAL;
 	}
 	return 0;
 }
 
-static void sp_downspeading_enable(struct anx78xx *anx78xx, bool enable)
+static void sp_downspreading_enable(struct anx78xx *anx78xx, bool enable)
 {
 	u8 val;
 
@@ -1328,64 +1304,74 @@ static void sp_downspeading_enable(struct anx78xx *anx78xx, bool enable)
 		sp_reg_write(anx78xx, TX_P0, SP_DP_DOWNSPREADING_CTRL1_REG,
 			     val);
 
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x01,
-				      SP_DPCD_DOWNSPREADING_CTRL, 1, &val);
-		val |= SP_SPREAD_AMPLITUDE;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x01,
-				       SP_DPCD_DOWNSPREADING_CTRL, 1, &val);
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_DOWNSPREAD_CTRL, 1,
+					   &val);
+		val |= DP_SPREAD_AMP_0_5;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_DOWNSPREAD_CTRL, 1, &val);
 	} else {
 		val &= ~SP_TX_SSC_DISABLE;
 		sp_reg_write(anx78xx, TX_P0, SP_DP_DOWNSPREADING_CTRL1_REG,
 			     val);
 
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x01,
-				      SP_DPCD_DOWNSPREADING_CTRL, 1, &val);
-		val &= ~SP_SPREAD_AMPLITUDE;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x01,
-				       SP_DPCD_DOWNSPREADING_CTRL, 1, &val);
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_DOWNSPREAD_CTRL, 1,
+					   &val);
+		val &= ~DP_SPREAD_AMP_0_5;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_DOWNSPREAD_CTRL, 1, &val);
 	}
 }
 
-static void sp_config_ssc(struct anx78xx *anx78xx,
-			  enum sp_ssc_dep sscdep)
+static void sp_config_ssc(struct anx78xx *anx78xx, enum sp_ssc_dep sscdep)
 {
 	sp_reg_write(anx78xx, TX_P0, SP_DP_DOWNSPREADING_CTRL1_REG, 0x0);
 	sp_reg_write(anx78xx, TX_P0, SP_DP_DOWNSPREADING_CTRL1_REG, sscdep);
-	sp_downspeading_enable(anx78xx, true);
+	sp_downspreading_enable(anx78xx, true);
 }
 
-static void sp_enhancemode_set(struct anx78xx *anx78xx)
+void sp_dp_enable_enhanced_mode(struct anx78xx *anx78xx, bool enable)
+{
+	if (enable)
+		sp_reg_set_bits(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 4,
+				SP_ENHANCED_MODE);
+	else
+		sp_reg_clear_bits(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 4,
+				  SP_ENHANCED_MODE);
+}
+
+static void sp_dp_enable_rx_to_enhanced_mode(struct anx78xx *anx78xx,
+					     bool enable)
 {
 	struct device *dev = &anx78xx->client->dev;
 	u8 val;
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x00, SP_DPCD_MAX_LANE_COUNT, 1,
-			      &val);
-
-	if (val & SP_ENHANCED_FRAME_CAP) {
-		sp_reg_set_bits(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 4,
-				SP_ENHANCED_MODE);
-
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x01,
-				      SP_DPCD_LANE_COUNT_SET, 1, &val);
-		val |= SP_ENHANCED_FRAME_EN;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x01,
-				       SP_DPCD_LANE_COUNT_SET, 1, &val);
-
-		dev_dbg(dev, "enhance mode enabled\n");
+	if (enable) {
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_LANE_COUNT_SET, 1, &val);
+		val |= DP_ENHANCED_FRAME_CAP;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_LANE_COUNT_SET, 1, &val);
+		dev_dbg(dev, "rx to enhanced mode enabled\n");
 	} else {
-		sp_reg_clear_bits(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 4,
-				  SP_ENHANCED_MODE);
-
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x01,
-				      SP_DPCD_LANE_COUNT_SET, 1, &val);
-
-		val &= ~SP_ENHANCED_FRAME_EN;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x01,
-				       SP_DPCD_LANE_COUNT_SET, 1, &val);
-
-		dev_dbg(dev, "enhance mode disabled\n");
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_LANE_COUNT_SET, 1, &val);
+		val &= ~DP_ENHANCED_FRAME_CAP;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_LANE_COUNT_SET, 1, &val);
+		dev_dbg(dev, "rx to enhanced mode disabled\n");
 	}
+}
+
+static bool sp_dp_is_enhanced_mode_available(struct anx78xx *anx78xx)
+{
+	u8 val;
+
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_MAX_LANE_COUNT, 1, &val);
+
+	return val & DP_ENHANCED_FRAME_CAP;
+}
+
+static void sp_dp_set_enhanced_mode(struct anx78xx *anx78xx)
+{
+	u8 val;
+
+	val = sp_dp_is_enhanced_mode_available(anx78xx);
+	sp_dp_enable_rx_to_enhanced_mode(anx78xx, val);
+	sp_dp_enable_enhanced_mode(anx78xx, val);
 }
 
 static u16 sp_link_err_check(struct anx78xx *anx78xx)
@@ -1394,12 +1380,14 @@ static u16 sp_link_err_check(struct anx78xx *anx78xx)
 	u16 err;
 	u8 buf[2];
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x10, 2, buf);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_SYMBOL_ERROR_COUNT_LANE0, 2,
+				   buf);
 	usleep_range(5000, 10000);
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x10, 2, buf);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_SYMBOL_ERROR_COUNT_LANE0, 2,
+				   buf);
 
-	if (buf[1] & 0x80) {
-		err = ((buf[1] & 0x7f) << 8) + buf[0];
+	if (buf[1] & DP_ERROR_COUNT_VALID) {
+		err = ((buf[1] & DP_ERROR_COUNT_BITS_14_8_MASK) << 8) + buf[0];
 		dev_err(dev, "error of Lane %d\n", err);
 		return err;
 	}
@@ -1412,10 +1400,13 @@ static bool sp_lt_finish(struct anx78xx *anx78xx)
 	u8 val;
 	struct device *dev = &anx78xx->client->dev;
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x02, 1, &val);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_LANE0_1_STATUS, 1, &val);
 
-	if ((val & 0x07) != 0x07) {
-		dev_dbg(dev, "Lane0 status error %.2x\n", val & 0x07);
+	val &= DP_LANE_CR_DONE | DP_LANE_CHANNEL_EQ_DONE |
+	       DP_LANE_SYMBOL_LOCKED;
+	if (val != (DP_LANE_CR_DONE | DP_LANE_CHANNEL_EQ_DONE |
+	    DP_LANE_SYMBOL_LOCKED)) {
+		dev_dbg(dev, "Lane0 status error %.2x\n", val);
 		sp.tx_lt_state = LT_ERROR;
 		return false;
 	}
@@ -1447,7 +1438,7 @@ static bool sp_lt_finish(struct anx78xx *anx78xx)
 		}
 	}
 
-	val = sp_get_link_bw(anx78xx);
+	val = sp_get_link_bandwidth(anx78xx);
 	if (val != sp.changed_bandwidth) {
 		dev_dbg(dev, "bandwidth changed, cur:%.2x, per:%.2x\n", val,
 			sp.changed_bandwidth);
@@ -1512,8 +1503,9 @@ static bool sp_link_training(struct anx78xx *anx78xx)
 		}
 	/* fallthrough */
 	case LT_CHECK_LINK_BW:
-		val = sp_get_rx_bw(anx78xx);
-		if (val < sp.changed_bandwidth && (val == 0x06 || val == 0x0a || val == 0x14)) {
+		val = sp_dp_get_max_rx_bandwidth(anx78xx);
+		if (val < sp.changed_bandwidth && (val == DP_LINK_BW_1_62 ||
+		    val == DP_LINK_BW_2_7 || val == DP_LINK_BW_5_4)) {
 			dev_dbg(dev, "over bandwidth!\n");
 			sp.changed_bandwidth = val;
 			break;
@@ -1535,20 +1527,17 @@ static bool sp_link_training(struct anx78xx *anx78xx)
 				  SP_CH0_PD);
 
 		sp_config_ssc(anx78xx, SSC_DEP_4000PPM);
-		sp_set_link_bw(anx78xx, sp.changed_bandwidth);
-		sp_enhancemode_set(anx78xx);
+		sp_set_link_bandwidth(anx78xx, sp.changed_bandwidth);
+		sp_dp_set_enhanced_mode(anx78xx);
 
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x00, 0x00, 1,
-				      &version);
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x06, 0x00, 1,
-				      &val);
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_DPCD_REV, 1, &version);
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_SET_POWER, 1, &val);
 		if (version >= 0x12)
-			val &= 0xf8;
+			val &= ~DP_SET_POWER_12_MASK;
 		else
-			val &= 0xfc;
-		val |= 0x01;
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x06, 0x00, 1,
-				       &val);
+			val &= ~DP_SET_POWER_MASK;
+		val |= DP_SET_POWER_D0;
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_SET_POWER, 1, &val);
 
 		sp_reg_write(anx78xx, TX_P0, SP_DP_LT_CTRL_REG, SP_LT_EN);
 		sp.tx_lt_state = LT_WAITING_FINISH;
@@ -1575,9 +1564,7 @@ static bool sp_link_training(struct anx78xx *anx78xx)
 
 	return false;
 }
-/******************End Link training process********************/
 
-/******************Start Output video process********************/
 static bool sp_match_vic_for_bt709(u8 vic)
 {
 	/* Video Identification Code (VIC) for BT709 */
@@ -1596,20 +1583,16 @@ static void sp_set_colorspace(struct anx78xx *anx78xx)
 	u8 colorspace, val;
 
 	if (sp.down_sample_en) {
-		sp_reg_read(anx78xx, RX_P1, SP_AVI_INFOFRAME_DATA_BASE,
-			    &colorspace);
-		colorspace &= SP_AVI_COLOR_F_MASK;
-		colorspace >>= SP_AVI_COLOR_F_SHIFT;
-		if (colorspace == SP_COLORSPACE_YCBCR422) {
+		if (sp.frame.avi.colorspace == HDMI_COLORSPACE_YUV422) {
 			dev_dbg(dev, "YCbCr4:2:2 ---> PASS THROUGH.\n");
 			sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL6_REG, 0x00);
 			sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL5_REG, 0x00);
-		} else if (colorspace == SP_COLORSPACE_YCBCR444) {
+		} else if (sp.frame.avi.colorspace == HDMI_COLORSPACE_YUV444) {
 			dev_dbg(dev, "YCbCr4:4:4 ---> YCbCr4:2:2\n");
 			sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL6_REG,
 				     SP_VIDEO_PROCESS_EN | SP_UP_SAMPLE);
 			sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL5_REG, 0x00);
-		} else if (colorspace == SP_COLORSPACE_RGB) {
+		} else if (sp.frame.avi.colorspace == HDMI_COLORSPACE_RGB) {
 			dev_dbg(dev, "RGB4:4:4 ---> YCbCr4:2:2\n");
 			sp_reg_write(anx78xx, TX_P2, SP_VID_CTRL6_REG,
 				     SP_VIDEO_PROCESS_EN | SP_UP_SAMPLE);
@@ -1628,7 +1611,7 @@ static void sp_set_colorspace(struct anx78xx *anx78xx)
 		 * CSPACE_Y2R and CSPACE_ R2Y, otherwise has no
 		 * effect or is undetermined.
 		 */
-		if (colorspace == SP_COLORSPACE_RGB) {
+		if (colorspace == HDMI_COLORSPACE_RGB) {
 			sp_reg_clear_bits(anx78xx, TX_P2, SP_VID_CTRL5_REG,
 					  SP_RANGE_Y2R | SP_CSPACE_Y2R |
 					  SP_CSC_STD_SEL);
@@ -1658,7 +1641,7 @@ static void sp_set_colorspace(struct anx78xx *anx78xx)
 			 * Enable 4:2:2 to 4:4:4 up sample when is required
 			 * and enable video process function.
 			 */
-			if (colorspace == SP_COLORSPACE_YCBCR422)
+			if (colorspace == HDMI_COLORSPACE_YUV422)
 				sp_reg_set_bits(anx78xx, TX_P2,
 						SP_VID_CTRL6_REG,
 						SP_VIDEO_PROCESS_EN |
@@ -1673,128 +1656,248 @@ static void sp_set_colorspace(struct anx78xx *anx78xx)
 	}
 }
 
-static void sp_packet_avi_init(struct anx78xx *anx78xx)
+static u8 sp_hdmi_infoframe_checksum(u8 *ptr, int size)
 {
-	u8 val;
+	u8 csum = 0;
 	int i;
 
-	sp.tx_packet_avi.infoframe.type = HDMI_INFOFRAME_TYPE_AVI;
-	sp.tx_packet_avi.infoframe.version = 2;
-	sp.tx_packet_avi.infoframe.length = HDMI_AVI_INFOFRAME_SIZE;
+	/* compute checksum */
+	for (i = 0; i < size; i++)
+		csum += ptr[i];
 
-	for (i = 0; i < sp.tx_packet_avi.infoframe.length; i++) {
-		sp_reg_read(anx78xx, RX_P1, SP_AVI_INFOFRAME_DATA_BASE + i,
-			    &val);
-		sp.tx_packet_avi.data[i] = val;
-	}
-
-	sp.tx_packet_avi.data[0] &= ~SP_AVI_COLOR_F_MASK;
+	return 256 - csum;
 }
 
-static void sp_load_packet(struct anx78xx *anx78xx, enum packets_type type)
+static void sp_audio_infoframe_init(struct anx78xx *anx78xx)
 {
 	int i;
+	u8 buffer[HDMI_INFOFRAME_SIZE(AUDIO)];
+	u8 *ptr = buffer;
+	struct device *dev = &anx78xx->client->dev;
+
+	ptr[0] = HDMI_INFOFRAME_TYPE_AUDIO;
+	ptr[1] = 1;
+	ptr[2] = HDMI_AUDIO_INFOFRAME_SIZE;
+
+	/* start infoframe paylload */
+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
+	for (i = 0; i < HDMI_AUDIO_INFOFRAME_SIZE; i++)
+		sp_reg_read(anx78xx, RX_P1, SP_AUD_INFOFRAME_DATA_BASE + i,
+			    &ptr[i]);
+
+	ptr[3] = 0;
+	ptr[3] = sp_hdmi_infoframe_checksum(buffer,
+					    HDMI_INFOFRAME_SIZE(AUDIO));
+
+	if (hdmi_infoframe_unpack(&sp.frame, buffer) < 0) {
+		dev_err(dev, "unpack of AUDIO infoframe failed\n");
+		return;
+	}
+}
+
+static void sp_avi_infoframe_init(struct anx78xx *anx78xx)
+{
+	int i;
+	u8 buffer[HDMI_INFOFRAME_SIZE(AVI)];
+	u8 *ptr = buffer;
+	struct device *dev = &anx78xx->client->dev;
+
+	ptr[0] = HDMI_INFOFRAME_TYPE_AVI;
+	ptr[1] = 2;
+	ptr[2] = HDMI_AVI_INFOFRAME_SIZE;
+
+	/* start infoframe payload */
+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
+	for (i = 0; i < HDMI_AVI_INFOFRAME_SIZE; i++)
+		sp_reg_read(anx78xx, RX_P1, SP_AVI_INFOFRAME_DATA_BASE + i,
+			    &ptr[i]);
+
+	ptr[3] = 0;	/* checksum */
+	ptr[3] = sp_hdmi_infoframe_checksum(buffer, HDMI_INFOFRAME_SIZE(AVI));
+
+	if (hdmi_infoframe_unpack(&sp.frame, buffer) < 0) {
+		dev_err(dev, "unpack of AVI infoframe failed\n");
+		return;
+	}
+}
+
+static void sp_mpeg_infoframe_init(struct anx78xx *anx78xx)
+{
+	int i;
+	u8 buffer[HDMI_INFOFRAME_SIZE(MPEG)];
+	u8 *ptr = buffer;
+	struct device *dev = &anx78xx->client->dev;
+
+	ptr[0] = HDMI_INFOFRAME_TYPE_MPEG;
+	ptr[1] = 1;
+	ptr[2] = HDMI_MPEG_INFOFRAME_SIZE;
+
+	/* start infoframe payload */
+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
+
+	for (i = 0; i < HDMI_MPEG_INFOFRAME_SIZE; i++)
+		sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + i,
+			    &ptr[i]);
+
+	ptr[3] = 0;	/* checksum */
+	ptr[3] = sp_hdmi_infoframe_checksum(buffer, HDMI_INFOFRAME_SIZE(MPEG));
+
+	if (hdmi_infoframe_unpack(&sp.frame, buffer) < 0) {
+		dev_err(dev, "unpack of MPEG infoframe failed\n");
+		return;
+	}
+}
+
+static void sp_vsi_infoframe_init(struct anx78xx *anx78xx)
+{
+	int i;
+	u8 len, buffer[10];
+	u8 *ptr = buffer;
+	struct device *dev = &anx78xx->client->dev;
+
+	ptr[0] = HDMI_INFOFRAME_TYPE_MPEG;
+	ptr[1] = 1;
+
+	/* get infoframe length */
+	sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_LEN_REG,
+		    &len);
+	if (len > 10)
+		return;
+
+	ptr[2] = len;
+
+	/* start infoframe payload */
+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
+
+	for (i = 0; i < len; i++)
+		sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + i,
+			    &ptr[i]);
+
+	ptr[3] = 0;	/* checksum */
+	ptr[3] = sp_hdmi_infoframe_checksum(buffer,
+					    HDMI_INFOFRAME_HEADER_SIZE + len);
+
+	if (hdmi_infoframe_unpack(&sp.frame, buffer) < 0) {
+		dev_err(dev, "unpack of VSI infoframe failed\n");
+		return;
+	}
+}
+
+static void sp_load_packet(struct anx78xx *anx78xx,
+			   enum hdmi_infoframe_type type)
+{
+	int i;
+	u8 buffer[32];
+	u8 *ptr = buffer;
+
+	memset(buffer, 0, sizeof(*buffer));
+	ptr += HDMI_INFOFRAME_HEADER_SIZE;
 
 	switch (type) {
-	case AVI_PACKETS:
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_TYPE_REG,
-			     sp.tx_packet_avi.infoframe.type);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_VER_REG,
-			     sp.tx_packet_avi.infoframe.version);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_LEN_REG,
-			     sp.tx_packet_avi.infoframe.length);
-
-		for (i = 0; i < sp.tx_packet_avi.infoframe.length; i++) {
-			sp_reg_write(anx78xx, TX_P2,
-				     SP_INFOFRAME_AVI_DB0_REG + i,
-				     sp.tx_packet_avi.data[i]);
-		}
-
-		break;
-	case VSI_PACKETS:
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_TYPE_REG,
-			     sp.tx_packet_vsi.infoframe.type);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_VER_REG,
-			     sp.tx_packet_vsi.infoframe.version);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_LEN_REG,
-			     sp.tx_packet_vsi.infoframe.length);
-
-		for (i = 0; i < sp.tx_packet_vsi.infoframe.length; i++) {
-			sp_reg_write(anx78xx, TX_P2,
-				     SP_INFOFRAME_MPEG_DB0_REG + i,
-				     sp.tx_packet_vsi.data[i]);
-		}
-		break;
-	case MPEG_PACKETS:
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_TYPE_REG,
-			     sp.tx_packet_mpeg.infoframe.type);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_VER_REG,
-			     sp.tx_packet_mpeg.infoframe.version);
-		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_LEN_REG,
-			     sp.tx_packet_mpeg.infoframe.length);
-
-		for (i = 0; i < sp.tx_packet_mpeg.infoframe.length; i++) {
-			sp_reg_write(anx78xx, TX_P2,
-				     SP_INFOFRAME_MPEG_DB0_REG + i,
-				     sp.tx_packet_mpeg.data[i]);
-		}
-		break;
-	case AUDIF_PACKETS:
+	case HDMI_INFOFRAME_TYPE_AUDIO:
 		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AUD_TYPE_REG,
-			     sp.tx_packet_audio.infoframe.type);
+			     sp.frame.audio.type);
 		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AUD_VER_REG,
-			     sp.tx_packet_audio.infoframe.version);
+			     sp.frame.audio.version);
 		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AUD_LEN_REG,
-			     sp.tx_packet_audio.infoframe.length);
-		for (i = 0; i < sp.tx_packet_audio.infoframe.length; i++) {
+			     sp.frame.audio.length);
+		/* packs the audio information into a binary buffer */
+		hdmi_audio_infoframe_pack(&sp.frame.audio, buffer,
+					  HDMI_INFOFRAME_SIZE(AUDIO));
+		/* start infoframe payload */
+		for (i = 0; i < sp.frame.audio.length; i++)
 			sp_reg_write(anx78xx, TX_P2,
-				     SP_INFOFRAME_AUD_DB0_REG + i,
-				     sp.tx_packet_audio.data[i]);
-		}
+				     SP_INFOFRAME_AUD_DB0_REG + i, ptr[i]);
+		break;
+	case HDMI_INFOFRAME_TYPE_AVI:
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_TYPE_REG,
+			     sp.frame.avi.type);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_VER_REG,
+			     sp.frame.avi.version);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_AVI_LEN_REG,
+			     sp.frame.avi.length);
+		/* packs the AVI information into a binary buffer */
+		hdmi_avi_infoframe_pack(&sp.frame.avi, buffer,
+					HDMI_INFOFRAME_SIZE(AVI));
+		/* start infoframe payload */
+		for (i = 0; i < sp.frame.avi.length; i++)
+			sp_reg_write(anx78xx, TX_P2,
+				     SP_INFOFRAME_AVI_DB0_REG + i, ptr[i]);
+		break;
+	case HDMI_INFOFRAME_TYPE_MPEG:
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_TYPE_REG,
+			     sp.frame.mpeg.type);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_VER_REG,
+			     sp.frame.mpeg.version);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_LEN_REG,
+			     sp.frame.mpeg.length);
+		/* packs the MPEG information into a binary buffer */
+		hdmi_mpeg_infoframe_pack(&sp.frame.mpeg, buffer,
+					 HDMI_INFOFRAME_SIZE(MPEG));
+		/* start infoframe payload */
+		for (i = 0; i < sp.frame.mpeg.length; i++)
+			sp_reg_write(anx78xx, TX_P2,
+				     SP_INFOFRAME_MPEG_DB0_REG + i, ptr[i]);
+		break;
+	case HDMI_INFOFRAME_TYPE_VENDOR:
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_TYPE_REG,
+			     sp.frame.vendor.hdmi.type);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_VER_REG,
+			     sp.frame.vendor.hdmi.version);
+		sp_reg_write(anx78xx, TX_P2, SP_INFOFRAME_MPEG_LEN_REG,
+			     sp.frame.vendor.hdmi.length);
+		/* pack the VSI information into a binary buffer */
+		hdmi_vendor_infoframe_pack(&sp.frame.vendor.hdmi, buffer,
+					   HDMI_INFOFRAME_HEADER_SIZE +
+					   sp.frame.vendor.hdmi.length);
+		for (i = 0; i < sp.frame.vendor.hdmi.length; i++)
+			sp_reg_write(anx78xx, TX_P2,
+				     SP_INFOFRAME_MPEG_DB0_REG + i, ptr[i]);
 		break;
 	default:
 		break;
 	}
 }
 
-static void sp_config_packets(struct anx78xx *anx78xx, enum packets_type type)
+static void sp_config_packets(struct anx78xx *anx78xx,
+			      enum hdmi_infoframe_type type)
 {
 	switch (type) {
-	case AVI_PACKETS:
+	case HDMI_INFOFRAME_TYPE_AUDIO:
+		sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
+				  SP_AUD_IF_EN);
+		sp_load_packet(anx78xx, HDMI_INFOFRAME_TYPE_AUDIO);
+		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
+				SP_AUD_IF_UP);
+		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
+				SP_AUD_IF_EN);
+		break;
+	case HDMI_INFOFRAME_TYPE_AVI:
 		sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				  SP_AVI_IF_EN);
-		sp_load_packet(anx78xx, AVI_PACKETS);
+		sp_load_packet(anx78xx, HDMI_INFOFRAME_TYPE_AVI);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_AVI_IF_UD);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_AVI_IF_EN);
 		break;
-	case VSI_PACKETS:
+	case HDMI_INFOFRAME_TYPE_MPEG:
 		sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				  SP_MPEG_IF_EN);
-		sp_load_packet(anx78xx, VSI_PACKETS);
+		sp_load_packet(anx78xx, HDMI_INFOFRAME_TYPE_MPEG);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_MPEG_IF_UD);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_MPEG_IF_EN);
 		break;
-	case MPEG_PACKETS:
+	case HDMI_INFOFRAME_TYPE_VENDOR:
 		sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				  SP_MPEG_IF_EN);
-		sp_load_packet(anx78xx, MPEG_PACKETS);
+		sp_load_packet(anx78xx, HDMI_INFOFRAME_TYPE_VENDOR);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_MPEG_IF_UD);
 		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
 				SP_MPEG_IF_EN);
-		break;
-	case AUDIF_PACKETS:
-		sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
-				  SP_AUD_IF_EN);
-		sp_load_packet(anx78xx, AUDIF_PACKETS);
-		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
-				SP_AUD_IF_UP);
-		sp_reg_set_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
-				SP_AUD_IF_EN);
 		break;
 	default:
 		break;
@@ -1813,10 +1916,7 @@ static bool sp_config_video_output(struct anx78xx *anx78xx)
 		if ((val & SP_TMDS_DE_DET) && (val & SP_TMDS_CLOCK_DET)) {
 			sp_tx_bw_lc_sel(anx78xx);
 			sp_enable_video_input(anx78xx, false);
-			sp_packet_avi_init(anx78xx);
-			sp_config_packets(anx78xx, AVI_PACKETS);
-			sp_set_colorspace(anx78xx);
-			sp_lvttl_bit_mapping(anx78xx);
+			sp_hdmi_new_avi_int(anx78xx);
 			sp_reg_read(anx78xx, RX_P0,
 				    SP_PACKET_RECEIVING_STATUS_REG, &val);
 			if (val & SP_VSI_RCVD)
@@ -1841,30 +1941,25 @@ static bool sp_config_video_output(struct anx78xx *anx78xx)
 		if (val & SP_CHA_STA) {
 			dev_dbg(dev, "stream clock not stable!\n");
 			break;
-		} else {
-			/*
-			 * The flag is write clear and can be latched from
-			 * last status. So the first read and write is to
-			 * clear the previous status.
-			 */
-			sp_reg_read(anx78xx, TX_P0,
-				    SP_DP_SYSTEM_CTRL_BASE + 3,
-				    &val);
-			sp_reg_write(anx78xx, TX_P0,
-				     SP_DP_SYSTEM_CTRL_BASE + 3,
-				     val);
+		}
 
-			sp_reg_read(anx78xx, TX_P0,
-				    SP_DP_SYSTEM_CTRL_BASE + 3,
-				    &val);
-			if (val & SP_STRM_VALID) {
-				if (sp.tx_test_lt)
-					sp.tx_test_lt = false;
-				sp.tx_vo_state = VO_FINISH;
-			} else {
-				dev_err(dev, "video stream not valid!\n");
-				break;
-			}
+		/*
+		 * The flag is write clear and can be latched from
+		 * last status. So the first read and write is to
+		 * clear the previous status.
+		 */
+		sp_reg_read(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 3, &val);
+		sp_reg_write(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 3,
+			     val);
+
+		sp_reg_read(anx78xx, TX_P0, SP_DP_SYSTEM_CTRL_BASE + 3, &val);
+		if (val & SP_STRM_VALID) {
+			if (sp.tx_test_lt)
+				sp.tx_test_lt = false;
+			sp.tx_vo_state = VO_FINISH;
+		} else {
+			dev_err(dev, "video stream not valid!\n");
+			break;
 		}
 	/* fallthrough */
 	case VO_FINISH:
@@ -1878,9 +1973,6 @@ static bool sp_config_video_output(struct anx78xx *anx78xx)
 	return false;
 }
 
-/******************End Output video process********************/
-
-/******************Start HDCP process********************/
 static inline void sp_hdcp_encryption_disable(struct anx78xx *anx78xx)
 {
 	sp_reg_clear_bits(anx78xx, TX_P0, SP_HDCP_CTRL0_REG, SP_HDCP_ENC_EN);
@@ -1952,14 +2044,14 @@ static bool sp_hdcp_process(struct anx78xx *anx78xx)
 		sp_hdmi_mute_video(anx78xx, false);
 		sp_video_mute(anx78xx, false);
 		sp.hdcp_state = HDCP_CAPABLE_CHECK;
-		dev_dbg(dev, "HDCP authentification pass\n");
+		dev_dbg(dev, "HDCP authentication pass\n");
 		return true;
 	case HDCP_FAILED:
 		if (sp.hdcp_fail_count > 5) {
 			sp_reg_hardware_reset(anx78xx);
 			sp.hdcp_state = HDCP_CAPABLE_CHECK;
 			sp.hdcp_fail_count = 0;
-			dev_dbg(dev, "HDCP authentification failed\n");
+			dev_dbg(dev, "HDCP authentication failed\n");
 		} else {
 			sp.hdcp_fail_count++;
 			sp.hdcp_state = HDCP_WAITING_VID_STB;
@@ -1977,33 +2069,14 @@ static bool sp_hdcp_process(struct anx78xx *anx78xx)
 	return false;
 }
 
-/******************End HDCP process********************/
-
-/******************Start Audio process********************/
-static void sp_packet_audio_init(struct anx78xx *anx78xx)
-{
-	int i;
-	u8 val;
-
-	sp.tx_packet_audio.infoframe.type = HDMI_INFOFRAME_TYPE_AUDIO;
-	sp.tx_packet_audio.infoframe.version = 1;
-	sp.tx_packet_audio.infoframe.length = HDMI_AUDIO_INFOFRAME_SIZE;
-
-	for (i = 0; i < sp.tx_packet_audio.infoframe.length; i++) {
-		sp_reg_read(anx78xx, RX_P1, SP_AUD_INFOFRAME_DATA_BASE + i,
-			    &val);
-		sp.tx_packet_audio.data[i] = val;
-	}
-}
-
 static void sp_enable_audio_output(struct anx78xx *anx78xx, bool enable)
 {
 	u8 val;
 
 	sp_reg_clear_bits(anx78xx, TX_P0, SP_DP_AUDIO_CTRL_REG, SP_AUD_EN);
 	if (enable) {
-		sp_packet_audio_init(anx78xx);
-		sp_config_packets(anx78xx, AUDIF_PACKETS);
+		sp_audio_infoframe_init(anx78xx);
+		sp_config_packets(anx78xx, HDMI_INFOFRAME_TYPE_AUDIO);
 
 		sp_reg_read(anx78xx, RX_P0, SP_HDMI_STATUS_REG, &val);
 		if (val & SP_HDMI_AUD_LAYOUT) {
@@ -2057,25 +2130,25 @@ static int sp_calculate_audio_m_value(struct anx78xx *anx78xx)
 	default:
 		dev_err(dev, "invalid sampling clock frequency %d\n",
 			val & SP_FS_FREQ_MASK);
-		return -1;
+		return -EINVAL;
 	}
 
-	switch (sp_get_link_bw(anx78xx)) {
-	case SP_LINK_1P62G:
+	switch (sp_get_link_bandwidth(anx78xx)) {
+	case DP_LINK_BW_1_62:
 		ls_clk = 162000;
 		break;
-	case SP_LINK_2P7G:
+	case DP_LINK_BW_2_7:
 		ls_clk = 270000;
 		break;
-	case SP_LINK_5P4G:
+	case DP_LINK_BW_5_4:
 		ls_clk = 540000;
 		break;
-	case SP_LINK_6P75G:
+	case DP_LINK_BW_6_75:
 		ls_clk = 675000;
 		break;
 	default:
 		dev_err(dev, "invalid main link bandwidth setting\n");
-		return -1;
+		return -EINVAL;
 	}
 
 	dev_dbg(dev, "aud_freq = %ld , LS_CLK = %ld\n", aud_freq, ls_clk);
@@ -2091,14 +2164,13 @@ static int sp_calculate_audio_m_value(struct anx78xx *anx78xx)
 
 static void sp_config_audio(struct anx78xx *anx78xx)
 {
-	int i;
 	u8 val;
 
 	sp_block_power_ctrl(anx78xx, SP_TX_PWR_AUDIO, true);
 
 	sp_reg_read(anx78xx, TX_P0, SP_DP_MAIN_LINK_BW_SET_REG, &val);
-	if (val & SP_INITIAL_SLIM_M_AUD_SEL)
-		if (sp_calculate_audio_m_value(anx78xx))
+	if ((val & SP_INITIAL_SLIM_M_AUD_SEL) &&
+	    sp_calculate_audio_m_value(anx78xx))
 			return;
 
 	sp_reg_clear_bits(anx78xx, TX_P1, SP_AUD_INTERFACE_CTRL0_REG,
@@ -2115,13 +2187,7 @@ static void sp_config_audio(struct anx78xx *anx78xx)
 		sp_reg_clear_bits(anx78xx, TX_P2, SP_AUD_CH_STATUS_BASE + 5,
 				  SP_I2S_CHANNEL_NUM_MASK | SP_AUDIO_LAYOUT);
 
-	/* transfer audio channel status from HDMI Rx to Slimport Tx */
-	for (i = 1; i <= SP_AUD_CH_STATUS_REG_NUM; i++) {
-		sp_reg_read(anx78xx, RX_P0, SP_AUD_SPDIF_CH_STATUS_BASE + i,
-			    &val);
-		sp_reg_write(anx78xx, TX_P2, SP_AUD_CH_STATUS_BASE + i,
-			     val);
-	}
+	sp_hdmi_audio_samplechg_int(anx78xx);
 
 	/* enable audio */
 	sp_enable_audio_output(anx78xx, true);
@@ -2137,7 +2203,7 @@ static bool sp_config_audio_output(struct anx78xx *anx78xx)
 	case AO_CTS_RCV_INT:
 	case AO_AUDIO_RCV_INT:
 		sp_reg_read(anx78xx, RX_P0, SP_HDMI_STATUS_REG, &val);
-		if (!val & SP_HDMI_MODE) {
+		if (!(val & SP_HDMI_MODE)) {
 			sp.tx_ao_state = AO_INIT;
 			return true;
 		}
@@ -2161,8 +2227,6 @@ static bool sp_config_audio_output(struct anx78xx *anx78xx)
 
 	return false;
 }
-
-/******************End Audio process********************/
 
 static void sp_initialization(struct anx78xx *anx78xx)
 {
@@ -2207,7 +2271,6 @@ static void sp_int_receiver(struct anx78xx *anx78xx)
 	}
 }
 
-/******************Start task process********************/
 static void sp_pll_changed_int_handler(struct anx78xx *anx78xx)
 {
 	struct device *dev = &anx78xx->client->dev;
@@ -2220,33 +2283,43 @@ static void sp_pll_changed_int_handler(struct anx78xx *anx78xx)
 	}
 }
 
-static void sp_phy_auto_test(struct anx78xx *anx78xx)
+static u8 sp_dp_autotest_link_training(struct anx78xx *anx78xx)
 {
-	struct device *dev = &anx78xx->client->dev;
-	u8 b_sw;
-	u8 buf[16];
-	int i;
+	u8 bandwidth, response;
 
-	/* DPCD 0x219 TEST_LINK_RATE */
-	sp_aux_dpcdread_bytes(anx78xx, 0x0, 0x02, 0x19, 1, buf);
-	dev_dbg(dev, "DPCD: 0x00219 = %.2x\n", buf[0]);
-	switch (buf[0]) {
-	case SP_LINK_1P62G:
-	case SP_LINK_2P7G:
-	case SP_LINK_5P4G:
-	case SP_LINK_6P75G:
-		sp_set_link_bw(anx78xx, buf[0]);
-		sp.tx_test_bw = buf[0];
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_LINK_RATE, 1,
+				   &bandwidth);
+	switch (bandwidth) {
+	case DP_LINK_BW_1_62:
+	case DP_LINK_BW_2_7:
+	case DP_LINK_BW_5_4:
+	case DP_LINK_BW_6_75:
+		sp_set_link_bandwidth(anx78xx, bandwidth);
+		sp.tx_test_bw = bandwidth;
 		break;
 	default:
-		sp_set_link_bw(anx78xx, SP_LINK_6P75G);
-		sp.tx_test_bw = SP_LINK_6P75G;
+		sp_set_link_bandwidth(anx78xx, DP_LINK_BW_6_75);
+		sp.tx_test_bw = DP_LINK_BW_6_75;
 		break;
 	}
 
-	/* DPCD 0x248 PHY_TEST_PATTERN */
-	sp_aux_dpcdread_bytes(anx78xx, 0x0, 0x02, 0x48, 1, buf);
-	dev_dbg(dev, "DPCD: 0x00248 = %.2x\n", buf[0]);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_RESPONSE, 1, &response);
+	response |= DP_TEST_ACK;
+
+	return response;
+}
+
+static u8 sp_autotest_phy_pattern(struct anx78xx *anx78xx)
+{
+	struct device *dev = &anx78xx->client->dev;
+	u8 b_sw, response;
+	u8 buf[16];
+	int i;
+
+	sp_dp_autotest_link_training(anx78xx);
+
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_PHY_TEST_PATTERN, 1, buf);
+	dev_dbg(dev, "DPCD: PHY test pattern = %.2x\n", buf[0]);
 	switch (buf[0]) {
 	case 0:
 		break;
@@ -2263,8 +2336,9 @@ static void sp_phy_auto_test(struct anx78xx *anx78xx)
 			     0x0c);
 		break;
 	case 4:
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x50, 10,
-				      buf);
+		/* 00249h - 0025Fh: Reserved for test automation extensions */
+		sp_dp_read_bytes_from_dpcd(anx78xx, 0x250, 10,
+					   buf);
 		for (i = 0; i < SP_DP_LT_80BIT_PATTERN_REG_NUM; i++) {
 			sp_reg_write(anx78xx, TX_P1,
 				     SP_DP_LT_80BIT_PATTERN0_REG + i,
@@ -2283,32 +2357,34 @@ static void sp_phy_auto_test(struct anx78xx *anx78xx)
 		break;
 	}
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x00, 0x03, 1, buf);
-	dev_dbg(dev, "DPCD: 0x00003 = %.2x\n", buf[0]);
-	if (buf[0] & 0x01)
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_MAX_DOWNSPREAD, 1, buf);
+	dev_dbg(dev, "DPCD: max downspread = %.2x\n", buf[0]);
+	if (buf[0] & DP_PERCENT_DOWNSPREAD_0_5)
 		sp_config_ssc(anx78xx, SSC_DEP_4000PPM);
 	else
-		sp_downspeading_enable(anx78xx, false);
+		sp_downspreading_enable(anx78xx, false);
 
 	/* get swing and emphasis adjust request */
 	sp_reg_read(anx78xx, TX_P0, SP_DP_LANE0_LT_CTRL_REG, &b_sw);
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x06, 1, buf);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_ADJUST_REQUEST_LANE0_1, 1, buf);
 	dev_dbg(dev, "DPCD: 0x00206 = %.2x\n", buf[0]);
-	switch (buf[0] & 0x0f) {
+	buf[0] &= DP_ADJUST_VOLTAGE_SWING_LANE0_MASK |
+		  DP_ADJUST_PRE_EMPHASIS_LANE0_MASK;
+	switch (buf[0]) {
 	case 0x00:
 	case 0x01:
 	case 0x02:
 	case 0x03:
 		sp_reg_write(anx78xx, TX_P0, SP_DP_LANE0_LT_CTRL_REG,
-			     (b_sw & ~SP_TX_SW_SET_MASK) | (buf[0] & 0x0f));
+			     (b_sw & ~SP_TX_SW_SET_MASK) | buf[0]);
 		break;
 	case 0x04:
 	case 0x05:
 	case 0x06:
 		sp_reg_write(anx78xx, TX_P0, SP_DP_LANE0_LT_CTRL_REG,
 			     (b_sw & ~SP_TX_SW_SET_MASK) |
-			     ((buf[0] & 0x0f) + 4));
+			     (buf[0] + 4));
 		break;
 	case 0x08:
 		sp_reg_write(anx78xx, TX_P0, SP_DP_LANE0_LT_CTRL_REG,
@@ -2325,6 +2401,11 @@ static void sp_phy_auto_test(struct anx78xx *anx78xx)
 	default:
 		break;
 	}
+
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_RESPONSE, 1, &response);
+	response |= DP_TEST_ACK;
+
+	return response;
 }
 
 static void sp_hpd_irq_process(struct anx78xx *anx78xx)
@@ -2334,20 +2415,24 @@ static void sp_hpd_irq_process(struct anx78xx *anx78xx)
 	u8 test_vector;
 	u8 buf[6];
 
-	sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x00, 6, buf);
-	dev_dbg(dev, "get HPD IRQ %x\n", buf[1]);
+	sp_dp_read_bytes_from_dpcd(anx78xx, DP_SINK_COUNT, 6, buf);
+	if (!DP_GET_SINK_COUNT(buf[0])) {
+		sp_set_system_state(anx78xx, STATE_WAITING_CABLE_PLUG);
+		return;
+	}
+
+	dev_dbg(dev, "got hpd irq %x\n", buf[1]);
 
 	if (buf[1] != 0)
-		sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02,
-				       SP_DPCD_SERVICE_IRQ_VECTOR, 1,
-				       &buf[1]);
+		sp_dp_write_bytes_to_dpcd(anx78xx, DP_DEVICE_SERVICE_IRQ_VECTOR,
+					  1, &buf[1]);
 
 	/* HDCP IRQ */
-	if ((buf[1] & SP_CP_IRQ) &&
+	if ((buf[1] & DP_CP_IRQ) &&
 	    (sp.hdcp_state > HDCP_WAITING_FINISH ||
 	     sp.tx_system_state >= STATE_HDCP_AUTH)) {
-		sp_aux_dpcdread_bytes(anx78xx, 0x06, 0x80, 0x29, 1,
-				      &val);
+		sp_dp_read_bytes_from_dpcd(anx78xx, 0x068029, 1,
+					   &val);
 		if (val & 0x04) {
 			if (!sp_hdcp_repeater_mode(anx78xx)) {
 				sp_set_system_state(anx78xx, STATE_HDCP_AUTH);
@@ -2360,78 +2445,56 @@ static void sp_hpd_irq_process(struct anx78xx *anx78xx)
 	}
 
 	/* PHY and Link CTS test */
-	if (buf[1] & SP_TEST_IRQ) {
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x18, 1,
-				      &test_vector);
+	if (buf[1] & DP_AUTOMATED_TEST_REQUEST) {
+		sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_REQUEST, 1,
+					   &test_vector);
 
-		if (test_vector & 0x01) {
+		if (test_vector & DP_TEST_LINK_TRAINING) {
+			dev_dbg(dev, "LINK_TRAINING test requested\n");
 			sp.tx_test_lt = true;
+			val = sp_dp_autotest_link_training(anx78xx);
+			sp_dp_write_bytes_to_dpcd(anx78xx, DP_TEST_RESPONSE, 1,
+						  &val);
 
-			sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x19, 1,
-					      &val);
-			switch (val) {
-			case SP_LINK_1P62G:
-			case SP_LINK_2P7G:
-			case SP_LINK_5P4G:
-			case SP_LINK_6P75G:
-				sp_set_link_bw(anx78xx, val);
-				sp.tx_test_bw = val;
-				break;
-			default:
-				sp_set_link_bw(anx78xx, SP_LINK_6P75G);
-				sp.tx_test_bw = SP_LINK_6P75G;
-				break;
-			}
-
-			dev_dbg(dev, " test bandwith = %.2x\n", sp.tx_test_bw);
-
-			sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					      &val);
-			val = val | SP_TEST_ACK;
-			sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					       &val);
-
-			dev_dbg(dev, "Set TEST_ACK!\n");
 			if (sp.tx_system_state >= STATE_LINK_TRAINING) {
 				sp.tx_lt_state = LT_INIT;
 				sp_set_system_state(anx78xx,
 						    STATE_LINK_TRAINING);
 			}
-			dev_dbg(dev, "IRQ: test-LT request!\n");
 		}
 
-		if (test_vector & 0x02) {
-			sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					      &val);
-			val = val | SP_TEST_ACK;
-			sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					       &val);
+		if (test_vector & DP_TEST_LINK_VIDEO_PATTERN) {
+			dev_dbg(dev, "VIDEO_PATTERN test requested\n");
+			sp_dp_read_bytes_from_dpcd(anx78xx, DP_TEST_RESPONSE, 1,
+						   &val);
+			val |= DP_TEST_ACK;
+			sp_dp_write_bytes_to_dpcd(anx78xx, DP_TEST_RESPONSE, 1,
+						  &val);
 		}
-		if (test_vector & 0x04) {
+
+		if (test_vector & DP_TEST_LINK_EDID_READ) {
+			dev_dbg(dev, "EDID test requested\n");
 			if (sp.tx_system_state > STATE_PARSE_EDID)
 				sp_set_system_state(anx78xx, STATE_PARSE_EDID);
 			sp.tx_test_edid = true;
-			dev_dbg(dev, "test EDID Requested!\n");
 		}
 
-		if (test_vector & 0x08) {
+		if (test_vector & DP_TEST_LINK_PHY_TEST_PATTERN) {
+			dev_dbg(dev, "PHY_PATTERN test requested\n");
 			sp.tx_test_lt = true;
-
-			sp_phy_auto_test(anx78xx);
-
-			sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					      &val);
-			val = val | 0x01;
-			sp_aux_dpcdwrite_bytes(anx78xx, 0x00, 0x02, 0x60, 1,
-					       &val);
+			val = sp_autotest_phy_pattern(anx78xx);
+			sp_dp_write_bytes_to_dpcd(anx78xx, DP_TEST_RESPONSE, 1,
+						  &val);
 		}
 	}
 
 	if (sp.tx_system_state > STATE_LINK_TRAINING) {
 		if ((sp.tx_system_state == STATE_HDCP_AUTH) &&
-		    (buf[1] & SP_CP_IRQ)) {
+		    (buf[1] & DP_CP_IRQ)) {
 			dev_dbg(dev, "CP IRQ!\n");
-		} else if (!(buf[4] & 0x01) || ((buf[2] & 0x05) != 0x05)) {
+		} else if (!(buf[4] & DP_INTERLANE_ALIGN_DONE) || ((buf[2] &
+			  (DP_LANE_CR_DONE | DP_LANE_SYMBOL_LOCKED)) !=
+			  (DP_LANE_CR_DONE | DP_LANE_SYMBOL_LOCKED))) {
 			sp_set_system_state(anx78xx, STATE_LINK_TRAINING);
 			dev_dbg(dev, "IRQ: re-LT request!\n");
 			return;
@@ -2439,38 +2502,6 @@ static void sp_hpd_irq_process(struct anx78xx *anx78xx)
 
 		dev_dbg(dev, "lane align %x\n", buf[4]);
 		dev_dbg(dev, "lane clock recovery %x\n", buf[2]);
-	}
-}
-
-static void sp_packet_vsi_init(struct anx78xx *anx78xx)
-{
-	u8 val;
-	int i;
-
-	sp.tx_packet_vsi.infoframe.type = HDMI_INFOFRAME_TYPE_VENDOR;
-	sp.tx_packet_vsi.infoframe.version = 1;
-	sp.tx_packet_vsi.infoframe.length = HDMI_VSI_INFOFRAME_SIZE;
-
-	for (i = 0; i < sp.tx_packet_vsi.infoframe.length; i++) {
-		sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + i,
-			    &val);
-		sp.tx_packet_mpeg.data[i] = val;
-	}
-}
-
-static void sp_packet_mpeg_init(struct anx78xx *anx78xx)
-{
-	u8 val;
-	int i;
-
-	sp.tx_packet_mpeg.infoframe.type = HDMI_INFOFRAME_TYPE_MPEG;
-	sp.tx_packet_mpeg.infoframe.version = 1;
-	sp.tx_packet_mpeg.infoframe.length = HDMI_MPEG_INFOFRAME_SIZE;
-
-	for (i = 0; i < sp.tx_packet_mpeg.infoframe.length; i++) {
-		sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + i,
-			    &val);
-		sp.tx_packet_mpeg.data[i] = val;
 	}
 }
 
@@ -2504,8 +2535,7 @@ static void sp_auth_done_int_handler(struct anx78xx *anx78xx)
 		}
 
 		if (buf[0] & SP_AUTHEN_PASS) {
-			sp_aux_dpcdread_bytes(anx78xx, 0x06, 0x80, 0x2a, 2,
-					      buf);
+			sp_dp_read_bytes_from_dpcd(anx78xx, 0x06802a, 2, buf);
 			if ((buf[0] & 0x08) || (buf[1] & 0x80)) {
 				dev_dbg(dev, "max cascade/devs exceeded!\n");
 				sp_hdcp_encryption_disable(anx78xx);
@@ -2570,57 +2600,41 @@ static void sp_hdmi_dvi_int(struct anx78xx *anx78xx)
 
 static void sp_hdmi_new_avi_int(struct anx78xx *anx78xx)
 {
-	sp_lvttl_bit_mapping(anx78xx);
+	sp_avi_infoframe_init(anx78xx);
+	sp_config_packets(anx78xx, HDMI_INFOFRAME_TYPE_AVI);
 	sp_set_colorspace(anx78xx);
-	sp_packet_avi_init(anx78xx);
-	sp_config_packets(anx78xx, AVI_PACKETS);
+	sp_lvttl_bit_mapping(anx78xx);
 }
 
 static void sp_hdmi_new_vsi_int(struct anx78xx *anx78xx)
 {
 	struct device *dev = &anx78xx->client->dev;
-	u8 hdmi_video_format, v3d_structure, mpeg_type, mpeg_ver;
+	u8 v3d_struct;
 
 	sp_reg_clear_bits(anx78xx, TX_P0, SP_DP_3D_VSC_CTRL_REG,
 			  SP_INFO_FRAME_VSC_EN);
 
-	/* VSI package header */
-	sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_TYPE_REG, &mpeg_type);
-	sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_VER_REG, &mpeg_ver);
-	if ((mpeg_type || mpeg_ver) != 0x01)
-		return;
+	sp_vsi_infoframe_init(anx78xx);
+	sp_config_packets(anx78xx, HDMI_INFOFRAME_TYPE_VENDOR);
 
-	dev_dbg(dev, "setup VSI package!\n");
-
-	sp_packet_vsi_init(anx78xx);
-	sp_config_packets(anx78xx, VSI_PACKETS);
-
-	sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + 3,
-		    &hdmi_video_format);
-
-	if ((hdmi_video_format & 0xe0) == 0x40) {
-		dev_dbg(dev, "3D VSI packet detected. Config VSC packet\n");
-
-		sp_reg_read(anx78xx, RX_P1, SP_MPEG_VS_INFOFRAME_DATA_BASE + 5,
-			    &v3d_structure);
-
-		switch (v3d_structure & 0xf0) {
-		case 0x00:
-			v3d_structure = 0x02;
-			break;
-		case 0x20:
-			v3d_structure = 0x03;
-			break;
-		case 0x30:
-			v3d_structure = 0x04;
-			break;
-		default:
-			v3d_structure = 0x00;
-			dev_dbg(dev, "3D structure is not supported\n");
-			break;
-		}
-		sp_reg_write(anx78xx, TX_P0, SP_DP_VSC_DB1_REG, v3d_structure);
+	switch (sp.frame.vendor.hdmi.s3d_struct) {
+	case HDMI_3D_STRUCTURE_FRAME_PACKING:
+		v3d_struct = 0x02;
+		break;
+	case HDMI_3D_STRUCTURE_LINE_ALTERNATIVE:
+		v3d_struct = 0x03;
+		break;
+	case HDMI_3D_STRUCTURE_SIDE_BY_SIDE_FULL:
+		v3d_struct = 0x04;
+		break;
+	case HDMI_3D_STRUCTURE_INVALID:
+	default:
+		v3d_struct = 0x00;
+		dev_dbg(dev, "3D structure not supported\n");
+		break;
 	}
+	sp_reg_write(anx78xx, TX_P0, SP_DP_VSC_DB1_REG, v3d_struct);
+
 	sp_reg_set_bits(anx78xx, TX_P0, SP_DP_3D_VSC_CTRL_REG,
 			SP_INFO_FRAME_VSC_EN);
 	sp_reg_clear_bits(anx78xx, TX_P0, SP_PACKET_SEND_CTRL_REG,
@@ -2639,8 +2653,8 @@ static void sp_hdmi_no_vsi_int(struct anx78xx *anx78xx)
 		dev_dbg(dev, "no new VSI is received, disable VSC packet\n");
 		val &= ~SP_INFO_FRAME_VSC_EN;
 		sp_reg_write(anx78xx, TX_P0, SP_DP_3D_VSC_CTRL_REG, val);
-		sp_packet_mpeg_init(anx78xx);
-		sp_config_packets(anx78xx, MPEG_PACKETS);
+		sp_mpeg_infoframe_init(anx78xx);
+		sp_config_packets(anx78xx, HDMI_INFOFRAME_TYPE_MPEG);
 	}
 }
 
@@ -2719,7 +2733,7 @@ static void sp_hpd_int_handler(struct anx78xx *anx78xx, u8 hpd_source)
 	case SP_HPD_LOST:
 		dev_dbg(dev, "HPD: cable is pulled out\n");
 		sp_hdmi_set_hpd(anx78xx, false);
-		sp_set_system_state(anx78xx, STATE_WAITING_CABLE_PLUG);
+		sp_set_system_state(anx78xx, STATE_CABLE_UNPLUGGED);
 		break;
 	case SP_HPD_CHG:
 		dev_dbg(dev, "HPD: hotplug change detected\n");
@@ -2827,17 +2841,17 @@ static void sp_show_information(struct anx78xx *anx78xx)
 
 	dev_dbg(dev, "\n************* SP Video Information **************\n");
 
-	switch (sp_get_link_bw(anx78xx)) {
-	case SP_LINK_1P62G:
+	switch (sp_get_link_bandwidth(anx78xx)) {
+	case DP_LINK_BW_1_62:
 		dev_dbg(dev, "BW = 1.62G\n");
 		break;
-	case SP_LINK_2P7G:
+	case DP_LINK_BW_2_7:
 		dev_dbg(dev, "BW = 2.7G\n");
 		break;
-	case SP_LINK_5P4G:
+	case DP_LINK_BW_5_4:
 		dev_dbg(dev, "BW = 5.4G\n");
 		break;
-	case SP_LINK_6P75G:
+	case DP_LINK_BW_6_75:
 		dev_dbg(dev, "BW = 6.75G\n");
 		break;
 	default:
@@ -2925,11 +2939,11 @@ static void sp_show_information(struct anx78xx *anx78xx)
 
 	val &= SP_COLOR_F_MASK;
 	val >>= SP_COLOR_F_SHIFT;
-	if (val == SP_COLORSPACE_RGB)
+	if (val == HDMI_COLORSPACE_RGB)
 		dev_dbg(dev, "colorspace: RGB");
-	else if (val == SP_COLORSPACE_YCBCR422)
+	else if (val == HDMI_COLORSPACE_YUV422)
 		dev_dbg(dev, "colorspace: YCbCr422");
-	else if (val == SP_COLORSPACE_YCBCR444)
+	else if (val == HDMI_COLORSPACE_YUV444)
 		dev_dbg(dev, "colorspace: YCbCr444");
 
 	sp_reg_read(anx78xx, TX_P0, SP_DP_VIDEO_CTRL_REG, &val);
@@ -2946,7 +2960,11 @@ static void sp_show_information(struct anx78xx *anx78xx)
 		dev_dbg(dev, "12 BPC\n");
 
 	if (is_anx_dongle(anx78xx)) {
-		sp_aux_dpcdread_bytes(anx78xx, 0x00, 0x05, 0x23, 1, &val);
+		/*
+		 * 00503h - 005FFh: RESERVED for Branch Device vendor-specific
+		 * usage
+		 */
+		sp_dp_read_bytes_from_dpcd(anx78xx, 0x0523, 1, &val);
 		dev_dbg(dev, "Analogix Dongle FW Ver %.2x\n", val & 0x7f);
 	}
 
@@ -2996,17 +3014,14 @@ static void sp_hdcp_repeater_reauth(struct anx78xx *anx78xx)
 	}
 }
 
-/******************End task process********************/
-
 /**
  * sp_main_process(): SlimPort Main Process
  *
  * SlimPort Main Process States:
+ * 0. Cable pulled out.
+ *    - Power down device.
  * 1. SlimPort plug
- *    - If a SlimPort cable plug is detected:
- *      - Power on device
- *    - If a SlimPort cable plug is not detected:
- *      - Power down device
+ *    - Power on device
  * 2. SlimPort initialization
  *    - Enable the power supply for downstream
  *    - Power on the register access
@@ -3038,6 +3053,22 @@ static void sp_hdcp_repeater_reauth(struct anx78xx *anx78xx)
  */
 bool sp_main_process(struct anx78xx *anx78xx)
 {
+	int i;
+	u8 val;
+
+	/*
+	 * During video format switch sometimes AUX will hang up caused by DDC
+	 * stretch, the following code monitors the aux to know when this
+	 * happens and reset state machine to fix the problem.
+	 */
+	for (i = 0; i < 5; i++) {
+		if (sp_dp_read_bytes_from_dpcd(anx78xx, DP_DPCD_REV, 1,
+					       &val)) {
+			anx78xx_poweroff(anx78xx);
+			sp_set_system_state(anx78xx, STATE_WAITING_CABLE_PLUG);
+		}
+	}
+
 	/*
 	 * Process the interrupts
 	 */
@@ -3048,30 +3079,30 @@ bool sp_main_process(struct anx78xx *anx78xx)
 		/* Task handler */
 		sp_system_isr_handler(anx78xx);
 
-		/* If device supports HDCP repeater function re-auth */
+		/* If device; supports HDCP repeater function re-auth */
 		if (sp_hdcp_repeater_mode(anx78xx))
 			sp_hdcp_repeater_reauth(anx78xx);
-
-/*		if (!sp.hdcp_enabled) {
+/*
+		if (!sp.hdcp_enabled) {
 			sp_set_system_state(anx78xx, STATE_HDCP_AUTH);
 			sp.hdcp_enabled = true;
-		}*/
+		}
+*/
 	}
 
 	/*
 	 * SlimPort State Process
 	 */
 	switch (sp.tx_system_state) {
+	case STATE_CABLE_UNPLUGGED:
+		sp_variable_init(anx78xx);
+		anx78xx_poweroff(anx78xx);
+		return false;
 	case STATE_WAITING_CABLE_PLUG:
 		sp_variable_init(anx78xx);
-		if (anx78xx_cable_is_detected(anx78xx)) {
-			anx78xx_poweron(anx78xx);
-			sp.tx_system_state = STATE_SP_INITIALIZED;
-			sp_print_system_state(anx78xx, sp.tx_system_state);
-		} else {
-			anx78xx_poweroff(anx78xx);
-			return false;
-		}
+		anx78xx_poweron(anx78xx);
+		sp.tx_system_state = STATE_SP_INITIALIZED;
+		sp_print_system_state(anx78xx, sp.tx_system_state);
 	/* fallthrough */
 	case STATE_SP_INITIALIZED:
 		sp_initialization(anx78xx);

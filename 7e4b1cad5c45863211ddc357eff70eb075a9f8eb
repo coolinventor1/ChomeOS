@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "678e9643_c97212b9",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2016-01-14T19:37:01Z",
+      "side": 1,
+      "message": "I am wondering if this might spew.  Maybe logging it only the first time is good enough.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "7e4b1cad5c45863211ddc357eff70eb075a9f8eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

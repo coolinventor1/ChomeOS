@@ -2956,13 +2956,18 @@ static int selinux_inode_setxattr(struct dentry *dentry, const char *name,
 	struct common_audit_data ad;
 	u32 newsid, sid = current_sid();
 	int rc = 0;
-
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks.c\n");
 	if (strcmp(name, XATTR_NAME_SELINUX))
 		return selinux_inode_setotherxattr(dentry, name);
 
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks 1.\n");
 	sbsec = inode->i_sb->s_security;
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks sbsec %p.\n", sbsec);
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks sbsec flags %x.\n", sbsec->flags);
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks SBLABEL_MNT %x.\n", SBLABEL_MNT);
 	if (!(sbsec->flags & SBLABEL_MNT))
 		return -EOPNOTSUPP;
+        printk(KERN_WARNING "ARC++ Hello world selinux hooks 2.\n");
 
 	if (!inode_owner_or_capable(inode))
 		return -EPERM;

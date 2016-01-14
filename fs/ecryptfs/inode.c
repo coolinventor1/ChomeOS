@@ -1032,15 +1032,23 @@ ecryptfs_setxattr(struct dentry *dentry, const char *name, const void *value,
 	int rc = 0;
 	struct dentry *lower_dentry;
 
+        printk(KERN_WARNING "ARC++ hogefuga\n");
+
+        printk(KERN_WARNING "ARC++ dentry %p\n", dentry);
 	lower_dentry = ecryptfs_dentry_to_lower(dentry);
+        printk(KERN_WARNING "ARC++ lower_dentry %p\n", lower_dentry);
 	if (!lower_dentry->d_inode->i_op->setxattr) {
+                printk(KERN_WARNING "ARC++ setxattr is 0\n");
 		rc = -EOPNOTSUPP;
 		goto out;
 	}
 
+        printk(KERN_WARNING "1\n");
 	rc = vfs_setxattr(lower_dentry, name, value, size, flags);
+        printk(KERN_WARNING "2\n");
 	if (!rc)
 		fsstack_copy_attr_all(dentry->d_inode, lower_dentry->d_inode);
+        printk(KERN_WARNING "3 rc=%i\n", rc);
 out:
 	return rc;
 }

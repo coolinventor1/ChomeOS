@@ -500,6 +500,7 @@ static struct dentry *ecryptfs_mount(struct file_system_type *fs_type, int flags
 	uid_t check_ruid;
 	int rc;
 
+        printk(KERN_WARNING "ARC++ Hello world I am mounting ecryptfs\n");
 	sbi = kmem_cache_zalloc(ecryptfs_sb_info_cache, GFP_KERNEL);
 	if (!sbi) {
 		rc = -ENOMEM;

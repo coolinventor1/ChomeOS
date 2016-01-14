@@ -56,6 +56,7 @@ struct mtk_drm_crtc {
 	int				cmdq_event;
 	struct cmdq_rec			*cmdq_handle;
 	struct work_struct		cmdq_wait_work;
+	struct mutex			lock;
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
@@ -446,6 +447,7 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 	struct mtk_crtc_state *state;
 	unsigned int i;
 
+	mutex_lock(&mtk_crtc->lock);
 	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy) {
 		mtk_crtc->cmdq_busy = true;
 		mtk_crtc->cmdq_wait = false;
@@ -457,6 +459,7 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 	} else {
 		reinit_completion(&mtk_crtc->completion);
 		mtk_crtc->cmdq_wait = true;
+		mutex_unlock(&mtk_crtc->lock);
 		return;
 	}
 
@@ -507,6 +510,7 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 
 	cmdq_rec_flush_async_callback(mtk_crtc->cmdq_handle, ddp_cmdq_cb, crtc, NULL, NULL);
 	cmdq_rec_destroy(mtk_crtc->cmdq_handle);
+	mutex_unlock(&mtk_crtc->lock);
 }
 
 static void mtk_drm_crtc_cmdq_wait_work(struct work_struct *work)
@@ -656,6 +660,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
 
+	mutex_init(&mtk_crtc->lock);
 	init_completion(&mtk_crtc->completion);
 	complete(&mtk_crtc->completion);
 

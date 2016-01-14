@@ -16,6 +16,24 @@
       "revId": "e5ca4930f37342de9111944452a99ea37ae13a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67da1666_ee9fbf26",
+        "filename": "drivers/pinctrl/pinctrl-tegra210-xusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2016-01-14T02:45:26Z",
+      "side": 1,
+      "message": "sorry, after second thought, I think the (s32) part is necessary. (u32) typecast is not needed. But it\u0027s still ok to leave it here.",
+      "parentUuid": "c737426a_c1c16259",
+      "revId": "e5ca4930f37342de9111944452a99ea37ae13a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

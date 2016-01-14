@@ -106,10 +106,6 @@
 		     &setb_14 &setb_15 &setb_16>;
 };
 
-&pmi8994_charger {
-	qcom,charging-disabled;
-};
-
 &pm8994_vadc {
 	chan@5 {
 		label = "vcoin";
@@ -751,12 +747,31 @@
 	};
 };
 
-&pmi8994_haptics {
-	status = "okay";
-};
-
 &blsp1_uart2 {
 	status = "ok";
+};
+
+&pmi8994_haptics {
+	status = "disabled";
+};
+
+&pmi8994_fg {
+	status = "disabled";
+};
+
+&pmi8994_charger {
+	qcom,charging-disabled;
+};
+
+&usb_otg_switch {
+	/delete-property/ gpio;
+	vin-supply = <&smbcharger_charger_otg>;
+	status = "ok";
+};
+
+&usb3 {
+	qcom,charging-disabled;
+	vbus_dwc3-supply = <&usb_otg_switch>;
 };
 
 &usb2s {
@@ -766,45 +781,8 @@
 	};
 };
 
-&i2c_7 {
-	silabs4705@11 { /* SiLabs FM chip, slave id 0x11*/
-		status = "ok";
-		compatible = "silabs,si4705";
-		reg = <0x11>;
-		vdd-supply = <&pm8994_s4>;
-		silabs,vdd-supply-voltage = <1800000 1800000>;
-		va-supply = <&rome_vreg>;
-		silabs,va-supply-voltage = <3300000 3300000>;
-		pinctrl-names = "pmx_fm_active","pmx_fm_suspend";
-		pinctrl-0 = <&fm_int_active &fm_status_int_active &fm_rst_active>;
-		pinctrl-1 = <&fm_int_suspend &fm_status_int_suspend &fm_rst_suspend>;
-		silabs,reset-gpio = <&tlmm 39 0>;
-		silabs,int-gpio = <&tlmm 38 0>;
-		silabs,status-gpio = <&tlmm 78 0>;
-		#address-cells = <0>;
-		interrupts = <0 1>;
-		#interrupt-cells = <1>;
-		interrupt-map-mask = <0xffffffff>;
-		interrupt-map = <
-			  0 &tlmm 38 2
-			  1 &tlmm 78 1
-		>;
-		interrupt-names = "silabs_fm_int", "silabs_fm_status_int";
-	};
-};
-
 &spi_0 {
 	/delete-property/ qcom,use-bam;
-
-	ethernet@2 {
-		compatible = "micrel,ks8851";
-		reg = <2>;
-		interrupt-parent = <&tlmm>;
-		interrupts = <11 0>;
-		spi-max-frequency = <960000>;
-		vdd-supply = <&spi_eth_vreg>;
-		reset-gpios = <&tlmm 79 0>;
-	};
 
 	lucidsensorhub@0 {
 		compatible = "qcom,lucidsensorhub";

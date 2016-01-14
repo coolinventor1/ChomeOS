@@ -22,6 +22,30 @@
       "revId": "7e4b1cad5c45863211ddc357eff70eb075a9f8eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27673e34_2f09f243",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-14T19:42:40Z",
+      "side": 1,
+      "message": "Well, we do want to catch all the syscalls that were blocked, but maybe pr_warn_ratelimited() is what we want here.",
+      "parentUuid": "678e9643_c97212b9",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "7e4b1cad5c45863211ddc357eff70eb075a9f8eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

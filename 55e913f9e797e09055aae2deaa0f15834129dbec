@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7344668_e2990695",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-14T02:20:16Z",
+      "side": 1,
+      "message": "This signed-off line is missing:\nSigned-off-by: Catalin Marinas \u003ccatalin.marinas@arm.com\u003e",
+      "revId": "55e913f9e797e09055aae2deaa0f15834129dbec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

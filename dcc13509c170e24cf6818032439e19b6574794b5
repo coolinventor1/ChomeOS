@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c737426a_a1a3febc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-14T02:24:18Z",
+      "side": 1,
+      "message": "Move this line just after (cherry picked ...) line, use brackets, and give the commit title, that it:\n\n[glider: conflict caused by commit c58adfd60e569d8 CHROMIUM: arch: arm64: move configs FIQ and FIQ_GLUE]",
+      "revId": "dcc13509c170e24cf6818032439e19b6574794b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

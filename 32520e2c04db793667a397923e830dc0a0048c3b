@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c712e2d7_a9209dd9",
+        "filename": "drivers/media/v4l2-core/v4l2-compat-ioctl32.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-01-14T06:58:59Z",
+      "side": 1,
+      "message": "nit: remove blank line",
+      "revId": "32520e2c04db793667a397923e830dc0a0048c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

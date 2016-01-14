@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c737426a_c1c16259",
+        "filename": "drivers/pinctrl/pinctrl-tegra210-xusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2016-01-14T02:29:40Z",
+      "side": 1,
+      "message": "I think there is no need to typecast those values. This should be enough: \nvalue |\u003d clamp_val(priv-\u003efuse.hs_curr_level[port] + utmi-\u003ehs_curr_level_offset, 0, 0x3f) \u003c\u003c ...",
+      "revId": "e5ca4930f37342de9111944452a99ea37ae13a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

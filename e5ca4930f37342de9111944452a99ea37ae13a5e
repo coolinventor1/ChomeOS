@@ -34,6 +34,24 @@
       "revId": "e5ca4930f37342de9111944452a99ea37ae13a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87f38ae9_6f3bd10d",
+        "filename": "drivers/pinctrl/pinctrl-tegra210-xusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2016-01-14T02:47:15Z",
+      "side": 1,
+      "message": "We do need that type cast. Otherwise value is not as expected.",
+      "parentUuid": "c737426a_c1c16259",
+      "revId": "e5ca4930f37342de9111944452a99ea37ae13a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

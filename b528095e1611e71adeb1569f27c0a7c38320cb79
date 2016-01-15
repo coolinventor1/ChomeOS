@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4768b202_577cbe4e",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-15T19:24:50Z",
+      "side": 1,
+      "message": "No, do not include the version string in the firmware name.\n\nJust make this a generic name, and use a symlink to link the generic name to an actual versioned firmware image.",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "b528095e1611e71adeb1569f27c0a7c38320cb79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07495aa4_e9e53cc8",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "This doc doesn\u0027t exist.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 7,
+        "endLine": 1041,
+        "endChar": 62
+      },
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c75ca266_47352c16",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "* offset is the bit offset into report.\n* n is the number of bits to access.\n\nWouldn\u0027t hurt to document those parameters, though maybe they\u0027re obvious to everyone but me.\n\nOld code used little endian to access, then would use offset to shift.  Python to help me understand it:\n\nData:\n  report \u003d \u0027\\x01\\x23\\x45\\x67\\x89\\xab\\xcd\\xef\\xff\\xff\\xff\\xff\u0027\n\nFunction:\n  def old(report, offset, n):\n    report \u003d report[offset \u003e\u003e 3:]\n    offset \u0026\u003d 7\n    x \u003d struct.unpack(\u0027\u003cQ\u0027, report[:8])[0]\n    x \u003d (x \u003e\u003e offset) \u0026 ((1L \u003c\u003c n) - 1)\n    return x\n\nShow as little endian:\n  \u003e\u003e\u003e hex(struct.unpack(\u0027\u003cQ\u0027, report[:8])[0])\n  \u00270xefcdab8967452301L\u0027\n\nTest:\n  \u003e\u003e\u003e hex(old(report, offset\u003d0, n\u003d32))\n  \u00270x67452301L\u0027\n  \u003e\u003e\u003e hex(old(report, offset\u003d1, n\u003d31))\n  \u00270x33a29180L\u0027 # (AKA 0x67452301 \u003e\u003e 1)\n  \u003e\u003e\u003e hex(old(report, offset\u003d8, n\u003d24))\n  \u00270x674523L\u0027`",
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87562a44_6aa0fa62",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "AKA offset \u003e\u003e 3 in old syntax\n\n...AKA the byte number of the first byte.",
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "676db610_27b0f244",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "AKA 1 past the end of all the bits we want to access.",
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87562a44_4aa53671",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "AKA offset \u0026 7 in old syntax.\n...AKA the bit number to start at in the first byte, where 0 is presumably the MSB and 7 is the LSB.",
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "274e5eac_d1710478",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "So if bit_shift is 1 this will be 0xfe.  If bit shift is 7 this will be 0x80.\n\nI\u0027m pretty sure there\u0027s no reason you can\u0027t just use 0xff here.  You \"\u0026\" with this and then \u003e\u003e by bit_shift.  That will effectively clear the lower bits anyway, right?\n\nSo I think you can just totally get rid of bit_mask since report[idx] will get you a u8 anyway (at least for the loop--see comments about maybe \"if\" test being not needed anyway).",
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87562a44_e58a7d89",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "Hrm, it was non-obvious that the left shift upcasts to u32, but a quick test shows that it seems to.  I was worried that:\n\n u8 val \u003d 0x23;\n int result \u003d val \u003c\u003c 8;\n\nWould leave (val \u003c\u003c 8) as a u8 and truncate, but I guess it doesn\u0027t...",
+      "range": {
+        "startLine": 1060,
+        "startChar": 11,
+        "endLine": 1060,
+        "endChar": 60
+      },
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c75ca266_0a2cd968",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-15T17:43:49Z",
+      "side": 1,
+      "message": "Do you really need a special case for last nybble?  Can just do the above loop one extra time and then mask off just like old code:\n\n  value \u003d value \u0026 (1ULL \u003c\u003c n) - 1);\n\nRight?\n\nSo I think python for your implementation is:\n\n  def new(report, offset, n):\n    report \u003d [ord(x) for x in report]\n    idx \u003d offset / 8\n    size \u003d offset + n\n    bit_nr \u003d 0\n    bit_shift \u003d offset % 8\n    bits_to_copy \u003d 8 - bit_shift\n    bit_mask \u003d 0xff \u003c\u003c bit_shift\n    value \u003d 0\n    while n - bits_to_copy \u003e\u003d 0:\n      value |\u003d ((report[idx] \u0026 bit_mask) \u003e\u003e bit_shift) \u003c\u003c bit_nr\n      n -\u003d bits_to_copy\n      bit_nr +\u003d bits_to_copy\n      bits_to_copy \u003d 8\n      bit_mask \u003d 0xff\n      bit_shift \u003d 0\n      idx +\u003d 1\n\n    if n:\n      if size % 8:\n        bit_mask \u0026\u003d (1 \u003c\u003c (size % 8)) - 1\n      value |\u003d ((report[idx] \u0026 bit_mask) \u003e\u003e bit_shift) \u003c\u003c bit_nr\n\n    return value\n\n...and with the simplifications I\u0027m proposing we have:\n\n  def new2(report, offset, n):\n    report \u003d [ord(x) for x in report]\n    mask \u003d (1L \u003c\u003c n) - 1\n    idx \u003d offset / 8\n    size \u003d offset + n\n    bit_nr \u003d 0\n    bit_shift \u003d offset % 8\n    bits_to_copy \u003d 8 - bit_shift\n    value \u003d 0\n    while n \u003e 0:\n      value |\u003d (report[idx] \u003e\u003e bit_shift) \u003c\u003c bit_nr\n      n -\u003d bits_to_copy\n      bit_nr +\u003d bits_to_copy\n      bits_to_copy \u003d 8\n      bit_shift \u003d 0\n      idx +\u003d 1\n\n    return value \u0026 mask",
+      "range": {
+        "startLine": 1070,
+        "startChar": 1,
+        "endLine": 1074,
+        "endChar": 2
+      },
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

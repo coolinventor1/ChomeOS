@@ -112,7 +112,8 @@ struct lucid_spi {
 	int irq_out_gpio_num;		// GPIO line used to interrupt Myriad.
 	int irq;			// IRQ number from irq_gpio_num.
 	volatile bool boot_mode;	// Next IRQ signals boot completion.
-	struct work_struct work;	// Used for bottom half of IRQ
+	struct workqueue_struct *work_queue;  // Used to schedule bottom halfs.
+	struct work_struct work;	// Used for bottom half of IRQ.
 					// (data transfer over SPI).
 	int board_rev;			// Read from board_id GPIOs.
 	struct lucid_spi_data_ready_queues imu_ready;  // IMU data available.
@@ -394,7 +395,7 @@ static irqreturn_t lucid_spi_irq_handler(int irq_num, void *data)
 		return IRQ_HANDLED;
 	}
 	// Board wants to send us information - read from SPI in workqueue.
-	schedule_work(&lucid_spi->work);
+	queue_work(lucid_spi->work_queue, &lucid_spi->work);
 	return IRQ_HANDLED;
 }
 
@@ -507,7 +508,8 @@ undo_filep:
  * Returns:		Linux error code
  */
 static int lucid_spi_boot(struct lucid_spi *lucid_spi,
-			  struct lucid_spi_boot_params __user *arg)
+			  struct lucid_spi_boot_params __user *arg,
+			  bool factory)
 {
 	struct lucid_spi_boot_params params;
 	int err;
@@ -517,6 +519,12 @@ static int lucid_spi_boot(struct lucid_spi *lucid_spi,
 		lucid_spi_err("Could not read boot parameters from user");
 		return -EINVAL;
 	}
+	disable_irq(lucid_spi->irq);
+	lucid_spi_reset(lucid_spi);
+	flush_workqueue(lucid_spi->work_queue);
+	lucid_spi->imu_ready.data_ready = false;
+	lucid_spi->factory_test = factory;
+	enable_irq(lucid_spi->irq);
 
 	if (params.fd <= 0)
 		err = lucid_spi_boot_from_os(lucid_spi);
@@ -717,17 +725,14 @@ static long lucid_spi_ioctl(struct file *filep, unsigned int cmd,
 	case LUCID_SPI_TEST_RW:
 		return lucid_spi_test(lucid_spi->spi_dev, "SPI loopback test");
 	case LUCID_SPI_BOOT_FACTORY_TEST:
-		lucid_spi->factory_test = true;
-		lucid_spi_reset(lucid_spi);
 		return lucid_spi_boot(lucid_spi,
-			(struct lucid_spi_boot_params __user *) arg);
+			(struct lucid_spi_boot_params __user *) arg, true);
 	case LUCID_SPI_BOOT:
 		lucid_spi->factory_test = false;
-		lucid_spi_reset(lucid_spi);
 		return lucid_spi_boot(lucid_spi,
-			(struct lucid_spi_boot_params __user *) arg);
+			(struct lucid_spi_boot_params __user *) arg, false);
 	case LUCID_SPI_FORCE_SPI_READ:
-		schedule_work(&lucid_spi->work);
+		queue_work(lucid_spi->work_queue, &lucid_spi->work);
 		return 0;
 	}
 	return -EINVAL;
@@ -1007,6 +1012,7 @@ static int lucid_spi_probe(struct spi_device *spi_dev)
 	lucid_spi->factory_test = false;
 
 	INIT_WORK(&lucid_spi->work, lucid_spi_wq_func);
+	lucid_spi->work_queue = alloc_workqueue("lucid_spi", WQ_HIGHPRI, 1);
 
 	return 0;
 

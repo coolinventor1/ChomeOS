@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27673e34_c0864bce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2016-01-15T17:43:01Z",
+      "side": 1,
+      "message": "Similar comment as the 3.14 kernel CL about this needing to 3.10.",
+      "range": {
+        "startLine": 498,
+        "startChar": 38,
+        "endLine": 498,
+        "endChar": 42
+      },
+      "revId": "edbf85fa9c42bf6ae41df7b49cc34e720dbbf160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

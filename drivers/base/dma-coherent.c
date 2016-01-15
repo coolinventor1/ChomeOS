@@ -33,7 +33,7 @@ static int dma_init_coherent_memory(phys_addr_t phys_addr, dma_addr_t device_add
 		goto out;
 
 	if (flags & DMA_MEMORY_MAP)
-		mem_base = memremap(phys_addr, size, MEMREMAP_WC);
+		mem_base = ioremap_wc(phys_addr, size);
 	else
 		mem_base = ioremap(phys_addr, size);
 	if (!mem_base)
@@ -63,8 +63,10 @@ static int dma_init_coherent_memory(phys_addr_t phys_addr, dma_addr_t device_add
 out:
 	kfree(dma_mem);
 	if (mem_base) {
-		if (flags & DMA_MEMORY_MAP)
-			memunmap(mem_base);
+		if (flags & DMA_MEMORY_MAP) {
+			if (is_vmalloc_addr(mem_base))
+				iounmap((void __iomem *) mem_base);
+		}
 		else
 			iounmap(mem_base);
 	}
@@ -76,8 +78,10 @@ static void dma_release_coherent_memory(struct dma_coherent_mem *mem)
 	if (!mem)
 		return;
 
-	if (mem->flags & DMA_MEMORY_MAP)
-		memunmap(mem->virt_base);
+	if (mem->flags & DMA_MEMORY_MAP) {
+		if (is_vmalloc_addr(mem->virt_base))
+				iounmap((void __iomem *) mem->virt_base);
+	}
 	else
 		iounmap(mem->virt_base);
 	kfree(mem->bitmap);

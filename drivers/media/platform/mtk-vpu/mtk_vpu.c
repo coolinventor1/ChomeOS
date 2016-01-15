@@ -33,7 +33,7 @@
  * VPU interfaces with other blocks by share memory and interrupt.
  **/
 
-/* #define MEM_RSV_4GB_MODE */
+#define MEM_RSV_4GB_MODE
 
 #define INIT_TIMEOUT_MS		2000U
 #define IPI_TIMEOUT_MS		2000U

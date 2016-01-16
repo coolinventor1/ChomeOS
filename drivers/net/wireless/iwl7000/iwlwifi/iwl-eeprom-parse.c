@@ -710,16 +710,16 @@ int iwl_init_sband_channels(struct iwl_nvm_data *data,
 			    struct ieee80211_supported_band *sband,
 			    int n_channels, enum ieee80211_band band)
 {
-	struct ieee80211_channel *chan = &data->channels[0];
 	int n = 0, idx = 0;
 
-	while (chan->band != band && idx < n_channels)
-		chan = &data->channels[++idx];
+	while (idx < n_channels && data->channels[idx].band != band)
+		idx++;
 
-	sband->channels = &data->channels[idx];
+	if (idx < n_channels)
+		sband->channels = &data->channels[idx];
 
-	while (chan->band == band && idx < n_channels) {
-		chan = &data->channels[++idx];
+	while (idx < n_channels && data->channels[idx].band == band) {
+		idx++;
 		n++;
 	}
 

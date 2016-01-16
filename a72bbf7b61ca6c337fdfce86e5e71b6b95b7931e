@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07495aa4_21e3b8f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "CHROMIUM: \n\n(for all drm/img-rogue patches)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca85875a_3492de0a",
+        "filename": "drivers/gpu/drm/img-rogue/allocmem.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "if ! DISABLE ?!\n\nPlease use positive names for booleans.\n\nSo, this would become:\n\n#if defined (PVR_ENABLE_KMALLOC_MEMSTATS)",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 42
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7b1f38_2e884707",
+        "filename": "drivers/gpu/drm/img-rogue/allocmem.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "ui32Size better be sizeof(IMG_UINT32) aligned, or that extra IMG_UINT32 won\u0027t be aligned.",
+      "range": {
+        "startLine": 234,
+        "startChar": 18,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a062fce_ba0f8d7e",
+        "filename": "drivers/gpu/drm/img-rogue/allocmem.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right;  If PVRSRV_ENABLE_MEMORY_STATS is defined, then the extra 4 bytes allocated above will not be used.  So the extra allocation is wasted.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 42
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa8cd387_73363add",
+        "filename": "drivers/gpu/drm/img-rogue/allocmem.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "The #ifdef logic here is just brutal.  Can you combine these two ?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 42
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa03f3bd_816ce0d9",
+        "filename": "drivers/gpu/drm/img-rogue/cache_generic.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "This looks like a significant bug fix / possible performance improvement?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca85875a_f46216e9",
+        "filename": "drivers/gpu/drm/img-rogue/common_cmm_bridge.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-16T03:52:27Z",
+      "side": 1,
+      "message": "please cleanup this trailing whitespace in a future drop.",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "a72bbf7b61ca6c337fdfce86e5e71b6b95b7931e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

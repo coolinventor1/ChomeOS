@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27673e34_ef86d3cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-18T09:48:10Z",
+      "side": 1,
+      "message": "Is this FROMLIST ? or UPSTREAM?\n\nIf FROMLIST, include a link to the patchwork URL.\n\nIf UPSTREAM, use \"git cherry-pick -x -s\", to include the SHA, and also specify the URL of the git tree (and branch name) from which this is cherry-picked.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "13284d4019b0bc938e75682d178b381718eda371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -76,11 +76,12 @@ struct mtk_drm_debugfs_table gdrm_disp_table[8] = {
 	{ -1, "MUTEX ", {0, 0}, {0x100, 0} }
 };
 
-struct mtk_drm_debugfs_table gdrm_hdmi_table[6] = {
+struct mtk_drm_debugfs_table gdrm_hdmi_table[7] = {
 	{ DDP_COMPONENT_OVL1, "OVL1 ", {0, 0xf40}, {0x260, 0x80} },
 	{ DDP_COMPONENT_COLOR1, "COLOR1 ", {0x400, 0xc00}, {0x100, 0x100} },
 	{ DDP_COMPONENT_GAMMA, "GAMMA ", {0, 0}, {0x100, 0} },
 	{ DDP_COMPONENT_RDMA1, "RDMA1 ", {0, 0}, {0x100, 0} },
+	{ DDP_COMPONENT_DPI0, "DPI0 ", {0, 0}, {0xf80, 0} },
 	{ -1, "CONFIG ", {0, 0}, {0x120, 0} },
 	{ -1, "MUTEX ", {0, 0}, {0x100, 0} }
 };

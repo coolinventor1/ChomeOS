@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07495aa4_07da0c6c",
+        "filename": "drivers/i2c/busses/i2c-tegra.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1000402
+      },
+      "writtenOn": "2016-01-19T21:24:25Z",
+      "side": 1,
+      "message": "Last five lines can be removed because clocks are enabled already at line 589.",
+      "revId": "a7e81e57cb7835553a278781240177638b498c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

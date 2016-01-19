@@ -83,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "4768b202_0285dd31",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T19:43:43Z",
+      "side": 1,
+      "message": "Seems like it since the whole point of the wrapper is just to do this work (it does nothing else except warn about too big of an n and a values that are out of range with the mask).",
+      "parentUuid": "07495aa4_873e1c07",
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2752dead_c3f965e7",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 2

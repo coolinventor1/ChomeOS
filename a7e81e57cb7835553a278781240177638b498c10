@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "07623a24_7f5f0d29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-19T23:13:00Z",
+      "side": 1,
+      "message": "\u003e multimaster_mode_en - some \"i2c timeouts\" will no longer be generic timeouts, but have more detailed failure info, like ARB LOST.\n\nOK, that makes sense.  Maybe \"has_multi_master_mode\" would be a better name for this flag in struct tegra_i2c_hw_feature?  Also, perhaps this should be squashed with the previous patch?",
+      "parentUuid": "e7c1a66d_ee3107e1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "a7e81e57cb7835553a278781240177638b498c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07495aa4_07da0c6c",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 4

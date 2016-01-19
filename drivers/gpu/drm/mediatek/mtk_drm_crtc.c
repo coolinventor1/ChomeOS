@@ -49,6 +49,8 @@ struct mtk_drm_crtc {
 	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
 	struct completion		completion;
+	bool				cmdq_needs_event;
+	struct drm_pending_vblank_event	*cmdq_vblank_event;
 
 	bool				cmdq_busy;
 	bool				cmdq_wait;
@@ -112,9 +114,10 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 	unsigned long flags;
 
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-	drm_send_vblank_event(crtc->dev, mtk_crtc->event->pipe, mtk_crtc->event);
+	drm_send_vblank_event(crtc->dev, mtk_crtc->cmdq_vblank_event->pipe,
+			      mtk_crtc->cmdq_vblank_event);
 	drm_crtc_vblank_put(crtc);
-	mtk_crtc->event = NULL;
+	mtk_crtc->cmdq_vblank_event = NULL;
 	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 }
 
@@ -251,9 +254,9 @@ static int ddp_cmdq_cb(void *data)
 	mtk_crtc->cmdq_busy = false;
 	complete(&mtk_crtc->completion);
 
-	if (mtk_crtc->pending_needs_vblank) {
+	if (mtk_crtc->cmdq_needs_event) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
-		mtk_crtc->pending_needs_vblank = false;
+		mtk_crtc->cmdq_needs_event = false;
 	}
 
 	if (mtk_crtc->cmdq_wait)
@@ -427,7 +430,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (mtk_crtc->event && state->base.event)
+	if (mtk_crtc->cmdq_vblank_event && state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
 
 	if (state->base.event) {
@@ -451,6 +454,10 @@ void mtk_drm_crtc_commit(struct drm_crtc *crtc)
 	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy) {
 		mtk_crtc->cmdq_busy = true;
 		mtk_crtc->cmdq_wait = false;
+		mtk_crtc->cmdq_vblank_event = mtk_crtc->event;
+		mtk_crtc->cmdq_needs_event = mtk_crtc->pending_needs_vblank;
+		mtk_crtc->event = NULL;
+		mtk_crtc->pending_needs_vblank = false;
 		reinit_completion(&mtk_crtc->completion);
 		cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario,
 				&mtk_crtc->cmdq_handle);

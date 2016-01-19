@@ -153,6 +153,30 @@
       "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "676db610_531e90f4",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T17:46:37Z",
+      "side": 1,
+      "message": "if (n \u003d\u003d 32)\n  return value\nelse\n  return value \u0026 mask",
+      "parentUuid": "c75ca266_0a2cd968",
+      "range": {
+        "startLine": 1070,
+        "startChar": 1,
+        "endLine": 1074,
+        "endChar": 2
+      },
+      "revId": "f75c714efa79c1bd972900e6f36c873339ed4d34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4768b202_e22c213e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-01-19T19:24:59Z",
+      "side": 1,
+      "message": "\u003e cfcada3455e5b485c3eaf4ccbbbab5446ff2b1cd\n\n\u003d CL:201790 (chromeos-3.10)",
+      "revId": "cb40a583e8651070209412fe83c4ec68ef951822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

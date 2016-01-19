@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7c1a66d_ee3107e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2016-01-19T22:59:35Z",
+      "side": 1,
+      "message": "I had the same question when I was working with this patch, here is the answer/description from Shardar:\n\n\"\n*multi_master_en*is hardware flag for enabling single \nmaster/multi-master mode using MULTI_MASTER_MODE[17] in I2C_CNFG register mode which was introduced in T210 and later chips, but for earlier chips I2C controller is by default in multimaster mode. Even though on a platform bus is operating in single master mode, this bit should be \nbetter to set to identify error such as bus hang(where if this bit set, ARB lost error is reported otherwise we get i2c timeout errors, if its timeout error we may not distinguish if its due to continuous clock stretch or due to bus hang(DATA signal getting pulled low)).\n\nis_multimaster_mode: this flag to be set when bus/controller is operating in multi-master mode, for the bus to operate in multi master mode controller clock should be always ON. So if any one of the controller is operating in multi-master mode then we keep clock always ON for that controller (this is not required if its operating in single master mode). Here in this patch, we enable 1^st level clock to be always ON and 2^nd level clock disabled\n\n\"\n\nso to simplify it:\n\nmultimaster_mode_en - some \"i2c timeouts\" will no longer be generic timeouts, but have more detailed failure info, like ARB LOST.\n\nis_multimaster_mode - specifies bus is actually in multimaster mode (note: unused on t210 and most/all boards that I know of) and therefore triggers clock handling for multimaster bus.\n\nThe first one is poorly names in my opinion, but this naming matches the TRM.",
+      "parentUuid": "274e5eac_58599083",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "a7e81e57cb7835553a278781240177638b498c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07495aa4_07da0c6c",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 4

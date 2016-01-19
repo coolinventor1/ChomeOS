@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2752dead_a3e1b92b",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T17:46:37Z",
+      "side": 1,
+      "message": "Size is a little confusing name to me still.  This is 1 past the bit number of the last bit.\n\n...but I don\u0027t think you need this variable anyway, do you?  You only ever use (size % 8) in this function and I think it\u0027d actually be clearer if you used \"n\" for those.  See below.",
+      "range": {
+        "startLine": 1094,
+        "startChar": 1,
+        "endLine": 1094,
+        "endChar": 32
+      },
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c75ca266_e186e8cd",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T17:46:37Z",
+      "side": 1,
+      "message": "To match my suggestion below, you could get rid of all use of \"bit_mask\" in this loop and I think it would be marginally cleaner with:\n\n  report[idx] \u0026\u003d ~(0xff \u003c\u003c bit_shift)\n  report[idx] |\u003d value \u003c\u003c bit_shift;\n\nIMHO that makes it much more obvious what we\u0027re doing.",
+      "range": {
+        "startLine": 1100,
+        "startChar": 18,
+        "endLine": 1100,
+        "endChar": 26
+      },
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07495aa4_bc0b6b6f",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T17:46:37Z",
+      "side": 1,
+      "message": "OK, let me think...  So what\u0027s the point of bit_mask here?\n\nIt can\u0027t be to mask \"value\".  Above we always clear bits in \"value\" when we\u0027re done with them by right shifting.  ...and before calling this function we mask off any bits in \"value\" that weren\u0027t important.  That means that every bit left in \"value\" must be important.  ...and also means we can get rid of the \"\u0026 bit_mask\" below when ORing in \"value\".\n\nAh, it\u0027s to _clear_ bits in report[idx], right.  That\u0027s why we need it.\n\nSo we know for sure that there are \"n\" bits left in \"value\" to set and \"n \u003c\u003d 8\".  We also know that we might want to shift those bits before sticking them in.\n\nSo isn\u0027t the mask just:\n\n  bit_mask \u003d ((1U \u003c\u003c n) - 1) \u003c\u003c bit_shift;\n\nTo me that seems like it would be clearer and then you also don\u0027t need the \"size\" variable at all.  Since all math is done on int and then later cast to u8 I think we\u0027re not getting any weird u8 artifacts.  That would make your last test:\n\n  if (n) {\n    bit_mask \u003d ((1U \u003c\u003c n) - 1) \u003c\u003c bit_shift;\n    report[idx] \u0026\u003d ~bit_mask;\n    report[idx] |\u003d value \u003c\u003c bit_shift;\n  }\n\n...or cleaner IMHO since it makes the clear and the set more symmetric:\n\n  if (n) {\n    bit_mask \u003d ((1U \u003c\u003c n) - 1);\n    report[idx] \u0026\u003d ~(bit_mask \u003c\u003c bit_shift);\n    report[idx] |\u003d value \u003c\u003c bit_shift;\n  }\n\nAll of the above means no need for a \"size\" variable (which I found confusing anyway) and also no special \"size % 8\" test.\n\nTechnically you could probably then put this in the main loop (if you so wanted) by just saying\n\n  bit_mask \u003d ((1U \u003c\u003c min(n, 8)) - 1);\n\n...but I\u0027m not really sure if that\u0027s cleaner or not...",
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2752dead_c3f965e7",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-01-19T17:46:37Z",
+      "side": 1,
+      "message": "Optional:\n\nIf you don\u0027t want to make \"m\" a u64:\n\n  ...\n  n \u003d 32;\n  m \u003d ~0U;\n} else {\n  m \u003d 1U \u003c\u003c n;\n}",
+      "range": {
+        "startLine": 1130,
+        "startChar": 1,
+        "endLine": 1130,
+        "endChar": 21
+      },
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

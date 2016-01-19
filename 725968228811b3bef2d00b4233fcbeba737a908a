@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "07495aa4_873e1c07",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-01-19T19:24:58Z",
+      "side": 1,
+      "message": "The reason I have the bit_mask when ORin the value is that it handler the case where \"value\" variable holds \"extra\" bits, beyond \"n\". We do reset it in the caller, so maybe we should drop it, as long as we add a comment?",
+      "parentUuid": "07495aa4_bc0b6b6f",
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2752dead_c3f965e7",
         "filename": "drivers/hid/hid-core.c",
         "patchSetId": 2
@@ -76,6 +94,30 @@
       "writtenOn": "2016-01-19T17:46:37Z",
       "side": 1,
       "message": "Optional:\n\nIf you don\u0027t want to make \"m\" a u64:\n\n  ...\n  n \u003d 32;\n  m \u003d ~0U;\n} else {\n  m \u003d 1U \u003c\u003c n;\n}",
+      "range": {
+        "startLine": 1130,
+        "startChar": 1,
+        "endLine": 1130,
+        "endChar": 21
+      },
+      "revId": "725968228811b3bef2d00b4233fcbeba737a908a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "676db610_2ee606d4",
+        "filename": "drivers/hid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-01-19T19:24:58Z",
+      "side": 1,
+      "message": "That was in old code, I wanted to minimize changes.",
+      "parentUuid": "2752dead_c3f965e7",
       "range": {
         "startLine": 1130,
         "startChar": 1,

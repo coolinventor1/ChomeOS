@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87562a44_e3b9d093",
+        "filename": "security/keys/process_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-01-19T21:38:55Z",
+      "side": 1,
+      "message": "Aside: Theoretically, this path could leak keyring too if install_session_keyring_to_cred(new, keyring) failed, but install_session_keyring_to_cred can only fail if keyring\u003d\u003dNULL, which is impossible here.",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 803,
+        "endChar": 14
+      },
+      "revId": "953a6f3061593c9e8639152e14b12983a55d786b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

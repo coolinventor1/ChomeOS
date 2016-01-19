@@ -246,6 +246,12 @@ static int skl_resume(struct device *dev)
 	struct hdac_bus *bus = ebus_to_hbus(ebus);
 	int ret;
 
+	ret = snd_hdac_display_power(bus, true);
+	if (ret < 0) {
+		dev_err(bus->dev, "Cannot turn on display power on i915\n");
+		return ret;
+	}
+
 	/*
 	 * resume only when we are not in suspend active, otherwise need to
 	 * restore the device

@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2752dead_99918c1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-01-19T19:32:07Z",
+      "side": 1,
+      "message": "-\u003e \"for SD too\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "63c25df02ddde5092cdef5d5daca9cbcb9584b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e759a674_c8a9429c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -19,6 +42,23 @@
         "endLine": 9,
         "endChar": 58
       },
+      "revId": "63c25df02ddde5092cdef5d5daca9cbcb9584b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c75ca266_fc516f61",
+        "filename": "drivers/mmc/host/sdhci-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-01-19T19:32:07Z",
+      "side": 1,
+      "message": "Why not\n\n struct sdhci_pci_fixes sdhci_intel_byt_sd\n\nin sdhci-pci.c as well?",
       "revId": "63c25df02ddde5092cdef5d5daca9cbcb9584b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

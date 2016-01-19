@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "274e5eac_58599083",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-01-19T22:47:30Z",
+      "side": 1,
+      "message": "Why is this a DT property, yet in the previous patch we enabled MULTI_MASTER_MODE on every generation of the I2C controller that supports it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "a7e81e57cb7835553a278781240177638b498c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07495aa4_07da0c6c",
         "filename": "drivers/i2c/busses/i2c-tegra.c",
         "patchSetId": 4

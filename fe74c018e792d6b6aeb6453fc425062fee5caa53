@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "47d51232_d3eeec6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-01-20T10:02:04Z",
+      "side": 1,
+      "message": "(cherry picked from commit 5ff46f7923b87f6cc5d5d66df08c9b6379a0461e\n\npatchdiff is not happy ,-)",
+      "revId": "fe74c018e792d6b6aeb6453fc425062fee5caa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67da1666_c8dbd311",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

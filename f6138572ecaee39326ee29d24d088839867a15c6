@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e7e60628_159b3637",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-01-20T07:22:28Z",
+      "side": 1,
+      "message": "Hi Srini,\n\nath10k_debug_fw_stats_process, ath10k_debug_fw_stats_request is protected by spinlock(data_lock), but we can do some testing like continuously cat for fw_stats and see if this scenario happens\n\nregards\nshafi",
+      "parentUuid": "274e5eac_4eb715a0",
+      "revId": "f6138572ecaee39326ee29d24d088839867a15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "676db610_a4afe04e",
         "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-01-14T22:30:29Z",
       "side": 1,
       "message": "Since this feature is about extending the peer stats,, does it makes sense to call this WM_SERVICE_PEER_STATS_EXT ?",
+      "revId": "f6138572ecaee39326ee29d24d088839867a15c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27e49e25_1206ac34",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1144454
+      },
+      "writtenOn": "2016-01-20T07:22:28Z",
+      "side": 1,
+      "message": "agreed, but we are keeping the names as much as close to firmware wmi enumeration for ease of mapping",
+      "parentUuid": "676db610_a4afe04e",
       "revId": "f6138572ecaee39326ee29d24d088839867a15c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

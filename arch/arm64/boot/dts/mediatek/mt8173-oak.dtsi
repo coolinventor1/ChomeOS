@@ -188,7 +188,7 @@
 };
 
 &hdmi_phy {
-	mediatek,ibias = <0x2e>;
+	mediatek,ibias = <0x3f>;
 };
 
 &hdmi0 {

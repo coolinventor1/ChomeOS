@@ -506,6 +506,14 @@
 			status = "disabled";
 		};
 
+                gce: gce@10212000 {
+                        compatible = "mediatek,mt8173-gce";
+                        reg = <0 0x10212000 0 0x1000>;
+                        interrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_LOW>;
+                        clocks = <&infracfg CLK_INFRA_GCE>;
+                        clock-names = "gce";
+                };
+
 		mipi_tx0: mipi-dphy@10215000 {
 			compatible = "mediatek,mt8173-mipi-tx";
 			reg = <0 0x10215000 0 0x1000>;
@@ -907,6 +915,8 @@
 			reg = <0 0x14000000 0 0x1000>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			#clock-cells = <1>;
+
+			mediatek,gce = <&gce>;
 		};
 
 		ovl0: ovl@1400c000 {

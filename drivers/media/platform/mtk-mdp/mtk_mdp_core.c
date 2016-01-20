@@ -734,6 +734,31 @@ static void mtk_mdp_clock_off(struct mtk_mdp_dev *mdp)
 	mtk_smi_larb_put(mdp->larb[1]);
 }
 
+static void mtk_wdt_worker(struct work_struct *work)
+{
+	struct mtk_mdp_dev *mdp =
+			container_of(work, struct mtk_mdp_dev, wdt_work);
+	int i;
+
+	for (i = 0; i < MTK_MDP_MAX_CTX; i++) {
+		struct mtk_mdp_ctx *ctx;
+
+		ctx = mdp->ctx[i];
+		if (ctx == NULL)
+			continue;
+
+		dev_dbg(&mdp->pdev->dev, "set ctx%d as error state\n", i);
+		mtk_mdp_ctx_error(ctx);
+	}
+}
+
+static void mtk_mdp_reset_handler(void *priv)
+{
+	struct mtk_mdp_dev *mdp = priv;
+
+	queue_work(mdp->wdt_wq, &mdp->wdt_work);
+}
+
 static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
@@ -766,6 +791,14 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 		goto err_alloc_workqueue;
 	}
 
+	mdp->wdt_wq = create_singlethread_workqueue("mdp_wdt_wq");
+	if (!mdp->wdt_wq) {
+		dev_err(&pdev->dev, "unable to alloc wdt workqueue\n");
+		ret = -ENOMEM;
+		goto err_alloc_wdt_wq;
+	}
+	INIT_WORK(&mdp->wdt_work, mtk_wdt_worker);
+
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register v4l2 device\n");
@@ -780,6 +813,8 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+	vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
+			    VPU_RST_MDP);
 
 	platform_set_drvdata(pdev, mdp);
 
@@ -801,6 +836,9 @@ err_m2m_register:
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
 err_dev_register:
+	destroy_workqueue(mdp->wdt_wq);
+
+err_alloc_wdt_wq:
 	destroy_workqueue(mdp->workqueue);
 
 err_alloc_workqueue:
@@ -819,6 +857,8 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
 	vb2_dma_contig_cleanup_ctx(mdp->alloc_ctx);
+	flush_workqueue(mdp->wdt_wq);
+	destroy_workqueue(mdp->wdt_wq);
 	flush_workqueue(mdp->workqueue);
 	destroy_workqueue(mdp->workqueue);
 

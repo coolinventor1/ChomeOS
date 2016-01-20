@@ -252,6 +252,8 @@ struct mtk_mdp_hw_clks {
  * @ctx:	array of driver context
  * @ctx_mask:	used to mark which contexts are opened
  * @ctx_num:	counter of driver context
+ * @wdt_wq:	work queue for VPU watchdog
+ * @wdt_work:	worker for VPU watchdog
  */
 struct mtk_mdp_dev {
 	struct mutex			lock;
@@ -272,6 +274,8 @@ struct mtk_mdp_dev {
 	struct mtk_mdp_ctx		*ctx[MTK_MDP_MAX_CTX];
 	unsigned long		ctx_mask[BITS_TO_LONGS(MTK_MDP_MAX_CTX)];
 	int				ctx_num;
+	struct workqueue_struct		*wdt_wq;
+	struct work_struct		wdt_work;
 };
 
 /**

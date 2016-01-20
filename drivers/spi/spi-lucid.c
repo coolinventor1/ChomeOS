@@ -803,11 +803,11 @@ static int lucid_spi_get_gpio(struct lucid_spi *lucid_spi,
 				      of_name, of_num);
 			goto undo_gpio_request;
 		}
-		gpio_set_value(*gpio_num, 1);
+		gpio_set_value(*gpio_num, output_value);
 	} else {
 		err = gpio_direction_input(*gpio_num);
 		if (err) {
-			lucid_spi_err("Unabel to set %s %d GPIO to input",
+			lucid_spi_err("Unable to set %s %d GPIO to input",
 				      of_name, of_num);
 			goto undo_gpio_request;
 		}
@@ -880,7 +880,7 @@ static int lucid_spi_gpio_setup(struct lucid_spi *lucid_spi)
 	// function checks for non-negative values, so the error checking can
 	// be grouped.
 	err = lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,reset-gpio", 0,
-				 true, 1, &lucid_spi->reset_gpio_num);
+				 true, 0, &lucid_spi->reset_gpio_num);
 	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,int-gpio", 0,
 				  false, 0, &lucid_spi->irq_gpio_num);
 	err |= lucid_spi_get_gpio(lucid_spi, "lucidsensorhub,board_id-gpio", 0,

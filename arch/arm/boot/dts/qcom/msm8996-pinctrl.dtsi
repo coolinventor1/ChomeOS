@@ -2529,7 +2529,7 @@
 				pins = "gpio115";
 				bias-pull-up;
 				drive-strength = <12>;
-				output-high;
+				output-low;
 			};
 		};
 

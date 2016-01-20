@@ -1039,6 +1039,10 @@ static int lucid_spi_remove(struct spi_device *spi_dev)
 	struct lucid_spi *lucid_spi = spi_get_drvdata(spi_dev);
 	lucid_spi_info("SPI remove");
 	lucid_spi_undo_gpio(lucid_spi);
+	device_destroy(lucid_spi->dev_class, lucid_spi->devt);
+	class_destroy(lucid_spi->dev_class);
+	unregister_chrdev_region(lucid_spi->devt, 1);
+	cdev_del(&lucid_spi->cdev);
 	return 0;
 }
 

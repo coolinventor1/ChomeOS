@@ -385,6 +385,7 @@
 	enable-sdio-wakeup;
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;
+	dvfs-support;
 	non-removable;
 };
 

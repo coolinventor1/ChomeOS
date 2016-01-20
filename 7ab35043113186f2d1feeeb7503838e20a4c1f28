@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "07f95afe_db525316",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-01-20T18:41:35Z",
+      "side": 1,
+      "message": "nit: ASoC",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "7ab35043113186f2d1feeeb7503838e20a4c1f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07f95afe_fb4d8f74",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

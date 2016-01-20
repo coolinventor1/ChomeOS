@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "07df9a57_2e1b8760",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-01-20T10:05:58Z",
+      "side": 1,
+      "message": "ahh thanks for catching this XD",
+      "parentUuid": "47d51232_d3eeec6c",
+      "revId": "fe74c018e792d6b6aeb6453fc425062fee5caa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67da1666_c8dbd311",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "67da1666_a8e087b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-01-20T10:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67da1666_c8dbd311",
+      "revId": "fe74c018e792d6b6aeb6453fc425062fee5caa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c712e2d7_cc907f3a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2016-01-20T09:56:13Z",
       "side": 1,
       "message": "We usually put that note in [brackets] right after the cherry-pick line.",
+      "revId": "fe74c018e792d6b6aeb6453fc425062fee5caa53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e70fe6af_cdc99dd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-01-20T10:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c712e2d7_cc907f3a",
       "revId": "fe74c018e792d6b6aeb6453fc425062fee5caa53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

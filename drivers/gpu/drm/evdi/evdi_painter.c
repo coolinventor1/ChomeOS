@@ -428,9 +428,8 @@ void evdi_painter_connect(struct evdi_device *evdi,
 
 	new_edid = krealloc(painter->edid, edid_length, GFP_KERNEL);
 	if (new_edid) {
-		painter->edid_length = edid_length;
 		painter->edid = new_edid;
-
+		painter->edid_length = edid_length;
 		dummy = copy_from_user(painter->edid, edid, edid_length);
 		(void)dummy;
 		EVDI_DEBUG("(dev=%d) Edid (3 bytes): %02x %02x %02x\n",
@@ -438,10 +437,9 @@ void evdi_painter_connect(struct evdi_device *evdi,
 			   painter->edid->header[0],
 			   painter->edid->header[1],
 			   painter->edid->header[2]);
-
 		painter->is_connected = true;
 	} else
-		EVDI_FATAL("Failed to read edid!\n");
+		EVDI_FATAL("Failed to read edid\n");
 
 	painter_unlock(painter);
 

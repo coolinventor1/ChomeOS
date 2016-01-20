@@ -36,6 +36,8 @@
 #include <linux/mmc/sd.h>
 #include <linux/mmc/sdio.h>
 
+#include "mtk_sdio_dvfs.h"
+
 #define MAX_BD_NUM          1024
 
 /*--------------------------------------------------------------------------*/
@@ -327,6 +329,21 @@ struct msdc_host {
 	u32 hs400_ds_delay;
 	struct msdc_save_para save_para; /* used when gate HCLK */
 };
+
+#ifdef MTK_SDIO_SUPPORT_DVFS
+static struct mmc_info sdio_info[MAX_MMC_NUM];
+static int active_sdio_num = 0;
+
+static void init_sdio_info(void) 
+{
+	int i;
+	
+	for (i = 0; i < MAX_MMC_NUM; i++) {
+		sdio_info[i].mmc = NULL;
+		sdio_info[i].tuned = false;
+	}
+}
+#endif
 
 static void sdr_set_bits(void __iomem *reg, u32 bs)
 {
@@ -1430,6 +1447,175 @@ out:
 	return ret;
 }
 
+#ifdef MTK_SDIO_SUPPORT_DVFS
+static void tune_sdio_parameters(struct mmc_info *sdio_info, int vol_idx)
+{
+	int cmd_err;
+	int i, ret;
+	u32 opcode;
+	struct mmc_host *mmc;
+	struct msdc_host *host;
+	struct sdio_tuned_parameters *paras;
+
+	if (!sdio_info || !sdio_info->mmc || 
+		vol_idx < 0 || vol_idx > MAX_SUPPORT_VOLTAGE_NUM)
+		return;
+
+	mmc = sdio_info->mmc;
+	host = mmc_priv(mmc);
+	opcode = MMC_SEND_TUNING_BLOCK;
+	paras = &sdio_info->paras[vol_idx];
+
+	paras->rise_cmdrdly = 0;
+	paras->fall_cmdrdly = 0;
+	
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_CMDRDLY, i);
+		mmc_send_tuning(mmc, opcode, &cmd_err);
+		if (!cmd_err)
+			paras->rise_cmdrdly |= (1 << i);
+	}
+
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+	for (i = 0; i < PAD_DELAY_MAX; i++) {
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_CMDRDLY, i);
+		mmc_send_tuning(mmc, opcode, &cmd_err);
+		if (!cmd_err)
+			paras->fall_cmdrdly |= (1 << i);
+	}
+
+	paras->rise_datrrdly = 0;
+	paras->fall_datrrdly = 0;
+		
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+	sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	for (i = 0 ; i < PAD_DELAY_MAX; i++) {
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_DATRRDLY, i);
+		ret = mmc_send_tuning(mmc, opcode, NULL);
+		if (!ret)
+			paras->rise_datrrdly |= (1 << i);
+	}
+
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+	sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+	for (i = 0; i < PAD_DELAY_MAX; i++) {
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_DATRRDLY, i);
+		ret = mmc_send_tuning(mmc, opcode, NULL);
+		if (!ret)
+			paras->fall_datrrdly |= (1 << i);
+	}
+
+	sdio_info->tuned = true;
+	pr_err("tune paras:  mmc:%p, vol_idx:%d [cmd_r:0x%x, cmd_f:0x%x, dat_r:0x%x, dat_f:0x%x]",
+		sdio_info->mmc, vol_idx, 
+		paras->rise_cmdrdly, paras->fall_cmdrdly,
+		paras->rise_datrrdly, paras->fall_datrrdly);
+}
+
+static void apply_sdio_parameters(struct mmc_info *sdio_info, int vol_idx)
+{
+	struct mmc_host *mmc;
+	struct msdc_host *host;
+	struct msdc_delay_phase final_rise_delay, final_fall_delay;
+	struct sdio_tuned_parameters *paras;
+	u8 final_maxlen;
+	
+	if (!sdio_info || !sdio_info->mmc || !sdio_info->tuned ||  
+		vol_idx < 0 || vol_idx > MAX_SUPPORT_VOLTAGE_NUM)
+		return;
+
+	mmc = sdio_info->mmc;	
+	host = mmc_priv(mmc);
+	paras = &sdio_info->paras[vol_idx];	
+
+	final_rise_delay = get_best_delay(host, paras->rise_cmdrdly);
+	final_fall_delay = get_best_delay(host, paras->fall_cmdrdly);
+
+	final_maxlen = max(final_rise_delay.maxlen, final_fall_delay.maxlen);
+	if (final_maxlen == final_rise_delay.maxlen) {
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_set_field(host->base + MSDC_PAD_TUNE, MSDC_PAD_TUNE_CMDRDLY,
+			      final_rise_delay.final_phase);
+	} else {
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_RSPL);
+		sdr_set_field(host->base + MSDC_PAD_TUNE, MSDC_PAD_TUNE_CMDRDLY,
+			      final_fall_delay.final_phase);
+	}
+
+	final_rise_delay = get_best_delay(host, paras->rise_datrrdly);
+	final_fall_delay = get_best_delay(host, paras->fall_datrrdly);
+
+	final_maxlen = max(final_rise_delay.maxlen, final_fall_delay.maxlen);
+	/* Rising edge is more stable, prefer to use it */
+	if (final_rise_delay.maxlen >= 10)
+		final_maxlen = final_rise_delay.maxlen;
+	if (final_maxlen == final_rise_delay.maxlen) {
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+		sdr_clr_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_DATRRDLY,
+			      final_rise_delay.final_phase);
+	} else {
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_DSPL);
+		sdr_set_bits(host->base + MSDC_IOCON, MSDC_IOCON_W_DSPL);
+		sdr_set_field(host->base + MSDC_PAD_TUNE,
+			      MSDC_PAD_TUNE_DATRRDLY,
+			      final_fall_delay.final_phase);
+	}
+
+	pr_err("apply paras:  mmc:%p, vol_idx:%d [cmd_r:0x%x, cmd_f:0x%x, dat_r:0x%x, dat_f:0x%x]",
+		sdio_info->mmc, vol_idx, 
+		paras->rise_cmdrdly, paras->fall_cmdrdly,
+		paras->rise_datrrdly, paras->fall_datrrdly);
+}
+ 
+void sdio_prepare_for_vcore_change(void)
+{
+	int i;
+
+	pr_err("sdio_prepare_for_vcore_change claim host sdio_num:%d!!\n", active_sdio_num);
+	for (i = 0; i < active_sdio_num; i++) {
+		mmc_claim_host(sdio_info[i].mmc);
+	}
+	pr_err("sdio_prepare_for_vcore_change claim host OK!!\n");
+}
+EXPORT_SYMBOL(sdio_prepare_for_vcore_change);
+
+void sdio_notified_for_vcore_changed(int voltage)
+{
+	int i;
+	int index;
+
+	pr_err("sdio_notified_for_vcore_changed voltage:%d sdio_num:%d\n", voltage, active_sdio_num);
+	switch (voltage) {
+		case HIGH_VOLTAGE:
+			index = 0;
+			break;
+		case LOWER_VOLTAGE:
+			index = 1;
+			break;
+		default:
+			index = -1;
+			break;
+	}
+
+	for (i = 0; i < active_sdio_num; i++) {
+		mmc_release_host(sdio_info[i].mmc);
+		
+		if (!sdio_info[i].tuned)
+			tune_sdio_parameters(&sdio_info[i], index);	
+		apply_sdio_parameters(&sdio_info[i], index);
+	}
+	pr_err("sdio_notified_for_vcore_changed voltage:%d sdio_num:%d OK!!!\n", voltage, active_sdio_num);
+}
+EXPORT_SYMBOL(sdio_notified_for_vcore_changed);
+#endif
+
 static int msdc_prepare_hs400_tuning(struct mmc_host *mmc, struct mmc_ios *ios)
 {
 	struct msdc_host *host = mmc_priv(mmc);
@@ -1534,6 +1720,16 @@ static int msdc_drv_probe(struct platform_device *pdev)
 				  &host->hs400_ds_delay))
 		dev_dbg(&pdev->dev, "hs400-ds-delay: %x\n",
 			host->hs400_ds_delay);
+
+#ifdef MTK_SDIO_SUPPORT_DVFS
+	if (of_property_read_bool(pdev->dev.of_node, "dvfs-support")) {
+		pr_err("----ymao support dvfs ....");
+		if (!active_sdio_num)
+			init_sdio_info();
+		sdio_info[active_sdio_num].mmc = mmc;
+		active_sdio_num++; 
+	}
+#endif
 
 	host->dev = &pdev->dev;
 	host->mmc = mmc;

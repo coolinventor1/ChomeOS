@@ -70,6 +70,24 @@
       "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b40b5e17_9e57dd4f",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-21T20:44:46Z",
+      "side": 1,
+      "message": "But these points don\u0027t matter, since you initialize it every time you call this function.",
+      "parentUuid": "940e5a27_3ac45d19",
+      "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

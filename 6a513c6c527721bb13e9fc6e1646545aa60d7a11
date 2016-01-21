@@ -88,6 +88,24 @@
       "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4f27e53_8612eea4",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1114349
+      },
+      "writtenOn": "2016-01-21T21:00:32Z",
+      "side": 1,
+      "message": "yeah true. Technically it shouldn\u0027t matter much since whenever we get into this function we always init with some value and no other function can use it. May be i just added for more safely. So either with or without static this should work.",
+      "parentUuid": "b40b5e17_9e57dd4f",
+      "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

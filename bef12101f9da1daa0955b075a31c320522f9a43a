@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4eb7261_8a754fac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-21T22:59:36Z",
+      "side": 1,
+      "message": "UPSTREAM:\n\nPlease create this patch using:\n\ngit cherry-pick -x -s e752577ed7bf55c81e10343fced8b378cda2b63b",
+      "revId": "bef12101f9da1daa0955b075a31c320522f9a43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4eb7261_4a7f478a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-21T22:59:36Z",
+      "side": 1,
+      "message": "Still needs BUG\u003d / TEST\u003d",
+      "revId": "bef12101f9da1daa0955b075a31c320522f9a43a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

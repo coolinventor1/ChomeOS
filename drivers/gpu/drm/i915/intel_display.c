@@ -15735,11 +15735,33 @@ void intel_modeset_gem_init(struct drm_device *dev)
 int intel_connector_register(struct drm_connector *connector)
 {
 	struct intel_connector *intel_connector = to_intel_connector(connector);
-	int ret;
+	struct intel_encoder *intel_encoder = intel_connector->encoder;
+	struct drm_encoder *encoder = &intel_encoder->base;
+	struct drm_device *dev = connector->dev;
+	struct drm_i915_private *dev_priv = dev->dev_private;
+	int ret, ddc_bus;
 
 	ret = intel_backlight_device_register(intel_connector);
 	if (ret)
 		goto err;
+
+	if (intel_encoder == NULL)
+		return 0;
+
+	switch (intel_encoder->type) {
+	case INTEL_OUTPUT_ANALOG:
+		ddc_bus = dev_priv->vbt.crt_ddc_pin;
+		break;
+	case INTEL_OUTPUT_HDMI:
+		ddc_bus = enc_to_intel_hdmi(encoder)->ddc_bus;
+		break;
+	default:
+		ddc_bus = -1;
+		break;
+	}
+
+	if (ddc_bus != -1)
+		intel_i2c_register(dev, connector, ddc_bus);
 
 	return 0;
 

@@ -329,7 +329,7 @@ struct kbase_ext_res {
 
 #ifdef CONFIG_SYNC
 struct kbase_sync_fence_waiter;
-typedef void (*kbase_sync_callback_t)(struct sync_fence *fence,
+typedef void (*kbase_sync_callback_t)(struct sync_file *fence,
 				     struct kbase_sync_fence_waiter *waiter);
 
 /**
@@ -374,7 +374,7 @@ struct kbase_jd_atom {
 	struct fence *rendered_fence;
 #endif				/* CONFIG_DRM_DMA_SYNC */
 #ifdef CONFIG_SYNC
-	struct sync_fence *fence;
+	struct sync_file *fence;
 	struct kbase_sync_fence_waiter sync_waiter;
 #endif				/* CONFIG_SYNC */
 

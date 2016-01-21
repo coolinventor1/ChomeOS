@@ -221,7 +221,7 @@ static void kbase_fence_wait_worker(struct work_struct *data)
 	complete_soft_job(katom);
 }
 
-static void kbase_fence_wait_callback(struct sync_fence *fence, struct kbase_sync_fence_waiter *waiter)
+static void kbase_fence_wait_callback(struct sync_file *fence, struct kbase_sync_fence_waiter *waiter)
 {
 	struct kbase_jd_atom *katom = container_of(waiter, struct kbase_jd_atom, sync_waiter);
 	struct kbase_context *kctx;
@@ -267,7 +267,7 @@ static int kbase_sync_fence_wake_up_wq(wait_queue_t *curr, unsigned mode,
 	return 1;
 }
 
-static int kbase_sync_fence_wait_async(struct sync_fence *fence,
+static int kbase_sync_fence_wait_async(struct sync_file *fence,
 				      struct kbase_sync_fence_waiter *waiter)
 {
 	int err = atomic_read(&fence->status);
@@ -294,7 +294,7 @@ static int kbase_sync_fence_wait_async(struct sync_fence *fence,
 	return !err;
 }
 
-static int kbase_sync_fence_cancel_async(struct sync_fence *fence,
+static int kbase_sync_fence_cancel_async(struct sync_file *fence,
 					struct kbase_sync_fence_waiter *waiter)
 {
 	unsigned long flags;
@@ -1188,7 +1188,7 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 		KBASE_DEBUG_ASSERT(katom->fence != NULL);
 		katom->event_code = kbase_fence_trigger(katom, katom->event_code == BASE_JD_EVENT_DONE ? 0 : -EFAULT);
 		/* Release the reference as we don't need it any more */
-		sync_fence_put(katom->fence);
+		sync_file_put(katom->fence);
 		katom->fence = NULL;
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
@@ -1272,7 +1272,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 			if (fd < 0)
 				return -EINVAL;
 
-			katom->fence = sync_fence_fdget(fd);
+			katom->fence = sync_file_fdget(fd);
 
 			if (katom->fence == NULL) {
 				/* The only way the fence can be NULL is if userspace closed it for us.
@@ -1295,7 +1295,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 				return -EINVAL;
 
 			/* Get a reference to the fence object */
-			katom->fence = sync_fence_fdget(fence.basep.fd);
+			katom->fence = sync_file_fdget(fence.basep.fd);
 			if (katom->fence == NULL)
 				return -EINVAL;
 		}
@@ -1337,13 +1337,13 @@ void kbase_finish_soft_job(struct kbase_jd_atom *katom)
 		if (katom->fence) {
 			kbase_fence_trigger(katom, katom->event_code ==
 					BASE_JD_EVENT_DONE ? 0 : -EFAULT);
-			sync_fence_put(katom->fence);
+			sync_file_put(katom->fence);
 			katom->fence = NULL;
 		}
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
 		/* Release the reference to the fence object */
-		sync_fence_put(katom->fence);
+		sync_file_put(katom->fence);
 		katom->fence = NULL;
 		break;
 #endif				/* CONFIG_SYNC */

@@ -358,8 +358,8 @@ struct kbase_jd_atom {
 	struct fence *rendered_fence;
 #endif				/* CONFIG_DRM_DMA_SYNC */
 #ifdef CONFIG_SYNC
-	struct sync_fence *fence;
-	struct sync_fence_waiter sync_waiter;
+	struct sync_file *fence;
+	struct sync_file_waiter sync_waiter;
 #endif				/* CONFIG_SYNC */
 
 	/* Note: refer to kbasep_js_atom_retained_state, which will take a copy of some of the following members */

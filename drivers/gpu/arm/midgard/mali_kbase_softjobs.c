@@ -221,7 +221,7 @@ static void kbase_fence_wait_worker(struct work_struct *data)
 	complete_soft_job(katom);
 }
 
-static void kbase_fence_wait_callback(struct sync_fence *fence, struct sync_fence_waiter *waiter)
+static void kbase_fence_wait_callback(struct sync_file *fence, struct sync_file_waiter *waiter)
 {
 	struct kbase_jd_atom *katom = container_of(waiter, struct kbase_jd_atom, sync_waiter);
 	struct kbase_context *kctx;
@@ -260,9 +260,9 @@ static int kbase_fence_wait(struct kbase_jd_atom *katom)
 	KBASE_DEBUG_ASSERT(NULL != katom);
 	KBASE_DEBUG_ASSERT(NULL != katom->kctx);
 
-	sync_fence_waiter_init(&katom->sync_waiter, kbase_fence_wait_callback);
+	sync_file_waiter_init(&katom->sync_waiter, kbase_fence_wait_callback);
 
-	ret = sync_fence_wait_async(katom->fence, &katom->sync_waiter);
+	ret = sync_file_wait_async(katom->fence, &katom->sync_waiter);
 
 	if (ret == 1) {
 		/* Already signalled */
@@ -285,7 +285,7 @@ static int kbase_fence_wait(struct kbase_jd_atom *katom)
 
 static void kbase_fence_cancel_wait(struct kbase_jd_atom *katom)
 {
-	if (sync_fence_cancel_async(katom->fence, &katom->sync_waiter) != 0) {
+	if (sync_file_cancel_async(katom->fence, &katom->sync_waiter) != 0) {
 		/* The wait wasn't cancelled - leave the cleanup for kbase_fence_wait_callback */
 		return;
 	}
@@ -1125,7 +1125,7 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 		KBASE_DEBUG_ASSERT(katom->fence != NULL);
 		katom->event_code = kbase_fence_trigger(katom, katom->event_code == BASE_JD_EVENT_DONE ? 0 : -EFAULT);
 		/* Release the reference as we don't need it any more */
-		sync_fence_put(katom->fence);
+		sync_file_put(katom->fence);
 		katom->fence = NULL;
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
@@ -1209,7 +1209,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 			if (fd < 0)
 				return -EINVAL;
 
-			katom->fence = sync_fence_fdget(fd);
+			katom->fence = sync_file_fdget(fd);
 
 			if (katom->fence == NULL) {
 				/* The only way the fence can be NULL is if userspace closed it for us.
@@ -1232,7 +1232,7 @@ int kbase_prepare_soft_job(struct kbase_jd_atom *katom)
 				return -EINVAL;
 
 			/* Get a reference to the fence object */
-			katom->fence = sync_fence_fdget(fence.basep.fd);
+			katom->fence = sync_file_fdget(fence.basep.fd);
 			if (katom->fence == NULL)
 				return -EINVAL;
 		}
@@ -1274,13 +1274,13 @@ void kbase_finish_soft_job(struct kbase_jd_atom *katom)
 		if (katom->fence) {
 			kbase_fence_trigger(katom, katom->event_code ==
 					BASE_JD_EVENT_DONE ? 0 : -EFAULT);
-			sync_fence_put(katom->fence);
+			sync_file_put(katom->fence);
 			katom->fence = NULL;
 		}
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
 		/* Release the reference to the fence object */
-		sync_fence_put(katom->fence);
+		sync_file_put(katom->fence);
 		katom->fence = NULL;
 		break;
 #endif				/* CONFIG_SYNC */

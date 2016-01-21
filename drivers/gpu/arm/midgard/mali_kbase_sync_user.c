@@ -74,7 +74,7 @@ int kbase_stream_create_fence(int tl_fd)
 {
 	struct sync_timeline *tl;
 	struct sync_pt *pt;
-	struct sync_fence *fence;
+	struct sync_file *fence;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 7, 0)
 	struct files_struct *files;
 	struct fdtable *fdt;
@@ -99,7 +99,7 @@ int kbase_stream_create_fence(int tl_fd)
 		goto out;
 	}
 
-	fence = sync_fence_create("mali_fence", pt);
+	fence = sync_file_create("mali_fence", pt);
 	if (!fence) {
 		sync_pt_free(pt);
 		fd = -EFAULT;
@@ -112,13 +112,13 @@ int kbase_stream_create_fence(int tl_fd)
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 7, 0)
 	fd = get_unused_fd_flags(O_RDWR | O_CLOEXEC);
 	if (fd < 0) {
-		sync_fence_put(fence);
+		sync_file_put(fence);
 		goto out;
 	}
 #else
 	fd = get_unused_fd();
 	if (fd < 0) {
-		sync_fence_put(fence);
+		sync_file_put(fence);
 		goto out;
 	}
 
@@ -134,7 +134,7 @@ int kbase_stream_create_fence(int tl_fd)
 #endif  /* LINUX_VERSION_CODE >= KERNEL_VERSION(3, 7, 0) */
 
 	/* bind fence to the new fd */
-	sync_fence_install(fence, fd);
+	sync_file_install(fence, fd);
 
  out:
 	fput(tl_file);
@@ -144,13 +144,13 @@ int kbase_stream_create_fence(int tl_fd)
 
 int kbase_fence_validate(int fd)
 {
-	struct sync_fence *fence;
+	struct sync_file *fence;
 
-	fence = sync_fence_fdget(fd);
+	fence = sync_file_fdget(fd);
 	if (!fence)
 		return -EINVAL;
 
-	sync_fence_put(fence);
+	sync_file_put(fence);
 	return 0;
 }
 

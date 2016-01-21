@@ -194,7 +194,7 @@ static enum base_jd_event_code kbase_fence_trigger(struct kbase_jd_atom *katom, 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
 	pt = list_first_entry(&katom->fence->pt_list_head, struct sync_pt, pt_list);
 #else
-	pt = container_of(katom->fence->cbs[0].sync_pt, struct sync_pt, base);
+	pt = container_of(katom->fence->cbs[0].fence, struct sync_pt, base);
 #endif
 	timeline = sync_pt_parent(pt);
 

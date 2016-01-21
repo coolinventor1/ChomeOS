@@ -73,7 +73,7 @@ int kbase_stream_create(const char *name, int *const out_fd)
 int kbase_stream_create_fence(int tl_fd)
 {
 	struct sync_timeline *tl;
-	struct sync_pt *pt;
+	struct fence *pt;
 	struct sync_file *fence;
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 7, 0)
 	struct files_struct *files;
@@ -101,7 +101,7 @@ int kbase_stream_create_fence(int tl_fd)
 
 	fence = sync_file_create("mali_fence", pt);
 	if (!fence) {
-		sync_pt_free(pt);
+		fence_put(pt);
 		fd = -EFAULT;
 		goto out;
 	}

@@ -29,7 +29,7 @@ struct mali_sync_timeline {
 };
 
 struct mali_sync_pt {
-	struct sync_pt pt;
+	struct fence pt;
 	int order;
 	int result;
 };
@@ -39,16 +39,16 @@ static struct mali_sync_timeline *to_mali_sync_timeline(struct sync_timeline *ti
 	return container_of(timeline, struct mali_sync_timeline, timeline);
 }
 
-static struct mali_sync_pt *to_mali_sync_pt(struct sync_pt *pt)
+static struct mali_sync_pt *to_mali_sync_pt(struct fence *pt)
 {
 	return container_of(pt, struct mali_sync_pt, pt);
 }
 
-static struct sync_pt *timeline_dup(struct sync_pt *pt)
+static struct fence *timeline_dup(struct fence *pt)
 {
 	struct mali_sync_pt *mpt = to_mali_sync_pt(pt);
 	struct mali_sync_pt *new_mpt;
-	struct sync_pt *new_pt = sync_pt_create(sync_pt_parent(pt), sizeof(struct mali_sync_pt));
+	struct fence *new_pt = sync_pt_create(fence_parent(pt), sizeof(struct mali_sync_pt));
 
 	if (!new_pt)
 		return NULL;
@@ -60,10 +60,10 @@ static struct sync_pt *timeline_dup(struct sync_pt *pt)
 	return new_pt;
 }
 
-static int timeline_has_signaled(struct sync_pt *pt)
+static int timeline_has_signaled(struct fence *pt)
 {
 	struct mali_sync_pt *mpt = to_mali_sync_pt(pt);
-	struct mali_sync_timeline *mtl = to_mali_sync_timeline(sync_pt_parent(pt));
+	struct mali_sync_timeline *mtl = to_mali_sync_timeline(fence_parent(pt));
 	int result = mpt->result;
 
 	int diff = atomic_read(&mtl->signalled) - mpt->order;
@@ -74,7 +74,7 @@ static int timeline_has_signaled(struct sync_pt *pt)
 	return 0;
 }
 
-static int timeline_compare(struct sync_pt *a, struct sync_pt *b)
+static int timeline_compare(struct fence *a, struct fence *b)
 {
 	struct mali_sync_pt *ma = container_of(a, struct mali_sync_pt, pt);
 	struct mali_sync_pt *mb = container_of(b, struct mali_sync_pt, pt);
@@ -95,7 +95,7 @@ static void timeline_value_str(struct sync_timeline *timeline, char *str,
 	snprintf(str, size, "%d", atomic_read(&mtl->signalled));
 }
 
-static void pt_value_str(struct sync_pt *pt, char *str, int size)
+static void pt_value_str(struct fence *pt, char *str, int size)
 {
 	struct mali_sync_pt *mpt = to_mali_sync_pt(pt);
 
@@ -108,7 +108,7 @@ static struct sync_timeline_ops mali_timeline_ops = {
 	.has_signaled = timeline_has_signaled,
 	.compare = timeline_compare,
 	.timeline_value_str = timeline_value_str,
-	.pt_value_str       = pt_value_str,
+	.fence_value_str       = pt_value_str,
 };
 
 int kbase_sync_timeline_is_ours(struct sync_timeline *timeline)
@@ -133,9 +133,9 @@ struct sync_timeline *kbase_sync_timeline_alloc(const char *name)
 	return tl;
 }
 
-struct sync_pt *kbase_sync_pt_alloc(struct sync_timeline *parent)
+struct fence *kbase_sync_pt_alloc(struct sync_timeline *parent)
 {
-	struct sync_pt *pt = sync_pt_create(parent, sizeof(struct mali_sync_pt));
+	struct fence *pt = sync_pt_create(parent, sizeof(struct mali_sync_pt));
 	struct mali_sync_timeline *mtl = to_mali_sync_timeline(parent);
 	struct mali_sync_pt *mpt;
 
@@ -149,10 +149,10 @@ struct sync_pt *kbase_sync_pt_alloc(struct sync_timeline *parent)
 	return pt;
 }
 
-void kbase_sync_signal_pt(struct sync_pt *pt, int result)
+void kbase_sync_signal_pt(struct fence *pt, int result)
 {
 	struct mali_sync_pt *mpt = to_mali_sync_pt(pt);
-	struct mali_sync_timeline *mtl = to_mali_sync_timeline(sync_pt_parent(pt));
+	struct mali_sync_timeline *mtl = to_mali_sync_timeline(fence_parent(pt));
 	int signalled;
 	int diff;
 

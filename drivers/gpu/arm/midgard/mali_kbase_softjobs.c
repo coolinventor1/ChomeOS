@@ -179,7 +179,7 @@ static void complete_soft_job(struct kbase_jd_atom *katom)
 
 static enum base_jd_event_code kbase_fence_trigger(struct kbase_jd_atom *katom, int result)
 {
-	struct sync_pt *pt;
+	struct fence *pt;
 	struct sync_timeline *timeline;
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
@@ -194,9 +194,9 @@ static enum base_jd_event_code kbase_fence_trigger(struct kbase_jd_atom *katom, 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 17, 0)
 	pt = list_first_entry(&katom->fence->pt_list_head, struct sync_pt, pt_list);
 #else
-	pt = container_of(katom->fence->cbs[0].fence, struct sync_pt, base);
+	pt = katom->fence->cbs[0].fence;
 #endif
-	timeline = sync_pt_parent(pt);
+	timeline = fence_parent(pt);
 
 	if (!kbase_sync_timeline_is_ours(timeline)) {
 		/* Fence has a sync_pt which isn't ours! */

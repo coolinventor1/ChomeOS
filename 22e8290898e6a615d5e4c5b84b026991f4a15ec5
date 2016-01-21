@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141a6a67_539ee47b",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2132,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-01-21T02:02:29Z",
+      "side": 1,
+      "message": "Please add the updated strategy into the comment above the if() statement.",
+      "range": {
+        "startLine": 2131,
+        "startChar": 3,
+        "endLine": 2132,
+        "endChar": 40
+      },
+      "revId": "22e8290898e6a615d5e4c5b84b026991f4a15ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

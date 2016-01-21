@@ -52,6 +52,24 @@
       "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "940e5a27_3ac45d19",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1114349
+      },
+      "writtenOn": "2016-01-21T18:49:10Z",
+      "side": 1,
+      "message": "I should elaborated it better. Reason:\n1. It will always have the non junk value at init.\n2. It will contains the last stored count while returning instead of may be junk.",
+      "parentUuid": "07123a0e_f97f4f88",
+      "revId": "6a513c6c527721bb13e9fc6e1646545aa60d7a11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

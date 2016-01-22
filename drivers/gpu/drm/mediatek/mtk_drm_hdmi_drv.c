@@ -329,9 +329,8 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
 
 	hdmi->flt_n_5v_gpio = of_get_named_gpio(np, "flt_n_5v-gpios", 0);
 	if (hdmi->flt_n_5v_gpio < 0) {
-		dev_err(dev, "Failed to get flt_n_5v gpio: %d\n",
+		dev_dbg(dev, "Failed to get flt_n_5v gpio: %d\n",
 			hdmi->flt_n_5v_gpio);
-		return hdmi->flt_n_5v_gpio;
 	}
 
 	ret = mtk_hdmi_get_all_clk(hdmi, np);
@@ -600,6 +599,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	if (hdmi->flt_n_5v_gpio > 0) {
 	hdmi->flt_n_5v_irq = gpio_to_irq(hdmi->flt_n_5v_gpio);
 	if (hdmi->flt_n_5v_irq < 0) {
 		dev_err(dev, "hdmi->flt_n_5v_irq = %d\n",
@@ -615,6 +615,7 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 	if (ret) {
 		dev_err(dev, "Failed to register hdmi flt_n_5v interrupt\n");
 		return ret;
+	}
 	}
 
 	hdmi->phy = devm_phy_get(dev, "hdmi");

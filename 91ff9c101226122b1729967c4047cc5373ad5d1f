@@ -34,6 +34,24 @@
       "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74448688_1ef0adb7",
+        "filename": "net/mac80211-4.2/wpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-22T23:00:07Z",
+      "side": 1,
+      "message": "hmm. Not sure I understand this. without this change the exact same code sequence gets executed as if the RX_FLAG_PN_VALIDATED is not set.  \nThis change is just wrapping the entire  block of code under if (!status \u0026 RX_FLAG_PN_VALIDATED)  check .",
+      "parentUuid": "74c64632_94922c07",
+      "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

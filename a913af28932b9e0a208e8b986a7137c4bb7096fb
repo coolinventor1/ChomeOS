@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141a6a67_bcaaa5ed",
+        "filename": "drivers/gpu/drm/panel/panel-simple.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-01-22T00:02:20Z",
+      "side": 1,
+      "message": "Check with one of the panel guys if this is okay. I talked to John in the past about this, and having enough hblank is important for the display.",
+      "range": {
+        "startLine": 362,
+        "startChar": 21,
+        "endLine": 362,
+        "endChar": 22
+      },
+      "revId": "a913af28932b9e0a208e8b986a7137c4bb7096fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

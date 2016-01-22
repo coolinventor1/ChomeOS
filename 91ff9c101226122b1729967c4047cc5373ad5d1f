@@ -16,6 +16,24 @@
       "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c64632_94922c07",
+        "filename": "net/mac80211-4.2/wpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2016-01-22T22:47:05Z",
+      "side": 1,
+      "message": "This patch has dependency to \"ath10k: set peer MFP flag in peer assoc command\" which used CCMP cipher in management frame. Since ath10k does not set RX_FLAG_PN_VALIDATED flag, code falls into this case (see there is \u0027not\u0027 symbol) and then inspects CCMP PN validation from MFP frame.",
+      "parentUuid": "d487f2cf_953314e5",
+      "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

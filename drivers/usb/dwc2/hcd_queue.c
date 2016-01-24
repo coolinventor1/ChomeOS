@@ -1196,23 +1196,19 @@ static int dwc2_do_reserve(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 {
 	int status;
 
-	/*
-	 * NOTE: need to figure out if we're using the microframe scheduler
-	 * whether can we actually use more channels as long as they're not
-	 * all active in the same microframe.  For now, don't allow.
-	 */
-	status = dwc2_periodic_channel_available(hsotg);
-	if (status) {
-		dev_info(hsotg->dev,
-			"%s: No host channel available for periodic transfer\n",
-			__func__);
-		return status;
-	}
-
-	if (hsotg->core_params->uframe_sched <= 0)
-		status = dwc2_check_periodic_bandwidth(hsotg, qh);
-	else
+	if (hsotg->core_params->uframe_sched > 0) {
 		status = dwc2_uframe_schedule(hsotg, qh);
+	} else {
+		status = dwc2_periodic_channel_available(hsotg);
+		if (status) {
+			dev_info(hsotg->dev,
+				 "%s: No host channel available for periodic transfer\n",
+				 __func__);
+			return status;
+		}
+
+		status = dwc2_check_periodic_bandwidth(hsotg, qh);
+	}
 
 	if (status) {
 		dev_dbg(hsotg->dev,
@@ -1221,8 +1217,9 @@ static int dwc2_do_reserve(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 		return status;
 	}
 
-	/* Reserve periodic channel */
-	hsotg->periodic_channels++;
+	if (hsotg->core_params->uframe_sched <= 0)
+		/* Reserve periodic channel */
+		hsotg->periodic_channels++;
 
 	/* Update claimed usecs per (micro)frame */
 	hsotg->periodic_usecs += qh->host_us;
@@ -1256,13 +1253,12 @@ static void dwc2_do_unreserve(struct dwc2_hsotg *hsotg, struct dwc2_qh *qh)
 	/* Update claimed usecs per (micro)frame */
 	hsotg->periodic_usecs -= qh->host_us;
 
-	/* Release periodic channel reservation */
-	hsotg->periodic_channels--;
-
-	if (hsotg->core_params->uframe_sched <= 0)
-		return;
-
-	dwc2_uframe_unschedule(hsotg, qh);
+	if (hsotg->core_params->uframe_sched > 0) {
+		dwc2_uframe_unschedule(hsotg, qh);
+	} else {
+		/* Release periodic channel reservation */
+		hsotg->periodic_channels--;
+	}
 }
 
 /**

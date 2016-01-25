@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34c3ee5c_b7f9c233",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-01-25T21:53:04Z",
+      "side": 1,
+      "message": "Done (although the code is removed in the next CL).",
+      "parentUuid": "44141a88_a4a8825b",
+      "revId": "4164d5f12c086a8bf12fff5f769f4d2ad8470710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44141a88_84f74693",
         "filename": "drivers/net/wireless/bcmdhd/dhd_linux_platdev.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-03T00:17:47Z",
       "side": 1,
       "message": "I don\u0027t think this line is necessary",
+      "revId": "4164d5f12c086a8bf12fff5f769f4d2ad8470710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4a43ebb_7073d07b",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_linux_platdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-01-25T21:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44141a88_84f74693",
       "revId": "4164d5f12c086a8bf12fff5f769f4d2ad8470710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

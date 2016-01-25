@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d401b23e_514cf4c9",
+        "filename": "drivers/gpu/drm/evdi/dkms.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74af2662_cfbd7580",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74af2662_afb4b997",
         "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "can we get all the blocks instead or is that a hw limitation? There are hdmi properties that live in the extended edid block.",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34fcce7c_2c12b3a6",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "This is not hw limitation, it is possible to pass that data from userspace program. \nCurrently edid structure is limiting us to 128bytes. \n\nThis can be implemented later. We can fill issue for this.",
+      "parentUuid": "74af2662_afb4b997",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "940bba60_8fd0f521",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Nice to have, but this has to be passed from user space and requires changes in libevdi.\n\nWe can do this later and fill an issue for it.",
+      "parentUuid": "74c64632_774c627c",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b51eae_571276a7",
         "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "why set it to 32 and then override it to 64? Why not just set it to 64?",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "940bba60_2febc9d2",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "We set 32 bit dma mask as a fallback if setting 64 bit dma_mask would fail(ln 106-106).",
+      "parentUuid": "b4b51eae_571276a7",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "1410aa94_03f06eb7",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54aa2254_ce71f722",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4bb169e_3e73217d",
         "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "kernel style says no curly braces for single statements, unless it\u0027s an if/else and one of the sides requires curly braces.",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14626a24_93667c2a",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4bb169e_3e73217d",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "940bba60_0ff085b7",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94b81aa8_709c6692",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4be1290_322d9682",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "same here, single statements don\u0027t require curly braces",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4feb66e_b2de002e",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4be1290_322d9682",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "d401b23e_5111949d",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4bb169e_1ee97d36",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14cb4a3e_51acd4c8",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "why not put this kfree below, where it goes with he rest of the cleanup?",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4feb66e_92dbfc3d",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cb4a3e_51acd4c8",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "d401b23e_d18f44e1",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Assuming that i would split that file into \ninclude/uapi/drm/evdi_drm.h\nand \ndrivers/gpu/drm/evdi/evdi_ioctl.h\n\nThis mean that evdi_drm.h file should be included by userspace libevdi library.\nIt is build by separate ebuild. \nHow can I publish evdi_drm.h file so it would be available during emerge of libevdi?\nI can\u0027t see it in /build/${board}/usr/include/drm\nShould i deliver this file together with libevdi or libdrm?",
+      "parentUuid": "34d04ee4_a0aa82ed",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c64632_f7205278",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "f4feb66e_3224d0ef",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c64632_f7205278",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74af2662_6feec172",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1
@@ -217,6 +433,24 @@
       "writtenOn": "2016-01-23T02:51:12Z",
       "side": 1,
       "message": "same story as before, declare at the top, to avoid adding indentation levels",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54edc2c8_0d17f196",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-25T14:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74af2662_6feec172",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

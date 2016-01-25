@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "34c3ee5c_faede11e",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-25T23:30:53Z",
+      "side": 1,
+      "message": "This is a blocker for shipping, as user space depends on the presence of this block. If you want to keep that hack for now, please add a TODO in the code making it clear that it\u0027s intended to stay.",
+      "parentUuid": "34fcce7c_2c12b3a6",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c64632_774c627c",
         "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Nice to have, but this has to be passed from user space and requires changes in libevdi.\n\nWe can do this later and fill an issue for it.",
       "parentUuid": "74c64632_774c627c",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74c9e678_5ca335be",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-25T23:30:53Z",
+      "side": 1,
+      "message": "We need the proper type for a lot of detection that we do in user space. Same thing, we can label this a hack for now, but it should be fixed.",
+      "parentUuid": "940bba60_8fd0f521",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -381,6 +417,24 @@
       "side": 1,
       "message": "Assuming that i would split that file into \ninclude/uapi/drm/evdi_drm.h\nand \ndrivers/gpu/drm/evdi/evdi_ioctl.h\n\nThis mean that evdi_drm.h file should be included by userspace libevdi library.\nIt is build by separate ebuild. \nHow can I publish evdi_drm.h file so it would be available during emerge of libevdi?\nI can\u0027t see it in /build/${board}/usr/include/drm\nShould i deliver this file together with libevdi or libdrm?",
       "parentUuid": "34d04ee4_a0aa82ed",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4a43ebb_d30726a1",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-25T23:30:53Z",
+      "side": 1,
+      "message": "include/uapi is for the APIs which are available to user space. So placing it there will achieve what I think you are asking.\n\nI don\u0027t think you need to split anything? Just rename this file to evdi_drm.h.",
+      "parentUuid": "d401b23e_d18f44e1",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

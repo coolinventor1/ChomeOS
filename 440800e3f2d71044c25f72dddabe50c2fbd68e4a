@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "54a782d1_1db473ed",
+        "filename": "drivers/gpu/drm/evdi/evdi_connector.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-26T07:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c9e678_5ca335be",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4b51eae_571276a7",
         "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
         "patchSetId": 1
@@ -435,6 +453,24 @@
       "side": 1,
       "message": "include/uapi is for the APIs which are available to user space. So placing it there will achieve what I think you are asking.\n\nI don\u0027t think you need to split anything? Just rename this file to evdi_drm.h.",
       "parentUuid": "d401b23e_d18f44e1",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d49b728b_41ce9288",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-01-26T07:00:54Z",
+      "side": 1,
+      "message": "Done\n\nHow this file is published, so i can reference it in build of libevdi?\nI can\u0027t see it in /build/${BOARD}/usr/include/uapi or /build/${BOARD}/usr/include/drm\n\nHere is an review for project that need to include that file.\nhttps://chromium-review.googlesource.com/#/c/322204/",
+      "parentUuid": "b4a43ebb_d30726a1",
       "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

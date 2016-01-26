@@ -70,6 +70,24 @@
       "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d486122d_acdb2b3d",
+        "filename": "net/mac80211-4.2/wpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-26T06:06:43Z",
+      "side": 1,
+      "message": "I am with an explanation that we are planning to set PN_VALID flag in ath10k at a later time. plese respond . we need to close this ASAP.",
+      "parentUuid": "d486122d_8cde672e",
+      "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

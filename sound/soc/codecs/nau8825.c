@@ -16,6 +16,7 @@
 #include <linux/regmap.h>
 #include <linux/slab.h>
 #include <linux/clk.h>
+#include <linux/regulator/consumer.h>
 
 #include <sound/initval.h>
 #include <sound/tlv.h>
@@ -938,6 +939,7 @@ static void nau8825_reset_chip(struct regmap *regmap)
 
 static int nau8825_read_device_properties(struct device *dev,
 	struct nau8825 *nau8825) {
+	int ret;
 
 	nau8825->jkdet_enable = device_property_read_bool(dev,
 		"nuvoton,jkdet-enable");
@@ -971,17 +973,38 @@ static int nau8825_read_device_properties(struct device *dev,
 		&nau8825->jack_eject_debounce);
 
 	nau8825->mclk = devm_clk_get(dev, "mclk");
-	if (PTR_ERR(nau8825->mclk) == -EPROBE_DEFER) {
+	ret = PTR_ERR(nau8825->mclk);
+	if (ret == -EPROBE_DEFER) {
 		return -EPROBE_DEFER;
-	} else if (PTR_ERR(nau8825->mclk) == -ENOENT) {
+	} else if (ret == -ENOENT) {
 		/* The MCLK is managed externally or not used at all */
 		nau8825->mclk = NULL;
 		dev_info(dev, "No 'mclk' clock found, assume MCLK is managed externally");
 	} else if (IS_ERR(nau8825->mclk)) {
-		return -EINVAL;
+		dev_err(dev, "Unhandled error %d getting mclk.", ret);
+		return ret;
+	}
+
+	nau8825->vdda = devm_regulator_get_optional(dev, "vdda");
+	ret = PTR_ERR(nau8825->vdda);
+	if (ret == -ENODEV) {
+		nau8825->vdda = NULL;
+	} else if (ret == -EPROBE_DEFER) {
+		goto err;
+	} else if (ret == -ENOENT) {
+		dev_err(dev, "Could not find regulator for vdda.");
+		goto err;
+	} else if (IS_ERR(nau8825->vdda)) {
+		dev_err(dev, "Unhandled error %d getting vdda.", ret);
+		goto err;
 	}
 
 	return 0;
+
+err:
+	if (nau8825->mclk)
+		devm_clk_put(dev, nau8825->mclk);
+	return ret;
 }
 
 static int nau8825_setup_irq(struct nau8825 *nau8825)
@@ -1025,11 +1048,32 @@ static int nau8825_setup_irq(struct nau8825 *nau8825)
 	return 0;
 }
 
+static void nau8825_cleanup(struct i2c_client *i2c)
+{
+	struct device *dev = &i2c->dev;
+	struct nau8825 *nau8825 = dev_get_platdata(dev);
+
+	if (!nau8825)
+		return;
+
+	if (nau8825->mclk) {
+		devm_clk_put(dev, nau8825->mclk);
+		nau8825->mclk = NULL;
+	}
+
+	if (nau8825->vdda) {
+		if (regulator_is_enabled(nau8825->vdda))
+			regulator_disable(nau8825->vdda);
+		devm_regulator_put(nau8825->vdda);
+		nau8825->vdda = NULL;
+	}
+}
+
 static int nau8825_i2c_probe(struct i2c_client *i2c,
 	const struct i2c_device_id *id)
 {
 	struct device *dev = &i2c->dev;
-	struct nau8825 *nau8825 = dev_get_platdata(&i2c->dev);
+	struct nau8825 *nau8825 = dev_get_platdata(dev);
 	int ret, value;
 
 	if (!nau8825) {
@@ -1039,6 +1083,15 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 		ret = nau8825_read_device_properties(dev, nau8825);
 		if (ret)
 			return ret;
+	}
+
+	if (nau8825->vdda && !regulator_is_enabled(nau8825->vdda)) {
+		ret = regulator_enable(nau8825->vdda);
+		if (ret) {
+			dev_err(dev, "Failed to enable VDDA regulator: %d",
+				ret);
+			goto err;
+		}
 	}
 
 	i2c_set_clientdata(i2c, nau8825);
@@ -1054,12 +1107,13 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 	if (ret < 0) {
 		dev_err(dev, "Failed to read device id from the NAU8825: %d\n",
 			ret);
-		return ret;
+		goto err;
 	}
 	if ((value & NAU8825_SOFTWARE_ID_MASK) !=
 			NAU8825_SOFTWARE_ID_NAU8825) {
 		dev_err(dev, "Not a NAU8825 chip\n");
-		return -ENODEV;
+		ret = -ENODEV;
+		goto err;
 	}
 
 	nau8825_init_regs(nau8825);
@@ -1067,12 +1121,20 @@ static int nau8825_i2c_probe(struct i2c_client *i2c,
 	if (i2c->irq)
 		nau8825_setup_irq(nau8825);
 
-	return snd_soc_register_codec(&i2c->dev, &nau8825_codec_driver,
+	ret = snd_soc_register_codec(&i2c->dev, &nau8825_codec_driver,
 		&nau8825_dai, 1);
+	if (ret)
+		goto err;
+	return 0;
+
+err:
+	nau8825_cleanup(i2c);
+	return ret;
 }
 
 static int nau8825_i2c_remove(struct i2c_client *client)
 {
+	nau8825_cleanup(client);
 	snd_soc_unregister_codec(&client->dev);
 	return 0;
 }

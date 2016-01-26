@@ -296,6 +296,7 @@ struct nau8825 {
 	struct snd_soc_dapm_context *dapm;
 	struct snd_soc_jack *jack;
 	struct clk *mclk;
+	struct regulator *vdda;
 	int irq;
 	int mclk_freq; /* 0 - mclk is disabled */
 	int button_pressed;

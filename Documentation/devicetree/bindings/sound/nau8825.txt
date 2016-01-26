@@ -73,6 +73,8 @@ Optional properties:
       clocks described in clock-names
   - clock-names: should include "mclk" for the MCLK master clock
 
+  - vdda-supply: the voltage regulator that supplies VDDA
+
 Example:
 
   headset: nau8825@1a {

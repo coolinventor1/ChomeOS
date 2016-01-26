@@ -52,6 +52,24 @@
       "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d486122d_8cde672e",
+        "filename": "net/mac80211-4.2/wpa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-01-26T06:01:40Z",
+      "side": 1,
+      "message": "\u003e hmm. Not sure I understand this. without this change the exact same\n \u003e code sequence gets executed as if the RX_FLAG_PN_VALIDATED is not\n \u003e set.\n \u003e This change is just wrapping the entire  block of code under if\n \u003e (!status \u0026 RX_FLAG_PN_VALIDATED)  check .\n\nPeter/Sridhar,\n  I still see this change has no impact.\n  this change wraps the existing code under a flag\n   if ( ! RX_FLAG_PN_VALIDATED) {\n       \u003cexisting code\u003e\n   }\n\n  The ath10k driver does not set the RX_GLAG_PN_VALIDATED flag. So this change has no affect on ath10k Unless I am missing something,",
+      "parentUuid": "74448688_1ef0adb7",
+      "revId": "91ff9c101226122b1729967c4047cc5373ad5d1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

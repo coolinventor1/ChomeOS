@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74c9e678_8aa65bdc",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2016-01-26T17:44:00Z",
+      "side": 1,
+      "message": "If we\u0027re being nitpicky, CONFIG_IPV6_MULTIPLE_TABLES \u003e CONFIG_IPV6_MIP6, otherwise looks good...",
+      "revId": "30bf077d2e65a253498d4318f92b6d2c04361ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

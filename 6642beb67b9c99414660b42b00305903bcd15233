@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14dfca57_0b2f9dc7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4f0bedd_702f3062",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Remove this because \u0027for(j...)\u0027 has only one statement in it.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f434f667_c222c2e1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Why not \u0027plane_state-\u003ecmdq_pending.enable \u003d plane_state-\u003epending.enable;\u0027 ?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 45
+      },
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f434f667_6238960f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d41292d7_29326d2d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Why assign here? Why true?",
+      "range": {
+        "startLine": 586,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 42
+      },
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f434f667_82359a16",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-01-26T05:38:58Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "6642beb67b9c99414660b42b00305903bcd15233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

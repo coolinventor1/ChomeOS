@@ -1650,6 +1650,86 @@ void ath10k_smart_ant_sta_disconnect(struct ath10k *ar,
 	kfree(arsta->smart_ant_sta);
 }
 
+static inline bool smart_ant_alg_is_valid_ratecode(struct ieee80211_sta *sta,
+						   u8 bw, u8 nss, u8 mcs)
+{
+	if (!(sta->ht_cap.cap & IEEE80211_HT_CAP_LDPC_CODING) ||
+	    !(sta->vht_cap.cap & IEEE80211_VHT_CAP_RXLDPC)) {
+		if (bw == 0 && nss < 2 && mcs > 8)
+			return false;
+		else if (bw == 2 && nss == 2 && mcs == 6)
+			return false;
+	}
+
+	return true;
+}
+
+static void ath10k_smart_ant_alg_peer_ratecode_fill
+				(struct ath10k *ar,
+				 struct ath10k_smart_ant_sta *sa_sta,
+				 struct ieee80211_sta *sta)
+{
+	int i, nss, max_rates, caps;
+	u8 bw, *rates[3], rate_idx;
+
+	memset(&sa_sta->rate_cap, 0, sizeof(sa_sta->rate_cap));
+	ether_addr_copy(sa_sta->rate_cap.mac_addr, sta->addr);
+
+	caps = (sta->vht_cap.vht_supported) ? WMI_RATE_PREAMBLE_VHT :
+		((sta->ht_cap.ht_supported) ? WMI_RATE_PREAMBLE_HT :
+		 WMI_RATE_PREAMBLE_OFDM);
+	max_rates = (caps == WMI_RATE_PREAMBLE_VHT) ? ATH10K_VHT_MCS_MAX :
+		((caps == WMI_RATE_PREAMBLE_HT) ? ATH10K_HT_MCS_MAX :
+		 ATH10K_OFDM_RATES_MAX);
+
+	if (caps > WMI_RATE_PREAMBLE_OFDM) {
+		rates[0] = sa_sta->rate_cap.rtcode_20;
+		rates[1] = sa_sta->rate_cap.rtcode_40;
+		rates[2] = sa_sta->rate_cap.rtcode_80;
+		ath10k_dbg(ar, ATH10K_DBG_SMART_ANT,
+			   "rate code list for %s, bw %d\n",
+			   ((caps == WMI_RATE_PREAMBLE_VHT) ? "VHT" : "HT"),
+			   sta->bandwidth);
+		if (sta->bandwidth > 2) {
+			ath10k_warn(ar, "bandwidth %d is not supported, limiting to bw 2\n",
+				    sta->bandwidth);
+			sta->bandwidth = 2;
+		}
+		for (bw = 0; bw <= sta->bandwidth; bw++) {
+			rate_idx = 0;
+			for (nss = 0; nss < sta->rx_nss; nss++) {
+				for (i = 0; i < max_rates; i++) {
+					if (smart_ant_alg_is_valid_ratecode
+						(sta, bw, nss, i))
+						rates[bw][rate_idx++] =
+							ATH10K_HW_RATECODE
+								(i, nss, caps);
+				}
+			}
+			sa_sta->rate_cap.rt_count[bw + 1] = rate_idx;
+		}
+	} else {
+		ath10k_dbg(ar, ATH10K_DBG_SMART_ANT,
+			   "rate code list for legacy mode %x\n",
+			   sta->supp_rates[0]);
+		rates[0] = sa_sta->rate_cap.rtcode_legacy;
+		for (i = 0; i < ATH10K_CCK_RATES_MAX; i++) {
+			rates[0][i] = ATH10K_HW_RATECODE
+					(i, nss, WMI_RATE_PREAMBLE_CCK);
+		}
+		sa_sta->rate_cap.rt_count[0] = ATH10K_CCK_RATES_MAX;
+		if (sta->supp_rates[0] > 0xff) {
+			for (i = 0; i < ATH10K_OFDM_RATES_MAX; i++) {
+				rates[0][i + ATH10K_CCK_RATES_MAX] =
+					ATH10K_HW_RATECODE
+						(i, nss,
+						 WMI_RATE_PREAMBLE_OFDM);
+			}
+			sa_sta->rate_cap.rt_count[0] += ATH10K_OFDM_RATES_MAX;
+		}
+	}
+}
+
 int ath10k_smart_ant_sta_connect(struct ath10k *ar,
 				struct ath10k_vif *arvif,
 				struct ieee80211_sta *sta)
@@ -1683,8 +1763,7 @@ int ath10k_smart_ant_sta_connect(struct ath10k *ar,
 		return -ENOMEM;
 	}
 
-	memcpy(&smart_ant_sta->rate_cap, &ar->ratecode_list,
-		sizeof(smart_ant_sta->rate_cap));
+	ath10k_smart_ant_alg_peer_ratecode_fill(ar, smart_ant_sta, sta);
 
 	if (ar->smart_ant_info.debug_level >=
 		ATH10K_SMART_ANT_DBG_LVL_TOP_DECISION) {
@@ -1693,7 +1772,7 @@ int ath10k_smart_ant_sta_connect(struct ath10k *ar,
 	}
 
 	for (i = 0; i < ATH10K_SMART_ANT_RTCNT_MAX; i++)
-		smart_ant_dbg_ratelist(ar, &ar->ratecode_list, i);
+		smart_ant_dbg_ratelist(ar, &smart_ant_sta->rate_cap, i);
 
 	/* Configure to get feedback for every N PPDUs.
 	 * ATH10K_TX_FEEDBACK_CONFIG_DEFAULT - b2:b0 Number of PPDUs

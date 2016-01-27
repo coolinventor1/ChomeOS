@@ -2045,9 +2045,6 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
 	init_completion(&ar->vdev_setup_done);
 	init_completion(&ar->thermal.wmi_sync);
 	init_completion(&ar->chan_survey_completed);
-#ifdef CONFIG_ATH10K_SMART_ANTENNA
-	init_completion(&ar->ratecode_evt);
-#endif
 
 	INIT_DELAYED_WORK(&ar->scan.timeout, ath10k_scan_timeout_work);
 

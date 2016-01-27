@@ -4711,59 +4711,6 @@ static int ath10k_wmi_event_temperature(struct ath10k *ar, struct sk_buff *skb)
 	return 0;
 }
 
-#ifdef CONFIG_ATH10K_SMART_ANTENNA
-static int
-ath10k_wmi_event_ratecode_list(struct ath10k *ar, struct sk_buff *skb)
-{
-	struct wmi_peer_ratecode_list_event *ev =
-			(struct wmi_peer_ratecode_list_event *)skb->data;
-	int i;
-
-	if (!ath10k_smart_ant_enabled(ar))
-		return 0;
-
-	if (WARN_ON(skb->len < sizeof(*ev)))
-		return -EPROTO;
-
-	spin_lock_bh(&ar->data_lock);
-	memset(&ar->ratecode_list, 0, sizeof(ar->ratecode_list));
-	ether_addr_copy(ar->ratecode_list.mac_addr, ev->peer_macaddr.addr);
-
-	ath10k_dbg(ar, ATH10K_DBG_WMI,
-		   "wmi peer rate code list peer_addr %pM skb->len %zu ev-size %zu\n",
-		   ar->ratecode_list.mac_addr, skb->len, sizeof(*ev));
-
-	for (i = 0; i < WMI_RATE_COUNT_MAX; i++) {
-		ar->ratecode_list.rt_count[i] = ev->peer_rate_info.ratecount[i];
-		ath10k_dbg(ar, ATH10K_DBG_WMI, "wmi ratecode list rate count[%d] %d\n",
-			   i, ar->ratecode_list.rt_count[i]);
-	}
-
-	/* Fill in legacy rate code */
-	memcpy(ar->ratecode_list.rtcode_legacy,
-	       ev->peer_rate_info.ratecode_legacy,
-	       WMI_CCK_OFDM_RATES_MAX);
-
-	/* Fill 20, 40 and 80 bw rate code */
-	memcpy(ar->ratecode_list.rtcode_20,
-	       ev->peer_rate_info.ratecode_20,
-	       WMI_MCS_RATES_MAX);
-
-	memcpy(ar->ratecode_list.rtcode_40,
-	       ev->peer_rate_info.ratecode_40,
-	       WMI_MCS_RATES_MAX);
-
-	memcpy(ar->ratecode_list.rtcode_80,
-	       ev->peer_rate_info.ratecode_80,
-	       WMI_MCS_RATES_MAX);
-
-	spin_unlock_bh(&ar->data_lock);
-
-	complete(&ar->ratecode_evt);
-	return 0;
-}
-#endif
-
 void ath10k_wmi_event_chan_survey_update(struct ath10k *ar,
 					 struct sk_buff *skb)
 {
@@ -5219,9 +5166,6 @@ static void ath10k_wmi_10_2_op_rx(struct ath10k *ar, struct sk_buff *skb)
 		ath10k_wmi_event_temperature(ar, skb);
 		break;
 	case WMI_10_2_PEER_RATECODE_LIST_EVENTID:
-#ifdef CONFIG_ATH10K_SMART_ANTENNA
-		ath10k_wmi_event_ratecode_list(ar, skb);
-#endif
 		break;
 	case WMI_10_2_PDEV_CHAN_SURVEY_UPDATE_EVENTID:
 		ath10k_wmi_event_chan_survey_update(ar, skb);

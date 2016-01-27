@@ -218,6 +218,8 @@ extern u32 ath10k_default_antenna_5g;
 
 #define ATH10K_VHT_MCS_MAX      10
 #define ATH10K_HT_MCS_MAX       8
+#define ATH10K_CCK_RATES_MAX	4
+#define ATH10K_OFDM_RATES_MAX	8
 
 #define ATH10K_NFB_COMB_FB(bw) \
 	(bw & ATH10K_NFB_COMB_FB_MASK)

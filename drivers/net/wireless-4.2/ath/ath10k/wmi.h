@@ -6330,19 +6330,6 @@ struct wmi_peer_sant_set_train_arg {
 	u32 antennas[WMI_SMART_ANT_RATE_SERIES_MAX];
 	u32 num_pkts;
 };
-
-struct wmi_peer_rate_info {
-	u8 ratecode_legacy[WMI_CCK_OFDM_RATES_MAX];
-	u8 ratecode_20[WMI_MCS_RATES_MAX];
-	u8 ratecode_40[WMI_MCS_RATES_MAX];
-	u8 ratecode_80[WMI_MCS_RATES_MAX];
-	u8 ratecount[WMI_RATE_COUNT_MAX];
-} __packed;
-
-struct wmi_peer_ratecode_list_event {
-	struct wmi_mac_addr peer_macaddr;
-	struct wmi_peer_rate_info peer_rate_info;
-} __packed;
 #endif
 
 enum wmi_chan_survey_req_param {

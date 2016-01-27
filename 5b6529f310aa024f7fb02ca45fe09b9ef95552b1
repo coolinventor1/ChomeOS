@@ -116,6 +116,41 @@
       "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c3ee5c_8cfd8d5c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-27T23:28:30Z",
+      "side": 1,
+      "message": "I thikn the test is wrong and should be if (count \u003d\u003d 0) instead?",
+      "parentUuid": "b4f0bedd_569e64d7",
+      "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14beeac6_10827572",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-27T23:28:30Z",
+      "side": 1,
+      "message": "isn\u0027t the first sg entry the one with the dma addr?",
+      "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

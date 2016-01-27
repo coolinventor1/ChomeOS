@@ -36,6 +36,7 @@ struct mtk_drm_gem_obj {
 	void			*kvaddr;
 	dma_addr_t		dma_addr;
 	struct dma_attrs	dma_attrs;
+	struct sg_table		*sg;
 };
 
 #define to_mtk_gem_obj(x)	container_of(x, struct mtk_drm_gem_obj, base)
@@ -51,6 +52,8 @@ int mtk_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma);
 int mtk_drm_gem_mmap_buf(struct drm_gem_object *obj,
 		struct vm_area_struct *vma);
 struct sg_table *mtk_gem_prime_get_sg_table(struct drm_gem_object *obj);
+struct drm_gem_object *mtk_gem_prime_import_sg_table(struct drm_device *dev,
+		struct dma_buf_attachment *attach, struct sg_table *sg);
 
 /*
  * request gem object creation and buffer allocation as the size

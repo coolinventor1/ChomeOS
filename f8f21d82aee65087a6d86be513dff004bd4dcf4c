@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071cfa50_03dc8e36",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-01-28T13:04:24Z",
+      "side": 1,
+      "message": "Please use tab here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "f8f21d82aee65087a6d86be513dff004bd4dcf4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

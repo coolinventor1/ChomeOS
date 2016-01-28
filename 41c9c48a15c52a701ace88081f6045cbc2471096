@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14dfca57_4bbda5ec",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-28T01:43:22Z",
+      "side": 1,
+      "message": "Should we also sanity check that \"size\" matches the size of the buffer in sg_table?",
+      "revId": "41c9c48a15c52a701ace88081f6045cbc2471096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34fdaec1_24f172f8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-28T01:43:22Z",
+      "side": 1,
+      "message": "IIUC, this check is serving two purposes:\n\n (1) it checks for any errors returned by dma_map_sg() (\u003d\u003d 0 case).\n\n (2) it tries to guarantee that the resulting dma mapped buffer is linear and contiguous when mapped into iova space (\u003e 1 case).\n\nFor (1), let\u0027s check explicitly since, as marcheu pointed out in PS3, in this case we should not dma_unmap_sg(), as dma_map_sg() will clean up after itself on error.\n\n\nFor (2), rather than just the simple (count \u003d\u003d 1) check, we should proably explicitly check for the actual condition: that the \"mapped buffer is linear and contiguous\".\n\ndma_map_sg() may still return multiple entries for a buffer that is linear and contiguous in iova.\n\nSee what is done, for example, in vb2_dc_get_contiguous_size() from videobuf2-dma-contig.c, which is used by v4l2 to guarantee that its mapped buffers are contiguous in iova.\n\nFor a similar problem see: http://www.spinics.net/lists/arm-kernel/msg456891.html",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 16
+      },
+      "revId": "41c9c48a15c52a701ace88081f6045cbc2471096",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

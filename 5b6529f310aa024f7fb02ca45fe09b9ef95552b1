@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "b4a43ebb_501fa1ee",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T00:20:43Z",
+      "side": 1,
+      "message": "Oh yeah it can return \u003e 1, so let\u0027s keep that.\n\nThat said, I have a hard time seeing under which circumstances that\u0027ll happen though, since we are always going to be coalescing virtual addresses in dma? So I don\u0027t think there\u0027s a problem with this code...",
+      "parentUuid": "7431e681_9c50ad0d",
+      "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_10827572",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 3

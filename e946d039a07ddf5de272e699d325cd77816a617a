@@ -16,6 +16,24 @@
       "revId": "e946d039a07ddf5de272e699d325cd77816a617a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "548b02a3_80b4f8ef",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-01-28T22:32:54Z",
+      "side": 1,
+      "message": "Yep. However I get a warning for incorrect return type if I use it directly. Using \u0026rk_obj-\u003ebase would just lead to bizarre errors if base is at a non-zero offset in the struct.",
+      "parentUuid": "b45fdef8_58649d21",
+      "revId": "e946d039a07ddf5de272e699d325cd77816a617a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

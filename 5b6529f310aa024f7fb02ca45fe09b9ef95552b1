@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "34c3ee5c_6f5ca333",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-01-28T00:46:35Z",
+      "side": 1,
+      "message": "djkurtz@ mentioned the case where io address space gets too fragmented to support coalescing all the virtual addresses.\nAlso, upon reading the docs, coalescing is optional. See kernel doc DMA-API.txt \"The implementation is free to merge several consecutive sglist entries into one...\" and \"[dma_map_sg] Returns: the number of DMA address segments mapped (this may be shorter than \u003cnents\u003e...\"",
+      "parentUuid": "b4a43ebb_501fa1ee",
+      "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_10827572",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 3

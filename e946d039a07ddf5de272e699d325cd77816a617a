@@ -34,6 +34,24 @@
       "revId": "e946d039a07ddf5de272e699d325cd77816a617a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f465d6c4_7aa879f6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T22:56:24Z",
+      "side": 1,
+      "message": "Ah right, it\u0027s casting to void* actually. Why not.",
+      "parentUuid": "548b02a3_80b4f8ef",
+      "revId": "e946d039a07ddf5de272e699d325cd77816a617a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

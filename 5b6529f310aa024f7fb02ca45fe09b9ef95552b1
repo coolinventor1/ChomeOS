@@ -191,6 +191,24 @@
     },
     {
       "key": {
+        "uuid": "14beeac6_2ba8e4f4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T01:06:35Z",
+      "side": 1,
+      "message": "As discussed offline, this problem is not worse than trying to allocate a new buffer of the same size, so that\u0027s fine.\n\nBy the way, you don\u0027t always need to dma_unmap_sg here, because dma_map_sg undoes what is has done in the error case. So if it\u0027s \u003e 1 you need to undo, but if it\u0027s 0 you shouldn\u0027t...",
+      "parentUuid": "34c3ee5c_6f5ca333",
+      "revId": "5b6529f310aa024f7fb02ca45fe09b9ef95552b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14beeac6_10827572",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 3

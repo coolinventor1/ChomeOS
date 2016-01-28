@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34176efe_7493480d",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T20:44:31Z",
+      "side": 1,
+      "message": "this function doesn\u0027t seem to take the color space of the mode into account? how can that be made to work then, does it always over-estimate the bandwidth?",
+      "range": {
+        "startLine": 799,
+        "startChar": 20,
+        "endLine": 799,
+        "endChar": 20
+      },
+      "revId": "ca2666a861642804467d4489e5d37a0fc07c88bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14f98afe_9b328be0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T20:44:31Z",
+      "side": 1,
+      "message": "this should really use the common drm code for edid. Instead of open coding everything, implement an i2c adapter and use drm_get_edid().",
+      "revId": "ca2666a861642804467d4489e5d37a0fc07c88bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54ef8232_1de4b339",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T20:44:31Z",
+      "side": 1,
+      "message": "the link training should be using the drm_dp_helper.c helpers",
+      "revId": "ca2666a861642804467d4489e5d37a0fc07c88bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "741d661a_f6776016",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-28T20:44:31Z",
+      "side": 1,
+      "message": "the infoframe should be using the drm_edid.c infoframe helpers",
+      "revId": "ca2666a861642804467d4489e5d37a0fc07c88bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

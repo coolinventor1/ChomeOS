@@ -592,7 +592,7 @@ static int scpsys_probe(struct platform_device *pdev)
 
 	ret = mtk_sip_simple_call(MTK_SIP_PWR_MTCMOS_SUPPORT, 0, 0, 0);
 	if (ret) {
-		scp->sip_support = true;
+		scp->sip_support = false;
 		dev_info(&pdev->dev, "SIP call is not supported: %d\n", ret);
 	} else
 		scp->sip_support = true;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1146435_d9357317",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-01-29T06:58:21Z",
+      "side": 1,
+      "message": "No need to track the buffer size, since we don\u0027t actually check it.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "082a58e9856c1c26f48a07b36ca5135a4695f53f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

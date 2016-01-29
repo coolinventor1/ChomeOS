@@ -261,6 +261,12 @@ int snd_seq_timer_set_skew(struct snd_seq_timer *tmr, unsigned int skew,
 	return 0;
 }
 
+/*static void snd_seq_timer_free(struct snd_timer_instance *ti)
+{
+	struct snd_seq_timer *tmr = ti->private_data;
+	tmr->timeri = NULL;
+}
+*/
 int snd_seq_timer_open(struct snd_seq_queue *q)
 {
 	struct snd_timer_instance *t;
@@ -278,6 +284,7 @@ int snd_seq_timer_open(struct snd_seq_queue *q)
 		return -EINVAL;
 	if (tmr->alsa_id.dev_class != SNDRV_TIMER_CLASS_SLAVE)
 		tmr->alsa_id.dev_sclass = SNDRV_TIMER_SCLASS_SEQUENCER;
+	//!!!! we get pointer to existing timer here
 	err = snd_timer_open(&t, str, &tmr->alsa_id, q->queue);
 	if (err < 0 && tmr->alsa_id.dev_class != SNDRV_TIMER_CLASS_SLAVE) {
 		if (tmr->alsa_id.dev_class != SNDRV_TIMER_CLASS_GLOBAL ||
@@ -297,7 +304,11 @@ int snd_seq_timer_open(struct snd_seq_queue *q)
 	}
 	t->callback = snd_seq_timer_interrupt;
 	t->callback_data = q;
-	t->flags |= SNDRV_TIMER_IFLG_AUTO;
+/*	BUG_ON(t->private_free);
+	BUG_ON(t->private_data);
+	t->private_free = snd_seq_timer_free;
+	t->private_data = tmr;
+*/	t->flags |= SNDRV_TIMER_IFLG_AUTO;
 	tmr->timeri = t;
 	return 0;
 }
@@ -310,6 +321,7 @@ int snd_seq_timer_close(struct snd_seq_queue *q)
 	if (snd_BUG_ON(!tmr))
 		return -EINVAL;
 	if (tmr->timeri) {
+		//!!!! try to free the timer, but it might be freed already
 		snd_timer_stop(tmr->timeri);
 		snd_timer_close(tmr->timeri);
 		tmr->timeri = NULL;

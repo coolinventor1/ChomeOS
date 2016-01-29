@@ -105,7 +105,9 @@ static struct snd_timer_instance *snd_timer_instance_new(char *owner,
 	timeri = kzalloc(sizeof(*timeri), GFP_KERNEL);
 	if (timeri == NULL)
 		return NULL;
-	timeri->owner = kstrdup(owner, GFP_KERNEL);
+/*	pr_err("Alloc timeri %p\n", timeri);
+	dump_stack();
+*/	timeri->owner = kstrdup(owner, GFP_KERNEL);
 	if (! timeri->owner) {
 		kfree(timeri);
 		return NULL;
@@ -361,8 +363,10 @@ int snd_timer_close(struct snd_timer_instance *timeri)
 	if (timeri->private_free)
 		timeri->private_free(timeri);
 	kfree(timeri->owner);
-	kfree(timeri);
-	if (timer)
+	kfree(timeri); // freed here
+/*	pr_err("Freeing timeri %p\n", timeri);
+	dump_stack();
+*/	if (timer)
 		module_put(timer->module);
 	return 0;
 }
@@ -1810,6 +1814,7 @@ static long snd_timer_user_ioctl(struct file *file, unsigned int cmd,
 	case SNDRV_TIMER_IOCTL_GSTATUS:
 		return snd_timer_user_gstatus(file, argp);
 	case SNDRV_TIMER_IOCTL_SELECT:
+		// created timer here
 		return snd_timer_user_tselect(file, argp);
 	case SNDRV_TIMER_IOCTL_INFO:
 		return snd_timer_user_info(file, argp);

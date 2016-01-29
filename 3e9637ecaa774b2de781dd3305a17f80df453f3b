@@ -16,6 +16,24 @@
       "revId": "3e9637ecaa774b2de781dd3305a17f80df453f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71fc982b_1e12ada4",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 86
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2016-01-29T02:38:14Z",
+      "side": 1,
+      "message": "Hi Stéphane,\n\nI\u0027ll remove it in next fromlist version.\n\nThank you.",
+      "parentUuid": "548b02a3_43867ad0",
+      "revId": "3e9637ecaa774b2de781dd3305a17f80df453f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

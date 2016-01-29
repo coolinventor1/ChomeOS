@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "548b02a3_43867ad0",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 86
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-29T01:16:06Z",
+      "side": 1,
+      "message": "you don\u0027t need to declare that callback if it always returns true.",
+      "revId": "3e9637ecaa774b2de781dd3305a17f80df453f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

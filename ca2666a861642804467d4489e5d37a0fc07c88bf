@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "9462dabe_8b3c1d69",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-01-30T01:05:22Z",
+      "side": 1,
+      "message": "You need to implement drm_dp_aux and register it with drm_dp_aux_register(). Doing i2c over aux is handler in the drm_dp_helper.c file.",
+      "parentUuid": "7153b827_26e8d630",
+      "revId": "ca2666a861642804467d4489e5d37a0fc07c88bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54ef8232_1de4b339",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 12

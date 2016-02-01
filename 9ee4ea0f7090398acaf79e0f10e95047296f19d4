@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1116843_7d98938d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 160
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-01T12:54:59Z",
+      "side": 1,
+      "message": "I don\u0027t see VEA uses this. Chrome doesn\u0027t use this. Right? Remove all the code about frame skip mode.",
+      "revId": "9ee4ea0f7090398acaf79e0f10e95047296f19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

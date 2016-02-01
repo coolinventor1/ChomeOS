@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f136c8dd_f595d203",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-02-01T05:59:51Z",
+      "side": 1,
+      "message": "This patch is not in Linus\u0027 tree yet.",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "81f5c9c4a7584e0f4fa20d79dc36e62747ee5eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

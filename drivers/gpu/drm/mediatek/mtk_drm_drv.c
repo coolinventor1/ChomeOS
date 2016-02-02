@@ -120,6 +120,7 @@ static const enum mtk_ddp_comp_id mtk_ddp_main[] = {
 	DDP_COMPONENT_PWM0,
 };
 
+#if 0
 static const enum mtk_ddp_comp_id mtk_ddp_ext[] = {
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_COLOR1,
@@ -127,6 +128,7 @@ static const enum mtk_ddp_comp_id mtk_ddp_ext[] = {
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_DPI0,
 };
+#endif
 
 static int mtk_drm_kms_init(struct drm_device *drm)
 {
@@ -172,10 +174,12 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	ret = mtk_drm_crtc_create(drm, mtk_ddp_main, ARRAY_SIZE(mtk_ddp_main));
 	if (ret < 0)
 		goto err_component_unbind;
+#if 0
 	/* ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0. */
 	ret = mtk_drm_crtc_create(drm, mtk_ddp_ext, ARRAY_SIZE(mtk_ddp_ext));
 	if (ret < 0)
 		goto err_component_unbind;
+#endif
 
 	/*
 	 * We don't use the drm_irq_install() helpers provided by the DRM

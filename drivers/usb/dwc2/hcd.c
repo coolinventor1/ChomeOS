@@ -500,8 +500,21 @@ static int dwc2_hcd_urb_dequeue(struct dwc2_hsotg *hsotg,
 
 		dwc2_hcd_qtd_unlink_and_free(hsotg, urb_qtd, qh);
 		if (in_process) {
+			enum dwc2_transaction_type tr_type;
+
 			dwc2_hcd_qh_deactivate(hsotg, qh, 0);
 			qh->channel = NULL;
+
+			/*
+			 * It's remotely possible that something may be on
+			 * the ready queue after dwc2_hcd_qh_deactivate()
+			 */
+			tr_type = dwc2_hcd_select_transactions(hsotg);
+			if (tr_type != DWC2_TRANSACTION_NONE) {
+				dwc2_sch_vdbg(hsotg,
+					"QH=%p queue in %s\n", qh, __func__);
+				dwc2_hcd_queue_transactions(hsotg, tr_type);
+			}
 		} else if (list_empty(&qh->qtd_list)) {
 			dwc2_hcd_qh_unlink(hsotg, qh);
 		}

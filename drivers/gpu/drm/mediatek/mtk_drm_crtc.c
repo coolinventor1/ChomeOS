@@ -293,8 +293,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		mtk_ddp_comp_config(comp, width, height, vrefresh);
 		mtk_ddp_comp_start(comp);
 	}
+	for (i = 0; i < OVL_LAYER_NR; i++)
+		mtk_ddp_comp_layer_off(mtk_crtc->ddp_comp[0], i);
 
-	return 0;
+    return 0;
 
 err_mutex_unprepare:
 	mtk_disp_mutex_unprepare(mtk_crtc->mutex);

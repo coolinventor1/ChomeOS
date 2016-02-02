@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11627c24_3398488d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-02T05:52:26Z",
+      "side": 1,
+      "message": "What are these conflicts?\nUsually if they are significant we describe them in brackets, like this:\n[wuchengli: resolve conflict in X.h because chromeos-3.18 lacks upstream commit XXX (\"foo\"), and/or contains CHROMIUM commit ZZZ (\"hello there\").]\n\nAlso, if the change is significant, this would be BACKPORT, not UPSTREAM.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "9f99c6284d5e006094bec8633d6a5c66f3a648e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

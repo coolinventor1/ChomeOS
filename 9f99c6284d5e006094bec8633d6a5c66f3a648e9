@@ -22,6 +22,30 @@
       "revId": "9f99c6284d5e006094bec8633d6a5c66f3a648e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31678034_54c04c55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-02T05:56:03Z",
+      "side": 1,
+      "message": "Very small conflict. CrOS has a local change V4L2_CTRL_FLAG_CAN_STORE 0x400 just below V4L2_CTRL_FLAG_EXECUTE_ON_WRITE 0x200.\n\nWhat\u0027s the convention of putting conflicts in the change description? If it\u0027s small or trivial, remove it?",
+      "parentUuid": "11627c24_3398488d",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "9f99c6284d5e006094bec8633d6a5c66f3a648e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

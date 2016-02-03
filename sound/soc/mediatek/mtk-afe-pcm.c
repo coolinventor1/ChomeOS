@@ -24,6 +24,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/pm_runtime.h>
 #include <sound/soc.h>
+#include "../../../drivers/memory/mtk-emi.h"
 #include "mtk-afe-common.h"
 
 /*****************************************************************************
@@ -1137,6 +1138,9 @@ static int mtk_afe_runtime_suspend(struct device *dev)
 	clk_disable_unprepare(afe->clocks[MTK_CLK_TOP_PDN_AUD]);
 	clk_disable_unprepare(afe->clocks[MTK_CLK_TOP_PDN_AUD_BUS]);
 	clk_disable_unprepare(afe->clocks[MTK_CLK_INFRASYS_AUD]);
+
+	dvfs_boost(0);
+
 	return 0;
 }
 
@@ -1144,6 +1148,8 @@ static int mtk_afe_runtime_resume(struct device *dev)
 {
 	struct mtk_afe *afe = dev_get_drvdata(dev);
 	int ret;
+
+	dvfs_boost(1);
 
 	ret = clk_prepare_enable(afe->clocks[MTK_CLK_INFRASYS_AUD]);
 	if (ret)

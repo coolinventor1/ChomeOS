@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11627c24_93367cd9",
+        "filename": "kernel/sched/idle.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T07:42:02Z",
+      "side": 1,
+      "message": "This seems unnecessary as the idle_state is set on the rq in cpuidle_idle_call() before calling cpuidle_enter().\n\nOr, we can remove the idle_set_state() in cpuidle_idle_call().",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "2f4cfe21e2c746fa77f593a9f48154a6b8e95090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

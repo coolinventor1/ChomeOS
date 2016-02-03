@@ -682,6 +682,7 @@ static int mtk_hdmi_suspend(struct device *dev)
 
 	mtk_hdmi_power_off(hdmi);
 	mtk_hdmi_clk_disable_audio(hdmi);
+	phy_power_off(hdmi->phy);
 	dev_dbg(dev, "hdmi suspend success!\n");
 	return 0;
 }
@@ -699,6 +700,7 @@ static int mtk_hdmi_resume(struct device *dev)
 
 	mtk_hdmi_power_on(hdmi);
 	mtk_hdmi_output_set_display_mode(hdmi, &hdmi->mode);
+	phy_power_on(hdmi->phy);
 	dev_dbg(dev, "hdmi resume success!\n");
 	return 0;
 }

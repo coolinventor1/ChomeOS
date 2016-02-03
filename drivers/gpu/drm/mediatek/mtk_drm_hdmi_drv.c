@@ -426,14 +426,6 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
 	return 0;
 }
 
-static irqreturn_t hdmi_flt_n_5v_irq_thread(int irq, void *arg)
-{
-	struct mtk_hdmi *hdmi = arg;
-
-	dev_err(hdmi->dev, "detected 5v pin error status\n");
-	return IRQ_HANDLED;
-}
-
 /*
  * HDMI audio codec callbacks
  */

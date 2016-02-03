@@ -38,6 +38,7 @@
 		i2c6 = &i2c_6;
 		i2c7 = &i2c_7;
 		i2c8 = &i2c_8;
+		i2c10 = &i2c_10;
 		i2c12 = &i2c_12;
 		spi0 = &spi_0;
 	};
@@ -312,6 +313,7 @@
 	};
 
 	i2c_12: i2c@75ba000 {
+		status = "disabled";  // Does not exist on A00.
 		compatible = "qcom,i2c-msm-v2";
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -333,6 +335,27 @@
 		pinctrl-1 = <&i2c_12_sleep>;
 	};
 
+	i2c_10: i2c@75b8000 { /* BLSP2 QUP4 */
+		compatible = "qcom,i2c-msm-v2";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg-names = "qup_phys_addr";
+		reg = <0x75b8000 0x1000>;
+		interrupt-names = "qup_irq";
+		interrupts = <0 104 0>;
+		dmas = <&dma_blsp2 18 32 0x20000020 0x20>,
+			<&dma_blsp2 19 32 0x20000020 0x20>;
+		dma-names = "tx", "rx";
+		qcom,master-id = <84>;
+		qcom,clk-freq-out = <400000>;
+		qcom,clk-freq-in  = <19200000>;
+		clock-names = "iface_clk", "core_clk";
+		clocks = <&clock_gcc clk_gcc_blsp2_ahb_clk>,
+			<&clock_gcc clk_gcc_blsp2_qup4_i2c_apps_clk>;
+		pinctrl-names = "i2c_active", "i2c_sleep";
+		pinctrl-0 = <&i2c_10_active>;
+		pinctrl-1 = <&i2c_10_sleep>;
+	};
 
 	dma_blsp1: qcom,sps-dma@0x7544000{ /* BLSP1 */
 		#dma-cells = <4>;
@@ -849,11 +872,13 @@
 		qcom,ea-pc = <0x160>;
 
 		msm_dai_slim {
+			status = "disabled";  // Does not exist on A00.
 			compatible = "qcom,msm-dai-slim";
 			elemental-addr = [ff ff ff fe 17 02];
 		};
 
 		tasha_codec {
+			status = "disabled";  // Does not exist on A00.
 			compatible = "qcom,tasha-slim-pgd";
 			elemental-addr = [00 01 A0 01 17 02];
 
@@ -3065,6 +3090,7 @@
 	};
 
 	dai_pri_auxpcm: qcom,msm-pri-auxpcm {
+		status = "disabled"; // Does not exist on A00.
 		compatible = "qcom,msm-auxpcm-dev";
 		qcom,msm-cpudai-auxpcm-mode = <0>, <0>;
 		qcom,msm-cpudai-auxpcm-sync = <1>, <1>;
@@ -3084,6 +3110,7 @@
 	};
 
 	dai_sec_auxpcm: qcom,msm-sec-auxpcm {
+		status = "disabled"; // Does not exist on A00.
 		compatible = "qcom,msm-auxpcm-dev";
 		qcom,msm-cpudai-auxpcm-mode = <0>, <0>;
 		qcom,msm-cpudai-auxpcm-sync = <1>, <1>;
@@ -3110,6 +3137,7 @@
 		};
 
 		dai_mi2s_quat: qcom,msm-dai-q6-mi2s-quat {
+			status = "disabled"; // Does not exist on A00.
 			compatible = "qcom,msm-dai-q6-mi2s";
 			qcom,msm-dai-q6-mi2s-dev-id = <3>;
 			qcom,msm-mi2s-rx-lines = <1>;

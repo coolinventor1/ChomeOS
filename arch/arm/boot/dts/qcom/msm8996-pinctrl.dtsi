@@ -786,6 +786,34 @@
 			};
 		};
 
+		i2c_10 {
+			i2c_10_active: i2c_10_active {
+				mux {
+					pins = "gpio10", "gpio11";
+					function = "blsp_i2c10";
+				};
+
+				config {
+					pins = "gpio10", "gpio11";
+					drive-strength = <2>;
+					bias-disable;
+				};
+			};
+
+			i2c_10_sleep: i2c_10_sleep {
+				mux {
+					pins = "gpio10", "gpio11";
+					function = "blsp_i2c10";
+				};
+
+				config {
+					pins = "gpio10", "gpio11";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+		};
+
 		pmx_fm_int {
 			fm_int_active: fm_int_active {
 				mux {

@@ -59,6 +59,7 @@
 	};
 
 	eeprom0: qcom,eeprom@0 {
+		status = "disabled"; // Does not exist on A00.
 		cell-index = <0>;
 		reg = <0>;
 		compatible = "qcom,eeprom";

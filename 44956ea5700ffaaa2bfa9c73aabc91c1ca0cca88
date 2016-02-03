@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9124acf4_41e89663",
+        "filename": "drivers/iio/light/acpi-als.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2016-02-03T02:40:43Z",
+      "side": 1,
+      "message": "Why is it that dev64_s64() compiles without warning, but the seemingly more appropriate dev64_u64() (which just returns dividend / divisor) does not?\nWould changing 1000000 to 1000000U be enough?",
+      "revId": "44956ea5700ffaaa2bfa9c73aabc91c1ca0cca88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

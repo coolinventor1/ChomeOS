@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71449888_9e215d7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T05:02:44Z",
+      "side": 1,
+      "message": "Actually find_idlest_group() will return the most energy-efficient group that can fit the task first.",
+      "revId": "c2827cb126b3a669e7589beb16a6f7037c89fbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51687402_b588c094",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T05:02:44Z",
+      "side": 1,
+      "message": "To be precise, I think this should be \"20% of the maximum system-wide cpu capacity to spare\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "c2827cb126b3a669e7589beb16a6f7037c89fbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

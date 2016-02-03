@@ -22,6 +22,30 @@
       "revId": "a4cea83dbbefa955ac39da0f9d43dcffe4eade97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91566c44_572e8c7e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-02-03T12:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f127a8f2_4d2e0d7f",
+      "range": {
+        "startLine": 710,
+        "startChar": 44,
+        "endLine": 710,
+        "endChar": 62
+      },
+      "revId": "a4cea83dbbefa955ac39da0f9d43dcffe4eade97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

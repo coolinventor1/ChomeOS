@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11befcc6_9395bc05",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-03T08:13:50Z",
+      "side": 1,
+      "message": "This is not used.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "0d98926329ea191abf8d15afe549baded9a981d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

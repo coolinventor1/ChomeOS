@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d15c6466_1c3439cd",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4402,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T07:32:35Z",
+      "side": 1,
+      "message": "arch_scale_cpu_capacity() ?",
+      "range": {
+        "startLine": 4402,
+        "startChar": 4,
+        "endLine": 4402,
+        "endChar": 30
+      },
+      "revId": "d314526d3279f04cfd770577d16ac627ce7c4cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

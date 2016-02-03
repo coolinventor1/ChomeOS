@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31c3005d_08d977a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-02-03T18:43:02Z",
+      "side": 1,
+      "message": "Please have the following lines in the commit message\n(cherry picked from commit \"xxxxx\")\n(source: git://xxxxxx)\nFor example look at the following review.\nhttps://chromium-review.googlesource.com/#/c/322377/",
+      "revId": "0d06d1af679030dd832d56a3b30165a744a30eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

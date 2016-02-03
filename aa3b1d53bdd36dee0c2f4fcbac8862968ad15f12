@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91566c44_77ac705e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T04:54:38Z",
+      "side": 1,
+      "message": "cpu?",
+      "range": {
+        "startLine": 24,
+        "startChar": 57,
+        "endLine": 24,
+        "endChar": 62
+      },
+      "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11befcc6_53ac045e",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-03T04:54:38Z",
+      "side": 1,
+      "message": "Why do we need to have this and the \"else if (shallowest_idle_cpu \u003d\u003d -1)\" hunk below?",
+      "range": {
+        "startLine": 4608,
+        "startChar": 14,
+        "endLine": 4608,
+        "endChar": 28
+      },
+      "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

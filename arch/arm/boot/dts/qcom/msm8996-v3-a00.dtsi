@@ -18,14 +18,16 @@
  */
 
 #include "msm8996-base-a00.dtsi"
-#include "msm8996-coresight-v3-a00.dtsi"
+#include "msm8996-coresight-v3.dtsi"
+#include "msm-arm-smmu-impl-defs-8996-v3.dtsi"
 
 / {
 	model = "Google, Inc. MSM 8996 v3 A00";
-	// FIXME: drop the qcom, definition here, leaving the goog, version
-	qcom,msm-id = <246 0x30001>;
-	// FIXME: what should these values be?
+	// FIXME: What should this value be?
 	goog,msm-id = <246 0x30001>;
+
+	// Need to keep this for dtbtool.
+	qcom,msm-id = <246 0x30001>;
 };
 
 &clock_gcc {
@@ -43,7 +45,7 @@
 &clock_gpu {
 	compatible = "qcom,gpucc-8996-v3";
 	qcom,gfx3d_clk_src_v2-opp-handle = <&msm_gpu>;
-	qcom,gfxfreq-corner-v2 =
+	qcom,gfxfreq-speedbin0 =
 		<	   0  0  0 >,
 		<  133000000  2  4 >,
 		<  214000000  3  4 >,
@@ -52,7 +54,7 @@
 		<  510000000  6  5 >,
 		<  560000000  7  7 >,
 		<  624000000  8  7 >;
-	qcom,gpufreq-mx-corner-v2 =
+	qcom,gfxfreq-mx-speedbin0 =
 		<	   0  0 >,
 		<  133000000  4 >,
 		<  214000000  4 >,
@@ -61,6 +63,21 @@
 		<  510000000  5 >,
 		<  560000000  7 >,
 		<  624000000  7 >;
+
+	qcom,gfxfreq-speedbin1 =
+		<	   0  0  0 >,
+		<  133000000  2  4 >,
+		<  214000000  3  4 >,
+		<  315000000  4  4 >,
+		<  401800000  5  5 >,
+		<  510000000  6  5 >;
+	qcom,gfxfreq-mx-speedbin1 =
+		<	   0  0 >,
+		<  133000000  4 >,
+		<  214000000  4 >,
+		<  315000000  4 >,
+		<  401800000  5 >,
+		<  510000000  5 >;
 };
 
 &gdsc_gpu_gx {
@@ -89,75 +106,139 @@
 	qcom,initial-pwrlevel = <5>;
 	qcom,bus-width = <32>;
 
-	/* Power levels */
-	qcom,gpu-pwrlevels {
+	/* Quirks */
+	qcom,gpu-quirk-two-pass-use-wfi;
+
+	qcom,gpu-pwrlevel-bins {
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		compatible = "qcom,gpu-pwrlevels";
+		compatible="qcom,gpu-pwrlevel-bins";
 
-		qcom,gpu-pwrlevel@0 {
-			reg = <0>;
-			qcom,gpu-freq = <624000000>;
-			qcom,bus-freq = <11>;
-			qcom,bus-min = <10>;
-			qcom,bus-max = <11>;
+		qcom,gpu-pwrlevels-0 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			qcom,speed-bin = <0>;
+
+			qcom,gpu-pwrlevel@0 {
+				reg = <0>;
+				qcom,gpu-freq = <624000000>;
+				qcom,bus-freq = <12>;
+				qcom,bus-min = <11>;
+				qcom,bus-max = <12>;
+			};
+
+			qcom,gpu-pwrlevel@1 {
+				reg = <1>;
+				qcom,gpu-freq = <560000000>;
+				qcom,bus-freq = <11>;
+				qcom,bus-min = <9>;
+				qcom,bus-max = <12>;
+			};
+
+			qcom,gpu-pwrlevel@2 {
+				reg = <2>;
+				qcom,gpu-freq = <510000000>;
+				qcom,bus-freq = <9>;
+				qcom,bus-min = <8>;
+				qcom,bus-max = <11>;
+			};
+
+			qcom,gpu-pwrlevel@3 {
+				reg = <3>;
+				qcom,gpu-freq = <401800000>;
+				qcom,bus-freq = <8>;
+				qcom,bus-min = <7>;
+				qcom,bus-max = <9>;
+			};
+
+			qcom,gpu-pwrlevel@4 {
+				reg = <4>;
+				qcom,gpu-freq = <315000000>;
+				qcom,bus-freq = <6>;
+				qcom,bus-min = <5>;
+				qcom,bus-max = <7>;
+			};
+
+			qcom,gpu-pwrlevel@5 {
+				reg = <5>;
+				qcom,gpu-freq = <214000000>;
+				qcom,bus-freq = <4>;
+				qcom,bus-min = <3>;
+				qcom,bus-max = <5>;
+			};
+
+			qcom,gpu-pwrlevel@6 {
+				reg = <6>;
+				qcom,gpu-freq = <133000000>;
+				qcom,bus-freq = <3>;
+				qcom,bus-min = <2>;
+				qcom,bus-max = <4>;
+			};
+
+			qcom,gpu-pwrlevel@7 {
+				reg = <7>;
+				qcom,gpu-freq = <27000000>;
+				qcom,bus-freq = <0>;
+				qcom,bus-min = <0>;
+				qcom,bus-max = <0>;
+			};
 		};
 
-		qcom,gpu-pwrlevel@1 {
-			reg = <1>;
-			qcom,gpu-freq = <560000000>;
-			qcom,bus-freq = <10>;
-			qcom,bus-min = <9>;
-			qcom,bus-max = <11>;
-		};
+		qcom,gpu-pwrlevels-1 {
+			#address-cells = <1>;
+			#size-cells = <0>;
 
-		qcom,gpu-pwrlevel@2 {
-			reg = <2>;
-			qcom,gpu-freq = <510000000>;
-			qcom,bus-freq = <9>;
-			qcom,bus-min = <8>;
-			qcom,bus-max = <10>;
-		};
+			qcom,speed-bin = <1>;
 
-		qcom,gpu-pwrlevel@3 {
-			reg = <3>;
-			qcom,gpu-freq = <401800000>;
-			qcom,bus-freq = <8>;
-			qcom,bus-min = <7>;
-			qcom,bus-max = <9>;
-		};
+			qcom,gpu-pwrlevel@0 {
+				reg = <0>;
+				qcom,gpu-freq = <510000000>;
+				qcom,bus-freq = <9>;
+				qcom,bus-min = <8>;
+				qcom,bus-max = <10>;
+			};
 
-		qcom,gpu-pwrlevel@4 {
-			reg = <4>;
-			qcom,gpu-freq = <315000000>;
-			qcom,bus-freq = <6>;
-			qcom,bus-min = <5>;
-			qcom,bus-max = <7>;
-		};
+			qcom,gpu-pwrlevel@1 {
+				reg = <1>;
+				qcom,gpu-freq = <401800000>;
+				qcom,bus-freq = <8>;
+				qcom,bus-min = <7>;
+				qcom,bus-max = <9>;
+			};
 
-		qcom,gpu-pwrlevel@5 {
-			reg = <5>;
-			qcom,gpu-freq = <214000000>;
-			qcom,bus-freq = <4>;
-			qcom,bus-min = <3>;
-			qcom,bus-max = <5>;
-		};
+			qcom,gpu-pwrlevel@2 {
+				reg = <2>;
+				qcom,gpu-freq = <315000000>;
+				qcom,bus-freq = <6>;
+				qcom,bus-min = <5>;
+				qcom,bus-max = <7>;
+			};
 
-		qcom,gpu-pwrlevel@6 {
-			reg = <6>;
-			qcom,gpu-freq = <133000000>;
-			qcom,bus-freq = <3>;
-			qcom,bus-min = <2>;
-			qcom,bus-max = <4>;
-		};
+			qcom,gpu-pwrlevel@3 {
+				reg = <3>;
+				qcom,gpu-freq = <214000000>;
+				qcom,bus-freq = <4>;
+				qcom,bus-min = <3>;
+				qcom,bus-max = <5>;
+			};
 
-		qcom,gpu-pwrlevel@7 {
-			reg = <7>;
-			qcom,gpu-freq = <27000000>;
-			qcom,bus-freq = <0>;
-			qcom,bus-min = <0>;
-			qcom,bus-max = <0>;
+			qcom,gpu-pwrlevel@4 {
+				reg = <4>;
+				qcom,gpu-freq = <133000000>;
+				qcom,bus-freq = <3>;
+				qcom,bus-min = <2>;
+				qcom,bus-max = <4>;
+			};
+
+			qcom,gpu-pwrlevel@5 {
+				reg = <5>;
+				qcom,gpu-freq = <27000000>;
+				qcom,bus-freq = <0>;
+				qcom,bus-min = <0>;
+				qcom,bus-max = <0>;
+			};
 		};
 
 	};
@@ -248,6 +329,7 @@
 			< 972000 346666667 0xffffffff>, /* 4k UHD @ 30 */
 			< 489600 150000000 0xffffffff>, /* 1080p @ 60 */
 			< 244800  75000000 0xffffffff>; /* 1080p @ 30 */
+	qcom,pm-qos-latency-us = <501>;
 };
 
 &gdsc_venus_core0 {
@@ -318,6 +400,21 @@
 			< 1401600000 14 >,
 			< 1478400000 15 >,
 			< 1593600000 16 >;
+		qcom,pwrcl-speedbin1-v0 =
+			<          0  0 >,
+			<  307200000  1 >,
+			<  422400000  2 >,
+			<  480000000  3 >,
+			<  556800000  4 >,
+			<  652800000  5 >,
+			<  729600000  6 >,
+			<  844800000  7 >,
+			<  960000000  8 >,
+			< 1036800000  9 >,
+			< 1113600000 10 >,
+			< 1190400000 11 >,
+			< 1228800000 12 >,
+			< 1363200000 13 >;
 		qcom,perfcl-speedbin0-v0 =
 			<          0  0 >,
 			<  307200000  1 >,
@@ -345,6 +442,29 @@
 			< 1996800000 23 >,
 			< 2073600000 24 >,
 			< 2150400000 25 >;
+		qcom,perfcl-speedbin1-v0 =
+			<          0  0 >,
+			<  307200000  1 >,
+			<  403200000  2 >,
+			<  480000000  3 >,
+			<  556800000  4 >,
+			<  652800000  5 >,
+			<  729600000  6 >,
+			<  806400000  7 >,
+			<  883200000  8 >,
+			<  940800000  9 >,
+			< 1036800000 10 >,
+			< 1113600000 11 >,
+			< 1190400000 12 >,
+			< 1248000000 13 >,
+			< 1324800000 14 >,
+			< 1401600000 15 >,
+			< 1478400000 16 >,
+			< 1555200000 17 >,
+			< 1632000000 18 >,
+			< 1708800000 19 >,
+			< 1785600000 20 >,
+			< 1804800000 21 >;
 		qcom,cbf-speedbin0-v0 =
 			<	   0  0 >,
 			<  307200000  1 >,
@@ -366,6 +486,23 @@
 			< 1459200000 17 >,
 			< 1536000000 18 >,
 			< 1593600000 19 >;
+		qcom,cbf-speedbin1-v0 =
+			<	   0  0 >,
+			<  307200000  1 >,
+			<  384000000  2 >,
+			<  460800000  3 >,
+			<  537600000  4 >,
+			<  595200000  5 >,
+			<  672000000  6 >,
+			<  748800000  7 >,
+			<  825600000  8 >,
+			<  902400000  9 >,
+			<  979200000 10 >,
+			< 1056000000 11 >,
+			< 1132800000 12 >,
+			< 1190400000 13 >,
+			< 1228800000 14 >,
+			< 1305600000 15 >;
 };
 
 &msm_cpufreq {
@@ -440,43 +577,43 @@
 &devfreq_cpufreq {
 	m4m-cpufreq {
 		cpu-to-dev-map-0 =
-			<  307200  307200 >,
-			<  422400  384000 >,
-			<  480000  460800 >,
-			<  556800  537600 >,
-			<  652800  537600 >,
-			<  729600  595200 >,
-			<  844800  595200 >,
-			<  960000  672000 >,
-			< 1036800  748800 >,
-			< 1113600  825600 >,
-			< 1190400  902400 >,
-			< 1228800 1190400 >,
-			< 1324800 1228800 >,
-			< 1401600 1305600 >,
-			< 1478400 1382400 >,
-			< 1593600 1593600 >;
+			<  307200   307200 >,
+			<  422400   307200 >,
+			<  480000   307200 >,
+			<  556800   307200 >,
+			<  652800   384000 >,
+			<  729600   460800 >,
+			<  844800   537600 >,
+			<  960000   672000 >,
+			< 1036800   672000 >,
+			< 1113600   825600 >,
+			< 1190400   825600 >,
+			< 1228800   902400 >,
+			< 1324800  1056000 >,
+			< 1401600  1132800 >,
+			< 1478400  1190400 >,
+			< 1593600  1382400 >;
 		cpu-to-dev-map-2 =
 			<  480000  307200 >,
-			<  556800  384000 >,
-			<  652800  460800 >,
-			<  729600  537600 >,
-			<  806400  537600 >,
-			<  883200  595200 >,
-			<  940800  595200 >,
-			< 1036800  979200 >,
-			< 1113600 1056000 >,
-			< 1190400 1132800 >,
-			< 1248000 1190400 >,
-			< 1324800 1228800 >,
-			< 1401600 1228800 >,
-			< 1478400 1305600 >,
-			< 1555200 1305600 >,
-			< 1632000 1382400 >,
-			< 1708800 1382400 >,
-			< 1785600 1459200 >,
-			< 1824000 1459200 >,
-			< 1920000 1536000 >,
+			<  556800  307200 >,
+			<  652800  307200 >,
+			<  729600  307200 >,
+			<  806400  384000 >,
+			<  883200  460800 >,
+			<  940800  537600 >,
+			< 1036800  595200 >,
+			< 1113600  672000 >,
+			< 1190400  672000 >,
+			< 1248000  748800 >,
+			< 1324800  825600 >,
+			< 1401600  902400 >,
+			< 1478400  979200 >,
+			< 1555200 1056000 >,
+			< 1632000 1190400 >,
+			< 1708800 1228800 >,
+			< 1785600 1305600 >,
+			< 1824000 1382400 >,
+			< 1920000 1459200 >,
 			< 1996800 1593600 >,
 			< 2073600 1593600 >,
 			< 2150400 1593600 >;
@@ -506,10 +643,18 @@
 	};
 	lmh: qcom,lmh {
 		vdd-apss-supply = <&pm8994_s11>;
-		reg = <0x09981030 0xFFFFF>;
-		reg-names = "lmh_odcm";
 		qcom,lmh-odcm-disable-threshold-mA = <850>;
 	};
+	qcom,msm-thermal {
+		msm_thermal_freq: qcom,vdd-apps-rstr{
+			qcom,max-freq-level = <1190400>;
+			qcom,levels = <1036800 1555200 1555200>;
+		};
+		qcom,vdd-gfx-rstr{
+			qcom,levels = <6 8 8>; /* Nominal, Turbo, Turbo */
+		};
+	};
+
 };
 
 &tsens0 {

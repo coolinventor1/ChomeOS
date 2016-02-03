@@ -9,7 +9,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-/* Corresponds to msm8996-v3-pmi8994-cdp.dts.dts */
+/* Corresponds to msm8996-v3-pmi8994-cdp.dts */
 
 
 /dts-v1/;
@@ -22,10 +22,7 @@
 // is not *yet* using.
 / {
 	model = "Google, Inc. MSM 8996 v3 + PMI8994 A00";
-	compatible = "qcom,msm8996-a00", "qcom,msm8996", "qcom,a00",
-		"goog,msm8996-a00", "goog,msm8996", "goog,a00";
-	// FIXME: drop the qcom, definition here, leaving the goog, version
-	qcom,board-id = <1 0>, <0x01000001 0>;
+	compatible = "goog,msm8996-a00", "goog,msm8996", "goog,a00";
 
 	// FIXME: what should this be?
 	// Original Qualcomm:
@@ -37,6 +34,9 @@
 	// PM -- Platform major version
 	// Pm -- Platform minor version
 	// PH -- Platform hardware CDP/MTP
-	// The platform ID is in "qcom,msm-id"
+	// The platform ID is in "goog,msm-id"
 	goog,board-id = <1 0>, <0x01000001 0>;
+
+	// Need to keep this for dtbtool.
+	qcom,board-id = <1 0>, <0x01000001 0>;
 };

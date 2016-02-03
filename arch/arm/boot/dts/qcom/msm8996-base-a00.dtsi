@@ -16,16 +16,13 @@
 
 / {
 	model = "Google, Inc. MSM 8996 A00";
-	// FIXME: Drop the qcom, string(s) when the bootloader is ready for it
-	compatible = "qcom,msm8996",
-		"goog,msm8996";
-	// FIXME: drop the qcom, definitions here, leaving the goog, versions
-	qcom,msm-id = <246 0x0>;
-	qcom,pmic-id = <0x20009 0x2000A 0x0 0x0>;
-
-	// FIXME: What should these values be?
+	compatible = "goog,msm8996";
 	goog,msm-id = <246 0x0>;
 	goog,pmic-id = <0x20009 0x2000A 0x0 0x0>;
+
+	// Need to keep this for dtbtool.
+	qcom,msm-id = <246 0x0>;
+	qcom,pmic-id = <0x20009 0x2000A 0x0 0x0>;
 
 	interrupt-parent = <&intc>;
 
@@ -44,8 +41,10 @@
 		pci-domain0 = &pcie0;
 		pci-domain1 = &pcie1;
 		pci-domain2 = &pcie2;
+		i2c6 = &i2c_6;
 		i2c7 = &i2c_7;
 		i2c8 = &i2c_8;
+		i2c10 = &i2c_10;
 		i2c12 = &i2c_12;
 		spi0 = &spi_0;
 	};
@@ -252,6 +251,7 @@
 				"apc1-cpu1-spm",
 				"apc0-l2-spm",
 				"apc1-l2-spm";
+		qcom,clock-source-override;
 	};
 
 	intc: interrupt-controller@09bc0000 {
@@ -308,6 +308,7 @@
 	};
 
 	i2c_12: i2c@75ba000 {
+		status = "disabled";
 		compatible = "qcom,i2c-msm-v2";
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -329,6 +330,27 @@
 		pinctrl-1 = <&i2c_12_sleep>;
 	};
 
+	i2c_10: i2c@75b8000 { /* BLSP2 QUP4 */
+		compatible = "qcom,i2c-msm-v2";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg-names = "qup_phys_addr";
+		reg = <0x75b8000 0x1000>;
+		interrupt-names = "qup_irq";
+		interrupts = <0 104 0>;
+		dmas = <&dma_blsp2 18 32 0x20000020 0x20>,
+			<&dma_blsp2 19 32 0x20000020 0x20>;
+		dma-names = "tx", "rx";
+		qcom,master-id = <84>;
+		qcom,clk-freq-out = <400000>;
+		qcom,clk-freq-in  = <19200000>;
+		clock-names = "iface_clk", "core_clk";
+		clocks = <&clock_gcc clk_gcc_blsp2_ahb_clk>,
+			<&clock_gcc clk_gcc_blsp2_qup4_i2c_apps_clk>;
+		pinctrl-names = "i2c_active", "i2c_sleep";
+		pinctrl-0 = <&i2c_10_active>;
+		pinctrl-1 = <&i2c_10_sleep>;
+	};
 
 	dma_blsp1: qcom,sps-dma@0x7544000{ /* BLSP1 */
 		#dma-cells = <4>;
@@ -344,6 +366,28 @@
 		reg = <0x7584000 0x2b000>;
 		interrupts = <0 239 0>;
 		qcom,summing-threshold = <0x10>;
+	};
+
+	i2c_6: i2c@757a000 { /* BLSP1 QUP6 */
+		compatible = "qcom,i2c-msm-v2";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0x757a000  0x1000>;
+		reg-names = "qup_phys_addr";
+		interrupt-names = "qup_irq";
+		interrupts = <0 100 0>;
+		dmas = <&dma_blsp1 22 64 0x20000020 0x20>,
+			<&dma_blsp1 23 32 0x20000020 0x20>;
+		dma-names = "tx", "rx";
+		qcom,master-id = <86>;
+		qcom,clk-freq-out = <400000>;
+		qcom,clk-freq-in  = <19200000>;
+		clock-names = "iface_clk", "core_clk";
+		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
+			 <&clock_gcc clk_gcc_blsp1_qup6_i2c_apps_clk>;
+		pinctrl-names = "i2c_active", "i2c_sleep";
+		pinctrl-0 = <&i2c_6_active>;
+		pinctrl-1 = <&i2c_6_sleep>;
 	};
 
 	i2c_7: i2c@75b5000 { /* BLSP2 QUP1 */
@@ -447,7 +491,7 @@
 
 	cpubw: qcom,cpubw {
 		compatible = "qcom,devbw";
-		governor = "cpufreq";
+		governor = "performance";
 		qcom,src-dst-ports = <1 512>;
 		qcom,active-only;
 		qcom,bw-tbl =
@@ -460,12 +504,13 @@
 			<  5195 /*  681 MHz */ >,
 			<  5859 /*  768 MHz */ >,
 			<  7759 /* 1017 MHz */ >,
+			<  9887 /* 1296 MHz */ >,
 			< 11863 /* 1555 MHz */ >,
 			< 13763 /* 1804 MHz */ >;
 	};
 
 	qcom,cpu-bwmon {
-		compatible = "qcom,bimc-bwmon2";
+		compatible = "qcom,bimc-bwmon3";
 		reg = <0x00408000 0x300>, <0x00401000 0x200>;
 		reg-names = "base", "global_base";
 		interrupts = <0 183 4>;
@@ -488,8 +533,57 @@
 			<  5195 /*  681 MHz */ >,
 			<  5859 /*  768 MHz */ >,
 			<  7759 /* 1017 MHz */ >,
+			<  9887 /* 1296 MHz */ >,
 			< 11863 /* 1555 MHz */ >,
 			< 13763 /* 1804 MHz */ >;
+	};
+
+	memlat_cpu0: qcom,memlat-cpu0 {
+		compatible = "qcom,devbw";
+		governor = "powersave";
+		qcom,src-dst-ports = <1 512>;
+		qcom,active-only;
+		qcom,bw-tbl =
+			<  1525 /* 200 MHz */ >,
+			<  2288 /* 300 MHz */ >,
+			<  3509 /* 460 MHz */ >,
+			<  4066 /* 533 MHz */ >,
+			<  5126 /* 672 MHz */ >,
+			<  5928 /* 777 MHz */ >,
+			<  7904 /* 1036 MHz */ >,
+			<  9887 /* 1296 MHz */ >,
+			< 11863 /* 1555 MHz */ >,
+			< 13763 /* 1804 MHz */ >;
+	};
+
+	memlat_cpu2: qcom,memlat-cpu2 {
+		compatible = "qcom,devbw";
+		governor = "powersave";
+		qcom,src-dst-ports = <1 512>;
+		qcom,active-only;
+		qcom,bw-tbl =
+			<  1525 /* 200 MHz */ >,
+			<  2288 /* 300 MHz */ >,
+			<  3509 /* 460 MHz */ >,
+			<  4066 /* 533 MHz */ >,
+			<  5126 /* 672 MHz */ >,
+			<  5928 /* 777 MHz */ >,
+			<  7904 /* 1036 MHz */ >,
+			<  9887 /* 1296 MHz */ >,
+			< 11863 /* 1555 MHz */ >,
+			< 13763 /* 1804 MHz */ >;
+	};
+
+	qcom,arm-memlat-mon-0 {
+		compatible = "qcom,arm-memlat-mon";
+		qcom,cpulist =	<&CPU0 &CPU1>;
+		qcom,target-dev = <&memlat_cpu0>;
+	};
+
+	qcom,arm-memlat-mon-2 {
+		compatible = "qcom,arm-memlat-mon";
+		qcom,cpulist =	<&CPU2 &CPU3>;
+		qcom,target-dev = <&memlat_cpu2>;
 	};
 
 	devfreq_cpufreq: devfreq-cpufreq {
@@ -595,7 +689,7 @@
 		      <0x06400000 0x1000>,
 		      <0x06480000 0x1000>,
 		      <0x09A11000 0x1000>,
-		      <0x00070130    0x8>,
+		      <0x00074130    0x8>,
 		      <0x09820000 0x1000>;
 		reg-names = "pwrcl_pll", "perfcl_pll", "cbf_pll", "pwrcl_mux", "perfcl_mux", "cbf_mux", "efuse", "debug";
 		vdd-pwrcl-supply = <&apc0_pwrcl_vreg>;
@@ -675,6 +769,9 @@
 		vdd_dig-supply = <&pm8994_s1_corner>;
 		mmpll4_dig-supply = <&pm8994_s1_corner>;
 		mmpll4_analog-supply = <&pm8994_l12>;
+		qcom,vfe0_clk_src-opp-store-vcorner = <&vfe0>;
+		qcom,vfe1_clk_src-opp-store-vcorner = <&vfe1>;
+		qcom,cpp_clk_src-opp-store-vcorner = <&cpp>;
 		clock-names = "xo", "gpll0", "gpll0_div",
 				"pclk0_src", "pclk1_src",
 				"byte0_src", "byte1_src",
@@ -692,13 +789,14 @@
 
 	clock_gpu: qcom,gpucc@8c0000 {
 		compatible = "qcom,gpucc-8996";
-		reg = <0x8c0000 0xb00c>;
-		reg-names = "cc_base";
+		reg = <0x8c0000 0xb00c>,
+			<0x74130 0x8>;
+		reg-names = "cc_base", "efuse";
 		vdd_gfx-supply = <&gfx_vreg>;
 		qcom,gfx3d_clk_src-opp-handle = <&msm_gpu>;
 		vdd_mx-supply = <&pm8994_s2_corner>;
 		vdd_gpu_mx-supply = <&pm8994_s2_corner>;
-		qcom,gfxfreq-corner-v0 =
+		qcom,gfxfreq-speedbin0 =
 			<	   0  0  0 >,
 			<   19200000  3  4 >,
 			<   60000000  3  4 >,
@@ -706,7 +804,7 @@
 			<  205000000  3  4 >,
 			<  360000000  4  5 >,
 			<  480000000  5  7 >;
-		qcom,gpufreq-mx-corner-v0 =
+		qcom,gfxfreq-mx-speedbin0 =
 			<	   0  0 >,
 			<   19200000  4 >,
 			<   60000000  4 >,
@@ -750,6 +848,9 @@
 		clocks = <&clock_gcc clk_div_clk1>;
 		qcom,node_has_rpm_clock;
 		#clock-cells = <1>;
+		pinctrl-names = "sleep", "active";
+		pinctrl-0 = <&spkr_i2s_clk_sleep>;
+		pinctrl-1 = <&spkr_i2s_clk_active>;
 	};
 
 	slim_msm: slim@91c0000 {
@@ -764,11 +865,13 @@
 		qcom,ea-pc = <0x160>;
 
 		msm_dai_slim {
+			status = "disabled";
 			compatible = "qcom,msm-dai-slim";
 			elemental-addr = [ff ff ff fe 17 02];
 		};
 
 		tasha_codec {
+			status = "disabled";
 			compatible = "qcom,tasha-slim-pgd";
 			elemental-addr = [00 01 A0 01 17 02];
 
@@ -779,8 +882,9 @@
 
 			qcom,cdc-reset-gpio = <&tlmm 64 0>;
 
-			clock-names = "wcd_clk";
-			clocks = <&clock_audio clk_audio_pmi_clk>;
+			clock-names = "wcd_clk", "wcd_native_clk";
+			clocks = <&clock_audio clk_audio_pmi_clk>,
+				 <&clock_audio clk_audio_ap_clk2>;
 
 			cdc-vdd-buck-supply = <&pm8994_s4>;
 			qcom,cdc-vdd-buck-voltage = <1800000 1800000>;
@@ -837,7 +941,6 @@
 		sdhc-msm-crypto = <&sdcc1_ice>;
 		qcom,large-address-bus;
 		qcom,bus-width = <8>;
-		qcom,cpu-dma-latency-us = <701>;
 
 		qcom,devfreq,freq-table = <20000000 200000000>;
 
@@ -857,6 +960,13 @@
 						100000000 200000000 400000000
 						4294967295>;
 
+		qcom,pm-qos-cpu-groups = <0x03 0x0c>;
+		qcom,pm-qos-cmdq-latency-us = <70 70>, <70 70>;
+		qcom,pm-qos-legacy-latency-us = <70 70>, <70 70>;
+		qcom,pm-qos-irq-type = "affine_cores";
+		qcom,pm-qos-irq-cpu = <0>;
+		qcom,pm-qos-irq-latency = <70 70>;
+
 		status = "disabled";
 	};
 
@@ -874,7 +984,6 @@
 
 		qcom,large-address-bus;
 		qcom,bus-width = <4>;
-		qcom,cpu-dma-latency-us = <701>;
 
 		qcom,devfreq,freq-table = <20000000 200000000>;
 
@@ -891,6 +1000,12 @@
 				<81 512 2048000 4096000>; /* Max. bandwidth */
 		qcom,bus-bw-vectors-bps = <0 400000 20000000 25000000 50000000
 						100000000 200000000 4294967295>;
+
+		qcom,pm-qos-cpu-groups = <0x03 0x0c>;
+		qcom,pm-qos-legacy-latency-us = <70 70>, <70 70>;
+		qcom,pm-qos-irq-type = "affine_cores";
+		qcom,pm-qos-irq-cpu = <0>;
+		qcom,pm-qos-irq-latency = <70 70>;
 
 		status = "disabled";
 	};
@@ -1476,6 +1591,8 @@
 
 		iommus = <&anoc0_smmu>;
 
+		qcom,ep-wakeirq;
+
 		qcom,ep-latency = <10>;
 
 		linux,pci-domain = <2>;
@@ -1592,6 +1709,12 @@
 		qcom,rtb-size = <0x100000>;
 	};
 
+	qcom,mpm2-sleep-counter@4a3000 {
+		compatible = "qcom,mpm2-sleep-counter";
+		reg = <0x004a3000 0x1000>;
+		clock-frequency = <32768>;
+	};
+
 	qcom,msm-imem@66bf000 {
 		compatible = "qcom,msm-imem";
 		reg = <0x66bf000 0x1000>; /* Address and size of IMEM */
@@ -1607,6 +1730,11 @@
 		restart_reason@65c {
 			compatible = "qcom,msm-imem-restart_reason";
 			reg = <0x65c 4>;
+		};
+
+		boot_stats@6b0 {
+			compatible = "qcom,msm-imem-boot_stats";
+			reg = <0x6b0 32>;
 		};
 
 		pil@94c {
@@ -1723,10 +1851,11 @@
 			<&clock_gcc clk_gcc_aggre2_usb3_axi_clk>,
 			<&clock_gcc clk_gcc_usb30_mock_utmi_clk>,
 			<&clock_gcc clk_gcc_usb30_sleep_clk>,
-			<&clock_gcc clk_cxo_dwc3_clk>;
+			<&clock_gcc clk_cxo_dwc3_clk>,
+			<&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>;
 
 		clock-names = "core_clk", "iface_clk", "bus_aggr_clk", "utmi_clk",
-				"sleep_clk", "xo";
+				"sleep_clk", "xo", "cfg_ahb_clk";
 
 		dwc3@6a00000 {
 			compatible = "snps,dwc3";
@@ -1830,9 +1959,10 @@
 			 <&clock_gcc clk_gcc_usb20_mock_utmi_clk>,
 			 <&clock_gcc clk_gcc_usb20_sleep_clk>,
 			 <&clock_gcc clk_ln_bb_clk>,
-			 <&clock_gcc clk_cxo_dwc3_clk>;
+			 <&clock_gcc clk_cxo_dwc3_clk>,
+			 <&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>;
 		clock-names = "core_clk", "iface_clk", "utmi_clk", "sleep_clk",
-			      "ref_clk", "xo";
+			      "ref_clk", "xo", "cfg_ahb_clk";
 
 		dwc3@7600000 {
 			compatible = "snps,dwc3";
@@ -1857,7 +1987,7 @@
 		compatible = "qcom,qusb2phy";
 		reg = <0x07411000 0x180>,
 			<0x06af8800 0x400>,
-			<0x0007024C 0x4>,
+			<0x0007024c 0x4>,
 			<0x00388018 0x4>;
 		reg-names = "qusb_phy_base",
 			"qscratch_base",
@@ -1869,6 +1999,7 @@
 		qcom,vdd-voltage-level = <1 5 7>;
 		qcom,tune2-efuse-bit-pos = <21>;
 		qcom,tune2-efuse-num-bits = <4>;
+		qcom,enable-dpdm-pulsing;
 		qcom,qusb-phy-init-seq = <0xF8 0x80
 					0xB3 0x84
 					0x83 0x88
@@ -1877,25 +2008,21 @@
 					0x79 0x0C
 					0x21 0x10
 					0x14 0x9C
-					0x80 0x04
 					0x9F 0x1C
 					0x00 0x18>;
 		phy_type= "utmi";
 
-		clocks = <&clock_gcc clk_ln_bb_clk>,
-			 <&clock_gcc clk_gcc_rx1_usb2_clkref_clk>,
-			 <&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>,
+		clocks = <&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>,
 			 <&clock_gcc clk_gcc_qusb2phy_prim_reset>;
 
-		clock-names = "ref_clk_src", "ref_clk", "cfg_ahb_clk",
-			      "phy_reset";
+		clock-names = "cfg_ahb_clk", "phy_reset";
 	};
 
 	qusb_phy1: qusb@7412000 {
 		compatible = "qcom,qusb2phy";
 		reg = <0x07412000 0x180>,
 			<0x076f8800 0x400>,
-			<0x0007024C 0x4>,
+			<0x0007024c 0x4>,
 			<0x00388014 0x4>;
 		reg-names = "qusb_phy_base",
 			"qscratch_base",
@@ -1915,25 +2042,21 @@
 					0x79 0x0C
 					0x21 0x10
 					0x14 0x9C
-					0x80 0x04
 					0x9F 0x1C
 					0x00 0x18>;
 		phy_type = "utmi";
 		qcom,hold-reset;
 
-		clocks = <&clock_gcc clk_ln_bb_clk>,
-			 <&clock_gcc clk_gcc_rx2_usb2_clkref_clk>,
-			 <&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>,
+		clocks = <&clock_gcc clk_gcc_usb_phy_cfg_ahb2phy_clk>,
 			 <&clock_gcc clk_gcc_qusb2phy_sec_reset>;
 
-		clock-names = "ref_clk_src", "ref_clk", "cfg_ahb_clk",
-			      "phy_reset";
+		clock-names = "cfg_ahb_clk", "phy_reset";
 	};
 
 	ssphy: ssphy@7410000 {
 		compatible = "qcom,usb-ssphy-qmp-v2";
-		reg = <0x7410000 0x45C>,
-		      <0x007AB244 0x4>;
+		reg = <0x7410000 0x45c>,
+		      <0x007ab244 0x4>;
 		reg-names = "qmp_phy_base",
 			    "vls_clamp_reg";
 		vdd-supply = <&pm8994_l28>;
@@ -2067,7 +2190,7 @@
 					/* Up to 400 Mbps */
 					<45 512 96650 1520000>,
 					/* Up to 800 Mbps */
-					<45 512 207108 3120000>;
+					<45 512 207108 14432000>;
 	};
 
 	wil6210: qcom,wil6210 {
@@ -2081,6 +2204,7 @@
 		qcom,msm-bus,vectors-KBps =
 			<100 512 0 0>,
 			<100 512 600000 800000>; /* ~4.6Gbps (MCS12) */
+		status = "disabled";
 	};
 
 	qcom,ssc@1c00000 {
@@ -2146,7 +2270,7 @@
 					  "gpll0_mss_clk", "snoc_axi_clk",
 					  "mnoc_axi_clk";
 
-		interrupts = <0 24 1>;
+		interrupts = <0 448 1>;
 		vdd_cx-supply = <&pm8994_s1_corner>;
 		vdd_cx-voltage = <7>;
 		vdd_mx-supply = <&pm8994_s2_corner>;
@@ -2169,6 +2293,7 @@
 		qcom,gpio-err-ready = <&smp2pgpio_ssr_smp2p_1_in 1 0>;
 		qcom,gpio-proxy-unvote = <&smp2pgpio_ssr_smp2p_1_in 2 0>;
 		qcom,gpio-stop-ack = <&smp2pgpio_ssr_smp2p_1_in 3 0>;
+		qcom,gpio-shutdown-ack = <&smp2pgpio_ssr_smp2p_1_in 7 0>;
 
 		/* GPIO output to mss */
 		qcom,gpio-force-stop = <&smp2pgpio_ssr_smp2p_1_out 0 0>;
@@ -2318,14 +2443,18 @@
 			 <&clock_gcc clk_gcc_ce1_ahb_m_clk>,
 			 <&clock_gcc clk_gcc_ce1_axi_m_clk>;
 		qcom,ce-opp-freq = <171430000>;
+		qcom,qsee-reentrancy-support = <2>;
 	};
 
 	qcom,qbt1000 {
 		compatible = "qcom,qbt1000";
-		clock-names = "spi_clk", "ahb_clk";
-		clocks = <&clock_gcc clk_gcc_blsp1_qup5_spi_apps_clk>,
-			 <&clock_gcc clk_gcc_blsp1_ahb_clk>;
-		clock-frequency = <15000000>;
+		qcom,fingerprint-sensor-ssc-spi-conn {
+			qcom,spi-port-id = <2>;
+			qcom,spi-port-slave-index = <0>;
+			qcom,tz-subsys-id = <1>;
+			qcom,ssc-subsys-id = <5>;
+			clock-frequency = <15000000>;
+		};
 	};
 
 	qcom,sensor-information {
@@ -2686,6 +2815,7 @@
 	};
 
 	sound-9335 {
+		status = "disabled";
 		compatible = "qcom,msm8996-asoc-snd-tasha";
 		qcom,model = "msm8996-tasha-snd-card";
 
@@ -2950,6 +3080,7 @@
 	};
 
 	dai_pri_auxpcm: qcom,msm-pri-auxpcm {
+		status = "disabled";
 		compatible = "qcom,msm-auxpcm-dev";
 		qcom,msm-cpudai-auxpcm-mode = <0>, <0>;
 		qcom,msm-cpudai-auxpcm-sync = <1>, <1>;
@@ -2961,12 +3092,13 @@
 		qcom,msm-cpudai-auxpcm-pcm-clk-rate = <2048000>, <2048000>;
 		qcom,msm-auxpcm-interface = "primary";
 		qcom,msm-cpudai-afe-clk-ver = <2>;
-		pinctrl-names = "default", "idle";
+		pinctrl-names = "default", "sleep";
 		pinctrl-0 = <&pri_aux_pcm_active &pri_aux_pcm_din_active>;
 		pinctrl-1 = <&pri_aux_pcm_sleep &pri_aux_pcm_din_sleep>;
 	};
 
 	dai_sec_auxpcm: qcom,msm-sec-auxpcm {
+		status = "disabled";
 		compatible = "qcom,msm-auxpcm-dev";
 		qcom,msm-cpudai-auxpcm-mode = <0>, <0>;
 		qcom,msm-cpudai-auxpcm-sync = <1>, <1>;
@@ -2983,13 +3115,25 @@
 	qcom,msm-dai-mi2s {
 		compatible = "qcom,msm-dai-mi2s";
 		dai_mi2s: qcom,msm-dai-q6-mi2s-tert {
+			status = "disabled";
 			compatible = "qcom,msm-dai-q6-mi2s";
 			qcom,msm-dai-q6-mi2s-dev-id = <2>;
 			qcom,msm-mi2s-rx-lines = <2>;
 			qcom,msm-mi2s-tx-lines = <1>;
-			pinctrl-names = "default", "idle";
+			pinctrl-names = "default", "sleep";
 			pinctrl-0 = <&tert_mi2s_active &tert_mi2s_sd0_active>;
 			pinctrl-1 = <&tert_mi2s_sleep &tert_mi2s_sd0_sleep>;
+		};
+
+		dai_mi2s_quat: qcom,msm-dai-q6-mi2s-quat {
+			status = "disabled";
+			compatible = "qcom,msm-dai-q6-mi2s";
+			qcom,msm-dai-q6-mi2s-dev-id = <3>;
+			qcom,msm-mi2s-rx-lines = <1>;
+			qcom,msm-mi2s-tx-lines = <0>;
+			pinctrl-names = "default", "sleep";
+			pinctrl-0 = <&quat_mi2s_active &quat_mi2s_sd0_active>;
+			pinctrl-1 = <&quat_mi2s_sleep &quat_mi2s_sd0_sleep>;
 		};
 	};
 
@@ -3426,7 +3570,7 @@
 &gdsc_mmagic_video {
 	clock-names = "core_root_clk";
 	/* RPM enables the mmagic bimc GDSC when this clk node is voted for. */
-	clocks = <&clock_gcc clk_mmssnoc_axi_clk>;
+	clocks = <&clock_gcc clk_mmssnoc_gds_clk>;
 	qcom,enable-root-clk;
 	status = "ok";
 };
@@ -3434,7 +3578,7 @@
 &gdsc_mmagic_mdss {
 	clock-names = "core_root_clk";
 	/* RPM enables the mmagic bimc GDSC when this clk node is voted for. */
-	clocks = <&clock_gcc clk_mmssnoc_axi_clk>;
+	clocks = <&clock_gcc clk_mmssnoc_gds_clk>;
 	qcom,enable-root-clk;
 	status = "ok";
 };
@@ -3442,7 +3586,7 @@
 &gdsc_mmagic_camss {
 	clock-names = "core_root_clk";
 	/* RPM enables the mmagic bimc GDSC when this clk node is voted for. */
-	clocks = <&clock_gcc clk_mmssnoc_axi_clk>;
+	clocks = <&clock_gcc clk_mmssnoc_gds_clk>;
 	qcom,enable-root-clk;
 	status = "ok";
 };

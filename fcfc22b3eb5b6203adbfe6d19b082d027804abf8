@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31678034_373af2a2",
+        "filename": "include/linux/cpufreq.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-04T03:15:51Z",
+      "side": 1,
+      "message": "This part of the patch no longer applies cleanly to chromoes-3.18 due to:\n\n7626e671 CHROMIUM: cpufreq: Declare acct_update_power as static inline if needed",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 55
+      },
+      "revId": "fcfc22b3eb5b6203adbfe6d19b082d027804abf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

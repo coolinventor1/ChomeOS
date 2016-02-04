@@ -16,6 +16,24 @@
       "revId": "81a578821ba76e55204bccd8d8c989bd88aa46a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5116b490_18bbacf9",
+        "filename": "drivers/pinctrl/intel/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1122019
+      },
+      "writtenOn": "2016-02-04T23:24:48Z",
+      "side": 1,
+      "message": "Looks like the commit f684e4ac9f4bae4e6ecff92eef9645a44764fc04 would fix this.",
+      "parentUuid": "d19b848b_e49014c8",
+      "revId": "81a578821ba76e55204bccd8d8c989bd88aa46a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

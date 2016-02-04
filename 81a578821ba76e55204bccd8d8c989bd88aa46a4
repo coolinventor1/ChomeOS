@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d19b848b_e49014c8",
+        "filename": "drivers/pinctrl/intel/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-04T05:21:59Z",
+      "side": 1,
+      "message": "chrome-os-partner:50010 regression has been filed, please have a look at it.",
+      "revId": "81a578821ba76e55204bccd8d8c989bd88aa46a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

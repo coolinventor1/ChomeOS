@@ -86,7 +86,12 @@ int udl_dumb_create(struct drm_file *file,
 
 int udl_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 {
+	struct drm_file *priv = filp->private_data;
+	struct drm_device *dev = priv->minor->dev;
 	int ret;
+
+	if (udl_device_is_unplugged(dev))
+		return -ENODEV;
 
 	ret = drm_gem_mmap(filp, vma);
 	if (ret)

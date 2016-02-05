@@ -1056,6 +1056,8 @@ static int mtk_svs_init(struct platform_device *pdev, struct mtk_thermal *mt)
 			break;
 		}
 
+		regulator_set_mode(svs->reg, REGULATOR_MODE_FAST);
+		/*
 		ret = regulator_set_mode(svs->reg, REGULATOR_MODE_FAST);
 		if (ret) {
 			dev_err(svs->dev,
@@ -1063,6 +1065,7 @@ static int mtk_svs_init(struct platform_device *pdev, struct mtk_thermal *mt)
 			ret = -EINVAL;
 			break;
 		}
+		*/
 
 		spin_lock_irqsave(&mt->lock, flags);
 		mtk_thermal_switch_bank(&mt->banks[i]);
@@ -1078,10 +1081,13 @@ static int mtk_svs_init(struct platform_device *pdev, struct mtk_thermal *mt)
 			goto err_bank_init;
 		}
 
+		regulator_set_mode(svs->reg, REGULATOR_MODE_NORMAL);
+		/*
 		ret = regulator_set_mode(svs->reg, REGULATOR_MODE_NORMAL);
 		if (ret)
 			dev_err(svs->dev,
 				"Failed to set regulator in normal mode\n");
+		*/
 
 		regulator_put(svs->reg);
 		svs->reg = NULL;

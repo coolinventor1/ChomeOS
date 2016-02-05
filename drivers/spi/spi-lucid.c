@@ -664,7 +664,7 @@ static ssize_t lucid_spi_read(struct file *filep, char __user *buf, size_t len,
 	struct lucid_spi *lucid_spi = filep->private_data;
 	int uncopied_bytes;
 
-	if ((filep->f_flags && O_NONBLOCK) && !lucid_spi->imu_ready.data_ready)
+	if ((filep->f_flags & O_NONBLOCK) && !lucid_spi->imu_ready.data_ready)
 		return -EAGAIN;
 
 	len = len > LUCID_SPI_MAX_BUFFER_SIZE ? LUCID_SPI_MAX_BUFFER_SIZE : len;

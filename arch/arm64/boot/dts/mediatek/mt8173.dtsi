@@ -538,6 +538,9 @@
 			thermal_calibration: calib@528 {
 				reg = <0x528 0xc>;
 			};
+			svs_calibration: calib@100 {
+				reg = <0x100 0x8c>;
+			};
 		};
 
 		apmixedsys: clock-controller@10209000 {
@@ -710,14 +713,16 @@
 			#thermal-sensor-cells = <0>;
 			compatible = "mediatek,mt8173-thermal";
 			reg = <0 0x1100b000 0 0x1000>;
-			interrupts = <0 70 IRQ_TYPE_LEVEL_LOW>;
-			clocks = <&pericfg CLK_PERI_THERM>, <&pericfg CLK_PERI_AUXADC>;
-			clock-names = "therm", "auxadc";
+			interrupts = <0 70 IRQ_TYPE_LEVEL_LOW>,
+				     <0 117 IRQ_TYPE_LEVEL_LOW>;
+			clocks = <&pericfg CLK_PERI_THERM>, <&pericfg CLK_PERI_AUXADC>,
+				 <&topckgen CLK_TOP_SYSPLL1_D2>, <&topckgen CLK_TOP_AXI_SEL>;
+			clock-names = "therm", "auxadc", "svs_pll", "svs_mux";
 			resets = <&pericfg MT8173_PERI_THERM_SW_RST>;
 			mediatek,auxadc = <&auxadc>;
 			mediatek,apmixedsys = <&apmixedsys>;
-			nvmem-cells = <&thermal_calibration>;
-			nvmem-cell-names = "calibration-data";
+			nvmem-cells = <&thermal_calibration>, <&svs_calibration>;
+			nvmem-cell-names = "calibration-data", "svs-calibration-data";
 		};
 
 		nor_flash: spi@1100d000 {

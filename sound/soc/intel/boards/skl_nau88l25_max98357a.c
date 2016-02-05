@@ -30,6 +30,18 @@
 static struct snd_soc_jack skylake_headset;
 static struct snd_soc_card skylake_audio_card;
 
+struct skl_drvdata {
+	int clk_id;
+	unsigned int freq_in;
+	unsigned int freq_out;
+};
+
+static struct skl_drvdata skl_nau8825_drvdata = {
+	.clk_id = NAU8825_CLK_MCLK,
+	.freq_in = 0,
+	.freq_out = 0,
+};
+
 enum {
 	SKL_DPCM_AUDIO_PB = 0,
 	SKL_DPCM_AUDIO_CP,
@@ -62,6 +74,7 @@ static int platform_clock_control(struct snd_soc_dapm_widget *w,
 	struct snd_soc_dapm_context *dapm = w->dapm;
 	struct snd_soc_card *card = dapm->card;
 	struct snd_soc_dai *codec_dai;
+	struct skl_drvdata *drvdata = card->drvdata;
 	int ret;
 
 	codec_dai = skl_get_codec_dai(card);
@@ -71,11 +84,11 @@ static int platform_clock_control(struct snd_soc_dapm_widget *w,
 	}
 
 	if (SND_SOC_DAPM_EVENT_ON(event)) {
-		ret = snd_soc_dai_set_sysclk(codec_dai,
-				NAU8825_CLK_MCLK, 24000000, SND_SOC_CLOCK_IN);
+		ret = snd_soc_dai_set_pll(codec_dai, 0, 0,
+				drvdata->freq_in, drvdata->freq_out);
 		if (ret < 0) {
-			dev_err(card->dev, "set sysclk err = %d\n", ret);
-			return -EIO;
+			dev_err(codec_dai->dev, "can't set codec pll: %d\n", ret);
+			return ret;
 		}
 	} else {
 		ret = snd_soc_dai_set_sysclk(codec_dai,
@@ -277,14 +290,19 @@ static int skylake_nau8825_hw_params(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	struct skl_drvdata *drvdata = rtd->card->drvdata;
 	int ret;
 
+	/* use FLL for better sq */
+	drvdata->clk_id = NAU8825_CLK_FLL_FS;
+	drvdata->freq_in = params_rate(params);
+	drvdata->freq_out = params_rate(params) * 256;
+
 	ret = snd_soc_dai_set_sysclk(codec_dai,
-			NAU8825_CLK_MCLK, 24000000, SND_SOC_CLOCK_IN);
+		NAU8825_CLK_FLL_FS, 0, SND_SOC_CLOCK_IN);
 
 	if (ret < 0)
 		dev_err(rtd->dev, "snd_soc_dai_set_sysclk err = %d\n", ret);
-
 	return ret;
 }
 
@@ -549,6 +567,7 @@ static struct snd_soc_card skylake_audio_card = {
 	.dapm_routes = skylake_map,
 	.num_dapm_routes = ARRAY_SIZE(skylake_map),
 	.fully_routed = true,
+	.drvdata = &skl_nau8825_drvdata,
 };
 
 static int skylake_audio_probe(struct platform_device *pdev)

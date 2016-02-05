@@ -35,6 +35,18 @@
 static struct snd_soc_jack skylake_headset;
 static struct snd_soc_card skylake_audio_card;
 
+struct skl_drvdata {
+	int clk_id;
+	unsigned int freq_in;
+	unsigned int freq_out;
+};
+
+static struct skl_drvdata skl_nau8825_drvdata = {
+	.clk_id = NAU8825_CLK_MCLK,
+	.freq_in = 0,
+	.freq_out = 0,
+};
+
 enum {
 	SKL_DPCM_AUDIO_PB = 0,
 	SKL_DPCM_AUDIO_CP,
@@ -74,6 +86,7 @@ static int platform_clock_control(struct snd_soc_dapm_widget *w,
 	struct snd_soc_dapm_context *dapm = w->dapm;
 	struct snd_soc_card *card = dapm->card;
 	struct snd_soc_dai *codec_dai;
+	struct skl_drvdata *drvdata = card->drvdata;
 	int ret;
 
 	codec_dai = skl_get_codec_dai(card);
@@ -83,11 +96,11 @@ static int platform_clock_control(struct snd_soc_dapm_widget *w,
 	}
 
 	if (SND_SOC_DAPM_EVENT_ON(event)) {
-		ret = snd_soc_dai_set_sysclk(codec_dai,
-				NAU8825_CLK_MCLK, 24000000, SND_SOC_CLOCK_IN);
+		ret = snd_soc_dai_set_pll(codec_dai, 0, 0,
+				drvdata->freq_in, drvdata->freq_out);
 		if (ret < 0) {
-			dev_err(card->dev, "set sysclk err = %d\n", ret);
-			return -EIO;
+			dev_err(codec_dai->dev, "can't set codec pll: %d\n", ret);
+			return ret;
 		}
 	} else {
 		ret = snd_soc_dai_set_sysclk(codec_dai,
@@ -610,6 +623,7 @@ static struct snd_soc_card skylake_audio_card = {
 	.codec_conf = ssm4567_codec_conf,
 	.num_configs = ARRAY_SIZE(ssm4567_codec_conf),
 	.fully_routed = true,
+	.drvdata = &skl_nau8825_drvdata,
 };
 
 static int skylake_audio_probe(struct platform_device *pdev)

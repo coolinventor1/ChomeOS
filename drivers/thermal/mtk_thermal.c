@@ -1063,13 +1063,15 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		}
 
 		/* Configure regulator to PWM mode */
-		ret = regulator_set_mode(svs->reg, REGULATOR_MODE_FAST);
+		regulator_set_mode(svs->reg, REGULATOR_MODE_FAST);
+		/*
 		if (ret) {
 			dev_err(svs->dev,
 				"Failed to set regulator in PWM mode\n");
 			ret = -EINVAL;
 			break;
 		}
+		*/
 
 		spin_lock_irqsave(&mt->lock, flags);
 		mtk_thermal_switch_bank(&mt->banks[i]);
@@ -1091,10 +1093,13 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		cpufreq_update_policy(svs_bank_cfgs[i].dev_id);
 
 		/* Configure regulator to normal mode */
-		ret = regulator_set_mode(svs->reg, REGULATOR_MODE_NORMAL);
+		regulator_set_mode(svs->reg, REGULATOR_MODE_NORMAL);
+		/*
 		if (ret)
 			dev_err(svs->dev,
 				"Failed to set regulator in normal mode\n");
+		*/
+
 	}
 
 err_bank_init:

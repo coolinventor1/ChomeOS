@@ -22,6 +22,30 @@
       "revId": "03f5d5cfa818448cde1048a50d3f6877c03016d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d112a4d7_a9a1bdb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2016-02-05T01:15:53Z",
+      "side": 1,
+      "message": "Sorry, already updated for the right one",
+      "parentUuid": "b1537054_387f89f4",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "03f5d5cfa818448cde1048a50d3f6877c03016d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

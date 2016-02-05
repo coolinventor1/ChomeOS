@@ -972,9 +972,16 @@ static int nau8825_read_device_properties(struct device *dev,
 	device_property_read_u32(dev, "nuvoton,jack-eject-debounce",
 		&nau8825->jack_eject_debounce);
 
-	nau8825->mclk = devm_clk_get(dev, "mclk");
-	ret = PTR_ERR(nau8825->mclk);
+	// devm_clk_get returns -EPROBE_DEFER if the there is no clock.
+	if(!of_find_property(dev->of_node, "clock-names", NULL))
+		ret = -ENOENT;
+	else {
+	        nau8825->mclk = devm_clk_get(dev, "mclk");
+	        ret = PTR_ERR(nau8825->mclk);
+	}
+
 	if (ret == -EPROBE_DEFER) {
+		dev_dbg(dev, "Defer due to mclk deferral.");
 		return -EPROBE_DEFER;
 	} else if (ret == -ENOENT) {
 		/* The MCLK is managed externally or not used at all */
@@ -990,6 +997,7 @@ static int nau8825_read_device_properties(struct device *dev,
 	if (ret == -ENODEV) {
 		nau8825->vdda = NULL;
 	} else if (ret == -EPROBE_DEFER) {
+		dev_dbg(dev, "Defer due to vdda deferral.");
 		goto err;
 	} else if (ret == -ENOENT) {
 		dev_err(dev, "Could not find regulator for vdda.");

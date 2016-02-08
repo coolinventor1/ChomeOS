@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd48f8a2_db95b3f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-08T22:19:56Z",
+      "side": 1,
+      "message": "This 40433267331bc removal and commit message happened in v4.1 but this is a 3.18-derived kernel here.\n\nCan you find when omap_hsmmc stopped using these callbacks? If omap_hsmmc stopped using them before v3.18 then we\u0027re good. Otherwise some random architecture might fail to compile. A compilation failure should block the merge of this commit so it won\u0027t be the end of the world but better avoid the ugliness when possible.",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "0dc6bf672cf5a6079cbccee996ef92dd276f7bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

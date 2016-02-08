@@ -589,15 +589,17 @@
 		qcom,apm-threshold-voltage = <850000>;
 		qcom,apm-hysteresis-voltage = <5000>;
 		qcom,system-supply-max-voltage = <1015000>;
+		/* Lucid doesn't have support for this:
 		qcom,mem-acc-supply-threshold-voltage = <700000>;
-		qcom,mem-acc-supply-corner-map = <1 2>;
+		qcom,mem-acc-supply-corner-map = <1 2>; */
 
 		vdd-supply = <&pm8994_s11>;
 		qcom,voltage-step = <5000>;
 		vdd-limit-supply = <&pm8994_s11_limit>;
+		/* Lucid doesn't have support for this:
 		mem-acc-thread0-supply = <&apc0_pwrcl_mem_acc_vreg>;
 		mem-acc-thread1-supply = <&apc1_perfcl_mem_acc_vreg>;
-		mem-acc-supply = <&apcc_l3_mem_acc_vreg>;
+		mem-acc-supply = <&apcc_l3_mem_acc_vreg>; */
 		vdd-thread0-ldo-supply = <&kryo0_vreg>;
 		vdd-thread1-ldo-supply = <&kryo1_vreg>;
 		vdd-thread0-ldo-ret-supply = <&kryo0_retention_vreg>;
@@ -636,7 +638,7 @@
 				qcom,ldo-min-headroom-voltage = <150000>;
 				qcom,ldo-max-headroom-voltage = <470000>;
 				qcom,ldo-max-voltage = <890000>;
-				qcom,uses-mem-acc;
+				/* qcom,uses-mem-acc; No suppport on Lucid */
 
 				qcom,cpr-corner-fmax-map =
 					/* Speed bin 0 */
@@ -976,7 +978,7 @@
 				qcom,ldo-min-headroom-voltage = <150000>;
 				qcom,ldo-max-headroom-voltage = <470000>;
 				qcom,ldo-max-voltage = <890000>;
-				qcom,uses-mem-acc;
+				/* qcom,uses-mem-acc; No support on Lucid */
 
 				qcom,cpr-corner-fmax-map =
 					/* Speed bin 0 */
@@ -1188,7 +1190,7 @@
 		qcom,cpr-count-mode = <2>;		/* Staggered */
 
 		vdd-supply = <&pmi8994_s2>;
-		mem-acc-supply = <&gfx_mem_acc_vreg>;
+		/* mem-acc-supply = <&gfx_mem_acc_vreg>; */
 
 		qcom,voltage-step = <5000>;
 

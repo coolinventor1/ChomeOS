@@ -1151,7 +1151,6 @@ static void tegra_drm_preclose(struct drm_device *drm, struct drm_file *file)
 {
 	struct tegra_drm_file *fpriv = file->driver_priv;
 	struct tegra_drm_context *context, *tmp;
-	struct drm_crtc *crtc;
 
 	mutex_lock(&fpriv->lock);
 	list_for_each_entry_safe(context, tmp, &fpriv->contexts, list)

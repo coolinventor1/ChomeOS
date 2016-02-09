@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ddb703a_1de533f6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2016-02-09T09:19:25Z",
+      "side": 1,
+      "message": "I think this function should be something like this:\n\n\nstruct edid *edid;\nint ret \u003d 0;\n\nedid \u003d drm_get_edid(connector, \u0026anx78xx-\u003eaux.ddc);\nif (edid) {\n    drm_mode_connector_update_edid_property(connector, edid);\n    ret \u003d drm_add_edid_modes(connector, edid);\n    /* Store the ELD */\n    drm_edid_to_eld(connector, edid);\n    kfree(edid);\n} else {\n    dev_dbg(\u0026anx78xx-\u003eclient-\u003edev, \"failed to get edid\\n\");\n}\n\nreturn ret;\n\nAnd get rid of the STATE_PARSE_EDID from slimport_tx_drv.c. But when I tried get_modes seems to be called various times and then the drm_get_edid fails.\n\nThe first point here is why get_modes is called several times? shouldn\u0027t be called only once, parse the edid, store the edid if is valid and return the number of modes detected ?\n\nStéphane: What I\u0027m missing?",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ddb703a_3deaefc6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2016-02-09T09:19:25Z",
+      "side": 1,
+      "message": "I think I need to get rid of this test code and create and test handler for when a test request is performed. It\u0027s true?",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ddb703a_5defbbd5",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1138581
+      },
+      "writtenOn": "2016-02-09T09:19:25Z",
+      "side": 1,
+      "message": "Should this be handled in get_modes callback ?",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

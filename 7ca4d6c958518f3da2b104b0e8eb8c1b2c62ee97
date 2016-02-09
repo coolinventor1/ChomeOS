@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3aacf7_a6437288",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-09T00:04:24Z",
+      "side": 1,
+      "message": "Sorry...missing this on previous code review...might consider setting err \u003d 0EFAULT on a CHROMIUMOS specific patch until that lands upstream too.\n\n(or something better to handle mmc_blk_get() failure case)",
+      "revId": "7ca4d6c958518f3da2b104b0e8eb8c1b2c62ee97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

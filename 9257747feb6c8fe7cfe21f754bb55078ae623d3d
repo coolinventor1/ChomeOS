@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5da7a8bf_4fb2ad5f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-02-09T05:53:17Z",
+      "side": 1,
+      "message": "Is this supposed to be set in firmware otherwise? Should we just set the wake mask no matter what? If we can do this here, can we pull this out of the firmware? It seems that there should be no problem if both the kernel and the firmware set the bits for the wake mask.",
+      "range": {
+        "startLine": 713,
+        "startChar": 1,
+        "endLine": 713,
+        "endChar": 2
+      },
+      "revId": "9257747feb6c8fe7cfe21f754bb55078ae623d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_ce2783f7",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-02-09T05:53:17Z",
+      "side": 1,
+      "message": "Same as previous comment. The other use of pm_suspend_via_firmware is to not reset serio for the keyboard since the firmware may be unhappy if it\u0027s not done. If the firmware is fine if we do this no matter what, we can always do this here and get rid of the functionality in the firmware for future devices.",
+      "range": {
+        "startLine": 762,
+        "startChar": 1,
+        "endLine": 762,
+        "endChar": 2
+      },
+      "revId": "9257747feb6c8fe7cfe21f754bb55078ae623d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

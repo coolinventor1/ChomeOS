@@ -419,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "9d9da072_b13f006c",
+        "filename": "drivers/gpu/drm/img-rogue/pvr_drm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1126166
+      },
+      "writtenOn": "2016-02-10T09:44:23Z",
+      "side": 1,
+      "message": "DRIVER_MODESET is overloaded in that it means don\u0027t support legacy features and support modesetting. There was a patchset to separate out the legacy aspect but it never got merged:\nhttps://lists.freedesktop.org/archives/dri-devel/2014-February/054326.html",
+      "parentUuid": "ddbd58cb_7c554d98",
+      "revId": "0f54d15f914a81ebee1fb3f09dca4ab2d054c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd83441c_e498d630",
         "filename": "drivers/gpu/drm/img-rogue/pvr_drm.c",
         "patchSetId": 1

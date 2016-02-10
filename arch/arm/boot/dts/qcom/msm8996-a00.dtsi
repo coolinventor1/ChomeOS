@@ -730,3 +730,10 @@
 &pcie2 {
 	status = "disabled";
 };
+
+&i2c_6 {
+	battery-pack@1e {
+		compatible = "google,cros-ec-i2c";
+		reg = <0x1e>;
+	};
+};

@@ -495,6 +495,24 @@
     },
     {
       "key": {
+        "uuid": "7daf0c90_7b0d5b17",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-10T14:15:26Z",
+      "side": 1,
+      "message": "Thanks\nI will do this in that way.\n\nHowever it seems that I have to publish them to src/third_party/libdrm project instead of \nlinux-headers. As drm headers are skiped from being published in linux-headers ebuild. \n\nsee:\nsrc_install() {\n...\n\t# provided by libdrm (for now?)\n\trm -rf \"${ED}\"/$(kernel_header_destdir)/drm\n}\n\nSo to fix it I need to add evdi_drm.h - former evdi_ioctl.h\nto the repository in src/third_party/libdrm. \n\nUnfortunately sources from that repository are not used by third_party/chromiumos-overlay/x11-libs/libdrm/libdrm-2.4.66.ebuild, but tar.bz2 archive downloaded from dri.freedesktop.org. It later applies patches on that sources. We need a patch with evdi_drm.h there.\n\n\nTo sum up the steps to do are:\nPublish evdi_drm.h to third_party/libdrm repository for review.\nWhen reviewed take patch from that change and add it to x11-libs/libdrm/libdrm-2.4.66.ebuild\n\nI hope this is ok?\nDo you think that this issue block this review?\nevdi_drm.h(former evdi_ioctl.h) is only needed by libevdi. This header is delivered together with that library so it works at the moment.\nMeanwhile i will prepare missing reviews in third_party/libdrm and third_party/chromiumos-overlay/x11-libs/libdrm projects.",
+      "parentUuid": "3d8e7442_5485e4c6",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c64632_f7205278",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1

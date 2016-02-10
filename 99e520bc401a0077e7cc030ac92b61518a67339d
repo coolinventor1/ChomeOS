@@ -37,6 +37,210 @@
     },
     {
       "key": {
+        "uuid": "fdc21c56_285c73f8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "this double #define isn\u0027t really needed",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_bbc43b0a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "you probably want to slice transactions larger than 16 into smaller ones",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_46d61271",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "should this be called sp_suspend?",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbd58cb_d9a0331a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "drm_dp_dpcd_read returns a size, you need to check that it\u0027s correct (in this case 3).",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd83441c_1e6a9d7f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_f6bc1600",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da7a8bf_7e58fd29",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da7a8bf_9e3cc1ca",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd83441c_7e69d986",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd977c52_32130841",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_f693367f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_1680c220",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ddb703a_3deaefc6",
         "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
         "patchSetId": 13
@@ -101,6 +305,437 @@
       "side": 1,
       "message": "The HDCP stuff? It seems like it should be done in the modeset path... For example if you re-probe displays, you shouldn\u0027t need to update it.",
       "parentUuid": "1ddb703a_5defbbd5",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_dfce4bd1",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7da46cba_d9490732",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_3b884ba1",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_1fb8d33f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_f1f7c2e7",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "range": {
+        "startLine": 1085,
+        "startChar": 12,
+        "endLine": 1085,
+        "endChar": 13
+      },
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_9fabe3e6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da7a8bf_5e2a5976",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_7b92d3d2",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_c1a752d0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2031,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "Are we sure that 6.75 is a safe default? I would think 2.7 is a safe default but not 6.75...",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd977c52_12352cc0",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_e1b44e00",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc21c56_084a57fc",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2069,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9a6476_1b6aa77f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7da46cba_d9a0271a",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_7fa8f7b3",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "we should remove those constants and use named #defines if possible.",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_91175ed8",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2133,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_51ac16d1",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbd58cb_79555f98",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2155,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d89b03a_a1ffa67c",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc21c56_88b1072b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7da46cba_b970c31b",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddbd58cb_59d50331",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dd62c0e_a0ab3ae6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd83441c_5e7a5500",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd92b865_baceed78",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2265,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:16:58Z",
+      "side": 1,
+      "message": "check return value",
       "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

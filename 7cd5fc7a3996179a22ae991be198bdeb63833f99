@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dd0d03a_db33abaa",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-02-10T18:02:12Z",
+      "side": 1,
+      "message": "should we handle it in the following way as done in mpath_set_pinfo function in cfg.c ?\n\n\tstruct sta_info *next_hop_sta \u003d  rcu_dereference(mpath-\u003enext_hop);\n\tif (next_hop_sta)\n\t\tmemcpy( mpp, next_hop_sta-\u003esta.addr, ETH_ALEN);\n\telse\n\t\teth_zero_addr(mpp);",
+      "revId": "7cd5fc7a3996179a22ae991be198bdeb63833f99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

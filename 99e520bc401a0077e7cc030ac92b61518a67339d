@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ddbd58cb_7c054d2e",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:28:24Z",
+      "side": 1,
+      "message": "that probably needs to go away",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ddb703a_1de533f6",
         "filename": "drivers/gpu/drm/bridge/anx78xx/anx78xx_main.c",
         "patchSetId": 13
@@ -736,6 +753,40 @@
       "writtenOn": "2016-02-10T01:16:58Z",
       "side": 1,
       "message": "check return value",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdc21c56_ee27e3f6",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:28:24Z",
+      "side": 1,
+      "message": "if this is working around a hw bug at modeset time, we should move this to the modeset callback then.",
+      "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d8e7442_5400841f",
+        "filename": "drivers/gpu/drm/bridge/anx78xx/slimport_tx_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2828,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-10T01:28:24Z",
+      "side": 1,
+      "message": "so, let\u0027s remove this state machine. first, it\u0027s very inefficient, power-wise. Second, it\u0027s is complicated to read and duplicates existing infrastructure. We should have:\n- for plug detect, we can just use hpd interrupts. If these aren\u0027t working, it\u0027s a showstopper (we don\u0027t want to poll, it just uses too much power)\n- for initialization, it should be done in one function (initialized/connection)\n- EDID reads should be triggered by user space\n- link training/video output/hdcp is part of modeset and should be there",
       "revId": "99e520bc401a0077e7cc030ac92b61518a67339d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

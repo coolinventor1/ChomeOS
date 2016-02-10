@@ -513,6 +513,24 @@
     },
     {
       "key": {
+        "uuid": "fde93cd0_1f97e765",
+        "filename": "drivers/gpu/drm/evdi/evdi_ioctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-10T16:47:17Z",
+      "side": 1,
+      "message": "I have created two reviews related to publishing evdi_drm.h header file in libdrm:\nhttps://chromium-review.googlesource.com/#/c/327051\nhttps://chromium-review.googlesource.com/#/c/327160/",
+      "parentUuid": "7daf0c90_7b0d5b17",
+      "revId": "440800e3f2d71044c25f72dddabe50c2fbd68e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c64632_f7205278",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dbec8e3_c0617411",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-02-10T18:50:24Z",
+      "side": 1,
+      "message": "could you move the declaration of next_hop to the beginning of function to be consistent with the rest of the code ?",
+      "revId": "214f56ada6536367dd68ea664e579ab035f274da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

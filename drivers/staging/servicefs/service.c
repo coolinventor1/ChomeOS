@@ -18,6 +18,7 @@
 #include <linux/string.h>
 #include <linux/sched.h>
 #include <linux/slab.h>
+#include <linux/poison.h>
 #include <linux/poll.h>
 #include <linux/namei.h>
 
@@ -31,6 +32,46 @@ static DEFINE_MUTEX(service_ref_mutex);
 
 void __message_get(struct message *msg);
 void __detach_message(struct message *msg);
+
+/* TODO(eieio): Make poison configurable to no-ops in performance builds. */
+void service_poison(struct service *svc)
+{
+	unsigned char *end = ((unsigned char *) svc) + sizeof(*svc) - 1;
+	memset(svc, POISON_FREE, sizeof(*svc) - 1);
+	*end = POISON_END;
+}
+
+void service_free(struct service *svc)
+{
+	service_poison(svc);
+	kfree(svc);
+}
+
+void channel_poison(struct channel *c)
+{
+	unsigned char *end = ((unsigned char *) c) + sizeof(*c) - 1;
+	memset(c, POISON_FREE, sizeof(*c) - 1);
+	*end = POISON_END;
+}
+
+void channel_free(struct channel *c)
+{
+	channel_poison(c);
+	kfree(c);
+}
+
+void message_poison(struct message *m)
+{
+	unsigned char *end = ((unsigned char *) m) + sizeof(*m) - 1;
+	memset(m, POISON_FREE, sizeof(*m) - 1);
+	*end = POISON_END;
+}
+
+void message_free(struct message *m)
+{
+	message_poison(m);
+	kfree(m);
+}
 
 /**
  * service_release_kref - clean up a service that is no longer referenced
@@ -53,7 +94,7 @@ static void service_release_kref(struct kref *ref)
 	idr_destroy(&svc->s_channel_idr);
 	idr_destroy(&svc->s_message_idr);
 
-	kfree(svc);
+	service_free(svc);
 }
 
 /**
@@ -296,7 +337,7 @@ id_fail:
 	mutex_unlock(&svc->s_mutex);
 	service_put(svc);
 ref_fail:
-	kfree(c);
+	channel_free(c);
 	return NULL;
 }
 
@@ -372,7 +413,7 @@ void remove_channel(struct channel *c)
 	mutex_unlock(&svc->s_mutex);
 
 	service_put(svc);
-	kfree(c);
+	channel_free(c);
 }
 
 /**
@@ -506,7 +547,7 @@ static void message_release_kref(struct kref *ref)
 	free_message_id(msg);
 
 	put_task_struct(msg->m_task);
-	kfree(msg);
+	message_free(msg);
 }
 
 /**

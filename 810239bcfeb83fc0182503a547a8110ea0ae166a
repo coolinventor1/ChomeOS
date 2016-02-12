@@ -16,6 +16,24 @@
       "revId": "810239bcfeb83fc0182503a547a8110ea0ae166a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dacb4b4_4844703e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1131399
+      },
+      "writtenOn": "2016-02-12T22:53:08Z",
+      "side": 1,
+      "message": "This is certainly Nvidia specific and affects all GPUs.",
+      "parentUuid": "fde3fc1c_a2d9bf3e",
+      "revId": "810239bcfeb83fc0182503a547a8110ea0ae166a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

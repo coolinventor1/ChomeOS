@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fde3fc1c_a2d9bf3e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-12T22:33:28Z",
+      "side": 1,
+      "message": "is that true for all user spaces or just nvidia\u0027s? Same question about the GPU families this affects, is that really everything from tesla onwards?",
+      "revId": "810239bcfeb83fc0182503a547a8110ea0ae166a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

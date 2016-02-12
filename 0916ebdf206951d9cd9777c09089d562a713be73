@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dd0d03a_af18a5ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124249
+      },
+      "writtenOn": "2016-02-12T23:56:54Z",
+      "side": 1,
+      "message": "Delete. This is cherry-picked from upstream. It\u0027s not Android specific.\n\nSee:\nhttps://docs.google.com/a/google.com/document/d/1M7tb6pYm_cG8Dhd7sHjUyn28k14FKK_7uQUYNs4n5Xc/edit?usp\u003dsharing",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0916ebdf206951d9cd9777c09089d562a713be73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

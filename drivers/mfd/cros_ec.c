@@ -553,7 +553,10 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 
 	cros_ec_probe_all(ec_dev);
 
+		pr_err("cros_ec_register: before register IRQ");
+
 	if (ec_dev->irq) {
+		pr_err("cros_ec_register: register IRQ");
 		err = request_threaded_irq(ec_dev->irq, NULL, ec_irq_thread,
 					   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
 					   "chromeos-ec", ec_dev);

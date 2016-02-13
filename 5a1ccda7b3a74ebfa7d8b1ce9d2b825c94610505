@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dbb8cf2_2d96e501",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-13T00:04:41Z",
+      "side": 1,
+      "message": "these bits are unrelated to this change",
+      "revId": "5a1ccda7b3a74ebfa7d8b1ce9d2b825c94610505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

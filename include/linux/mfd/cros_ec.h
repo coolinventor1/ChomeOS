@@ -24,6 +24,7 @@
 #include <linux/mutex.h>
 
 #define CROS_EC_DEV_NAME "cros_ec"
+#define CROS_SH_DEV_NAME "cros_sh"
 #define CROS_EC_DEV_PD_NAME "cros_pd"
 
 /*
@@ -94,6 +95,18 @@ struct cros_ec_command {
  * +-----------+--------------------------------
  * |Unused     | Keyboard keys pressed.
  */
+
+/* struct cros_ec_dev_platform - ChromeOS EC platform information
+ *
+ * @ec_name: name of EC device (e.g. 'cros-ec', 'cros-pd', ...)
+ * used in /dev/ and sysfs.
+ * @cmd_offset: offset to apply for each command. Set when
+ * registering a devicde behind another one.
+ */
+struct cros_ec_dev_platform {
+	const char *ec_name;
+	u16 cmd_offset;
+};
 
 /**
  * struct cros_ec_device - Information about a ChromeOS EC device
@@ -169,18 +182,8 @@ struct cros_ec_device {
 	struct ec_response_get_next_event event_data;
 	int event_size;
 	u32 host_event_wake_mask;
-};
-
-/* struct cros_ec_dev_platform - ChromeOS EC platform information
- *
- * @ec_name: name of EC device (e.g. 'cros-ec', 'cros-pd', ...)
- * used in /dev/ and sysfs.
- * @cmd_offset: offset to apply for each command. Set when
- * registering a devicde behind another one.
- */
-struct cros_ec_dev_platform {
-	const char *ec_name;
-	u16 cmd_offset;
+	struct cros_ec_dev_platform plat_data;
+	struct cros_ec_dev_platform* (*plat_data_get)(struct cros_ec_device *ec);
 };
 
 struct cros_ec_debugfs;

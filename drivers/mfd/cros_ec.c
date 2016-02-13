@@ -284,13 +284,28 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		}
 	}
 
-	err = mfd_add_devices(ec_dev->dev, PLATFORM_DEVID_AUTO, &ec_cell, 1,
+	if (ec_dev->plat_data_get) {
+		struct mfd_cell new_cell = {
+			.name = "cros-ec-ctl",
+			.platform_data = NULL,
+			.pdata_size = 0,
+		};
+
+		new_cell.platform_data = ec_dev->plat_data_get(ec_dev);
+		new_cell.pdata_size = sizeof(struct cros_ec_dev_platform); 
+
+		err = mfd_add_devices(ec_dev->dev, PLATFORM_DEVID_AUTO, &new_cell, 1,
 			      NULL, ec_dev->irq, NULL);
-	if (err) {
-		dev_err(dev,
-			"Failed to register Embedded Controller subdevice %d\n",
-			err);
-		goto mfd_err;
+	}
+	else {
+		err = mfd_add_devices(ec_dev->dev, PLATFORM_DEVID_AUTO, &ec_cell, 1,
+				      NULL, ec_dev->irq, NULL);
+		if (err) {
+			dev_err(dev,
+				"Failed to register Embedded Controller subdevice %d\n",
+				err);
+			goto mfd_err;
+		}
 	}
 
 	if (ec_dev->max_passthru) {

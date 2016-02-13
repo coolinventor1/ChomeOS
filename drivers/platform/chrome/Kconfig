@@ -101,4 +101,10 @@ config CROS_KBD_LED_BACKLIGHT
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_kbd_led_backlight.
 
+config CROS_EC_INTEL_ISS
+        tristate "Chrome OS Sensor Hub (Intel Integrated Sensors Solution)"
+        depends on MFD_CROS_EC && ((X86 && PCI) || COMPILE_TEST)
+        help
+          ISS enabled sensors hub functionality at SoC/chipset level.
+
 endif # CHROMEOS_PLATFORMS

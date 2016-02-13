@@ -26,6 +26,8 @@
 
 #define CROS_EC_DEV_NAME "cros_ec"
 #define CROS_EC_DEV_PD_NAME "cros_pd"
+#define CROS_ISH_DEV_NAME "cros_ish"
+#define CROS_ISH_DEV_PD_NAME "cros_ish_pd"
 #define CROS_EC_DEV_VERSION "1.0.0"
 
 

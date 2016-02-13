@@ -413,7 +413,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	int ret, i, id, sensor_num;
 	struct mfd_cell *sensor_cells;
 	struct cros_ec_sensor_platform *sensor_platforms;
-	int sensor_type[MOTIONSENSE_TYPE_MAX];
+	static int sensor_type[MOTIONSENSE_TYPE_MAX];
 
 	struct ec_params_motion_sense params = {
 		.cmd = MOTIONSENSE_CMD_DUMP,
@@ -431,14 +431,17 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		.insize = sizeof(resp),
 	};
 
+	/* hack */
+	ec->ec_dev->max_request = sizeof(struct ec_params_motion_sense);
 	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+
 	if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
 		dev_warn(ec->dev, "cannot get EC sensor information: %d/%d\n",
 			 ret, msg.result);
 		return;
 	}
 
-	sensor_num = resp.dump.sensor_count;
+	sensor_num = resp.dump.sensor_count > 2 ? 2 : resp.dump.sensor_count;
 	/* Allocate one extra sensor in case FIFO are needed */
 	sensor_cells = kzalloc(sizeof(struct mfd_cell) * (sensor_num + 1),
 			       GFP_KERNEL);
@@ -455,7 +458,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		return;
 	}
 
-	memset(sensor_type, 0, sizeof(sensor_type));
+	/* memset(sensor_type, 0, sizeof(sensor_type)); */
 	id = 0;
 	for (i = 0; i < sensor_num; i++) {
 		params.cmd = MOTIONSENSE_CMD_INFO;
@@ -498,8 +501,10 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		sensor_type[resp.info.type]++;
 		id++;
 	}
+#if 0
 	if (sensor_type[MOTIONSENSE_TYPE_ACCEL] >= 2)
 		ec->has_kb_wake_angle = true;
+#endif
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
 		sensor_cells[id].name = "cros-ec-ring";
 		id++;
@@ -521,6 +526,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(dev);
 	dev_t devno = MKDEV(ec_major, pdev->id);
+	static int devn;
 
 	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
 	if (ec == NULL) {
@@ -529,6 +535,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	}
 
 	dev_set_drvdata(dev, ec);
+	sprintf(ec->tag, "%s%0d", "cros_dev:", devn++);
 	ec->ec_dev = dev_get_drvdata(dev->parent);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;

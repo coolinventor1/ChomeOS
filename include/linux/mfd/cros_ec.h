@@ -71,6 +71,7 @@ struct cros_ec_device;
  * @cmd_offset: offset to apply for each command.
  */
 struct cros_ec_dev {
+	char tag[16];
 	struct device class_dev;
 	struct cdev cdev;
 	struct cros_ec_device *ec_dev;

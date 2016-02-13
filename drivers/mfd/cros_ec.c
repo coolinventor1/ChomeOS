@@ -501,18 +501,21 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 	};
 	switch (devidx) {
 	case 0:
-#ifdef CONFIG_OF
+/*#ifdef CONFIG_OF
 		ec_p.ec_name = of_get_property(dev->of_node, "devname", NULL);
 		if (ec_p.ec_name == NULL) {
 			dev_dbg(dev, "Name of device not found, using default");
 			ec_p.ec_name = CROS_EC_DEV_NAME;
 		}
 #else
-		ec_p.ec_name = CROS_EC_DEV_NAME;
-#endif
+*/
+		ec_p.ec_name = dev_id == 0 ?
+			CROS_EC_DEV_NAME : CROS_ISH_DEV_NAME;
+/*#endif */
 		break;
 	case 1:
-		ec_p.ec_name = CROS_EC_DEV_PD_NAME;
+		ec_p.ec_name = dev_id == 1 ?
+			CROS_EC_DEV_PD_NAME : CROS_ISH_DEV_PD_NAME;
 		break;
 	default:
 		return -EINVAL;

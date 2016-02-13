@@ -434,6 +434,10 @@ static void _bitfix_recover_chunk(phys_addr_t failed_chunk,
 				continue;
 
 			virt_page = kmap_atomic(phys_to_page(this_page));
+
+			pr_info("DOUG: phys=%#010x, virt=%p, recov=%p, offset=%d\n",
+				(int)this_page, virt_page, recover_chunk, offset);
+
 			bitfix_xor32(&recover_chunk[offset / sizeof(u32)],
 				     virt_page, PAGE_SIZE);
 			kunmap_atomic(virt_page);
@@ -646,6 +650,8 @@ static bool bitfix_is_needed(void)
 {
 	bool is_needed = false;
 
+	return true;
+
 	of_scan_flat_dt(init_dt_scan_bitfix, &is_needed);
 	return is_needed;
 }
@@ -680,7 +686,7 @@ void __init bitfix_reserve(void)
 			bitfix_get_xor_superchunk_addr(i);
 		bool was_reserved;
 
-		pr_debug("%s: trying to reserve %08x@%08x\n",
+		pr_info("%s: trying to reserve %08x@%08x\n",
 			__func__, SUPERCHUNK_SIZE, xor_superchunk_addr);
 		was_reserved = memblock_is_region_reserved(xor_superchunk_addr,
 			SUPERCHUNK_SIZE);

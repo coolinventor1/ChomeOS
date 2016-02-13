@@ -552,6 +552,10 @@ static u32 *s3c_pm_runcheck(const struct resource *res, u32 *val)
 	unsigned long addr;
 	unsigned long left;
 	u32 calc;
+	static int doug = 0;
+
+	/* Fake a bit error */
+	doug++;
 
 	for (addr = res->start; addr <= res->end;
 	     addr += pm_check_chunksize, val++) {

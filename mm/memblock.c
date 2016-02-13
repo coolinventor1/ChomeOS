@@ -526,6 +526,9 @@ static int __init_memblock __memblock_remove(struct memblock_type *type,
 	int start_rgn, end_rgn;
 	int i, ret;
 
+	pr_info("DOUG: %s: %#010x, %#010x\n", __func__, (int)base, (int)size);
+	dump_stack();
+
 	ret = memblock_isolate_range(type, base, size, &start_rgn, &end_rgn);
 	if (ret)
 		return ret;

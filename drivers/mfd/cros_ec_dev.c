@@ -431,7 +431,10 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 		.insize = sizeof(resp),
 	};
 
+	/* hack */
+	ec->ec_dev->max_request = sizeof(struct ec_params_motion_sense);
 	ret = cros_ec_cmd_xfer(ec->ec_dev, &msg);
+
 	if ((ret < 0) || msg.result != EC_RES_SUCCESS) {
 		dev_warn(ec->dev, "cannot get EC sensor information: %d/%d\n",
 			 ret, msg.result);
@@ -500,6 +503,7 @@ static void cros_ec_sensors_register(struct cros_ec_dev *ec)
 	}
 	if (sensor_type[MOTIONSENSE_TYPE_ACCEL] >= 2)
 		ec->has_kb_wake_angle = true;
+
 	if (cros_ec_check_features(ec, EC_FEATURE_MOTION_SENSE_FIFO)) {
 		sensor_cells[id].name = "cros-ec-ring";
 		id++;
@@ -521,6 +525,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct cros_ec_dev_platform *ec_platform = dev_get_platdata(dev);
 	dev_t devno = MKDEV(ec_major, pdev->id);
+	static int devn;
 
 	struct cros_ec_dev *ec = kzalloc(sizeof(*ec), GFP_KERNEL);
 	if (ec == NULL) {
@@ -529,6 +534,7 @@ static int ec_device_probe(struct platform_device *pdev)
 	}
 
 	dev_set_drvdata(dev, ec);
+	sprintf(ec->tag, "%s%0d", "cros_dev:", devn++);
 	ec->ec_dev = dev_get_drvdata(dev->parent);
 	ec->dev = dev;
 	ec->cmd_offset = ec_platform->cmd_offset;

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dde478f9_61dbf297",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd0d03a_a4a7ace2",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9de920fd_a4978fbf",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "hmm, this is unimplemented? If you don\u0027t want to support fbdev, you should remove it.",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dde478f9_01f86ed8",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Yes this is unimplemented now as currently supported boards does not need this. However we are planning to add this soon.\n\nI have added warning message for this.",
+      "parentUuid": "9de920fd_a4978fbf",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "bdb504dc_c0891253",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "1dd53033_a522e988",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d09ccae_e37ea2f1",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 5
@@ -64,6 +118,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "same",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7daf0c90_ac197b9e",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "7d09ccae_e37ea2f1",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "5da5e8c5_256b9a2e",
+        "filename": "drivers/gpu/drm/evdi/evdi_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd53033_a54309ea",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fde3fc1c_42bd7bf8",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "in case nothing is connected, we should always print a warning. Otherwise this can become difficult to debug.",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ddb703a_433a7ab1",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde3fc1c_42bd7bf8",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "9d20402f_d9bdd3e1",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df0ecdc_ed846236",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d09ccae_2e6821f6",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -132,6 +258,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "ditto",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dc45060_de32d9d1",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d09ccae_2e6821f6",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "7daf0c90_0c118770",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "We fill drm_evdi_mode not drm_display_mode structure here.",
+      "parentUuid": "3d4834fd_e7b1102d",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5df328ea_181a44b6",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -166,6 +328,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "this replicates drm_mode_equal",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9da072_9a4f7137",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "This function is comparing structures of drm_evdi_mode type not drm_display_mode",
+      "parentUuid": "5df328ea_181a44b6",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "3de034e0_e4bf0ef2",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4834fd_2797f86f",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d4834fd_878a8c45",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -200,6 +398,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "ditto, print a warning",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d20402f_592ea3d8",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4834fd_878a8c45",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "bdb504dc_807f1aee",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de920fd_df05be60",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5df328ea_587facb3",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -234,6 +468,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "I think the kernel style requires braces in an else when the first part has braces",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9da072_fa46bd1e",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5df328ea_587facb3",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "1dc45060_5eac09d1",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc9d89d_95229789",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ddaf464_c33e14a3",
         "filename": "drivers/gpu/drm/evdi/evdi_stats.c",
         "patchSetId": 5
@@ -268,6 +538,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "braces not needed\n\nAlso, instead of having a global, you can get it from device-\u003eprivate right?",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da5e8c5_c8e8839f",
+        "filename": "drivers/gpu/drm/evdi/evdi_stats.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ddaf464_c33e14a3",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "bdb504dc_20564ea9",
+        "filename": "drivers/gpu/drm/evdi/evdi_stats.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dd53033_2033874e",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dacb4b4_2856c4a8",
         "filename": "drivers/gpu/drm/evdi/evdi_stats.c",
         "patchSetId": 5
@@ -302,6 +608,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "remove braces",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d20402f_394e4fb1",
+        "filename": "drivers/gpu/drm/evdi/evdi_stats.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dacb4b4_2856c4a8",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +649,24 @@
     },
     {
       "key": {
+        "uuid": "9d9da072_fa431d35",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "drm_display_mode is very big structure(over 30 fields). We do not use majority of them and we want to have structure that has only useful fields for our case.",
+      "parentUuid": "fde3fc1c_8215a3d0",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fde3fc1c_5db55cf8",
         "filename": "include/uapi/drm/evdi_drm.h",
         "patchSetId": 5
@@ -336,6 +678,24 @@
       "writtenOn": "2016-02-12T23:50:20Z",
       "side": 1,
       "message": "you might just want to use normal DRM DPMS modes here",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3de034e0_c43f726b",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-15T14:41:11Z",
+      "side": 1,
+      "message": "I would stick with these two, as we do not need other two DPMS modes in this event. \n\nMoreover all DPMS flags are sent in drm_evdi_event_dpms so it would be a bit confusing to have to two events with the same values.",
+      "parentUuid": "fde3fc1c_5db55cf8",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

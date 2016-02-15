@@ -63,8 +63,6 @@ static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 };
 
 #define VCODEC_CAPABILITY_4K_DISABLED	0x10
-#define VCODEC_DEC_4K_CODED_WIDTH	4096
-#define VCODEC_DEC_4K_CODED_HEIGHT	2304
 #define NUM_SUPPORTED_FRAMESIZE ARRAY_SIZE(mtk_vdec_framesizes)
 #define NUM_FORMATS ARRAY_SIZE(mtk_video_formats)
 

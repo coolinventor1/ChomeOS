@@ -31,6 +31,12 @@
 #define MTK_PLATFORM_STR	"platform:mt8173"
 #define MTK_VPU_FW_VERSION	"0.2.14"
 
+#define ENABLE_MMDVFS_VDEC	1
+#if ENABLE_MMDVFS_VDEC
+#define DRAM_BOOST_API_SUPPORT	1
+#define SDIO_INTEGRATION		1
+#endif
+
 #define MTK_VCODEC_MAX_PLANES	3
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
@@ -191,6 +197,9 @@ struct mtk_vcodec_pm {
 	struct device	*larbvdec;
 	struct device	*larbvenc;
 	struct device	*larbvenclt;
+	unsigned int	vdec_mm_dvfs;
+	int	curr_vcore;
+	struct regulator	*reg_vcore_dvfs;
 	struct device	*dev;
 	struct mtk_vcodec_dev	*mtkdev;
 };
@@ -283,6 +292,13 @@ struct mtk_vcodec_ctx {
 	struct vdec_pic_info last_decoded_picinfo;
 
 	int decoded_frame_cnt;
+
+#if ENABLE_MMDVFS_VDEC
+	ktime_t start_time;
+	ktime_t decode_time;
+	s64 total_bs_size;
+#endif
+
 #if MTK_V4L2_BENCHMARK
 	unsigned int total_enc_dec_cnt;
 	unsigned int total_enc_dec_time;
@@ -376,6 +392,17 @@ struct mtk_vcodec_dev {
 	struct mtk_vcodec_pm	pm;
 	unsigned int	dec_capability;
 	unsigned int	enc_capability;
+
+#if ENABLE_MMDVFS_VDEC
+	int disable_mm_dvfs;
+	ktime_t start_time;
+	ktime_t decode_time;
+	ktime_t monitor_window;
+	s64 decode_bs_size;
+	ktime_t one_sec_window;
+	s64 one_sec_bs_size;
+#endif
+
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

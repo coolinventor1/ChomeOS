@@ -63,8 +63,6 @@ static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 };
 
 #define VCODEC_CAPABILITY_4K_DISABLED	0x10
-#define VCODEC_DEC_4K_CODED_WIDTH	4096
-#define VCODEC_DEC_4K_CODED_HEIGHT	2304
 #define NUM_SUPPORTED_FRAMESIZE ARRAY_SIZE(mtk_vdec_framesizes)
 #define NUM_FORMATS ARRAY_SIZE(mtk_video_formats)
 #define NUM_CTRLS ARRAY_SIZE(controls)
@@ -153,6 +151,7 @@ static struct vb2_buffer *get_display_buffer(struct mtk_vcodec_ctx *ctx)
 
 		v4l2_m2m_buf_done(&dstbuf->b, VB2_BUF_STATE_DONE);
 		ctx->decoded_frame_cnt++;
+
 	}
 	mutex_unlock(&dstbuf->lock);
 	return &dstbuf->b;
@@ -1253,6 +1252,9 @@ static int m2mops_vdec_job_ready(void *m2m_priv)
 	    (ctx->last_decoded_picinfo.pic_h != ctx->picinfo.pic_h)) {
 		return 0;
 	}
+#if ENABLE_MMDVFS_VDEC
+	ctx->decode_time = ktime_sub(ktime_get(), ctx->start_time);
+#endif
 
 	return 1;
 }

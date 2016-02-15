@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd1d04f9_7af03983",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-15T12:37:29Z",
+      "side": 1,
+      "message": "Why kzalloc twice?\n\nJust embed the dsi as a struct in struct ps8640.",
+      "range": {
+        "startLine": 903,
+        "startChar": 0,
+        "endLine": 904,
+        "endChar": 22
+      },
+      "revId": "c83b01e7530eb92ad240f7a3e84d8ef8ca44f24a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

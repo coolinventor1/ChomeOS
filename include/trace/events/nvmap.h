@@ -478,20 +478,6 @@ DECLARE_EVENT_CLASS(nvmap_dmabuf_cpu_access,
 	)
 );
 
-DEFINE_EVENT(nvmap_dmabuf_cpu_access, nvmap_dmabuf_begin_cpu_access,
-	TP_PROTO(struct dma_buf *dbuf,
-		 u32 start,
-		 u32 len),
-	TP_ARGS(dbuf, start, len)
-);
-
-DEFINE_EVENT(nvmap_dmabuf_cpu_access, nvmap_dmabuf_end_cpu_access,
-	TP_PROTO(struct dma_buf *dbuf,
-		 u32 start,
-		 u32 len),
-	TP_ARGS(dbuf, start, len)
-);
-
 DECLARE_EVENT_CLASS(nvmap_dmabuf_make_release,
 	TP_PROTO(const char *cli,
 		 struct nvmap_handle *h,

@@ -391,6 +391,7 @@
 	sd-uhs-sdr104;
 	keep-power-in-suspend;
 	enable-sdio-wakeup;
+	gpios = <&pio 85 GPIO_ACTIVE_HIGH>;
 	vmmc-supply = <&sdio_fixed_3v3>;
 	vqmmc-supply = <&mt6397_vgp3_reg>;
 	non-removable;
@@ -533,7 +534,7 @@
 		};
 
 		pins_pdn {
-			pinmux = <MT8173_PIN_100_MSDC2_DAT0__FUNC_GPIO100>;
+			pinmux = <MT8173_PIN_85_AUD_DAT_MOSI__FUNC_GPIO85>;
 			output-high;
 		};
 	};
@@ -613,6 +614,11 @@
 			pinmux = <MT8173_PIN_26_MSDC3_CLK__FUNC_MSDC3_CLK>;
 			drive-strength = <MTK_DRIVE_10mA>;
 			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+		};
+
+		pins_pdn {
+			pinmux = <MT8173_PIN_85_AUD_DAT_MOSI__FUNC_GPIO85>;
+			output-low;
 		};
 	};
 

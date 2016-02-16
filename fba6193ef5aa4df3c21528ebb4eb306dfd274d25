@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d86802c_7e69d586",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-16T10:58:26Z",
+      "side": 1,
+      "message": "Remove this. V4L2VEA has fixed the capability check.",
+      "revId": "fba6193ef5aa4df3c21528ebb4eb306dfd274d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

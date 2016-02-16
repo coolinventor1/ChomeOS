@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d9be08c_ead57b63",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "Do we need a .transfer, too?\n\nI don\u0027t think we will strictly need it on oak, but it looks like there are some panels that require some extra MIPI/DSI communication using the .transfer() callback.\n\nSee, for example, in drivers/gpu/drm/panel/:\n  panel-panasonic-vvx10f034n00.c\n  panel-samsung-s6e8aa0.c\n  panel-sharp-lq101r1sx01.c\n  panel-sharp-ls043t1le01.c",
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d775410_6fbcc19a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "Just:\n  struct mtk_dsi *dsi \u003d dev_get_drvdata(dev);",
+      "range": {
+        "startLine": 728,
+        "startChar": 7,
+        "endLine": 728,
+        "endChar": 52
+      },
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd6b982f_ecdfdf1c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "If we get these from attach(), we don\u0027t need to set them here, right?",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 750,
+        "endChar": 16
+      },
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_0ad1bf77",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "I think we should move this to bind(), not probe().\n\n(this also matches what exynos \u0026 rockchip do)",
+      "range": {
+        "startLine": 820,
+        "startChar": 7,
+        "endLine": 820,
+        "endChar": 29
+      },
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd705c1a_73ee6aaa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "Just:\n\n  return component_add(\u0026pdev-\u003edev, \u0026mtk_dsi_component_ops);",
+      "range": {
+        "startLine": 828,
+        "startChar": 1,
+        "endLine": 828,
+        "endChar": 6
+      },
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1d04f9_5a1a1593",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this propagate the return value from component_add() ?",
+      "range": {
+        "startLine": 832,
+        "startChar": 10,
+        "endLine": 832,
+        "endChar": 22
+      },
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1d04f9_ba049133",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-16T01:42:08Z",
+      "side": 1,
+      "message": "mipi_dsi_host_unregister() here too (actually in \u0027unbind\u0027).",
+      "revId": "5a8954e6133fb8f167dad3835d0ca527ee6a29d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

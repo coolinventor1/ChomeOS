@@ -264,6 +264,16 @@ static int rk3288_suspend_prepare(void)
 
 static void rk3288_suspend_finish(void)
 {
+	{
+		u32 tmp;
+
+		asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+		pr_info("DOUG: %d = %#010x (%d)",
+			smp_processor_id(),
+			tmp,
+			!!(tmp & (1 << 12)));
+	}
+
 	if (regulator_suspend_finish())
 		pr_err("%s: Suspend finish failed\n", __func__);
 }

@@ -132,6 +132,16 @@ static int clk_summary_show(struct seq_file *s, void *data)
 {
 	struct clk *c;
 
+	u32 tmp;
+
+	asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+	seq_printf(s, "clk_summary_show DOUG: %d = %#010x (%d)\n",
+		smp_processor_id(),
+		tmp,
+		!!(tmp & (1 << 12)));
+	return 0;
+
+
 	seq_puts(s, "   clock                         enable_cnt  prepare_cnt        rate   accuracy   phase\n");
 	seq_puts(s, "----------------------------------------------------------------------------------------\n");
 

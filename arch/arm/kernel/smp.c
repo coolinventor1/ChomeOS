@@ -142,6 +142,16 @@ void __init smp_init_cpus(void)
 
 int boot_secondary(unsigned int cpu, struct task_struct *idle)
 {
+	{
+		u32 tmp;
+
+		asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+		pr_info("DOUG: %d = %#010x (%d)\n",
+			smp_processor_id(),
+			tmp,
+			!!(tmp & (1 << 12)));
+	}
+
 	if (smp_ops.smp_boot_secondary)
 		return smp_ops.smp_boot_secondary(cpu, idle);
 	return -ENOSYS;
@@ -354,6 +364,16 @@ asmlinkage void secondary_start_kernel(void)
 	cpu_init();
 
 	printk("CPU%u: Booted secondary processor\n", cpu);
+
+	{
+		u32 tmp;
+
+		asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+		pr_info("DOUG: %d = %#010x (%d)\n",
+			smp_processor_id(),
+			tmp,
+			!!(tmp & (1 << 12)));
+	}
 
 	preempt_disable();
 	trace_hardirqs_off();

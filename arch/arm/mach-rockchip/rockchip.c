@@ -101,6 +101,22 @@ static void __init rockchip_panic_init(void)
 
 static void __init rockchip_dt_init(void)
 {
+	u32 tmp;
+
+	asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+	pr_info("rockchip_dt_init DOUG: %d = %#010x (%d)\n",
+		smp_processor_id(),
+		tmp,
+		!!(tmp & (1 << 12)));
+//	tmp |= (1 << 12);
+//	asm volatile("mcr p15, 0, %0, c15, c0, 1" : : "r" (tmp));
+//	asm volatile("mrc p15, 0, %0, c15, c0, 1" : "=r" (tmp));
+//	pr_info("rockchip_dt_init DOUG: %d = %#010x (%d)\n",
+//		smp_processor_id(),
+//		tmp,
+//		!!(tmp & (1 << 12)));
+
+
 	l2x0_of_init(0, ~0UL);
 	rockchip_suspend_init();
 	of_platform_populate(NULL, of_default_bus_match_table, NULL, NULL);

@@ -546,6 +546,23 @@
     },
     {
       "key": {
+        "uuid": "fd705c1a_73690a87",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Just assign task_out directly.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d86802c_430b5a46",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 44
@@ -597,6 +614,91 @@
     },
     {
       "key": {
+        "uuid": "3d775410_aff7993a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Drop this variable.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd98a490_a8d9bf6f",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "task-\u003ethread \u003d\u003d CMDQ_INVALID_THREAD is not needed.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d775410_8ffadd23",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2672,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "if (status \u003c 0), and unnest the block below.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d170cd9_f839b1bc",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2736,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this can be false.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d170cd9_d834edc5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Drop this function. Just do the tests in the calling functions where appropriate (and needed).",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd6b982f_aca7a7d0",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 44
@@ -608,6 +710,108 @@
       "writtenOn": "2016-02-15T12:55:37Z",
       "side": 1,
       "message": "Use cmd_ptr[0] and cmd_ptr[1]",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_b5bc78e2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3237,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "No. memset the struct in cmdq_rec_fill_cmd_desc if that\u0027s really necessary.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_d5b7fcfc",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "This else path cannot happen (you would have returned -EFAULT already), drop it.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d86802c_be7a6d4a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3301,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Do this test in cmdq_rec_flush_async_cb instead.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1d04f9_1a1c9d49",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "No need to set to 0.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d170cd9_3819695a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3369,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Drop this variable",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd6b982f_8c8e6bea",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-16T11:22:21Z",
+      "side": 1,
+      "message": "Merge this if block with the one above.",
       "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

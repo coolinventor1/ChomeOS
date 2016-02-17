@@ -31,6 +31,7 @@ config DRM_POWERVR_ROGUE_KERNEL_SRVINIT
 config DRM_POWERVR_ROGUE_PDUMP
 	bool "Enable PowerVR Rogue PDUMP tracing."
 	depends on DRM_POWERVR_ROGUE
+	depends on BROKEN
 	default n
 	help
 	  Enable PDUMP.

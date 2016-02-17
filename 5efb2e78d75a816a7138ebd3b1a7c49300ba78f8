@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd6504c6_ba4db16b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-02-17T23:44:32Z",
+      "side": 1,
+      "message": "BUG\u003dchromium:583462\n\nAlso, we usually put these above the block of S-o-b, but that\u0027s less important.",
+      "revId": "5efb2e78d75a816a7138ebd3b1a7c49300ba78f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -479,9 +479,14 @@ struct device_list_opp *_add_list_dev(const struct device *dev,
 	struct device_list_opp *list_dev;
 	int ret;
 
+	if (_find_list_dev(dev, dev_opp)) {
+		dev_warn(dev, "Device already added.\n");
+		return ERR_PTR(-EEXIST);
+	}
+
 	list_dev = kzalloc(sizeof(*list_dev), GFP_KERNEL);
 	if (!list_dev)
-		return NULL;
+		return ERR_PTR(-ENOMEM);
 
 	/* Initialize list-dev */
 	list_dev->dev = dev;
@@ -1567,6 +1572,7 @@ static int _of_add_opp_table_v2(struct device *dev, struct device_node *opp_np)
 {
 	struct device_node *np;
 	struct device_opp *dev_opp;
+	struct device_list_opp *list_dev;
 	int ret = 0, count = 0;
 
 	mutex_lock(&dev_opp_list_lock);
@@ -1574,8 +1580,13 @@ static int _of_add_opp_table_v2(struct device *dev, struct device_node *opp_np)
 	dev_opp = _managed_opp(opp_np);
 	if (dev_opp) {
 		/* OPPs are already managed */
-		if (!_add_list_dev(dev, dev_opp))
-			ret = -ENOMEM;
+		list_dev = _add_list_dev(dev, dev_opp);
+		if (IS_ERR(list_dev)) {
+			ret = PTR_ERR(list_dev);
+			if (ret == -EEXIST)
+				ret = 0;
+		}
+
 		mutex_unlock(&dev_opp_list_lock);
 		return ret;
 	}

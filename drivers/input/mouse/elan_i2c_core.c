@@ -1113,8 +1113,7 @@ static int elan_probe(struct i2c_client *client,
 			dev_dbg(&client->dev,
 				"basic IO failed (%d), assuming device is not present\n",
 				error);
-			//return -ENXIO;
-			return -EPROBE_DEFER;
+			return -ENXIO;
 		}
 	}
 

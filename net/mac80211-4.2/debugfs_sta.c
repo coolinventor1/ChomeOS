@@ -458,6 +458,77 @@ static ssize_t sta_mesh_link_metric_read(struct file *file,
 
 STA_OPS(mesh_link_metric);
 
+static ssize_t sta_mesh_path_stats_read(struct file *file,
+	char __user *userbuf, size_t count, loff_t *ppos)
+{
+	char buf[256], *p = buf;
+	struct sta_info *sta = file->private_data;
+	struct ieee80211_sub_if_data *sdata = sta->sdata;
+	struct mesh_path *mpath;
+	struct mpath_stats pstats;
+
+	rcu_read_lock();
+	mpath = mesh_path_lookup(sdata, sta->addr);
+	if (!mpath) {
+		rcu_read_unlock();
+		return -ENOENT;
+	}
+	pstats = mpath->pstats;
+
+	p += scnprintf(p, sizeof(buf)+buf-p, "avg queue depth: %d\n",
+			(u32) (pstats.aggr_qlen / pstats.sample_size));
+	p += scnprintf(p, sizeof(buf)+buf-p, "%% time non-empty queue: %d\n",
+			pstats.nz_qlen_count * 100 / pstats.sample_size );
+	p += scnprintf(p, sizeof(buf)+buf-p, "hop count: %d\n", mpath->hop_count);
+	p += scnprintf(p, sizeof(buf)+buf-p, "avg hop count: %d\n",
+			pstats.aggr_hop_count / pstats.sample_size);
+	p += scnprintf(p, sizeof(buf)+buf-p, "path change count: %d\n",
+			pstats.path_change_count);
+	p += scnprintf(p, sizeof(buf)+buf-p, "path change per min: %d\n",
+			pstats.path_change_count * 60 / pstats.sample_size);
+	p += scnprintf(p, sizeof(buf)+buf-p, "sample size: %d\n",
+			pstats.sample_size);
+
+	rcu_read_unlock();
+
+	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);
+}
+
+static ssize_t sta_mesh_path_stats_write(struct file *file,
+	const char __user *userbuf, size_t count, loff_t *ppos)
+{
+	char _buf[8] = {}, *buf = _buf;
+	struct sta_info *sta = file->private_data;
+	struct ieee80211_sub_if_data *sdata = sta->sdata;
+	struct mesh_path *mpath;
+
+	if (count > sizeof(_buf))
+		return -EINVAL;
+
+	if (copy_from_user(buf, userbuf, count))
+		return -EFAULT;
+
+	buf[sizeof(_buf) - 1] = '\0';
+
+	if (strncmp(buf, "reset", 5) == 0) {
+		rcu_read_lock();
+		mpath = mesh_path_lookup(sdata, sta->addr);
+		if (!mpath) {
+			rcu_read_unlock();
+			return -ENOENT;
+		}
+		spin_lock_bh(&mpath->state_lock);
+		memset(&mpath->pstats, 0, sizeof(mpath->pstats));
+		spin_unlock_bh(&mpath->state_lock);
+		rcu_read_unlock();
+	} else
+		return -EINVAL;
+
+	return count;
+}
+
+STA_OPS_RW(mesh_path_stats);
+
 #endif
 
 #define DEBUGFS_ADD(name) \
@@ -631,6 +702,7 @@ void ieee80211_sta_debugfs_add(struct sta_info *sta)
 
 #ifdef CONFIG_MAC80211_MESH
 	DEBUGFS_ADD(mesh_link_metric);
+	DEBUGFS_ADD(mesh_path_stats);
 #endif
 
 	if (sizeof(sta->driver_buffered_tids) == sizeof(u32))

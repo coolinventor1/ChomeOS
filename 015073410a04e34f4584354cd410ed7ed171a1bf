@@ -16,6 +16,24 @@
       "revId": "015073410a04e34f4584354cd410ed7ed171a1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4225059f_59e967cf",
+        "filename": "drivers/gpu/drm/evdi/evdi_cursor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-02-18T19:05:30Z",
+      "side": 1,
+      "message": "To elaborate, a correct unbiased blending requires an integer division by 255, instead of 256:\n\nresult \u003d (pixel * (255 - alpha) + blend * alpha) / 255;\n\nIf integer division is a performance concern, you can use the following equivalent\n\ntemp \u003d (pixel * (255 - alpha) + blend * alpha);\nresult \u003d (temp + ((temp + 1) \u003c\u003c 8)) \u003e\u003e 16;",
+      "parentUuid": "1d8b70a4_c6e9b8d3",
+      "revId": "015073410a04e34f4584354cd410ed7ed171a1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

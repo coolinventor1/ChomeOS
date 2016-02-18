@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3dcbd4e3_46a83250",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done.\nImplementation based on udl driver added.",
+      "parentUuid": "7d862c98_43ee7817",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dd53033_a522e988",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 5
@@ -125,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "dda63827_cb66f526",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb504dc_c0891253",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d09ccae_e37ea2f1",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 5
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "As above.",
       "parentUuid": "7d09ccae_e37ea2f1",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdabfced_ccbbafa1",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7daf0c90_ac197b9e",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -353,6 +407,24 @@
     },
     {
       "key": {
+        "uuid": "7dd1cc8b_288fcbe8",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done.\nI have removed drm_evdi_mode structure.\nNow drm_display_mode is used where necessary.\n\nAlso unnecessary functions are removed.",
+      "parentUuid": "5d8968a7_e23ea8a2",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5df328ea_181a44b6",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 5
@@ -382,6 +454,24 @@
       "side": 1,
       "message": "This function is comparing structures of drm_evdi_mode type not drm_display_mode",
       "parentUuid": "5df328ea_181a44b6",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3da2f411_6e1eef54",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d9da072_9a4f7137",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -721,6 +811,24 @@
     },
     {
       "key": {
+        "uuid": "dda63827_0bf0fd81",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Ok. Done.\nI have removed drm_evdi_mode.",
+      "parentUuid": "9d6840a0_dc050161",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fde3fc1c_5db55cf8",
         "filename": "include/uapi/drm/evdi_drm.h",
         "patchSetId": 5
@@ -768,6 +876,24 @@
       "side": 1,
       "message": "This is about consistency with all the other drivers. Please use the DRM DPMS modes since they are consistent with the rest of the code.",
       "parentUuid": "3de034e0_c43f726b",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dd1cc8b_6899c332",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-02-18T14:07:57Z",
+      "side": 1,
+      "message": "Done.\nI have removed enum drm_evdi_crtc_state\nand using int state filed instead.\nAlso DPMS mode values are send instead of EVDI_CRTC_DISABLED and EVDI_CRTC_ENABLED",
+      "parentUuid": "3d9034ca_7ee6b12c",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

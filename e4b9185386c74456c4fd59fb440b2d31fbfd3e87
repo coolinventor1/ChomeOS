@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7d862c98_43ee7817",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-18T01:27:01Z",
+      "side": 1,
+      "message": "You need to either implement it or remove it (which we can do since we don\u0027t use it). If you want to add it later, you can re-add the functions instead.",
+      "parentUuid": "dde478f9_01f86ed8",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dd53033_a522e988",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 5
@@ -311,6 +329,24 @@
       "side": 1,
       "message": "We fill drm_evdi_mode not drm_display_mode structure here.",
       "parentUuid": "3d4834fd_e7b1102d",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d8968a7_e23ea8a2",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-18T01:27:01Z",
+      "side": 1,
+      "message": "Yes, so let\u0027s remove drm_evdi_mode and use drm_display_mode and the associated helpers instead (same below).",
+      "parentUuid": "7daf0c90_0c118770",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -667,6 +703,24 @@
     },
     {
       "key": {
+        "uuid": "9d6840a0_dc050161",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-18T01:27:01Z",
+      "side": 1,
+      "message": "For example you are missing the difference between 59.5 and 59.9 Hz because the refresh rate is an int. You wouldn\u0027t miss this difference if you had a pixel clock.\n\nOverall, you really need to use drm_display_mode here. Reinventing the wheel is going to lead to lots of small issues like this.",
+      "parentUuid": "9d9da072_fa431d35",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fde3fc1c_5db55cf8",
         "filename": "include/uapi/drm/evdi_drm.h",
         "patchSetId": 5
@@ -696,6 +750,24 @@
       "side": 1,
       "message": "I would stick with these two, as we do not need other two DPMS modes in this event. \n\nMoreover all DPMS flags are sent in drm_evdi_event_dpms so it would be a bit confusing to have to two events with the same values.",
       "parentUuid": "fde3fc1c_5db55cf8",
+      "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d9034ca_7ee6b12c",
+        "filename": "include/uapi/drm/evdi_drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-02-18T01:27:01Z",
+      "side": 1,
+      "message": "This is about consistency with all the other drivers. Please use the DRM DPMS modes since they are consistent with the rest of the code.",
+      "parentUuid": "3de034e0_c43f726b",
       "revId": "e4b9185386c74456c4fd59fb440b2d31fbfd3e87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

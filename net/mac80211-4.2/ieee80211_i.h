@@ -641,6 +641,7 @@ struct ieee80211_if_mesh {
 	struct timer_list housekeeping_timer;
 	struct timer_list mesh_path_timer;
 	struct timer_list mesh_path_root_timer;
+	struct timer_list mpath_stats_timer;
 
 	unsigned long wrkq_flags;
 	unsigned long mbss_changed;

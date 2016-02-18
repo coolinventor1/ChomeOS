@@ -45,6 +45,29 @@
       "revId": "a5a0c5e0f07a6ad924f685bd29d9ca4bacaf8403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22aad153_a5c93e70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-18T23:44:42Z",
+      "side": 1,
+      "message": "\"at full resolution and refresh rate\" ?\n\nIsn\u0027t there also a strange glitch happening right now with the resolution chooser that this patch makes go away? If yes then you really want to mention it here. Maybe as another TEST\u003d lines.",
+      "range": {
+        "startLine": 29,
+        "startChar": 59,
+        "endLine": 29,
+        "endChar": 70
+      },
+      "revId": "a5a0c5e0f07a6ad924f685bd29d9ca4bacaf8403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

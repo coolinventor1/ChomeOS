@@ -1230,6 +1230,33 @@ void mesh_path_expire(struct ieee80211_sub_if_data *sdata)
 	}
 }
 
+void mesh_path_update_stats(struct ieee80211_sub_if_data *sdata)
+{
+	struct mesh_table *tbl;
+	struct mesh_path *mpath;
+	struct mpath_node *node;
+	int i;
+	int expired_deleted=0;
+
+	rcu_read_lock();
+	tbl = rcu_dereference(mesh_paths);
+	for_each_mesh_entry(tbl, node, i) {
+		if (node->mpath->sdata != sdata)
+			continue;
+		mpath = node->mpath;
+
+		spin_lock_bh(&mpath->state_lock);
+		mpath->pstats.aggr_qlen += mpath->frame_queue.qlen;
+		if (mpath->frame_queue.qlen > 0)
+			mpath->pstats.nz_qlen_count++;
+		mpath->pstats.aggr_hop_count += mpath->hop_count;
+		mpath->pstats.sample_size++;
+		spin_unlock_bh(&mpath->state_lock);
+
+	}
+	rcu_read_unlock();
+}
+
 void mesh_pathtbl_unregister(void)
 {
 	/* no need for locking during exit path */

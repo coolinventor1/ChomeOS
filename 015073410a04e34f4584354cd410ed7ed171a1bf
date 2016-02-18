@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d8b70a4_c6e9b8d3",
+        "filename": "drivers/gpu/drm/evdi/evdi_cursor.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-02-18T01:07:47Z",
+      "side": 1,
+      "message": "the max value of |alpha| is 255 but you\u0027re dividing by 256 here (\u003e\u003e 8) so there\u0027s a downward bias.\n\nexample: alpha \u003d 255, pixel_val32 \u003d 0, blend_val32 \u003d 255\nresult is (255 * 255) \u003e\u003e 8 \u003d 254\n\ncan you revise to ensure the blending result has full 8-bit range?",
+      "revId": "015073410a04e34f4584354cd410ed7ed171a1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

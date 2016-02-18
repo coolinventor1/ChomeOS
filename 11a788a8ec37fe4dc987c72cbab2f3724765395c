@@ -22,6 +22,30 @@
       "revId": "11a788a8ec37fe4dc987c72cbab2f3724765395c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d546ce4_f0bbc0a0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-18T15:05:20Z",
+      "side": 1,
+      "message": "er... actually, they are already on ovl0 / ovl1.\nSo can we remove them from here now?",
+      "parentUuid": "1d39b0b4_8ddee1f7",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 35
+      },
+      "revId": "11a788a8ec37fe4dc987c72cbab2f3724765395c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

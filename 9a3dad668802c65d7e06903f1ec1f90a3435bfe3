@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8221bde4_68ee63da",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-19T03:14:27Z",
+      "side": 1,
+      "message": "Gerrit/diff really does not know how to display dts files diff properly ,-)",
+      "revId": "9a3dad668802c65d7e06903f1ec1f90a3435bfe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

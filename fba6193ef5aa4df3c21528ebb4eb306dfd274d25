@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c22735f3_aad7af08",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-19T03:41:34Z",
+      "side": 1,
+      "message": "Please use V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME. Cherry-pick \nhttp://git.linuxtv.org/hverkuil/media_tree.git/patch/?id\u003d0c8485ca3f2aaf7842d45ba24c667a9492c9900f to v3.18 first. \n\nV4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME is a button and doesn\u0027t have value. Also, it\u0027s an execute-on-write so you don\u0027t need to set the value back to 0 after done.",
+      "revId": "fba6193ef5aa4df3c21528ebb4eb306dfd274d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d86802c_7e69d586",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 167
@@ -13,6 +30,23 @@
       "writtenOn": "2016-02-16T10:58:26Z",
       "side": 1,
       "message": "Remove this. V4L2VEA has fixed the capability check.",
+      "revId": "fba6193ef5aa4df3c21528ebb4eb306dfd274d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c22735f3_4af393c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-19T03:41:34Z",
+      "side": 1,
+      "message": "Please cherry-pick \"videodev2.h: improve colorspace support\" and \"videodev2.h: add support for transfer functions\" to v3.18. So we can remove KERNEL_4_4 define.",
       "revId": "fba6193ef5aa4df3c21528ebb4eb306dfd274d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

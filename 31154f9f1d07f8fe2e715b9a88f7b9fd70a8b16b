@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62a5a9c6_45aa1e4a",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "1) drop the comment - it\u0027s useless\n2) shorten the names - these are locally declared\n    e.g. connection_udp, connection_tcp, etc\n3) three different identical structures which only differ by name? Why? tcp/udp/non-ported are the same. Is the type checking that helpful?",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2981592_65dbe064",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "All of the static variables do NOT need to be prefixed with \"ecm_front_end_ipv6\".  I have complaints about \"unreadable\" code below regarding this \"naming convention\".\n\nAnd please pick shorter names. E.g. \"udp_accel_cnt\" is perfectly understandable.",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c1f56d_a3232840",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "Nearly 1/2 the comments in this file exceed 80 cols. check_patch.pl will complain about this (and almost certainly did when this change was uploaded.)\n\nWhile 80 col isn\u0027t a strict rule, but ignoring it should be an exception and not consistently ignored.",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2981592_c8140389",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "Comment should precede the declaration - it\u0027s too long for one line and IMHO, not long enough.",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02e4ed24_4cc6df13",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7574,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "Use jiffies_to_ms()?\nhttp://lxr.free-electrons.com/ident?i\u003djiffies_to_msecs",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22d0113b_091b19ba",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7622,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "This block of code is unreadable.  Ditto for get_accel_cmd_avg_millis.\n\nPlease see comments at the top of the file about local static variable names.",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c1f56d_2e6edfcb",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7628,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "Use jiffies_to_ms()?\nhttp://lxr.free-electrons.com/ident?i\u003djiffies_to_msecs",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_de35e1d8",
+        "filename": "drivers/net/ethernet/atheros/nss-ecm/frontends/nss/ecm_front_end_ipv6.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7653,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-20T02:41:54Z",
+      "side": 1,
+      "message": "Kernel coding style wants an -EIO or other standard error code. This is traditionally also named \"ret\".",
+      "revId": "31154f9f1d07f8fe2e715b9a88f7b9fd70a8b16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

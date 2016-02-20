@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e65528_52a794d2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "No need to set to NULL anymore.",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_94f2a4bd",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "The following code does not seem to \"reclaim\" anything.\n\nAlso, size \u003e CMDQ_CMD_BUF_POOL_BUF_SIZE is not really a failure.",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_c59a9a8b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "return NULL",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_e595965d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "remaining",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_f1be88db",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "No need to set any of these to NULL.",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_c79a9e8b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "WARN_ON already uses a \"unlikely\", so drop it here.",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_a89f7b79",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-20T04:23:52Z",
+      "side": 1,
+      "message": "Missing \\n",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

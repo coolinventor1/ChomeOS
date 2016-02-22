@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22fe51bd_a500be21",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "VENC_H264_VPU_WORK_BUF_RC_CODE case can be merged to the last else.\n\nif (i \u003d\u003d VENC_H264_VPU_WORK_BUF_SKIP_FRAME) {\n} else if if (i \u003d\u003d VENC_H264_VPU_WORK_BUF_SRC_LUMA ||\n...) {\n} else {\n  if (mtk_vcodec_mem_alloc(inst-\u003ectx,\u0026inst-\u003ework_bufs[i])) {\n    ...\n  }\n  if (i \u003d\u003d VENC_H264_VPU_WORK_BUF_RC_CODE) {\n    tmp_va \u003d vpu_mapping_dm_addr(inst-\u003edev, wb[i].vpua);\n    memcpy(inst-\u003ework_bufs[i].va, tmp_va, wb[i].size);\n  }\n}",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_b1512009",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "All four cases have inst-\u003ework_bufs[i].size \u003d wb[i].size;. This can be put before if/else.\n\nAll four cases have wb[i].iova \u003d inst-\u003ework_bufs[i].dma_addr;. This can be put after if/else.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_77fa6a26",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "These four work buffer do not have dma_addr or va. Can we move these out of venc_h264_vpu_drv.work_bufs? Put them separately in struct venc_h264_vpu_drv.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_c684e2ff",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "Document this.\n\n@pic_w: picture width. Picture size is visible stream resolution, in pixels, to be used for display purposes; must be smaller or equal to buffer size.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_4a5a3359",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "Document this.\n\n@buf_w: buffer width. Buffer size is stream resolution in pixels aligned to hardware requirements.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_32aad049",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "s/bug_w/crop_w/. s/bug_h/crop_h/",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21241d6_e90e9515",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "pic size and crop size can be merged. In S_FMT, store the size passed by userspace to pic size. Store the coded size to buffer size. In S_CROP, store the size passed by userspace and override the pic size.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

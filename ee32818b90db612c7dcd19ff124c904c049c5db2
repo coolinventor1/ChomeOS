@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2e65528_d2c38455",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "Do you really need this header?\nPlease double check the others, as well.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_a79faa79",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "This struct represents the event, it is more than just a name, so call it struct cmdq_event.",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 22
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_aa9f6f79",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "What is \"grp\"?\n\nIf this is just the subsys name, then just call this name.",
+      "range": {
+        "startLine": 325,
+        "startChar": 13,
+        "endLine": 325,
+        "endChar": 21
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f7d9df_e395925d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "...and then this becomes cmdq_event[]",
+      "range": {
+        "startLine": 328,
+        "startChar": 36,
+        "endLine": 328,
+        "endChar": 48
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_c8c3cf55",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "use BIT_ULL()",
+      "range": {
+        "startLine": 501,
+        "startChar": 10,
+        "endLine": 501,
+        "endChar": 37
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2e65528_52a794d2",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 50
@@ -104,6 +219,75 @@
     },
     {
       "key": {
+        "uuid": "620cc9c0_67aad29c",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "Where are we doing this?",
+      "range": {
+        "startLine": 1894,
+        "startChar": 0,
+        "endLine": 1899,
+        "endChar": 0
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_65aac69c",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "It is almost definitely wrong to check work_pending() before calling queue_work().\n\nSee:\n https://lkml.org/lkml/2012/12/21/396",
+      "range": {
+        "startLine": 1909,
+        "startChar": 0,
+        "endLine": 1909,
+        "endChar": 57
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_45a7cad2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "? You are using task_consume_wq, not a system global work queue.",
+      "range": {
+        "startLine": 1910,
+        "startChar": 8,
+        "endLine": 1910,
+        "endChar": 36
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8209bdb1_a89f7b79",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 50
@@ -115,6 +299,75 @@
       "writtenOn": "2016-02-20T04:23:52Z",
       "side": 1,
       "message": "Missing \\n",
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_87a4a6d0",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "It always reads better to let the \"normal no-error case\" be the final straight return, so:\n\n\n if (!handled)\n    return IRQ_NONE;\n\n queue_work(cqctx-\u003etask_consume_wq,\n            \u0026cqctx-\u003etask_consume_wait_queue_item);\n return IRQ_HANDLED;\n}",
+      "range": {
+        "startLine": 2545,
+        "startChar": 0,
+        "endLine": 2551,
+        "endChar": 17
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_a69fa679",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "do not 0-init ret.",
+      "range": {
+        "startLine": 3150,
+        "startChar": 8,
+        "endLine": 3150,
+        "endChar": 12
+      },
+      "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21241d6_49a7e1d2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-22T03:52:07Z",
+      "side": 1,
+      "message": "I don\u0027t see much value in having this as a module.  Rather, let\u0027s just make it always built-in.",
+      "range": {
+        "startLine": 3244,
+        "startChar": 0,
+        "endLine": 3244,
+        "endChar": 11
+      },
       "revId": "ee32818b90db612c7dcd19ff124c904c049c5db2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

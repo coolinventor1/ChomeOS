@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "a02154e4_a8e85ba5",
+        "filename": "drivers/media/platform/mtk-vcodec/common/venc_drv_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "Agree we should avoid unsigned long or void * when possible. Pass struct mtk_vcodec_ctx *ctx and assign ctx-\u003eh_enc \u003d h.\n\nSee my comment in mtk_vcodec_drv.h to avoid unsigned long in venc_handle. https://chromium-review.googlesource.com/#/c/269928/123/drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+      "parentUuid": "20672434_541fac98",
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c02ac8be_29ce2d3a",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/mtk_vpu_venc_h264.h",
         "patchSetId": 77
@@ -42,6 +60,24 @@
         "endLine": 71,
         "endChar": 2
       },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0087464_f05360e6",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/mtk_vpu_venc_h264.h",
+        "patchSetId": 77
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "+1. Same for all other codecs.",
+      "parentUuid": "c02ac8be_29ce2d3a",
       "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -182,6 +218,24 @@
         "endLine": 488,
         "endChar": 1
       },
+      "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e027ccf2_2afc5f62",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-22T09:26:19Z",
+      "side": 1,
+      "message": "Not sure how to structure the code to make codec register itself.\n\nOn a related note, it\u0027s better moving venc_h264_if to venc_drv_if.c. We won\u0027t need get_h264_enc_comm_if(). Many times I was reading the code in venc_drv_if.c and needed to spent time finding where the actual codec functions are.\n\nSame for venc_vp8_if and decoder codec functions.",
+      "parentUuid": "a02154e4_081b67bf",
       "revId": "b6c1fdcf22a1cac851cd3b1c9b6c873fb0af5a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

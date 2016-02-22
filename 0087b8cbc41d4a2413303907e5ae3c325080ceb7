@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "22fe51bd_4518ea96",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-22T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42034591_c684e2ff",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c20f35b0_4a5a3359",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
         "patchSetId": 137
@@ -81,6 +99,24 @@
       "writtenOn": "2016-02-22T09:26:19Z",
       "side": 1,
       "message": "Document this.\n\n@buf_w: buffer width. Buffer size is stream resolution in pixels aligned to hardware requirements.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_b12a4073",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-22T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f35b0_4a5a3359",
       "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "22fe51bd_2515ee5e",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-22T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e65528_32aad049",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a21241d6_e90e9515",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
         "patchSetId": 137
@@ -115,6 +169,24 @@
       "writtenOn": "2016-02-22T09:26:19Z",
       "side": 1,
       "message": "pic size and crop size can be merged. In S_FMT, store the size passed by userspace to pic size. Store the coded size to buffer size. In S_CROP, store the size passed by userspace and override the pic size.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_f7331adc",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.h",
+        "patchSetId": 137
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-22T10:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21241d6_e90e9515",
       "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

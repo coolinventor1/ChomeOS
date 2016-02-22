@@ -1699,6 +1699,24 @@
     },
     {
       "key": {
+        "uuid": "02cf8da0_57d08e17",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-02-22T04:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d86802c_83671223",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd1d04f9_7a591963",
         "filename": "include/soc/mediatek/cmdq.h",
         "patchSetId": 44
@@ -1710,6 +1728,24 @@
       "writtenOn": "2016-02-15T12:55:37Z",
       "side": 1,
       "message": "Parenthesis not needed.",
+      "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_4a43538b",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-02-22T04:37:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd1d04f9_7a591963",
       "revId": "5f1a30a2837ea44a10ba245c0398ca17438925da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

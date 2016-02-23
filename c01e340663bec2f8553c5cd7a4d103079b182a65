@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e4ed24_614e3c3b",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-02-23T04:30:27Z",
+      "side": 1,
+      "message": "Quick question, when should userspace (e.g. CRAS) set these pin muxes to map cvt-\u003epin?\n\n\nIt looks like hdac_hdmi_present_sense won\u0027t report jack until these pin muxes are configured by userspace. So I\u0027m guessing they should be set at boot after backend dai link init. Maybe in the ucm config SectionVerb EnableSequence?\n\nhttps://chromium.googlesource.com/chromiumos/third_party/adhd/+/master/ucm-config/glados/sklnau8825adi/HiFi.conf#6",
+      "range": {
+        "startLine": 597,
+        "startChar": 11,
+        "endLine": 597,
+        "endChar": 32
+      },
+      "revId": "c01e340663bec2f8553c5cd7a4d103079b182a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

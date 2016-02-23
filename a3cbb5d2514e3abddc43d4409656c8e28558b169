@@ -16,6 +16,23 @@
       "revId": "a3cbb5d2514e3abddc43d4409656c8e28558b169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_88d8376a",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_ipi_msg.h",
+        "patchSetId": 169
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-23T12:14:08Z",
+      "side": 1,
+      "message": "s/VEN/VENC/ to be consistent with naming.",
+      "revId": "a3cbb5d2514e3abddc43d4409656c8e28558b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

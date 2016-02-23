@@ -1,0 +1,417 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02cf8da0_ba1ea9f4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "these \u0027function-like macros\u0027 should just be static functions.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21241d6_0cf8d78f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "add another blank line before the rest of the defines.",
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_46c112a1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "remove this change",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_f495565d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "0x0",
+      "range": {
+        "startLine": 149,
+        "startChar": 20,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_9a23ed40",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "struct mtk_plane_state *state",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 45
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_ebe32df2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "static functions",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_316f703a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "remove this change",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_2765fa88",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "one more space",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_116c6c41",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "what is this target used for?  Add a comment.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 52
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_eacfa7d0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "remove this change",
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_aad9af9f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_cad4e369",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "why this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_4768ee60",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "move this function back down where it was to reduce the diff.",
+      "range": {
+        "startLine": 378,
+        "startChar": 12,
+        "endLine": 378,
+        "endChar": 37
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_cbe869cf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "It still looks like we are trying to time interrupts.\n\nI thought the gce/cmdq was supposed to allow us to change properties immediately, and have them applied at the next vblank.\n\nI think this all looks unnecessary.  Can\u0027t you just create the cmdq_rec in atomic flush and avoid this extra interrupt and work?",
+      "range": {
+        "startLine": 633,
+        "startChar": 2,
+        "endLine": 633,
+        "endChar": 38
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_86deea83",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "leave this blank line.",
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f7d9df_e95691a8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "cmdq_rec would be a better variable name.  handle is too generic.",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f7d9df_c95bd5ce",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 74
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "leave the blank line",
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21241d6_2cfb9b90",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 74
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "If you just store struct cmdq_rec *cmdq_rec here, you won\u0027t have to keep passing it to all of the mtk_ddp_comp* functions.",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_da296522",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T15:26:12Z",
+      "side": 1,
+      "message": "save the struct device *, not the platform_device.\n\nAlthough, actually, it is preferable to convert this to a \"struct mtk_gce *\" somehow.",
+      "range": {
+        "startLine": 400,
+        "startChar": 10,
+        "endLine": 400,
+        "endChar": 18
+      },
+      "revId": "bcbc07a6beb9e955687bfaf2193e477aafe495fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

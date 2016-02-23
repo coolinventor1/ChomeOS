@@ -19,3 +19,16 @@
 	model = "Mediatek Oak rev5 board";
 	compatible = "google,oak-rev5", "google,oak", "mediatek,mt8173";
 };
+
+&rt5514 {
+	status = "disabled";
+};
+
+&rt5514_irq {
+	status = "disabled";
+};
+
+&sound {
+	compatible = "mediatek,mt8173-rt5650";
+	mediatek,audio-codec = <&rt5650>;
+};

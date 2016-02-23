@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e961fc_b1a120d3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 169
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-23T11:41:43Z",
+      "side": 1,
+      "message": "V4L2_MPEG_VIDEO_H264_LEVEL_4_2 is unsupported. This should be V4L2_MPEG_VIDEO_H264_LEVEL_4_1.",
+      "revId": "a3cbb5d2514e3abddc43d4409656c8e28558b169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2981592_1cdeadf8",
+        "filename": "sound/soc/intel/skylake/skl-nhlt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-02-23T00:42:50Z",
+      "side": 1,
+      "message": "While 64 bytes will hold this string currently there\u0027s no checking on whether it actually fit.",
+      "revId": "2445204d8c3095022f6868a6c84194a1a7db411c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

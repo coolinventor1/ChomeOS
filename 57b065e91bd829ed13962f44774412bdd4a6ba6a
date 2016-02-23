@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e4ed24_7bdeeb55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-23T01:22:02Z",
+      "side": 1,
+      "message": "Nice try :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "57b065e91bd829ed13962f44774412bdd4a6ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62a5a9c6_48b10e0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-23T01:22:02Z",
+      "side": 1,
+      "message": "I think you meant *ignore* unrelated dev_priv context changes (i.e.: this patch does not remove anything)",
+      "revId": "57b065e91bd829ed13962f44774412bdd4a6ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a29b218c_83edb51a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-23T01:22:02Z",
+      "side": 1,
+      "message": "This specific conflict was the real deal. Since you basically had to write new code specific to this branch I would at least add the name of the function where that happened: intel_modeset_checks()",
+      "revId": "57b065e91bd829ed13962f44774412bdd4a6ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02e4ed24_a661dae1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-23T01:22:02Z",
+      "side": 1,
+      "message": "Also: - dropped intel_modeset_readout_hw_state() change (not in this version)",
+      "revId": "57b065e91bd829ed13962f44774412bdd4a6ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62be89e4_6cdbbf64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-23T01:22:02Z",
+      "side": 1,
+      "message": "Same as i915_drv.h above: pure and unrelated context changes; no functional change.",
+      "revId": "57b065e91bd829ed13962f44774412bdd4a6ba6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

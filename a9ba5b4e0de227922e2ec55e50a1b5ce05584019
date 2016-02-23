@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42034591_2646164a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 168
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-02-23T05:33:01Z",
+      "side": 1,
+      "message": "This is not right. V4L2_PIX_FMT_YUV420 only has one physical plane. Same for V4L2_PIX_FMT_YVU420, V4L2_PIX_FMT_NV12, and V4L2_PIX_FMT_NV21. Remove these formats or pass the exact fourcc to VPU (see mtk_venc_set_param in this file).",
+      "revId": "a9ba5b4e0de227922e2ec55e50a1b5ce05584019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

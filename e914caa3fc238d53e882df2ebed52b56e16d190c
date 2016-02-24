@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e65528_b5622a14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-24T03:48:03Z",
+      "side": 1,
+      "message": "Can you backport the commits that add support for reg_sequence?\n\nIf not, I\u0027d rather you modify the code itself, and clearly mark this commit as BACKPORT.",
+      "revId": "e914caa3fc238d53e882df2ebed52b56e16d190c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -803,6 +803,8 @@
 			reg = <0 0x14000000 0 0x1000>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			#clock-cells = <1>;
+
+			mediatek,gce = <&gce>;
 		};
 
 		mdp_rdma0: rdma@14001000 {

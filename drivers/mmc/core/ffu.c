@@ -358,8 +358,10 @@ static int mmc_ffu_install(struct mmc_card *card, u8 *ext_csd)
 		}
 	}
 
-	/* Free ext_csd allocation from previous mmc_get_ext_csd() call */
-	kfree(ext_csd);
+	/*
+	 * DON'T free ext_csd allocation from previous mmc_get_ext_csd() call;
+	 * caller will do it
+	 */
 	/* read ext_csd */
 	err = mmc_get_ext_csd(card, &ext_csd);
 	if (err) {
@@ -370,6 +372,8 @@ static int mmc_ffu_install(struct mmc_card *card, u8 *ext_csd)
 
 	/* return status */
 	err = ext_csd[EXT_CSD_FFU_STATUS];
+	/* This one is local to this function */
+	kfree(ext_csd);
 	if (err) {
 		pr_err("FFU: %s: FFU status 0x%02x, expected 0\n",
 		       mmc_hostname(card->host), err);
@@ -463,6 +467,8 @@ int mmc_ffu_invoke(struct mmc_card *card, const struct mmc_ffu_args *args)
 	if (card->ext_csd.ffu_mode_op) {
 		/* Free ext_csd allocation from previous mmc_get_ext_csd() call */
 		kfree(ext_csd);
+		/* Need to zero out, in case we 'goto exit' */
+		ext_csd = NULL;
 		/* Read the EXT_CSD */
 		err = mmc_get_ext_csd(card, &ext_csd);
 		if (err) {

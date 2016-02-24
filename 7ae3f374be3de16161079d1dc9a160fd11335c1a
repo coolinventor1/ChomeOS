@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620cc9c0_276f3a3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-24T07:47:48Z",
+      "side": 1,
+      "message": "This should be in brackets:\n\n[pc.liao: req_sequence is not defined in Chrome OS 3.18, so use reg_default instead]\n\nAlso, do not use a define, just modify the code accordingly.\n\nBut, really, I\u0027d prefer you backport upstream changes, i.e.:\n\n - 8019ff6cfc \"regmap: Use reg_sequence for multi_reg_write / register_patch\" (this might need to be a backport, and you might need to get 1-2 more patches to make it apply as cleanly as possible)",
+      "revId": "7ae3f374be3de16161079d1dc9a160fd11335c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

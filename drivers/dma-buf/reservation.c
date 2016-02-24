@@ -243,6 +243,9 @@ int reservation_object_get_fences_rcu(struct reservation_object *obj,
 	struct fence **shared = NULL, *fence_excl = NULL;
 	int ret = 0;
 
+	trace_printk("DOUG: %s: resv=%p, dmabuf-ish=%p\n", __func__, obj,
+		     ((void *)obj) - 0x54);
+
 	while (retry) {
 		struct reservation_object_list *fobj;
 		unsigned seq;

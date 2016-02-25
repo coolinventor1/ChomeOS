@@ -73,23 +73,23 @@ static unsigned long read_PMC_counters(void) {
 static int chromeos_power_freeze_enter(struct device *dev)
 {
 	prev_pmc_counter = read_PMC_counters();
-	return 0;
+	return 1;
 }
 
 static int chromeos_power_freeze_again(struct device *dev)
 {
 	unsigned long current_pmc_counter = read_PMC_counters();
 	if (check_and_clear_acpi_rtc_wake_status() && count++ < 1) {
-		if (current_pmc_counter > prev_pmc_counter) {
+		if (current_pmc_counter != prev_pmc_counter ) {
 			clear_pending_wakeup_interrupt(acpi_gbl_FADT.sci_interrupt);
 			pm_wakeup_clear();
-			return 0;       // go back to sleep.
+			return 1;       // go back to sleep.
 		} else {
 			log_suspend_abort_reason("slp_s0 residency count is not looking good; aborting!");
 			return -1; 	// wake with error
 		}
 	}
-	return 1;
+	return 0;
 }
 
 static int chromeos_power_suspend(struct device *dev)
@@ -100,6 +100,8 @@ static int chromeos_power_suspend(struct device *dev)
 
 static int chromeos_power_resume(struct device *dev)
 {
+	acpi_write_bit_register(ACPI_BITREG_SCI_ENABLE, 0);
+	acpi_write_bit_register(ACPI_BITREG_SCI_ENABLE, 1);
 	return 0;
 }
 
@@ -114,7 +116,7 @@ const struct dev_pm_ops chromeos_power_pm_ops = {
 	.freeze_again = chromeos_power_freeze_again,
 	.suspend = chromeos_power_suspend,
 	.suspend_noirq = chromeos_power_suspend,
-	.resume = chromeos_power_resume,
+	.resume_early = chromeos_power_resume,
 };
 
 static struct platform_driver chromeos_power_driver = {

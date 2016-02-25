@@ -468,6 +468,8 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	wait_for_completion(&mtk_crtc->completion);
 
 	mtk_crtc->enabled = false;
+	for (i = 0; i < OVL_LAYER_NR; i++)
+		mtk_crtc->new_fb[i] = NULL;
 	mtk_ddp_comp_disable_vblank(mtk_crtc->rdma, NULL);
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620cc9c0_ca6183b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-26T02:55:15Z",
+      "side": 1,
+      "message": "Not tested. glider, can you give it a shot?",
+      "revId": "ce376cd44969488fefd5bdbd01b71c3e01d12889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_933bbc22",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-02-26T02:55:15Z",
+      "side": 1,
+      "message": "I have no idea if the upper bytes matter, or if they will always be zero...\nAdded the mask to be extra cautious.",
+      "revId": "ce376cd44969488fefd5bdbd01b71c3e01d12889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

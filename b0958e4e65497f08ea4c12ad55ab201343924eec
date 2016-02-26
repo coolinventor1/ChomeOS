@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e4ed24_85f7e3e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-02-26T05:29:07Z",
+      "side": 1,
+      "message": "BUG +\u003d chrome-os-partner:50316,chrome-os-partner:48069",
+      "revId": "b0958e4e65497f08ea4c12ad55ab201343924eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

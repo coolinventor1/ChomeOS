@@ -270,18 +270,14 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		mtk_ddp_comp_start(comp);
 	}
 
-	/* Initially disable all planes, keep the pending plane state */
+	/* Initially configure all planes */
 	for (i = 0; i < OVL_LAYER_NR; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i].base;
 		struct mtk_plane_state *plane_state;
-		bool enable;
 
 		plane_state = to_mtk_plane_state(plane->state);
-		enable = plane_state->pending.enable;
-		plane_state->pending.enable = false;
 		mtk_ddp_comp_layer_config(mtk_crtc->ddp_comp[0], i,
 					  plane_state);
-		plane_state->pending.enable = enable;
 	}
 
 	return 0;
@@ -509,9 +505,10 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		node = priv->comp_node[comp_id];
 		if (!node) {
-			dev_info(dev, "Component %d is disabled or missing\n",
-				 comp_id);
-			return -ENOENT;
+			dev_info(dev,
+				 "Not creating crtc %d because component %d is disabled or missing\n",
+				 pipe, comp_id);
+			return 0;
 		}
 	}
 

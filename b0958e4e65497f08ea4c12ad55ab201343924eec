@@ -34,6 +34,29 @@
       "revId": "b0958e4e65497f08ea4c12ad55ab201343924eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2981592_3fca7593",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1143264
+      },
+      "writtenOn": "2016-02-26T18:53:10Z",
+      "side": 1,
+      "message": "Should we also add ?\nTEST\u003dCursor works after multiple OOBE reboots (without logging in yet).\nTEST\u003dCursor works fine after multiple key strokes, when on OOBE screen.\nTEST\u003dCursor works fine across multiple displays after an external screen (HDMI) is connected.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "b0958e4e65497f08ea4c12ad55ab201343924eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

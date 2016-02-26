@@ -508,7 +508,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			dev_info(dev,
 				 "Not creating crtc %d because component %d is disabled or missing\n",
 				 pipe, comp_id);
-			return -ENOENT;
+			return 0;
 		}
 	}
 

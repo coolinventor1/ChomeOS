@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c26bb568_0d29d5cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-02-26T18:52:12Z",
+      "side": 1,
+      "message": "If this really is a WIP patchset, then it\u0027s not ready for review and should not be merged. If it\u0027s ready for review and merge then it should probably be labelled CHROMIUM: instead (unless this has been posted on a list and can be picked up as FROMLIST)",
+      "revId": "0582b3cff433dd9eaba6e4dbb745f7508d486091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82bb7df1_d12c7fde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-02-26T18:52:12Z",
+      "side": 1,
+      "message": "This (and all other patches) are missing signed-off-by from the person uploading and checking in the code (in this case Ricky). Presubmit should have complained about this, I think?",
+      "revId": "0582b3cff433dd9eaba6e4dbb745f7508d486091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -107,6 +107,42 @@
     },
     {
       "key": {
+        "uuid": "620cc9c0_4ac113a1",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-26T07:42:07Z",
+      "side": 1,
+      "message": "Done. I already remove these relative code.",
+      "parentUuid": "a21241d6_c95bd1ce",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_b8622114",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-26T07:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cf8da0_77fa6a26",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620cc9c0_8756e6fc",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 137
@@ -159,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "c20f35b0_8d5ba5fd",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-26T07:42:07Z",
+      "side": 1,
+      "message": "Done. I already remove these code.",
+      "parentUuid": "c2e65528_92b73c4e",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42034591_862f0a83",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 137
@@ -170,6 +224,24 @@
       "writtenOn": "2016-02-23T12:17:49Z",
       "side": 1,
       "message": "Why not just pass three sizes back? That is, VENC_H264_VPU_WORK_BUF_SRC_SIZEIMAGE0, VENC_H264_VPU_WORK_BUF_SRC_SIZEIMAGE1, and VENC_H264_VPU_WORK_BUF_SRC_SIZEIMAGE2. Then you don\u0027t need to check enc_param-\u003einput_fourcc here.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_09bf99d9",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-02-26T07:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42034591_862f0a83",
       "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

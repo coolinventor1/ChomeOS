@@ -3054,8 +3054,8 @@ static bool cea_db_is_hdmi_vsdb(const u8 *db)
 }
 
 static const struct drm_display_mode drm_test_modes[] = {
-	{ DRM_MODE("1280x768", DRM_MODE_TYPE_DRIVER, 68250, 1280, 1328,
-		   1360, 1440, 0, 768, 771, 778, 790, 0,
+	{ DRM_MODE("1024x768", DRM_MODE_TYPE_DRIVER, 118680, 1024, 1072,
+		   1104, 1184, 0, 768, 771, 775, 813, 0,
 		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NVSYNC) },
 };
 

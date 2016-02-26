@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c1f56d_3575d5d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-02-26T20:38:33Z",
+      "side": 1,
+      "message": "Not in v11, though.\n\nI really dislike those implicit dependencies, but I don\u0027t have a better idea either.",
+      "revId": "ee62b3359c5f9f837cbfd1c99431b43682f6ff0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

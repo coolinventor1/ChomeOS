@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e2f8b9fc_5b492306",
+        "filename": "drivers/gpu/drm/evdi/evdi_debug.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b0b90b_a1a788d1",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4276e54b_a8518708",
         "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "nit: brace placement",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2b881d5_ad76d5a7",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4276e54b_a8518708",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "42c98578_d0172467",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "We are not supporting currently 8/16bpp.\nI have filtered it out in new patch set.\n\nDone",
+      "parentUuid": "82bb7df1_609b9b90",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82bb7df1_0a788092",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -64,6 +118,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "kernel style says no braces for 1-line blocks",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f8b9fc_bb5667a7",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82bb7df1_0a788092",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "82affd8e_acc89b1e",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27a7932_c05b8cfc",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4276e54b_e32d7046",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -98,6 +188,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "this assumes 32bpp, but I don\u0027t see where you are protecting against allocating 8 or 16bpp framebuffers? Otherwise this could result in user space being able to read kernel memory past the end of the framebuffer.",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2b881d5_0d6ee1cb",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "In evdi_fb in evdifb_create we are filtering out 8/16bbp and forcing 32 when 24 are specified (same as in udl) - with this terms this is fine, right?",
+      "parentUuid": "4276e54b_e32d7046",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "02806d4d_af5675fc",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "With new patch set we are checking result of cupy_to_user. Because we are not amending state (all variables are local) we simply returns with error from this runtime.\n\nDone",
+      "parentUuid": "02594de9_642c2add",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62be89e4_77bed1f6",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -132,6 +258,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "this driver doesn\u0027t use interrupts, why do you do an irqsave?",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62eda937_bf33f7dc",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Removed, please refer to #10 patch set.",
+      "parentUuid": "62be89e4_77bed1f6",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "02806d4d_0f46a949",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26ec178_8f2a9973",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82bb7df1_ea72ec23",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -166,6 +328,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "no braces",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42c98578_10a7dc81",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82bb7df1_ea72ec23",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "a220812e_02875093",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26bb568_39265bfd",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62be89e4_538c00b3",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -200,6 +398,24 @@
       "writtenOn": "2016-02-27T03:06:47Z",
       "side": 1,
       "message": "That\u0027s a fun one.\n\nLet\u0027s say I call the connect ioctl once, it allocates painter-\u003eedid and returns.\n\nNow I call connect again with a huge size, and krealloc(painter-\u003eedid) fails because the size is so big and we bail. In the process painter-\u003eedid is freed by krealloc and now points at arbitrary kernel memory. We return out of connect(without even propagating an error by the way, which should be fixed).\n\nNow I do another call to connect(), and the next krealloc behaviour is unspecified because I am reallocing an invalid pointer. So if nobody reused the pointer in the meantime, I might get a crash or corrupt my kernel allocator. If somebody else allocated that pointer, I am copying from that address into an edid which user space can see, so user space has a way to peek at 256 bytes of kernel memory this way.",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f42502_9e4c3d6e",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-02-29T16:03:41Z",
+      "side": 1,
+      "message": "Are you sure about this?\n\nAccording to krealloc implementation it frees old memory only if new was allocated. Also if old pointer is bigger than new one would be it does nothing and simply returns it.\n\nSo, if you call evdi_painter_connect with huge size, krealloc will fail, which means old memory will be valid. In this case it returns NULL. Or am I missing something?\n\nIn new patch set I have modify function a little bit to call krealloc first, so in case of failure we won\u0027t partially update painter structureand handle copy_from_user outcome.",
+      "parentUuid": "62be89e4_538c00b3",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

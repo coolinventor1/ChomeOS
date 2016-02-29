@@ -22,6 +22,30 @@
       "revId": "2f4cfe21e2c746fa77f593a9f48154a6b8e95090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a26ec178_1dc10369",
+        "filename": "kernel/sched/idle.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-02-29T18:10:34Z",
+      "side": 1,
+      "message": "You\u0027re right. We are missing some changes from upstream that change code here. In particular I see -\n\nfaad384 (sched / idle: Call idle_set_state() from cpuidle_enter_state())\n\nthat got merged during the v4.1 cycle that will eliminate the duplication here.",
+      "parentUuid": "11627c24_93367cd9",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "2f4cfe21e2c746fa77f593a9f48154a6b8e95090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

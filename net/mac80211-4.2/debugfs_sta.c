@@ -496,6 +496,7 @@ static ssize_t mpath_path_stats_read(struct file *file,
 			mpath->is_root ? "T" : "F");
 	p += scnprintf(p, sizeof(buf)+buf-p, "is gate: %s\n",
 			mpath->is_gate ? "T" : "F");
+
 	rcu_read_unlock();
 
 	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);

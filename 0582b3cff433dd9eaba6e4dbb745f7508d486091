@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e2f7d9df_f895355d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-29T07:18:50Z",
+      "side": 1,
+      "message": "I\u0027ve re-labelled the first 37 patches that we want to merge as CHROMIUM:.",
+      "parentUuid": "c26bb568_0d29d5cb",
+      "revId": "0582b3cff433dd9eaba6e4dbb745f7508d486091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82bb7df1_d12c7fde",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2016-02-26T18:52:12Z",
       "side": 1,
       "message": "This (and all other patches) are missing signed-off-by from the person uploading and checking in the code (in this case Ricky). Presubmit should have complained about this, I think?",
+      "revId": "0582b3cff433dd9eaba6e4dbb745f7508d486091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_48891f50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-02-29T07:18:50Z",
+      "side": 1,
+      "message": "Done. Presubmit check did not complain about this. It seems that the check is happy as long as the patch has a signed-off-by tag.",
+      "parentUuid": "82bb7df1_d12c7fde",
       "revId": "0582b3cff433dd9eaba6e4dbb745f7508d486091",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

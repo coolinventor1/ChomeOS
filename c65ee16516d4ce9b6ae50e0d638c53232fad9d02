@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42034591_acd9c79f",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-01T12:22:22Z",
+      "side": 1,
+      "message": "Done.\nIt should be command size.\nbuf size - the total size of buffer\ncommand size - the size of commands (inside buffer)",
+      "parentUuid": "e2251944_93565cd6",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "c65ee16516d4ce9b6ae50e0d638c53232fad9d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2f7d9df_7d25b7a1",
         "filename": "include/soc/mediatek/cmdq.h",
         "patchSetId": 60
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "620cc9c0_6df2b18f",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-01T12:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f7d9df_7d25b7a1",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 16
+      },
+      "revId": "c65ee16516d4ce9b6ae50e0d638c53232fad9d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8209bdb1_515ae658",
         "filename": "include/soc/mediatek/cmdq.h",
         "patchSetId": 60
@@ -59,6 +107,30 @@
       "writtenOn": "2016-03-01T04:17:13Z",
       "side": 1,
       "message": "no \"_ptr\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 31,
+        "endLine": 91,
+        "endChar": 35
+      },
+      "revId": "c65ee16516d4ce9b6ae50e0d638c53232fad9d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_707728a6",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 60
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-01T12:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8209bdb1_515ae658",
       "range": {
         "startLine": 91,
         "startChar": 31,

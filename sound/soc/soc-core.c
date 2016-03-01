@@ -27,6 +27,7 @@
 #include <linux/init.h>
 #include <linux/delay.h>
 #include <linux/pm.h>
+#include <linux/pm_runtime.h>
 #include <linux/bitops.h>
 #include <linux/debugfs.h>
 #include <linux/platform_device.h>
@@ -573,6 +574,54 @@ static void codec2codec_close_delayed_work(struct work_struct *work)
 }
 
 #ifdef CONFIG_PM_SLEEP
+/*
+ * Make sure codecs can't use direct_complete since snd_soc_suspend needs to
+ * talk to the codecs, yet the soc-core device may not be in a codec's device
+ * tree.
+ */
+static int snd_soc_prepare(struct device *dev)
+{
+	struct snd_soc_card *card = dev_get_drvdata(dev);
+	struct snd_soc_codec *codec;
+
+	/* If the card is not initialized yet there is nothing to do */
+	if (!card->instantiated)
+		return 0;
+
+	/*
+	 * Due to the resume being scheduled into a workqueue we could
+	 * suspend before that's finished - wait for it to complete.
+	 * We don't want to call pm_runtime_get_sync on the codecs
+	 * before resume completes, so synchronize here in prepare.
+	 */
+	snd_power_lock(card->snd_card);
+	snd_power_wait(card->snd_card, SNDRV_CTL_POWER_D0);
+	snd_power_unlock(card->snd_card);
+
+	/*
+	 * Make sure codecs are runtime resumed (prevents direct_complete from
+	 * being used).
+	 */
+	list_for_each_entry(codec, &card->codec_dev_list, card_list) {
+		pm_runtime_get_sync(codec->dev);
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(snd_soc_prepare);
+
+static void snd_soc_complete(struct device *dev)
+{
+	struct snd_soc_card *card = dev_get_drvdata(dev);
+	struct snd_soc_codec *codec;
+
+	/* Decrement codec pm runtime gets after suspending. */
+	list_for_each_entry(codec, &card->codec_dev_list, card_list) {
+		pm_runtime_put(codec->dev);
+	}
+}
+EXPORT_SYMBOL_GPL(snd_soc_complete);
+
 /* powers down audio subsystem for suspend */
 int snd_soc_suspend(struct device *dev)
 {
@@ -583,13 +632,6 @@ int snd_soc_suspend(struct device *dev)
 	/* If the card is not initialized yet there is nothing to do */
 	if (!card->instantiated)
 		return 0;
-
-	/* Due to the resume being scheduled into a workqueue we could
-	* suspend before that's finished - wait for it to complete.
-	 */
-	snd_power_lock(card->snd_card);
-	snd_power_wait(card->snd_card, SNDRV_CTL_POWER_D0);
-	snd_power_unlock(card->snd_card);
 
 	/* we're going to block userspace touching us until resume completes */
 	snd_power_change_state(card->snd_card, SNDRV_CTL_POWER_D3hot);
@@ -852,6 +894,8 @@ int snd_soc_resume(struct device *dev)
 }
 EXPORT_SYMBOL_GPL(snd_soc_resume);
 #else
+#define snd_soc_prepare NULL
+#define snd_soc_complete NULL
 #define snd_soc_suspend NULL
 #define snd_soc_resume NULL
 #endif
@@ -1824,6 +1868,8 @@ int snd_soc_poweroff(struct device *dev)
 EXPORT_SYMBOL_GPL(snd_soc_poweroff);
 
 const struct dev_pm_ops snd_soc_pm_ops = {
+	.prepare = snd_soc_prepare,
+	.complete = snd_soc_complete,
 	.suspend = snd_soc_suspend,
 	.resume = snd_soc_resume,
 	.freeze = snd_soc_suspend,

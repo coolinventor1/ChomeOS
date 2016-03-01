@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e32149_9b13a3eb",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T01:16:51Z",
+      "side": 1,
+      "message": "\"that can fit\" repeated twice",
+      "range": {
+        "startLine": 4651,
+        "startChar": 43,
+        "endLine": 4652,
+        "endChar": 18
+      },
+      "revId": "1ee52db1fe9dc8d510f9fcff73fe6414a62c1d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

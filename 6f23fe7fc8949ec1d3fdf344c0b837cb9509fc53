@@ -69,6 +69,29 @@
       "revId": "6f23fe7fc8949ec1d3fdf344c0b837cb9509fc53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62be89e4_cdf9896e",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-01T04:52:22Z",
+      "side": 1,
+      "message": "Do we need to block new codecs from being registered from the start of prepare until complete finishes?",
+      "range": {
+        "startLine": 613,
+        "startChar": 5,
+        "endLine": 613,
+        "endChar": 21
+      },
+      "revId": "6f23fe7fc8949ec1d3fdf344c0b837cb9509fc53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

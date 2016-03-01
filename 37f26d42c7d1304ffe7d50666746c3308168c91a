@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "620cc9c0_0df8d58f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1140710
+      },
+      "writtenOn": "2016-03-01T04:54:46Z",
+      "side": 1,
+      "message": "am not sure about this on DT but teh whole concept of creating a soc-core device was done away with quite sometime back. I would be surprised if DT folks are still using it.\n\nSaid that, IMO this should be left to device writers to decide if they want this or not, so that folks who would need would get the benefit and not a global setting",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "37f26d42c7d1304ffe7d50666746c3308168c91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_d3c9349f",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1140710
+      },
+      "writtenOn": "2016-03-01T04:54:46Z",
+      "side": 1,
+      "message": "no need for braces here",
+      "range": {
+        "startLine": 605,
+        "startChar": 61,
+        "endLine": 605,
+        "endChar": 63
+      },
+      "revId": "37f26d42c7d1304ffe7d50666746c3308168c91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_98a63de7",
+        "filename": "sound/soc/soc-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1140710
+      },
+      "writtenOn": "2016-03-01T04:54:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 619,
+        "startChar": 61,
+        "endLine": 619,
+        "endChar": 63
+      },
+      "revId": "37f26d42c7d1304ffe7d50666746c3308168c91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

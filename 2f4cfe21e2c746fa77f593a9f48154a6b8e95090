@@ -46,6 +46,30 @@
       "revId": "2f4cfe21e2c746fa77f593a9f48154a6b8e95090",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_1ccb65c1",
+        "filename": "kernel/sched/idle.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-01T15:16:30Z",
+      "side": 1,
+      "message": "Thanks Punit. I\u0027ve picked up faad384 in the new patch set.",
+      "parentUuid": "a26ec178_1dc10369",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "2f4cfe21e2c746fa77f593a9f48154a6b8e95090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

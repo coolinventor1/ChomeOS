@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "a26ec178_6874f6d8",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-01T05:03:24Z",
+      "side": 1,
+      "message": "That\u0027s correct for fbdev, but where are you filtering buffers that come in through addfb(2)?",
+      "parentUuid": "a2b881d5_0d6ee1cb",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02594de9_642c2add",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9
@@ -416,6 +434,24 @@
       "side": 1,
       "message": "Are you sure about this?\n\nAccording to krealloc implementation it frees old memory only if new was allocated. Also if old pointer is bigger than new one would be it does nothing and simply returns it.\n\nSo, if you call evdi_painter_connect with huge size, krealloc will fail, which means old memory will be valid. In this case it returns NULL. Or am I missing something?\n\nIn new patch set I have modify function a little bit to call krealloc first, so in case of failure we won\u0027t partially update painter structureand handle copy_from_user outcome.",
       "parentUuid": "62be89e4_538c00b3",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_9579ae58",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-01T05:03:24Z",
+      "side": 1,
+      "message": "Ah indeed, krealloc only frees memory when the new one is allocated.\n\nSo yes, we only run the risk of outdated parameters.",
+      "parentUuid": "42f42502_9e4c3d6e",
       "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

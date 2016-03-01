@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27a7932_12823884",
+        "filename": "Documentation/devicetree/bindings/scheduler/sched-energy-costs.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T22:12:24Z",
+      "side": 1,
+      "message": "Section 6?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 1
+      },
+      "revId": "bd0d023113a03d03c87b76c8ba0fa86cc0215a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_602547a2",
+        "filename": "Documentation/devicetree/bindings/scheduler/sched-energy-costs.txt",
+        "patchSetId": 25
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T22:12:24Z",
+      "side": 1,
+      "message": "7?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 1
+      },
+      "revId": "bd0d023113a03d03c87b76c8ba0fa86cc0215a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

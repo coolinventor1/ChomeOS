@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e27a7932_6b7142ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-03-02T17:43:47Z",
+      "side": 1,
+      "message": "I would say it is likely to be the opposite. We pick the group with most (absolute) spare per-cpu capacity. In a lightly utilized big.LITTLE system, that quite likely a big cpu. However, when we take a step down the hierarchy and search for groups within the cluster and all groups are in fact group containing a single cpu of the same type, we are likely to pick the more energy-efficient group (cpu actually) as we pick the one with least utilization which is least likely to cause the OPP to increase when taking the new task. For SMP systems I think it is quite likely the most energy efficient group.\n\nThe only way to know for sure is to consult the energy model which we currently don\u0027t do. For that reason, I don\u0027t think we can claim to pick the most energy-efficient group.",
+      "parentUuid": "71449888_9e215d7e",
+      "revId": "c2827cb126b3a669e7589beb16a6f7037c89fbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51687402_b588c094",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2016-02-03T05:02:44Z",
       "side": 1,
       "message": "To be precise, I think this should be \"20% of the maximum system-wide cpu capacity to spare\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "c2827cb126b3a669e7589beb16a6f7037c89fbc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e32149_b89dbfde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-03-02T17:43:47Z",
+      "side": 1,
+      "message": "Correct. The above isn\u0027t quite right. It is indeed 256 worth of capacity independent of the capacity of the particular cpu. We are planning on changing that to be relative to the cpu capacity. In fact I have changed this already in my development branch.",
+      "parentUuid": "51687402_b588c094",
       "range": {
         "startLine": 21,
         "startChar": 22,

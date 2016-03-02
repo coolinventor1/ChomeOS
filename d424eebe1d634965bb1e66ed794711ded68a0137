@@ -22,6 +22,30 @@
       "revId": "d424eebe1d634965bb1e66ed794711ded68a0137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_1b43673a",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 6745,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-02T05:58:51Z",
+      "side": 1,
+      "message": "To my knowledge as load_balance is done regularly (i.e. in rebalance_domains()) for each sched_domain from bottom to up, it would be cleared in the if {...} clause above if no CPU in the root_domain is overutilized.",
+      "parentUuid": "02feade5_3116f2dc",
+      "range": {
+        "startLine": 6742,
+        "startChar": 8,
+        "endLine": 6745,
+        "endChar": 2
+      },
+      "revId": "d424eebe1d634965bb1e66ed794711ded68a0137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

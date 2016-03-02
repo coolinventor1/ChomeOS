@@ -70,6 +70,30 @@
       "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02feade5_887b54c5",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-02T21:07:34Z",
+      "side": 1,
+      "message": "OK, thanks for the explanation.",
+      "parentUuid": "e2b0b90b_af964a71",
+      "range": {
+        "startLine": 5171,
+        "startChar": 17,
+        "endLine": 5172,
+        "endChar": 16
+      },
+      "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

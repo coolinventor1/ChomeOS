@@ -46,6 +46,30 @@
       "revId": "155e127794e024668382f7f122802da48363924c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_cb3869b9",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-02T07:30:03Z",
+      "side": 1,
+      "message": "This is actually required by the next patch: CHROMIUM: sched: Consider misfit tasks when load-balancing. This change hunk is moved to that patch instead.",
+      "parentUuid": "e2251944_f6677ef4",
+      "range": {
+        "startLine": 5822,
+        "startChar": 0,
+        "endLine": 5827,
+        "endChar": 2
+      },
+      "revId": "155e127794e024668382f7f122802da48363924c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

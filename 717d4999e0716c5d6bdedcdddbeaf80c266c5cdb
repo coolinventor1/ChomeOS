@@ -22,6 +22,30 @@
       "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_1e810a27",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-02T05:58:17Z",
+      "side": 1,
+      "message": "I think this comment is a bit outdated. We\u0027ve cherry-pick the PELT-rewrite from upstream and the new PELT does not track blocked utilization separately.",
+      "parentUuid": "e27a7932_91de2a53",
+      "range": {
+        "startLine": 5171,
+        "startChar": 17,
+        "endLine": 5172,
+        "endChar": 16
+      },
+      "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

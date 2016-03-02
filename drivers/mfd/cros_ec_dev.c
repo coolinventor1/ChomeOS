@@ -147,6 +147,10 @@ static long ec_device_ioctl_xcmd(struct cros_ec_dev *ec, void __user *argp)
 
 	if (copy_from_user(&s_cmd, argp, sizeof(s_cmd)))
 		return -EFAULT;
+	if (s_cmd.outsize > EC_MAX_HOST_MESSAGE_SIZE ||
+			s_cmd.insize > EC_MAX_HOST_MESSAGE_SIZE)
+		return -EINVAL;
+
 	alloc_size = max(s_cmd.outsize, s_cmd.insize);
 	if (alloc_size > EC_USUAL_PARAM_SIZE) {
 		buf_ptr = kmalloc(alloc_size, GFP_KERNEL);

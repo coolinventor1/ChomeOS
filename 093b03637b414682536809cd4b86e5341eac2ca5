@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2b16159_f183e8c3",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "Ah yes, we should handle this properly. Fixed.",
+      "parentUuid": "e27a7932_2886f23e",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82ea9d1e_e905cd30",
         "filename": "drivers/gpu/drm/evdi/evdi_encoder.c",
         "patchSetId": 10
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "a2b16159_d18864e1",
+        "filename": "drivers/gpu/drm/evdi/evdi_encoder.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "Right, we should check status. drm_envoder_init allocates memory so we may get into troubles if it fails... \n\nDone",
+      "parentUuid": "82ea9d1e_e905cd30",
+      "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02594de9_2abefbf5",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 10
@@ -53,6 +95,24 @@
       "writtenOn": "2016-02-29T21:51:45Z",
       "side": 1,
       "message": "it\u0027s confusing that code says (x * 4) but comment says /*RG24*/ which is a 3-byte-per-pixel format",
+      "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2b16159_318e10eb",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02594de9_2abefbf5",
       "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "421d051a_19db2f65",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02594de9_4a75770b",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ef3134_7126c0fd",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 10
@@ -93,6 +177,24 @@
       "writtenOn": "2016-02-29T21:51:45Z",
       "side": 1,
       "message": "It seems to me that this condition (expaneded bounding rect area \u003c\u003d area_a + area_b) is always satisified when rect a contains b, or vice versa. Therefore the first two cases (contains_rect(\u0026rects[a], \u0026rects[b]) and contains_rect(\u0026rects[b], \u0026rects[a])) are redundant, and you really just need to check this one last case.",
+      "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620689d1_bae30df3",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "Good catch. Removing two first ifs significantly simplify this loop. It looks much better :)\n\nDone.",
+      "parentUuid": "22ef3134_7126c0fd",
       "revId": "093b03637b414682536809cd4b86e5341eac2ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -46,6 +46,30 @@
       "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_af964a71",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 5172,
+      "author": {
+        "id": 1147680
+      },
+      "writtenOn": "2016-03-02T16:06:04Z",
+      "side": 1,
+      "message": "The comment still applies with the PELT rewrite. In select_task_rq_fair() we are considering whether the task goes back on the previous cpu or we should use a different one. The blocked load/util contibution is still included in the load/util of the previous cpu.\n\nAccounting for it is not straight forward as we would need to ensure that the load/util of the wakee task and the root cfs_rq load/util are synchronized. They are quite likely out of sync as the task has been sleeping and hence not updated while the cpu might have decayed the blocked load in the mean time if other tasks were running or it was hit by the sched tick. Updating the cpu load/util of the previous cpu remotely requires acquiring the rq locks of the remote cpus which is too expensive in the wake-up path (this is why we do the removed_load/util tricks using atomics if we do decide to migrate the task a wake-up).\n\nWithout updating the PELT signals for the previous cpu we can either stick with whatever blocked load/util still left in the cpu load/util signals or add the non-decayed task load/util again. The former will under-estimate the utilization and the latter will over-estimate it. In energy_aware_wake_cpu() we are looking for an alternative to the previous cpu that we are going to compare against using the energy model, so a negative bias here on the previous cpu shouldn\u0027t be a problem here as we are going to consider it anyway later (line 5193). However the energy calculations later on line 5201 aren\u0027t always completely fair as we subtract the non-decayed task_util(p) from the cpu util of the previous cpu which may have decayed in the meantime resulting in an over-estimation of the energy savings on the previous cpu if the task is migrated to the new candidate if the previous is/has been running other tasks recently.\n\nTL;DR: The PELT signals aren\u0027t 100% synchronized which can impact the decisions, but it is non-trivial to fix.",
+      "parentUuid": "02cf8da0_1e810a27",
+      "range": {
+        "startLine": 5171,
+        "startChar": 17,
+        "endLine": 5172,
+        "endChar": 16
+      },
+      "revId": "717d4999e0716c5d6bdedcdddbeaf80c266c5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

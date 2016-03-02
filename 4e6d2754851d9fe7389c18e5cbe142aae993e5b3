@@ -230,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "c209f5de_3d1b7b96",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1144199
+      },
+      "writtenOn": "2016-03-02T13:16:05Z",
+      "side": 1,
+      "message": "You are right. I added one more if for bpp. Please check if this is fine for you.",
+      "parentUuid": "a26ec178_6874f6d8",
+      "revId": "4e6d2754851d9fe7389c18e5cbe142aae993e5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02594de9_642c2add",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 9

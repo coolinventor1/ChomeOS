@@ -45,6 +45,30 @@
       "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22ef3134_4eadd1ca",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1133104
+      },
+      "writtenOn": "2016-03-02T17:40:57Z",
+      "side": 1,
+      "message": "We have three cases if we have cpu that has spare capacity to take the task (task_fits_spare()):\n\n1. The cpu is in an idle-state and the exit latency of that state is shorter that anything else we have found so far.\n\n2. The cpu has no tasks waiting, but it is not in an idle state (hasn\u0027t entered an idle state for some reason) or it is in the same idle state as the best target we have found so far, and this cpu has been idle shorter time than best target. Basically, we are taking this cpu instead if it is idle and has been idling shorter than our current target.\n\n3. If we haven\u0027t found any targets yet because all the cpus are currently busy but all have spare capacity to take the task, we are willing to take busy cpu with spare capacity rather than bailing out or falling back to go with the least loaded cpu.\n\nThe second case allows us to update the target if we find a cpu in the same idle-state as the current target, but has been idling shorter time, while the third case picks a target with sufficient spare capacity in case all the cpus are currently busy.",
+      "parentUuid": "11befcc6_53ac045e",
+      "range": {
+        "startLine": 4608,
+        "startChar": 14,
+        "endLine": 4608,
+        "endChar": 28
+      },
+      "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c26bb568_d2890615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-02T18:39:42Z",
+      "side": 1,
+      "message": "missing Signed-off-by field",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 52
+      },
+      "revId": "26d6e4fecabeb9823d8d60194006ad0204d1c16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02feade5_322b8d7a",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-02T18:39:42Z",
+      "side": 1,
+      "message": "it will be helpful to put a few comments here to explain what is happening here.",
+      "range": {
+        "startLine": 1632,
+        "startChar": 0,
+        "endLine": 1632,
+        "endChar": 1
+      },
+      "revId": "26d6e4fecabeb9823d8d60194006ad0204d1c16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

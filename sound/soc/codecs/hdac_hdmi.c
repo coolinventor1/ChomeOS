@@ -1424,16 +1424,10 @@ static int hdmi_codec_remove(struct snd_soc_codec *codec)
 }
 
 #ifdef CONFIG_PM
-static int hdmi_codec_suspend_common(struct hdac_ext_device *edev)
+static void hdmi_codec_suspend_common(struct hdac_ext_device *edev)
 {
 	struct hdac_device *hdac = &edev->hdac;
-	struct hdac_bus *bus = hdac->bus;
 	unsigned long timeout;
-	int err;
-
-	/* controller may not have been initialized for the first time */
-	if (!bus)
-		return 0;
 
 	/* Power down afg */
 	if (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D3)) {
@@ -1448,21 +1442,15 @@ static int hdmi_codec_suspend_common(struct hdac_ext_device *edev)
 			msleep(50);
 		}
 	}
-
-	err = snd_hdac_display_power(bus, false);
-	if (err < 0) {
-		dev_err(bus->dev, "Cannot turn on display power on i915\n");
-		return err;
-	}
-
-	return 0;
 }
 
 static int hdmi_codec_suspend(struct snd_soc_codec *codec)
 {
 	struct hdac_ext_device *edev = snd_soc_codec_get_drvdata(codec);
 
-	return hdmi_codec_suspend_common(edev);
+	hdmi_codec_suspend_common(edev);
+
+	return 0;
 }
 
 static int hdmi_codec_resume(struct snd_soc_codec *codec)
@@ -1504,10 +1492,23 @@ static int hdmi_codec_resume(struct snd_soc_codec *codec)
 static int hdac_hdmi_runtime_suspend(struct device *dev)
 {
 	struct hdac_ext_device *edev = to_hda_ext_device(dev);
+	struct hdac_bus *bus = edev->hdac.bus;
+	int err;
 
 	dev_dbg(dev, "Enter: %s\n", __func__);
 
-	return hdmi_codec_suspend_common(edev);
+	/* controller may not have been initialized for the first time */
+	if (!bus)
+		return 0;
+
+	hdmi_codec_suspend_common(edev);
+	err = snd_hdac_display_power(bus, false);
+	if (err < 0) {
+		dev_err(bus->dev, "Cannot turn on display power on i915\n");
+		return err;
+	}
+
+	return 0;
 }
 
 static int hdac_hdmi_runtime_resume(struct device *dev)

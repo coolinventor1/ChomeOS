@@ -22,6 +22,9 @@
 #include <linux/init.h>
 #include <linux/skbuff.h>
 #include <linux/percpu.h>
+#include <linux/ptrace.h>
+#include <linux/sched.h>
+#include <linux/syscalls.h>
 #include <linux/list.h>
 #include <net/sock.h>
 #include <linux/un.h>
@@ -717,6 +720,32 @@ static void avc_audit_pre_callback(struct audit_buffer *ab, void *a)
 	audit_log_format(ab, " for ");
 }
 
+static void log_syscall(struct audit_buffer *ab) {
+  // PID/TID inside the current PID namespace.
+  pid_t pid = task_tgid_vnr(current);
+  pid_t tid = task_pid_vnr(current);
+
+  long nr;
+  unsigned long args[6], sp, pc;
+  audit_log_format(ab, " syscall info: ");
+  if (task_current_syscall(current, &nr, args, 6, &sp, &pc)) {
+    audit_log_format(ab, "running");
+  } else if (nr < 0) {
+    audit_log_format(ab, "nr=%ld sp=0x%lx pc=0x%lx\n", nr, sp, pc);
+  } else {
+    audit_log_format(
+        ab, "sysno=%ld a0=0x%lx a1=0x%lx a2=0x%lx a3=0x%lx a4=0x%lx a5=0x%lx sp=0x%lx pc=0x%lx (pid=%d, tid=%d)", nr,
+        args[0], args[1], args[2], args[3], args[4], args[5], sp, pc, pid, tid);
+  }
+
+  /*
+  if (nr == __NR_rt_sigreturn || nr == __NR_clock_gettime) {
+    printk(KERN_WARNING " WEIRD SYSCALL: %ld\n", nr);
+    dump_stack();
+  }
+  */
+}
+
 /**
  * avc_audit_post_callback - SELinux specific information
  * will be called by generic audit code
@@ -733,6 +762,7 @@ static void avc_audit_post_callback(struct audit_buffer *ab, void *a)
 	if (ad->selinux_audit_data->denied) {
 		audit_log_format(ab, " permissive=%u",
 				 ad->selinux_audit_data->result ? 0 : 1);
+		log_syscall(ab);
 	}
 }
 

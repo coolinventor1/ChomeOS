@@ -22,6 +22,30 @@
       "revId": "efb76c66893f97a6c49e7ca62cd70a511ef4ff87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_97404e81",
+        "filename": "arch/arm64/kernel/topology.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-02T06:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ea9d1e_40200382",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "efb76c66893f97a6c49e7ca62cd70a511ef4ff87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

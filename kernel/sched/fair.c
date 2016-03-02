@@ -6427,6 +6427,7 @@ void update_group_capacity(struct sched_domain *sd, int cpu)
 		for_each_cpu(cpu, sched_group_cpus(sdg)) {
 			struct sched_group_capacity *sgc;
 			struct rq *rq = cpu_rq(cpu);
+			unsigned long cap;
 
 			/*
 			 * build_sched_domains() -> init_sched_groups_capacity()
@@ -6440,13 +6441,13 @@ void update_group_capacity(struct sched_domain *sd, int cpu)
 			 * causing divide-by-zero issues on boot.
 			 */
 			if (unlikely(!rq->sd)) {
-				capacity += capacity_of(cpu);
+				cap = capacity_of(cpu);
 			} else {
 				sgc = rq->sd->groups->sgc;
-				capacity += sgc->capacity;
+				cap = sgc->capacity;
 			}
-
-			max_capacity = max(capacity, max_capacity);
+			capacity += cap;
+			max_capacity = max(cap, max_capacity);
 		}
 	} else  {
 		/*

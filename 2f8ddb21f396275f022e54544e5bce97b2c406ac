@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e27a7932_ae016ee9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-03T18:05:26Z",
+      "side": 1,
+      "message": "Usually I put this lower down in the CL desc, but it doesn\u0027t matter terribly.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "2f8ddb21f396275f022e54544e5bce97b2c406ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_ec6f898b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-03T18:05:26Z",
+      "side": 1,
+      "message": "You need:\n\n Signed-off-by: Yunlian Jiang \u003cyunlian@google.com\u003e\n\n...which is a requirement if you are the one posting it.",
+      "revId": "2f8ddb21f396275f022e54544e5bce97b2c406ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_bb68c861",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-03T18:05:26Z",
+      "side": 1,
+      "message": "No testing?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "2f8ddb21f396275f022e54544e5bce97b2c406ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

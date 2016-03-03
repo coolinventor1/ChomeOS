@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e211990a_b07161b1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115140
+      },
+      "writtenOn": "2016-03-03T19:36:10Z",
+      "side": 1,
+      "message": "cros_ec_lpc driver has not registered for suspend resume operations. \nwhich function is calling cros_ec_suspend()   ?",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 19
+      },
+      "revId": "a5882ab81d57fe56126a9aa6b99618568b3120fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02feade5_c2ced4cf",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1115140
+      },
+      "writtenOn": "2016-03-03T19:36:10Z",
+      "side": 1,
+      "message": "Same question as above.",
+      "range": {
+        "startLine": 756,
+        "startChar": 4,
+        "endLine": 756,
+        "endChar": 18
+      },
+      "revId": "a5882ab81d57fe56126a9aa6b99618568b3120fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

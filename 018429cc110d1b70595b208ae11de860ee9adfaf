@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "a26ec178_003e65a2",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2016-03-03T05:58:02Z",
+      "side": 1,
+      "message": "Because sparse bit is cleared when a page is mapped.  So we have to re-set it when unmapping.",
+      "parentUuid": "a2e961fc_3a46254a",
+      "revId": "018429cc110d1b70595b208ae11de860ee9adfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2e961fc_ba145587",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gk20a.c",
         "patchSetId": 2

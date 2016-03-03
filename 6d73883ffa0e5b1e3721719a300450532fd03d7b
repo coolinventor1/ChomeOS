@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ea9d1e_3cb99c44",
+        "filename": "drivers/usb/dwc2/hcd_ddma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-03-03T23:10:37Z",
+      "side": 1,
+      "message": "Why two different fixes for the same issue?",
+      "revId": "6d73883ffa0e5b1e3721719a300450532fd03d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

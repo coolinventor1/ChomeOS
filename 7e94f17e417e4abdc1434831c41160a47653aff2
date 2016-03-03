@@ -16,6 +16,24 @@
       "revId": "7e94f17e417e4abdc1434831c41160a47653aff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a26ec178_4381c725",
+        "filename": "drivers/usb/dwc2/hcd_intr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-03T16:47:16Z",
+      "side": 1,
+      "message": "Should probably put up a CL to delete it, actually.  I\u0027ll try to do that...",
+      "parentUuid": "e2b0b90b_1b3c5c18",
+      "revId": "7e94f17e417e4abdc1434831c41160a47653aff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -69,6 +69,30 @@
       "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_a6a43ed0",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4608,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-03T03:21:31Z",
+      "side": 1,
+      "message": "Ah, I see. I guess I didn\u0027t realise that a cpu can be idle but not in a idle state. Thanks for the explanation!",
+      "parentUuid": "22ef3134_4eadd1ca",
+      "range": {
+        "startLine": 4608,
+        "startChar": 14,
+        "endLine": 4608,
+        "endChar": 28
+      },
+      "revId": "aa3b1d53bdd36dee0c2f4fcbac8862968ad15f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

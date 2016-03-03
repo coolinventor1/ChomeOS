@@ -836,11 +836,17 @@ static void adjust_voltage_work(struct work_struct *work)
 
 	spin_unlock_irqrestore(&mt->lock, flags);
 
-	if (temp <= 33000)
+	/* Apply low temperature offset only after initial phase done */
+	if (completion_done(&svs->init_done) && temp <= 33000)
 		low_temp_offset = 10;
 
 	mtk_svs_update_voltage_table(svs, low_temp_offset);
 	mtk_svs_adjust_voltage(svs);
+
+	if (!completion_done(&svs->init_done)) {
+		complete(&svs->init_done);
+		mtk_svs_set_phase(svs, SVS_PHASE_CONTINUOUS);
+	}
 }
 
 static void mtk_svs_bank_disable(struct mtk_svs_bank *svs)
@@ -896,20 +902,13 @@ static irqreturn_t mtk_svs_interrupt(int irqno, void *dev_id)
 		} else if (bank_intst == PHASE_01_IRQ && /* phase 1 */
 			   (bank_en & PHASE_EN_MASK) == PHASE_01_EN) {
 			/*
-			 * The cpufreq driver won't work during SVS
-			 * initialization stage, so it's safe to update OPP
-			 * table here since it won't trigger regulator
-			 * operation.
+			 * Schedule a work to update voltages of OPP table
+			 * entries.
 			 */
-			mtk_svs_update_voltage_table(svs, 0);
-			mtk_svs_adjust_voltage(svs);
+			schedule_work(&svs->work);
 
 			writel(0, mt->thermal_base + SVS_BANK_EN);
 			writel(PHASE_01_IRQ, mt->thermal_base + SVS_BANK_INTST);
-
-			complete(&svs->init_done);
-
-			mtk_svs_set_phase(svs, SVS_PHASE_CONTINUOUS);
 		} else if (bank_intst && PHASE_CON_IRQ) { /* phase continuous*/
 			/*
 			 * Schedule a work to update voltages of OPP table

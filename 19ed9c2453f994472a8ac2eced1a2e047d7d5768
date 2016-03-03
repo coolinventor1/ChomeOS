@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e65528_06078a3c",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-03-03T08:56:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we really need to care about this...",
+      "revId": "19ed9c2453f994472a8ac2eced1a2e047d7d5768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_0eca0f64",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-03-03T08:56:40Z",
+      "side": 1,
+      "message": "Note that ios-\u003esignal_voltage is 0, 1, 2 for respectively 3.3V, 1.8V, 1.2V.\n\nAdding a if or ?: seemed overkill...",
+      "revId": "19ed9c2453f994472a8ac2eced1a2e047d7d5768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

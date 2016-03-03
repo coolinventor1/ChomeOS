@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2251944_d60e0216",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Please document why you need to copy the buffer for RC_CODE.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_6dfab126",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Use the return value from mtk_vcodec_mem_alloc.\nif (ret \u003d mtk_vcodec_mem_alloc()) {\n  ...\n}",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_9023bc40",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "return h264_encode_pps(inst, \u0026inst-\u003epps_buf, bs_size_pps);\nRemove line 227-230.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_e69a468b",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Move this to the beginning of the file so line 381 can also use ARRAY_SIZE(h264_filler_marker). You can use a define because it\u0027s used many times.\n\n#define H264_FILLER_MARKER_SIZE ARRAY_SIZE(h264_filler_marker)",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_96508aac",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "s/5/H264_FILLER_MARKER_SIZE/. Same for line 285 and 286.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_b655869b",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Also move this memcpy to h264_encode_header. Same for line 370. Then h264_encode_header can merge bs_size_sps and bs_size_pps to one parameter - bs_size.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_06966a69",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "s/5/ARRAY_SIZE(h264_filler_marker)/",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_77c4bab2",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "I meant can we change the parameter of h264_enc_set_param to h264_enc_set_param* in.\n\nstatic int h264_enc_set_param(unsigned long handle, enum venc_set_param_type type, h264_enc_set_param *in);",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_ed24614c",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Remove this line because line 438 makes sure it\u0027s always false.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_16655a88",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "I meant can we always pass entire |enc_prm| to h264_enc_vpu_set_param? So we don\u0027t need to check parameter type twice. Actually we can do this.\nswitch (type) {\ncase VENC_SET_PARAM_ENC:\n  ...\ncase VENC_SET_PARAM_PREPEND_HEADER:\n  ...\ndefault:\n  ret \u003d h264_enc_vpu_set_param(inst, type, \u0026enc_prm);\n  break;\n}\n\nh264_enc_vpu_set_param needs to return error if type is invalid.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_70ade8f8",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Add case V4L2_MPEG_VIDEO_H264_LEVEL_1B to make it clear it\u0027s not supported.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_ab640db1",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "It\u0027s easier to understand to add a variable for this. Otherwise, it\u0027s strange we cast |msg| to an integer.\n\nuint32_t msg_id \u003d *(uint32_t *)msg;",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_cc9c0399",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:25:07Z",
+      "side": 1,
+      "message": "Checking inst-\u003evpu_inst.failure can be done in h264_enc_vpu_send_msg. Then you don\u0027t need to check it every time h264_enc_vpu_send_msg is called.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

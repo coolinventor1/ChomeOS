@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c20f35b0_1010ecdc",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-03T03:30:09Z",
+      "side": 1,
+      "message": "I found we always checks mtk_vcodec_mem.va !\u003d NULL before calling mtk_vcodec_mem_free. Move the check to mtk_vcodec_mem_free. Then remove all the checks before calling mtk_vcodec_mem_free.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2251944_d60e0216",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147

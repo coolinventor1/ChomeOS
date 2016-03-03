@@ -200,6 +200,9 @@ enum svs_state {
 
 struct mtk_svs_bank {
 	int bank_id;
+
+#define SVS_NEED_OVERFLOW_FIX	1
+	u32 flags;
 	struct mtk_thermal *mt;
 	struct completion init_done;
 	struct work_struct work;
@@ -734,8 +737,10 @@ static int mtk_svs_get_calibration_data(struct device *dev,
 				SVS_CALIB_BANK_CONFIG3(buf, BANK_SHIFT(i));
 
 		temp = SVS_CALIB_BANK_CONFIG2H(buf, BANK_SHIFT(i));
-		if (temp < 128 && i == MT8173_SVS_BANK_CA72)
+		if (temp < 128 && i == MT8173_SVS_BANK_CA72) {
 			temp = (unsigned char)((temp - 256) / 2);
+			mt->svs_banks[i].flags |= SVS_NEED_OVERFLOW_FIX;
+		}
 		temp = ((temp & 0xff) << 8) |
 		       SVS_CALIB_BANK_CONFIG2L(buf, BANK_SHIFT(i));
 		mt->svs_banks[i].config2 = temp;
@@ -788,6 +793,15 @@ static void mtk_svs_set_phase(struct mtk_svs_bank *svs, int phase)
 
 	/* clear all pending interrupt */
 	writel(0xffffffff, mt->thermal_base + SVS_BANK_INTST);
+
+	/* Workaround for calibration data overflow on CA72 bank */
+	if (svs->flags & SVS_NEED_OVERFLOW_FIX) {
+		u32 reg;
+
+		reg = readl(mt->thermal_base + SVS_BANK_CONTROL4);
+		reg = (reg & ~0xf) | 0x7;
+		writel(reg, mt->thermal_base + MT8173_SVS_BANK_CA72);
+	}
 
 	switch (phase) {
 	case SVS_PHASE_0:

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02feade5_0298bca2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-03T19:59:25Z",
+      "side": 1,
+      "message": "Please include a specific reference (either a SHA1 or patchwork link).  I appreciate that it was broken out though.",
+      "revId": "128bd0a6938ce53c3d7113f37d403e9d247bb923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

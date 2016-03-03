@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82ea9d1e_b89dbfde",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "nit: Why isn\u0027t this in evdi_main.c with the other evdi_driver_* functions?",
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_05df5f82",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "What happens if I try to raise to 100 devices?  Won\u0027t that overrun the evdi_context.devices array?",
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_58dab393",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "(I\u0027m guessing this is a typo for RGB32?)",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a26ec178_d1002623",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "FYI, if you changed pix to \"unsigned char *\", you could get rid of the casts and bit masking operations.  Just pix[0], pix[1], pix[2], ....",
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e211990a_9cc3a401",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "Can this overflow?  If not, why not?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02594de9_bf0540aa",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "These clips are supplied by userspace, right?  Where are they validated to make sure they\u0027re in bound?\n\nIt seems like a user could provide arbitrary x/y values up to uint16, and then use the evdi_painter_grabpix ioctl to read arbitrary chunks of kernel memory.",
+      "range": {
+        "startLine": 186,
+        "startChar": 11,
+        "endLine": 186,
+        "endChar": 38
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e32149_dba4f815",
+        "filename": "drivers/gpu/drm/evdi/evdi_modeset.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "Why?  More over, why not create a struct type that contains a drm_crtc and a drm_connector*, and allocate that size instead?",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 69
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02594de9_ff81787f",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "This is an overlapping memory copy, so technically you should be using memmove.  memcpy has undefined behavior in this case.\n\nAlternatively, if the order of rects doesn\u0027t matter, you can just do\n\n    rects[b] \u003d rects[*count - 1];",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_9bc9d524",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "Is it okay for edid_length to be \u003c sizeof(struct edid)?",
+      "range": {
+        "startLine": 398,
+        "startChar": 36,
+        "endLine": 398,
+        "endChar": 47
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82ea9d1e_7b74d19f",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "Do we care that here painter-\u003eedid has been extended or truncated, but its contents haven\u0027t been initialized?  E.g., if I call the ioctl with\n\n    edid \u003d NULL, edid_length \u003d 4000\n\nkrealloc will allocate a new 4000 byte chunk of memory, copy_from_user will fail, and the end of that memory will still have random kernel memory, right?  Is it possible for users to read back that memory somehow and find pointer values that might help defeat kernel ASLR?",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 17
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02594de9_5f2f6c67",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "nit: misleading indentation",
+      "range": {
+        "startLine": 519,
+        "startChar": 2,
+        "endLine": 519,
+        "endChar": 14
+      },
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "229d71d4_ededc5dc",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-03T00:09:56Z",
+      "side": 1,
+      "message": "nit: misleading indentation",
+      "revId": "0b580dec90915b5f99ec380f9b7a6a4f94e4a2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

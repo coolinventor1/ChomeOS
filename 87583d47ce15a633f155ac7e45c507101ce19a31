@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2e65528_264deeb2",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f35b0_1010ecdc",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2251944_d60e0216",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "Please document why you need to copy the buffer for RC_CODE.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_1a9da1dc",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2251944_d60e0216",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c2e65528_061b0aba",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620cc9c0_6dfab126",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c20f35b0_9023bc40",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -64,6 +118,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "return h264_encode_pps(inst, \u0026inst-\u003epps_buf, bs_size_pps);\nRemove line 227-230.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8209bdb1_e27eaa8a",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f35b0_9023bc40",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "620cc9c0_6d75110c",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e65528_e69a468b",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2251944_96508aac",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -98,6 +188,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "s/5/H264_FILLER_MARKER_SIZE/. Same for line 285 and 286.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_f4354dd8",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2251944_96508aac",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "02cf8da0_b4a6b5e6",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2251944_b655869b",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2e65528_06966a69",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -132,6 +258,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "s/5/ARRAY_SIZE(h264_filler_marker)/",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_76c4ce79",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e65528_06966a69",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "22fe51bd_2e502b4e",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8209bdb1_77c4bab2",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620cc9c0_ed24614c",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "c20f35b0_f3ab2251",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620cc9c0_ed24614c",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2251944_16655a88",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
         "patchSetId": 147
@@ -183,6 +363,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "I meant can we always pass entire |enc_prm| to h264_enc_vpu_set_param? So we don\u0027t need to check parameter type twice. Actually we can do this.\nswitch (type) {\ncase VENC_SET_PARAM_ENC:\n  ...\ncase VENC_SET_PARAM_PREPEND_HEADER:\n  ...\ndefault:\n  ret \u003d h264_enc_vpu_set_param(inst, type, \u0026enc_prm);\n  break;\n}\n\nh264_enc_vpu_set_param needs to return error if type is invalid.",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2da41a7_e99f7578",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2251944_16655a88",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -217,6 +415,24 @@
       "writtenOn": "2016-03-03T03:25:07Z",
       "side": 1,
       "message": "It\u0027s easier to understand to add a variable for this. Otherwise, it\u0027s strange we cast |msg| to an integer.\n\nuint32_t msg_id \u003d *(uint32_t *)msg;",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_94fa9923",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-03T14:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22fe51bd_ab640db1",
       "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

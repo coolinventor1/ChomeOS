@@ -22,6 +22,30 @@
       "revId": "763031a22fc14d3c224a99ddc760d2f180a3dc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_86aa5a99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-03-03T03:25:11Z",
+      "side": 1,
+      "message": "Thanks for catching this, I think I accidentally rebased the tree so I got the wrong hash.",
+      "parentUuid": "02feade5_ce3285d3",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 67
+      },
+      "revId": "763031a22fc14d3c224a99ddc760d2f180a3dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "e39d6e5ead659784f3ba3bab67d8258f2923d7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c26bb568_8f6279b5",
+        "filename": "drivers/gpu/drm/i915/intel_ddi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-04T05:52:20Z",
+      "side": 0,
+      "message": "Can we add one one-line patch *on the top* to avoid churning the whole series?",
+      "parentUuid": "82ea9d1e_4f06643d",
+      "revId": "e39d6e5ead659784f3ba3bab67d8258f2923d7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

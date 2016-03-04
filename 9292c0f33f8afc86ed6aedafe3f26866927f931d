@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2251944_f913ef3e",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T11:04:47Z",
+      "side": 1,
+      "message": "Can we decide this using wb[i].size \u003d\u003d 0? The logic is simpler.\nif (wb[i].size \u003d\u003d 0)\n  continue;",
+      "revId": "9292c0f33f8afc86ed6aedafe3f26866927f931d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_dae835cf",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T11:04:47Z",
+      "side": 1,
+      "message": "Change the code like venc_h264_if.c. First, the code is simpler. Second, it\u0027s better to check all the RC_CODEx explicitly.\n\nret \u003d mtk_vcodec_mem_alloc(inst-\u003ectx,\u0026inst-\u003ework_bufs[i]);\nif (ret) {\n  ...\n}\nif (i \u003d\u003d VENC_VP8_VPU_WORK_BUF_RC_CODE ||\ni \u003d\u003d VENC_VP8_VPU_WORK_BUF_RC_CODE1 ||\ni \u003d\u003d VENC_VP8_VPU_WORK_BUF_RC_CODE2) {\n  void *tmp_va;\n  tmp_va \u003d vpu_mapping_dm_addr(inst-\u003edev, wb[i].vpua);\n  memcpy(inst-\u003ework_bufs[i].va, tmp_va, wb[i].size);\n}",
+      "revId": "9292c0f33f8afc86ed6aedafe3f26866927f931d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

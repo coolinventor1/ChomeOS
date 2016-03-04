@@ -16,6 +16,24 @@
       "revId": "444bbd1deb759c00f96342177f29e9f97fdef02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2b16159_b795d05e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2016-03-04T09:37:58Z",
+      "side": 1,
+      "message": "That might be a wise thing to do. This just never happens in our userspace drivers so I forgot about it; the condition is specified to be illegal in specs (IIRC). I\u0027ll modify this line to just return an error.",
+      "parentUuid": "c2e65528_46791255",
+      "revId": "444bbd1deb759c00f96342177f29e9f97fdef02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02cf8da0_4ab1fc0c",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "What does ac stand for? Please document it.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_930aa6b6",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "s/bs_size_frm/bs_frm_size/ to be consistent with bs_hdr_len and ac_tag_sz.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2da41a7_a930dde9",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "s/MAX_AC_TAG_SZ/MAX_AC_TAG_SIZE/ and s/ac_tag_sz/ac_tag_size/ to be consistent with |bs_size| and |bs_size_frm|",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_53ed4e17",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "CNT and CNT1 are not very readable.\ns/VENC_PIC_BITSTREAM_BYTE_CNT/VENC_BITSTREAM_FRAME_SIZE/\n\ns/VENC_PIC_BITSTREAM_BYTE_CNT1/VENC_BITSTREAM_HEADER_LEN/",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2da41a7_293cedc6",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "s/is_key/not_key/. It\u0027s more intuitive not_key\u003d\u003d0  if a frame is a key frame.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_ceeab755",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "Combine with the previous if.\nif (is_key \u003d\u003d 0) {\n  ac_tag_sz \u003d MAX_AC_TAG_SZ;\n  ac_tag[3] \u003d 0x9d;\n  ...\n  ac_tag[9] \u003d inst-\u003evpu_inst.drv-\u003econfig.pic_h \u003e\u003e 8;\n} else {\n  ac_tag_sz \u003d 3;\n}",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_b969f788",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "When the sizes are equal, it\u0027s still OK. Right?\n\nif (bs_buf-\u003esize \u003c bs_hdr_len + bs_size_frm + ac_tag_sz) {",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e65528_c60502aa",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 207
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "I don\u0027t see any of VENC_VP8_VPU_WORK_BUF_XXX is used by AP except VENC_VP8_VPU_WORK_BUF_BS_HD. Are these buffers only used by VPU? If yes, why can\u0027t VPU allocate all the buffers?",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_73f052f5",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 207
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "What does HD stand for? Please document it. Is it header? If yes, just rename it to VENC_VP8_VPU_WORK_BUF_BS_HEADER. Avoid using uncommon abbreviation.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_8ef4bf3a",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "Please use the same name. Change all to |is_key_frm| or |key_frame|. Same for h264 encoder.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_33fadad3",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "s/unsigned int id/enum venc_set_param_type param_id/",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_aad89038",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_vpu.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T14:58:10Z",
+      "side": 1,
+      "message": "memset(out, 0, sizeof(out); in the beginning. Then you don\u0027t need line 203-206 and line 211-213.",
+      "revId": "307f6b966059908efd3d81f60eb1c649bcc5d473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

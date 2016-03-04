@@ -55,13 +55,13 @@ static int versatile_read_config(struct pci_bus *pbus, unsigned int devfn, int w
 
     switch (size) {
       case 1:
-        *val = readb(addr);
+        *val = readb((void*)addr);
         break;
       case 2:
-        *val = readw(addr);
+        *val = readw((void*)addr);
         break;
       case 4:
-        *val = readl(addr);
+        *val = readl((void*)addr);
         break;
     }
     return PCIBIOS_SUCCESSFUL;
@@ -85,13 +85,13 @@ static int versatile_write_config(struct pci_bus *pbus, unsigned int devfn, int 
 
     switch (size) {
       case 1:
-        writeb(val, addr);
+        writeb(val, (void*)addr);
         break;
       case 2:
-        writew(val, addr);
+        writew(val, (void*)addr);
         break;
       case 4:
-        writel(val, addr);
+        writel(val, (void*)addr);
         break;
     }
     return PCIBIOS_SUCCESSFUL;

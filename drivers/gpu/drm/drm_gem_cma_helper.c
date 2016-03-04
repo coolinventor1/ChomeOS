@@ -110,6 +110,9 @@ struct drm_gem_cma_object *drm_gem_cma_create(struct drm_device *drm,
 
 	cma_obj->sgt = sgt;
 
+    DRM_DEBUG_DRIVER("allocated obj:0x%p vaddr:0x%p paddr:0x%p size:%d\n",
+                     cma_obj, cma_obj->vaddr, cma_obj->paddr, size);
+
 	return cma_obj;
 
 error:
@@ -186,6 +189,9 @@ void drm_gem_cma_free_object(struct drm_gem_object *gem_obj)
 	drm_gem_object_release(gem_obj);
 
 	kfree(cma_obj);
+
+    DRM_DEBUG_DRIVER("deallocated obj:0x%p vaddr:0x%p paddr:0x%p size:%d\n",
+                     cma_obj, cma_obj->vaddr, cma_obj->paddr, cma_obj->base.size);
 }
 EXPORT_SYMBOL_GPL(drm_gem_cma_free_object);
 
@@ -210,6 +216,7 @@ int drm_gem_cma_dumb_create(struct drm_file *file_priv,
 
 	cma_obj = drm_gem_cma_create_with_handle(file_priv, dev,
 			args->size, &args->handle);
+
 	return PTR_ERR_OR_ZERO(cma_obj);
 }
 EXPORT_SYMBOL_GPL(drm_gem_cma_dumb_create);
@@ -233,6 +240,7 @@ int drm_gem_cma_dumb_map_offset(struct drm_file *file_priv,
 	}
 
 	*offset = drm_vma_node_offset_addr(&gem_obj->vma_node);
+    DRM_DEBUG_DRIVER("offset = 0x%llu", *offset);
 
 	drm_gem_object_unreference(gem_obj);
 

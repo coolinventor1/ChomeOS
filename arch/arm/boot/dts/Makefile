@@ -312,12 +312,16 @@ dtb-$(CONFIG_ARCH_TEGRA) += tegra20-harmony.dtb \
 dtb-$(CONFIG_ARCH_VERSATILE) += versatile-ab.dtb \
 	versatile-pb.dtb
 dtb-$(CONFIG_ARCH_U300) += ste-u300.dtb
-dtb-$(CONFIG_ARCH_VEXPRESS) += vexpress-v2p-ca5s.dtb \
+dtb-$(CONFIG_ARCH_VEXPRESS) += \
+        gem5-chromeos.dtb \
+        vexpress-v2p-ca5s.dtb \
 	vexpress-v2p-ca9.dtb \
 	vexpress-v2p-ca15-tc1.dtb \
 	vexpress-v2p-ca15-tc1-gem5.dtb \
+	vexpress-v2p-ca15-tc1-gem5_1cpus_nomali.dtb \
 	vexpress-v2p-ca15-tc1-gem5_2cpus.dtb \
 	vexpress-v2p-ca15-tc1-gem5_4cpus.dtb \
+	vexpress-v2p-ca15-tc1-gem5_4cpus_nomali.dtb \
 	vexpress-v2p-ca15-tc1-gem5_dvfs_1cpus.dtb \
 	vexpress-v2p-ca15-tc1-gem5_dvfs_2cpus.dtb \
 	vexpress-v2p-ca15-tc1-gem5_dvfs_4cpus.dtb \

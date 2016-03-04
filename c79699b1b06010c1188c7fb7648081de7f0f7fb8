@@ -87,6 +87,24 @@
       "revId": "c79699b1b06010c1188c7fb7648081de7f0f7fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2b0b90b_45a562ca",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2016-03-04T01:36:57Z",
+      "side": 1,
+      "message": "Oh, I see what you mean.  Thanks for catching that!\n\nI \"fixed\" up this function just for completeness and consistency.  As you say, we\u0027re not using the delta in this function.",
+      "parentUuid": "42034591_efdd71fc",
+      "revId": "c79699b1b06010c1188c7fb7648081de7f0f7fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

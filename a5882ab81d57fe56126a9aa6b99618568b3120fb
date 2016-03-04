@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "42034591_9af2bdbd",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1130416
+      },
+      "writtenOn": "2016-03-04T11:17:33Z",
+      "side": 1,
+      "message": "Please refer the below patch which has the pm_ops enabled. https://chromium-review.googlesource.com/#/c/320181/4/drivers/mfd/cros_ec_lpc.c",
+      "parentUuid": "e211990a_b07161b1",
+      "range": {
+        "startLine": 723,
+        "startChar": 4,
+        "endLine": 723,
+        "endChar": 19
+      },
+      "revId": "a5882ab81d57fe56126a9aa6b99618568b3120fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02feade5_c2ced4cf",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-03T19:36:10Z",
       "side": 1,
       "message": "Same question as above.",
+      "range": {
+        "startLine": 756,
+        "startChar": 4,
+        "endLine": 756,
+        "endChar": 18
+      },
+      "revId": "a5882ab81d57fe56126a9aa6b99618568b3120fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c20f35b0_13491607",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1130416
+      },
+      "writtenOn": "2016-03-04T11:17:33Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "02feade5_c2ced4cf",
       "range": {
         "startLine": 756,
         "startChar": 4,

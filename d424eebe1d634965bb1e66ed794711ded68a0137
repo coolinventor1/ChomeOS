@@ -46,6 +46,30 @@
       "revId": "d424eebe1d634965bb1e66ed794711ded68a0137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_301d2e46",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 6745,
+      "author": {
+        "id": 1147680
+      },
+      "writtenOn": "2016-03-04T10:21:12Z",
+      "side": 1,
+      "message": "Yes. Periodic/idle/nohz_idle balance will eventually do a load-balance at root level, which spans all the cpus in the system, and clear the overutilization flag if there are no over-utilized cpus anymore. It is the only time where we pay the precise of gathering a fairly consistent view of the utilization of the entire system.",
+      "parentUuid": "c2e65528_1b43673a",
+      "range": {
+        "startLine": 6742,
+        "startChar": 8,
+        "endLine": 6745,
+        "endChar": 2
+      },
+      "revId": "d424eebe1d634965bb1e66ed794711ded68a0137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

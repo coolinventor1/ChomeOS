@@ -94,6 +94,30 @@
       "revId": "25d44ec144c786fe8648e0590620bfa510c56a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82037dbe_1e894d51",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2016-03-04T09:37:58Z",
+      "side": 1,
+      "message": "SQA ran a massive list of tests and didn\u0027t see any explosions. I need to revisit this though, thanks for pointing it out again. It\u0027s possible that some corner case lies around here that would only be visible in an error condition or when something is stuck.\n\nI don\u0027t recall seeing any locks for this in nvgpu.",
+      "parentUuid": "c20f35b0_33a77a1b",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "25d44ec144c786fe8648e0590620bfa510c56a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

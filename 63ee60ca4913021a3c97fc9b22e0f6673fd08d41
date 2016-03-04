@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "421d051a_7f7163ae",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-03-04T11:43:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27a7932_bd543e2a",
+      "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82d1bd8e_2ef2338e",
         "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-03T22:42:50Z",
       "side": 1,
       "message": "All of the shifts in this function are making me nervous.  In particular, on lines 125 and 128 you\u0027re performing bounds checking with page count values (which are being truncated / rounded down), but at line 135 you\u0027re looping based on the byte counts.\n\nAssuming the start/end are always page aligned, it should work fine.  But your check at line 147 makes me think you\u0027re trying to support unaligned ranges too.",
+      "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2b16159_77cd287b",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-03-04T11:43:23Z",
+      "side": 1,
+      "message": "Actually check in line 147 is already protecting from size which is not aligned to page size. When it is less then page size it break the loop.\n\nIn line 138 the memory from fb_info object is mapped to vma, page by page, so it seems even safer to operate on full pages.\nI do not know how it will behave when trying to map partial page.\n\nAlso I am not sure but all addressees vma_start, vma_end, smem_pos, smem_end should be page aligned as kernel by default manages memory with page.",
+      "parentUuid": "82d1bd8e_2ef2338e",
       "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "42f42502_a4ce46a3",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-03-04T11:43:23Z",
+      "side": 1,
+      "message": "Yes copy function handles NULL pointer. I have checked this. So removing, thanks.",
+      "parentUuid": "a2e32149_6396da6a",
+      "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82ea9d1e_1c12d8ac",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 12
@@ -64,6 +118,30 @@
       "writtenOn": "2016-03-03T22:42:50Z",
       "side": 1,
       "message": "You\u0027re returning without unlocking the painter here.\n\nTo make this less error-prone, I\u0027d suggest reorganizing all the error conditions to happen before the painter_lock call.  For example (but without the EVDI_ERRORs):\n\n    if (edid_length \u003c sizeof(struct edid) || edid_length \u003e MAX_EDID_SIZE)\n        return -EINVAL;\n\n    new_edid \u003d kzalloc(edid_length, GFP_KERNEL);\n    if (!new_edid) {\n        return -ENOMEM;\n\n    if (copy_from_user(new_edid, edid_data, edid_length))\n        return -EFAULT;\n\n    expected_size \u003d sizeof(struct edid) + new_edid-\u003eextensions * EDID_EXT_BLOCK_SIZE;\n    if (expected_size !\u003d edid_length) {\n        kfree(new_edid);\n        return -EINVAL;\n    }\n\n    painter_lock(painter);\n    ...\n    old_edid \u003d painter-\u003eedid;\n    painter-\u003eedid \u003d new_edid;\n    ...\n    painter_unlock(painter);\n\n    kfree(old_edid);\n\n    return 0;",
+      "range": {
+        "startLine": 435,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 8
+      },
+      "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a220812e_73286062",
+        "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2016-03-04T11:43:23Z",
+      "side": 1,
+      "message": "Look beter, thanks.\nDone",
+      "parentUuid": "82ea9d1e_1c12d8ac",
       "range": {
         "startLine": 435,
         "startChar": 2,

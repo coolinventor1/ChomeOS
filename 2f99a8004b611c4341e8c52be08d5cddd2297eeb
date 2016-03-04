@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e65528_06e66a93",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/Makefile",
+        "patchSetId": 164
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T05:17:56Z",
+      "side": 1,
+      "message": "s/obj-y/obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC)/",
+      "revId": "2f99a8004b611c4341e8c52be08d5cddd2297eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_0e544f28",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/Makefile",
+        "patchSetId": 164
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T05:17:56Z",
+      "side": 1,
+      "message": "What\u0027s this for? I don\u0027t think this is needed.",
+      "revId": "2f99a8004b611c4341e8c52be08d5cddd2297eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2251944_39f9676d",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/Makefile",
+        "patchSetId": 164
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T05:17:56Z",
+      "side": 1,
+      "message": "This folder doesn\u0027t exist. Remove.",
+      "revId": "2f99a8004b611c4341e8c52be08d5cddd2297eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

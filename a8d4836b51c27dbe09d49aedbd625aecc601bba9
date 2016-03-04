@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2a6f926_f1ce402b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-03-04T09:35:02Z",
+      "side": 1,
+      "message": "nit: I know this is copied from nouveau_abi16_get(), but shouldn\u0027t we handle the !abi16 case here if this device is necessary for zcull?",
+      "revId": "a8d4836b51c27dbe09d49aedbd625aecc601bba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

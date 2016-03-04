@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02cf8da0_0f4d5668",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/Makefile",
+        "patchSetId": 149
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T05:54:45Z",
+      "side": 1,
+      "message": "Try moving this to drivers/media/platform/mtk-vcodec/Makefile. Use subdir-ccflags-y. If it works, please modify all subfolders -- vp8_enc, vp9_dec, vp8_dec, and h264_dec.",
+      "revId": "1b3c3f53ce23cf1274b2611b12f8a2e7c504bb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2a6f926_d1d344d5",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/Makefile",
+        "patchSetId": 149
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-04T05:54:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. #include \"\" will check the current directory. If this can be removed, please modify all subfolders -- vp8_enc, vp9_dec, vp8_dec, and h264_dec.",
+      "revId": "1b3c3f53ce23cf1274b2611b12f8a2e7c504bb37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

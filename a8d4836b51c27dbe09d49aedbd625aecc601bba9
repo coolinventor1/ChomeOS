@@ -16,6 +16,24 @@
       "revId": "a8d4836b51c27dbe09d49aedbd625aecc601bba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f42502_041f3af3",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2016-03-04T09:42:02Z",
+      "side": 1,
+      "message": "You are probably right. However, I don\u0027t know what to do in that case to fix things, and that kzalloc probably never fails in practice. If the device init fails, then I\u0027d guess that we have bigger problems too.",
+      "parentUuid": "e2a6f926_f1ce402b",
+      "revId": "a8d4836b51c27dbe09d49aedbd625aecc601bba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

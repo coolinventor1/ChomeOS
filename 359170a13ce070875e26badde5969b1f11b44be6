@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d700d9f1_bbb2a70e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-05T03:46:48Z",
+      "side": 1,
+      "message": "Upstream reviewer mentioned this should be not checked in open. Remove the check. Please follow what the encoder does.",
+      "revId": "359170a13ce070875e26badde5969b1f11b44be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

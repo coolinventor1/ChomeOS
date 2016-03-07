@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17aa7153_08b62701",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-07T22:49:29Z",
+      "side": 1,
+      "message": "Is that still true?  Didn\u0027t this code get added in CL:284229?",
+      "range": {
+        "startLine": 10,
+        "startChar": 56,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "124de84b060a9adcdc4a8c325410f01897a2bafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -51,7 +51,6 @@ struct mtk_drm_crtc {
 	struct drm_pending_vblank_event	*cmdq_vblank_event;
 
 	bool				cmdq_busy;
-	bool				cmdq_flush;
 	u64				cmdq_engine_flag;
 	int				cmdq_event;
 	struct work_struct		cmdq_work;
@@ -387,7 +386,6 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		}
 	}
 
-	mtk_crtc->cmdq_flush = true;
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
 	if (state->pending_config) {
@@ -551,7 +549,6 @@ static void mtk_drm_crtc_cmdq_work(struct work_struct *work)
 			struct mtk_drm_crtc, cmdq_work);
 
 	mtk_drm_crtc_commit_cmdq(&mtk_crtc->base);
-	mtk_crtc->cmdq_flush = false;
 }
 
 static void mtk_drm_crtc_unreference_work(struct work_struct *work)
@@ -618,7 +615,7 @@ void mtk_crtc_target_line_irq(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy && mtk_crtc->cmdq_flush)
+	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy)
 		schedule_work(&mtk_crtc->cmdq_work);
 }
 

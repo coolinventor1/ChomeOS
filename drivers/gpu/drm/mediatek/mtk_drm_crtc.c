@@ -387,7 +387,6 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		}
 	}
 
-	mtk_crtc->cmdq_flush = true;
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
 	if (state->pending_config) {
@@ -412,6 +411,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			plane_state->pending.config = false;
 		}
 	}
+	mtk_crtc->cmdq_flush = true;
 }
 
 static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
@@ -501,6 +501,7 @@ void mtk_drm_crtc_commit_cmdq(struct drm_crtc *crtc)
 	struct cmdq_rec *cmdq_handle;
 	unsigned int i;
 
+	mtk_crtc->cmdq_flush = false;
 	mtk_crtc->cmdq_busy = true;
 	if (mtk_crtc->pending_needs_vblank) {
 		mtk_crtc->cmdq_vblank_event = mtk_crtc->event;
@@ -551,7 +552,6 @@ static void mtk_drm_crtc_cmdq_work(struct work_struct *work)
 			struct mtk_drm_crtc, cmdq_work);
 
 	mtk_drm_crtc_commit_cmdq(&mtk_crtc->base);
-	mtk_crtc->cmdq_flush = false;
 }
 
 static void mtk_drm_crtc_unreference_work(struct work_struct *work)

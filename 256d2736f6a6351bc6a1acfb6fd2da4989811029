@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97d581d1_94fb0a8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-07T22:55:28Z",
+      "side": 1,
+      "message": "Still WIP?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "256d2736f6a6351bc6a1acfb6fd2da4989811029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17c19119_b0e3b61c",
+        "filename": "arch/arm/kernel/topology.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-07T22:55:28Z",
+      "side": 1,
+      "message": "Not just this patch, but there seems to be a lot of duplicate code being added between this file and arch/arm64/kernel/topology.c.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 1
+      },
+      "revId": "256d2736f6a6351bc6a1acfb6fd2da4989811029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753f528_46eab259",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "AFAICT, the only gce consumer only uses the \"isr\" cb. So just remove this unused callback.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3725b5a0_b6c3e801",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "This should be a \"struct cmdq *\".\n\nAs discussed elsewhere, the gce consumer needs some helper infrastructure to convert its gce phandle into a \"struct cmdq *\".",
+      "range": {
+        "startLine": 2321,
+        "startChar": 20,
+        "endLine": 2321,
+        "endChar": 38
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3725b5a0_d6c66413",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "Can we change this from _create() to _init(), and let the caller pass in a pre-allocated struct cmdq_rec so that a gce consumer can reuse a single cmdq_rec if it chooses?",
+      "range": {
+        "startLine": 2327,
+        "startChar": 0,
+        "endLine": 2329,
+        "endChar": 17
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f71ebd58_942224e8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2365,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "If this is just to protect against programming error in the gce consumer, just remove \"finalized\" and this check completely.\n\nOr, if you really want to keep this check, use WARN_ON.",
+      "range": {
+        "startLine": 2360,
+        "startChar": 0,
+        "endLine": 2365,
+        "endChar": 2
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f71ebd58_f42b98c7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "This isn\u0027t currently used.  Remove for now.\nAdd back if/when there is a user.",
+      "range": {
+        "startLine": 2440,
+        "startChar": 0,
+        "endLine": 2450,
+        "endChar": 30
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3725b5a0_f6c96025",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2475,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "wfe",
+      "range": {
+        "startLine": 2475,
+        "startChar": 13,
+        "endLine": 2475,
+        "endChar": 17
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d72e1990_2b12d998",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-07T10:38:57Z",
+      "side": 1,
+      "message": "The only gce consumer only uses one of these, so remove the other two, and simplify:\n\nint cmdq_rec_flush(struct cmdq_rec *handle, \n    cmdq_async_flush_cb isr_cb,\n    void *isr_data)\n{\n ...\n}\nEXPORT_SYMBOL(cmdq_rec_flush);",
+      "range": {
+        "startLine": 2548,
+        "startChar": 0,
+        "endLine": 2592,
+        "endChar": 45
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

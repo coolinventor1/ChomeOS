@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753f528_29ef8969",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-07T14:23:05Z",
+      "side": 1,
+      "message": "We can remove KERNEL_4_4 with the following.\n\nstruct v4l2_pix_format_mplane pix_fmt_mp;\nmemset(pix_fmt_mp, 0, sizeof(pix_fmt_mp);\npix_fmt_mp.width \u003d fmt-\u003ewidth;\npix_fmt_mp.height \u003d fmt-\u003eheight;\npix_fmt_mp.num_planes \u003d fmt-\u003enum_planes;\n\nThen we can remove line 376-377, 397-398, and 404-411.",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753f528_49eac559",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-07T14:23:05Z",
+      "side": 1,
+      "message": "memset(pix, 0, sizeof(*pix)); in line 640. Then we can remove line 650-651 and line 653-659.",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

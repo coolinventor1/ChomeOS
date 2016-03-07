@@ -1,9 +1,10 @@
 
-
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk-vcodec-dec.o mtk-vcodec-common.o
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk-vcodec-enc.o mtk-vcodec-common.o
 
-mtk-vcodec-dec-y := mtk_vcodec_dec_drv.o \
+mtk-vcodec-dec-y := h264_dec/vdec_h264_if.o \
+		h264_dec/vdec_h264_vpu.o \
+		mtk_vcodec_dec_drv.o \
 		vdec_drv_if.o \
 		mtk_vcodec_dec.o \
 		mtk_vcodec_dec_pm.o \

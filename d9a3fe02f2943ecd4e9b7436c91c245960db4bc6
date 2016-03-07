@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f71ebd58_b44e40b2",
+        "filename": "drivers/gpu/drm/nouveau/include/nvif/class.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-03-07T07:02:35Z",
+      "side": 1,
+      "message": "Given the zcull also changed this header and it\u0027s corresponding change in libdrm had been merged, I should rebase zbc series onto the zcull series later.",
+      "revId": "d9a3fe02f2943ecd4e9b7436c91c245960db4bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

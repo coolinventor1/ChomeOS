@@ -930,6 +930,24 @@
     },
     {
       "key": {
+        "uuid": "1720b190_f5c95825",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-08T02:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e65528_b59fca79",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02cf8da0_7a281162",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
         "patchSetId": 137
@@ -941,6 +959,24 @@
       "writtenOn": "2016-02-23T12:17:49Z",
       "side": 1,
       "message": "Should V4L2_MPEG_VIDEO_H264_LEVEL_1B map to 10 or 11? It\u0027s mapped to 31 currently.",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753f528_89cd5dd8",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-08T02:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cf8da0_7a281162",
       "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

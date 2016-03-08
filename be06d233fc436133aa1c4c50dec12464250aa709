@@ -91,6 +91,30 @@
       "revId": "be06d233fc436133aa1c4c50dec12464250aa709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70ff976_a3a23a72",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T11:08:42Z",
+      "side": 1,
+      "message": "Ah I see you are adding it back later;  this isn\u0027t necessary.  Just don\u0027t remove it during this upstream-synchronization patch.\n\n\nLater, when 4GB support really lands, we can synchronize it and/or revert:\n665e797 FROMLIST: iommu/mediatek: Add 4GB mode support",
+      "parentUuid": "d70ff976_a317da65",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "be06d233fc436133aa1c4c50dec12464250aa709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

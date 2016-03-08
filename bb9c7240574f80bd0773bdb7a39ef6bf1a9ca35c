@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773acdf7_c61f963e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1137714
+      },
+      "writtenOn": "2016-03-08T16:46:51Z",
+      "side": 1,
+      "message": "You need to put this bit in both FB MMU AND GPC MMU. I think this puts it only in FB MMU.",
+      "revId": "bb9c7240574f80bd0773bdb7a39ef6bf1a9ca35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

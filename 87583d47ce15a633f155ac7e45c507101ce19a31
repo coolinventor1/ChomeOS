@@ -404,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "b78445cd_621816bb",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 147
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-08T02:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f35b0_70ade8f8",
+      "revId": "87583d47ce15a633f155ac7e45c507101ce19a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22fe51bd_ab640db1",
         "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
         "patchSetId": 147

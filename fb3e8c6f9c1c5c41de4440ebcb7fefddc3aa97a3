@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d719b973_b3e6582d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-08T07:47:45Z",
+      "side": 1,
+      "message": "One of the main reasons to remove unused code like \"done_cb\" \u0026 non-async cmdq_rec_flush() is that they are untested.... and therefore probably buggy.\n\nFor example, cmdq_rec_flush() crashes here, since \"cb\" is NULL...",
+      "range": {
+        "startLine": 805,
+        "startChar": 1,
+        "endLine": 805,
+        "endChar": 16
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3725b5a0_b6c3e801",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 65

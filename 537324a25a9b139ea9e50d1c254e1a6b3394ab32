@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d70ff976_23bc8ae2",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 178
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570ea929_f7cf2078",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "570ea929_d7cc1c86",
         "filename": "drivers/media/platform/Kconfig",
         "patchSetId": 178
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-07T14:23:05Z",
       "side": 1,
       "message": "This driver relies on VPU driver to communicate with VPU.",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70ff976_03c18e4e",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 178
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "570ea929_d7cc1c86",
       "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d70ff976_63b68202",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 178
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973901d3_519a748b",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "973901d3_319ff07b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 178
@@ -64,6 +118,24 @@
       "writtenOn": "2016-03-07T14:23:05Z",
       "side": 1,
       "message": "Not used. Remove.",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70ff976_43bb86e8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 178
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973901d3_319ff07b",
       "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d70ff976_a3cfda78",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 178
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d719b973_13a4eccf",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9714a134_d9a573cc",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 178
@@ -98,6 +188,24 @@
       "writtenOn": "2016-03-07T14:23:05Z",
       "side": 1,
       "message": "i is not initialized. Also, why do we need to set sizes[i]? It\u0027s set in line 827 already.",
+      "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70ff976_83cc5e85",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 178
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9714a134_d9a573cc",
       "revId": "537324a25a9b139ea9e50d1c254e1a6b3394ab32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

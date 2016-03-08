@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d70ff976_23e76a02",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1720b190_f53ef8be",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753f528_ec5dff4f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 182
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d70ff976_e3c9d273",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753f528_ec5dff4f",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753f528_49eac559",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 182
@@ -65,6 +101,24 @@
       "writtenOn": "2016-03-07T14:23:05Z",
       "side": 1,
       "message": "memset(pix, 0, sizeof(*pix)); in line 640. Then we can remove line 650-651 and line 653-659.",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d70ff976_c3c65661",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-08T08:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753f528_49eac559",
       "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

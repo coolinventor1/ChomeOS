@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "3753f528_ec5dff4f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-08T07:22:15Z",
+      "side": 1,
+      "message": "As discussed, another way is to replace line 404-410 with this. Same for g_fmt.\n\nmemset(\u0026pix_fmt_mp-\u003eflags, 0, sizeof(*pix_fmt_mp) - offsetof(struct v4l2_pix_format_mplane, flags);",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753f528_49eac559",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 182

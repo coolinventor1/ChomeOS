@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1720b190_f53ef8be",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 182
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-08T06:49:14Z",
+      "side": 1,
+      "message": "I forgot to mention. At the end of the function, assign pix_fmt_mp back to f-\u003efmt.pix_mp.\nf-\u003efmt.pix_mp \u003d pix_fmt_mp;",
+      "parentUuid": "3753f528_29ef8969",
+      "revId": "b93dc3bc73f851a054e79fe00faaecac29e68791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753f528_49eac559",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 182

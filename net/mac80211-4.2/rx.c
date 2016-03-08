@@ -2293,11 +2293,14 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
 		rcu_read_lock();
 		mppath = mpp_path_lookup(sdata, proxied_addr);
 		if (!mppath) {
-			mpp_path_add(sdata, proxied_addr, mpp_addr);
-			rcu_read_unlock();
-			mpath_dbg(sdata, "MESH MPPU add mpp %pM dest %pM  \n",
+			if (!ether_addr_equal(proxied_addr, mpp_addr)) {
+				mpp_path_add(sdata, proxied_addr, mpp_addr);
+				rcu_read_unlock();
+				mpath_dbg(sdata, "MESH MPPU add mpp %pM dest %pM  \n",
 					  mpp_addr, proxied_addr);
-			mpp_table_updated = 1;
+				mpp_table_updated = 1;
+			} else
+				rcu_read_unlock();
 		} else {
 			u8 old_mpp[ETH_ALEN];
 			spin_lock_bh(&mppath->state_lock);

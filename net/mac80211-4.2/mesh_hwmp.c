@@ -1172,6 +1172,7 @@ endlookup:
 	return err;
 }
 
+#define MESH_BYPASS_ROUTING 1
 /**
  * mesh_nexthop_lookup - put the appropriate next hop on a mesh frame. Calling
  * this function is considered "using" the associated mpath, so preempt a path

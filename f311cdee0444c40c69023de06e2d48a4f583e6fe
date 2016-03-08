@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773acdf7_e69bbae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-08T17:24:25Z",
+      "side": 1,
+      "message": "00affcac69c7aae6c2cfcbc71f724e1c16d0b445 is \"soc: qcom/spm: shut up uninitialized variable warning\", the proper commit ID for this CL is f6419f240b15f967713c5cd6857dfba8fb390589.",
+      "revId": "f311cdee0444c40c69023de06e2d48a4f583e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

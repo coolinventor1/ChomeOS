@@ -141,6 +141,17 @@ int ecryptfs_privileged_open(struct file **lower_file,
 	req.path.dentry = lower_dentry;
 	req.path.mnt = lower_mnt;
 
+	/*
+	 * When SELinux is enabled, force the lower file to be opened by the
+	 * kernel thread.  Otherwise, the lower file will be associated with
+	 * the SELinux context of the first process that opens it, which may
+	 * prevent a different process from using it, unless that process has
+	 * permission to use fds from the first process.
+	 *
+	 * If SELinux is enabled, then any process that needs read access to an
+	 * ecryptfs filesytem must allow fd:use on the kernel context.
+	 */
+#ifndef CONFIG_SECURITY_SELINUX
 	/* Corresponding dput() and mntput() are done when the
 	 * lower file is fput() when all eCryptfs files for the inode are
 	 * released. */
@@ -152,6 +163,7 @@ int ecryptfs_privileged_open(struct file **lower_file,
 		rc = PTR_ERR((*lower_file));
 		goto out;
 	}
+#endif
 	mutex_lock(&ecryptfs_kthread_ctl.mux);
 	if (ecryptfs_kthread_ctl.flags & ECRYPTFS_KTHREAD_ZOMBIE) {
 		rc = -EIO;

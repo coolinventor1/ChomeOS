@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "773acdf7_06769e64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-08T17:29:35Z",
+      "side": 1,
+      "message": "Then we need to teach gooftool to handle devices that do not export HW version... Charlie, is this something you can take a look at?",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

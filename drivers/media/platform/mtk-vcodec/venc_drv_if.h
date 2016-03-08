@@ -86,7 +86,6 @@ enum venc_set_param_type {
  * @intra_period: intra frame period
  * @bitrate: target bitrate in bps
  * @gop_size: group of picture size
- * @sizeimage: image size for each plane
  */
 struct venc_enc_param {
 	enum venc_yuv_fmt input_yuv_fmt;
@@ -100,7 +99,6 @@ struct venc_enc_param {
 	unsigned int intra_period;
 	unsigned int bitrate;
 	unsigned int gop_size;
-	unsigned int sizeimage[MTK_VCODEC_MAX_PLANES];
 };
 
 /*

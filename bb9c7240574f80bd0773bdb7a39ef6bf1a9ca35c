@@ -16,6 +16,24 @@
       "revId": "bb9c7240574f80bd0773bdb7a39ef6bf1a9ca35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f3879001",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/fb/gm20b.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-03-09T03:00:59Z",
+      "side": 1,
+      "message": "Oops, I did miss that. Thanks for catching this.",
+      "parentUuid": "773acdf7_c61f963e",
+      "revId": "bb9c7240574f80bd0773bdb7a39ef6bf1a9ca35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

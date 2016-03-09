@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7253944_16979afd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 146
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T12:28:06Z",
+      "side": 1,
+      "message": "Follow the encoder.\n\nstrlcpy(cap-\u003edriver, MTK_VCODEC_DEC_NAME, sizeof(cap-\u003edriver));\nstrlcpy(cap-\u003ebus_info, MTK_PLATFORM_STR, sizeof(cap-\u003ebus_info));\nstrlcpy(cap-\u003ecard, MTK_PLATFORM_STR, sizeof(cap-\u003ecard));\n\ncap-\u003edevice_caps  \u003d V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;\ncap-\u003ecapabilities \u003d cap-\u003edevice_caps | V4L2_CAP_DEVICE_CAPS;",
+      "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

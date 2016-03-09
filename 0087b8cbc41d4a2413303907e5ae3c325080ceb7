@@ -1067,6 +1067,24 @@
       "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_731dc044",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_vpu.c",
+        "patchSetId": 137
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1121436
+      },
+      "writtenOn": "2016-03-09T04:59:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42034591_c66f428c",
+      "revId": "0087b8cbc41d4a2413303907e5ae3c325080ceb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3703f592_4cab73e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-09T18:55:38Z",
+      "side": 1,
+      "message": "Then I suggest we drop this patch since it is not showing hw version but product name and it is not clear why we need this.\n\nWe would prefer to stay as close to mainline as possible and avoid having CHROMIUM-only patches.",
+      "parentUuid": "d7253944_331d0854",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

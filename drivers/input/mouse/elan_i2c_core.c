@@ -546,23 +546,51 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
 {
 	struct elan_tp_data *data = dev_get_drvdata(dev);
 	const struct firmware *fw;
-	int error;
+	int error = 1;
+	size_t i;
 	const u8 *fw_signature;
 	char *full_fw_name;
+	char input_fw_name[count + 1];
 	static const u8 signature[] = {0xAA, 0x55, 0xCC, 0x33, 0xFF, 0xFF};
 
 	if (data->fw_validpage_count == 0)
 		return -EINVAL;
 
-	/* Look for a firmware with the product id appended. */
-	full_fw_name = kasprintf(GFP_KERNEL,
-			"%s_" ETP_PRODUCT_ID_FORMAT_STRING ".%s",
-			ETP_FW_BASENAME, data->product_id, ETP_FW_EXTENSION);
-	if (!full_fw_name) {
-		dev_err(dev, "failed fw filename memory allocation.");
-		return -ENOMEM;
+	/* First see if the user input a valid fw filename */
+	if (strncmp("1", buf, 1) && strncmp("1\n", buf, 2)) {
+		if (strstr(buf, "..")) {
+			dev_err(dev, "Filename may not include '..'\n");
+			return -EINVAL;
+		}
+
+		for (i = 0; i < count; i++) {
+			if (buf[i] != '\n')
+				input_fw_name[i] = buf[i];
+			else
+				input_fw_name[i] = '\0';
+		}
+		input_fw_name[count] = '\0';
+		if (strlen(input_fw_name) > 0) {
+			error = request_firmware(&fw, input_fw_name, dev);
+			dev_err(dev, "cannot load firmware '%s': %d\n",
+				input_fw_name, error);
+			if (error)
+				return error;
+		}
 	}
-	error = request_firmware(&fw, full_fw_name, dev);
+
+	/* Otherwise, look for a firmware with the product id appended. */
+	if (error) {
+		full_fw_name = kasprintf(GFP_KERNEL,
+				"%s_" ETP_PRODUCT_ID_FORMAT_STRING ".%s",
+				ETP_FW_BASENAME, data->product_id,
+				ETP_FW_EXTENSION);
+		if (!full_fw_name) {
+			dev_err(dev, "failed fw filename memory allocation.");
+			return -ENOMEM;
+		}
+		error = request_firmware(&fw, full_fw_name, dev);
+	}
 
 	/* If that failed, fallback for backward compatibility. */
 	if (error)

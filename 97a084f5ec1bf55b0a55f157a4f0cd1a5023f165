@@ -22,6 +22,29 @@
       "revId": "97a084f5ec1bf55b0a55f157a4f0cd1a5023f165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_93b5fcf5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-09T01:37:26Z",
+      "side": 1,
+      "message": "Why loop \u003c 0? I think it never happen. If minimum \u003c\u003d cookie, loop \u003d cookie - minimum \u003e\u003d0. If minimum \u003c cookie, loop \u003d (CMDQ_MAX_COOKIE_VALUE - minimum + 1) + cookie, because cookie \u003e\u003d 0, so loop \u003e\u003d (CMDQ_MAX_COOKIE_VALUE - minimum + 1) \u003e (CMDQ_MAX_COOKIE_VALUE - minimum), and minimum is not greater than CMDQ_MAX_COOKIE_VALUE, so loop \u003e 0. So please remove this check.",
+      "range": {
+        "startLine": 1352,
+        "startChar": 0,
+        "endLine": 1365,
+        "endChar": 4
+      },
+      "revId": "97a084f5ec1bf55b0a55f157a4f0cd1a5023f165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7253944_33f8a867",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-03-09T03:39:52Z",
+      "side": 1,
+      "message": "Please describe why it is a BACKPORT (driver moved from one directory to another).",
+      "revId": "f8d7b1f14a9cc5daf74d36bd42d5e4e9a8eeed1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7253944_53c764b8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-09T05:41:58Z",
+      "side": 1,
+      "message": "Why not SW cookie \u003d HW cookie everywhere in this file? If they are equal, we need not extra translation between this two cookie because they are the same. In original code, when HW cookie is 7, you think current task is 8, but I think current task can be 7 and it is easy to understand HW cookie and current task because they are the same.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 45
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

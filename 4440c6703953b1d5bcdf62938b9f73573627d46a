@@ -91,6 +91,29 @@
       "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_36f97694",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-09T09:29:35Z",
+      "side": 1,
+      "message": "Never assign it, so remove it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

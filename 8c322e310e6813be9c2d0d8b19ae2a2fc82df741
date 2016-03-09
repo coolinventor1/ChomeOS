@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7253944_36aad64b",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 184
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Change space to tabs in line 170-180.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f6da1eea",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Move this to mtk_vcodec_enc.c because it\u0027s only used there.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_b65ee61a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Some defines use spaces and some use tabs. Change the spaces to tabs. Same for other defines.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_d65fe219",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Move MTK_VENC_IRQ_XXX (line 36-44) to mtk_vcodec_enc_drv.c. The general guideline is if a constant is only used in a .c file, the constant should be defined in that file.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_5674329d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Move VDEC_XXX to mtk_vcodec_dec_drv.c.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f6645ef4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Is this millisecond? s/WAIT_INTR_TIMEOUT/WAIT_INTR_TIMEOUT_MS/",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_166ebacf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "I recommend not to use pointer so the lifecycle and the ownership is more clear. For example, without the documentation, we don\u0027t know if mtk_q_data owns |fmt| and who should free |fmt|.\n\ns/struct mtk_video_fmt *fmt;/struct mtk_video_fmt fmt;",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_366bb6c0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Document the unit. \ntarget bitrate in bits per second",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_d64a8255",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f64f7e62",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "s/hoooked/hooked/",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_b63026e4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "Move v4l2_ioctl_ops mtk_vdec_ioctl_ops and v4l2_m2m_ops mtk_vdec_m2m_ops to mtk_vcodec_dec.h. If a variable is defined in foo.c, its declaration should be in foo.h.\n\nAlso move v4l2_ioctl_ops mtk_venc_ioctl_ops and mtk_venc_m2m_ops to mtk_vcodec_enc.h.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_3646564a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-09T13:47:11Z",
+      "side": 1,
+      "message": "The documentation of ffz says \"Undefined if no zero exists, so code should check against ~0UL first.\" Add the following in line 169.\nif (dev-\u003einstance_mask \u003d\u003d ~0UL) {\n  mtk_v4l2_err(\"Too many open contexts\\n\");\n  ret \u003d -EBUSY;\n  goto err_alloc;\n}",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

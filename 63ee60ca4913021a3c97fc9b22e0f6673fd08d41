@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3703f592_d585a68b",
+        "filename": "drivers/gpu/drm/evdi/evdi_fb.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-10T06:15:24Z",
+      "side": 1,
+      "message": "Please just change the function back to what you had in PS11, but change the comparison to:\n\n    if (offset \u003e info-\u003efix.smem_len ||\n        size \u003e info-\u003efix.smem_len - offset)\n            return -EINVAL;\n\nto fix the overflow issue.\n\nI was happier with the original code than what you changed it to.  All the extra variables are just confusing, and give me less confidence in the function.",
+      "parentUuid": "a2b16159_77cd287b",
+      "revId": "63ee60ca4913021a3c97fc9b22e0f6673fd08d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2e32149_6396da6a",
         "filename": "drivers/gpu/drm/evdi/evdi_painter.c",
         "patchSetId": 12

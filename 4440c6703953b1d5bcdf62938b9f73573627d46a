@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "d7253944_39c7275f",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-10T11:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_562bd261",
+      "range": {
+        "startLine": 1733,
+        "startChar": 11,
+        "endLine": 1733,
+        "endChar": 33
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_96d2ca47",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 68
@@ -140,6 +164,30 @@
     },
     {
       "key": {
+        "uuid": "d7253944_d9e63304",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-10T11:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_33ce68d3",
+      "range": {
+        "startLine": 2202,
+        "startChar": 0,
+        "endLine": 2218,
+        "endChar": 2
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_b6458622",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 68
@@ -151,6 +199,30 @@
       "writtenOn": "2016-03-10T02:28:38Z",
       "side": 1,
       "message": "Because task-\u003erunning_task is always NULL, so remove this function.",
+      "range": {
+        "startLine": 2315,
+        "startChar": 11,
+        "endLine": 2315,
+        "endChar": 37
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f9ebefca",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-10T11:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_b6458622",
       "range": {
         "startLine": 2315,
         "startChar": 11,
@@ -197,6 +269,30 @@
       "writtenOn": "2016-03-09T09:29:35Z",
       "side": 1,
       "message": "Never assign it, so remove it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_99f0bbb5",
+        "filename": "include/soc/mediatek/cmdq.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-10T11:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_36f97694",
       "range": {
         "startLine": 91,
         "startChar": 0,

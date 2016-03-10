@@ -138,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "d7253944_d625a248",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Add an example.\n\"frame rate numerator. For example, framerate_num\u003d30 and framerate_denom\u003d1 means FPS is 30.\"",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_d64a8255",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 184
@@ -183,6 +200,465 @@
       "writtenOn": "2016-03-09T13:47:11Z",
       "side": 1,
       "message": "Move v4l2_ioctl_ops mtk_vdec_ioctl_ops and v4l2_m2m_ops mtk_vdec_m2m_ops to mtk_vcodec_dec.h. If a variable is defined in foo.c, its declaration should be in foo.h.\n\nAlso move v4l2_ioctl_ops mtk_venc_ioctl_ops and mtk_venc_m2m_ops to mtk_vcodec_enc.h.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f6d77e67",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Not used. Remove.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_96dc0a8e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "V4L2_PIX_FMT_YUV420 only has one physical plane. Same for V4L2_PIX_FMT_YVU420, V4L2_PIX_FMT_NV12, and V4L2_PIX_FMT_NV21. Still not fixed.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_d6d2827a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Can we use MTK_VENC_MAX_W, MTK_VENC_MAX_H, MTK_VENC_MIN_W, and  MTK_VENC_MIN_H?\n\nWhy this is 1088 and MTK_VENC_MAX_H is 1080?\n\nWhy min is 160x128 here and MTK_VENC_MIN_W/H are 32x32?",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f603fea5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "V4L2_CID_MPEG_VIDEO_H264_I_PERIOD is period between I frames. V4L2_CID_MPEG_VIDEO_GOP_SIZE is period between IDR frames. So we shouldn\u0027t set IDR period when userspace requests \nV4L2_CID_MPEG_VIDEO_H264_I_PERIOD. Right?\n\nAn IDR frame, which stands for Instantaneous Decoding Refresh is an I-frame after which no prior frames are referenced. This means that a stream can be restarted from an IDR frame without the need to store or decode any previous frames.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f658ded3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/MTK_ENCODE_PARAM_FRAME_TYPE/MTK_ENCODE_PARAM_FORCE_INTRA/",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_96088ac4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "print an error?",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_56f3d2fe",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "struct file *file not used. remove.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_b60d86d3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/out/output_queue/ so it\u0027s more readable.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_76f04ef1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Let\u0027s memset f-\u003ereserved to 0.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_16fd5ac8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Move this if at the beginning. We don\u0027t need to check it every time in the loop.\n\nif (fsize-\u003eindex !\u003d 0)\n  return -EINVAL;\n\nfor (i \u003d 0; i \u003c NUM_SUPPORTED_FRAMESIZE; ++i) {\n  ...\n}",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_16147ace",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Can we use DIV_ROUND_UP(pic_width, 16)?",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_561af200",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "y_pitch_w_div16 and c_pitch_w_div16 are the same. Why not merge them to one variable  -- pitch_w_div16?",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f62a1e18",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/(pic_height + 31) / 32/DIV_ROUND_UP(pic_height, 32)/\n\nSame for line 321, 333, 338, and 343.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_361176df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "sizeimage[0] and bytesperline[0] are the same for both cases. Extract them and move to line 313 (before if).",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_961f2af1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "sizeimage[1] \u003d sizeimage[2] \u003d\n\nsizeimage[1] and sizeimage[2] are the same. Remove line 342-346.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_d6afe2c7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Move line 360-363 to V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE. According to v4l2 spec, set pix_fmt_mp-\u003eheight and pix_fmt_mp-\u003ewidth to 0 for V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_36e41624",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Remove this line. Set it in the next line directly.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_76da8e60",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Remove this line. Set it in the next line directly.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_f6cd3eac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Use MTK_VENC_MAX_W and MTK_VENC_MAX_H?",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_96a96ac5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Per spec, the driver should set the coded size in pix_fmt_mp-\u003ewidth and pix_fmt_mp-\u003eheight. Since the buffers have extra paddings, the driver should use sizeimage/bytesperline to calculate the final pix_fmt_mp-\u003ewidth and pix_fmt_mp-\u003eheight.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_b6d7c636",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. line 404 already clears the memory.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_964dea14",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 184
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "There are too many names -- gop_size, I_FRAME_INTERVAL, and INTRA_PERIOD. Please change VENC_SET_PARAM_I_FRAME_INTERVAL to VENC_SET_PARAM_INTRA_PERIOD or change MTK_ENCODE_PARAM_INTRA_PERIOD to MTK_ENCODE_PARAM_I_FRAME_INTERVAL.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_76236ea0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/b/vb/. Add |list|",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_1620fa90",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/before encode/before encoding/",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_361df653",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "The type shouldn\u0027t be enum mtk_encode_param because multiple bits can be set.\n\ns/enum mtk_encode_param/u32/",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_1676ba64",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "Some functions start with mtk_vcodec_enc_ and some start with mtk_venc_. Please choose one and be consistent.",
+      "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7253944_567c3246",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.h",
+        "patchSetId": 184
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-10T09:43:07Z",
+      "side": 1,
+      "message": "s/void *priv/struct mtk_vcodec_ctx *ctx/ to be consistent with other functions.",
       "revId": "8c322e310e6813be9c2d0d8b19ae2a2fc82df741",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3703f592_554f7638",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000971
+      },
+      "writtenOn": "2016-03-10T06:15:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t handle overflow correctly.  If val is very large, dev_count + val will wrap around, and this check will fail.\n\nYou also have a (harmless) off-by-1 mistake, because you don\u0027t allow the user to raise the device count to max.\n\nPlease write this like I suggested:\n\n    val \u003e EVDI_DEVICE_COUNT_MAX - evdi_context.dev_count",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "5d364b08091762d10c7277f4c4c506d8b8f90b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

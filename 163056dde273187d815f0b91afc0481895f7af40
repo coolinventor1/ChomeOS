@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_55a8ecea",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done. Removed.",
+      "parentUuid": "1774317a_d58a3c9b",
+      "range": {
+        "startLine": 766,
+        "startChar": 26,
+        "endLine": 766,
+        "endChar": 43
+      },
+      "revId": "163056dde273187d815f0b91afc0481895f7af40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_b585c08c",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 71
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-11T11:55:22Z",
       "side": 1,
       "message": "I\u0027m confused that CMDQ_INST_SIZE declare one cmdq instruction is 64-bit but use 32-bit to calculate command number here.",
+      "range": {
+        "startLine": 778,
+        "startChar": 1,
+        "endLine": 778,
+        "endChar": 50
+      },
+      "revId": "163056dde273187d815f0b91afc0481895f7af40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_75a5e80f",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done. Document it in cmdq_task.",
+      "parentUuid": "1774317a_b585c08c",
       "range": {
         "startLine": 778,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_952c444e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_359290ce",
+      "range": {
+        "startLine": 1185,
+        "startChar": 9,
+        "endLine": 1185,
+        "endChar": 11
+      },
+      "revId": "163056dde273187d815f0b91afc0481895f7af40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_1552f4de",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 71
@@ -82,6 +154,30 @@
       "writtenOn": "2016-03-11T11:55:22Z",
       "side": 1,
       "message": "This statement is redundant.",
+      "range": {
+        "startLine": 2264,
+        "startChar": 1,
+        "endLine": 2264,
+        "endChar": 49
+      },
+      "revId": "163056dde273187d815f0b91afc0481895f7af40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_b53140a3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 71
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_1552f4de",
       "range": {
         "startLine": 2264,
         "startChar": 1,

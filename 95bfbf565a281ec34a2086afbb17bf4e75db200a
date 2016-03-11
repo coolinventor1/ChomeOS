@@ -52,6 +52,24 @@
       "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_f50d78d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147489
+      },
+      "writtenOn": "2016-03-11T17:10:12Z",
+      "side": 1,
+      "message": "In our protocol, product name means hardware(touchscreen panel module) name or hardware version. It\u0027s not for IC model name. This is a proper use of product name.",
+      "parentUuid": "3703f592_4cab73e9",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

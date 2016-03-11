@@ -70,6 +70,24 @@
       "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_730372f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-11T18:00:22Z",
+      "side": 1,
+      "message": "OK, in this case please add a comment to the code to that effect and loop through upstream.",
+      "parentUuid": "1774317a_f50d78d2",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

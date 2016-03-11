@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_55038cf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1107450
+      },
+      "writtenOn": "2016-03-11T09:40:43Z",
+      "side": 1,
+      "message": "\"CHROMIUM: config: enable S5P-JPEG on exynos platforms again\" is enough",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "2cbec39d4331e84bb4b7c3a9505ee6fc4e63fc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

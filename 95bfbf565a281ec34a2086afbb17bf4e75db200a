@@ -88,6 +88,24 @@
       "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_751168de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1103689
+      },
+      "writtenOn": "2016-03-11T22:39:41Z",
+      "side": 1,
+      "message": "We may still need hw_version info for gooftool.\nIf this CL is not right for it, could you provide guidance for us?\nthanks.",
+      "parentUuid": "b7d7e57d_730372f3",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

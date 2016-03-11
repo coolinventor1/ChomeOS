@@ -400,6 +400,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_15ae74f9",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e961fc_5720a481",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 707,
+        "endChar": 9
+      },
+      "revId": "7d879eb14b369de826d7ae86e1827c52f2894984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620cc9c0_0dca1564",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 61
@@ -458,6 +482,30 @@
       "writtenOn": "2016-03-01T04:17:13Z",
       "side": 1,
       "message": "simplify the driver by removing all of this parsing just for printing error messages.",
+      "range": {
+        "startLine": 981,
+        "startChar": 0,
+        "endLine": 1050,
+        "endChar": 1
+      },
+      "revId": "7d879eb14b369de826d7ae86e1827c52f2894984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_35ab70ea",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-11T13:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e961fc_371d2046",
       "range": {
         "startLine": 981,
         "startChar": 0,

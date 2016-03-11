@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_73bed2f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-11T18:58:43Z",
+      "side": 1,
+      "message": "That should go in a separate patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "b2cb2f31f58a0e4383e7edd192f1b6cb591b335d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_d3ae9ec9",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-11T18:58:43Z",
+      "side": 1,
+      "message": "You\u0027ll also need to add an entry for getgroups32 to the compat table.",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 64
+      },
+      "revId": "b2cb2f31f58a0e4383e7edd192f1b6cb591b335d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

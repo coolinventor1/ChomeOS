@@ -106,6 +106,24 @@
       "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_a49f5e89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-12T01:59:49Z",
+      "side": 1,
+      "message": "As I mentioned, let\u0027s add a comment that product name is hw version here and send the patch upstream and pick it up form there as opposed to carrying CHROMIUM-only patch.",
+      "parentUuid": "1774317a_751168de",
+      "revId": "95bfbf565a281ec34a2086afbb17bf4e75db200a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

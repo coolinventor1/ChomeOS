@@ -100,6 +100,12 @@ struct hdac_hdmi_priv {
 	int num_pin;
 	int num_cvt;
 	struct mutex pin_mutex;
+
+	/*
+	 * Set to 1 if codec not runtime suspended when entering S3.
+	 * Else keep it zero.
+	 */
+	bool pm_status;
 };
 
 static inline struct hdac_ext_device *to_hda_ext_device(struct device *dev)
@@ -1423,16 +1429,90 @@ static int hdmi_codec_remove(struct snd_soc_codec *codec)
 }
 
 #ifdef CONFIG_PM
+static int hdmi_enable_codec_power(struct hdac_device *hdac)
+{
+	struct hdac_bus *bus = hdac->bus;
+	unsigned long timeout;
+	int err;
+
+	err = snd_hdac_display_power(bus, true);
+	if (err < 0) {
+		dev_err(bus->dev,
+			"Can't turn ON i915 display pwr, err: %d\n",
+			err);
+		return err;
+	}
+
+	/* Power down afg */
+	if (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D0)) {
+		snd_hdac_codec_write(hdac, hdac->afg, 0,
+			AC_VERB_SET_POWER_STATE, AC_PWRST_D0);
+
+		/* Wait till power state is set to D3 */
+		timeout = jiffies + msecs_to_jiffies(1000);
+		while (!snd_hdac_check_power_state(hdac,
+				hdac->afg, AC_PWRST_D0) &&
+				time_before(jiffies, timeout)) {
+
+			msleep(50);
+		}
+	}
+
+	return 0;
+}
+
+static int hdmi_disable_codec_power(struct hdac_device *hdac)
+{
+	struct hdac_bus *bus = hdac->bus;
+	unsigned long timeout;
+	int err;
+
+	/* Power down afg */
+	if (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D3)) {
+		snd_hdac_codec_write(hdac, hdac->afg, 0,
+			AC_VERB_SET_POWER_STATE, AC_PWRST_D3);
+
+		/* Wait till power state is set to D3 */
+		timeout = jiffies + msecs_to_jiffies(1000);
+		while (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D3) &&
+				time_before(jiffies, timeout)) {
+
+			msleep(50);
+		}
+	}
+
+	err = snd_hdac_display_power(bus, false);
+	if (err < 0)
+		dev_err(bus->dev,
+			"Can't turn OFF i915 display pwr, err: %d\n",
+			err);
+
+	return err;
+}
+
+static int hdmi_codec_prepare(struct device *dev)
+{
+	struct hdac_ext_device *edev = to_hda_ext_device(dev);
+	struct hdac_device *hdac = &edev->hdac;
+	struct hdac_hdmi_priv *hdmi = edev->private_data;
+
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	hdmi->pm_status = 1;
+
+	return hdmi_disable_codec_power(hdac);
+}
+
 static void hdmi_codec_complete(struct device *dev)
 {
 	struct hdac_ext_device *edev = to_hda_ext_device(dev);
 	struct hdac_hdmi_priv *hdmi = edev->private_data;
 	struct hdac_hdmi_pin *pin;
 	struct hdac_device *hdac = &edev->hdac;
-	struct hdac_bus *bus = hdac->bus;
-	int err;
 	unsigned long timeout;
 
+	pm_runtime_disable(dev);
 	hdac_hdmi_skl_enable_all_pins(&edev->hdac);
 	hdac_hdmi_skl_enable_dp12(&edev->hdac);
 
@@ -1460,16 +1540,16 @@ static void hdmi_codec_complete(struct device *dev)
 
 	/*
 	 * Codec power is turned ON during controller resume.
-	 * Turn it OFF here
+	 * Turn it OFF here. Also set the AFG state to D3.
 	 */
-	err = snd_hdac_display_power(bus, false);
-	if (err < 0) {
-		dev_warn(bus->dev,
-			"Cannot turn OFF display power on i915, err: %d\n",
-			err);
-	}
+	if (!hdmi->pm_status)
+		hdmi_disable_codec_power(hdac);
+
+	hdmi->pm_status = 0;
+	pm_runtime_enable(dev);
 }
 #else
+#define hdmi_codec_prepare NULL
 #define hdmi_codec_complete NULL
 #endif
 
@@ -1560,8 +1640,6 @@ static int hdac_hdmi_runtime_suspend(struct device *dev)
 	struct hdac_ext_device *edev = to_hda_ext_device(dev);
 	struct hdac_device *hdac = &edev->hdac;
 	struct hdac_bus *bus = hdac->bus;
-	unsigned long timeout;
-	int err;
 
 	dev_dbg(dev, "Enter: %s\n", __func__);
 
@@ -1569,27 +1647,7 @@ static int hdac_hdmi_runtime_suspend(struct device *dev)
 	if (!bus)
 		return 0;
 
-	/* Power down afg */
-	if (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D3)) {
-		snd_hdac_codec_write(hdac, hdac->afg, 0,
-			AC_VERB_SET_POWER_STATE, AC_PWRST_D3);
-
-		/* Wait till power state is set to D3 */
-		timeout = jiffies + msecs_to_jiffies(1000);
-		while (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D3)
-				&& time_before(jiffies, timeout)) {
-
-			msleep(50);
-		}
-	}
-
-	err = snd_hdac_display_power(bus, false);
-	if (err < 0) {
-		dev_err(bus->dev, "Cannot turn on display power on i915\n");
-		return err;
-	}
-
-	return 0;
+	return hdmi_disable_codec_power(&edev->hdac);
 }
 
 static int hdac_hdmi_runtime_resume(struct device *dev)
@@ -1605,19 +1663,12 @@ static int hdac_hdmi_runtime_resume(struct device *dev)
 	if (!bus)
 		return 0;
 
-	err = snd_hdac_display_power(bus, true);
-	if (err < 0) {
-		dev_err(bus->dev, "Cannot turn on display power on i915\n");
+	err = hdmi_enable_codec_power(hdac);
+	if (err < 0)
 		return err;
-	}
 
 	hdac_hdmi_skl_enable_all_pins(&edev->hdac);
 	hdac_hdmi_skl_enable_dp12(&edev->hdac);
-
-	/* Power up afg */
-	if (!snd_hdac_check_power_state(hdac, hdac->afg, AC_PWRST_D0))
-		snd_hdac_codec_write(hdac, hdac->afg, 0,
-			AC_VERB_SET_POWER_STATE, AC_PWRST_D0);
 
 	return 0;
 }
@@ -1628,6 +1679,7 @@ static int hdac_hdmi_runtime_resume(struct device *dev)
 
 static const struct dev_pm_ops hdac_hdmi_pm = {
 	SET_RUNTIME_PM_OPS(hdac_hdmi_runtime_suspend, hdac_hdmi_runtime_resume, NULL)
+	.prepare = hdmi_codec_prepare,
 	.complete = hdmi_codec_complete,
 };
 

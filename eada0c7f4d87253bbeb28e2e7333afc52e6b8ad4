@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_f5a9f8ba",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T01:59:36Z",
+      "side": 1,
+      "message": "Useless, remove it.",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_78b07d07",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T01:59:36Z",
+      "side": 1,
+      "message": "I think the correct statement is\n\n} else if ((cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1) \u003d\u003d\n\t\t\tthread-\u003ewait_cookie) {",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1224,
+        "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_98bb99eb",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T01:59:36Z",
+      "side": 1,
+      "message": "I think the correct statement is\n\n} else if ((cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1) \u003d\u003d\n\t\t\tthread-\u003ewait_cookie) {",
+      "range": {
+        "startLine": 1270,
+        "startChar": 0,
+        "endLine": 1271,
+        "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

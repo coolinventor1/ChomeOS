@@ -2030,6 +2030,8 @@ int mwifiex_sta_init_cmd(struct mwifiex_private *priv, u8 first_sta)
 	enum state_11d_t state_11d;
 	struct mwifiex_ds_11n_tx_cfg tx_cfg;
 	u8 sdio_sp_rx_aggr_enable;
+	int data;
+	u8 should_put_of_node = false;
 
 	if (first_sta) {
 		if (priv->adapter->iface_type == MWIFIEX_PCIE) {
@@ -2050,11 +2052,28 @@ int mwifiex_sta_init_cmd(struct mwifiex_private *priv, u8 first_sta)
 		 * The cal-data can be read from device tree and/or
 		 * a configuration file and downloaded to firmware.
 		 */
-		adapter->dt_node =
+		if (priv->adapter->iface_type == MWIFIEX_SDIO &&
+		    adapter->dev->of_node) {
+			adapter->dt_node = adapter->dev->of_node;
+		} else {
+			adapter->dt_node =
 				of_find_node_by_name(NULL, "marvell_cfgdata");
+			should_put_of_node = true;
+		}
+
 		if (adapter->dt_node) {
+			if (of_property_read_u32(adapter->dt_node,
+						 "marvell,wakeup-pin",
+						 &data) == 0) {
+				pr_debug("Wakeup pin = 0x%x\n", data);
+				adapter->hs_cfg.gpio = data;
+			}
+
 			ret = mwifiex_dnld_dt_cfgdata(priv, adapter->dt_node,
 						      "marvell,caldata");
+			/* Decrease refcount for of_find_node_by_name case */
+			if (should_put_of_node)
+				of_node_put(adapter->dt_node);
 			if (ret)
 				return -1;
 		}

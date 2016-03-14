@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "1774317a_38f6053e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T10:12:28Z",
+      "side": 1,
+      "message": "You can shrink the code as\n\n\tint to_id, from_id;\n\tstruct cmdq_task *task;\n\tu32 *task_base;\n\n\tto_id \u003d prev_id + 1;\n\tif (thread-\u003ecur_task[to_id])\n\t\treturn;\n\n\tthread-\u003enext_cookie--;\n\tfrom_id \u003d (to_id + 1) % CMDQ_MAX_TASK_IN_THREAD;\n\tfor (; from_id !\u003d prev_id; from_id \u003d (from_id + 1) % CMDQ_MAX_TASK_IN_THREAD)\n\t\tif (thread-\u003ecur_task[from_id]) {\n\t\t\tthread-\u003ecur_task[to_id] \u003d thread-\u003ecur_task[from_id];\n\n\t\t\ttask \u003d thread-\u003ecur_task[from_id];\n\t\t\ttask_base \u003d task-\u003eva_base;\n\t\t\tif ((task_base[task-\u003enum_cmd - 1] \u003d\u003d CMDQ_JUMP_BY_OFFSET) \u0026\u0026\n\t\t\t    (task_base[task-\u003enum_cmd - 2] \u003d\u003d CMDQ_JUMP_TO_BEGIN)) {\n\t\t\t\t/* We reached the last task */\n\t\t\t\tbreak;\n\t\t\t}\n\n\t\t\tto_id \u003d (to_id + 1) % CMDQ_MAX_TASK_IN_THREAD;\n\t\t} else\t\n\t\t\tthread-\u003enext_cookie--;",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 38
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_78b07d07",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72

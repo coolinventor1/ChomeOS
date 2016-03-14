@@ -45,6 +45,52 @@
       "revId": "29c22f3b2ed00a3f7fbd202510ff070f09dafc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_e78795cf",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2510,
+      "author": {
+        "id": 1127214
+      },
+      "writtenOn": "2016-03-14T21:38:26Z",
+      "side": 1,
+      "message": "\u0027response\u0027 is not used.",
+      "range": {
+        "startLine": 2510,
+        "startChar": 10,
+        "endLine": 2510,
+        "endChar": 11
+      },
+      "revId": "29c22f3b2ed00a3f7fbd202510ff070f09dafc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_a7dabde8",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1127214
+      },
+      "writtenOn": "2016-03-14T21:38:26Z",
+      "side": 1,
+      "message": "0x9A is duplicate of EC_CMD_USB_MUX. 0xa9 ~ 0xaf are available.",
+      "range": {
+        "startLine": 2513,
+        "startChar": 1,
+        "endLine": 2513,
+        "endChar": 7
+      },
+      "revId": "29c22f3b2ed00a3f7fbd202510ff070f09dafc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

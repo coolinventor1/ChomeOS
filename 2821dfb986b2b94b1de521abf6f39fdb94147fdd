@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1774317a_b81215a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-14T03:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_b56ce09c",
+      "revId": "2821dfb986b2b94b1de521abf6f39fdb94147fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_d5615ca3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_18022959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-14T03:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_d5615ca3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "2821dfb986b2b94b1de521abf6f39fdb94147fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_f56658b8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2016-03-11T12:16:33Z",
       "side": 1,
       "message": "Move this under the (cherry pick ...)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "2821dfb986b2b94b1de521abf6f39fdb94147fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_f80c8d8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-14T03:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_f56658b8",
       "range": {
         "startLine": 19,
         "startChar": 0,

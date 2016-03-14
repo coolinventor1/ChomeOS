@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_2acdf47f",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-14T23:04:26Z",
+      "side": 1,
+      "message": "is it more work to use 4 address  format (as opposed to 6 address format) for test frames  on tx side as opposed to this change ?",
+      "revId": "e682c7a4bc303b984c36853b151ef84df8ae5dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

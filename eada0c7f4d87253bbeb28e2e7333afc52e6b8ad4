@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "1774317a_78c15df8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T08:33:49Z",
+      "side": 1,
+      "message": "You can shrink these code by\n\nu32 new_wait_cookie \u003d (cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1);\n\nfor (inner \u003d (thread-\u003ewait_cookie % CMDQ_MAX_TASK_IN_THREAD); inner !\u003d (new_wait_cookie % CMDQ_MAX_TASK_IN_THREAD); inner \u003d (inner + 1) % CMDQ_MAX_TASK_IN_THREAD) {",
+      "range": {
+        "startLine": 1221,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 13
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_98bb99eb",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -133,6 +156,29 @@
         "startChar": 0,
         "endLine": 1271,
         "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_38c7e510",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-14T08:33:49Z",
+      "side": 1,
+      "message": "You can shrink these code by\n\nu32 new_wait_cookie \u003d (cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1);\n\nfor (i \u003d (thread-\u003ewait_cookie % CMDQ_MAX_TASK_IN_THREAD); i !\u003d (new_wait_cookie % CMDQ_MAX_TASK_IN_THREAD); i \u003d (i + 1) % CMDQ_MAX_TASK_IN_THREAD) {",
+      "range": {
+        "startLine": 1268,
+        "startChar": 0,
+        "endLine": 1285,
+        "endChar": 9
       },
       "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

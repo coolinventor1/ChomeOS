@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_b8ebf5cb",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-03-14T02:47:28Z",
+      "side": 1,
+      "message": "Is the \"end \u003c 4 * sizeof(u32)\" checking the overflow case of \"end\"?",
+      "revId": "8b81a5f9046fc43341ddfd7d2a16265c9be9ecf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

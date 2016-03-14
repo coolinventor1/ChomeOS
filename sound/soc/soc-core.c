@@ -1101,7 +1101,8 @@ static int soc_probe_component(struct snd_soc_card *card,
 	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(component);
 	struct snd_soc_dai *dai;
 	int ret;
-
+	printk(KERN_DEBUG, "HP: soc_probe_component: %s: card=%p\n",
+		component->name, component->card);
 	if (!strcmp(component->name, "snd-soc-dummy") || component->probed)
 		return 0;
 
@@ -2673,7 +2674,8 @@ static int snd_soc_component_initialize(struct snd_soc_component *component,
 
 	INIT_LIST_HEAD(&component->dai_list);
 	mutex_init(&component->io_mutex);
-
+	printk(KERN_DEBUG, "HP: snd_soc_component_initialize: %s: card=%p\n",
+		component->name, component->card);
 	return 0;
 }
 

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1774317a_388a85d9",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 149
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-14T09:04:06Z",
+      "side": 1,
+      "message": "There\u0027s only one config CONFIG_VIDEO_MEDIATEK_VCODEC. mtk-vcodec-common.o shouldn\u0027t be duplicated. Remove one mtk-vcodec-common.o.\n\nobj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) +\u003d mtk-vcodec-dec.o \\\n  mtk-vcodec-enc.o \\\n  mtk-vcodec-common.o",
+      "revId": "82c61b0e986a671b832b6cefdec032d3e7f4cb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_d8635119",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 149

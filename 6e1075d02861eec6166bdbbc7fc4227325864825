@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_3479dd56",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-03-14T19:27:53Z",
+      "side": 1,
+      "message": "You should make this function (and cros_ec_get_mask()) return an error status so that you can distinguish failures from a legitimate \u00270\u0027 mask.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "6e1075d02861eec6166bdbbc7fc4227325864825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_f46625b8",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-03-14T19:27:53Z",
+      "side": 1,
+      "message": "You will need to skip calling cros_ec_set_wake_mask() in the case your initial host command fails.",
+      "range": {
+        "startLine": 708,
+        "startChar": 10,
+        "endLine": 708,
+        "endChar": 31
+      },
+      "revId": "6e1075d02861eec6166bdbbc7fc4227325864825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_f4e1054a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-03-14T19:27:53Z",
+      "side": 1,
+      "message": "Is this in the critical path for resume? We don\u0027t want to waste time with these host commands for platforms which don\u0027t need them. Consider adding a new EC_FEATURE for S0ix support, which we can query once at boot to determine if these extra suspend / resume steps are necessary.",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 757,
+        "endChar": 46
+      },
+      "revId": "6e1075d02861eec6166bdbbc7fc4227325864825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_98ae3964",
+        "filename": "drivers/media/platform/mtk-vcodec/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-14T07:53:35Z",
+      "side": 1,
+      "message": "Why do you add this twice?",
+      "range": {
+        "startLine": 4,
+        "startChar": 56,
+        "endLine": 4,
+        "endChar": 75
+      },
+      "revId": "0db87634b2527f1d61daf3cbc97f50b42b5c79e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_f8bd6d94",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-14T07:53:35Z",
+      "side": 1,
+      "message": "Why are you reverting CL:329610?\n\nIs olofj ok with this?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "0db87634b2527f1d61daf3cbc97f50b42b5c79e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

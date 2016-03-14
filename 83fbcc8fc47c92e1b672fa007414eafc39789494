@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_d417a188",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-14T18:09:06Z",
+      "side": 1,
+      "message": "You\u0027ll need to #define __NR_compat_getgroups32 for x86 - see the big list of #defines near the top of this file.",
+      "range": {
+        "startLine": 915,
+        "startChar": 22,
+        "endLine": 915,
+        "endChar": 33
+      },
+      "revId": "83fbcc8fc47c92e1b672fa007414eafc39789494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

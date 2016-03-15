@@ -71,6 +71,8 @@ struct nvkm_vma {
 
 	/* Memory type for partial mapping */
 	u32 memtype;
+
+	bool unmap_pending;
 };
 
 struct nvkm_dirty_vma {

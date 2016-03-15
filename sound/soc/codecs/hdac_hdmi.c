@@ -100,12 +100,6 @@ struct hdac_hdmi_priv {
 	int num_pin;
 	int num_cvt;
 	struct mutex pin_mutex;
-
-	/*
-	 * Set to 1 if codec not runtime suspended when entering S3.
-	 * Else keep it zero.
-	 */
-	bool pm_status;
 };
 
 static inline struct hdac_ext_device *to_hda_ext_device(struct device *dev)
@@ -1494,12 +1488,11 @@ static int hdmi_codec_prepare(struct device *dev)
 {
 	struct hdac_ext_device *edev = to_hda_ext_device(dev);
 	struct hdac_device *hdac = &edev->hdac;
-	struct hdac_hdmi_priv *hdmi = edev->private_data;
 
-	if (pm_runtime_suspended(dev))
+	pm_runtime_disable(dev);
+	if (pm_runtime_status_suspended(dev))
 		return 0;
 
-	hdmi->pm_status = 1;
 
 	return hdmi_disable_codec_power(hdac);
 }
@@ -1512,7 +1505,6 @@ static void hdmi_codec_complete(struct device *dev)
 	struct hdac_device *hdac = &edev->hdac;
 	unsigned long timeout;
 
-	pm_runtime_disable(dev);
 	hdac_hdmi_skl_enable_all_pins(&edev->hdac);
 	hdac_hdmi_skl_enable_dp12(&edev->hdac);
 
@@ -1542,10 +1534,9 @@ static void hdmi_codec_complete(struct device *dev)
 	 * Codec power is turned ON during controller resume.
 	 * Turn it OFF here. Also set the AFG state to D3.
 	 */
-	if (!hdmi->pm_status)
+	if (pm_runtime_status_suspended(dev))
 		hdmi_disable_codec_power(hdac);
 
-	hdmi->pm_status = 0;
 	pm_runtime_enable(dev);
 }
 #else

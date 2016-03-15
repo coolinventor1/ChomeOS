@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_db57cbce",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_f5a9f8ba",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_18db0935",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-14T03:12:30Z",
       "side": 1,
       "message": "cmdq_events is used only in cmdq_event_reset(), why reset these three? Remove these three and nothing change.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_fb5c87f5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_18db0935",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_1b5223df",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_f83f2d0a",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 47
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_38d8c535",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -82,6 +154,30 @@
       "writtenOn": "2016-03-14T03:12:30Z",
       "side": 1,
       "message": "Don\u0027 put improper events in cmdq_events[] and remove this check.",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 9
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_3b4fdf39",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_38d8c535",
       "range": {
         "startLine": 353,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_5b4c9b42",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_38f6053e",
+      "range": {
+        "startLine": 608,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 38
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_78b07d07",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -128,6 +248,30 @@
       "writtenOn": "2016-03-14T01:59:36Z",
       "side": 1,
       "message": "I think the correct statement is\n\n} else if ((cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1) \u003d\u003d\n\t\t\tthread-\u003ewait_cookie) {",
+      "range": {
+        "startLine": 1223,
+        "startChar": 0,
+        "endLine": 1224,
+        "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_7b495731",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_78b07d07",
       "range": {
         "startLine": 1223,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_9b80f37d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_78c15df8",
+      "range": {
+        "startLine": 1221,
+        "startChar": 0,
+        "endLine": 1238,
+        "endChar": 13
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_98bb99eb",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_bb85af8c",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_98bb99eb",
+      "range": {
+        "startLine": 1270,
+        "startChar": 0,
+        "endLine": 1271,
+        "endChar": 25
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_38c7e510",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 72
@@ -197,6 +389,30 @@
       "writtenOn": "2016-03-14T08:33:49Z",
       "side": 1,
       "message": "You can shrink these code by\n\nu32 new_wait_cookie \u003d (cookie + 1) % (CMDQ_MAX_COOKIE_VALUE + 1);\n\nfor (i \u003d (thread-\u003ewait_cookie % CMDQ_MAX_TASK_IN_THREAD); i !\u003d (new_wait_cookie % CMDQ_MAX_TASK_IN_THREAD); i \u003d (i + 1) % CMDQ_MAX_TASK_IN_THREAD) {",
+      "range": {
+        "startLine": 1268,
+        "startChar": 0,
+        "endLine": 1285,
+        "endChar": 9
+      },
+      "revId": "eada0c7f4d87253bbeb28e2e7333afc52e6b8ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_db8a6b9b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_38c7e510",
       "range": {
         "startLine": 1268,
         "startChar": 0,

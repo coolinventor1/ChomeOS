@@ -16,6 +16,24 @@
       "revId": "e682c7a4bc303b984c36853b151ef84df8ae5dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cf5ee3b_df9e7b29",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2016-03-15T15:45:03Z",
+      "side": 1,
+      "message": "In my testing I found that even without the injected packet change, proxy table would contain mesh points as long as there are 5 or 6 address frames with one end terminating at a mesh point. For example, if I ssh into a mesh point, or if I curl a diag report. To avoid mesh points ending up in proxy tables in all cases, I had to move the check to rx path.\n\nThe code path only executes in exception path (no mppath case). If there are reasonably low amount of locally terminated traffics, hopefully this won\u0027t create too much overhead.",
+      "parentUuid": "b7d7e57d_2acdf47f",
+      "revId": "e682c7a4bc303b984c36853b151ef84df8ae5dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

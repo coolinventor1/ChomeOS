@@ -745,6 +745,15 @@ static int mtk_mdp_m2m_open(struct file *file)
 			goto err_load_vpu;
 		}
 
+		ret = vpu_compare_version(mdp->vpu_dev, MTK_MDP_VPU_VERSION);
+		if (ret < 0) {
+			ret = -EINVAL;
+			dev_err(&mdp->pdev->dev,
+			"invalid vpu firmware, should be newer than %s\n",
+				MTK_MDP_VPU_VERSION);
+			goto err_load_vpu;
+		}
+
 		ret = mtk_mdp_vpu_register(mdp->pdev);
 		if (ret < 0) {
 			dev_err(&mdp->pdev->dev, "mdp_vpu register failed\n");

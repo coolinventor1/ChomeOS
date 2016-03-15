@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d7e57d_0040cf7f",
+        "filename": "drivers/dma/qcom_bam_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-15T17:26:11Z",
+      "side": 1,
+      "message": "AFAICT this 4-line sequence is not correct.\n\nDocumentation/memory-barriers.txt says writeX_relaxed() is not ordered WRT normal memory accesses NOR LOCK/UNLOCK operations. This means the writel_relaxed() is not constrained by either the LOCK or UNLOCK operations.\n\nPlease add a follow up patch to either add a comment explaining why it works correctly, add wmb() (if that works), or use writel() instead.",
+      "revId": "f8f7542a8bfd4c0cfa975c2cfab23b6c4b3ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7d7e57d_4042c788",
+        "filename": "drivers/dma/qcom_bam_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-15T17:26:11Z",
+      "side": 1,
+      "message": "Same thing as for bam_pause().",
+      "revId": "f8f7542a8bfd4c0cfa975c2cfab23b6c4b3ba834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

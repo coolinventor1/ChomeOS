@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_db40ab14",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "HW cookie hold the cookie of latest done task, so we expect the cookie of current running task is HW cookie + 1.",
+      "parentUuid": "d7253944_53c764b8",
+      "range": {
+        "startLine": 1113,
+        "startChar": 1,
+        "endLine": 1113,
+        "endChar": 45
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_b33b5880",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 68
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_3b28bf63",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "loop is used to prevent from getting the same task.",
+      "parentUuid": "d7253944_b33b5880",
+      "range": {
+        "startLine": 1228,
+        "startChar": 1,
+        "endLine": 1228,
+        "endChar": 41
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_93d2dc47",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 68
@@ -59,6 +107,30 @@
       "writtenOn": "2016-03-09T08:43:32Z",
       "side": 1,
       "message": "Why sync error-checking in async function? In cmdq_task_exec_async_impl(), only change task-\u003etask_state from TASK_STATE_WAITING to TASK_STATE_BUSY. I think there is async error-checking in other place and error-checking here is redundant.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 0,
+        "endLine": 1628,
+        "endChar": 2
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5b357bb6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_93d2dc47",
       "range": {
         "startLine": 1624,
         "startChar": 0,
@@ -129,6 +201,30 @@
       "writtenOn": "2016-03-10T09:31:09Z",
       "side": 1,
       "message": "This is already deal in cmdq_irq_handler(), why deal this in normal thread context?",
+      "range": {
+        "startLine": 1809,
+        "startChar": 0,
+        "endLine": 1815,
+        "endChar": 63
+      },
+      "revId": "4440c6703953b1d5bcdf62938b9f73573627d46a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_bb620fb6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-15T11:15:08Z",
+      "side": 1,
+      "message": "This is used to process any pending IRQ in error handling.",
+      "parentUuid": "d7253944_96d2ca47",
       "range": {
         "startLine": 1809,
         "startChar": 0,

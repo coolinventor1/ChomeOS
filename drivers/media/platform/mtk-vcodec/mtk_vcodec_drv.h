@@ -29,12 +29,11 @@
 #define MTK_VIDEO_MAX_FRAME	32
 
 #define MTK_VCODEC_DRV_NAME	"mtk_vcodec_drv"
+#define MTK_VCODEC_DEC_NAME	"mtk-vcodec-dec" 
 #define MTK_VCODEC_ENC_NAME	"mtk-vcodec-enc"
 #define MTK_PLATFORM_STR	"platform:mt8173"
 
-
 #define MTK_VCODEC_MAX_PLANES	3
-
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
 
@@ -196,6 +195,29 @@ struct mtk_vcodec_pm {
 	struct mtk_vcodec_dev	*mtkdev;
 };
 
+/**
+ * struct vdec_pic_info  - picture size information
+ * @pic_w   : picture width
+ * @pic_h   : picture height
+ * @buf_w   : picture buffer width (16 aligned up from pic_w)
+ * @buf_h   : picture buffer heiht (32 aligned up from pic_h)
+ * @y_bs_sz : Y bitstream size
+ * @c_bs_sz : CbCr bitstream size
+ * @y_len_sz: Y length size
+ * @c_len_sz: CbCr length size
+ * E.g. suppose picture size is 176x144,
+ *      buffer size will be aligned to 176x160.
+ */
+struct vdec_pic_info {
+	unsigned int pic_w;
+	unsigned int pic_h;
+	unsigned int buf_w;
+	unsigned int buf_h;
+	unsigned int y_bs_sz;
+	unsigned int c_bs_sz;
+	unsigned int y_len_sz;
+	unsigned int c_len_sz;
+};
 
 /**
  * struct mtk_vcodec_ctx - Context (instance) private data.
@@ -239,9 +261,12 @@ struct mtk_vcodec_ctx {
 	enum mtk_encode_param param_change;
 	struct mtk_enc_params enc_params;
 
+	struct vdec_common_if *dec_if;
 	struct venc_common_if *enc_if;
 	unsigned long drv_handle;
 
+	struct vdec_pic_info picinfo;
+	int dpb_count;
 
 	int int_cond;
 	int int_type;
@@ -250,8 +275,11 @@ struct mtk_vcodec_ctx {
 
 	struct v4l2_ctrl_handler ctrl_hdl;
 
+	struct work_struct decode_work;
 	struct work_struct encode_work;
+	struct vdec_pic_info last_decoded_picinfo;
 
+	int decoded_frame_cnt;
 #if MTK_V4L2_BENCHMARK
 	unsigned int total_enc_dec_cnt;
 	unsigned int total_enc_dec_time;
@@ -312,8 +340,10 @@ struct mtk_vcodec_ctx {
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device	v4l2_dev;
+	struct video_device	*vfd_dec;
 	struct video_device	*vfd_enc;
 
+	struct v4l2_m2m_dev	*m2m_dev_dec;
 	struct v4l2_m2m_dev	*m2m_dev_enc;
 	struct platform_device	*plat_dev;
 	struct platform_device	*vpu_plat_dev;
@@ -326,6 +356,7 @@ struct mtk_vcodec_dev {
 	unsigned long	instance_mask;
 	int	num_instances;
 
+	struct workqueue_struct *decode_workqueue;
 	struct workqueue_struct *encode_workqueue;
 
 	int	int_cond;
@@ -337,6 +368,7 @@ struct mtk_vcodec_dev {
 	int	enc_irq;
 	int	enc_lt_irq;
 
+	struct mutex	dec_mutex;
 	struct mutex	enc_mutex;
 
 	struct mtk_vcodec_pm	pm;

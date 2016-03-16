@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_fea395c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T04:28:40Z",
+      "side": 1,
+      "message": "#address-cells \u003d \u003c1\u003e;\n#size-cells \u003d \u003c0\u003e;",
+      "revId": "fc271138f94b65a2a8444ff70d9fd4701ffb3fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9e94615f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T04:28:40Z",
+      "side": 1,
+      "message": "@0",
+      "revId": "fc271138f94b65a2a8444ff70d9fd4701ffb3fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_be991d98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T04:28:40Z",
+      "side": 1,
+      "message": "reg \u003d \u003c0x0\u003e;",
+      "revId": "fc271138f94b65a2a8444ff70d9fd4701ffb3fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_de9ed97c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-16T04:28:40Z",
+      "side": 1,
+      "message": "reg \u003d \u003c0x1\u003e;",
+      "revId": "fc271138f94b65a2a8444ff70d9fd4701ffb3fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -190,10 +190,32 @@ static int mtk_hdmi_ddc_read_msg(struct mtk_hdmi_ddc *ddc, struct i2c_msg *msg)
 	return 0;
 }
 
+	/*
+ * Note: offset must be 32-bit aligned.
+ */
+static inline void sif_write_bytes(struct mtk_hdmi_ddc *ddc, unsigned int offset,
+				   size_t count,
+    				   const u8 *val)
+{
+	size_t i;
+	for (i = 0; i < count; offset += 4) {
+		u32 tmp;
+		tmp = val[i++];
+		tmp |= (i < count) ? (val[i++] << 8) : 0;
+		tmp |= (i < count) ? (val[i++] << 16) : 0;
+		tmp |= (i < count) ? (val[i++] << 24) : 0;
+		writel(tmp, ddc->regs + offset);
+  }
+}
+
+
 static int mtk_hdmi_ddc_write_msg(struct mtk_hdmi_ddc *ddc, struct i2c_msg *msg)
 {
 	struct device *dev = ddc->adap.dev.parent;
 	u32 ack;
+	u8 write_len;
+	u8 unwrite_len;
+	char ack_len;
 
 	ddcm_trigger_mode(ddc, DDCM_START);
 	sif_write_mask(ddc, DDC_DDCMD0, DDCM_DATA0, 0, msg->addr << 1);
@@ -204,12 +226,26 @@ static int mtk_hdmi_ddc_write_msg(struct mtk_hdmi_ddc *ddc, struct i2c_msg *msg)
 
 	ack = sif_read_mask(ddc, DDC_DDCMCTL1, DDCM_ACK_MASK, DDCM_ACK_OFFSET);
 	dev_dbg(dev, "ack = %d\n", ack);
-
 	if (ack != 0x03) {
 		dev_err(dev, "i2c ack err!\n");
 		return -EIO;
 	}
 
+	unwrite_len = msg->len - 1;
+	while (unwrite_len > 0) {
+		write_len = unwrite_len > 8 ? 8 : unwrite_len;
+		sif_write_bytes(ddc, DDC_DDCMD0, write_len, &(msg->buf[msg->len - unwrite_len]));
+		sif_write_mask(ddc, DDC_DDCMCTL1, DDCM_PGLEN_MASK, DDCM_PGLEN_OFFSET, write_len - 1);
+		ddcm_trigger_mode(ddc, DDCM_WRITE_DATA);
+
+		ack = sif_read_mask(ddc, DDC_DDCMCTL1, DDCM_ACK_MASK, DDCM_ACK_OFFSET);
+		for (ack_len = 0; (ack & (1 << ack_len)) != 0 && ack_len < 8; ack_len++);
+		if (ack_len != write_len) {
+			dev_err(dev, "i2c ack err!\n");
+			return -EIO;
+		}
+		unwrite_len -= write_len;
+	}
 	return 0;
 }
 

@@ -23,6 +23,9 @@
 
 #define MT6397_RTC_BASE		0xe000
 #define MT6397_RTC_SIZE		0x3e
+#define RG_SRCLKPERI_HW_AUTO_EN BIT(11)
+#define SRCLKEN_PERI        BIT(0)
+#define VGP5_ON_HW_CTRL      BIT(11)
 
 static const struct resource mt6397_rtc_resources[] = {
 	{
@@ -235,6 +238,7 @@ static int mt6397_probe(struct platform_device *pdev)
 {
 	int ret;
 	struct mt6397_chip *mt6397;
+	unsigned int status;
 
 	mt6397 = devm_kzalloc(&pdev->dev, sizeof(*mt6397), GFP_KERNEL);
 	if (!mt6397)
@@ -262,6 +266,52 @@ static int mt6397_probe(struct platform_device *pdev)
 			ARRAY_SIZE(mt6397_devs), NULL, 0, NULL);
 	if (ret)
 		dev_err(&pdev->dev, "failed to add child devices: %d\n", ret);
+
+	dev_dbg(mt6397->dev, "MT6397 init for hardware mode\n");
+
+	ret = regmap_read(mt6397->regmap, MT6397_DIGLDO_CON30, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read DIGLDO_CON30 status: %d\n", ret);
+		return ret;
+	}
+	status |= VGP5_ON_HW_CTRL;
+	regmap_write(mt6397->regmap, MT6397_DIGLDO_CON30, status);
+	regmap_read(mt6397->regmap, MT6397_DIGLDO_CON30, &status);
+	dev_err(mt6397->dev, "0x44c: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, MT6397_DIGLDO_CON23, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read DIGLDO_CON23 status: %d\n", ret);
+		return ret;
+	}
+	status = 0x69; //1.8v
+	regmap_write(mt6397->regmap, MT6397_DIGLDO_CON23, status);
+	regmap_read(mt6397->regmap, MT6397_DIGLDO_CON23, &status);
+	dev_err(mt6397->dev, "MT6397_DIGLDO_CON23: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, MT6397_DIGLDO_CON28, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read MT6397_DIGLD_CON28 status: %d\n", ret);
+		return ret;
+	}
+
+	status |= SRCLKEN_PERI; //srclken_peri
+	regmap_write(mt6397->regmap, MT6397_DIGLDO_CON28, status);
+	regmap_read(mt6397->regmap, MT6397_DIGLDO_CON28, &status);
+	dev_err(mt6397->dev, "0x448: %x\n", status);
+
+	regmap_read(mt6397->regmap, MT6397_DIGLDO_CON9, &status);
+	dev_err(mt6397->dev, "MT6397_DIGLDO_CON9: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, MT6397_TOP_CKCON1, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
+		return ret;
+	}
+	status |= RG_SRCLKPERI_HW_AUTO_EN;
+	regmap_write(mt6397->regmap, MT6397_TOP_CKCON1, status);
+	regmap_read(mt6397->regmap, MT6397_TOP_CKCON1, &status);
+	dev_err(mt6397->dev, "0x128: %x\n", status);
 
 	return ret;
 }

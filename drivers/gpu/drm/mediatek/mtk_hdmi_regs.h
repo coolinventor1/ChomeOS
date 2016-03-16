@@ -109,7 +109,8 @@
 #define CFG1_EDG_SEL			BIT(0)
 #define CFG1_SPDIF			BIT(1)
 #define CFG1_DVI			BIT(2)
-#define CFG1_HDCP_DEBUG			BIT(3)
+#define CFG1_HDCP_DBG			BIT(3)
+#define CFG1_HDCP_CTL0_ZERO		BIT(4)
 #define GRL_CFG2		0x2c
 #define CFG2_MHL_DE_SEL			BIT(3)
 #define CFG2_MHL_FAKE_DE_SEL		BIT(4)
@@ -126,12 +127,29 @@
 #define CFG4_AV_UNMUTE_SET		BIT(6)
 #define CFG4_MHL_MODE			BIT(7)
 #define GRL_CFG5		0x38
+#define GRL_WR_BKSV0		0x40
+#define GRL_WR_ANO		0x54
+#define GRL_HDCP_RI_0		0x88
 #define CFG5_CD_RATIO_MASK	0x8F
 #define CFG5_FS128			(0x1 << 4)
 #define CFG5_FS256			(0x2 << 4)
 #define CFG5_FS384			(0x3 << 4)
 #define CFG5_FS512			(0x4 << 4)
 #define CFG5_FS768			(0x6 << 4)
+#define GRL_KSVLIST		0x94
+#define GRL_HDCP_STA		0xB8
+#define HDCP_STA_RI_RDY			BIT(2)
+#define HDCP_STA_V_MATCH		BIT(3)
+#define HDCP_STA_V_RDY			BIT(4)
+#define GRL_HDCP_CTL		0xbc
+#define HDCP_CTL_ENC_EN			BIT(0)
+#define HDCP_CTL_EN			BIT(1)
+#define HDCP_CTL_CP_RSTB		BIT(2)
+#define HDCP_CTL_AN			BIT(3)
+#define HDCP_CTL_RX_RPTR		BIT(4)
+#define HDCP_CTL_HK			BIT(6)
+#define HDCP_CTL_SHA_EN			BIT(7)
+#define GRL_REPEATER_HASH	0xc0
 #define DUMMY_304		0x304
 #define CHMO_SEL			(0x3 << 2)
 #define CHM1_SEL			(0x3 << 4)
@@ -235,4 +253,9 @@
 #define HDMI_PCLK_FREE_RUN		BIT(31)
 
 #define MTK_SIP_SET_AUTHORIZED_SECURE_REG 0x82000001
+#define MTK_SIP_SET_HDCP_KEY_NUM 0xc2000405
+#define MTK_SIP_CLR_HDCP_KEY 0xc2000406
+#define MTK_SIP_SET_HDCP_KEY_EX 0xc2000407
+
+
 #endif

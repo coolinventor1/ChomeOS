@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1774317a_1b8f835a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-16T03:28:17Z",
+      "side": 1,
+      "message": "Use \u0027\u003c\u0027 instead of \u0027\u003c\u003d\u0027, because \u0027\u003d\u003d\u0027 is not in this task.",
+      "range": {
+        "startLine": 1448,
+        "startChar": 15,
+        "endLine": 1448,
+        "endChar": 17
+      },
+      "revId": "3eca2cf53b9d873c73d9c882428ada616a03249e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_bbb4cf19",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 74

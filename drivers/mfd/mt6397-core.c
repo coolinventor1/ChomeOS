@@ -235,6 +235,7 @@ static int mt6397_probe(struct platform_device *pdev)
 {
 	int ret;
 	struct mt6397_chip *mt6397;
+	unsigned int status;
 
 	mt6397 = devm_kzalloc(&pdev->dev, sizeof(*mt6397), GFP_KERNEL);
 	if (!mt6397)
@@ -262,6 +263,52 @@ static int mt6397_probe(struct platform_device *pdev)
 			ARRAY_SIZE(mt6397_devs), NULL, 0, NULL);
 	if (ret)
 		dev_err(&pdev->dev, "failed to add child devices: %d\n", ret);
+
+	dev_err(mt6397->dev, "MT6397 init for hardware mode\n");
+
+	ret = regmap_read(mt6397->regmap, 0x44c, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
+		return ret;
+	}
+	status |= 0x800; //hw mode
+	regmap_write(mt6397->regmap, 0x44c, status);
+	regmap_read(mt6397->regmap, 0x44c, &status);
+	dev_err(mt6397->dev, "0x44c: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, 0x43e, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
+		return ret;
+	}
+	status = 0x69; //1.8v
+	regmap_write(mt6397->regmap, 0x43e, status);
+	regmap_read(mt6397->regmap, 0x43e, &status);
+	dev_err(mt6397->dev, "0x43e: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, 0x448, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
+		return ret;
+	}
+
+	status |= 0x01; //srclken_peri
+	regmap_write(mt6397->regmap, 0x448, status);
+	regmap_read(mt6397->regmap, 0x448, &status);
+	dev_err(mt6397->dev, "0x448: %x\n", status);
+
+	regmap_read(mt6397->regmap, 0x422, &status);
+	dev_err(mt6397->dev, "0x422: %x\n", status);
+
+	ret = regmap_read(mt6397->regmap, 0x128, &status);
+	if (ret) {
+		dev_err(mt6397->dev, "Failed to read irq status: %d\n", ret);
+		return ret;
+	}
+	status |= 0x800;
+	regmap_write(mt6397->regmap, 0x128, status);
+	regmap_read(mt6397->regmap, 0x128, &status);
+	dev_err(mt6397->dev, "0x128: %x\n", status);
 
 	return ret;
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1774317a_7e178523",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-16T11:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_1b8f835a",
+      "range": {
+        "startLine": 1448,
+        "startChar": 15,
+        "endLine": 1448,
+        "endChar": 17
+      },
+      "revId": "3eca2cf53b9d873c73d9c882428ada616a03249e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_bbb4cf19",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 74
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-16T03:19:41Z",
       "side": 1,
       "message": "In cmdq_rec_flush(), client can get the error status. But in cmdq_rec_flush_async_callback(), client can not get the error status and it thought command is done. Maybe the client need the error message to recovery such as retry.",
+      "range": {
+        "startLine": 1617,
+        "startChar": 0,
+        "endLine": 1619,
+        "endChar": 25
+      },
+      "revId": "3eca2cf53b9d873c73d9c882428ada616a03249e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9e3621c9",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 74
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-16T11:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_bbb4cf19",
       "range": {
         "startLine": 1617,
         "startChar": 0,

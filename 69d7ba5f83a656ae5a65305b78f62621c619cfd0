@@ -16,6 +16,24 @@
       "revId": "69d7ba5f83a656ae5a65305b78f62621c619cfd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_92a49cd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134809
+      },
+      "writtenOn": "2016-03-16T22:34:31Z",
+      "side": 1,
+      "message": "ANDROID: or UPSTREAM: ? This comes from recent upstream by via of the android 3.18 tree.",
+      "parentUuid": "bcd26ae5_1bf0a7b3",
+      "revId": "69d7ba5f83a656ae5a65305b78f62621c619cfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

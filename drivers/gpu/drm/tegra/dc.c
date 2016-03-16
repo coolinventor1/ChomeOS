@@ -126,6 +126,19 @@ static void tegra_dc_stats_reset(struct tegra_dc_stats *stats)
 	stats->overflow = 0;
 }
 
+static void tegra_dc_check_clk_min_rate(struct tegra_dc *dc)
+{
+	unsigned long rate;
+
+	/*
+	 * Set the dc->clk's rate to the minimum rate of the 497 MHz
+	 * to reduce interference with wifi frequency.
+	 */
+	rate = clk_get_rate(dc->clk);
+	if (rate < DC_CLK_MIN_RATE)
+		clk_set_rate(dc->clk, DC_CLK_MIN_RATE);
+}
+
 static int tegra_dc_clk_enable(struct tegra_dc *dc)
 {
 	int err;
@@ -976,7 +989,7 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 		window.base[i] = bo->paddr + fb->offsets[i];
 		if (i < 2)
 			window.stride[i] = fb->pitches[i];
-		
+
 	}
 
 	/* for semiplanar modes both U and V planes should point to the same
@@ -1861,6 +1874,8 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 	tegra_dc_commit(dc);
 
 	drm_crtc_vblank_on(crtc);
+
+	tegra_dc_check_clk_min_rate(dc);
 }
 
 static void tegra_crtc_prepare(struct drm_crtc *crtc)
@@ -3122,6 +3137,8 @@ static int tegra_dc_init(struct host1x_client *client)
 	 */
 	tegra_dc_clk_dvfs_init(dc);
 
+	tegra_dc_check_clk_min_rate(dc);
+
 	tegra_dc_clk_disable(dc);
 
 	/* Matches the ungate in probe() */
@@ -3143,6 +3160,7 @@ cleanup:
 	}
 
 	tegra_dc_clk_dvfs_init(dc);
+	tegra_dc_check_clk_min_rate(dc);
 	tegra_dc_clk_disable(dc);
 
 	/* Matches the ungate in probe() */
@@ -3640,6 +3658,8 @@ static int tegra_dc_probe(struct platform_device *pdev)
 			return err;
 		}
 	}
+
+	tegra_dc_check_clk_min_rate(dc);
 
 	dc->emc_clk = devm_clk_get(&pdev->dev, "emc");
 	if (IS_ERR(dc->emc_clk))

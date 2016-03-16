@@ -459,4 +459,6 @@
 #define DC_WINBUF_SURFACE_KIND_BLOCK	(2 << 0)
 #define DC_WINBUF_SURFACE_KIND_BLOCK_HEIGHT(x) (((x) & 0x7) << 4)
 
+#define DC_CLK_MIN_RATE                         497000000
+
 #endif /* TEGRA_DC_H */

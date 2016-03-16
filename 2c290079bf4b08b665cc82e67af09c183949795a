@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcd26ae5_86c2fa52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-16T22:39:09Z",
+      "side": 1,
+      "message": "@Vedang: didn\u0027t you find a more convenient way to test this?",
+      "revId": "2c290079bf4b08b665cc82e67af09c183949795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

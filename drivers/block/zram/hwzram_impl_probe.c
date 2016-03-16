@@ -27,7 +27,7 @@
 
 static unsigned int hwzram_default_fifo_size = 64;
 
-#if defined(CONFIG_X86) && defined(CONFIG_PCI)
+#if defined(CONFIG_PCI)
 static void hwzram_pci_driver_remove(struct pci_dev *dev)
 {
 	struct hwzram_impl *hwz = pci_get_drvdata(dev);

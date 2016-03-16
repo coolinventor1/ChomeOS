@@ -34,6 +34,24 @@
       "revId": "69d7ba5f83a656ae5a65305b78f62621c619cfd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcd26ae5_e6a746d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-16T22:37:58Z",
+      "side": 1,
+      "message": "Given this is a backport and we do have corresponding commit in android tree ANDROID seems more appropriate. Let\u0027s add Olof though.",
+      "parentUuid": "bcfeea6d_92a49cd1",
+      "revId": "69d7ba5f83a656ae5a65305b78f62621c619cfd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

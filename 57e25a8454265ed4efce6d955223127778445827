@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1774317a_7e730574",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "I\u0027m curious. Does v4l2 compliance require the driver to support all these formats (like V4L2_PIX_FMT_YVU420 and V4L2_PIX_FMT_YVU420M)? Chrome only needs V4L2_PIX_FMT_YUV420M. Even V4L2_PIX_FMT_NV12M is nice to have.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_fe6635b8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Please add some comments to describe the rules here. For example, width should be aligned to 16. Height should be aligned to 32. Sizeimage should be aligned to 64.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_3e798d56",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Is it simpler to calculate the right width and height first? Then calculate sizeimage according to the buffer width and height. First, it\u0027s easier to understand. Second, we need to pass buffer width and height back to s_fmt anyway.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_1e7cd145",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "What about num_planes \u003d\u003d 1?",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9e2c614e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Move the following code to here. So the callers can be simplified.\n        fmt \u003d mtk_venc_find_format(f);\n        if (!fmt) {\n                if (f-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {\n                        f-\u003efmt.pix.pixelformat \u003d mtk_video_formats[0].fourcc;\n                        fmt \u003d mtk_venc_find_format(f);\n                } else {\n                        f-\u003efmt.pix.pixelformat \u003d mtk_video_formats[8].fourcc;\n                        fmt \u003d mtk_venc_find_format(f);\n                }\n        }",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_de36d997",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Why we overwrite the sizeimage from userspace? Remove this line.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5e764965",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Remove this line. Having next line is enough.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_bebe7d28",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "s/void */struct venc_enc_prm */",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_7ecea5d3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Add a default case and error log in case there\u0027s a bug.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_feb8f53d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Can we use q_data_src-\u003esizeimage[0] to calculate buf_height? We shouldn\u0027t calculate buffer height in different places. Buffer height is already calculated in mtk_vcodec_enc_calc_src_size.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5ed1e96e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Remove |frame_rate| and just use enc_params-\u003eframerate_num / enc_params-\u003eframerate_denom",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5ea809eb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Remove the trailing \\n. Same for line 173, 456, 462, 497, 522, 527, 533, 579, 653, 673, 718, 732, 926, 938, 991, 1126, and 1367.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_3ec42db2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Make 0 a constant and add it near mtk_video_formats. Also use the constant for line 540, 669, and 1307.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_7ea5c50f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Extract line 470 and 473 after if/else.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_1e4131e4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "return ret;",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_fe3b957e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "The beginning of vidioc_venc_s_fmt_cap and vidioc_venc_s_fmt_out are similar. That is, line 449-493 and line  520-570 are the same. Extract the common code to a new function vidioc_venc_s_fmt(). In vidioc_venc_s_fmt, call vidioc_venc_s_fmt_cap or vidioc_venc_s_fmt_out according to the type. Use vidioc_venc_s_fmt to register v4l2_ioctl_ops.\n\n.vidioc_s_fmt_vid_cap_mplane \u003d vidioc_venc_s_fmt\n.vidioc_s_fmt_vid_out_mplane \u003d vidioc_venc_s_fmt",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_1e685164",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Wrong indentation. Remove one level of tab. Same below.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9eb9c145",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "LIne 558-570 can be replaced with the following like vidioc_venc_s_fmt_cap. Right?\n\n        for (i \u003d 0; i \u003c f-\u003efmt.pix_mp.num_planes; i++) {\n                struct v4l2_plane_pix_format    *plane_fmt;\n\n                plane_fmt \u003d \u0026f-\u003efmt.pix_mp.plane_fmt[i];\n                q_data-\u003ebytesperline[i] \u003d plane_fmt-\u003ebytesperline;\n                q_data-\u003esizeimage[i]    \u003d plane_fmt-\u003esizeimage;\n        }",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5e4ba903",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "I don\u0027t understand. If sizeimage has to come from vpu, why are we still calculating them in mtk_vcodec_enc_calc_src_size?",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_7e486506",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "We are we setting q_data-\u003ebytesperline again here and in line 598? q_data-\u003ebytesperline is set in line 561-570. Remove (line 588-593 and 598-599)?",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_5efd69c7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Remove this line. Line 634 already sets |reserved| to 0.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_fee1d549",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "Make 8 a constant and add it near mtk_video_formats. Also line 472, 543, and 1320.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_9e25414a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "This won\u0027t happen because line 649 makes sure fmt will be valid. Right? Remove.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1774317a_be2afd16",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-16T14:29:12Z",
+      "side": 1,
+      "message": "This won\u0027t happen because line 669 makes sure fmt will be valid. Right? Remove.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

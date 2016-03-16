@@ -29,6 +29,7 @@
 #include "mtk_cec.h"
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_hw.h"
+#include "mtk_hdmi_hdcp.h"
 
 static const char * const mtk_hdmi_clk_names[MTK_HDMI_CLK_COUNT] = {
 	[MTK_HDMI_CLK_HDMI_PIXEL] = "pixel",
@@ -102,7 +103,37 @@ static void hdmi_conn_destroy(struct drm_connector *conn)
 static int hdmi_conn_set_property(struct drm_connector *conn,
 				  struct drm_property *property, uint64_t val)
 {
+	struct mtk_hdmi *hdmi = hdmi_ctx_from_conn(conn);
+
+	if (!strcmp(property->name, "Content Protection")) {
+		uint64_t cur_val;
+		int ret;
+
+		if (drm_object_property_get_value(&conn->base, property, &cur_val))
+			goto err;
+
+		if (cur_val == val)
+			goto err;
+
+		if (drm_object_property_set_value(&conn->base, property, val))
+			goto err;
+
+		if (val == DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+			ret = mtk_hdmi_hdcp_disable(hdmi);
+		else
+			ret = mtk_hdmi_hdcp_enable(hdmi);
+
+		if(ret) {
+			drm_object_property_set_value(&conn->base, property, cur_val);
+			goto err;
+		}
+			
+	}
 	return 0;
+
+err:
+	dev_err(hdmi->dev, "set property %s failed!\n", property->name);
+	return -1;
 }
 
 static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
@@ -220,6 +251,12 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 	if (ret) {
 		dev_err(hdmi->dev,
 			"Failed to attach connector to encoder: %d\n", ret);
+		return ret;
+	}
+
+	ret = mtk_hdmi_hdcp_init(hdmi);
+	if(ret) {
+		dev_err(hdmi->dev, "init hdcp failed!\n");
 		return ret;
 	}
 

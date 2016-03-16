@@ -16,6 +16,24 @@
       "revId": "6d73883ffa0e5b1e3721719a300450532fd03d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcd26ae5_b2bbc002",
+        "filename": "drivers/usb/dwc2/hcd_ddma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-16T17:18:45Z",
+      "side": 1,
+      "message": "As per the description, because it \"makes the code safer\" I guess?",
+      "parentUuid": "82ea9d1e_3cb99c44",
+      "revId": "6d73883ffa0e5b1e3721719a300450532fd03d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

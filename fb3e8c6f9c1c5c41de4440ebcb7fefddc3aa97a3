@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_d294646a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-17T14:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753f528_46eab259",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d719b973_b3e6582d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 65
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-08T07:47:45Z",
       "side": 1,
       "message": "One of the main reasons to remove unused code like \"done_cb\" \u0026 non-async cmdq_rec_flush() is that they are untested.... and therefore probably buggy.\n\nFor example, cmdq_rec_flush() crashes here, since \"cb\" is NULL...",
+      "range": {
+        "startLine": 805,
+        "startChar": 1,
+        "endLine": 805,
+        "endChar": 16
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_32833033",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-17T14:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d719b973_b3e6582d",
       "range": {
         "startLine": 805,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_1288ac49",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-17T14:08:48Z",
+      "side": 1,
+      "message": "The benefit of using dev here is struct cmdq can be keep in mtk-cmdq.c rather than cmdq.h.",
+      "parentUuid": "3725b5a0_b6c3e801",
+      "range": {
+        "startLine": 2321,
+        "startChar": 20,
+        "endLine": 2321,
+        "endChar": 38
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3725b5a0_d6c66413",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 65
@@ -82,6 +154,30 @@
       "writtenOn": "2016-03-07T10:38:57Z",
       "side": 1,
       "message": "Can we change this from _create() to _init(), and let the caller pass in a pre-allocated struct cmdq_rec so that a gce consumer can reuse a single cmdq_rec if it chooses?",
+      "range": {
+        "startLine": 2327,
+        "startChar": 0,
+        "endLine": 2329,
+        "endChar": 17
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_727db8f3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-17T14:08:48Z",
+      "side": 1,
+      "message": "The original CMDQ design is to allow multiple CMDQ records. We don\u0027t know the number of records will be used by client in init time.\nBTW, this comment seems to hold a contrary opinion to your previous comment. https://chromium-review.googlesource.com/#/c/311966/61/drivers/soc/mediatek/mtk-cmdq.c@510",
+      "parentUuid": "3725b5a0_d6c66413",
       "range": {
         "startLine": 2327,
         "startChar": 0,
@@ -246,6 +342,30 @@
       "writtenOn": "2016-03-07T10:38:57Z",
       "side": 1,
       "message": "The only gce consumer only uses one of these, so remove the other two, and simplify:\n\nint cmdq_rec_flush(struct cmdq_rec *handle, \n    cmdq_async_flush_cb isr_cb,\n    void *isr_data)\n{\n ...\n}\nEXPORT_SYMBOL(cmdq_rec_flush);",
+      "range": {
+        "startLine": 2548,
+        "startChar": 0,
+        "endLine": 2592,
+        "endChar": 45
+      },
+      "revId": "fb3e8c6f9c1c5c41de4440ebcb7fefddc3aa97a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_b2760016",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 2592,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-17T14:08:48Z",
+      "side": 1,
+      "message": "Done. Keep cmdq_rec_flush() and cmdq_rec_flush_async() since both of them are needed now.",
+      "parentUuid": "d72e1990_2b12d998",
       "range": {
         "startLine": 2548,
         "startChar": 0,

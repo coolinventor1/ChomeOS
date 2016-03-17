@@ -14,21 +14,6 @@
 
 #include "mt8173-oak.dtsi"
 
-/ {
-	hdmicon: connector {
-		compatible = "hdmi-connector";
-		label = "hdmi";
-		type = "a";
-		ddc-i2c-bus = <&hdmiddc0>;
-
-		port {
-			hdmi_connector_in: endpoint {
-				remote-endpoint = <&hdmi0_out>;
-			};
-		};
-	};
-};
-
 &aud_i2s2 {
 	pins1 {
 		pinmux = <MT8173_PIN_128_I2S0_LRCK__FUNC_I2S1_WS>,
@@ -48,6 +33,19 @@
 		google,remote-bus = <1>;
 		#address-cells = <1>;
 		#size-cells = <0>;
+
+		anx7688: anx7688@2c {
+			compatible = "analogix,anx7688";
+			status = "okay";
+			reg = <0x2c>;
+			ddc-i2c-bus = <&hdmiddc0>;
+
+			port {
+				anx7688_in: endpoint {
+					remote-endpoint = <&hdmi0_out>;
+				};
+			};
+		};
 	};
 };
 
@@ -55,7 +53,7 @@
 	ports {
 		port@1 {
 			hdmi0_out: endpoint {
-				remote-endpoint = <&hdmi_connector_in>;
+				remote-endpoint = <&anx7688_in>;
 			};
 		};
 	};

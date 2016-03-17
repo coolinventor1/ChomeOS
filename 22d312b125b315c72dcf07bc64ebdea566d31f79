@@ -16,6 +16,24 @@
       "revId": "22d312b125b315c72dcf07bc64ebdea566d31f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_a3435a8c",
+        "filename": "drivers/mfd/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-03-17T17:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0f1e77_83a45ed1",
+      "revId": "22d312b125b315c72dcf07bc64ebdea566d31f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

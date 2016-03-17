@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_23612ae5",
+        "filename": "include/uapi/linux/sock_diag.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-03-17T17:52:26Z",
+      "side": 1,
+      "message": "Why do you call it SOCK_DESTROY_BACKPORT? The value matches upstream so why can\u0027t we call it SOCK_DESTROY, like upstream?",
+      "revId": "d74d72de33d3c331184bf7a9b72c720dfb117078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

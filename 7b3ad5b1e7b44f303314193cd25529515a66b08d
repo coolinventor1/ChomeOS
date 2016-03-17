@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcfeea6d_b243a08c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 153
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T02:52:33Z",
+      "side": 1,
+      "message": "Checking num_buffers is not required. vb2_core_create_bufs() and vb2_core_reqbufs() in drivers/media/v4l2-core/videobuf2-core.c does it for us. Remove line 955, 956, 972, 973 and MTK_VIDEO_MAX_FRAME.\n\nint vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,\n...\n        num_buffers \u003d min(*count, VB2_MAX_FRAME - q-\u003enum_buffers);\n\nint vb2_core_reqbufs(struct vb2_queue *q, enum vb2_memory memory,\n...\nnum_buffers \u003d min_t(unsigned int, *count, VB2_MAX_FRAME);",
+      "revId": "7b3ad5b1e7b44f303314193cd25529515a66b08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

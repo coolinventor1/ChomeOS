@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_326b30f6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Will remove this api, directly use v4l_bound_align_image to get codec width/height and sizeimage",
+      "parentUuid": "1774317a_fe6635b8",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_3e798d56",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -47,6 +65,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Is it simpler to calculate the right width and height first? Then calculate sizeimage according to the buffer width and height. First, it\u0027s easier to understand. Second, we need to pass buffer width and height back to s_fmt anyway.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_1270acdc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Will remove this api, directly use v4l_bound_align_image to get codec width/height and sizeimage",
+      "parentUuid": "1774317a_3e798d56",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_7265b81e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Will remove this api, directly use v4l_bound_align_image to get codec width/height and sizeimage",
+      "parentUuid": "1774317a_1e7cd145",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_9e2c614e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -81,6 +135,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Move the following code to here. So the callers can be simplified.\n        fmt \u003d mtk_venc_find_format(f);\n        if (!fmt) {\n                if (f-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {\n                        f-\u003efmt.pix.pixelformat \u003d mtk_video_formats[0].fourcc;\n                        fmt \u003d mtk_venc_find_format(f);\n                } else {\n                        f-\u003efmt.pix.pixelformat \u003d mtk_video_formats[8].fourcc;\n                        fmt \u003d mtk_venc_find_format(f);\n                }\n        }",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_f27fe8ae",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "vidioc_try_fmt is called from\nvidioc_try_fmt_vid_cap_mplane\nvidioc_try_fmt_vid_out_mplane\nvidioc_try_fmt_vid_cap_mplane\nvidioc_try_fmt_vid_out_mplane\nwe cannot directly move this code to vidioc_try_fmt",
+      "parentUuid": "1774317a_9e2c614e",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_925bfc58",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "In compliance test, we need to fix any incorrect or unset value sent from user space",
+      "parentUuid": "1774317a_de36d997",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_5e764965",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -115,6 +205,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Remove this line. Having next line is enough.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_d26bc4bb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_5e764965",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_d21d8454",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_bebe7d28",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_7ecea5d3",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -149,6 +275,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Add a default case and error log in case there\u0027s a bug.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_32e4d08c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_7ecea5d3",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_f258885d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "We will remove mtk_vcodec_enc_calc_src_size.\nSizeimage is got from buf_width and buf_height.",
+      "parentUuid": "1774317a_feb8f53d",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_5ed1e96e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -183,6 +345,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Remove |frame_rate| and just use enc_params-\u003eframerate_num / enc_params-\u003eframerate_denom",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_12e9cc62",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_5ed1e96e",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_320df01c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_5ea809eb",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_3ec42db2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_520cf41c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_3ec42db2",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_7ea5c50f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -234,6 +450,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Extract line 470 and 473 after if/else.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_720778fc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_7ea5c50f",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -274,6 +508,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_f21a484b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "I recall this is maintainer\u0027s review comment, ask us to separate to two functions",
+      "parentUuid": "1774317a_fe3b957e",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_1e685164",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -285,6 +537,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Wrong indentation. Remove one level of tab. Same below.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_d2174423",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_1e685164",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -360,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_b229e069",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_7e486506",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_5efd69c7",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -371,6 +659,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "Remove this line. Line 634 already sets |reserved| to 0.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_12c0ac9a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_5efd69c7",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -394,6 +700,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_72b5b844",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_fee1d549",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_9e25414a",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -411,6 +735,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_52ba3434",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_9e25414a",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_be2afd16",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -422,6 +764,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "This won\u0027t happen because line 669 makes sure fmt will be valid. Right? Remove.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_b2ae00f7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_be2afd16",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -507,6 +867,24 @@
       "writtenOn": "2016-03-17T04:50:15Z",
       "side": 1,
       "message": "mtk_v4l2_err",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_d2cc64db",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-17T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_b22c40e1",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

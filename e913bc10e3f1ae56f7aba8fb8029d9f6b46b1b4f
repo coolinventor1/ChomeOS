@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcfeea6d_d2bbc401",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-03-17T12:17:46Z",
+      "side": 1,
+      "message": "akarwar, same fix as wifi. I\u0027ve fixed it in patchset 4.",
+      "range": {
+        "startLine": 1683,
+        "startChar": 2,
+        "endLine": 1685,
+        "endChar": 42
+      },
+      "revId": "e913bc10e3f1ae56f7aba8fb8029d9f6b46b1b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

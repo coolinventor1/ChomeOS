@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcfeea6d_3230503e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-17T02:07:48Z",
+      "side": 1,
+      "message": "In cmdq_task_wait_result, task-\u003etask_state should be:\n\nwait_q \u003d\u003d 0 \u003d\u003e TASK_STATE_BUSY or TASK_STATE_WAITING\nwait_q !\u003d 0 \u003d\u003e TASK_STATE_DONE or TASK_STATE_ERROR\n\nHere deal TASK_STATE_ERROR twice, so I think the statement should be\n\n\tif ((task-\u003etask_state !\u003d TASK_STATE_DONE) \u0026\u0026\n            (task-\u003etask_state !\u003d TASK_STATE_ERROR)\n\t\tstatus \u003d cmdq_task_handle_error_result(task);\n\nAnd remove \u0027wait_q !\u003d 0\u0027 related code in cmdq_task_handle_error_result();",
+      "range": {
+        "startLine": 1408,
+        "startChar": 0,
+        "endLine": 1409,
+        "endChar": 55
+      },
+      "revId": "9395b14a6ed57464ef98ca3f135de7d9c263285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

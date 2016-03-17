@@ -564,40 +564,48 @@ static int __verify_planes_array(struct vb2_buffer *vb, const struct v4l2_buffer
 }
 
 /**
- * __verify_length() - Verify that the bytesused value for each plane fits in
+ * __verify_lengths() - Verify that the bytesused value for each plane fits in
  * the plane length and that the data offset doesn't exceed the bytesused value.
  */
-static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
+static int __verify_lengths(struct vb2_buffer *vb)
 {
-	unsigned int length;
-	unsigned int bytesused;
+	struct v4l2_plane *v4l2_plane;
 	unsigned int plane;
 
-	if (!V4L2_TYPE_IS_OUTPUT(b->type))
+	if (!V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type))
 		return 0;
 
-	if (V4L2_TYPE_IS_MULTIPLANAR(b->type)) {
-		for (plane = 0; plane < vb->num_planes; ++plane) {
-			length = (b->memory == V4L2_MEMORY_USERPTR ||
-				  b->memory == V4L2_MEMORY_DMABUF)
-			       ? b->m.planes[plane].length
-			       : vb->v4l2_planes[plane].length;
-			bytesused = b->m.planes[plane].bytesused
-				  ? b->m.planes[plane].bytesused : length;
+	/*
+	 * If bytesused == 0 for an OUTPUT buffer, fall back to the full buffer
+	 * size. In that case userspace clearly never bothered to set it and
+	 * it's a safe assumption that they really meant to use full plane size.
+	 *
+	 * Some drivers, e.g. old codec drivers, use bytesused == 0 as a way to
+	 * indicate end of stream. In that case, the driver should use the
+	 * allow_zero_bytesused flag to keep old userspace applications working.
+	 *
+	 * bytesused includes data_offset, i.e. size of the data in a plane
+	 * is actually bytesused - data_offset.
+	 */
+	for (plane = 0; plane < vb->num_planes; ++plane) {
+		v4l2_plane = &vb->v4l2_planes[plane];
 
-			if (b->m.planes[plane].bytesused > length)
-				return -EINVAL;
+		if (v4l2_plane->bytesused > v4l2_plane->length) {
+			return -EINVAL;
+		} else if (WARN_ON_ONCE(v4l2_plane->bytesused == 0)) {
+			pr_warn_once("use of bytesused == 0 is deprecated and "
+					"will be removed in the future,\n");
+			if (vb->vb2_queue->allow_zero_bytesused) {
+				pr_warn_once("use VIDIOC_DECODER_CMD"
+					     "(V4L2_DEC_CMD_STOP) instead.\n");
+			} else {
+				pr_warn_once("use the actual size instead.\n");
+				v4l2_plane->bytesused = v4l2_plane->length;
+			}
 
-			if (b->m.planes[plane].data_offset > 0 &&
-			    b->m.planes[plane].data_offset >= bytesused)
-				return -EINVAL;
 		}
-	} else {
-		length = (b->memory == V4L2_MEMORY_USERPTR)
-		       ? b->length : vb->v4l2_planes[0].length;
-		bytesused = b->bytesused ? b->bytesused : length;
 
-		if (b->bytesused > length)
+		if (v4l2_plane->data_offset >= v4l2_plane->bytesused)
 			return -EINVAL;
 	}
 
@@ -1179,64 +1187,36 @@ EXPORT_SYMBOL_GPL(vb2_buffer_done);
 static void __fill_vb2_buffer(struct vb2_buffer *vb, const struct v4l2_buffer *b,
 				struct v4l2_plane *v4l2_planes)
 {
+	enum v4l2_buf_type type = vb->vb2_queue->type;
+	enum v4l2_memory memory = vb->vb2_queue->memory;
 	unsigned int plane;
 
-	if (V4L2_TYPE_IS_OUTPUT(b->type)) {
-		if (WARN_ON_ONCE(b->bytesused == 0)) {
-			pr_warn_once("use of bytesused == 0 is deprecated and will be removed in the future,\n");
-			if (vb->vb2_queue->allow_zero_bytesused)
-				pr_warn_once("use VIDIOC_DECODER_CMD(V4L2_DEC_CMD_STOP) instead.\n");
-			else
-				pr_warn_once("use the actual size instead.\n");
-		}
-	}
-
-	if (V4L2_TYPE_IS_MULTIPLANAR(b->type)) {
-		if (b->memory == V4L2_MEMORY_USERPTR) {
+	if (V4L2_TYPE_IS_MULTIPLANAR(type)) {
+		if (memory == V4L2_MEMORY_USERPTR) {
 			for (plane = 0; plane < vb->num_planes; ++plane) {
 				v4l2_planes[plane].m.userptr =
 					b->m.planes[plane].m.userptr;
 				v4l2_planes[plane].length =
 					b->m.planes[plane].length;
 			}
-		}
-		if (b->memory == V4L2_MEMORY_DMABUF) {
+		} else if (memory == V4L2_MEMORY_DMABUF) {
 			for (plane = 0; plane < vb->num_planes; ++plane) {
 				v4l2_planes[plane].m.fd =
 					b->m.planes[plane].m.fd;
-				v4l2_planes[plane].length =
-					b->m.planes[plane].length;
+				v4l2_planes[plane].length = 0;
 			}
 		}
 
-		/* Fill in driver-provided information for OUTPUT types */
-		if (V4L2_TYPE_IS_OUTPUT(b->type)) {
-			/*
-			 * Will have to go up to b->length when API starts
-			 * accepting variable number of planes.
-			 *
-			 * If bytesused == 0 for the output buffer, then fall
-			 * back to the full buffer size. In that case
-			 * userspace clearly never bothered to set it and
-			 * it's a safe assumption that they really meant to
-			 * use the full plane sizes.
-			 *
-			 * Some drivers, e.g. old codec drivers, use bytesused == 0
-			 * as a way to indicate that streaming is finished.
-			 * In that case, the driver should use the
-			 * allow_zero_bytesused flag to keep old userspace
-			 * applications working.
-			 */
-			for (plane = 0; plane < vb->num_planes; ++plane) {
-				struct v4l2_plane *pdst = &v4l2_planes[plane];
-				struct v4l2_plane *psrc = &b->m.planes[plane];
+		for (plane = 0; plane < vb->num_planes; ++plane) {
+			struct v4l2_plane *pdst = &v4l2_planes[plane];
+			struct v4l2_plane *psrc = &b->m.planes[plane];
 
-				if (vb->vb2_queue->allow_zero_bytesused)
-					pdst->bytesused = psrc->bytesused;
-				else
-					pdst->bytesused = psrc->bytesused ?
-						psrc->bytesused : pdst->length;
+			if (V4L2_TYPE_IS_OUTPUT(type)) {
+				pdst->bytesused = psrc->bytesused;
 				pdst->data_offset = psrc->data_offset;
+			} else {
+				pdst->bytesused = 0;
+				pdst->data_offset = 0;
 			}
 		}
 	} else {
@@ -1245,41 +1225,29 @@ static void __fill_vb2_buffer(struct vb2_buffer *vb, const struct v4l2_buffer *b
 		 * so fill in relevant v4l2_buffer struct fields instead.
 		 * In videobuf we use our internal V4l2_planes struct for
 		 * single-planar buffers as well, for simplicity.
-		 *
-		 * If bytesused == 0 for the output buffer, then fall back
-		 * to the full buffer size as that's a sensible default.
-		 *
-		 * Some drivers, e.g. old codec drivers, use bytesused == 0 as
-		 * a way to indicate that streaming is finished. In that case,
-		 * the driver should use the allow_zero_bytesused flag to keep
-		 * old userspace applications working.
 		 */
-		if (b->memory == V4L2_MEMORY_USERPTR) {
+		if (memory == V4L2_MEMORY_USERPTR) {
 			v4l2_planes[0].m.userptr = b->m.userptr;
 			v4l2_planes[0].length = b->length;
-		}
-
-		if (b->memory == V4L2_MEMORY_DMABUF) {
+		} else if (memory == V4L2_MEMORY_DMABUF) {
 			v4l2_planes[0].m.fd = b->m.fd;
-			v4l2_planes[0].length = b->length;
+			v4l2_planes[0].length = 0;
 		}
 
-		if (V4L2_TYPE_IS_OUTPUT(b->type)) {
-			if (vb->vb2_queue->allow_zero_bytesused)
-				v4l2_planes[0].bytesused = b->bytesused;
-			else
-				v4l2_planes[0].bytesused = b->bytesused ?
-					b->bytesused : v4l2_planes[0].length;
-		} else
+		if (V4L2_TYPE_IS_OUTPUT(type))
+			v4l2_planes[0].bytesused = b->bytesused;
+		else
 			v4l2_planes[0].bytesused = 0;
 
+		/* Singleplanar API does not support data_offset. */
+		v4l2_planes[0].data_offset = 0;
 	}
 
 	/* Zero flags that the vb2 core handles */
 	vb->v4l2_buf.flags = b->flags & ~V4L2_BUFFER_MASK_FLAGS;
 	vb->v4l2_buf.config_store = b->config_store;	
 	
-	if (V4L2_TYPE_IS_OUTPUT(b->type)) {
+	if (V4L2_TYPE_IS_OUTPUT(type)) {
 		/*
 		 * For output buffers mask out the timecode flag:
 		 * this will be handled later in vb2_internal_qbuf().
@@ -1410,13 +1378,12 @@ static int __qbuf_dmabuf(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 			goto err;
 		}
 
-		/* use DMABUF size if length is not provided */
-		if (planes[plane].length == 0)
-			planes[plane].length = dbuf->size;
+		planes[plane].length = dbuf->size;
 
 		if (planes[plane].length < q->plane_sizes[plane]) {
-			dprintk(1, "invalid dmabuf length for plane %d\n",
-				plane);
+			dprintk(1, "invalid dmabuf length, plane %d: %d < %d\n",
+				plane, planes[plane].length,
+				q->plane_sizes[plane]);
 			ret = -EINVAL;
 			goto err;
 		}
@@ -1519,16 +1486,48 @@ static void __enqueue_in_driver(struct vb2_buffer *vb)
 	call_void_vb_qop(vb, buf_queue, vb);
 }
 
+/**
+ * __vb2_dqbuf() - bring back the buffer to the DEQUEUED state
+ */
+static void __vb2_dqbuf(struct vb2_buffer *vb)
+{
+	struct vb2_queue *q = vb->vb2_queue;
+	unsigned int i;
+
+	/* nothing to do if the buffer is already dequeued */
+	if (vb->state == VB2_BUF_STATE_DEQUEUED)
+		return;
+
+	vb->state = VB2_BUF_STATE_DEQUEUED;
+
+	/* unmap DMABUF buffer */
+	if (q->memory == V4L2_MEMORY_DMABUF) {
+		for (i = 0; i < vb->num_planes; ++i) {
+			if (!vb->planes[i].dbuf_mapped)
+				continue;
+			call_void_memop(vb, unmap_dmabuf,
+					vb->planes[i].mem_priv);
+			vb->planes[i].dbuf_mapped = 0;
+		}
+	} else if (q->memory == V4L2_MEMORY_USERPTR) {
+		call_void_vb_qop(vb, buf_cleanup, vb);
+
+		for (i = 0; i < vb->num_planes; ++i) {
+			WARN_ON(vb->planes[i].mem_priv == NULL);
+			call_void_memop(vb, put_userptr,
+					vb->planes[i].mem_priv);
+			vb->planes[i].mem_priv = NULL;
+			memset(&vb->v4l2_planes[i], 0,
+					sizeof(struct v4l2_plane));
+		}
+	}
+}
+
 static int __buf_prepare(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 {
 	struct vb2_queue *q = vb->vb2_queue;
 	int ret;
 
-	ret = __verify_length(vb, b);
-	if (ret < 0) {
-		dprintk(1, "plane parameters verification failed: %d\n", ret);
-		return ret;
-	}
 	if (b->field == V4L2_FIELD_ALTERNATE && V4L2_TYPE_IS_OUTPUT(q->type)) {
 		/*
 		 * If the format's field is ALTERNATE, then the buffer's field
@@ -1565,10 +1564,24 @@ static int __buf_prepare(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 		ret = -EINVAL;
 	}
 
-	if (ret)
+	if (ret) {
 		dprintk(1, "buffer preparation failed: %d\n", ret);
-	vb->state = ret ? VB2_BUF_STATE_DEQUEUED : VB2_BUF_STATE_PREPARED;
+		goto fail;
+	}
 
+	ret = __verify_lengths(vb);
+	if (ret) {
+		dprintk(1, "invalid lengths provided\n");
+		goto fail_dqbuf;
+	}
+
+	vb->state = VB2_BUF_STATE_PREPARED;
+	return 0;
+
+fail_dqbuf:
+	__vb2_dqbuf(vb);
+fail:
+	vb->state = VB2_BUF_STATE_DEQUEUED;
 	return ret;
 }
 
@@ -1925,42 +1938,6 @@ int vb2_wait_for_all_buffers(struct vb2_queue *q)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(vb2_wait_for_all_buffers);
-
-/**
- * __vb2_dqbuf() - bring back the buffer to the DEQUEUED state
- */
-static void __vb2_dqbuf(struct vb2_buffer *vb)
-{
-	struct vb2_queue *q = vb->vb2_queue;
-	unsigned int i;
-
-	/* nothing to do if the buffer is already dequeued */
-	if (vb->state == VB2_BUF_STATE_DEQUEUED)
-		return;
-
-	vb->state = VB2_BUF_STATE_DEQUEUED;
-
-	/* unmap DMABUF buffer */
-	if (q->memory == V4L2_MEMORY_DMABUF) {
-		for (i = 0; i < vb->num_planes; ++i) {
-			if (!vb->planes[i].dbuf_mapped)
-				continue;
-			call_void_memop(vb, unmap_dmabuf, vb->planes[i].mem_priv);
-			vb->planes[i].dbuf_mapped = 0;
-		}
-	} else if (q->memory == V4L2_MEMORY_USERPTR) {
-		call_void_vb_qop(vb, buf_cleanup, vb);
-
-		for (i = 0; i < vb->num_planes; ++i) {
-			WARN_ON(vb->planes[i].mem_priv == NULL);
-			call_void_memop(vb, put_userptr,
-					vb->planes[i].mem_priv);
-			vb->planes[i].mem_priv = NULL;
-			memset(&vb->v4l2_planes[i], 0,
-					sizeof(struct v4l2_plane));
-		}
-	}
-}
 
 static int vb2_internal_dqbuf(struct vb2_queue *q, struct v4l2_buffer *b, bool nonblocking)
 {

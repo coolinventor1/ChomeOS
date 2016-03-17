@@ -16,6 +16,24 @@
       "revId": "d3b3f6168198df8e3eedf2e078ff2c55a449cd03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc471e66_a633a8d4",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5208,
+      "author": {
+        "id": 1114349
+      },
+      "writtenOn": "2016-03-17T06:25:50Z",
+      "side": 1,
+      "message": "If we have received a short pulse interrupt, we will not do a full detect until there is a mismatch in the sink count or DPCD read has failed. If we are performing a full detect (i.e. calling intel_dp_long_pulse) then we need to update the status as connected/disconnected, which is done when intel_dp_detect is called. If we return IRQ_HANDLED, then intel_dp_detect() will not be called and thus, the status will not get updated leading to not performing a full detect.",
+      "parentUuid": "dc471e66_06eb9c9a",
+      "revId": "d3b3f6168198df8e3eedf2e078ff2c55a449cd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

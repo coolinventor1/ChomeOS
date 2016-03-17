@@ -325,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "bcfeea6d_5204f435",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "As discussed offline, vpud doesn\u0027t need to calculate the sizeimage. Remove and calculate sizeimage in v4l2 driver.",
+      "parentUuid": "1774317a_5e4ba903",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_7e486506",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -404,6 +422,108 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "This won\u0027t happen because line 669 makes sure fmt will be valid. Right? Remove.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_523fd40b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "Checking num_buffers is not required. vb2_core_create_bufs() and vb2_core_reqbufs() in drivers/media/v4l2-core/videobuf2-core.c does it for us. Remove line 790-794 and MTK_VIDEO_MAX_FRAME.\n\nint vb2_core_create_bufs(struct vb2_queue *q, enum vb2_memory memory,\n...\n        num_buffers \u003d min(*count, VB2_MAX_FRAME - q-\u003enum_buffers);\n\nint vb2_core_reqbufs(struct vb2_queue *q, enum vb2_memory memory,\n...\nnum_buffers \u003d min_t(unsigned int, *count, VB2_MAX_FRAME);\n\n\nVB2_MAX_FRAME is also 32.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_121eeca5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "For VIDIOC_CREATE_BUFS, we should verify the input, not writing it again. v4l2 core already sets |nplanes| to fmt-\u003efmt.pix_mp.num_planes.\nif (*nplanes \u003e VIDEO_MAX_PLANES) {\n  mtk_v4l2_err(...);\n  return -EINVAL;\n}",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_7213f89d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "Same above. v4l2 core sets |sizes| to fmt.pix_mp.plane_fmt[i].sizeimage. We should verify it, not set it. Since the driver doesn\u0027t have any limitation, this line can be removed.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_521874b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "Both cases have this. Extract alloc_ctxs[i] \u003d ctx-\u003edev-\u003ealloc_ctx; after if/else.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_b22c40e1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 831,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "mtk_v4l2_err",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcfeea6d_52bd1492",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-17T04:50:15Z",
+      "side": 1,
+      "message": "Hmm. I don\u0027t really like we assume |start_streaming_called| is set to 1 before vb2ops_venc_start_streaming is called. There\u0027s no documentation about that. If v4l2 core sets |start_streaming_called| to 1 after start_streaming in the future, this code will be broken. It\u0027s better to do this.\n\n// Do the initialization when both start_streaming have been called.\nif (V4L2_TYPE_IS_OUTPUT(q-\u003etype)) {\n  if (!vb2_start_streaming_called(\u0026ctx-\u003em2m_ctx-\u003ecap_q_ctx.q))\n    return 0;\n} else {\n  if (!vb2_start_streaming_called(\u0026ctx-\u003em2m_ctx-\u003eout_q_ctx.q))\n    return 0;\n}",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

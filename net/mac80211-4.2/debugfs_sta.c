@@ -310,6 +310,7 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 	char *buf;
 	const int size = 4096;
 	struct sta_info *sta = file->private_data;
+	struct station_info sinfo = {};
 	struct ieee80211_local *local = sta->local;
 	int i;
 	char *bw_str[IEEE80211_BW_NUM] = {"20", "40", "80", "160"};
@@ -325,6 +326,11 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 	buf = kzalloc(size, GFP_KERNEL);
 	if (!buf)
 		return -ENOMEM;
+
+	mutex_lock(&local->sta_mtx);
+	sinfo.filled = 0;
+	sta_set_sinfo(sta, &sinfo);
+	mutex_unlock(&local->sta_mtx);
 
 	len += scnprintf(buf + len, size - len, "rx_succ_pkts:\n");
 	len += scnprintf(buf + len, size - len, "VHT MCS packets: ");
@@ -414,6 +420,9 @@ static ssize_t sta_rx_stats_read(struct file *file, char __user *userbuf,
 		PRINT_LINE_TAB(8, IEEE80211_RATE_TABLE_NUM);
 	}
 	len += scnprintf(buf + len, size - len, "\n");
+
+	RX_STATS_FMT("Rx duration (usecs)");
+	len += scnprintf(buf + len, size - len, "%llu ", sinfo.rx_duration);
 
 	if (len > size)
 		len = size;

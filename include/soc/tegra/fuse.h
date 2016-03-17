@@ -62,7 +62,16 @@ struct tegra_sku_info {
 u32 tegra_read_straps(void);
 u32 tegra_read_ram_code(void);
 u32 tegra_read_chipid(void);
+
+#ifdef CONFIG_ARCH_TEGRA
 int tegra_fuse_readl(unsigned long offset, u32 *value);
+#else
+static int tegra_fuse_readl(unsigned long offset, u32 *value)
+{
+	*value = 0;
+	return -EOPNOTSUPP;
+}
+#endif
 
 extern struct tegra_sku_info tegra_sku_info;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c3ab2f7_e07c42bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-17T02:51:52Z",
+      "side": 1,
+      "message": "Not to put another coat of paint on this bikeshed, but IMO these patches should really be tagged UPSTREAM (or BACKPORT when appropriate).  I interpret \"ANDROID\" to mean android-only and *not* upstream, similar to the way we use \"CHROMIUM\".\n\nThat said, I won\u0027t insist on it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "47bbfa94c0492657129d4520380b4cfb386fa5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

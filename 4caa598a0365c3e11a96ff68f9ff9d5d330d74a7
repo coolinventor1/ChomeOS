@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_460c341d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-17T19:55:18Z",
+      "side": 1,
+      "message": "This SHA1 doesn\u0027t exist in linux/master.  I think the one you want to cherry-pick is 28b4c263961c47da84ed8b5be0b5116bad1133eb",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "4caa598a0365c3e11a96ff68f9ff9d5d330d74a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "47bbfa94c0492657129d4520380b4cfb386fa5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc1b619_adf6fd7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134809
+      },
+      "writtenOn": "2016-03-17T02:56:48Z",
+      "side": 1,
+      "message": "Tell me what colour the bikeshed needs to be and I\u0027ll paint it. BACKPORT seems most appropriate to me.",
+      "parentUuid": "7c3ab2f7_e07c42bd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "47bbfa94c0492657129d4520380b4cfb386fa5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

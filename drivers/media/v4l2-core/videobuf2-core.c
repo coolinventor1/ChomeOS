@@ -253,8 +253,10 @@ static void __vb2_plane_dmabuf_put(struct vb2_buffer *vb, struct vb2_plane *p)
 	if (!p->mem_priv)
 		return;
 
-	if (p->dbuf_mapped)
+	if (p->dbuf_mapped) {
 		call_void_memop(vb, unmap_dmabuf, p->mem_priv);
+		p->dbuf_mapped = 0;
+	}
 
 	call_void_memop(vb, detach_dmabuf, p->mem_priv);
 	dma_buf_put(p->dbuf);
@@ -1458,6 +1460,8 @@ static int __qbuf_dmabuf(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 	 * the buffer(s)..
 	 */
 	for (plane = 0; plane < vb->num_planes; ++plane) {
+		if (vb->planes[plane].dbuf_mapped == 1)
+			continue;
 		ret = call_memop(vb, map_dmabuf, vb->planes[plane].mem_priv);
 		if (ret) {
 			dprintk(1, "failed to map dmabuf for plane %d\n",
@@ -1945,8 +1949,9 @@ static void __vb2_dqbuf(struct vb2_buffer *vb)
 		for (i = 0; i < vb->num_planes; ++i) {
 			if (!vb->planes[i].dbuf_mapped)
 				continue;
-			call_void_memop(vb, unmap_dmabuf, vb->planes[i].mem_priv);
-			vb->planes[i].dbuf_mapped = 0;
+			/*call_void_memop(vb, unmap_dmabuf,
+					vb->planes[i].mem_priv);
+			vb->planes[i].dbuf_mapped = 0;*/
 		}
 	} else if (q->memory == V4L2_MEMORY_USERPTR) {
 		call_void_vb_qop(vb, buf_cleanup, vb);

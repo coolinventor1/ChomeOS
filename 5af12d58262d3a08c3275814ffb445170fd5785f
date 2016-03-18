@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_673f920c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-03-18T01:54:21Z",
+      "side": 1,
+      "message": "so this means if we DON\u0027T have unmap pending, we go ahead and unmap it? I mean, it doesn\u0027t make sense...",
+      "revId": "5af12d58262d3a08c3275814ffb445170fd5785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8743a68c",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-03-18T01:54:21Z",
+      "side": 1,
+      "message": "where does this unmap_pending set to false?",
+      "revId": "5af12d58262d3a08c3275814ffb445170fd5785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

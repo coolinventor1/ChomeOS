@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_47d28e4a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-18T17:07:27Z",
+      "side": 1,
+      "message": "One fundamental question about the cmdq:\n Can we schedule multiple cmdq_rec on a single event?\n\nThe way this cmdq integration is currently implemented is very limiting; it collects plane updates (primary \u0026 cursor) into \"cmdq_pending\", and the generates a cmdq_rec to apply them in the \"line\" interrupt, which is like 80% of the frame.\n\nBut, this isn\u0027t really how atomic updates are supposed to work.  The point of atomic updates is that they are atomic.\n\nI think what should happen here, is during -\u003eatomic_begin(), we create a cmdq_rec().  Then, we fill all the register access updates into the cmdq_rec in the crtc / plane -\u003eatomic_update() callbacks.  Finally, in atomic_flush, we do the cmdq_rec_flush_async(). Or, to summarize:\n\ndrm_atomic_helper_update_plane() (and others...)\n  drm_atomic_commit()\n    mtk_atomic_commit()\n      mtk_atomic_complete()\n        drm_atomic_helper_commit_planes()\n          crtc-\u003eatomic_begin()\n            cmdq_rec_create()\n            cmdq_rec_clear_event()\n            cmdq_rec_wfe();\n          foreach(plane)\n            plane-\u003eatomic_update() \u003d\u003e\n            mtk_plane_atomic_update()\n              mtk_ddp_comp_layer_config()\n          crtc-\u003eatomic_flush() \u003d\u003e\n          mtk_drm_crtc_atomic_flush()\n            cmdq_rec_flush_async()\n            cmdq_rec_destroy()\n\n\nThis has the advantage of not throwing away 20% of each frame (between the line irq and vblank irq), since I am assuming the gce will be able to process commands that arrive in that window of time.\n\n\nBut, the only potential problem with this scheme that I see is how to handle a cursor+primary update in the same frame when using the legacy non-atomic ioctls.\n\nSo, is it possible to just do the above twice in a single frame, and have both cmdq_rec take effect on the same event?",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

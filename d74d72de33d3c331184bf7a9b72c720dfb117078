@@ -16,6 +16,24 @@
       "revId": "d74d72de33d3c331184bf7a9b72c720dfb117078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_070fb685",
+        "filename": "include/uapi/linux/sock_diag.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1134809
+      },
+      "writtenOn": "2016-03-18T00:25:18Z",
+      "side": 1,
+      "message": "Because in this kernel version, SOCK_DESTROY exists and is something else:\n\nhttp://lxr.free-electrons.com/source/include/net/sock.h?v\u003d3.18#L693",
+      "parentUuid": "dc0f1e77_23612ae5",
+      "revId": "d74d72de33d3c331184bf7a9b72c720dfb117078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

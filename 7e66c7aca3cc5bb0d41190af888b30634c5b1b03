@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_272cba32",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-18T15:21:58Z",
+      "side": 1,
+      "message": "Use a constant for 10. Same for line 688.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0727b652",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-18T15:21:58Z",
+      "side": 1,
+      "message": "The driver should try to adjust the pixelformat for CAPTURE. See Pawel\u0027s email. Decoder cannot adjust pixelformat for OUTPUT and should adjust for CAPTURE.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

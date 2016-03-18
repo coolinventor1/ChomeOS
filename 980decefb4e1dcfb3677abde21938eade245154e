@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_7813c59d",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-03-18T23:25:12Z",
+      "side": 1,
+      "message": "Not really sure why I need this line, but, if I don\u0027t, ttm_bo_kmap will BUG_ON because bo-\u003eswap is not empty",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "980decefb4e1dcfb3677abde21938eade245154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

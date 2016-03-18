@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_979014c7",
+        "filename": "arch/x86/kernel/apic/hw_nmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-03-18T18:10:51Z",
+      "side": 1,
+      "message": "Where was the per cpud printk_func defined? Ah. I see it in 3 patches behind this one.",
+      "range": {
+        "startLine": 160,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 60
+      },
+      "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -307,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_8729e669",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-18T08:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2e65528_58db3564",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 27
+      },
+      "revId": "7d879eb14b369de826d7ae86e1827c52f2894984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c20f35b0_10b10c0e",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 61
@@ -318,6 +342,30 @@
       "writtenOn": "2016-03-01T04:17:13Z",
       "side": 1,
       "message": "Just allocate a new command buffer, rather than trying to reallocate/reuse an old one.",
+      "range": {
+        "startLine": 633,
+        "startChar": 10,
+        "endLine": 633,
+        "endChar": 42
+      },
+      "revId": "7d879eb14b369de826d7ae86e1827c52f2894984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_c733ded3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-18T08:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f35b0_10b10c0e",
       "range": {
         "startLine": 633,
         "startChar": 10,

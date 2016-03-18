@@ -59,8 +59,9 @@ struct mtk_drm_crtc {
 	struct mutex			cmdq_pending_lock;
 
 	struct work_struct		unreference_work;
-	struct drm_framebuffer		*new_fb[OVL_LAYER_NR];
-	struct drm_framebuffer		*old_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*onscreen_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*nouse_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*next_fb[OVL_LAYER_NR];
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
@@ -404,10 +405,12 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		plane_state = to_mtk_plane_state(plane->state);
 		if (plane_state->pending.config) {
 			mtk_crtc->cmdq_pending[i] = plane_state->pending;
-			if (mtk_crtc->new_fb[i])
-				mtk_crtc->old_fb[i] = mtk_crtc->new_fb[i];
-			if (plane_state->base.fb != mtk_crtc->new_fb[i])
-				mtk_crtc->new_fb[i] = plane_state->base.fb;
+			if (mtk_crtc->next_fb[i]) {
+				if (mtk_crtc->nouse_fb[i])
+					drm_framebuffer_unreference(mtk_crtc->nouse_fb[i]);
+				mtk_crtc->nouse_fb[i] = mtk_crtc->next_fb[i];
+			}
+			mtk_crtc->next_fb[i] = plane_state->base.fb;
 			plane_state->pending.config = false;
 		}
 	}
@@ -462,10 +465,6 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mtk_crtc->pending_planes = true;
 
 	flush_work(&mtk_crtc->cmdq_work);
-	wait_for_completion(&mtk_crtc->completion);
-
-	/* Wait for planes to be disabled */
-	mtk_drm_crtc_atomic_flush(crtc, NULL);
 	wait_for_completion(&mtk_crtc->completion);
 
 	mtk_crtc->enabled = false;
@@ -563,12 +562,17 @@ static void mtk_drm_crtc_unreference_work(struct work_struct *work)
 			struct mtk_drm_crtc, unreference_work);
 	unsigned int i;
 
+	mutex_lock(&mtk_crtc->cmdq_pending_lock);
 	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->old_fb[i]) {
-			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
-			mtk_crtc->old_fb[i] = NULL;
+		if (mtk_crtc->next_fb[i]) {
+			if (mtk_crtc->nouse_fb[i])
+				drm_framebuffer_unreference(mtk_crtc->nouse_fb[i]);
+			mtk_crtc->nouse_fb[i] = mtk_crtc->onscreen_fb[i];
+			mtk_crtc->onscreen_fb[i] = mtk_crtc->next_fb[i];
+			mtk_crtc->next_fb[i] = NULL;
 		}
 	}
+	mutex_unlock(&mtk_crtc->cmdq_pending_lock);
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {

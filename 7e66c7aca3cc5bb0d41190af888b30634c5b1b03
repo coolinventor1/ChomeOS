@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c808e13_0a941b5e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "V4L2_TYPE_IS_OUTPUT(buf-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_272cba32",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 155
@@ -19,6 +36,40 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_4a9e137e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(f-\u003etype)) {",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6aa3d7ca",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Using else is enough.\n\n} else {\n\nThe format is always V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE because this function is called by vidioc_s_fmt_vid_cap_mplane and vidioc_s_fmt_vid_out_mplane. v4l2 core makes sure the format can be either V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE or V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_0727b652",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 155
@@ -30,6 +81,295 @@
       "writtenOn": "2016-03-18T15:21:58Z",
       "side": 1,
       "message": "The driver should try to adjust the pixelformat for CAPTURE. See Pawel\u0027s email. Decoder cannot adjust pixelformat for OUTPUT and should adjust for CAPTURE.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8aa72bd5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "V4L2_TYPE_IS_OUTPUT(f-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_aaa4efd0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "!V4L2_TYPE_IS_OUTPUT(f-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_cab1230e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "V4L2_TYPE_IS_OUTPUT(f-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_eaaee7ac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "v4l2 core makes sure the format can be either V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.\n\n} else {\n  ...\n}",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4ab7f3fd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "!V4L2_TYPE_IS_OUTPUT(f-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_2ac2bf54",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "} else {\n  ...\n}\n\nDoesn\u0027t need to check the type here. v4l2 core makes sure the format is either V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0abdfbdd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Remove the else. This cannot happen. v4l2 core makes sure the format is either V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6abcb7df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(vq-\u003etype)) {\n  ...\n} else {\n  ...\n}\n\nRemove the default case.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8ad00b18",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_caca0366",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "} else {\n\nDoesn\u0027t need to check the type. We only need to guard the type in vidioc_vdec_reqbufs once. Then we can be sure the type is either \nV4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE or V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE in the rest of the code.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_aacdcf80",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Cannot happen. Remove.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_eac7c75c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "!V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4af0d3b4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "!V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_2aeb9fcc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "} else {\n  buf-\u003elastframe \u003d false;\n}",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0ae6db05",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Remove the else case here.",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6af597a3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Let\u0027s be consistent and always handle OUTPUT first.\nIf (V4L2_TYPE_IS_OUTPUT(q-\u003etype)) {\n  ...\n} else {\n  ...\n}",
+      "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_2a99df94",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 155
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-19T06:23:13Z",
+      "side": 1,
+      "message": "Register\nvidioc_try_fmt_vid_cap_mplane and vidioc_try_fmt_vid_out_mplane.",
       "revId": "7e66c7aca3cc5bb0d41190af888b30634c5b1b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

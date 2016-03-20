@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_0a789b9c",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.c",
+        "patchSetId": 222
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T11:13:06Z",
+      "side": 1,
+      "message": "Use MTK_VENC_IRQ_STATUS_FRM and remove VENC_IRQ_STATUS_ENC_FRM_INT.",
+      "revId": "64f9f9f54670bec92eb8c4c6617151bc6cbac16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

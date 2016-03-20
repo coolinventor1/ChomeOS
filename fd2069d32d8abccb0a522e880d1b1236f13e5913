@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_4a8293c4",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_enc/venc_h264_if.c",
+        "patchSetId": 167
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T11:13:59Z",
+      "side": 1,
+      "message": "Use MTK_VENC_IRQ_STATUS_SPS, MTK_VENC_IRQ_STATUS_PPS, and MTK_VENC_IRQ_STATUS_FRM. Remove entire enum venc_h264_irq_status.",
+      "revId": "fd2069d32d8abccb0a522e880d1b1236f13e5913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5c808e13_eac187fa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Document VENC_SYS is h264 and VENC_LT_SYS is VP8.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_eae0a7e3",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 191
@@ -801,6 +818,23 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_eaa8a752",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "It looks like int_type is not needed. MTK_INST_WORK_THREAD_ABORT_DONE is not used. All callers use MTK_INST_IRQ_RECEIVED. If int_type is not needed and int_cond is enough, remove all |int_type|, MTK_INST_IRQ_RECEIVED, and MTK_INST_WORK_THREAD_ABORT_DONE.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_2ab39fcb",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 191
@@ -818,6 +852,261 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_8a8babdb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "|ctx| cannot be NULL. The linked list is circular. IIUC, when list_for_each_entry loops to the end, |ctx| will point to an invalid address.\n\nMaybe adding a bool found;\n\nbool found \u003d false;\nlist_for_each_entry(ctx, \u0026dev-\u003ectx_list, list) {\n  if (ctx-\u003eidx \u003d\u003d dev-\u003ecurr_ctx) {\n    found \u003d true;\n    break;\n  }\n}",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4ad1b3cb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "The parentheses are not needed around MTK_VENC_IRQ_STATUS_PAUSE. Right? Same for others.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_cac4c30d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Use a local variable to store this. Replace all instances in this function.\n\nvoid __iomem *addr \u003d dev-\u003ereg_base[VENC_SYS] + (MTK_VENC_IRQ_ACK_OFFSET;",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6ad677c6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Can we acknolwedge all the values together?\nwritel(MTK_VENC_IRQ_STATUS_PAUSE | \nMTK_VENC_IRQ_STATUS_PPS |\nMTK_VENC_IRQ_STATUS_FRM |\nMTK_VENC_IRQ_STATUS_DRAM |\nMTK_VENC_IRQ_STATUS_PAUSE |\nMTK_VENC_IRQ_STATUS_SWITCH, ...);",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_aac78f0f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Is the write order important? If not, follow the bit order for consistency.\n\nwritel(MTK_VENC_IRQ_STATUS_PAUSE, ...);\nwritel(MTK_VENC_IRQ_STATUS_PPS, ...);\nwritel(MTK_VENC_IRQ_STATUS_FRM, ...);\nwritel(MTK_VENC_IRQ_STATUS_DRAM, ...);\nwritel(MTK_VENC_IRQ_STATUS_PAUSE, ...);\nwritel(MTK_VENC_IRQ_STATUS_SWITCH, ...);",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_aa886fdf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "s/MTK_STATE_ERROR/MTK_STATE_ABORT/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0a617be4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Better to move this check at the very first beginning in line 179. So we can use goto err_alloc if (vfd !\u003d dev-\u003evfd_enc). There are too many exit paths in this function. It\u0027s better to reduce one.\n\nif (vfd !\u003d dev-\u003evfd_enc) {\n  mtk_v4l2_err(\"Invalid vfd !\\n\");\n  ret \u003d -ENOENT;\n  goto err_alloc;\n}",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ea92670b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Is ctx-\u003etype used at all? If not, remove enum mtk_instance_type and mtk_vcodec_ctx.type.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_2a4f1f65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "s/err_ctx_init/err_m2m_ctx_init/ so it\u0027s clear the ctx is m2m_ctx, not mtk_vcodec_ctx.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_2a663ffd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Put this together with other ctx member variables initialization -- line 199.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ca95a3f6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Move this after set_bit(ctx-\u003eidx, \u0026dev-\u003einstance_mask);. They are related and should be put together. Then line 254 can be removed.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4a5b732c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "if (ret)\n\nThe comments of vpu_load_firmware says \"Return 0 if downloading firmware successfully, otherwise it is failed\"",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6a6037de",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "The order here is incorrect.\n\nerr_load_fw:\n  v4l2_m2m_ctx_release(ctx-\u003em2m_ctx);\nerr_ctx_init:\n  v4l2_ctrl_handler_free(\u0026ctx-\u003ectrl_hdl);\nerr_ctrls_setup:\n  v4l2_fh_del(\u0026ctx-\u003efh);\n  v4l2_fh_exit(\u0026ctx-\u003efh);\n  devm_kfree(\u0026dev-\u003eplat_dev-\u003edev, ctx);\nerr_alloc:\n  mutex_unlock(\u0026dev-\u003edev_mutex);",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4a5453f5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "s/dev-\u003ereg_base/dev-\u003ereg_base[i]/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8a3d6bc4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Remove this line. Just use ret.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_0aaedb64",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 191
@@ -829,6 +1118,125 @@
       "writtenOn": "2016-03-19T14:54:36Z",
       "side": 1,
       "message": "s/mtk_vcodec_enc_irq_handler2/mtk_vcodec_enc_lt_irq_handler/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_aa3a2fc7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "Remove this line. Just use ret.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ea6b47bb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "dev-\u003ealloc_ctx \u003d NULL;\nmtk_vcodec_enc_remove will try to release it if it\u0027s not NULL.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ca6e83ce",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "dev-\u003em2m_dev_enc \u003d NULL;\nmtk_vcodec_enc_remove will try to release it if it\u0027s not NULL.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ca476346",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "I don\u0027t think we care which device node number is for encoder. No? s/1/-1/\n\n**\n *\t__video_register_device - register video4linux devices\n...\n *\t@nr:   which device node number (0 \u003d\u003d /dev/video0, 1 \u003d\u003d /dev/video1, ...\n *             -1 \u003d\u003d first free)\n *\t@warn_if_nr_in_use: warn if the desired device node number\n *\t       was already in use and another number was chosen instead.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6a59172a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "This should be video_device_release.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0a4a5b54",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with .probe and .remove. Can m2m_dev_enc be NULL if probe succeeds? If not, remove the check in line 470, 472, and 475.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8a748ba0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-20T15:08:19Z",
+      "side": 1,
+      "message": "s/V4L2 driver/V4L2 encoder driver/",
       "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

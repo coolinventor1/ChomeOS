@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_4a40d312",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "V4L2_TYPE_IS_OUTPUT not only include V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE, also include other output format\n#define V4L2_TYPE_IS_OUTPUT(type)\t\t\t\t\n\t((type) \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT\t\t\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE\t\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_VIDEO_OVERLAY\t\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_OVERLAY\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_VBI_OUTPUT\t\t\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_SLICED_VBI_OUTPUT\t\t\n\t || (type) \u003d\u003d V4L2_BUF_TYPE_SDR_OUTPUT)",
+      "parentUuid": "5c808e13_8ad9eb3b",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_aad6af08",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 191

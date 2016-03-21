@@ -34,6 +34,24 @@
       "revId": "e682c7a4bc303b984c36853b151ef84df8ae5dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_02717f1c",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-21T20:54:24Z",
+      "side": 1,
+      "message": "Sorry, it is still not clear why would ever there will be a  6 address frames destined to mesh points mac address ? May be  I am missing something. lets discuss more tomorrow. I just want to make sure we are masking a different bug.",
+      "parentUuid": "5cf5ee3b_df9e7b29",
+      "revId": "e682c7a4bc303b984c36853b151ef84df8ae5dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

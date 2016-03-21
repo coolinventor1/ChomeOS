@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_adffa978",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 193
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-21T14:15:59Z",
+      "side": 1,
+      "message": "As discussed, irq handler and other threads access dev-\u003ecurr_ctx and dev-\u003ectx_list. Add a spinlock irqlock in mtk_vcodec_dev to protect them. So mtk_vcodec_enc_irq_handler can see the up-to-date value of dev-\u003ecurr_ctx. Also, it can make sure dev-\u003ectx_list won\u0027t be changed while irq handler is looping through it. All access of dev-\u003ecurr_ctx and dev-\u003ectx_list should be protected by dev-\u003eirqlock.\n\nspin_lock_irqsave(\u0026dev-\u003eirqlock, flags);\nif (dev-\u003ecurr_ctx \u003d\u003d -1) {\n  spin_unlock_irqrestore()\n  return IRQ_HANDLED;\n}\nlist_for_each_entry(ctx, \u0026dev-\u003ectx_list, list) {\n  ...\n}\nspin_unlock_irqrestore()",
+      "revId": "df1c906301003adb86a08ebe05d18e50ec01ecf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

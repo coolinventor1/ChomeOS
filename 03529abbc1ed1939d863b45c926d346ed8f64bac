@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_ea30a7c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-21T03:56:15Z",
+      "side": 1,
+      "message": "Agree. The type passed to .vidioc_s_parm can be any format.",
+      "parentUuid": "5c808e13_4a40d312",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_aad6af08",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 191

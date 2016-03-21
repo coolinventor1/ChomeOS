@@ -491,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_a7150a60",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_1e4131e4",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_fe3b957e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -572,6 +590,24 @@
       "writtenOn": "2016-03-16T14:29:12Z",
       "side": 1,
       "message": "LIne 558-570 can be replaced with the following like vidioc_venc_s_fmt_cap. Right?\n\n        for (i \u003d 0; i \u003c f-\u003efmt.pix_mp.num_planes; i++) {\n                struct v4l2_plane_pix_format    *plane_fmt;\n\n                plane_fmt \u003d \u0026f-\u003efmt.pix_mp.plane_fmt[i];\n                q_data-\u003ebytesperline[i] \u003d plane_fmt-\u003ebytesperline;\n                q_data-\u003esizeimage[i]    \u003d plane_fmt-\u003esizeimage;\n        }",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_e70f024c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_9eb9c145",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -805,6 +841,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_87cac616",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_523fd40b",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcfeea6d_121eeca5",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -816,6 +870,24 @@
       "writtenOn": "2016-03-17T04:50:15Z",
       "side": 1,
       "message": "For VIDIOC_CREATE_BUFS, we should verify the input, not writing it again. v4l2 core already sets |nplanes| to fmt-\u003efmt.pix_mp.num_planes.\nif (*nplanes \u003e VIDEO_MAX_PLANES) {\n  mtk_v4l2_err(...);\n  return -EINVAL;\n}",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_67d6b2c6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_121eeca5",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -839,6 +911,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_a7c7ca0f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_7213f89d",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcfeea6d_521874b6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -850,6 +940,24 @@
       "writtenOn": "2016-03-17T04:50:15Z",
       "side": 1,
       "message": "Both cases have this. Extract alloc_ctxs[i] \u003d ctx-\u003edev-\u003ealloc_ctx; after if/else.",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_e7a8e252",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_521874b6",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -902,6 +1010,24 @@
       "writtenOn": "2016-03-17T04:50:15Z",
       "side": 1,
       "message": "Hmm. I don\u0027t really like we assume |start_streaming_called| is set to 1 before vb2ops_venc_start_streaming is called. There\u0027s no documentation about that. If v4l2 core sets |start_streaming_called| to 1 after start_streaming in the future, this code will be broken. It\u0027s better to do this.\n\n// Do the initialization when both start_streaming have been called.\nif (V4L2_TYPE_IS_OUTPUT(q-\u003etype)) {\n  if (!vb2_start_streaming_called(\u0026ctx-\u003em2m_ctx-\u003ecap_q_ctx.q))\n    return 0;\n} else {\n  if (!vb2_start_streaming_called(\u0026ctx-\u003em2m_ctx-\u003eout_q_ctx.q))\n    return 0;\n}",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_e7c1c2fa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-21T03:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfeea6d_52bd1492",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

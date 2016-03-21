@@ -1056,7 +1056,6 @@ static int  hdac_hdmi_parse_eld(struct hdac_ext_device *edev,
 static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin)
 {
 	struct hdac_ext_device *edev = pin->edev;
-	struct hdac_device hdac = edev->hdac;
 	struct hdac_hdmi_priv *hdmi = edev->private_data;
 	struct hdac_hdmi_pcm *pcm;
 	int size, err;
@@ -1064,7 +1063,7 @@ static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin)
 	mutex_lock(&hdmi->pin_mutex);
 	pin->eld.monitor_present = false;
 
-	size = snd_hdac_acomp_get_eld(hdac.bus, pin->nid,
+	size = snd_hdac_acomp_get_eld(&edev->hdac, pin->nid,
 				&pin->eld.monitor_present, pin->eld.eld_buffer,
 				ELD_MAX_SIZE);
 

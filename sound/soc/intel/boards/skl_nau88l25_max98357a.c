@@ -266,21 +266,6 @@ static const struct snd_soc_ops skylake_nau8825_fe_ops = {
 };
 
 
-
-static int skylake_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
-		struct snd_pcm_hw_params *params)
-{
-	struct snd_interval *channels = hw_param_interval(params,
-				SNDRV_PCM_HW_PARAM_CHANNELS);
-
-	if (params_channels(params) == 2)
-		channels->min = channels->max = 2;
-	else
-		channels->min = channels->max = 4;
-
-	return 0;
-}
-
 static int skylake_nau8825_trigger(struct snd_pcm_substream *substream, int cmd)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -307,6 +292,19 @@ static int skylake_nau8825_trigger(struct snd_pcm_substream *substream, int cmd)
 static struct snd_soc_ops skylake_nau8825_ops = {
 	.trigger = skylake_nau8825_trigger,
 };
+static int skylake_dmic_fixup(struct snd_soc_pcm_runtime *rtd,
+		struct snd_pcm_hw_params *params)
+{
+	struct snd_interval *channels = hw_param_interval(params,
+				SNDRV_PCM_HW_PARAM_CHANNELS);
+
+	if (params_channels(params) == 2)
+		channels->min = channels->max = 2;
+	else
+		channels->min = channels->max = 4;
+
+	return 0;
+}
 
 static unsigned int channels_dmic[] = {
 	2, 4,

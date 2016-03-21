@@ -198,8 +198,18 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	clip.y2 = state->base.crtc->state->mode.vdisplay;
 	drm_rect_intersect(&dest, &clip);
 
+	/*
+	 * The old_state FB is the FB currently on-screen (if any).
+	 * Take a reference to it to ensure it sticks around until after we
+	 * are sure that this atomic update is complete.
+	 * This reference is dropped in the update complete callback.
+	 */
+	if (old_state->fb) {
+		drm_framebuffer_reference(old_state->fb);
+		mtk_plane->old_fb = old_state->fb;
+	}
+
 	gem = mtk_fb_get_gem_obj(state->base.fb);
-	drm_framebuffer_reference(state->base.fb);
 	mtk_gem = to_mtk_gem_obj(gem);
 	mtk_plane_enable(mtk_plane, true, mtk_gem->dma_addr, &dest);
 }
@@ -208,6 +218,12 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_plane_state *old_state)
 {
 	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
+	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
+
+	if (old_state->fb) {
+		drm_framebuffer_reference(old_state->fb);
+		mtk_plane->old_fb = old_state->fb;
+	}
 
 	state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */

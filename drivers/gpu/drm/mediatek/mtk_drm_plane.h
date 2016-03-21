@@ -21,6 +21,7 @@
 struct mtk_drm_plane {
 	struct drm_plane		base;
 	unsigned int			idx;
+	struct drm_framebuffer		*old_fb;
 };
 
 struct mtk_plane_pending_state {

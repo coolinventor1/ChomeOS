@@ -564,10 +564,11 @@ static void mtk_drm_crtc_unreference_work(struct work_struct *work)
 	unsigned int i;
 
 	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->old_fb[i]) {
-			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
-			mtk_crtc->old_fb[i] = NULL;
-		}
+		struct mtk_drm_plane *mtk_plane = &mtk_crtc->planes[i];
+
+		if (mtk_plane->old_fb)
+			drm_framebuffer_unreference(mtk_plane->old_fb);
+		mtk_plane->old_fb = NULL;
 	}
 }
 

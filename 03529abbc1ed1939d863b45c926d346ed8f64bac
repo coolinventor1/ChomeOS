@@ -1240,6 +1240,40 @@
       "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_4aee136c",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-03-21T02:13:34Z",
+      "side": 1,
+      "message": "s/venc_if_create/venc_if_init/ to align encoder interface naming.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_6af3d750",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-03-21T02:13:34Z",
+      "side": 1,
+      "message": "s/venc_if_release/venc_if_deinit/ to align encoder interface naming.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

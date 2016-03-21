@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_82b8cfa4",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-03-21T19:27:31Z",
+      "side": 1,
+      "message": "maybe rename rpm_suspended to was_runtime_suspended or similar to make the meaning more clear.",
+      "revId": "a1b7fa3898d5333249ef146fda9e1ef73d731b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

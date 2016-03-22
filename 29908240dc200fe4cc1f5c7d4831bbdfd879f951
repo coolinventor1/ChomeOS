@@ -22,6 +22,30 @@
       "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_0de4358c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-03-22T07:48:25Z",
+      "side": 1,
+      "message": "Can we schedule multiple cmdq_rec on a single event?\n\u003d\u003eAs I know, this is not an easy modification.\nCMDQ and DRM driver need a bigger modification for software architecture.\n\nFor display, we need remove all \"target line\" interrupt relative code, hugely modify using flow of CMDQ and etc..\n\nFor CMDQ, need to make a lot of modifications too. i.e. modify to support waiting for event but not clear event, add back priority mechanism, add loop function, make sure last task of each vsync to clear event and etc.. \n\nIn conclusion, I think that will be a huge challenge. That\u0027s why we use \"target line\" interrupt to handle a cursor+primary update in the same frame when using the legacy non-atomic ioctls. If we don\u0027t use \"target line\", performance issue (FPS dropped when play video and move mouse cursor) will occur.",
+      "parentUuid": "5c808e13_47d28e4a",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

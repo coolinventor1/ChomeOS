@@ -46,6 +46,30 @@
       "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_ad1de946",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-22T08:19:25Z",
+      "side": 1,
+      "message": "This is not a huge challenge on the DRM side.  The changes are relatively straightforward, since we would just be making better use of the existing atomic structure.\n\nWhy would we need CMDQ \"priority mechanism\" to support this?\n\nWe use \"target line\" because we are limited to one cmdq_rec per vblank.  I gather from this answer that there is no hardware limitation here, which is very good to hear.  The limitation is purely software.  Scheduling multiple cmdq_rec\u0027s per vblank should also delivered the desired performance (aka cursor + frame updates @ 60 Hz).\n\nPlease work with HS to start implementing this asap, since I think this will be a big win by returning as much as 20% frame time back to the stack for rendering.",
+      "parentUuid": "5c808e13_0de4358c",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

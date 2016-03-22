@@ -16,6 +16,24 @@
       "revId": "a1b7fa3898d5333249ef146fda9e1ef73d731b21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_805e07ea",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-03-22T00:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0f1e77_82b8cfa4",
+      "revId": "a1b7fa3898d5333249ef146fda9e1ef73d731b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

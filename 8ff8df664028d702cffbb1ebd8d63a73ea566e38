@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_ed6d2142",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "Add some documentation.\n/*\n * v4l2_m2m_streamoff() holds dev_mutex and waits mtk_venc_worker() to call v4l2_m2m_job_finish(). If mtk_venc_worker() tries to acquire dev_mutex, it will deadlock. So this function must not try to acquire dev-\u003edev_mutex. This means v4l2 ioctls and mtk_venc_worker() can run at the same time. mtk_venc_worker() should be carefully implemented to avoid bugs.\n */",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_30994e95",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "Add ctx-\u003estate_lock or ctx-\u003espinlock to protect ctx-\u003estate (spinlock is better because waiting is faster?) Add  ctx_get_state() and ctx_set_state() helpers somewhere.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_cdcf7dcd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "Can this happen? v4l2_m2m_try_schedule() should guarantee there\u0027s at least one source and one destination buffer. If this cannot happen, remove the check.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_edcc41db",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "Can this happen? v4l2_m2m_try_schedule() should guarantee there\u0027s at least one source and one destination buffer. If this cannot happen, remove the check.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_8dc585b3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "How can this happen? v4l2_m2m_try_schedule() should guarantee there\u0027s at least one source and one destination buffer. If this cannot happen, remove.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_adc249a6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T09:29:56Z",
+      "side": 1,
+      "message": "How can this happen? v4l2_m2m_try_schedule() should guarantee there\u0027s at least one source and one destination buffer. If this cannot happen, remove.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

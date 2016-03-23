@@ -94,6 +94,7 @@ struct rmi_function {
  */
 struct rmi_data {
 	struct mutex page_mutex;
+	struct mutex pm_mutex;
 	int page;
 
 	wait_queue_head_t wait;
@@ -550,11 +551,11 @@ static int rmi_suspend(struct hid_device *hdev, pm_message_t message)
 	int ret = 0;
 	struct rmi_data *data = hid_get_drvdata(hdev);
 
-	mutex_lock(&data->input->mutex);
+	mutex_lock(&data->pm_mutex);
 	if (!device_may_wakeup(hdev->dev.parent) && !data->input->inhibited)
 		ret = rmi_set_sleep_mode(hdev, RMI_SLEEP_DEEP_SLEEP);
 
-	mutex_unlock(&data->input->mutex);
+	mutex_unlock(&data->pm_mutex);
 	return ret;
 }
 
@@ -569,14 +570,14 @@ static int rmi_post_reset(struct hid_device *hdev)
 		return ret;
 	}
 
-	mutex_lock(&data->input->mutex);
+	mutex_lock(&data->pm_mutex);
 	if (!device_may_wakeup(hdev->dev.parent) && !data->input->inhibited) {
 		ret = rmi_set_sleep_mode(hdev, RMI_SLEEP_NORMAL);
 		if (ret)
 			hid_err(hdev, "can not write sleep mode\n");
 	}
 
-	mutex_unlock(&data->input->mutex);
+	mutex_unlock(&data->pm_mutex);
 	return ret;
 }
 
@@ -1251,6 +1252,7 @@ static int rmi_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	init_waitqueue_head(&data->wait);
 
 	mutex_init(&data->page_mutex);
+	mutex_init(&data->pm_mutex);
 
 start:
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);

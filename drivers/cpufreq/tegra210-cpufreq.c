@@ -180,9 +180,15 @@ static void tegra210_vote_emc_rate_work(struct work_struct *work)
 
 	/* Vote on memory bus frequency based on cpu frequency */
 	cpu_rate = clk_get_rate(priv.cpu_clk);
-	if (cpu_rate >= 1300000000)
-		/* cpu >= 1.3GHz, emc max */
+	if (cpu_rate >= 1900000000)
+		/* cpu >= 1.9Ghz, emc max */
 		clk_set_rate(priv.emc_clk, ULONG_MAX);
+	else if (cpu_rate >= 1600000000)
+		/* cpu >= 1.6GHz, emc 1.3 GHz */
+		clk_set_rate(priv.emc_clk, 1300000000);
+	else if (cpu_rate >= 1300000000)
+		/* cpu >= 1.3GHz, emc 800 MHz */
+		clk_set_rate(priv.emc_clk, 800000000);
 	else if (cpu_rate >= 975000000)
 		/* cpu >= 975 MHz, emc 400 MHz */
 		clk_set_rate(priv.emc_clk, 400000000);

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_6dd77139",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2016-03-23T05:57:50Z",
+      "side": 1,
+      "message": "Yes, thank you for your comment, such like this, right?\n config_orig \u003d config;\n config |\u003d TMP401_CONFIG_SHUTDOWN;\n data-\u003econfig \u003d config;\n val \u003d tmp401_update_device_reg16(client, data);",
+      "parentUuid": "dc0f1e77_fb8b25da",
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_3b965d02",
         "filename": "drivers/hwmon/tmp401.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_8ddbc561",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2016-03-23T05:57:50Z",
+      "side": 1,
+      "message": "Yes, it\u0027s nice comment to me, I should do it by data-\u003econfig.",
+      "parentUuid": "dc0f1e77_3b965d02",
+      "range": {
+        "startLine": 787,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 0
+      },
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_7b61f5e3",
         "filename": "drivers/hwmon/tmp401.c",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2016-03-23T04:51:56Z",
       "side": 1,
       "message": "Please consider using SIMPLE_DEV_PM_OPS. Also, I would prefer if you can drop all the #ifdefs and mark the added functions with __maybe_unused. This ensures that the functions are compiled (and discarded) even if CONFIG_PM is not configured. The empty dev_pm_ops array is worth it.",
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_cde5bd24",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1129852
+      },
+      "writtenOn": "2016-03-23T05:57:50Z",
+      "side": 1,
+      "message": "Thank you, __maybe_unused is a good idea for the functions are compiled. Now I know it.",
+      "parentUuid": "dc0f1e77_7b61f5e3",
       "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

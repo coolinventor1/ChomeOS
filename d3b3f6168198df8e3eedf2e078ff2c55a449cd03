@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc0f1e77_9ea93fbb",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4414,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-03-23T19:40:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we change the connection status here based on !ret or sink_count mismatch?  That\u0027s my understanding of why protocol converter sends short pulse ... as its decremented the sink_count when removal on native sink side occurs and incremented when its plugged?",
+      "range": {
+        "startLine": 4414,
+        "startChar": 0,
+        "endLine": 4414,
+        "endChar": 60
+      },
+      "revId": "d3b3f6168198df8e3eedf2e078ff2c55a449cd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc471e66_06eb9c9a",
         "filename": "drivers/gpu/drm/i915/intel_dp.c",
         "patchSetId": 2

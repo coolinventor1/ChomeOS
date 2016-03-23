@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_f055f624",
+        "filename": "drivers/media/platform/mtk-vcodec/vp8_enc/venc_vp8_if.h",
+        "patchSetId": 226
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:18:09Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */\nUse forward declaration if needed. For example, add the following in this file if you don\u0027t want to include the header.\nstruct mtk_vcodec_ctx;",
+      "revId": "2a93a99a7b22c340e5b8359d505ea48b3d8de42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

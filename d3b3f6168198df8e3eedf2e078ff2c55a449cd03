@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_89458b24",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4414,
+      "author": {
+        "id": 1114349
+      },
+      "writtenOn": "2016-03-23T21:34:40Z",
+      "side": 1,
+      "message": "Once we go in this case then anyway we do full detect and there we are changing the status. sink_count++ might happen in an MST case as well.",
+      "parentUuid": "dc0f1e77_9ea93fbb",
+      "range": {
+        "startLine": 4414,
+        "startChar": 0,
+        "endLine": 4414,
+        "endChar": 60
+      },
+      "revId": "d3b3f6168198df8e3eedf2e078ff2c55a449cd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc471e66_06eb9c9a",
         "filename": "drivers/gpu/drm/i915/intel_dp.c",
         "patchSetId": 2

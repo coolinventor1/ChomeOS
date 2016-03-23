@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_706ae6ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 256
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:18:17Z",
+      "side": 1,
+      "message": "nit: s/H.264/H264/ to be consistent with https://chromium-review.googlesource.com/#/c/296186. I was confused when I did grep and only found one.",
+      "revId": "bfe136c08b6f62cf0f1f53b17e29c8474edce5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_50e6c2d4",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.h",
+        "patchSetId": 256
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:18:17Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */\nUse forward declaration if needed. For example, add the following in this file if you don\u0027t want to include the header.\nstruct mtk_vcodec_ctx;",
+      "revId": "bfe136c08b6f62cf0f1f53b17e29c8474edce5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

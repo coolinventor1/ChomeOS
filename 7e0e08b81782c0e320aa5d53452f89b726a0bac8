@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c808e13_d058f25d",
+        "filename": "drivers/media/platform/mtk-vcodec/vp9_dec/vdec_vp9_core.h",
+        "patchSetId": 193
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:18:06Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */\nUse forward declaration if needed. For example, add the following in this file if you don\u0027t want to include the header.\nstruct mtk_vcodec_ctx;",
+      "revId": "7e0e08b81782c0e320aa5d53452f89b726a0bac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

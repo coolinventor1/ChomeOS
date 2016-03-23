@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_7b69f58a",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-03-23T13:00:29Z",
+      "side": 1,
+      "message": "\u003e Yes, thank you for your comment, such like this, right?\n \u003e config_orig \u003d config;\n \u003e config |\u003d TMP401_CONFIG_SHUTDOWN;\n \u003e data-\u003econfig \u003d config;\n \u003e val \u003d tmp401_update_device_reg16(client, data);\n\nNo, don\u0027t update data-\u003econfig. Not sure where update_device_reg16() \ncame into the picture. I meant something like\n    i2c_write_byte_data(client, data-\u003econfig | TMP401_CONFIG_SHUTDOWN);\n\nand, in tmp401_init_client():\n    ...\n    config \u0026\u003d ~TMP401_CONFIG_SHUTDOWN;\n    data-\u003econfig \u003d config;",
+      "parentUuid": "5c808e13_6dd77139",
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_3b965d02",
         "filename": "drivers/hwmon/tmp401.c",
         "patchSetId": 1

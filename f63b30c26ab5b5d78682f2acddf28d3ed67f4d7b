@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_9b59512d",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-23T05:36:08Z",
+      "side": 1,
+      "message": "The source is a vmap\u0027d bo, which isn\u0027t iomem. The ttm object is unlikely to have migrated to vram, so it won\u0027t be iomem. And even if it had, ttm would migrate it back to system ram.",
+      "revId": "f63b30c26ab5b5d78682f2acddf28d3ed67f4d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_fb3de5c2",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-23T05:36:08Z",
+      "side": 1,
+      "message": "we should really use ttm_bo_kmap which also handles migration etc. That vmap only works if the ttm bo is in system ram.",
+      "revId": "f63b30c26ab5b5d78682f2acddf28d3ed67f4d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

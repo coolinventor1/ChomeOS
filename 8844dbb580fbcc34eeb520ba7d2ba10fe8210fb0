@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_fb8b25da",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-03-23T04:51:56Z",
+      "side": 1,
+      "message": "Please store the configuration byte in data-\u003econfig in tmp401_init_client(). In this function, just or TMP_CONFIG_SHUTDOWN into the value stored in data-\u003econfig and write it. It is already known that the bit was not set, so there is no need to compare the values before writing it.\nYou might consider checking the return value from i2c_smbus_write_byte_data() instead of ignoring it.",
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_3b965d02",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-03-23T04:51:56Z",
+      "side": 1,
+      "message": "Just write the content of data-\u003econfig. Again, it might be beneficial to check the return value from i2c_smbus_write_data().",
+      "range": {
+        "startLine": 787,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 0
+      },
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_7b61f5e3",
+        "filename": "drivers/hwmon/tmp401.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-03-23T04:51:56Z",
+      "side": 1,
+      "message": "Please consider using SIMPLE_DEV_PM_OPS. Also, I would prefer if you can drop all the #ifdefs and mark the added functions with __maybe_unused. This ensures that the functions are compiled (and discarded) even if CONFIG_PM is not configured. The empty dev_pm_ops array is worth it.",
+      "revId": "8844dbb580fbcc34eeb520ba7d2ba10fe8210fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

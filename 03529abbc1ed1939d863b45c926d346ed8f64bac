@@ -1279,6 +1279,329 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_5013229d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "add an error log",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_d02632ff",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Why do we need to use WARN_ON? Adding an error log is enough? Same for line 55.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_b029bed0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "add an error log",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_30878e06",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Move this line to line 38 (after pm-\u003emtkdev \u003d mtkdev;). Then line 61 can be removed.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_9043da8c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Will it save power if we pass the pixelformat to this function and only enable the clocks for H264 or VP8 according to the format?",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_1019aabd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/venc_sel/clk_prepare_enable venc_sel/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_701826b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "I thought we only need to do clk_set_parent once? Move it to mtk_vcodec_init_enc_pm? Same for clk_set_parent(pm-\u003evenc_lt_sel",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_b040de80",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/clk_set_parent/clk_set_parent venc_sel/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_f04a569c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/venc_lt_sel/clk_prepare_enable venc_lt_sel/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_d04d52b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/clk_set_parent/clk_set_parent venc_lt_sel/",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_301eaea6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_pm.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Remove extra blank line",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_d07f12af",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Remove extra blank lines",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_508c0226",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */\nAvoid using void * when possible.\n\ns/timeout/timeout_ms/ to be consistent with mtk_vcodec_intr.c",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_90759ad5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "All the callers pass true to |interrupt|. Remove this parameter.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_7091063b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Not used. Remove this and mtk_vcodec_clean_dev_int_flags in mtk_vcodec_intr.c.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_f07c16bd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_pm.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Rename this to mtk_vcodec_enc_pm.h so decoders only include functions related to decoders. Also add mtk_vcodec_dec_pm.h.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_10052a35",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Remove extra \\n. mtk_vcodec_debug already has \\n. Same for mtk_vcodec_debug_leave, mtk_v4l2_debug_enter, and mtk_v4l2_debug_leave.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_5065e21d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */\nUse forward declaration if needed. For example, add the following in this file if you don\u0027t want to include the header.\nstruct mtk_vcodec_ctx;\n\nSame for mtk_vcodec_mem_free and mtk_vcodec_get_reg_addr.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_30706edd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.h",
+        "patchSetId": 191
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "Remove this function. Just used once. Use ctx-\u003eidx instead.",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_4aee136c",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 191

@@ -558,7 +558,7 @@ static int mt8173_cpufreq_probe(struct platform_device *pdev)
 	}
 
 	return 0;
-
+// test
 release_dvfs_info_list:
 	list_for_each_safe(list, tmp, &dvfs_info_list) {
 		info = list_entry(list, struct mtk_cpu_dvfs_info, list_head);

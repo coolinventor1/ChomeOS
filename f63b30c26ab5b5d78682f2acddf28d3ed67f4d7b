@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc0f1e77_4966f3fd",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-03-23T22:17:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0f1e77_9b59512d",
+      "revId": "f63b30c26ab5b5d78682f2acddf28d3ed67f4d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_fb3de5c2",
         "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-23T05:36:08Z",
       "side": 1,
       "message": "we should really use ttm_bo_kmap which also handles migration etc. That vmap only works if the ttm bo is in system ram.",
+      "revId": "f63b30c26ab5b5d78682f2acddf28d3ed67f4d7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_294a97fe",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-03-23T22:17:27Z",
+      "side": 1,
+      "message": "The way cirrus and ttm interact ensures that everything is in system ram except the active frame buffer. Check out cirrus_crtc_do_set_base. They actually boot out the old frame buffer before putting in the new one. They do this because of the extremely limited vram size, I would assume.",
+      "parentUuid": "dc0f1e77_fb3de5c2",
       "revId": "f63b30c26ab5b5d78682f2acddf28d3ed67f4d7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

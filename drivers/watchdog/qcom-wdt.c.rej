@@ -1,0 +1,10 @@
+--- drivers/watchdog/qcom-wdt.c
++++ drivers/watchdog/qcom-wdt.c
+@@ -205,6 +240,7 @@
+ 	wdt->wdd.min_timeout = 1;
+ 	wdt->wdd.max_timeout = 0x10000000U / wdt->rate;
+ 	wdt->wdd.parent = &pdev->dev;
++	wdt->layout = match->data;
+ 
+ 	/*
+ 	 * If 'timeout-sec' unspecified in devicetree, assume a 30 second

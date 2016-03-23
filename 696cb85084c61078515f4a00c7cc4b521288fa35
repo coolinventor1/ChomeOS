@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_d8abcfe5",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-03-23T22:14:01Z",
+      "side": 1,
+      "message": "how long can this take?  Is it OK to hold the mutex during this time?",
+      "revId": "696cb85084c61078515f4a00c7cc4b521288fa35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -101,6 +101,23 @@
       "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_902cbae1",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-23T14:26:52Z",
+      "side": 1,
+      "message": "If any of the clock fails to enable in mtk_vcodec_enc_clock_on, shouldn\u0027t we skip enc_if-\u003eencode? IPI will fail or hang.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

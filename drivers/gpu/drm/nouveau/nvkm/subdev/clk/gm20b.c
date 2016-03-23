@@ -1177,70 +1177,70 @@ gm20b_pstates[] = {
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 153600,
-			.domain[nv_clk_src_emc] = 665600,
+			.domain[nv_clk_src_emc] = 408000,
 			.voltage = 1,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 230400,
-			.domain[nv_clk_src_emc] = 800000,
+			.domain[nv_clk_src_emc] = 665600,
 			.voltage = 2,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 307200,
-			.domain[nv_clk_src_emc] = 1065600,
+			.domain[nv_clk_src_emc] = 665600,
 			.voltage = 3,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 384000,
-			.domain[nv_clk_src_emc] = 1331200,
+			.domain[nv_clk_src_emc] = 800000,
 			.voltage = 4,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 460800,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 800000,
 			.voltage = 5,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 537600,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 800000,
 			.voltage = 6,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 614400,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 1065600,
 			.voltage = 7,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 691200,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 1065600,
 			.voltage = 8,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 768000,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 1331200,
 			.voltage = 9,
 		},
 	},
 	{
 		.base = {
 			.domain[nv_clk_src_gpc] = 844800,
-			.domain[nv_clk_src_emc] = 1600000,
+			.domain[nv_clk_src_emc] = 1331200,
 			.voltage = 10,
 		},
 	},

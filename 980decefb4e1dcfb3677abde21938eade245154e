@@ -22,6 +22,30 @@
       "revId": "980decefb4e1dcfb3677abde21938eade245154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc0f1e77_fb2685b0",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-23T05:58:42Z",
+      "side": 1,
+      "message": "ok, maybe you need to do cirrus_bo_pin(bo, TTM_PL_FLAG_SYSTEM, NULL); first? It would make sure the bo is mappable.",
+      "parentUuid": "dc0f1e77_7813c59d",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "980decefb4e1dcfb3677abde21938eade245154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

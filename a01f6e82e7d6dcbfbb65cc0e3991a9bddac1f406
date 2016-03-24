@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_5036c29a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 146
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-24T09:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_16979afd",
+      "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_f6369ee0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 146
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-09T13:41:01Z",
       "side": 1,
       "message": "The documentation of ffz says \"Undefined if no zero exists, so code should check against ~0UL first.\" Add the following in line 105.\nif (dev-\u003einstance_mask \u003d\u003d ~0UL) {\n  mtk_v4l2_err(\"Too many open contexts\\n\");\n  ret \u003d -EBUSY;\n  goto err_alloc;\n}",
+      "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_b03c5e76",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 146
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-24T09:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_f6369ee0",
       "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_703bc67f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 146
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-24T09:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_96540af5",
+      "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7253944_b659062e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 146
@@ -64,6 +118,24 @@
       "writtenOn": "2016-03-09T13:11:15Z",
       "side": 1,
       "message": "add picinfo and dpb_count",
+      "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_903f5a6a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 146
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-24T09:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7253944_b659062e",
       "revId": "a01f6e82e7d6dcbfbb65cc0e3991a9bddac1f406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

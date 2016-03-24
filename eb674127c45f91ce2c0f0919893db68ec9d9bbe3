@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_ca204395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-03-24T18:20:03Z",
+      "side": 1,
+      "message": "Thanks remind, I cherry-pick\u0027ed from Linux\u0027s tree, turned out I had to resolve compilation error, I am not sure is it better use FROMLIST or BACKPORT? Advice is welcome.",
+      "parentUuid": "dc0f1e77_38830d33",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_979014c7",
         "filename": "arch/x86/kernel/apic/hw_nmi.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-03-18T18:10:51Z",
       "side": 1,
       "message": "Where was the per cpud printk_func defined? Ah. I see it in 3 patches behind this one.",
+      "range": {
+        "startLine": 160,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 60
+      },
+      "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_27b67a23",
+        "filename": "arch/x86/kernel/apic/hw_nmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-03-24T18:20:03Z",
+      "side": 1,
+      "message": "git show afdc34a3d3 on upstream",
+      "parentUuid": "dc0f1e77_979014c7",
       "range": {
         "startLine": 160,
         "startChar": 49,

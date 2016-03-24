@@ -695,8 +695,10 @@ static void vop_disable(struct drm_crtc *crtc)
 	for (i = 0; i < vop->data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 
-		wait_for_completion(&vop_win->completion);
-		complete(&vop_win->completion);
+		if (vop_win->pending) {
+			wait_for_completion(&vop_win->completion);
+			complete(&vop_win->completion);
+		}
 	}
 
 	vop->lut_active = false;

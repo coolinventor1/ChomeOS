@@ -180,21 +180,33 @@ static void tegra210_vote_emc_rate_work(struct work_struct *work)
 
 	/* Vote on memory bus frequency based on cpu frequency */
 	cpu_rate = clk_get_rate(priv.cpu_clk);
-	if (cpu_rate >= 1300000000)
-		/* cpu >= 1.3GHz, emc max */
+	if (cpu_rate >= 1632000000)
+		/* cpu >= 1632 MHz, emc max */
 		clk_set_rate(priv.emc_clk, ULONG_MAX);
-	else if (cpu_rate >= 975000000)
-		/* cpu >= 975 MHz, emc 400 MHz */
-		clk_set_rate(priv.emc_clk, 400000000);
-	else if (cpu_rate >= 725000000)
-		/* cpu >= 725 MHz, emc 200 MHz */
-		clk_set_rate(priv.emc_clk, 200000000);
-	else if (cpu_rate >= 500000000)
-		/* cpu >= 500 MHz, emc 100 MHz */
-		clk_set_rate(priv.emc_clk, 100000000);
-	else if (cpu_rate >= 275000000)
-		/* cpu >= 275 MHz, emc 50 MHz */
-		clk_set_rate(priv.emc_clk, 50000000);
+	else if (cpu_rate >= 1428000000)
+		/* cpu >= 1428 MHz, emc 1331.2 MHz */
+		clk_set_rate(priv.emc_clk, 1331200000);
+	else if (cpu_rate >= 1224000000)
+		/* cpu >= 1224 MHz, emc 1065.6 MHz */
+		clk_set_rate(priv.emc_clk, 1065600000);
+	else if (cpu_rate >= 1122000000)
+		/* cpu >= 1122 MHz, emc 800 MHz */
+		clk_set_rate(priv.emc_clk, 800000000);
+	else if (cpu_rate >= 714000000)
+		/* cpu >= 714 MHz, emc 665.6 MHz */
+		clk_set_rate(priv.emc_clk, 665600000);
+	else if (cpu_rate >= 403000000)
+		/* cpu >= 403 MHz, emc 408 MHz */
+		clk_set_rate(priv.emc_clk, 408000000);
+	else if (cpu_rate >= 307200000)
+		/* cpu >= 307.2 MHz, emc 204 MHz */
+		clk_set_rate(priv.emc_clk, 204000000);
+	else if (cpu_rate >= 204800000)
+		/* cpu >= 204.8 MHz, emc 102 MHz */
+		clk_set_rate(priv.emc_clk, 102000000);
+	else if (cpu_rate >= 102000000)
+		/* cpu >= 102 MHz, emc 68 MHz */
+		clk_set_rate(priv.emc_clk, 68000000);
 	else
 		/* emc min */
 		clk_set_rate(priv.emc_clk, 0);

@@ -117,6 +117,30 @@
       "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcd7ca7d_0d413584",
+        "filename": "arch/x86/kernel/apic/hw_nmi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-03-24T18:59:48Z",
+      "side": 1,
+      "message": "Harry : Please make sure the order of these patches is the same as upstream as much as possible. In this case, afdc34a3d3 should be the parent of this CL in order for printk_func to be defined.\n\nThe order will matter in case we have to bisect the kernel and run into compilation errors if we the bisect catches your patch series in the middle.",
+      "parentUuid": "5c808e13_27b67a23",
+      "range": {
+        "startLine": 160,
+        "startChar": 49,
+        "endLine": 160,
+        "endChar": 60
+      },
+      "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

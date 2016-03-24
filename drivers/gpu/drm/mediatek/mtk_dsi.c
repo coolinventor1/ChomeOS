@@ -126,7 +126,7 @@ struct mtk_dsi {
 	struct clk *digital_clk;
 	struct clk *hs_clk;
 
-	u32 data_rate;
+	u64 data_rate;
 
 	unsigned long mode_flags;
 	enum mipi_dsi_pixel_format format;
@@ -164,17 +164,16 @@ static void dsi_phy_timconfig(struct mtk_dsi *dsi)
 	unsigned int ui, cycle_time;
 	unsigned int lpx;
 
-	ui = 1000 / dsi->data_rate + 0x01;
-	cycle_time = 8000 / dsi->data_rate + 0x01;
+	ui = 1000000000 / dsi->data_rate + 0x01;
+	cycle_time = 8000000000 / dsi->data_rate + 0x01;
 	lpx = 5;
 
-	timcon0 = (8 << 24) | (0xa << 16) | (0x6 << 8) | lpx;
-	timcon1 = (7 << 24) | (5 * lpx << 16) | ((3 * lpx) / 2) << 8 |
-		  (4 * lpx);
-	timcon2 = ((NS_TO_CYCLE(0x64, cycle_time) + 0xa) << 24) |
-		  (NS_TO_CYCLE(0x150, cycle_time) << 16);
-	timcon3 = (2 * lpx) << 16 | NS_TO_CYCLE(80 + 52 * ui, cycle_time) << 8 |
-		   NS_TO_CYCLE(0x40, cycle_time);
+	timcon0 = 8 << 24 | 10 << 16 | 6 << 8 | lpx;
+	timcon1 = 7 << 24 | 5 * lpx << 16 | 3 * lpx / 2 << 8 | 4 * lpx;
+	timcon2 = (NS_TO_CYCLE(0x64, cycle_time) + 0xa) << 24 |
+		  NS_TO_CYCLE(0x150, cycle_time) << 16;
+	timcon3 = 2 * lpx << 16 | NS_TO_CYCLE(80 + 52 * ui, cycle_time) << 8 |
+		  NS_TO_CYCLE(0x40, cycle_time);
 
 	writel(timcon0, dsi->regs + DSI_PHY_TIMECON0);
 	writel(timcon1, dsi->regs + DSI_PHY_TIMECON1);
@@ -202,19 +201,43 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 {
 	struct device *dev = dsi->dev;
 	int ret;
+	int htotal, overhead, bit_per_pixel;
 
 	if (++dsi->refcount != 1)
 		return 0;
 
+	switch (dsi->format) {
+	case MIPI_DSI_FMT_RGB565:
+		bit_per_pixel = 16;
+		break;
+	case MIPI_DSI_FMT_RGB666_PACKED:
+		bit_per_pixel = 18;
+		break;
+	case MIPI_DSI_FMT_RGB666:
+	case MIPI_DSI_FMT_RGB888:
+	default:
+		bit_per_pixel = 24;
+		break;
+	}
 	/**
-	 * data_rate = (pixel_clock / 1000) * pixel_dipth * mipi_ratio;
-	 * pixel_clock unit is Khz, data_rata unit is MHz, so need divide 1000.
-	 * mipi_ratio is mipi clk coefficient for balance the pixel clk in mipi.
-	 * we set mipi_ratio is 1.05.
+	 * data_rate = (pixel_clock * 1000) * bit_per_pixel * mipi_ratio / lane_num;
+	 * pixel_clock is Khz, data_rata unit is Hz, so need to multiply 1000.
+	 * mipi_ratio is (htotal * byte_per_pixel / lane_num + Tlpx + Ths_prep
+	 *		  + Thstrail + Ths_exit) / (htotal * byte_per_pixel /
+	 *		  lane_number)
 	 */
-	dsi->data_rate = dsi->vm.pixelclock * 3 * 21 / (1 * 1000 * 10);
+	htotal = dsi->vm.hactive + dsi->vm.hback_porch + dsi->vm.hfront_porch +
+		 dsi->vm.hsync_len;
+	/**
+	 * overhead = hs_exit + hs_prepare + hs_trail + hs_zero + lpx
+	 */
+	overhead = 5 + 6 + 7 + 8 + 10;
 
-	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate * 1000000);
+	dsi->data_rate = dsi->vm.pixelclock * bit_per_pixel * (htotal *
+			 bit_per_pixel / 8 + overhead * dsi->lanes) * 1000 /
+			 (dsi->lanes * htotal * bit_per_pixel / 8);
+
+	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set data rate: %d\n", ret);
 		goto err_refcount;

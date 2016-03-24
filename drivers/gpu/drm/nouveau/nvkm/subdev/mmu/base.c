@@ -921,7 +921,7 @@ int nvkm_vm_as_free(struct nvkm_vm *vm, u64 offset)
 		return ret;
 	}
 	if (as->sparse) {
-		u32 fpde, lpde;
+		u32 fpde, lpde, pde, pte, num, max, bits, end, cnt;
 		int pgsz;
 
 		/* release PDEs */
@@ -930,6 +930,31 @@ int nvkm_vm_as_free(struct nvkm_vm *vm, u64 offset)
 			>> mmu->pgt_bits;
 		pgsz = as->align_shift == mmu->lpg_shift ?
 			BIG_PAGE_INDEX : SMALL_PAGE_INDEX;
+
+		bits = as->node->type - 12;
+		num = as->node->length >> bits;	/* total num of PTEs to fill */
+		max  = 1 << (mmu->pgt_bits - bits);	/* PTEs per table */
+		pte  = (as->node->offset & ((1 << mmu->pgt_bits) - 1)) >> bits;
+		pde = fpde;
+
+		/* Clear VOL bit */
+		while (num) {
+			struct nvkm_gpuobj *pgt = vm->pgt[pde].obj[pgsz];
+
+			end = (pte + num);
+			if (unlikely(end >= max))
+				end = max;
+			cnt = end - pte;
+
+			mmu->unmap(pgt, pte, cnt);
+
+			num -= cnt;
+			pte += cnt;
+			if (unlikely(end >= max)) {
+				pde += 1;
+				pte = 0;
+			}
+		}
 
 		nvkm_vm_unmap_pgt(vm, pgsz, fpde, lpde);
 	}

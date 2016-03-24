@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bcd7ca7d_ed08217c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-03-24T18:52:56Z",
+      "side": 1,
+      "message": "I\u0027m actually confused by this. Where was the conflict resolution in this file? My diff tool shows that this patch and the UPSTREAM one is actually identical.\n\nIf it was a clean cherry-pick, then UPSTREAM: is appropriate.",
+      "parentUuid": "5c808e13_ca204395",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "eb674127c45f91ce2c0f0919893db68ec9d9bbe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0f1e77_979014c7",
         "filename": "arch/x86/kernel/apic/hw_nmi.c",
         "patchSetId": 3

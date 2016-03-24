@@ -16,6 +16,24 @@
       "revId": "7b3ad5b1e7b44f303314193cd25529515a66b08d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_10552a9b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 153
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-24T09:02:42Z",
+      "side": 1,
+      "message": "we do not add create buffer ioctl yet.\nNow only call queue_setup from request buffers",
+      "parentUuid": "bcfeea6d_b243a08c",
+      "revId": "7b3ad5b1e7b44f303314193cd25529515a66b08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

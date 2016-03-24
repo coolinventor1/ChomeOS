@@ -146,7 +146,28 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev,
 
 	memset(&msg, 0, sizeof(msg));
 	req.sleep_event = sleep_event;
+	req.signal_detect = ec_dev->signal_detect;
+	req.signal_detect_timeout_msec = ec_dev->signal_detect_timeout;
 	msg.command = EC_CMD_HOST_SLEEP_EVENT;
+	msg.version = 0;
+	msg.outdata = (u8 *)&req;
+	msg.outsize = sizeof(req);
+	msg.indata = (u8 *)&rsp;
+	msg.insize = sizeof(rsp);
+
+	return cros_ec_cmd_xfer(ec_dev, &msg);
+}
+
+static int cros_ec_clear_event(struct cros_ec_device *ec_dev,
+	u32 mask)
+{
+	struct ec_params_host_event_mask req;
+	struct ec_response_host_event_mask rsp;
+	struct cros_ec_command msg;
+	memset(&msg, 0, sizeof(msg));
+
+	req.mask = mask;
+	msg.command = EC_CMD_HOST_EVENT_CLEAR;
 	msg.version = 0;
 	msg.outdata = (u8 *)&req;
 	msg.outsize = sizeof(req);
@@ -542,6 +563,67 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 			       NULL, ec_dev->irq, NULL);
 }
 
+static ssize_t signal_detect_store_property(struct device *dev,
+					   struct device_attribute *attr,
+					   const char *buf, size_t count) {
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	long long_val;
+	int ret;
+
+	ret = kstrtol(buf, 10, &long_val);
+	if(ret < 0)
+		return ret;
+
+	ec_dev->signal_detect = (int)long_val;
+	return count;
+}
+
+static ssize_t signal_detect_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	ssize_t count = 0;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	count = sprintf(buf, "%d\n", ec_dev->signal_detect);
+	return count;
+}
+
+static ssize_t signal_detect_timeout_store_property(struct device *dev,
+					   struct device_attribute *attr,
+					   const char *buf, size_t count) {
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	long long_val;
+	int ret;
+
+	ret = kstrtol(buf, 10, &long_val);
+	if(ret < 0)
+		return ret;
+
+	ec_dev->signal_detect_timeout = (int)long_val;
+	return count;
+}
+
+static ssize_t signal_detect_timeout_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	ssize_t count = 0;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	count = sprintf(buf, "%d\n", ec_dev->signal_detect_timeout);
+	return count;
+}
+
+static ssize_t slp_s0_signal_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	ssize_t count = 0;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	count = sprintf(buf, "%d\n", ec_dev->slp_s0_signal);
+	return count;
+}
+
+static DEVICE_ATTR(signal_detect_timeout, 0644, signal_detect_timeout_show, signal_detect_timeout_store_property);
+static DEVICE_ATTR(signal_detect, 0644, signal_detect_show, signal_detect_store_property);
+static DEVICE_ATTR(slp_s0_signal, 0644, slp_s0_signal_show, NULL);
+
 int cros_ec_register(struct cros_ec_device *ec_dev)
 {
 	static int ec_dev_id;
@@ -606,6 +688,12 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			goto fail_mfd;
 		}
 	}
+	ec_dev->signal_detect = 0;
+	ec_dev->slp_s0_signal = 0;
+	ec_dev->signal_detect_timeout = 3000;
+	device_create_file(ec_dev->dev, &dev_attr_signal_detect);
+	device_create_file(ec_dev->dev, &dev_attr_slp_s0_signal);
+	device_create_file(ec_dev->dev, &dev_attr_signal_detect_timeout);
 
 #ifdef CONFIG_OF
 	/*
@@ -633,6 +721,10 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 fail_mfd:
 	if (ec_dev->irq)
 		free_irq(ec_dev->irq, ec_dev);
+	device_remove_file(ec_dev->dev, &dev_attr_signal_detect);
+	device_remove_file(ec_dev->dev, &dev_attr_slp_s0_signal);
+	device_remove_file(ec_dev->dev, &dev_attr_signal_detect_timeout);
+
 	return err;
 }
 EXPORT_SYMBOL(cros_ec_register);
@@ -650,6 +742,7 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 {
 	struct device *dev = ec_dev->dev;
 	u8 sleep_event;
+	ec_dev->slp_s0_signal = 0;
 
 	/* Sleep event from Host to EC */
 	sleep_event = (pm_suspend_via_firmware() ?
@@ -677,6 +770,8 @@ static void cros_ec_drain_events(struct cros_ec_device *ec_dev)
 int cros_ec_resume(struct cros_ec_device *ec_dev)
 {
 	u8 sleep_event;
+	u32 events;
+	int ret;
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
 
@@ -695,6 +790,14 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 		cros_ec_drain_events(ec_dev);
 	}
 
+
+	ec_dev->cmd_read_u32(ec_dev, EC_MEMMAP_HOST_EVENTS, &events);
+	printk(KERN_ERR "EC events response at resume: %x\n", events);
+	if (events & EC_HOST_EVENT_MASK(EC_HOST_EVENT_SLP_S0_ASSERTION_FAILURE)) {
+		ec_dev->slp_s0_signal = 1;
+		ret = cros_ec_clear_event(ec_dev,
+			EC_HOST_EVENT_MASK(EC_HOST_EVENT_SLP_S0_ASSERTION_FAILURE));
+	}
 	/* Sleep event from Host to EC */
 	sleep_event = pm_resume_via_firmware() ?
 		HOST_SLEEP_EVENT_S3_RESUME : HOST_SLEEP_EVENT_S0IX_RESUME;

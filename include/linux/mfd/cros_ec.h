@@ -174,6 +174,9 @@ struct cros_ec_device {
 	struct blocking_notifier_head event_notifier;
 	struct ec_response_get_next_event event_data;
 	int event_size;
+	int signal_detect;
+	int slp_s0_signal;
+	u16 signal_detect_timeout;
 };
 
 /* struct cros_ec_dev_platform - ChromeOS EC platform information

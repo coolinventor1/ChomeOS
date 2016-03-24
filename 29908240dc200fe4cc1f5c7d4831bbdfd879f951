@@ -70,6 +70,30 @@
       "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_f0497631",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-03-24T06:38:57Z",
+      "side": 1,
+      "message": "If we want to make better use of the existing atomic structure, we need to remove target line interrupt and its ISR. However, we cannot prevent target line interrupt and its ISR, even we support all the functions which have already mentioned by Bibby.\n\nThe behavior of CMDQ is more like CPU rather than shadow register. If we use shadow register, we just need to change register set in vblank. But, if we use CMDQ, we still need to make sure CMDQ can process all its tasks in vblank. Although CMDQ is faster than CPU to access register, CMDQ still has its limitation. In other words, we cannot insert too many tasks into CMDQ. If CMDQ cannot process all its tasks in vblank, we will see garbage line on screen.\n\nIn Chromebook, mouse cursor will generate too many tasks to CMDQ. If we want to reduce mouse cursor tasks, we still need target line interrupt and ISR to drop useless mouse cursor events, since last cursor event before vsync can replace previous mouse events. Therefore, we think current solution is a better choice and it is also suitable for upstream.",
+      "parentUuid": "5c808e13_ad1de946",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

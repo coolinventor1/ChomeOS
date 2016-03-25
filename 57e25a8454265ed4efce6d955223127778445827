@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71f57d3c_1f09830f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T06:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1774317a_7e730574",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1774317a_fe6635b8",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189
@@ -1063,6 +1081,24 @@
       "writtenOn": "2016-03-18T02:56:36Z",
       "side": 1,
       "message": "Because there is ipi_id parameter in vpu_ipi_send\n\n vpu_ipi_send(inst-\u003edev, IPI_VENC_H264, msg, len);\n\nWe can merge H264/VP8 ipi message to common format. like vdec_ipi_msg_id\n\nenum vdec_ipi_msgid {\n\tAP_IPIMSG_DEC_INIT\t\t\t\u003d 0xA000,\n\tAP_IPIMSG_DEC_START\t\t\t\u003d 0xA001,\n\tAP_IPIMSG_DEC_END\t\t\t\u003d 0xA002,\n\tAP_IPIMSG_DEC_DEINIT\t\t\t\u003d 0xA003,\n\tAP_IPIMSG_DEC_RESET\t\t\t\u003d 0xA004,\n\n\tVPU_IPIMSG_DEC_INIT_ACK\t\t\t\u003d 0xB000,\n\tVPU_IPIMSG_DEC_START_ACK\t\t\u003d 0xB001,\n\tVPU_IPIMSG_DEC_END_ACK\t\t\t\u003d 0xB002,\n\tVPU_IPIMSG_DEC_DEINIT_ACK\t\t\u003d 0xB003,\n\tVPU_IPIMSG_DEC_RESET_ACK\t\t\u003d 0xB004,\n};",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_bf17372a",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_ipi_msg.h",
+        "patchSetId": 189
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T06:41:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_671872b7",
       "revId": "57e25a8454265ed4efce6d955223127778445827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c39b6b4_ed44c527",
+        "filename": "drivers/gpu/drm/i915/i915_params.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "1",
+      "range": {
+        "startLine": 147,
+        "startChar": 63,
+        "endLine": 147,
+        "endChar": 67
+      },
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_cd3f099b",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "How often is this function run? At least once per hotplug I guess..",
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_2d1ecd41",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "false",
+      "range": {
+        "startLine": 2392,
+        "startChar": 24,
+        "endLine": 2392,
+        "endChar": 25
+      },
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_4d1b1951",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "true",
+      "range": {
+        "startLine": 2395,
+        "startChar": 24,
+        "endLine": 2395,
+        "endChar": 25
+      },
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_6d18d553",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2398,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "+ comment\n\n  /* Disable watermarks when more than one screen */",
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_8d3501c1",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T02:11:37Z",
+      "side": 1,
+      "message": "true",
+      "range": {
+        "startLine": 2403,
+        "startChar": 24,
+        "endLine": 2403,
+        "endChar": 25
+      },
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

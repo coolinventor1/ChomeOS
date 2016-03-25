@@ -2750,7 +2750,7 @@ static int cmdq_suspend(struct device *dev)
 	u32 exec_threads;
 	int ref_count;
 	struct cmdq_task *task;
-	struct list_head *p;
+	struct list_head *p, *n;
 	int i;
 
 	cqctx = dev_get_drvdata(dev);
@@ -2758,9 +2758,10 @@ static int cmdq_suspend(struct device *dev)
 	ref_count = cqctx->thread_usage;
 
 	if ((ref_count > 0) || (exec_threads & CMDQ_THR_EXECUTING)) {
-		dev_err(dev,
-			"[SUSPEND] other running, kill tasks. threads:0x%08x, ref:%d\n",
-			exec_threads, ref_count);
+		dev_err(dev, "suspend: tasks running, kill tasks.\n");
+		dev_err(dev, "threads:0x%08x, ref:%d, AL empty:%d, base:0x%p\n",
+			exec_threads, ref_count,
+			list_empty(&cqctx->task_active_list), cqctx->base);
 
 		/*
 		 * We need to ensure the system is ready to suspend,
@@ -2768,10 +2769,12 @@ static int cmdq_suspend(struct device *dev)
 		 */
 
 		/* remove all active task from thread */
-		dev_err(dev, "[SUSPEND] remove all active tasks\n");
-		list_for_each(p, &cqctx->task_active_list) {
+		list_for_each_safe(p, n, &cqctx->task_active_list) {
 			task = list_entry(p, struct cmdq_task, list_entry);
 			if (task->thread != CMDQ_INVALID_THREAD) {
+				dev_err(dev, "suspend: thread=%d\n",
+					task->thread);
+
 				spin_lock_irqsave(&cqctx->exec_lock, flags);
 				cmdq_thread_force_remove_task(
 						task, task->thread);
@@ -2784,17 +2787,17 @@ static int cmdq_suspend(struct device *dev)
 				 * mark all active tasks as "KILLED"
 				 * (so that thread won't release again)
 				 */
-				dev_err(dev,
-					"[SUSPEND] release all threads and HW clocks\n");
 				cmdq_task_remove_thread(task);
 
 				/* release cmdq_task resources */
 				cmdq_task_release_internal(task);
 			}
 		}
+		dev_err(dev, "suspend: AL empty:%d\n",
+			list_empty(&cqctx->task_active_list));
 
 		/* disable all HW thread */
-		dev_err(dev, "[SUSPEND] disable all HW threads\n");
+		dev_err(dev, "suspend: disable all HW threads\n");
 		for (i = 0; i < CMDQ_MAX_THREAD_COUNT; i++)
 			cmdq_thread_disable(cqctx, i);
 

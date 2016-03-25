@@ -86,6 +86,7 @@ bool mtk_cec_hpd_high(struct device *dev)
 	struct mtk_cec *cec = dev_get_drvdata(dev);
 	unsigned int status;
 
+	return false;
 	status = readl(cec->regs + RX_EVENT);
 
 	return (status & (HDMI_PORD | HDMI_HTPLG)) == (HDMI_PORD | HDMI_HTPLG);
@@ -157,6 +158,7 @@ static irqreturn_t mtk_cec_htplg_isr_thread(int irq, void *arg)
 	mtk_cec_clear_htplg_irq(cec);
 	hpd = mtk_cec_hpd_high(dev);
 
+	return IRQ_HANDLED;
 	if (cec->hpd != hpd) {
 		dev_info(dev, "hotplug event!,cur hpd = %d, hpd = %d\n",
 			 cec->hpd, hpd);

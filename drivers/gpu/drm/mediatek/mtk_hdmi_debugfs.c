@@ -779,13 +779,15 @@ static int mtk_hdmi_process_cmd(char *cmd, struct mtk_hdmi *hdmi)
                 helper->mode_set(hdmi->bridge.encoder, NULL, &display_mode[res]);
                 helper->enable(hdmi->bridge.encoder);
 
+		hdmi->bridge.funcs->disable(&hdmi->bridge);
+		hdmi->bridge.funcs->post_disable(&hdmi->bridge);
                 hdmi->bridge.funcs->mode_set(&hdmi->bridge, NULL, &display_mode[res]);
                 hdmi->bridge.funcs->pre_enable(&hdmi->bridge);
                 hdmi->bridge.funcs->enable(&hdmi->bridge);
-        } else {
-			WARN_ON(1);
+	        } else {
+				WARN_ON(1);
 		}
-		mtk_hdmi_output_set_display_mode(hdmi, &display_mode[res]);
+		//mtk_hdmi_output_set_display_mode(hdmi, &display_mode[res]);
 	}
 
 	return 0;

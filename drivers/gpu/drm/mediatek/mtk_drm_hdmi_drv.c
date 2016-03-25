@@ -252,6 +252,8 @@ static void mtk_hdmi_bridge_disable(struct drm_bridge *bridge)
 	if (!hdmi->enabled)
 		return;
 
+	dev_info(hdmi->dev,"fun:%s, line = %d\n",__FUNCTION__,__LINE__);
+
 	phy_power_off(hdmi->phy);
 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
@@ -263,7 +265,7 @@ static void mtk_hdmi_bridge_post_disable(struct drm_bridge *bridge)
 
 	if (!hdmi->enabled)
 		return;
-
+	dev_info(hdmi->dev,"fun:%s, line = %d\n",__FUNCTION__,__LINE__);
 	mtk_hdmi_power_off(hdmi);
 
 	hdmi->enabled = false;
@@ -287,7 +289,7 @@ static void mtk_hdmi_bridge_mode_set(struct drm_bridge *bridge,
 		adjusted_mode->vtotal);
 	dev_dbg(hdmi->dev, "vscan:%d, flag:%d\n",
 		adjusted_mode->vscan, adjusted_mode->flags);
-
+	dev_info(hdmi->dev,"fun:%s, line = %d\n",__FUNCTION__,__LINE__);
 	drm_mode_copy(&hdmi->mode, adjusted_mode);
 }
 
@@ -298,6 +300,7 @@ static void mtk_hdmi_bridge_pre_enable(struct drm_bridge *bridge)
 	if (hdmi->enabled)
 		return;
 
+	dev_info(hdmi->dev, "fun:%s, line = %d\n",__FUNCTION__,__LINE__);
 	mtk_hdmi_power_on(hdmi);
 }
 
@@ -308,6 +311,7 @@ static void mtk_hdmi_bridge_enable(struct drm_bridge *bridge)
 	if (hdmi->enabled)
 		return;
 
+	dev_info(hdmi->dev,"fun:%s, line = %d\n",__FUNCTION__,__LINE__);
 	mtk_hdmi_output_set_display_mode(hdmi, &hdmi->mode);
 	clk_prepare_enable(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
 	clk_prepare_enable(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);

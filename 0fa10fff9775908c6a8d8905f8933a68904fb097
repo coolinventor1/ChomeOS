@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "1c39b6b4_10af6af5",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2016-03-25T17:44:30Z",
+      "side": 1,
+      "message": "The changes are made to skl,ilk. And the waermark code donot have anything in common except for determining the maximum number of wm levels for the platform. So I was skeptical in adding a new common function. But if having a common function is determined to be correct, I will make the changes and upload a new patchset.",
+      "parentUuid": "1c39b6b4_307386f0",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c39b6b4_906a7aef",
         "filename": "drivers/gpu/drm/i915/intel_pm.c",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2016-03-25T16:04:56Z",
       "side": 1,
       "message": "I just thought of something like this:\n\n  /* Disable watermarks when more than (i915.enable_watermark screens) enabled */\n   default:\n       config-\u003ewm_enabled \u003d config-\u003enum_pipes_active \u003c i915.enable_watermark;\n\nPro: the code is *more flexible* and shorter\nPro: no need for an error message\nCon: it\u0027s less readable IMHO.\n\nWhat do you think?",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_d0db2293",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2016-03-25T17:44:30Z",
+      "side": 1,
+      "message": "We are comparing the config-\u003enum_pipes_active to a number which can be equated to the number of active screens. i915.enable_watermarks is not indicative of the number of active screens, it is a user given/defaulted input. In case of passing the value like 3, we fall back to the default of enabling the watermarks(i915.enable_watermark\u003d1). With the suggested code when the value of 3 is passed to i915.enable_watermark, If 2 pipes are active the wm would be enabled but if 3 pipes are active, the wm would be disabled which is not the intended behavior.",
+      "parentUuid": "1c39b6b4_906a7aef",
       "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

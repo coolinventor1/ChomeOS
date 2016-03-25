@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_90f11af9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_ed6d2142",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_30994e95",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 195
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_b0ee1e16",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_cdcf7dcd",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_edcc41db",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 195
@@ -64,6 +100,24 @@
       "writtenOn": "2016-03-23T09:29:56Z",
       "side": 1,
       "message": "Can this happen? v4l2_m2m_try_schedule() should guarantee there\u0027s at least one source and one destination buffer. If this cannot happen, remove the check.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_d0fb92d2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_edcc41db",
       "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_f0f896d8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_8dc585b3",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_adc249a6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 195
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "5c808e13_1027ea52",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_adc249a6",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_902cbae1",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.c",
         "patchSetId": 195
@@ -115,6 +205,24 @@
       "writtenOn": "2016-03-23T14:26:52Z",
       "side": 1,
       "message": "If any of the clock fails to enable in mtk_vcodec_enc_clock_on, shouldn\u0027t we skip enc_if-\u003eencode? IPI will fail or hang.",
+      "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c808e13_b08a9e45",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "encode will timeout and fail",
+      "parentUuid": "5c808e13_902cbae1",
       "revId": "8ff8df664028d702cffbb1ebd8d63a73ea566e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

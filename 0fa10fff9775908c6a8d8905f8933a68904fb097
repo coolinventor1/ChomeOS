@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "51e079e0_fe996136",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T23:35:26Z",
+      "side": 1,
+      "message": "Specific functions calls generic functions all the time. Duplication is rarely ever good.",
+      "parentUuid": "1c39b6b4_10af6af5",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c39b6b4_906a7aef",
         "filename": "drivers/gpu/drm/i915/intel_pm.c",
         "patchSetId": 2
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "We are comparing the config-\u003enum_pipes_active to a number which can be equated to the number of active screens. i915.enable_watermarks is not indicative of the number of active screens, it is a user given/defaulted input. In case of passing the value like 3, we fall back to the default of enabling the watermarks(i915.enable_watermark\u003d1). With the suggested code when the value of 3 is passed to i915.enable_watermark, If 2 pipes are active the wm would be enabled but if 3 pipes are active, the wm would be disabled which is not the intended behavior.",
       "parentUuid": "1c39b6b4_906a7aef",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51e079e0_9ec3fd05",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T23:35:26Z",
+      "side": 1,
+      "message": "\u003e We are comparing the config-\u003enum_pipes_active to a number which can be equated to the number of active screens.\n\nYes, it is indeed the suggestion:\nA) Values 0 and 1 keep their original meaning\nB) Values 2 and above have the new suggested meaning.\nIn addition:\n\n  /* No side-effect! */\n  config-\u003ewm_enabled \u003d is_wm_enabled(config-\u003enum_pipes_active,\n                                     i915.enable_watermarks );\n\nI understand this new i915.enable_watermarks interface would not be \"intuitive\" however it would be more flexible. It\u0027s just a test/WA parameter anyway; not a \"real\" user interface.\n\n\u003e ... which is not the intended behavior.\n\nIt\u0027s not... yet :-) This discussion (if any!) should be moved to the mailing list...",
+      "parentUuid": "1c39b6b4_d0db2293",
       "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -22,6 +22,29 @@
       "revId": "2b16f7a726fbfb8301a4b47fca1e5e9623a353b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_c27344b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-25T13:52:07Z",
+      "side": 1,
+      "message": "A bit more explanation here why this matters would be nice....",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "2b16f7a726fbfb8301a4b47fca1e5e9623a353b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

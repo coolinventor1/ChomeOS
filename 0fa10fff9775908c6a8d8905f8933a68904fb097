@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c39b6b4_10768adf",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T16:04:56Z",
+      "side": 1,
+      "message": "DRM_ERROR",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_307386f0",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T16:04:56Z",
+      "side": 1,
+      "message": "This is the exact same code as above; could it become:\n\n  static inline set_config_wm_enabled() {",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c39b6b4_906a7aef",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-25T16:04:56Z",
+      "side": 1,
+      "message": "I just thought of something like this:\n\n  /* Disable watermarks when more than (i915.enable_watermark screens) enabled */\n   default:\n       config-\u003ewm_enabled \u003d config-\u003enum_pipes_active \u003c i915.enable_watermark;\n\nPro: the code is *more flexible* and shorter\nPro: no need for an error message\nCon: it\u0027s less readable IMHO.\n\nWhat do you think?",
+      "revId": "0fa10fff9775908c6a8d8905f8933a68904fb097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

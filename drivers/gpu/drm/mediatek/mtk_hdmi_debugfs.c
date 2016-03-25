@@ -719,7 +719,29 @@ static int mtk_hdmi_process_cmd(char *cmd, struct mtk_hdmi *hdmi)
 
 	dev_info(hdmi->dev, "dbg cmd: %s\n", cmd);
 
-	if (!strncmp(cmd, "getedid", 7)) {
+	if (!strncmp(cmd, "regr", 4)) {
+		u32 addr;
+		u32 size;
+		void __iomem *io;
+		int i = 0;
+		np = strsep(&cmd, " ");
+
+		np = strsep(&cmd, " ");
+		if (kstrtou32(np, 16, &addr))
+			goto errcode;
+
+		np = strsep(&cmd, " ");
+		if (kstrtou32(np, 16, &size))
+			goto errcode;
+
+		dev_info(hdmi->dev, "addr:0x%x, size:0x%x\n", addr, size);
+
+		io = ioremap(addr, size);
+		for (i = 0; i < size; i += 4)
+			dev_info(hdmi->dev, "addr:0x%x, val:0x%x\n", addr + i, readl(io + i));
+
+		iounmap(io);
+	} else if (!strncmp(cmd, "getedid", 7)) {
 		struct edid *edid_info = NULL;
 
 		edid_info = drm_get_edid(&hdmi->conn, hdmi->ddc_adpt);

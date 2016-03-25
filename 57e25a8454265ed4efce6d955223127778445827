@@ -894,6 +894,24 @@
     },
     {
       "key": {
+        "uuid": "71f57d3c_5faeeb5f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 189
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-25T04:59:26Z",
+      "side": 1,
+      "message": "Remove this will make compliance test fail.\nWe need assign correct num_planes and sizeimage",
+      "parentUuid": "5c808e13_67d6b2c6",
+      "revId": "57e25a8454265ed4efce6d955223127778445827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcfeea6d_7213f89d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
         "patchSetId": 189

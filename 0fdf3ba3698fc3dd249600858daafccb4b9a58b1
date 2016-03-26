@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51e079e0_e1b0e007",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-26T02:13:12Z",
+      "side": 1,
+      "message": "Do we still need this? Looks like a \"Do not merge yet\" warning.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "0fdf3ba3698fc3dd249600858daafccb4b9a58b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51e079e0_01aeaca8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-03-26T02:13:12Z",
+      "side": 1,
+      "message": "Nit: I liked revision 5 better... https://groups.google.com/a/chromium.org/forum/#!topic/chromium-os-dev/xK-KicrlBeU",
+      "revId": "0fdf3ba3698fc3dd249600858daafccb4b9a58b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

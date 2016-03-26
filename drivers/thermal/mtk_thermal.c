@@ -848,19 +848,20 @@ static void adjust_voltage_work(struct work_struct *work)
 
 	temp = mtk_thermal_bank_temperature(&mt->banks[svs->bank_id]);
 
-	spin_unlock_irqrestore(&mt->lock, flags);
-
 	/* Apply low temperature offset only after initial phase done */
 	if (completion_done(&svs->init_done) && temp <= 33000)
 		low_temp_offset = 10;
 
 	mtk_svs_update_voltage_table(svs, low_temp_offset);
-	mtk_svs_adjust_voltage(svs);
 
 	if (!completion_done(&svs->init_done)) {
 		complete(&svs->init_done);
 		mtk_svs_set_phase(svs, SVS_PHASE_CONTINUOUS);
 	}
+
+	spin_unlock_irqrestore(&mt->lock, flags);
+
+	mtk_svs_adjust_voltage(svs);
 }
 
 static void mtk_svs_bank_disable(struct mtk_svs_bank *svs)

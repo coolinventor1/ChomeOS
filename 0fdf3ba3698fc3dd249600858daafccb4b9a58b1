@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71801d14_4718cebe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-03-27T12:50:45Z",
+      "side": 1,
+      "message": "Honestly, nope.\n\nActually I\u0027ve tested 3000+ loops on Chell, it is functional well in term of HUNG_TASK triggering panic then reboot.\n\nThe patch-set contains 5 patches so far, the only thing I am worry about is the BACKPORT one, because it actually introduces risk reflecting the difference of trace interfaces in between of upstream and chromium-os v3.18 kernel (not original 3.18 against to patch); so to speak, I\u0027ve verified the whole patch-set performed well in terms of specific of HUNG_TASK procedure, yet I am concerning it affects trace functions, that is I am working on review and test.\n\nI will remove \u0027WIP\u0027 tags for those \u0027UPSTREAM\u0027 commits, yet keep it on \u0027BACKPORT\u0027 because I need more review either from you guys or myself.\n\nFinally, welcome for any input, it stirs my brain to avoid blind side.",
+      "parentUuid": "51e079e0_e1b0e007",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "0fdf3ba3698fc3dd249600858daafccb4b9a58b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51e079e0_01aeaca8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2016-03-26T02:13:12Z",
       "side": 1,
       "message": "Nit: I liked revision 5 better... https://groups.google.com/a/chromium.org/forum/#!topic/chromium-os-dev/xK-KicrlBeU",
+      "revId": "0fdf3ba3698fc3dd249600858daafccb4b9a58b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_671dd2ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-03-27T12:50:45Z",
+      "side": 1,
+      "message": "Kindly enlighten me :)\n\nI read the thread, yet I am still sort of confusing. Do you mean chromium-os community perfers one \u0027TEST\u003d\u0027 only?\n\ni.e.\nTEST\u003dsudo -i;\n     echo 10 \u003e /proc/sys/kernel/hung_task_timeout_secs;\n     echo HUNG_TASK \u003e /sys/kernel/debug/provoke-crash/DIRECT\n\n\nI am open to it, I could revise the commit message once I understand the convention more.",
+      "parentUuid": "51e079e0_01aeaca8",
       "revId": "0fdf3ba3698fc3dd249600858daafccb4b9a58b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

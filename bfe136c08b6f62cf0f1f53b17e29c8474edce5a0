@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_0766d6f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 256
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-03-28T05:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_706ae6ee",
+      "revId": "bfe136c08b6f62cf0f1f53b17e29c8474edce5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_50e6c2d4",
         "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.h",
         "patchSetId": 256
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-23T14:18:17Z",
       "side": 1,
       "message": "s/void */struct mtk_vcodec_ctx */\nUse forward declaration if needed. For example, add the following in this file if you don\u0027t want to include the header.\nstruct mtk_vcodec_ctx;",
+      "revId": "bfe136c08b6f62cf0f1f53b17e29c8474edce5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_276bdabf",
+        "filename": "drivers/media/platform/mtk-vcodec/h264_dec/vdec_h264_if.h",
+        "patchSetId": 256
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-03-28T05:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_50e6c2d4",
       "revId": "bfe136c08b6f62cf0f1f53b17e29c8474edce5a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

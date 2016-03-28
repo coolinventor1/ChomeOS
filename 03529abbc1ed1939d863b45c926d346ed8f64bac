@@ -1625,6 +1625,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_87c806cc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-28T11:50:17Z",
+      "side": 1,
+      "message": "remove list_for_each_entry from this function.\nchange curr_ctx from index to struct mtk_vcodec_ctx *",
+      "parentUuid": "5c808e13_8a8babdb",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_4ad1b3cb",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 191
@@ -1671,6 +1689,24 @@
       "writtenOn": "2016-03-20T15:08:19Z",
       "side": 1,
       "message": "Use a local variable to store this. Replace all instances in this function.\n\nvoid __iomem *addr \u003d dev-\u003ereg_base[VENC_SYS] + (MTK_VENC_IRQ_ACK_OFFSET;",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_47dfee87",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-28T11:50:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_cac4c30d",
       "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

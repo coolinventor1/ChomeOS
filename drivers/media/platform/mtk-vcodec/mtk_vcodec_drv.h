@@ -26,9 +26,9 @@
 #include "mtk_vcodec_util.h"
 
 #define MTK_VCODEC_DRV_NAME	"mtk_vcodec_drv"
+#define MTK_VCODEC_DEC_NAME	"mtk-vcodec-dec" 
 #define MTK_VCODEC_ENC_NAME	"mtk-vcodec-enc"
 #define MTK_PLATFORM_STR	"platform:mt8173"
-
 
 #define MTK_VCODEC_MAX_PLANES	3
 #define MTK_V4L2_BENCHMARK	0
@@ -144,20 +144,19 @@ struct mtk_q_data {
 
 /**
  * struct mtk_enc_params - General encoding parameters
- * @bitrate:	target bitrate in bits per second
- * @num_b_frame:	number of b frames between p-frame
- * @rc_frame:	frame based rate control
- * @rc_mb:	macroblock based rate control
- * @seq_hdr_mode:	H.264 sequence header is encoded separately or joined
- *					with the first frame
- * @intra_period: I frame period
- * @gop_size:	group of picture size, it's used as the intra frame period
- * @framerate_num:	frame rate numerator. ex: framerate_num=30 and framerate_denom=1 menas FPS is 30
- * @framerate_denom:	frame rate denominator. ex: framerate_num=30 and framerate_denom=1 menas FPS is 30
- * @h264_max_qp:	Max value for H.264 quantization parameter
- * @h264_profile:	V4L2 defined H.264 profile
- * @h264_level:	V4L2 defined H.264 level
- * @force_intra:	force/insert intra frame
+ * @bitrate: target bitrate in bits per second
+ * @num_b_frame: number of b frames between p-frame
+ * @rc_frame: frame based rate control
+ * @rc_mb: macroblock based rate control
+ * @seq_hdr_mode: H.264 sequence header is encoded separately or joined
+ *		with the first frame
+ * @gop_size: group of picture size, it's used as the intra frame period
+ * @framerate_num: frame rate numerator. ex: framerate_num=30 and framerate_denom=1 menas FPS is 30
+ * @framerate_denom: frame rate denominator. ex: framerate_num=30 and framerate_denom=1 menas FPS is 30
+ * @h264_max_qp: Max value for H.264 quantization parameter
+ * @h264_profile: V4L2 defined H.264 profile
+ * @h264_level: V4L2 defined H.264 level
+ * @force_intra: force/insert intra frame
  */
 struct mtk_enc_params {
 	unsigned int	bitrate;
@@ -195,33 +194,61 @@ struct mtk_vcodec_pm {
 	struct mtk_vcodec_dev	*mtkdev;
 };
 
+/**
+ * struct vdec_pic_info  - picture size information
+ * @pic_w: picture width
+ * @pic_h: picture height
+ * @buf_w: picture buffer width (16 aligned up from pic_w)
+ * @buf_h: picture buffer heiht (32 aligned up from pic_h)
+ * @y_bs_sz: Y bitstream size
+ * @c_bs_sz: CbCr bitstream size
+ * @y_len_sz: Y length size
+ * @c_len_sz: CbCr length size
+ * E.g. suppose picture size is 176x144,
+ *      buffer size will be aligned to 176x160.
+ */
+struct vdec_pic_info {
+	unsigned int pic_w;
+	unsigned int pic_h;
+	unsigned int buf_w;
+	unsigned int buf_h;
+	unsigned int y_bs_sz;
+	unsigned int c_bs_sz;
+	unsigned int y_len_sz;
+	unsigned int c_len_sz;
+};
 
 /**
  * struct mtk_vcodec_ctx - Context (instance) private data.
  *
- * @type:		type of the instance - decoder or encoder
- * @dev:		pointer to the mtk_vcodec_dev of the device
- * @list:	link to ctx_list of mtk_vcodec_dev
- * @fh:			struct v4l2_fh
- * @m2m_ctx:		pointer to the v4l2_m2m_ctx of the context
- * @q_data:		store information of input and output queue
- *			of the context
- * @idx:		index of the context that this structure describes
- * @state:		state of the context
- * @param_change:	encode parameters
- * @enc_params:		encoding parameters
- * @enc_if:		hooked encoder driver interface
- * @drv_handle:		driver handle for specific decode/encode instance
+ * @type: type of the instance - decoder or encoder
+ * @dev: pointer to the mtk_vcodec_dev of the device
+ * @list: link to ctx_list of mtk_vcodec_dev
+ * @fh: struct v4l2_fh
+ * @m2m_ctx: pointer to the v4l2_m2m_ctx of the context
+ * @q_data: store information of input and output queue
+ *		of the context
+ * @idx: index of the context that this structure describes
+ * @state: state of the context
+ * @param_change: encode parameters
+ * @enc_params: encoding parameters
+ * @dec_if: hooked decoder driver interface
+ * @enc_if: hooked encoder driver interface
+ * @drv_handle: driver handle for specific decode/encode instance
  *
- * @int_cond:		variable used by the waitqueue
- * @int_type:		type of the last interrupt
- * @queue:		waitqueue that can be used to wait for this context to
- *			finish
- * @irq_status:		irq status
+ * @picinfo: store picture info after header parsing
+ * @dpb_count: store dpb count after header parsing
+ * @int_cond: variable used by the waitqueue
+ * @int_type: type of the last interrupt
+ * @queue: waitqueue that can be used to wait for this context to
+ *	finish
+ * @irq_status: irq status
  *
- * @ctrl_hdl:		handler for v4l2 framework
+ * @ctrl_hdl: handler for v4l2 framework
  *
- * @encode_work:	worker for the encoding
+ * @decode_work: worker for the decoding
+ * @encode_work: worker for the encoding
+ * @last_decoded_picinfo: pic information get from latest decode
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -236,8 +263,12 @@ struct mtk_vcodec_ctx {
 	enum mtk_encode_param param_change;
 	struct mtk_enc_params enc_params;
 
+	struct vdec_common_if *dec_if;
 	struct venc_common_if *enc_if;
 	unsigned long drv_handle;
+
+	struct vdec_pic_info picinfo;
+	int dpb_count;
 
 	int int_cond;
 	int int_type;
@@ -246,8 +277,11 @@ struct mtk_vcodec_ctx {
 
 	struct v4l2_ctrl_handler ctrl_hdl;
 
+	struct work_struct decode_work;
 	struct work_struct encode_work;
+	struct vdec_pic_info last_decoded_picinfo;
 
+	int decoded_frame_cnt;
 #if MTK_V4L2_BENCHMARK
 	unsigned int total_enc_dec_cnt;
 	unsigned int total_enc_dec_time;
@@ -269,55 +303,62 @@ struct mtk_vcodec_ctx {
 
 /**
  * struct mtk_vcodec_dev - driver data
- * @v4l2_dev:		V4L2 device to register video devices for.
- * @vfd_enc:		Video device for encoder
+ * @v4l2_dev: V4L2 device to register video devices for.
+ * @vfd_dec: Video device for decoder
+ * @vfd_enc: Video device for encoder
  *
- * @m2m_dev_enc:	m2m device for encoder
- * @plat_dev:		platform device
- * @vpu_plat_dev:	mtk vpu platform device
- * @alloc_ctx:	VB2 allocator context
- *			(for allocations without kernel mapping).
- * @ctx_list:	list of struct mtk_vcodec_ctx
- * @irqlock:	protect curr_ctx access by irq handler and work thread
- * @curr_ctx:	The context that is waiting for codec hardware
+ * @m2m_dev_dec: m2m device for decoder
+ * @m2m_dev_enc: m2m device for encoder
+ * @plat_dev: platform device
+ * @vpu_plat_dev: mtk vpu platform device
+ * @alloc_ctx:VB2 allocator context
+ *		(for allocations without kernel mapping).
+ * @ctx_list: list of struct mtk_vcodec_ctx
+ * @irqlock: protect data access by irq handler and work thread
+ * @curr_ctx: The context that is waiting for codec hardware
  *
- * @reg_base:		Mapped address of MTK Vcodec registers.
+ * @reg_base: Mapped address of MTK Vcodec registers.
  *
- * @instance_mask:	used to mark which index id are used
- * @num_instances:	counter of active MTK Vcodec instances
+ * @instance_mask: used to mark which index id are used
+ * @num_instances: counter of active MTK Vcodec instances
  *
- * @encode_workqueue:	encode work queue
+ * @decode_workqueue: decode work queue
+ * @encode_workqueue: encode work queue
+ * @int_cond: used to identify interrupt condition happen
+ * @int_type: used to identify what kind of interrupt condition happen
+ * @dev_mutex: video_device lock
+ * @queue: waitqueue for waiting for completion of device commands
  *
- * @int_cond:		used to identify interrupt condition happen
- * @int_type:		used to identify what kind of interrupt condition happen
- * @dev_mutex:		video_device lock
- * @queue:		waitqueue for waiting for completion of device commands
+ * @dec_irq: decoder irq resource
+ * @enc_irq: encoder irq resource
+ * @enc_lt_irq: encoder lt irq resource
  *
- * @enc_irq:		encoder irq resource
- * @enc_lt_irq:		encoder lt irq resource
+ * @dec_mutex: decoder hardware lock
+ * @enc_mutex: encoder hardware lock
  *
- * @enc_mutex:		encoder hardware lock
- *
- * @pm:			power management control
- * @dec_capability:	used to identify decode capability, ex: 4k
- * @enc_capability:     used to identify encode capability
+ * @pm: power management control
+ * @dec_capability: used to identify decode capability, ex: 4k
+ * @enc_capability: used to identify encode capability
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device	v4l2_dev;
+	struct video_device	*vfd_dec;
 	struct video_device	*vfd_enc;
 
+	struct v4l2_m2m_dev	*m2m_dev_dec;
 	struct v4l2_m2m_dev	*m2m_dev_enc;
 	struct platform_device	*plat_dev;
 	struct platform_device	*vpu_plat_dev;
 	struct vb2_alloc_ctx	*alloc_ctx;
 	struct list_head	ctx_list;
 	spinlock_t	irqlock;
-	struct mtk_vcodec_ctx *curr_ctx;
+	struct mtk_vcodec_ctx	*curr_ctx;
 	void __iomem	*reg_base[NUM_MAX_VCODEC_REG_BASE];
 
 	unsigned long	instance_mask;
 	int	num_instances;
 
+	struct workqueue_struct *decode_workqueue;
 	struct workqueue_struct *encode_workqueue;
 
 	int	int_cond;
@@ -325,9 +366,11 @@ struct mtk_vcodec_dev {
 	struct mutex	dev_mutex;
 	wait_queue_head_t	queue;
 
+	int	dec_irq;
 	int	enc_irq;
 	int	enc_lt_irq;
 
+	struct mutex	dec_mutex;
 	struct mutex	enc_mutex;
 
 	struct mtk_vcodec_pm	pm;

@@ -22,6 +22,7 @@
 #include <linux/ktime.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of_address.h>
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
@@ -1505,6 +1506,31 @@ static int cmdq_rec_realloc_cmd_buffer(struct cmdq_rec *rec, size_t size)
 	return 0;
 }
 
+struct cmdq_base *cmdq_register_device(struct device *dev)
+{
+	struct cmdq_base *cmdq_base;
+	struct resource res;
+	int subsys;
+	u32 base;
+
+	if (of_address_to_resource(dev->of_node, 0, &res))
+		return NULL;
+	base = (u32)res.start;
+
+	subsys = cmdq_subsys_base_addr_to_id(base >> 16);
+	if (subsys < 0)
+		return NULL;
+
+	cmdq_base = devm_kmalloc(dev, sizeof(*cmdq_base), GFP_KERNEL);
+	if (!cmdq_base)
+		return NULL;
+	cmdq_base->subsys = subsys;
+	cmdq_base->base = base;
+
+	return cmdq_base;
+}
+EXPORT_SYMBOL(cmdq_register_device);
+
 int cmdq_rec_create(struct device *dev, u64 engine_flag,
 		    struct cmdq_rec **rec_ptr)
 {
@@ -1607,6 +1633,33 @@ static int cmdq_rec_append_command(struct cmdq_rec *rec, enum cmdq_code code,
 	return 0;
 }
 
+static int cmdq_rec_append_write(struct cmdq_rec *rec, u32 subsys, u32 addr,
+				 u32 val)
+{
+	u32 *cmd_ptr;
+	int err;
+
+	if (WARN_ON(rec->finalized))
+		return -EBUSY;
+
+	/* check if we have sufficient buffer size */
+	if (unlikely(rec->command_size + CMDQ_INST_SIZE > rec->buf_size)) {
+		err = cmdq_rec_realloc_cmd_buffer(rec, rec->buf_size * 2);
+		if (err)
+			return err;
+	}
+
+	cmd_ptr = (u32 *)(rec->buf + rec->command_size);
+
+	cmd_ptr[0] = val;
+	cmd_ptr[1] = (CMDQ_CODE_WRITE << CMDQ_OP_CODE_SHIFT) |
+		     (addr & CMDQ_ARG_A_WRITE_MASK) |
+		     ((subsys & CMDQ_SUBSYS_MASK) << CMDQ_SUBSYS_SHIFT);
+
+	rec->command_size += CMDQ_INST_SIZE;
+	return 0;
+}
+
 int cmdq_rec_write(struct cmdq_rec *rec, u32 value, u32 addr)
 {
 	return cmdq_rec_append_command(rec, CMDQ_CODE_WRITE, addr, value);
@@ -1629,6 +1682,32 @@ int cmdq_rec_write_mask(struct cmdq_rec *rec, u32 value,
 	return cmdq_rec_append_command(rec, CMDQ_CODE_WRITE, addr, value);
 }
 EXPORT_SYMBOL(cmdq_rec_write_mask);
+
+int cmdq_rec_write_offset(struct cmdq_rec *rec, u32 value,
+			  struct cmdq_base *base, u32 offset)
+{
+	return cmdq_rec_append_write(rec, base->subsys,
+				     base->base + offset, value);
+}
+EXPORT_SYMBOL(cmdq_rec_write_offset);
+
+int cmdq_rec_write_mask_offset(struct cmdq_rec *rec, u32 value,
+			       struct cmdq_base *base, u32 offset, u32 mask)
+{
+	int err;
+	u32 addr = base->base + offset;
+
+	if (mask != 0xffffffff) {
+		err = cmdq_rec_append_command(rec, CMDQ_CODE_MOVE, 0, ~mask);
+		if (err)
+			return err;
+
+		addr = addr | CMDQ_ENABLE_MASK;
+	}
+
+	return cmdq_rec_append_write(rec, base->subsys, addr, value);
+}
+EXPORT_SYMBOL(cmdq_rec_write_mask_offset);
 
 int cmdq_rec_wfe(struct cmdq_rec *rec, enum cmdq_event event)
 {

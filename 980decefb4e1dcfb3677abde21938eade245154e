@@ -70,6 +70,30 @@
       "revId": "980decefb4e1dcfb3677abde21938eade245154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51e079e0_8d1d8db0",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-03-28T23:39:16Z",
+      "side": 1,
+      "message": "No wonder it didn\u0027t work, I should have said \"cirrus_bo_reserve\"",
+      "parentUuid": "dc0f1e77_495a73ca",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 30
+      },
+      "revId": "980decefb4e1dcfb3677abde21938eade245154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

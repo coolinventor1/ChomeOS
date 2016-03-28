@@ -90,6 +90,19 @@ struct cmdq_rec {
 	bool			finalized;
 };
 
+struct cmdq_base {
+	int	subsys;
+	u32	base;
+};
+
+/**
+ * cmdq_register_device() - register device which needs CMDQ
+ * @dev:		device
+ *
+ * Return: cmdq_base pointer or NULL for failed
+ */
+struct cmdq_base *cmdq_register_device(struct device *dev);
+
 /**
  * cmdq_rec_create() - create command queue record
  * @dev:		device
@@ -123,6 +136,32 @@ int cmdq_rec_write(struct cmdq_rec *rec, u32 value, u32 addr);
  */
 int cmdq_rec_write_mask(struct cmdq_rec *rec, u32 value,
 			u32 addr, u32 mask);
+
+/**
+ * cmdq_rec_write_offset() - append write command to the command queue record
+ * @rec:	the command queue record
+ * @value:	the specified target register value
+ * @base:	the command queue base
+ * @offset:	register offset from module base
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_rec_write_offset(struct cmdq_rec *rec, u32 value,
+			  struct cmdq_base *base, u32 offset);
+
+/**
+ * cmdq_rec_write_mask_offset() - append write command with mask to the command
+ *				  queue record
+ * @rec:	the command queue record
+ * @value:	the specified target register value
+ * @base:	the command queue base
+ * @offset:	register offset from module base
+ * @mask:	the specified target register mask
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_rec_write_mask_offset(struct cmdq_rec *rec, u32 value,
+			       struct cmdq_base *base, u32 offset, u32 mask);
 
 /**
  * cmdq_rec_wfe() - append wait for event command to the command queue record

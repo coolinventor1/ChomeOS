@@ -1063,7 +1063,9 @@ static int mt_release_touches(struct hid_device *hid)
 		struct input_dev *input_dev = hidinput->input;
 		struct input_mt *mt = input_dev->mt;
 		int i;
-
+		if (NULL == mt) {
+			continue;
+		}
 		for (i = 0; i < mt->num_slots; i++) {
 			input_mt_slot(input_dev, i);
 			input_mt_report_slot_state(input_dev, MT_TOOL_FINGER,

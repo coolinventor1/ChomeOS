@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71801d14_caa923ea",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-29T06:43:39Z",
+      "side": 1,
+      "message": "Why not struct cmdq_base *base, u32 offset?",
+      "range": {
+        "startLine": 1636,
+        "startChar": 55,
+        "endLine": 1636,
+        "endChar": 75
+      },
+      "revId": "163cadfc3a855aa05415bd737dca70814fed1ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

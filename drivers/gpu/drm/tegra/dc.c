@@ -978,6 +978,16 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 	if (tegra_fb_is_bottom_up(fb))
 		window.bottom_up = !window.bottom_up;
 
+	/*
+	 * For DP/HDMI output, the external monitor do not support rotation.
+	 * So these rotation related fields should be set to false.
+	 */
+	if (dc->pipe == 1) {
+		window.scan_column = false;
+		window.right_left = false;
+		window.bottom_up = false;
+	}
+
 	/* copy from state */
 	window.tiling = state->tiling;
 	window.format = state->format;

@@ -281,6 +281,7 @@ out_err:
 	kfree(acomp);
 	bus->audio_component = NULL;
 	dev_err(dev, "failed to add i915 component master (%d)\n", ret);
+	hdac_acomp = NULL;
 
 	return ret;
 }

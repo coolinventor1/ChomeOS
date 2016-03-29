@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71801d14_eddb6134",
+        "filename": "drivers/thermal/cpu_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-03-29T15:40:36Z",
+      "side": 1,
+      "message": "Yes, this looks like a good place to put it without spamming dmesg too much.  The only caveat is that you will print \"thermal throttled\" even when you are unthrottling the cpu, but I guess only developers will be looking at this so you it\u0027s not a big problem.",
+      "revId": "ee435b06b008c433fdae7b41f965a9db4fe30b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

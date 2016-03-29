@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "514879fd_de86259a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-29T17:50:47Z",
+      "side": 1,
+      "message": "can you list the record command which is using refcap device and with what exact param user will expect a err after this apply is applied",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "d8619750caa52feac47cb3fedc3527331e356bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "514879fd_9e673db0",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-29T17:50:47Z",
+      "side": 1,
+      "message": "use tap",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 7
+      },
+      "revId": "d8619750caa52feac47cb3fedc3527331e356bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "514879fd_be6c7994",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-29T17:50:47Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 7
+      },
+      "revId": "d8619750caa52feac47cb3fedc3527331e356bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "514879fd_5e82157c",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-29T17:50:47Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 352,
+        "endChar": 7
+      },
+      "revId": "d8619750caa52feac47cb3fedc3527331e356bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "514879fd_7e7fd138",
+        "filename": "sound/soc/intel/boards/skl_nau88l25_ssm4567.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1110669
+      },
+      "writtenOn": "2016-03-29T17:50:47Z",
+      "side": 1,
+      "message": "please fix the space in this file as well",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 7
+      },
+      "revId": "d8619750caa52feac47cb3fedc3527331e356bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

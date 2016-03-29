@@ -34,6 +34,24 @@
       "revId": "ee435b06b008c433fdae7b41f965a9db4fe30b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_8d7825ca",
+        "filename": "drivers/thermal/cpu_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-03-29T16:31:33Z",
+      "side": 1,
+      "message": "\u003e I would prefer if there was some indication *why* we were throttling (ie which trip was tripped @ what temp\n\nFor IPA you can put a print in cpufreq_power2state(), next to the trace_thermal_power_cpu_limit() tracepoint.  You have access to tz-\u003etemperature from there to print the temperature.  The downside for that is that it will print every 100ms, and not only when the thermal throttling changes as this print does.",
+      "parentUuid": "71801d14_8d310536",
+      "revId": "ee435b06b008c433fdae7b41f965a9db4fe30b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

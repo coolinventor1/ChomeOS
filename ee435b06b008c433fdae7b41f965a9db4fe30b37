@@ -16,6 +16,24 @@
       "revId": "ee435b06b008c433fdae7b41f965a9db4fe30b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71801d14_8d310536",
+        "filename": "drivers/thermal/cpu_cooling.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-29T15:50:14Z",
+      "side": 1,
+      "message": "Actually, this does not print when we completely un-throttle (policy-\u003emax \u003d\u003d max_freq).\n\nIn fact, I\u0027d prefer if it did; otherwise it is hard to tell in the log when the \"thermal throttled\" condition ended.\n\nAlso, I would prefer if there was some indication *why* we were throttling (ie which trip was tripped @ what temp).\n\nHowever, just this message is still very useful.",
+      "parentUuid": "71801d14_eddb6134",
+      "revId": "ee435b06b008c433fdae7b41f965a9db4fe30b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

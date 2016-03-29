@@ -1608,6 +1608,24 @@
     },
     {
       "key": {
+        "uuid": "71801d14_8dd4a509",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 191
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-29T13:08:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_2ab39fcb",
+      "revId": "03529abbc1ed1939d863b45c926d346ed8f64bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_8a8babdb",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
         "patchSetId": 191

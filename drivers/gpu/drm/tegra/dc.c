@@ -88,6 +88,8 @@ struct tegra_dc_state {
 	unsigned long emc_bandwidth; /* kbps */
 	bool update_emc; /* set to false when the emc has been updated */
 	bool update_la_ptsa; /* set to true if plane's emc need to updated */
+
+	bool built_in; /* set to false if external display */
 };
 
 static inline struct tegra_dc_state *to_dc_state(struct drm_crtc_state *state)
@@ -848,6 +850,7 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 	unsigned int rotation = tegra_plane_simplify_rotation(state->rotation);
 	uint32_t crtc_w = state->crtc_w, crtc_h = state->crtc_h;
 	bool planar, supports_planar_rotation;
+	struct tegra_dc_state *dc_state;
 
 	/* no need for further checks if the plane is being disabled */
 	if (!state->crtc)
@@ -861,6 +864,12 @@ static int tegra_plane_atomic_check(struct drm_plane *plane,
 			      &plane_state->swap);
 	if (err < 0)
 		return err;
+
+	if (rotation) {
+		dc_state = to_dc_state(dc->base.state);
+		if (dc_state && !dc_state->built_in)
+			return -EINVAL;
+	}
 
 	if (tegra_dc_format_is_yuv(plane_state->format, &planar)) {
 		supports_planar_rotation =
@@ -1546,6 +1555,7 @@ tegra_crtc_atomic_duplicate_state(struct drm_crtc *crtc)
 	copy->emc_bandwidth = state->emc_bandwidth;
 	copy->update_emc = true;
 	copy->update_la_ptsa = true;
+	copy->built_in = state->built_in;
 
 	return &copy->base;
 }
@@ -1810,6 +1820,7 @@ static void tegra_crtc_get_display_info(struct drm_crtc *crtc)
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct drm_mode_config *config = &crtc->dev->mode_config;
 	struct drm_connector *connector;
+	int connector_type;
 
 	list_for_each_entry(connector, &config->connector_list, head) {
 		if (connector->state->crtc != crtc)
@@ -1817,6 +1828,15 @@ static void tegra_crtc_get_display_info(struct drm_crtc *crtc)
 
 		state->nc_mode = connector->display_info.supports_psr;
 		state->tearing_effect = connector->display_info.tearing_effect;
+
+		/* Regard LVDS/eDP/DSI as the built-in display type */
+		connector_type = connector->connector_type;
+		if (connector_type == DRM_MODE_CONNECTOR_LVDS ||
+			connector_type == DRM_MODE_CONNECTOR_eDP ||
+			connector_type == DRM_MODE_CONNECTOR_DSI)
+			state->built_in = true;
+		else
+			state->built_in = false;
 
 		/* We can only support one psr panel config, take the first */
 		break;

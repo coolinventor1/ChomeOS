@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f57d3c_e2a3e8bf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 201
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "Remove case V4L2_PIX_FMT_YUV420, V4L2_PIX_FMT_YVU420, V4L2_PIX_FMT_NV12, and V4L2_PIX_FMT_NV21.",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_df8d5b63",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "420 is vague. All other three formats use fourcc. s/VENC_YUV_FORMAT_420/VENC_YUV_FORMAT_I420/. s/420/I420/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_9f97d371",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "s/set force intra frame/force an intra frame/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_5f894b50",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "s/set to adjust bitrate/adjust bitrate/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_9f6eb337",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "frame rate in fps",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_a2ade0ad",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "This is not fourcc. Either use u32 and pass the actual fourcc to VPU. Or rename this to input_yuv_fmt.",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_82badce3",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "plane frame buffer addresses.\n\nUpdate the comments. Remove fb_addr1 and fb_addr2.",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_42b4d4f5",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "s/output/input/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_22b9d0ed",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "s/set type/parameter type/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_02cecc7f",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "Use a consistent abbreviation. Both venc_if_set_param and venc_set_param_type use \"param\". s/venc_enc_prm/venc_enc_param/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71f57d3c_e2cac869",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-03-30T06:59:04Z",
+      "side": 1,
+      "message": "s/Encode frame/Encode one frame/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

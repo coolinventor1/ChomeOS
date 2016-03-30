@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91659198_8b9cd18b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 196
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-30T11:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_30cdceab",
+      "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_d0e55224",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
         "patchSetId": 196
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "/* The log level of v4l2 encoder or decoder driver. That is, files under mtk-vcodec/. */",
+      "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91659198_eb978d65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 196
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-30T11:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_d0e55224",
       "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "91659198_cb92c978",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 196
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-30T11:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_30b6ae23",
+      "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_f0bb3601",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
         "patchSetId": 196
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "91659198_286feb35",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 196
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-30T11:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_f0bb3601",
+      "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c808e13_109a8a9a",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
         "patchSetId": 196
@@ -81,6 +153,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "This function is not needed because callers have struct mtk_vcodec_ctx *ctx. They can just call vpu_get_plat_device(ctx-\u003edev-\u003eplat_dev);\n\nAlso, 104-105 may be hiding bugs.",
+      "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91659198_0872271f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_util.c",
+        "patchSetId": 196
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-03-30T11:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c808e13_109a8a9a",
       "revId": "171766ea1ac85adde801dd7cc552eafc3067b5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

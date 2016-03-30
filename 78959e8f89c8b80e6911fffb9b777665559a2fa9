@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91659198_683c0374",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-30T07:03:23Z",
+      "side": 1,
+      "message": "These code just calculate \u0027loop\u0027. You may just set \u0027loop\u0027 \u003d CMDQ_MAX_TASK_IN_THREAD and I think the result is the same.",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 861,
+        "endChar": 36
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

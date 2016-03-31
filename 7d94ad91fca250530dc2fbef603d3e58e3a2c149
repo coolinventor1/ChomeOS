@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e2560a9_2d3aedaa",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "dont add \u0027default n\u0027. default is n when omitted.",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_8d2a0152",
+        "filename": "drivers/media/platform/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "please align +\u003d, like others do in this file",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_6d59150b",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "static const?",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_cd200978",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "static const?",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ad2dbd6d",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "static const?",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ed23c581",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "GPL v2",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_2d530ded",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "just use 0x4 or 4.",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ad46dd23",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "use lower case for hexvalue.",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 30
+      },
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ada37d20",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "can we just update the curr instead of iterate through each one.",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_8da0c114",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_parse.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142034
+      },
+      "writtenOn": "2016-03-31T06:27:23Z",
+      "side": 1,
+      "message": "hmm... not sure if we need {} here. but this looks strange to me.",
+      "revId": "7d94ad91fca250530dc2fbef603d3e58e3a2c149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

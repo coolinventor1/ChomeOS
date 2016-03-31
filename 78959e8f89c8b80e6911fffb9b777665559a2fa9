@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e2560a9_8d7e81b0",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-31T02:27:19Z",
+      "side": 1,
+      "message": "It is done in cmdq_task_ctor(), remove it.",
+      "range": {
+        "startLine": 503,
+        "startChar": 1,
+        "endLine": 503,
+        "endChar": 21
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91659198_683c0374",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 82
@@ -18,6 +41,52 @@
         "startChar": 0,
         "endLine": 861,
         "endChar": 36
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_cd7489d6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-31T02:27:19Z",
+      "side": 1,
+      "message": "This is done in cmdq_task_release_unlocked(), remove it.",
+      "range": {
+        "startLine": 1092,
+        "startChar": 3,
+        "endLine": 1092,
+        "endChar": 23
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ed7745d8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-31T02:27:19Z",
+      "side": 1,
+      "message": "This is done in cmdq_task_release_internal(), remove it.",
+      "range": {
+        "startLine": 1339,
+        "startChar": 1,
+        "endLine": 1339,
+        "endChar": 21
       },
       "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

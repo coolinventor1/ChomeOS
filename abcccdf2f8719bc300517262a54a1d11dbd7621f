@@ -22,6 +22,30 @@
       "revId": "abcccdf2f8719bc300517262a54a1d11dbd7621f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_ed8f4559",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-03-31T09:48:30Z",
+      "side": 1,
+      "message": "Thanks, David. Will do it in the next version",
+      "parentUuid": "11736196_b7df82f7",
+      "range": {
+        "startLine": 1618,
+        "startChar": 0,
+        "endLine": 1618,
+        "endChar": 31
+      },
+      "revId": "abcccdf2f8719bc300517262a54a1d11dbd7621f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -94,6 +94,30 @@
       "revId": "abcccdf2f8719bc300517262a54a1d11dbd7621f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3122258b_0591f27f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-03-31T20:19:43Z",
+      "side": 1,
+      "message": "Ok, if it\u0027s only called from here, then why move it?\n\nAlso, in the standby case that you mentioned earlier, you don\u0027t have modeset between standby/on, so this would fail.",
+      "parentUuid": "11736196_4eea1700",
+      "range": {
+        "startLine": 1618,
+        "startChar": 0,
+        "endLine": 1618,
+        "endChar": 31
+      },
+      "revId": "abcccdf2f8719bc300517262a54a1d11dbd7621f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

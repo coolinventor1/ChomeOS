@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "2e2560a9_8d0d6159",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-31T03:02:28Z",
+      "side": 1,
+      "message": "Is now really too long? Maybe CMDQ_ACQUIRE_THREAD_TIMEOUT_MS is really too long. I think print too much log before CMDQ_ACQUIRE_THREAD_TIMEOUT_MS would cause it more easy to timeout. So it is better to remove this log.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 0,
+        "endLine": 1080,
+        "endChar": 29
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2560a9_cd7489d6",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 82

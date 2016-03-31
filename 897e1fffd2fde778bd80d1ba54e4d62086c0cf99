@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11736196_6eed1304",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-03-31T20:22:21Z",
+      "side": 1,
+      "message": "might be better to change this to dpms !\u003d DRM_MODE_DPMS_ON to cater for suspend/standby modes?",
+      "range": {
+        "startLine": 2694,
+        "startChar": 17,
+        "endLine": 2694,
+        "endChar": 34
+      },
+      "revId": "897e1fffd2fde778bd80d1ba54e4d62086c0cf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

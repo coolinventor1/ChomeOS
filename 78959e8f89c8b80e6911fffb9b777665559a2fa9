@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2e2560a9_ed9bc53e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-03-31T03:22:48Z",
+      "side": 1,
+      "message": "Why keep irq_flag? It is useless.",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 201,
+        "endChar": 16
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2560a9_8d7e81b0",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 82

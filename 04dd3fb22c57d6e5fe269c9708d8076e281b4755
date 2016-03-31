@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e2560a9_ede18513",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-31T08:37:03Z",
+      "side": 1,
+      "message": "The upstream patches all need:\n\nUPSTREAM:",
+      "revId": "04dd3fb22c57d6e5fe269c9708d8076e281b4755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2560a9_cddec957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-03-31T08:37:03Z",
+      "side": 1,
+      "message": "Please use:\n\ngit cherry-pick -x -s \u003csha\u003e\n\nThis will include your SOB \u0026 the sha of the original patch.",
+      "revId": "04dd3fb22c57d6e5fe269c9708d8076e281b4755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11736196_bb368836",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-31T22:52:05Z",
+      "side": 1,
+      "message": "should this be WMI_HOST_PLATFORM_HIGH_PERF  ?\nit is being changed from  WMI_HOST_PLATFORM_LOw_PERF with this change.",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

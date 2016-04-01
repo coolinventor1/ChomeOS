@@ -22,6 +22,30 @@
       "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_facb696b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-04-01T05:07:04Z",
+      "side": 1,
+      "message": "I found that sometimes the first VBLANK/MSF irq received just after enabling vblank may not mean that the queued fb\u0027s memory is being scanned out as the vblank count is never updated. I traced each frame and got the following prints:\n\n surfaceflinger-193   [002] ...1    45.332499: tegra_atomic_flush: dc.1: atomic_flush win_mask\u003d0x0000000e, vblank count: 1997\n  surfaceflinger-193   [002] d..3    45.332504: tegra_dc_enable_vblank: dc.1: enabled vblank, vblank count: 1997\n Compiler driver-1905  [000] d.h1    45.332508: tegra_dc_irq: dc.1: dc_irq status\u003d0x80000004, vblank count: 1997\n\nFrom the trace, it can be seen that the vblank count is never updated from calling \"tegra_atomic_flush\" to receiving the VBLANK irq.\n\nAs the VBLANK/MSF signal always exists though the we disable vblank interrupt, I think, so it is not surprised to receive a irq right after enabling the VBLANK_INT/MSF_INT\n\nIn fact, this patch only checks the first VBLANK/MSF interrupt after enabling and make sure that vblank count is really increased. For other VBLAN/MSFs, the \"tegra_vblank_count_updated\" always return true and the highlighted code will do the similar check.",
+      "parentUuid": "3122258b_85d4026d",
+      "range": {
+        "startLine": 1465,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 42
+      },
+      "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

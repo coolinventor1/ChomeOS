@@ -46,6 +46,30 @@
       "revId": "897e1fffd2fde778bd80d1ba54e4d62086c0cf99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_badad12f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-04-01T05:19:47Z",
+      "side": 1,
+      "message": "After some thinking, I think it should be good to use dc-\u003edpsm \u003d\u003d DRM_MODE_DPMS_OFF here. That\u0027s because I can not disable the clock of dc when entering SUSPEND mode based on previous experience. What I do is just lowering the freq of dc clock to 157MHz so that the vdd_core can be caped at 800mV. Therefore, no crash will happen if dumping dc\u0027s registers in SUSPEND mode.",
+      "parentUuid": "2e2560a9_50895217",
+      "range": {
+        "startLine": 2694,
+        "startChar": 17,
+        "endLine": 2694,
+        "endChar": 34
+      },
+      "revId": "897e1fffd2fde778bd80d1ba54e4d62086c0cf99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -6466,6 +6466,12 @@ ath10k_mac_update_rx_channel(struct ath10k *ar,
 	}
 	rcu_read_unlock();
 
+	/* B27787219: add logging */
+	if (ar->rx_channel == NULL) {
+		ath10k_info(ar, "B27787219: rx_channel set to NULL\n");
+	} else {
+		ath10k_info(ar, "B27787219: rx_channel set to freq %d \n",ar->rx_channel->center_freq);
+	}
 	if (prev_rx_channel != ar->rx_channel)
 		ath10k_mac_reset_chan_survey_count(ar);
 }

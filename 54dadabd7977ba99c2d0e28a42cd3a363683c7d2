@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "11736196_3e7986cd",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-01T01:42:38Z",
+      "side": 1,
+      "message": "\"How often is this function run\" -\u003e Not often enough. We found some call optimizations that need to be disabled. Work in progress.",
+      "parentUuid": "1c39b6b4_2d740d0d",
+      "revId": "54dadabd7977ba99c2d0e28a42cd3a363683c7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c39b6b4_2d1ecd41",
         "filename": "drivers/gpu/drm/i915/intel_pm.c",
         "patchSetId": 1

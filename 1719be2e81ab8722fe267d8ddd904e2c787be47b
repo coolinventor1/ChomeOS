@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8eb56cae_8e5a1f59",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-01T22:38:12Z",
+      "side": 1,
+      "message": "mmc_init_card still sends a CMD0 (Software Reset). So we are guarantee that some sort of reset will happen.",
+      "parentUuid": "8eb56cae_0bb14126",
+      "range": {
+        "startLine": 1990,
+        "startChar": 2,
+        "endLine": 1990,
+        "endChar": 17
+      },
+      "revId": "1719be2e81ab8722fe267d8ddd904e2c787be47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_ab96f574",
         "filename": "drivers/mmc/core/mmc.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-01T21:59:25Z",
       "side": 1,
       "message": "FWIW, it looks like the clock/state management is redundant for the power_cycle code path. So you could probably move this under the hw_reset condition.\n\nNot a big deal though.",
+      "range": {
+        "startLine": 1992,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 28
+      },
+      "revId": "1719be2e81ab8722fe267d8ddd904e2c787be47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eb56cae_ce601709",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-04-01T22:38:12Z",
+      "side": 1,
+      "message": "Submitting v3 patch.",
+      "parentUuid": "8eb56cae_ab96f574",
       "range": {
         "startLine": 1992,
         "startChar": 0,

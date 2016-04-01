@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae7070c4_59bb83e8",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-01T06:44:19Z",
+      "side": 1,
+      "message": "should this just be  q \u003d sta-\u003esta_id_off+i  ?",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 46
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae7070c4_19b50bf3",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-01T06:44:19Z",
+      "side": 1,
+      "message": "Can you describe this logic ?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 38
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae7070c4_39ba4fe2",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-01T06:44:19Z",
+      "side": 1,
+      "message": "the subqueue could be in wake state  , is it ok to call this function if the subqueue is already in wake up state ?\nAlso what happens if this sub queue is shared with another active station and the queue is stopped because another active station had a lot of traffic pending ?",
+      "range": {
+        "startLine": 268,
+        "startChar": 3,
+        "endLine": 268,
+        "endChar": 38
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae7070c4_d9ceb37e",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-01T06:44:19Z",
+      "side": 1,
+      "message": "what is the difference between nq and sq ?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 30
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae7070c4_f9cb776b",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-01T06:44:19Z",
+      "side": 1,
+      "message": "do you need  if (local-\u003eops-\u003ewake_tx_queue) check here ?",
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

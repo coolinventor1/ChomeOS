@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce6da4ee_5a67f5f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "UPSTREAM: [media] media: videobuf2: Change queue_setup argument",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_7a6c39d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "from djkurtz:\n\nPlease use:\ngit cherry-pick -x -s \u003csha\u003e\nThis will include your SOB \u0026 the sha of the original patch.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_fa77e99e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "add BUG and TEST\nBUG\u003dchrome-os-partner:50455\nTEST\u003d...",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_7ad679ce",
+        "filename": "drivers/input/touchscreen/sur40.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Can we remove all these new functions in this file? These were not added in this patch. Since sur40_queue_setup doesn\u0027t exist in v3.18, we don\u0027t need to change this file.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_3ad001cd",
+        "filename": "drivers/media/pci/cx25821/cx25821-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes. They were using videobuf_queue_ops, not vb2_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_1acbbd21",
+        "filename": "drivers/media/pci/cx88/cx88-blackbird.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert this change. They were using videobuf_queue_ops, not vb2_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_dac46511",
+        "filename": "drivers/media/pci/cx88/cx88-dvb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes. They were using videobuf_queue_ops, not vb2_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_fac129fe",
+        "filename": "drivers/media/pci/cx88/cx88-vbi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes. They were using videobuf_queue_ops, not vb2_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_9abeed81",
+        "filename": "drivers/media/pci/cx88/cx88-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes. They were using videobuf_queue_ops, not vb2_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_babbb190",
+        "filename": "drivers/media/pci/saa7134/saa7134-ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Can we not remove saa7134_ts_buffer_finish? The original patch doesn\u0027t remove it.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_5a7e158a",
+        "filename": "drivers/media/pci/saa7134/saa7134-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Can we not remove buffer_finish?",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_7a83d9ca",
+        "filename": "drivers/media/pci/saa7134/saa7134.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Can we no remove saa7134_ts_buffer_finish?",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_1a889de2",
+        "filename": "drivers/media/platform/sh_vou.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes. sh_vou_buf_setup is videobuf_queue_ops.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_fa8e09ed",
+        "filename": "drivers/media/usb/au0828/au0828-vbi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce6da4ee_9a9b4d2e",
+        "filename": "drivers/media/usb/au0828/au0828-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-01T08:27:29Z",
+      "side": 1,
+      "message": "Revert these changes.",
+      "revId": "7ec0b7bd4cdc1f75b6b041dfda3edd4dde3366cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

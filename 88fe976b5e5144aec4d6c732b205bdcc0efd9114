@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb56cae_8849b75d",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-01T18:02:08Z",
+      "side": 0,
+      "message": "Are you intentionally dropping this block? The original code seems reasonable to me.",
+      "range": {
+        "startLine": 641,
+        "startChar": 1,
+        "endLine": 647,
+        "endChar": 16
+      },
+      "revId": "88fe976b5e5144aec4d6c732b205bdcc0efd9114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8eb56cae_31459294",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3666,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-02T01:13:00Z",
+      "side": 1,
+      "message": "If you change the return to a DRM_DEBUG() statement instead of deleting this, then you can avoid removing the entire skl_dbb_allocation_change() function (that you removed above because of the -Werror) and make this patch much smaller again, closer to the original code and easier to trace.",
+      "revId": "cc08aecb66bd30584590f3eeb4bd8c00fac54593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

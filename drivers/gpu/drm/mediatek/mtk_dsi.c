@@ -203,9 +203,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	struct device *dev = dsi->dev;
 	int ret;
 
-	if (++dsi->refcount != 1)
-		return 0;
-
 	/**
 	 * data_rate = (pixel_clock / 1000) * pixel_dipth * mipi_ratio;
 	 * pixel_clock unit is Khz, data_rata unit is MHz, so need divide 1000.
@@ -219,6 +216,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		dev_err(dev, "Failed to set data rate: %d\n", ret);
 		goto err_refcount;
 	}
+
+	ret = clk_prepare_enable(dsi->hs_clk);
+	if (ret < 0)
+		return ret;
 
 	phy_power_on(dsi->phy);
 
@@ -445,9 +446,6 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	if (WARN_ON(dsi->refcount == 0))
 		return;
 
-	if (--dsi->refcount != 0)
-		return;
-
 	dsi_lane0_ulp_mode_enter(dsi);
 	dsi_clk_ulp_mode_enter(dsi);
 
@@ -457,6 +455,9 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	clk_disable_unprepare(dsi->digital_clk);
 
 	phy_power_off(dsi->phy);
+
+	/* Disable PLL and power down core */
+	clk_disable_unprepare(dsi->hs_clk);
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
@@ -471,6 +472,13 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 			DRM_ERROR("failed to setup the panel\n");
 			return;
 		}
+	}
+
+	if (++dsi->refcount != 1) {
+		dsi_clk_hs_mode(dsi, 0);
+		phy_power_on(dsi->phy);
+		dsi_clk_hs_mode(dsi, 1);
+		return;
 	}
 
 	ret = mtk_dsi_poweron(dsi);
@@ -507,6 +515,11 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 			DRM_ERROR("failed to disable the panel\n");
 			return;
 		}
+	}
+
+	if (--dsi->refcount != 0) {
+		phy_power_off(dsi->phy);
+		return;
 	}
 
 	mtk_dsi_poweroff(dsi);
@@ -707,14 +720,14 @@ static void mtk_dsi_ddp_start(struct mtk_ddp_comp *comp,
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
-	mtk_dsi_poweron(dsi);
+	mtk_output_dsi_enable(dsi);
 }
 
 static void mtk_dsi_ddp_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
 
-	mtk_dsi_poweroff(dsi);
+	mtk_output_dsi_disable(dsi);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_dsi_funcs = {

@@ -16,14 +16,18 @@
 #include <linux/device.h>
 #include <linux/interrupt.h>
 #include <linux/suspend.h>
+#include <linux/cpuidle.h>
 #include <linux/reboot.h>
 #include <linux/acpi.h>
 #include <linux/module.h>
 #include <asm/io.h>
+#include <asm/pmc_core.h>
 #include <trace/events/power.h>
 
 #include "internal.h"
 #include "sleep.h"
+
+#define S0iX_DETECTION_DELAY_MS 100
 
 static u8 sleep_states[ACPI_S_STATE_COUNT];
 
@@ -642,6 +646,25 @@ static int acpi_freeze_prepare(void)
 	return 0;
 }
 
+static int acpi_freeze_enter(void)
+{
+	/* TODO: do this only for Skylake. May be we can use some
+	 * info exposed by Coreboot to see if this platform supports s0ix
+	 */
+	u64 s0ix_entry_counter, s0ix_exit_counter;
+
+	s0ix_entry_counter = slp_s0_counter_read();
+	enable_cpuidle_tick_freeze(0);
+	msleep(S0iX_DETECTION_DELAY_MS);
+	enable_cpuidle_tick_freeze(1);
+	s0ix_exit_counter = slp_s0_counter_read();
+	if (s0ix_entry_counter != s0ix_exit_counter)
+		return 0;
+
+	return 1;
+}
+
+
 static void acpi_freeze_restore(void)
 {
 	acpi_disable_wakeup_devices(ACPI_STATE_S0);
@@ -657,6 +680,7 @@ static void acpi_freeze_end(void)
 static const struct platform_freeze_ops acpi_freeze_ops = {
 	.begin = acpi_freeze_begin,
 	.prepare = acpi_freeze_prepare,
+	.enter = acpi_freeze_enter,
 	.restore = acpi_freeze_restore,
 	.end = acpi_freeze_end,
 };

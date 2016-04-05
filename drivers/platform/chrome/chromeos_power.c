@@ -20,6 +20,10 @@
 #include <linux/acpi.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
+#include <linux/wakeup_reason.h>
+
+static int count = 0;
+static unsigned long prev_pmc_counter = 0;
 
 #define MYNAME "chromeos_power"
 
@@ -34,19 +38,63 @@ static int chromeos_power_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
+static int check_and_clear_acpi_rtc_wake_status(void)
+{
+	acpi_status status = AE_OK;
+	acpi_event_status rtc_status = ACPI_EVENT_FLAG_DISABLED;
+	printk(KERN_ERR "RTC: status check");
+
+	status = acpi_get_event_status(ACPI_EVENT_RTC, &rtc_status);
+
+	if (ACPI_SUCCESS(status) && (rtc_status & ACPI_EVENT_FLAG_SET)) {
+		printk(KERN_ERR "RTC: status is set");
+		status = acpi_clear_event(ACPI_EVENT_RTC);
+
+		if (!ACPI_SUCCESS(status))
+			printk(KERN_ERR "RTC: clear event failure");
+
+		acpi_disable_event(ACPI_EVENT_RTC, 0);
+		return 1;
+	}
+
+	return 0;
+}
+
+/*
+ * FIXME: This should eventually call the new PMC driver which
+ * exposes the SLP_S0 residency counters. Inlining here for now.
+ */
+static unsigned long read_PMC_counters(void) {
+	void __iomem *regmap = ioremap_nocache(0xfe000000, 0x100);
+	unsigned long counter = readl(regmap + 0x13c);
+	return counter;
+}
 
 static int chromeos_power_freeze_enter(struct device *dev)
 {
+	prev_pmc_counter = read_PMC_counters();
 	return 0;
 }
 
 static int chromeos_power_freeze_again(struct device *dev)
 {
-	return 0;
+	unsigned long current_pmc_counter = read_PMC_counters();
+	if (check_and_clear_acpi_rtc_wake_status() && count++ < 1) {
+		if (current_pmc_counter > prev_pmc_counter) {
+			clear_pending_wakeup_interrupt(acpi_gbl_FADT.sci_interrupt);
+			pm_wakeup_clear();
+			return 0;       // go back to sleep.
+		} else {
+			log_suspend_abort_reason("slp_s0 residency count is not looking good; aborting!");
+			return -1; 	// wake with error
+		}
+	}
+	return 1;
 }
 
 static int chromeos_power_suspend(struct device *dev)
 {
+	count = 0;
 	return 0;
 }
 

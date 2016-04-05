@@ -643,6 +643,30 @@ regulator-max-microvolt = <900000>;
 	dr_mode = "host";
 };
 
+&edp {
+	status = "okay";
+};
+
+&vopb {
+	status = "okay";
+};
+
+&vopb_mmu {
+	status = "okay";
+};
+
+&vopl {
+	status = "okay";
+};
+
+&vopl_mmu {
+	status = "okay";
+};
+
+&display_subsystem {
+	status = "okay";
+};
+
 #include "common/cros-ec-keyboard.dtsi"
 #include "common/cros-ec-sbs.dtsi"
 

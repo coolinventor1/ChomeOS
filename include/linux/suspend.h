@@ -190,6 +190,7 @@ struct platform_suspend_ops {
 struct platform_freeze_ops {
 	int (*begin)(void);
 	int (*prepare)(void);
+	int (*enter)(void);
 	void (*restore)(void);
 	void (*end)(void);
 };

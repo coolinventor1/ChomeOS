@@ -329,6 +329,8 @@ struct dev_pm_ops {
 	int (*suspend)(struct device *dev);
 	int (*resume)(struct device *dev);
 	int (*freeze)(struct device *dev);
+	int (*freeze_enter)(struct device *dev);
+	int (*freeze_again)(struct device *dev);
 	int (*thaw)(struct device *dev);
 	int (*poweroff)(struct device *dev);
 	int (*restore)(struct device *dev);
@@ -753,6 +755,8 @@ extern int dpm_suspend_start(pm_message_t state);
 extern int dpm_suspend_noirq(pm_message_t state);
 extern int dpm_suspend_late(pm_message_t state);
 extern int dpm_suspend(pm_message_t state);
+extern int dpm_freeze_enter(pm_message_t state);
+extern int dpm_freeze_again(pm_message_t state);
 extern int dpm_prepare(pm_message_t state);
 
 extern void __suspend_report_result(const char *function, void *fn, int ret);

@@ -60,6 +60,8 @@ static void freeze_begin(void)
 
 static void freeze_enter(void)
 {
+	int ret = 0;
+
 	spin_lock_irq(&suspend_freeze_lock);
 	if (pm_wakeup_pending())
 		goto out;
@@ -73,9 +75,14 @@ static void freeze_enter(void)
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();
 	pr_debug("PM: suspend-to-idle\n");
+
 	/* Make the current CPU wait so it can enter the idle loop too. */
-	wait_event(suspend_freeze_wait_head,
-		   suspend_freeze_state == FREEZE_STATE_WAKE);
+	if (freeze_ops->enter)
+		ret = freeze_ops->enter();
+	if (!ret)
+		wait_event(suspend_freeze_wait_head,
+			   suspend_freeze_state == FREEZE_STATE_WAKE);
+
 	pr_debug("PM: resume from suspend-to-idle\n");
 
 	cpuidle_pause();

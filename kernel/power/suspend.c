@@ -46,6 +46,14 @@ static DECLARE_WAIT_QUEUE_HEAD(suspend_freeze_wait_head);
 enum freeze_state __read_mostly suspend_freeze_state;
 static DEFINE_SPINLOCK(suspend_freeze_lock);
 
+/*
+ * These variables will be externed and set by other drivers in the
+ * freeze path.
+ */
+unsigned int freeze_timeout_interval = 1000;// default is 1000 milliseconds
+bool freeze_path = 0; // default freeze path is the wait_event with no timeout
+bool freeze_wake_type = 1;// default freeze wake is interrupts
+
 void freeze_set_ops(const struct platform_freeze_ops *ops)
 {
 	lock_system_sleep();
@@ -58,9 +66,24 @@ static void freeze_begin(void)
 	suspend_freeze_state = FREEZE_STATE_NONE;
 }
 
+static bool platform_freeze_again(suspend_state_t state)
+{
+	return (freeze_ops && freeze_ops->freeze_again) ? freeze_ops->freeze_again() : 0;
+}
+
+static bool platform_freeze_enter(suspend_state_t state)
+{
+	return (freeze_ops && freeze_ops->freeze_enter) ? freeze_ops->freeze_enter() : 0;
+}
+
 static void freeze_enter(void)
 {
+
+	platform_freeze_enter(PM_SUSPEND_FREEZE);
+	dpm_freeze_enter(PMSG_FREEZE);
+
 	spin_lock_irq(&suspend_freeze_lock);
+
 	if (pm_wakeup_pending())
 		goto out;
 
@@ -73,9 +96,17 @@ static void freeze_enter(void)
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();
 	pr_debug("PM: suspend-to-idle\n");
-	/* Make the current CPU wait so it can enter the idle loop too. */
-	wait_event(suspend_freeze_wait_head,
-		   suspend_freeze_state == FREEZE_STATE_WAKE);
+	if (freeze_path) {
+		/* Make the current CPU wait with a timeout. Timers are expected to be enabled */
+		freeze_wake_type = wait_event_timeout(suspend_freeze_wait_head,
+			   suspend_freeze_state == FREEZE_STATE_WAKE, msecs_to_jiffies(freeze_timeout_interval));
+	}
+	else {
+		/* Make the current CPU wait with a timeout. Timers are expected to be enabled */
+		wait_event(suspend_freeze_wait_head,
+			   suspend_freeze_state == FREEZE_STATE_WAKE);
+		freeze_wake_type = 1;
+	}
 	pr_debug("PM: resume from suspend-to-idle\n");
 
 	cpuidle_pause();
@@ -309,6 +340,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 {
 	char suspend_abort[MAX_SUSPEND_ABORT_LEN];
 	int error, last_dev;
+	int pwake, dwake;
 
 	error = platform_suspend_prepare(state);
 	if (error)
@@ -351,7 +383,22 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	 */
 	if (state == PM_SUSPEND_FREEZE) {
 		trace_suspend_resume(TPS("machine_suspend"), state, true);
-		freeze_enter();
+		do {
+			freeze_enter();
+
+			/* 0   means continue to freeze */
+			/* > 0 means wake with no error */
+			/* < 0 means wake with error */
+
+			pwake = platform_freeze_again(PM_SUSPEND_ON);
+			dwake = dpm_freeze_again(PMSG_RESUME);
+
+			if (pwake < 0 || dwake < 0)
+				error = pwake < 0 ? pwake : dwake;
+
+			/* if either pwake or dwake has an error, report it via error */
+		} while (!pwake && !dwake);
+
 		trace_suspend_resume(TPS("machine_suspend"), state, false);
 		goto Platform_wake;
 	}

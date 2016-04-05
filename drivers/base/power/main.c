@@ -595,6 +595,90 @@ void dpm_resume_noirq(pm_message_t state)
 	trace_suspend_resume(TPS("dpm_resume_noirq"), state.event, false);
 }
 
+static int device_freeze_again(struct device *dev, pm_message_t state)
+{
+	char *info = NULL;
+	pm_callback_t callback = NULL;
+
+	if (dev && dev->driver && dev->driver->pm) {
+		info = "freeze again driver ";
+
+		callback = dev->driver->pm->freeze_again;
+		return dpm_run_callback(callback, dev, state, info);
+	}
+
+	return 1;
+}
+
+/*
+ * Allows device drivers to invoke code immediately after freeze.
+ * Code is run with interrupts disabled.
+ *
+ * should return  0 if the system should continue to freeze
+ * should return -1 if the system should wake with error
+ * should return  1 if the system should wake with no error
+ *
+ * FIXME: Currently uses the dpm_noirq_list. So drivers need a dummy
+ * suspend_noirq handler to get in this list.
+ */
+int dpm_freeze_again(pm_message_t state)
+{
+	struct device *dev;
+	int error = 0;
+	mutex_lock(&dpm_list_mtx);
+	pm_transition = state;
+
+	list_for_each_entry(dev, &dpm_noirq_list, power.entry) {
+		get_device(dev);
+		error = device_freeze_again(dev, pm_transition);
+
+		if ((error < 0) && (error > 0))
+			break;
+	}
+
+	mutex_unlock(&dpm_list_mtx);
+	return error;
+}
+
+static int device_freeze_enter(struct device *dev, pm_message_t state)
+{
+	char *info = NULL;
+	pm_callback_t callback = NULL;
+
+	if (dev && dev->driver && dev->driver->pm) {
+		info = "freeze again driver ";
+
+		callback = dev->driver->pm->freeze_enter;
+		return dpm_run_callback(callback, dev, state, info);
+	}
+
+	return 0;
+}
+
+/*
+ * Allows device drivers to invoke code immediately before freeze.
+ * Code is run with interrupts disabled.
+ *
+ * FIXME: Currently uses the dpm_noirq_list. So drivers need a dummy
+ * suspend_noirq handler to get in this list.
+ */
+int dpm_freeze_enter(pm_message_t state)
+{
+	struct device *dev;
+	int error = 0;
+	mutex_lock(&dpm_list_mtx);
+	pm_transition = state;
+
+	list_for_each_entry(dev, &dpm_noirq_list, power.entry) {
+		get_device(dev);
+		error |= device_freeze_enter(dev, pm_transition);
+	}
+
+	mutex_unlock(&dpm_list_mtx);
+	return error;
+}
+
+
 /**
  * device_resume_early - Execute an "early resume" callback for given device.
  * @dev: Device to handle.

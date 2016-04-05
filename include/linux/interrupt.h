@@ -655,5 +655,6 @@ int arch_show_interrupts(struct seq_file *p, int prec);
 extern int early_irq_init(void);
 extern int arch_probe_nr_irqs(void);
 extern int arch_early_irq_init(void);
+extern void clear_pending_wakeup_interrupt(unsigned int irq);
 
 #endif

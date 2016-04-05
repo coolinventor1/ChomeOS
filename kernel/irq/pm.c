@@ -28,6 +28,23 @@ bool irq_pm_check_wakeup(struct irq_desc *desc)
 }
 
 /*
+ * This function clears a pending wakeup interrupt.
+ *
+ * This is necessary when a pending wakeup interrupt has to be
+ * cancelled and not needed to be serviced anymore.
+ */
+void clear_pending_wakeup_interrupt(unsigned int irq)
+{
+	struct irq_desc *desc;
+
+	desc = irq_to_desc(irq);
+	desc->istate &= ~IRQS_SUSPENDED;
+	desc->istate &= ~IRQS_PENDING;
+	irqd_set(&desc->irq_data, IRQD_WAKEUP_ARMED);
+	desc->depth--;
+	irq_enable(desc);
+}
+/*
  * Called from __setup_irq() with desc->lock held after @action has
  * been installed in the action chain.
  */

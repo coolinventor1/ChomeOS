@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce2764f3_6a693783",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-05T06:32:50Z",
+      "side": 1,
+      "message": "This field is already referenced by previous CL. Should this change be moved to that CL as well? (Rebase error?)",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_ea7c0744",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-05T06:32:50Z",
+      "side": 1,
+      "message": "Can this condition be ever false (i.e. unmap_pending be true)? Is it possible that this function is called when we still hold a reference to the GEM object? (See nouveau_gem_object_unmap().)",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_ca794352",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-05T06:32:50Z",
+      "side": 1,
+      "message": "Is it really an error? IMHO userspace could just take a shortcut and rely on this (IMHO mandatory) kernel clean-up mechanism.",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_8a7f4b37",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-04-05T06:32:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be moved to previous CL as well?",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

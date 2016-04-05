@@ -29,11 +29,13 @@ DEFINE_PER_CPU(struct cpuidle_device *, cpuidle_devices);
 DEFINE_PER_CPU(struct cpuidle_device, cpuidle_dev);
 
 DEFINE_MUTEX(cpuidle_lock);
+DEFINE_MUTEX(cpuidle_tick_freeze_lock);
 LIST_HEAD(cpuidle_detected_devices);
 
 static int enabled_devices;
 static int off __read_mostly;
 static int initialized __read_mostly;
+static int cpuidle_tick_freeze = 1;
 
 int cpuidle_disabled(void)
 {
@@ -103,10 +105,19 @@ int cpuidle_find_deepest_state(struct cpuidle_driver *drv,
 	return find_deepest_state(drv, dev, false);
 }
 
+int enable_cpuidle_tick_freeze(int enable)
+{
+	mutex_lock(&cpuidle_tick_freeze_lock);
+	cpuidle_tick_freeze = enable;
+	mutex_unlock(&cpuidle_tick_freeze_lock);
+	return 0;
+}
+
 static void enter_freeze_proper(struct cpuidle_driver *drv,
 				struct cpuidle_device *dev, int index)
 {
-	tick_freeze();
+	if (cpuidle_tick_freeze)
+		tick_freeze();
 	/*
 	 * The state used here cannot be a "coupled" one, because the "coupled"
 	 * cpuidle mechanism enables interrupts and doing that with timekeeping

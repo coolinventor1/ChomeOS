@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ce2764f3_8a110bea",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T10:36:40Z",
+      "side": 1,
+      "message": "First 4 (IEEE80211_NUM_ACS) net queues are used for vif. Queues for station would only start from IEEE80211_NUM_ACS + 1 based on the sta offset.",
+      "parentUuid": "ae7070c4_59bb83e8",
+      "range": {
+        "startLine": 256,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 46
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae7070c4_19b50bf3",
         "filename": "net/mac80211-4.2/sta_info.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-01T06:44:19Z",
       "side": 1,
       "message": "Can you describe this logic ?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 38
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_eaeb67ee",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T10:36:40Z",
+      "side": 1,
+      "message": "This is the check to see if this particular sub-queue is to be stopped.\n\nIt stops the sub-queue when\n\nvif\u0027s cab_queue is stopped, any associated sta\u0027s sub-queue in that vif is not enabled (this check is commonly used other places as well before enabling the net queue, ieee80211_propagate_queue_wake()).\n\nPending frames in that ac reaches max pending count for the ac and\n\nhw_queue for this ac is stopped.",
+      "parentUuid": "ae7070c4_19b50bf3",
       "range": {
         "startLine": 260,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ce2764f3_2ace1fab",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T10:36:40Z",
+      "side": 1,
+      "message": "Waking sub-queue which is already in wake state should be fine. When the sub-queue is shared with another station, we should not be waking up this queue, if.. part will get executed.",
+      "parentUuid": "ae7070c4_39ba4fe2",
+      "range": {
+        "startLine": 268,
+        "startChar": 3,
+        "endLine": 268,
+        "endChar": 38
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae7070c4_d9ceb37e",
         "filename": "net/mac80211-4.2/sta_info.c",
         "patchSetId": 6
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ce2764f3_cae823f5",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T10:36:40Z",
+      "side": 1,
+      "message": "sq is sta\u0027s net queue, whenever referring to sta\u0027s queue related array/bitmap (ndev_sta_q_refs, ndev_sta_q_stopped) with in mac80211 sta\u0027s queue is used. But for net core sta\u0027s net queue starts only after first 4 acs queues for vif, whenever we want to control net queue, sta\u0027s queue with 4 as offset is used.",
+      "parentUuid": "ae7070c4_d9ceb37e",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 30
+      },
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae7070c4_f9cb776b",
         "filename": "net/mac80211-4.2/sta_info.c",
         "patchSetId": 6
@@ -105,6 +201,24 @@
       "writtenOn": "2016-04-01T06:44:19Z",
       "side": 1,
       "message": "do you need  if (local-\u003eops-\u003ewake_tx_queue) check here ?",
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_6a1bf70a",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T10:36:40Z",
+      "side": 1,
+      "message": "It is already within if (local-\u003eops-\u003ewake_tx_queue) check.",
+      "parentUuid": "ae7070c4_f9cb776b",
       "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

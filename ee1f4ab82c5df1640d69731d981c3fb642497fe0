@@ -22,6 +22,30 @@
       "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce2764f3_ea0ec7c3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-05T09:37:48Z",
+      "side": 1,
+      "message": "QCA4019 is low_perf_platform, it comes up with mode 0 (old data path), based on the number of peers connected it switches to mode 1.",
+      "parentUuid": "11736196_bb368836",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

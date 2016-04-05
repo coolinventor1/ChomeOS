@@ -20,6 +20,11 @@
 #include <linux/acpi.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
+#include <linux/wakeup_reason.h>
+
+extern bool freeze_wake_type;
+extern unsigned int freeze_timeout_interval;
+static unsigned long prev_pmc_counter = 0;
 
 #define MYNAME "chromeos_power"
 
@@ -34,15 +39,41 @@ static int chromeos_power_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
+/*
+ * FIXME: This should eventually call the new PMC driver which
+ * exposes the SLP_S0 residency counters. Inlining here for now.
+ */
+static unsigned long read_PMC_counters(void) {
+	void __iomem *regmap = ioremap_nocache(0xfe000000, 0x100);
+	unsigned long counter = readl(regmap + 0x13c);
+
+	printk(KERN_ERR "slp s0 residency count %lu", counter);
+
+	return counter;
+}
 
 static int chromeos_power_freeze_enter(struct device *dev)
 {
-	return 0;
+	prev_pmc_counter = read_PMC_counters();
+	freeze_timeout_interval = 1000;
+
+	return 1;
 }
 
 static int chromeos_power_freeze_again(struct device *dev)
 {
-	return 0;
+	unsigned long current_pmc_counter = read_PMC_counters();
+
+	if (!freeze_wake_type) {
+		if (current_pmc_counter > prev_pmc_counter)
+			return 1;       // go back to sleep.
+		else {
+			log_suspend_abort_reason("slp_s0 residency count is not looking good; aborting!");
+			return -1; 	// wake with error
+		}
+	}
+
+	return 0; //wake with no error.
 }
 
 static int chromeos_power_suspend(struct device *dev)

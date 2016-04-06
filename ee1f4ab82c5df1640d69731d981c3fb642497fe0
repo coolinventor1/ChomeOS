@@ -70,6 +70,30 @@
       "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae37906a_e1910676",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1150374
+      },
+      "writtenOn": "2016-04-06T04:14:08Z",
+      "side": 1,
+      "message": "Based on the host CPU capability the platform type is configured as either LOW_PERF or HIGH_PERF. LOW_PERF is mapped to MODE0 and HIGH_PERF is mapped to MODE1. \n\nMODE0 means the host doesn\u0027t do any packet classification or per peer/tid queuing of packets. The host simply download the packet descriptors to the firmware as long as the firmware has free descriptors. \n\nMODE1 means the host does packet classification. The host autonomously download the packet descriptor to the firmware until it reaches a threshold. Once the threshold is reached the host start queuing packet on a per peer/tid queue. The host does this until the firmware drain the queues by fetching all the packets. Once the queue is drained the host goes back to autonomous download mode till the threshold is reached. \n\nFor QCA4019, the startup mode is MODE0 and later based on the traffic/use case the firmware dynamically switches back and forth to MODE0 or MODE1.",
+      "parentUuid": "0eb6dc04_30c2b071",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

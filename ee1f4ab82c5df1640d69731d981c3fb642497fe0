@@ -94,6 +94,30 @@
       "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_66f87f66",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-06T16:49:44Z",
+      "side": 1,
+      "message": "thanks for the explanation. It would be good to add this to the header file. I guess HIGH_PERF maps to MODE 1, LOW_PERF switches between MODE 0 and MODE 1 . correct ?\nCan you guys add the above explanation to the header that defines  the WMI_HOST_PLATFORM_XXXX_PERF macros.",
+      "parentUuid": "ae37906a_e1910676",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 45
+      },
+      "revId": "ee1f4ab82c5df1640d69731d981c3fb642497fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

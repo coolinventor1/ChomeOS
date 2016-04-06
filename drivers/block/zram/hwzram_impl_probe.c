@@ -47,13 +47,14 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 		return -ENODEV;
 
 	pci_set_master(dev);
-	pci_set_drvdata(dev, hwz);
 
 	hwz = hwzram_impl_init(&dev->dev, hwzram_default_fifo_size,
 			       dev->resource[0].start,
 			       &dev->irq, 1);
 	if (IS_ERR(hwz))
 		return -EINVAL;
+
+	pci_set_drvdata(dev, hwz);
 
 	return 0;
 }

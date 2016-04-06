@@ -222,6 +222,24 @@
       "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_30707015",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-06T03:16:49Z",
+      "side": 1,
+      "message": "yep. I missed it.",
+      "parentUuid": "ce2764f3_6a1bf70a",
+      "revId": "f2eecb2253192008ff5351b6bba527469e7d30ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2004,6 +2004,7 @@ out_dma_unmap:
 	}
 
 	atomic64_inc(&hwz->stats->total_decompr_commands);
+	cmpl->callback(cmpl);
 	return ret;
 }
 EXPORT_SYMBOL(hwzram_impl_decompress_page_atomic);

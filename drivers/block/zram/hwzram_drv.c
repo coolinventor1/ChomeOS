@@ -416,7 +416,7 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		memcpy(cmpl->buffers, meta->table[index].compressed_buffers,
 		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
-		ret = hwzram_decompress_page(hwzram->hwz, page, cmpl);
+		ret = hwzram_decompress_page_atomic(hwzram->hwz, page, cmpl);
 		/* !!! TODO(sonnyrao) handle errors here */
 		if (ret) {
 			pr_err("Error %d from hwzram_decompress_page "

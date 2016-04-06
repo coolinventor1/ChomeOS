@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3e4c48_e0d90215",
+        "filename": "kernel/time/tick-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-06T08:24:21Z",
+      "side": 1,
+      "message": "Instead of playing around with variables, can we define proper interface exposed by Tick driver to control tick_freeze functionality?",
+      "range": {
+        "startLine": 403,
+        "startChar": 18,
+        "endLine": 403,
+        "endChar": 19
+      },
+      "revId": "a26015d447ac469e10e3389f64439ada44c61733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

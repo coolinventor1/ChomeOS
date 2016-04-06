@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3e4c48_609ad2ee",
+        "filename": "kernel/time/tick-common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-06T12:06:33Z",
+      "side": 1,
+      "message": "I don\u0027t see this variable being used inside this file. Do you still need this?",
+      "range": {
+        "startLine": 403,
+        "startChar": 18,
+        "endLine": 403,
+        "endChar": 19
+      },
+      "revId": "9412f3633e911c3ab3c484aae329a36c41e8c6ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

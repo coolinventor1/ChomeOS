@@ -16,8 +16,9 @@
 #include "mt8173-oak.dtsi"
 
 / {
-	model = "Mediatek Elm rev0 board";
-	compatible = "google,elm-rev0", "google,elm", "mediatek,mt8173";
+	model = "Mediatek Elm rev0+ board";
+	compatible = "google,elm-rev1",
+		     "google,elm-rev0", "google,elm", "mediatek,mt8173";
 
 	hdmicon: connector {
 		compatible = "hdmi-connector";
@@ -93,6 +94,10 @@
 			};
 		};
 	};
+};
+
+&i2c_tunnel {
+	/delete-node/thermal@4c;
 };
 
 &i2c3 {

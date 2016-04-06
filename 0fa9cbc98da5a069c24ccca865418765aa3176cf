@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_b9446898",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2016-04-06T18:02:39Z",
+      "side": 1,
+      "message": "Oh, I see what you mean.  Sorry, misunderstood.  Yeah, seems that you\u0027re right.  I\u0027ll remove the conditional check, but add a comment explaining why it\u0027s okay to not check unmap_pending.",
+      "parentUuid": "8e3e4c48_c0ee3ed3",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce2764f3_ca794352",
         "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
         "patchSetId": 14
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "We don\u0027t print errors about file descriptors kept open or not freed malloc() areas, though.",
       "parentUuid": "8ea2ccbd_8067f68e",
+      "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_99fd2c82",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_bo.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2016-04-06T18:02:39Z",
+      "side": 1,
+      "message": "Alright, how about I change it to an informative print then?  Or do you insist I remove the print entirely?",
+      "parentUuid": "8e3e4c48_a0e9bacd",
       "revId": "0fa9cbc98da5a069c24ccca865418765aa3176cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

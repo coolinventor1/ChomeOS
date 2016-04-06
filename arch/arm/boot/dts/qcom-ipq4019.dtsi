@@ -21,6 +21,13 @@
 	compatible = "qcom,ipq4019";
 	interrupt-parent = <&intc>;
 
+	aliases {
+		spi0 = &spi_0;
+		spi1 = &spi_1;
+		i2c0 = &i2c_0;
+		i2c1 = &i2c_1;
+	};
+
 	cpus {
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -75,6 +82,12 @@
 			clock-frequency = <32768>;
 			#clock-cells = <0>;
 		};
+
+		xo: xo {
+			compatible = "fixed-clock";
+			clock-frequency = <48000000>;
+			#clock-cells = <0>;
+		};
 	};
 
 	soc {
@@ -98,6 +111,15 @@
 			reg = <0x1800000 0x60000>;
 		};
 
+		timer {
+			compatible = "arm,armv7-timer";
+			interrupts = <1 2 0xf08>,
+				     <1 3 0xf08>,
+				     <1 4 0xf08>,
+				     <1 1 0xf08>;
+			clock-frequency = <48000000>;
+		};
+
 		tlmm: pinctrl@0x01000000 {
 			compatible = "qcom,ipq4019-pinctrl";
 			reg = <0x01000000 0x300000>;
@@ -108,7 +130,7 @@
 			interrupts = <0 208 0>;
 		};
 
-                acc0: clock-controller@b088000 {
+		acc0: clock-controller@b088000 {
                         compatible = "qcom,kpss-acc-v1";
                         reg = <0x0b088000 0x1000>, <0xb008000 0x1000>;
                 };
@@ -151,6 +173,92 @@
                         reg = <0x0b0b9000 0x1000>, <0x0b009000 0x1000>;
                         regulator;
                 };
+
+		spi_0: spi@78b5000 { /* BLSP1 QUP1 */
+			compatible = "qcom,spi-qup-v2";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg-names = "spi_physical", "spi_bam_physical";
+			reg = <0x78b5000 0x600>,
+				<0x7884000 0x23000>;
+			interrupt-names = "spi_irq", "spi_bam_irq";
+			interrupts = <0 95 0>, <0 238 0>;
+			spi-max-frequency = <24000000>;
+			clocks = <&gcc GCC_BLSP1_QUP1_SPI_APPS_CLK>,
+				<&gcc GCC_BLSP1_AHB_CLK>;
+			clock-names = "core_clk", "iface_clk";
+			qcom,infinite-mode = <0>;
+			qcom,use-bam;
+			qcom,bam-consumer-pipe-index = <4>;
+			qcom,bam-producer-pipe-index = <5>;
+			qcom,master-id = <0>;
+			status = "disabled";
+		};
+
+		spi_1: spi@78b6000 { /* BLSP1 QUP2 */
+			compatible = "qcom,spi-qup-v2";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg-names = "spi_physical", "spi_bam_physical";
+			reg = <0x78b6000 0x600>,
+				<0x7884000 0x23000>;
+			interrupt-names = "spi_irq", "spi_bam_irq";
+			interrupts = <0 96 0>, <0 238 0>;
+			spi-max-frequency = <24000000>;
+			clocks = <&gcc GCC_BLSP1_QUP2_SPI_APPS_CLK>,
+				<&gcc GCC_BLSP1_AHB_CLK>;
+			clock-names = "core_clk", "iface_clk";
+			qcom,infinite-mode = <0>;
+			qcom,use-bam;
+			qcom,bam-consumer-pipe-index = <6>;
+			qcom,bam-producer-pipe-index = <7>;
+			qcom,master-id = <0>;
+			status = "disabled";
+		};
+
+		i2c_0: i2c@78b7000 { /* BLSP1 QUP3 */
+			compatible = "qcom,i2c-msm-v2";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg-names = "qup_phys_addr", "bam_phys_addr";
+			reg = <0x78b7000 0x600>,
+				<0x7884000 0x23000>;
+			interrupt-names = "qup_irq", "bam_irq";
+			interrupts = <0 97 0>, <0 238 0>;
+			clocks = <&gcc GCC_BLSP1_AHB_CLK>,
+				<&gcc GCC_BLSP1_QUP1_I2C_APPS_CLK>;
+			clock-names = "iface_clk", "core_clk";
+			qcom,clk-freq-out = <100000>;
+			qcom,clk-freq-in  = <19050000>;
+			qcom,noise-rjct-scl = <0>;
+			qcom,noise-rjct-sda = <0>;
+			qcom,bam-pipe-idx-cons = <8>;
+			qcom,bam-pipe-idx-prod = <9>;
+			qcom,master-id = <0>;
+			status = "disabled";
+		};
+
+		i2c_1: i2c@78b8000 { /* BLSP1 QUP4 */
+			compatible = "qcom,i2c-msm-v2";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg-names = "qup_phys_addr", "bam_phys_addr";
+			reg = <0x78b8000 0x600>,
+				<0x7884000 0x23000>;
+			interrupt-names = "qup_irq", "bam_irq";
+			interrupts = <0 98 0>, <0 238 0>;
+			clocks = <&gcc GCC_BLSP1_AHB_CLK>,
+				<&gcc GCC_BLSP1_QUP2_I2C_APPS_CLK>;
+			clock-names = "iface_clk", "core_clk";
+			qcom,clk-freq-out = <100000>;
+			qcom,clk-freq-in  = <19050000>;
+			qcom,noise-rjct-scl = <0>;
+			qcom,noise-rjct-sda = <0>;
+			qcom,bam-pipe-idx-cons = <10>;
+			qcom,bam-pipe-idx-prod = <11>;
+			qcom,master-id = <0>;
+			status = "disabled";
+		};
 
 		serial@78af000 {
 			compatible = "qcom,msm-uartdm-v1.4", "qcom,msm-uartdm";

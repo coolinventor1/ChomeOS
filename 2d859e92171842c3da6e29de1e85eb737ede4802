@@ -19,6 +19,74 @@
     },
     {
       "key": {
+        "uuid": "0eb6dc04_286fe08b",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "line 41-67 was not added in the original CL. Revert.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_e868d881",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "Revert this line.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_c86d1c90",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "This part is not modified in the original patch. Revert.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_68a4c828",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "Remove this line. This was not added in the original cl.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_a87bf08b",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 3
@@ -132,6 +200,40 @@
       "writtenOn": "2016-04-07T08:25:29Z",
       "side": 1,
       "message": "Add the original code back (line 2006-2017 in the original file).",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_088b04a3",
+        "filename": "drivers/staging/media/davinci_vpfe/vpfe_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "do_gettimeofday(\u0026video-\u003ecur_frm-\u003evb.timestamp);\n\nChanging do_gettimeofday to v4l2_get_timestamp was done in a different patch.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_c894fcc3",
+        "filename": "drivers/staging/media/omap4iss/iss_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T09:11:34Z",
+      "side": 1,
+      "message": "Don\u0027t change anything that is not modified in the original patch.\n\nktime_get_ts(\u0026ts);\nbuf-\u003evb.timestamp.tv_sec \u003d ts.tv_sec;\nbuf-\u003evb.timestamp.tv_usec \u003d ts.tv_nsec / NSEC_PER_USEC;",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

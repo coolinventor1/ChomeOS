@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0eb6dc04_e8eb3853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "s/UPSTREAM/BACKPORT/ because this patch modifies lots of places. If a patch is cleanly cherry-picked, use UPSTREAM. If there are conflicts to resolve, use BACKPORT.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_a87bf08b",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 3
@@ -13,6 +30,108 @@
       "writtenOn": "2016-04-07T07:35:46Z",
       "side": 1,
       "message": "In the original patch, \"bytesused \u003d b-\u003ebytesused ? b-\u003ebytesused : length;\" was removed.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_c833dced",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Add\nb-\u003econfig_store \u003d vbuf-\u003econfig_store;",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_a829b07b",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Please don\u0027t remove any config_store related code. \n\nAdd\nvbuf-\u003econfig_store \u003d b-\u003econfig_store;",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_6823a89a",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Remove this. The original patch didn\u0027t add this. This was intentionally removed by https://chromium-review.googlesource.com/#/c/302513.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_280b600c",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Revert the changes between 1369-1376. This was intentionally removed by https://chromium-review.googlesource.com/#/c/302513.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_0810a436",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Revert 1388-1397. This was intentionally removed by https://chromium-review.googlesource.com/#/c/302513.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_a81f7043",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T08:25:29Z",
+      "side": 1,
+      "message": "Add the original code back (line 2006-2017 in the original file).",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

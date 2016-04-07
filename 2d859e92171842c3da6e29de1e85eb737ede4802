@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb6dc04_a87bf08b",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T07:35:46Z",
+      "side": 1,
+      "message": "In the original patch, \"bytesused \u003d b-\u003ebytesused ? b-\u003ebytesused : length;\" was removed.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eb6dc04_a8409033",
+        "filename": "include/media/videobuf2-v4l2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-07T07:35:46Z",
+      "side": 1,
+      "message": "I think we need to add config_store here. Pawel and Tomasz. Can you confirm?\n\n__u32 config_store;",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

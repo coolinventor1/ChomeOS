@@ -667,6 +667,11 @@ regulator-max-microvolt = <900000>;
 	status = "okay";
 };
 
+&gpu {
+	mali-supply = <&ppvar_gpu>;
+	status = "okay";
+};
+
 #include "common/cros-ec-keyboard.dtsi"
 #include "common/cros-ec-sbs.dtsi"
 

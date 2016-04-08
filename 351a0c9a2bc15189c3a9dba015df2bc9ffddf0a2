@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_8de18979",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-04-08T22:02:43Z",
+      "side": 1,
+      "message": "This is unrelated to USB. Should goes to a separate CL.",
+      "revId": "351a0c9a2bc15189c3a9dba015df2bc9ffddf0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

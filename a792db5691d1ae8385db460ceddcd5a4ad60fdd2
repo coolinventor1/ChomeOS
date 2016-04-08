@@ -45,6 +45,75 @@
       "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_26409632",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T07:39:35Z",
+      "side": 1,
+      "message": "This one too?  \n\nIt looks like it should be list_for_each_entry_safe().",
+      "range": {
+        "startLine": 2278,
+        "startChar": 2,
+        "endLine": 2278,
+        "endChar": 15
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_664a8e52",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T07:39:35Z",
+      "side": 1,
+      "message": "Is this lock in the wrong place?\n\nI think it should be around the outer loop.",
+      "range": {
+        "startLine": 2281,
+        "startChar": 0,
+        "endLine": 2281,
+        "endChar": 34
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_c65a6225",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T07:39:35Z",
+      "side": 1,
+      "message": "This looks like a real bug.  Please fix this in its own patch.",
+      "range": {
+        "startLine": 2779,
+        "startChar": 2,
+        "endLine": 2779,
+        "endChar": 20
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

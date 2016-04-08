@@ -19,6 +19,52 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_c609c210",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T08:24:11Z",
+      "side": 1,
+      "message": "2 nits:\n 1) use [] not () here.\n 2) use 80-col line length.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_261ff645",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T08:24:11Z",
+      "side": 1,
+      "message": "you should get yourself an oak-rev5 or -rev6 ...",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_286fe08b",
         "filename": "drivers/media/usb/uvc/uvc_queue.c",
         "patchSetId": 3

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_44a68e82",
+        "filename": "drivers/powercap/intel_rapl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-04-08T16:27:39Z",
+      "side": 1,
+      "message": "This should comment as to what SoC you are targeting.",
+      "revId": "9ff545137daca353cd0735aa19fb791b6956e417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_c4ca7e1c",
+        "filename": "drivers/powercap/intel_rapl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-04-08T16:27:39Z",
+      "side": 1,
+      "message": "You are leaking rd in this failure path.",
+      "revId": "9ff545137daca353cd0735aa19fb791b6956e417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

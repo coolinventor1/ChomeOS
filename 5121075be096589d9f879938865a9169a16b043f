@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_873408da",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-08T18:09:38Z",
+      "side": 1,
+      "message": "I don\u0027t think we actually need this if we don\u0027t want to detect spurious interrupts. There is probably a better way to do this as well, but was debugging the original 3 changes and moved to this.\n\nThis was a fix, to help root cause the issue the second patch addresses.",
+      "parentUuid": "0e217c86_27a354c4",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 50
+      },
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_6ff802dc",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 1

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ecb74e2_0678fa8d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T07:33:07Z",
+      "side": 1,
+      "message": "80-cols.\n\nrepo upload should have complained about this.\nPlease don\u0027t ignore these warnings.",
+      "range": {
+        "startLine": 2166,
+        "startChar": 40,
+        "endLine": 2166,
+        "endChar": 78
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_66756e96",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-08T07:33:07Z",
+      "side": 1,
+      "message": "Why -EFAULT?  That means something has gone wrong with the hardware.  What is the actual error here?",
+      "range": {
+        "startLine": 2167,
+        "startChar": 9,
+        "endLine": 2167,
+        "endChar": 16
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

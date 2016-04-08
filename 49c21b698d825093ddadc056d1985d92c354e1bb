@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_c4019ea2",
+        "filename": "drivers/usb/phy/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "We do not have this file.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_e4bbfa33",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Please drop \"inline\" from C module and let compiler figure it out.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_04b1f654",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "I wonder what is the benefit of such wrapper is. Maybe use readl/writel directly?",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_c4b6fe4e",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "} else {",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_447dae3c",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "No reason for initializing something that will be unconditionally set later. Just do np \u003d pdev-\u003edev.of_node; if you want to keep the temp.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_2480b271",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Why are we taking reference to device tree node? Doing of_property_read_u32(pdev-\u003edev.of_node, ...) is fine. And I do not see you dropping that reference anywhere.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_84296638",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Static? here and others...",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_04673690",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "No camelcasing please.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_043e566c",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Space between if and (. Here and elsewhere.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_e4513ab3",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Why EFAULT and not EIO, ETIMEDOUT, etc? Fault is usually for invalid memory access.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_44612e78",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "} else {",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_645e2abf",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "Is this a \"TODO\"?",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_84f7a6ec",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:10:38Z",
+      "side": 1,
+      "message": "No need to take a reference.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

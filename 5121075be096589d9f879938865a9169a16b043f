@@ -16,6 +16,24 @@
       "revId": "5121075be096589d9f879938865a9169a16b043f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce4a0442_b234e0c0",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-08T15:19:49Z",
+      "side": 1,
+      "message": "I let Andy know since he\u0027s the Author on the original change. Trying to keep this one just to my fix for him to review.\n\nWe\u0027re working on getting these changes fully tested and Submitted upstream too and this patch will likely be folded into the original one.",
+      "parentUuid": "8eb56cae_6ff802dc",
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

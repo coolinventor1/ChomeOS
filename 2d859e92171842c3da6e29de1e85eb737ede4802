@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_26b1b655",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_286fe08b",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_e868d881",
         "filename": "drivers/media/usb/uvc/uvc_queue.c",
         "patchSetId": 3
@@ -93,6 +111,24 @@
       "writtenOn": "2016-04-07T09:11:34Z",
       "side": 1,
       "message": "Revert this line.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_66abaee1",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_e868d881",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +152,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_06ae3af1",
+        "filename": "drivers/media/usb/uvc/uvc_queue.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_c86d1c90",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_68a4c828",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 3
@@ -127,6 +181,24 @@
       "writtenOn": "2016-04-07T09:11:34Z",
       "side": 1,
       "message": "Remove this line. This was not added in the original cl.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_c6bb8234",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_68a4c828",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -150,6 +222,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_4672f2af",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_a87bf08b",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_c833dced",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 3
@@ -161,6 +251,24 @@
       "writtenOn": "2016-04-07T08:25:29Z",
       "side": 1,
       "message": "Add\nb-\u003econfig_store \u003d vbuf-\u003econfig_store;",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_a6d3e684",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_c833dced",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -184,6 +292,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_e6ddde8e",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_a829b07b",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_6823a89a",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 3
@@ -195,6 +321,24 @@
       "writtenOn": "2016-04-07T08:25:29Z",
       "side": 1,
       "message": "Remove this. The original patch didn\u0027t add this. This was intentionally removed by https://chromium-review.googlesource.com/#/c/302513.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_c6e26248",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_6823a89a",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -218,6 +362,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_26c896c9",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_280b600c",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_0810a436",
         "filename": "drivers/media/v4l2-core/videobuf2-core.c",
         "patchSetId": 3
@@ -229,6 +391,24 @@
       "writtenOn": "2016-04-07T08:25:29Z",
       "side": 1,
       "message": "Revert 1388-1397. This was intentionally removed by https://chromium-review.googlesource.com/#/c/302513.",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_06c59ab1",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_0810a436",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -252,6 +432,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_a6bc8630",
+        "filename": "drivers/media/v4l2-core/videobuf2-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_a81f7043",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_088b04a3",
         "filename": "drivers/staging/media/davinci_vpfe/vpfe_video.c",
         "patchSetId": 3
@@ -269,6 +467,24 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_e6b67e4e",
+        "filename": "drivers/staging/media/davinci_vpfe/vpfe_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_088b04a3",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0eb6dc04_c894fcc3",
         "filename": "drivers/staging/media/omap4iss/iss_video.c",
         "patchSetId": 3
@@ -280,6 +496,24 @@
       "writtenOn": "2016-04-07T09:11:34Z",
       "side": 1,
       "message": "Don\u0027t change anything that is not modified in the original patch.\n\nktime_get_ts(\u0026ts);\nbuf-\u003evb.timestamp.tv_sec \u003d ts.tv_sec;\nbuf-\u003evb.timestamp.tv_usec \u003d ts.tv_nsec / NSEC_PER_USEC;",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_86c18aa4",
+        "filename": "drivers/staging/media/omap4iss/iss_video.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb6dc04_c894fcc3",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -314,6 +548,24 @@
       "writtenOn": "2016-04-08T08:42:56Z",
       "side": 1,
       "message": "Yes.",
+      "parentUuid": "0eb6dc04_a8409033",
+      "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_667d6e3d",
+        "filename": "include/media/videobuf2-v4l2.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-08T11:05:28Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "0eb6dc04_a8409033",
       "revId": "2d859e92171842c3da6e29de1e85eb737ede4802",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

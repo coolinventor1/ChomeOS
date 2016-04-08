@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e217c86_2476f214",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:31:16Z",
+      "side": 1,
+      "message": "\u003d false;\n\nor, better yet, do not initialize and instead do:\n\n\ndone \u003d error ||\n       (controller-\u003erx_bytes \u003d\u003d xfer-\u003elen \u0026\u0026 ...);",
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_27a354c4",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-08T17:31:16Z",
+      "side": 1,
+      "message": "Why do we need to do this here if we basically reset or reinstate the xfer later in the interrupt handler?\n\nBy the way, the locking is suspect? Do we expect other code to zap our \"xfer\" structure at any time? What happens if if gets changed after we release the spinlock? Just before?",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 50
+      },
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb56cae_6ff802dc",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 1

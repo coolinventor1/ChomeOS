@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_4645d2ee",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-08T13:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ecb74e2_0678fa8d",
+      "range": {
+        "startLine": 2166,
+        "startChar": 40,
+        "endLine": 2166,
+        "endChar": 78
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ecb74e2_66756e96",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-08T07:33:07Z",
       "side": 1,
       "message": "Why -EFAULT?  That means something has gone wrong with the hardware.  What is the actual error here?",
+      "range": {
+        "startLine": 2167,
+        "startChar": 9,
+        "endLine": 2167,
+        "endChar": 16
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_a652c6b7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-08T13:18:19Z",
+      "side": 1,
+      "message": "Done.\nreturn 0;",
+      "parentUuid": "4ecb74e2_66756e96",
       "range": {
         "startLine": 2167,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_8657caa7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-08T13:18:19Z",
+      "side": 1,
+      "message": "Done.\nUse list_for_each_safe for this FIXUP patch.\nWill use list_for_each_entry_safe in cmdq tot for upstream.",
+      "parentUuid": "4ecb74e2_26409632",
+      "range": {
+        "startLine": 2278,
+        "startChar": 2,
+        "endLine": 2278,
+        "endChar": 15
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ecb74e2_664a8e52",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4ecb74e2_e64cbe19",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2281,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-08T13:18:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ecb74e2_664a8e52",
+      "range": {
+        "startLine": 2281,
+        "startChar": 0,
+        "endLine": 2281,
+        "endChar": 34
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ecb74e2_c65a6225",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2016-04-08T07:39:35Z",
       "side": 1,
       "message": "This looks like a real bug.  Please fix this in its own patch.",
+      "range": {
+        "startLine": 2779,
+        "startChar": 2,
+        "endLine": 2779,
+        "endChar": 20
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ecb74e2_c651c2b3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-08T13:18:19Z",
+      "side": 1,
+      "message": "Fix v1 is meaningless. Could we just fix it in this FIXUP patch?",
+      "parentUuid": "4ecb74e2_c65a6225",
       "range": {
         "startLine": 2779,
         "startChar": 2,

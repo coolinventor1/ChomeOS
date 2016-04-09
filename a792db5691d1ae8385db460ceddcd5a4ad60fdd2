@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6b910a0d_dfd69b0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-09T10:20:06Z",
+      "side": 1,
+      "message": "Please use a proper commit message subject for this subsystem.\n\nCHROMIUM: soc: mediatek: Use list_for_each_safe when possibly deleting entries\n\n\nPlease treat chromeos-3.18 as a upstream kernel; this means we can only apply real patches: ie, ones with proper commit messages, that fix just one logical issue, and that are bisectable.\n\nWhen we update to re-sync with UPSTREAM/FROMLIST, we will use a delta patch, to highlight just the differences between what is in chromeos-3.18, and what was sent to the list.  Hopefully, as we patch chromeos-3.18, it becomes closer to what will be sent upstream, which should result in those delta patches growing slightly smaller.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ecb74e2_0678fa8d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 3

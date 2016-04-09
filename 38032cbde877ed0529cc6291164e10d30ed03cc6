@@ -16,6 +16,24 @@
       "revId": "38032cbde877ed0529cc6291164e10d30ed03cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_f8aab9a6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-04-09T03:47:06Z",
+      "side": 1,
+      "message": "Because static function is not used in wmi.c and only needed at htt_rx.c.",
+      "parentUuid": "0e217c86_cd8f01ab",
+      "revId": "38032cbde877ed0529cc6291164e10d30ed03cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

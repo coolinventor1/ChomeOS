@@ -450,6 +450,25 @@
 
 		pmu1830-supply = <&pp1800_pmu>;		/* PMUIO2_VDD */
 	};
+
+	backlight: backlight {
+		compatible = "gpio-backlight";
+		pinctrl-names = "default";
+		pinctrl-0 = <&bl_en>;
+		gpios = <&gpio1 17 GPIO_ACTIVE_HIGH>;
+	};
+
+	edp_panel: edp-panel {
+		compatible = "samsung,lsn122dl01-c01", "panel-simple";
+		backlight = <&backlight>;
+		power-supply = <&pp3300_disp>;
+
+		ports {
+			panel_in_edp: endpoint {
+				remote-endpoint = <&edp_out_panel>;
+			};
+		};
+	};
 };
 
 &cpu_l0 {
@@ -650,6 +669,19 @@ regulator-max-microvolt = <900000>;
 
 &edp {
 	status = "okay";
+
+	ports {
+		edp_out: port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			edp_out_panel: endpoint@0 {
+				reg = <0>;
+				remote-endpoint = <&panel_in_edp>;
+			};
+		};
+	};
 };
 
 &vopb {
@@ -803,6 +835,12 @@ regulator-max-microvolt = <900000>;
 	touchscreen {
 		touch_int_l: touch-int-l {
 			rockchip,pins = <3 13 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	backlight-enable {
+		bl_en: bl-en {
+			rockchip,pins = <1 17 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

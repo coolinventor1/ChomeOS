@@ -234,6 +234,30 @@
       "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b910a0d_1fede3da",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-09T10:12:33Z",
+      "side": 1,
+      "message": "No, it is not meaningless to properly fix chromeos-3.18, as chromeos-3.18 is always the current master.\n\nPlease provide a small targeted fix patch for chromeos-3.18 that converts these list_for_each(), to list_for_each_entry_safe().  When we refresh chromeos-3.18 to your new FROMLIST set, we will do it as a delta-patch.  Since we have already fixed this on chromeos-3.18, this part of the delta should just disappear.",
+      "parentUuid": "4ecb74e2_c651c2b3",
+      "range": {
+        "startLine": 2779,
+        "startChar": 2,
+        "endLine": 2779,
+        "endChar": 20
+      },
+      "revId": "a792db5691d1ae8385db460ceddcd5a4ad60fdd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

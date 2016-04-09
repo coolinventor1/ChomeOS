@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_ed1d9dad",
+        "filename": "drivers/regulator/ipq4019-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-09T00:53:16Z",
+      "side": 1,
+      "message": "Coding style nit: assignments should be on their own line\n\"ptr\" is an index. It\u0027s not a pointer. Use \"i\" or \"state_idx\" or something more obvious.",
+      "revId": "be1180540f1be95381a1e8869027c268abc5ae20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_6df52d6d",
+        "filename": "drivers/regulator/ipq4019-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-09T00:53:16Z",
+      "side": 1,
+      "message": "prop_entries \u003d prop-\u003elength / (sizeof(int) * 2);\n\nand then simplify the code that used \"proplen/2\".",
+      "revId": "be1180540f1be95381a1e8869027c268abc5ae20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_2deb3593",
+        "filename": "drivers/regulator/ipq4019-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-09T00:53:16Z",
+      "side": 1,
+      "message": "config-\u003enr_states \u003d prop_entries;",
+      "revId": "be1180540f1be95381a1e8869027c268abc5ae20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_0d92f915",
+        "filename": "drivers/regulator/ipq4019-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-09T00:53:16Z",
+      "side": 1,
+      "message": "The regulator has a name. Please be specific. Otherwise there is almost no point is printing this error.",
+      "revId": "be1180540f1be95381a1e8869027c268abc5ae20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

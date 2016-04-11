@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_9e6e0d8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T06:42:16Z",
+      "side": 1,
+      "message": "Please update the commit message to say:\n\nUpdate the debounce time of most gpio keys to use the default value (5 ms) to match what is done on other platforms with the same GPIO keys, such as tegra210-smaug.dtis.\n\nThe Power button debounce time is set to 30 ms, to match the value in the Chrome OS EC.",
+      "parentUuid": "0e217c86_be0f4914",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_9e660df6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Use \"evtest\" and check the function(e.g. press power key, volume key, open/close lid, flip lid over degree 180...).",
       "parentUuid": "0e217c86_de6085db",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_be73c977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T06:42:16Z",
+      "side": 1,
+      "message": "Please update TEST\u003d line of commit message to specify this.",
+      "parentUuid": "0e217c86_3ef3594e",
       "range": {
         "startLine": 13,
         "startChar": 5,

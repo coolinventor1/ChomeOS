@@ -408,17 +408,17 @@ static unsigned int tick_freeze_depth;
  */
 void tick_freeze(void)
 {
-	raw_spin_lock(&tick_freeze_lock);
+		raw_spin_lock(&tick_freeze_lock);
 
-	tick_freeze_depth++;
-	if (tick_freeze_depth == num_online_cpus()) {
-		timekeeping_suspend();
-	} else {
-		tick_suspend();
-		tick_suspend_broadcast();
-	}
+		tick_freeze_depth++;
+		if (tick_freeze_depth == num_online_cpus()) {
+			timekeeping_suspend();
+		} else {
+			tick_suspend();
+			tick_suspend_broadcast();
+		}
 
-	raw_spin_unlock(&tick_freeze_lock);
+		raw_spin_unlock(&tick_freeze_lock);
 }
 
 /**
@@ -432,16 +432,16 @@ void tick_freeze(void)
  */
 void tick_unfreeze(void)
 {
-	raw_spin_lock(&tick_freeze_lock);
+		raw_spin_lock(&tick_freeze_lock);
 
-	if (tick_freeze_depth == num_online_cpus())
-		timekeeping_resume();
-	else
-		tick_resume();
+		if (tick_freeze_depth == num_online_cpus())
+			timekeeping_resume();
+		else
+			tick_resume();
 
-	tick_freeze_depth--;
+		tick_freeze_depth--;
 
-	raw_spin_unlock(&tick_freeze_lock);
+		raw_spin_unlock(&tick_freeze_lock);
 }
 
 /**

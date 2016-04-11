@@ -81,7 +81,7 @@ static void freeze_enter(void)
 	spin_unlock_irq(&suspend_freeze_lock);
 
 	get_online_cpus();
-	cpuidle_resume();
+	cpuidle_resume(!freeze_with_timeout);
 
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();

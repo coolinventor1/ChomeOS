@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_e19be190",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-04-11T20:05:32Z",
+      "side": 1,
+      "message": "\u003e if record-size \u003d\u003d size, then pmsg_size, although set, will extend beyond the ram carveout for pstore?\n\nRight, a check does need to be added for this.  I thought there was one later on, but it appears that\u0027s not the case.\n\n\u003e Suggest adding something like https://partner-android-review.googlesource.com/#/c/198739/5 so that one can individually control the console size and the pmsg size.\n\nAs I mentioned in the bug, this would require a RW firmware change, which I\u0027d really like to avoid doing...",
+      "parentUuid": "0e217c86_4e3b047c",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 24
+      },
+      "revId": "099e9c2d3ec82f2fe24db9b25d8c11418b86c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_0ebcac2b",
         "filename": "fs/pstore/ram.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-11T19:39:31Z",
       "side": 1,
       "message": "This should not be enabled, please confirm, kernel panic dumps need to be sent to the console. oopses are not picked up in an integrated manner and do not account for trust zone fiq stack traces well unless they are all serialized to the console-ramoops-0 data.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "099e9c2d3ec82f2fe24db9b25d8c11418b86c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_2ee24818",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-04-11T20:05:32Z",
+      "side": 1,
+      "message": "It is enabled, however kernel panic dumps are sent to the console, so they will appear in console-ramoops.  TrustZone FIQ stack traces are not applicable on Ryu.",
+      "parentUuid": "0e217c86_0ebcac2b",
       "range": {
         "startLine": 491,
         "startChar": 0,

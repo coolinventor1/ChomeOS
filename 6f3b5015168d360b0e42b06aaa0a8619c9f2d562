@@ -68,6 +68,52 @@
       "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_feb54112",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T09:53:22Z",
+      "side": 1,
+      "message": "It is sure that task !\u003d null before entering this function.",
+      "range": {
+        "startLine": 1272,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_5ec57577",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T09:53:22Z",
+      "side": 1,
+      "message": "Before entering this function, it would call in cmdq_task_submit_async() and state should be waiting. Only in cmdq_task_release_unlocked() would change state to idle but that mean \u0027task\u0027 pointer point to a memory which is freed. Maybe the code flow should be modified or do not check idle.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

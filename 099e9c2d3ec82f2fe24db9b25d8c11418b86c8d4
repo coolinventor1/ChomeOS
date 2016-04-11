@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_4e3b047c",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1137844
+      },
+      "writtenOn": "2016-04-11T19:39:31Z",
+      "side": 1,
+      "message": "if record-size \u003d\u003d size, then pmsg_size, although set, will extend beyond the ram carveout for pstore?\n\nNeed an assert on the (record_size + record_size) \u003e size?\n\nFor example, in https://partner-android-review.googlesource.com/#/c/198787/3/arch/arm/boot/dts/apq8084-shamu/apq8084-moto-common.dtsi we reduced record-size and provided a pmsg_size from the manually calculated difference.\n\nSuggest adding something like https://partner-android-review.googlesource.com/#/c/198739/5 so that one can individually control the console size and the pmsg size.",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 24
+      },
+      "revId": "099e9c2d3ec82f2fe24db9b25d8c11418b86c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_0ebcac2b",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1137844
+      },
+      "writtenOn": "2016-04-11T19:39:31Z",
+      "side": 1,
+      "message": "This should not be enabled, please confirm, kernel panic dumps need to be sent to the console. oopses are not picked up in an integrated manner and do not account for trust zone fiq stack traces well unless they are all serialized to the console-ramoops-0 data.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "099e9c2d3ec82f2fe24db9b25d8c11418b86c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

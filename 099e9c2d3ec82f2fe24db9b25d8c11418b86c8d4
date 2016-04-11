@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_01babde1",
+        "filename": "fs/pstore/ram.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-04-11T20:11:48Z",
+      "side": 1,
+      "message": "\u003e Right, a check does need to be added for this.  I thought there was one later on, but it appears that\u0027s not the case.\n\nActually I take that back - there is a check for this in ramoops_init_przs().",
+      "parentUuid": "0e217c86_e19be190",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 24
+      },
+      "revId": "099e9c2d3ec82f2fe24db9b25d8c11418b86c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_0ebcac2b",
         "filename": "fs/pstore/ram.c",
         "patchSetId": 1

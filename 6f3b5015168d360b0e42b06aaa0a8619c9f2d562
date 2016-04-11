@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_fe0621b7",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T07:59:50Z",
+      "side": 1,
+      "message": "If five tasks is cascaded in one thread and thread run into fifth task and hang in fifth task, how about irq_flag for first task? Maybe irq_flag is relative to thread but not task so it is not appropriate use irq_flag to judge task status.",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 33
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_9e528db8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T07:59:50Z",
+      "side": 1,
+      "message": "Just assign it in below for loop, so this is redundant.",
+      "range": {
+        "startLine": 1149,
+        "startChar": 2,
+        "endLine": 1149,
+        "endChar": 19
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_3e3b597d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T07:59:50Z",
+      "side": 1,
+      "message": "I think num_cmd would be at lease 2 because of cmdq_rec_fill_command(). So do not need this check.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 3,
+        "endLine": 1160,
+        "endChar": 13
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

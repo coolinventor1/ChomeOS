@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0e217c86_7e979172",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-11T10:11:56Z",
+      "side": 1,
+      "message": "Why only care about case of task_count \u003c\u003d 0? I think HW get into wrong state. No matter how many task_count, HW should be disable and clean up all task.",
+      "range": {
+        "startLine": 894,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 32
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_fe0621b7",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83

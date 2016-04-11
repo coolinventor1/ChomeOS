@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_7e995134",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T03:55:57Z",
+      "side": 1,
+      "message": "What does \"irregular mean\"?  Are we seeing any actual issues (if so, please specify here, and in BUG\u003d below).",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_9e660df6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T03:55:57Z",
+      "side": 1,
+      "message": "How did you determine the \"proper\" values?",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_be6bc9bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T03:55:57Z",
+      "side": 1,
+      "message": "This patch mostly removes \"debounce-interval \u003d \u003c1\u003e;\", except  for the Power button.  Please explain why the power button is special and needs an explicit value.",
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_de6085db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-11T03:55:57Z",
+      "side": 1,
+      "message": "How did you test them?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

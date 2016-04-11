@@ -225,6 +225,7 @@ static void mtk_hdmi_hpd_event(bool hpd, struct device *dev)
 static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 {
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
+	struct drm_mode_config *mode_config;
 	int ret;
 
 	ret = drm_connector_init(bridge->encoder->dev, &hdmi->conn,
@@ -245,6 +246,11 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 		dev_err(hdmi->dev, "Failed to register connector: %d\n", ret);
 		return ret;
 	}
+
+	mode_config = &hdmi->conn.dev->mode_config;
+	drm_object_attach_property(&hdmi->conn.base,
+				   mode_config->content_protection_property,
+				   DRM_MODE_CONTENT_PROTECTION_UNDESIRED);
 
 	ret = drm_mode_connector_attach_encoder(&hdmi->conn,
 						bridge->encoder);

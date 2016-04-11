@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_797a4b47",
+        "filename": "kernel/time/tick-common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-11T16:13:08Z",
+      "side": 1,
+      "message": "any reason why extra blanks are added? Seems to be a spurious change.",
+      "range": {
+        "startLine": 421,
+        "startChar": 35,
+        "endLine": 421,
+        "endChar": 37
+      },
+      "revId": "d7c5b800fc0dc6bf134a45e2abe1e74098c0c326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

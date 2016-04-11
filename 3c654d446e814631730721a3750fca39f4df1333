@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_de8fa5aa",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-11T06:41:06Z",
+      "side": 1,
+      "message": "this if is not required since if it is called, it must be wake by wifi. The original code require this since we are sharing irq handler for bt wakeup and wifi wakeup.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "3c654d446e814631730721a3750fca39f4df1333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_9e852d91",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-11T06:41:06Z",
+      "side": 1,
+      "message": "these are not required if we have the IRQF_ONESHOT flag.",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "3c654d446e814631730721a3750fca39f4df1333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_7e44f11b",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-11T06:41:06Z",
+      "side": 1,
+      "message": "I found that it\u0027s a better solution to use\n\nIRQF_TRIGGER_LOW | IRQF_ONESHOT\n\nThe IRQF_ONESHOT flag disables the IRQ right after the handler is called, which is exactly what we want. With this, we can remove the \u0027wake_by_wifi\u0027 flag.",
+      "range": {
+        "startLine": 119,
+        "startChar": 12,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "3c654d446e814631730721a3750fca39f4df1333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_fe9461c3",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-11T06:41:06Z",
+      "side": 1,
+      "message": "not required with IRQF_ONSHOT",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 40
+      },
+      "revId": "3c654d446e814631730721a3750fca39f4df1333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

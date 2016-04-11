@@ -112,6 +112,60 @@ void syscore_resume(void)
 	trace_suspend_resume(TPS("syscore_resume"), 0, false);
 }
 EXPORT_SYMBOL_GPL(syscore_resume);
+
+/**
+ * syscore_freeze_enter - Execute all the registered system core code immediately before freeze.
+ *
+ * This function is executed with disabled interrupts.
+ */
+int syscore_freeze_enter(void)
+{
+	struct syscore_ops *ops;
+	int ret = 0;
+
+	trace_suspend_resume(TPS("syscore_freeze_enter"), 0, true);
+
+	list_for_each_entry_reverse(ops, &syscore_ops_list, node)
+		if (ops->freeze_enter) {
+			if (initcall_debug)
+				pr_info("PM: Calling %pF\n", ops->freeze_enter);
+			ret = ret || ops->freeze_enter();
+		}
+
+	trace_suspend_resume(TPS("syscore_freeze_enter"), 0, false);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(syscore_freeze_enter);
+
+/**
+ * syscore_freeze_again - Execute all the registered system core code immediately after freeze.
+ *
+ * This function is executed with disabled interrupts.
+ */
+int syscore_freeze_again(void)
+{
+	struct syscore_ops *ops;
+	int ret = 0, again;
+	
+	trace_suspend_resume(TPS("syscore_freeze_again"), 0, true);
+
+	list_for_each_entry_reverse(ops, &syscore_ops_list, node)
+		if (ops->freeze_again) {
+			if (initcall_debug)
+				pr_info("PM: Calling %pF\n", ops->freeze_again);
+
+			 again = ops->freeze_again();
+			 ret   = again < 0 ? again : (ret || again);
+
+			 if (again < 0)
+				break; 
+		}
+
+	trace_suspend_resume(TPS("syscore_freeze_again"), 0, false);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(syscore_freeze_again);
+
 #endif /* CONFIG_PM_SLEEP */
 
 /**

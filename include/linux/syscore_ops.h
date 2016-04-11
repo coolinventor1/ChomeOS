@@ -15,6 +15,8 @@ struct syscore_ops {
 	struct list_head node;
 	int (*suspend)(void);
 	void (*resume)(void);
+	int (*freeze_enter)(void);
+	int (*freeze_again)(void);
 	void (*shutdown)(void);
 };
 
@@ -23,6 +25,8 @@ extern void unregister_syscore_ops(struct syscore_ops *ops);
 #ifdef CONFIG_PM_SLEEP
 extern int syscore_suspend(void);
 extern void syscore_resume(void);
+extern int syscore_freeze_enter(void);
+extern int syscore_freeze_again(void);
 #endif
 extern void syscore_shutdown(void);
 

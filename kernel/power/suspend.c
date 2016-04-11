@@ -46,6 +46,13 @@ static DECLARE_WAIT_QUEUE_HEAD(suspend_freeze_wait_head);
 enum freeze_state __read_mostly suspend_freeze_state;
 static DEFINE_SPINLOCK(suspend_freeze_lock);
 
+/*
+ * freeze_timeout_interval will be externed and set by other drivers in the
+ * freeze path.
+ */
+unsigned int freeze_timeout_interval = 1000;// default is 1000 milliseconds
+bool freeze_wake_type = 1;// default freeze wake is interrupts
+
 void freeze_set_ops(const struct platform_freeze_ops *ops)
 {
 	lock_system_sleep();
@@ -60,7 +67,13 @@ static void freeze_begin(void)
 
 static void freeze_enter(void)
 {
+	int freeze_with_timeout;
+
+	/* Select freeze with timeout path if freeze_enter returns 1 */
+	freeze_with_timeout = syscore_freeze_enter();
+
 	spin_lock_irq(&suspend_freeze_lock);
+
 	if (pm_wakeup_pending())
 		goto out;
 
@@ -73,9 +86,17 @@ static void freeze_enter(void)
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();
 	pr_debug("PM: suspend-to-idle\n");
-	/* Make the current CPU wait so it can enter the idle loop too. */
-	wait_event(suspend_freeze_wait_head,
-		   suspend_freeze_state == FREEZE_STATE_WAKE);
+	if (freeze_with_timeout) {
+		/* Make the current CPU wait with a timeout. Timers are expected to be enabled */
+		freeze_wake_type = wait_event_timeout(suspend_freeze_wait_head,
+			   suspend_freeze_state == FREEZE_STATE_WAKE, msecs_to_jiffies(freeze_timeout_interval));
+	}
+	else {
+		/* Make the current CPU wait with a timeout. Timers are expected to be enabled */
+		wait_event(suspend_freeze_wait_head,
+			   suspend_freeze_state == FREEZE_STATE_WAKE);
+		freeze_wake_type = 1;
+	}
 	pr_debug("PM: resume from suspend-to-idle\n");
 
 	cpuidle_pause();
@@ -309,6 +330,7 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 {
 	char suspend_abort[MAX_SUSPEND_ABORT_LEN];
 	int error, last_dev;
+	int again;
 
 	error = platform_suspend_prepare(state);
 	if (error)
@@ -351,7 +373,19 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	 */
 	if (state == PM_SUSPEND_FREEZE) {
 		trace_suspend_resume(TPS("machine_suspend"), state, true);
-		freeze_enter();
+		do {
+			freeze_enter();
+
+			/* > 0 means continue to freeze */
+			/* 0 means wake with no error */
+			/* < 0 means wake with error */
+
+			again = syscore_freeze_again();
+
+			if (again < 0)
+				error = again;
+		} while (again > 0);
+
 		trace_suspend_resume(TPS("machine_suspend"), state, false);
 		goto Platform_wake;
 	}

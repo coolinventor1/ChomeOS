@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_be0f4914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-04-11T06:32:14Z",
+      "side": 1,
+      "message": "For now, there is no issues about this.\nActually, I just reference tegra210-smaug.dtsi.\nIt has the same gpio keys like ours and it maybe much \"safer\" if we could follow someone\u0027s setting.",
+      "parentUuid": "0e217c86_7e995134",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_9e660df6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-11T03:55:57Z",
       "side": 1,
       "message": "How did you determine the \"proper\" values?",
+      "range": {
+        "startLine": 10,
+        "startChar": 15,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_9e2fed69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-04-11T06:32:14Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "0e217c86_9e660df6",
       "range": {
         "startLine": 10,
         "startChar": 15,
@@ -83,6 +131,42 @@
     },
     {
       "key": {
+        "uuid": "0e217c86_7efdd113",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-04-11T06:32:14Z",
+      "side": 1,
+      "message": "In function gpio_keys_get_devtree_pdata(gpio_key.c), the default value is 5ms.",
+      "parentUuid": "0e217c86_1e7bfd8d",
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_de3965b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-04-11T06:32:14Z",
+      "side": 1,
+      "message": "Ditto.\nBTW, the power button debounce time in EC(commom/power_button.c) is also set as 30ms.\nMaybe it is used in experience.",
+      "parentUuid": "0e217c86_be6bc9bc",
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_de6085db",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -94,6 +178,30 @@
       "writtenOn": "2016-04-11T03:55:57Z",
       "side": 1,
       "message": "How did you test them?",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "fb4f93ed977b206788602c77e72dc6143879f264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e217c86_3ef3594e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-04-11T06:32:14Z",
+      "side": 1,
+      "message": "Use \"evtest\" and check the function(e.g. press power key, volume key, open/close lid, flip lid over degree 180...).",
+      "parentUuid": "0e217c86_de6085db",
       "range": {
         "startLine": 13,
         "startChar": 5,

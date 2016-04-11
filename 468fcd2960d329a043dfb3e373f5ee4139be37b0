@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e217c86_fe6d418f",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-11T06:42:39Z",
+      "side": 1,
+      "message": "change it to \u0027IRQF_TRIGGER_LOW | IRQF_ONESHOT\u0027\nWe can remove the wake_by_bt flag with this.",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "468fcd2960d329a043dfb3e373f5ee4139be37b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_a7452895",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 201
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_e2a3e8bf",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_df8d5b63",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -30,6 +48,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "420 is vague. All other three formats use fourcc. s/VENC_YUV_FORMAT_420/VENC_YUV_FORMAT_I420/. s/420/I420/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b444688_671b20b9",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_df8d5b63",
       "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_072a1cbf",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_9f97d371",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_5f894b50",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -64,6 +118,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "s/set to adjust bitrate/adjust bitrate/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b444688_e72610f9",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_5f894b50",
       "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_47870409",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_9f6eb337",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_a2ade0ad",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -98,6 +188,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "This is not fourcc. Either use u32 and pass the actual fourcc to VPU. Or rename this to input_yuv_fmt.",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b444688_476ee402",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_a2ade0ad",
       "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_87910c42",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_82badce3",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_42b4d4f5",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -132,6 +258,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "s/output/input/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b444688_67968039",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_42b4d4f5",
       "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_c77af4be",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_22b9d0ed",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_02cecc7f",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "4b444688_a777e8d4",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_02cecc7f",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f57d3c_e2cac869",
         "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
         "patchSetId": 201
@@ -183,6 +363,24 @@
       "writtenOn": "2016-03-30T06:59:04Z",
       "side": 1,
       "message": "s/Encode frame/Encode one frame/",
+      "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b444688_0785fcf9",
+        "filename": "drivers/media/platform/mtk-vcodec/venc_drv_if.h",
+        "patchSetId": 201
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-04-12T08:15:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f57d3c_e2cac869",
       "revId": "ba11da0d4b8cf3d9643b4c41f6c45ebe7fef5ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

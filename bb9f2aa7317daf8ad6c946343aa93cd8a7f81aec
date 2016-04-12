@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba47ebb_39d773c7",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-12T22:35:13Z",
+      "side": 1,
+      "message": "rx_done and tx_done are not necessary - just obfuscate the code and lose proper type checking. Please directly pass the function name to spi_qup_prep_sg().",
+      "revId": "bb9f2aa7317daf8ad6c946343aa93cd8a7f81aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

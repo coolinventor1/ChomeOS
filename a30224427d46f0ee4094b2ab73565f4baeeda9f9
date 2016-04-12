@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_139fee90",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "Done.\n\nQSCRATCH is literally the name of the IP block. Clever.",
+      "parentUuid": "0e217c86_6a0ef354",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_aa82abc4",
         "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-04-08T20:05:06Z",
       "side": 1,
       "message": "Nit: seems like \"qscratch_write_verify()\" would be a better name.",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_b3762210",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_aa82abc4",
       "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_5604046a",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_eacf4329",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_ca87e7d3",
         "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-04-08T20:05:06Z",
       "side": 1,
       "message": "While this might be useful for debugging, I\u0027m just curious how often should we expect this to fail?\n\nWhen writes fail, do _all_ writes fail and spam dmesg log?\nIn other words, should we rate limit this message?",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_96fd8c81",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_ca87e7d3",
       "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_b6fa9084",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_aa6b8bbc",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_4a75b795",
         "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2016-04-08T20:05:06Z",
       "side": 1,
       "message": "Hrm...this driver has functions/data structs explicitly named \"dwc3_ipq40xx\". That\u0027s not \"well aligned\" with .compatible name in device tree. Can those names be aligned better?",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0be40e25_ac030362",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-12T21:32:53Z",
+      "side": 1,
+      "message": "I\u0027m leaving this as-is for now, for upstream attempt to be a bit more sane overall. E.g. probably use qcom,dwc3 and move other stuff to the PHY itself.",
+      "parentUuid": "0e217c86_4a75b795",
       "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

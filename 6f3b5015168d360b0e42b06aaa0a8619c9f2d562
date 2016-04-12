@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "2baab253_bfa867e6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-12T10:35:35Z",
+      "side": 1,
+      "message": "This is all the same as cmdq_handle_done() except cmdq_cb_data.err. Why these tasks are done but cmdq_cb_data.err \u003d true? I think it should be false and squash these code with cmdq_handle_done().",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 30
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_fe0621b7",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83

@@ -23,6 +23,10 @@
 #define WDT_STS		0xc
 #define WDT_BITE_TIME	0x24
 
+#define WDT1_RST	0x28
+#define WDT1_EN		0x30
+#define WDT1_BITE_TIME	0x4c
+
 struct qcom_wdt {
 	struct watchdog_device	wdd;
 	unsigned long		freq;
@@ -94,13 +98,12 @@ static int qcom_wdt_restart(struct notifier_block *nb, unsigned long action,
 	/*
 	 * Trigger watchdog bite:
 	 *    Setup BITE_TIME to be very low, and enable WDT.
+	 * Use WDT1 to avoid interference with WDT0 operation.
 	 */
-	mutex_lock(&wdt->wdd.lock);
-	writel(0, wdt->base + WDT_EN);
-	writel(1, wdt->base + WDT_RST);
-	writel(0x31F3, wdt->base + WDT_BITE_TIME);
-	writel(1, wdt->base + WDT_EN);
-	mutex_unlock(&wdt->wdd.lock);
+	writel(0, wdt->base + WDT1_EN);
+	writel(1, wdt->base + WDT1_RST);
+	writel(0x31F3, wdt->base + WDT1_BITE_TIME);
+	writel(1, wdt->base + WDT1_EN);
 	return NOTIFY_DONE;
 }
 

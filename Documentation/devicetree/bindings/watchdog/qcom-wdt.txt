@@ -15,7 +15,7 @@ Required properties :
 Example:
 	watchdog@208a038 {
 		compatible = "qcom,kpss-wdt-ipq8064";
-		reg = <0x0208a038 0x40>;
+		reg = <0x0208a038 0x50>;
 		clock-frequency = <32768>;
 		timeout-sec = <10>;
 	};

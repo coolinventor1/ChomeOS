@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "cb1d96f8_80903a7a",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-13T09:23:56Z",
+      "side": 1,
+      "message": "The definition of TASK_STATE_BUSY is \u0027task running on a thread\u0027 so I think a task which is reference by thread-\u003ecur_task must be BUSY. I\u0027ve traced the code and it is sure. So this checking is redundant.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_7e979172",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83

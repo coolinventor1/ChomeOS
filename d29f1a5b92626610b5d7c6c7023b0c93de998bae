@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc5eecd_2449b2b1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6213,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-13T15:59:31Z",
+      "side": 1,
+      "message": "we have a similar change that we used to test this functionality on whirlwind. is 10 msec enough ? what if the scan start is delayed in FW by say 50msec ? Ideally we want to start the timer after the scan start event is received from FW.",
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb1d96f8_7d24b38a",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T01:19:59Z",
+      "side": 1,
+      "message": "Kan asked for this to be put into a separate CL. Is that ok?\n(I assume same for restart node below)",
+      "revId": "9c691b28627b410a223c20127704e70729519994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

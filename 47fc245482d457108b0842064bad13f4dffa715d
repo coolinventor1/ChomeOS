@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba47ebb_593d17a0",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T00:36:07Z",
+      "side": 1,
+      "message": "please remove \"inline\" - compiler will figure this out.\n\nAnd technically, \"opflag \u0026 flag\" is not a boolean, but a u32. Compare the return value to zero (either \u003d\u003d or !\u003d) and then it\u0027s a boolean.",
+      "revId": "47fc245482d457108b0842064bad13f4dffa715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb1d96f8_5ded2fa7",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T00:36:07Z",
+      "side": 1,
+      "message": "why does only qup_v1 NOT get a DMA completion handler?\nThis doesn\u0027t make any sense since _something_ has to call complete() on the corresponding sleep address for qup_v1 too if it supports DMA.\n\nPlease include a comment explaining (at a high level) why this works for qup_v1.",
+      "revId": "47fc245482d457108b0842064bad13f4dffa715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

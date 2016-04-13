@@ -209,6 +209,24 @@
       "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_76ae68c0",
+        "filename": "drivers/usb/dwc3/dwc3-ipq40xx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-13T00:46:59Z",
+      "side": 1,
+      "message": "ACK - sounds like a reasonable plan",
+      "parentUuid": "0be40e25_ac030362",
+      "revId": "a30224427d46f0ee4094b2ab73565f4baeeda9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

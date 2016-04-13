@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb1d96f8_e3d100d3",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T13:52:06Z",
+      "side": 1,
+      "message": "opflags is not read yet, can\u0027t do this just yet.",
+      "parentUuid": "0e217c86_2476f214",
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_27a354c4",
         "filename": "drivers/spi/spi-qup.c",
         "patchSetId": 1
@@ -95,6 +113,24 @@
       "side": 1,
       "message": "I let Andy know since he\u0027s the Author on the original change. Trying to keep this one just to my fix for him to review.\n\nWe\u0027re working on getting these changes fully tested and Submitted upstream too and this patch will likely be folded into the original one.",
       "parentUuid": "8eb56cae_6ff802dc",
+      "revId": "5121075be096589d9f879938865a9169a16b043f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb1d96f8_03d754c6",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T13:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4a0442_b234e0c0",
       "revId": "5121075be096589d9f879938865a9169a16b043f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

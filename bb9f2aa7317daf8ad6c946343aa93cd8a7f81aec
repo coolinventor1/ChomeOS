@@ -16,6 +16,24 @@
       "revId": "bb9f2aa7317daf8ad6c946343aa93cd8a7f81aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbe0363f_82c05afb",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T13:51:24Z",
+      "side": 1,
+      "message": "as it stands they are needed for the qup_v1 case in a follow up patch. going to leave this as-is for now.",
+      "parentUuid": "8ba47ebb_39d773c7",
+      "revId": "bb9f2aa7317daf8ad6c946343aa93cd8a7f81aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

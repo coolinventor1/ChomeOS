@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b802a14_479b6e91",
+        "filename": "drivers/usb/phy/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_c4019ea2",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_e4bbfa33",
         "filename": "drivers/usb/phy/phy-qca-baldur.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "Please drop \"inline\" from C module and let compiler figure it out.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b802a14_67a072b9",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_e4bbfa33",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_96b10c54",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_04b1f654",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_c4b6fe4e",
         "filename": "drivers/usb/phy/phy-qca-baldur.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "} else {",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_362ea041",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_c4b6fe4e",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_b639b083",
+        "filename": "drivers/usb/phy/phy-qca-baldur.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_2480b271",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_84296638",
         "filename": "drivers/usb/phy/phy-qca-uniphy.c",
         "patchSetId": 2
@@ -115,6 +205,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "Static? here and others...",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_1650bcac",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_84296638",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_564a4400",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_04673690",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_043e566c",
         "filename": "drivers/usb/phy/phy-qca-uniphy.c",
         "patchSetId": 2
@@ -149,6 +275,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "Space between if and (. Here and elsewhere.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_764f480f",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_043e566c",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_9663cc83",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_e4513ab3",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_44612e78",
         "filename": "drivers/usb/phy/phy-qca-uniphy.c",
         "patchSetId": 2
@@ -183,6 +345,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "} else {",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_f65a58c7",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_44612e78",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "8ba47ebb_3600609e",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_645e2abf",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_84f7a6ec",
         "filename": "drivers/usb/phy/phy-qca-uniphy.c",
         "patchSetId": 2
@@ -217,6 +415,24 @@
       "writtenOn": "2016-04-08T17:10:38Z",
       "side": 1,
       "message": "No need to take a reference.",
+      "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ba47ebb_5605e4ac",
+        "filename": "drivers/usb/phy/phy-qca-uniphy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-13T02:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_84f7a6ec",
       "revId": "49c21b698d825093ddadc056d1985d92c354e1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -34,6 +34,177 @@
       "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_441663df",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Please remove it, it is not needed on the clean tree.",
+      "parentUuid": "0bc5eecd_c407f3fe",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_ff9f187a",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Personally, I\u0027d only enable things you can verify. Can you verify Zigbee in this case?",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_7facc8b1",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Odd spacing/tabs",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_1fb2f408",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Did you look at the schematics for this? What all pins do they use for serial 1 and 2?",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_04a90bb7",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Not sure why this is here..? stick with uart0 or serial0",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_84c21b71",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "Pretty sure you don\u0027t need these two in the board dts",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_9fc6e464",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "sleep is wrong, just remove it for now",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_44930387",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "should not need these two again",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_df905c70",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "sleep would be a different set of pins, remove these for now.",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_0480eb24",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-14T22:14:17Z",
+      "side": 1,
+      "message": "you should not need these",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

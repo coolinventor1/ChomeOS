@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc5eecd_be59290d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-14T02:35:06Z",
+      "side": 1,
+      "message": "After suspend why would there be any queued tasks?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 0,
+        "endLine": 1692,
+        "endChar": 43
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_de586506",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-14T02:35:06Z",
+      "side": 1,
+      "message": "Like this:\n\n  struct cmdq_task *task \u003d container_of(work_item, struct cmdq_task, auto_release_work);\n  struct cmdq *cqctx \u003d task-\u003ecqctx;",
+      "range": {
+        "startLine": 2206,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 21
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_fe53a1e6",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-14T02:35:06Z",
+      "side": 1,
+      "message": "why not call cb when suspending?",
+      "range": {
+        "startLine": 2219,
+        "startChar": 0,
+        "endLine": 2221,
+        "endChar": 27
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -20,7 +20,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. IPQ4019";
-	compatible = "qcom,ipq4019";
+	compatible = "google,gale", "qcom,ipq40xx-apdk04.1", "qcom,ipq4019";
 	interrupt-parent = <&intc>;
 
 	aliases {

@@ -16,6 +16,24 @@
       "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_8ec6bc64",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6213,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-14T17:28:11Z",
+      "side": 1,
+      "message": "The worker is indeed scheduled to fire after duration expires only upon getting scan started event from firmware. In some cases, it is observed that it takes little more time (around 4 msecs) after duration expires from the time of getting scan started event to send all survey information, this 10 msec delay is to cover that case. This 10 msecs delay should be big enough.",
+      "parentUuid": "0bc5eecd_2449b2b1",
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

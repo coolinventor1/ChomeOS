@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a8eb0862_e72d36d8",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-14T23:38:16Z",
+      "side": 1,
+      "message": "Actually, please rename this. It\u0027s 802.15.4, not Zigbee which is a trademarked/copyrighted name. Remove any refrence to Zigbee since this product is currently not planned to ship with Zigbee support.\n\nYes, we have tools to validate the 802.15.4 radio is working.",
+      "parentUuid": "0bc5eecd_ff9f187a",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_7facc8b1",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
         "patchSetId": 2

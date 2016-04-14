@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_c43533d3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6206,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-14T21:30:28Z",
+      "side": 1,
+      "message": "never mind...the \"* 2\" was clipped in the review window.",
+      "parentUuid": "0bc5eecd_2ec5087b",
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_2449b2b1",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
         "patchSetId": 1

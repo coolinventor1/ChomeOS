@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_1961777b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc5eecd_5e591563",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_7ee171e1",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -60,6 +84,30 @@
       "writtenOn": "2016-04-14T01:33:47Z",
       "side": 1,
       "message": "Defined but never used.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_795eabbe",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc5eecd_7ee171e1",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_595befcc",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc5eecd_bed80910",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_fe83812e",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -130,6 +202,30 @@
       "writtenOn": "2016-04-11T10:24:23Z",
       "side": 1,
       "message": "I think task !\u003d NULL here.",
+      "range": {
+        "startLine": 498,
+        "startChar": 1,
+        "endLine": 498,
+        "endChar": 12
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_b9fae3d1",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "What\u0027s the difference?",
+      "parentUuid": "0e217c86_fe83812e",
       "range": {
         "startLine": 498,
         "startChar": 1,
@@ -349,6 +445,30 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_99ff27c2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_feb54112",
+      "range": {
+        "startLine": 1272,
+        "startChar": 0,
+        "endLine": 1275,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_5ec57577",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -360,6 +480,30 @@
       "writtenOn": "2016-04-11T09:53:22Z",
       "side": 1,
       "message": "Before entering this function, it would call in cmdq_task_submit_async() and state should be waiting. Only in cmdq_task_release_unlocked() would change state to idle but that mean \u0027task\u0027 pointer point to a memory which is freed. Maybe the code flow should be modified or do not check idle.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_f9045bb3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_5ec57577",
       "range": {
         "startLine": 1277,
         "startChar": 0,

@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_a4e59784",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6213,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-14T21:32:08Z",
+      "side": 1,
+      "message": "ok. I see it. there is a blocking call below before starting the timer.",
+      "parentUuid": "0bc5eecd_8ec6bc64",
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_4ec84495",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
         "patchSetId": 1

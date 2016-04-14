@@ -16,6 +16,24 @@
       "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_c407f3fe",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-04-14T21:34:31Z",
+      "side": 1,
+      "message": "Sure, I just kept it until we get through the validation done from TOT.\nWe can remove in another CL later.",
+      "parentUuid": "0bc5eecd_6498bf30",
+      "revId": "cab6f0573421deaa578ffdca1597594c7460eb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

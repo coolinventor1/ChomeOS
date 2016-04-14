@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc5eecd_d9efdf60",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-14T07:51:35Z",
+      "side": 1,
+      "message": "As discussed, don\u0027t report this as an supported output in VIDIOC_ENUM_FMT of CAPTURE queue.",
+      "revId": "e263b30b5d26ae94cb7b34a22f6e0dbe625552da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

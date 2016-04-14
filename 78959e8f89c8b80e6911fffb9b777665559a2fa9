@@ -307,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_d94ebf11",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 82
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-14T11:57:30Z",
+      "side": 1,
+      "message": "Done.\nSince cmdq_consume_waiting_list is also used by work queue, I pass error state via task_state instead of returning err status.",
+      "parentUuid": "2e2560a9_ed786501",
+      "range": {
+        "startLine": 1093,
+        "startChar": 3,
+        "endLine": 1093,
+        "endChar": 36
+      },
+      "revId": "78959e8f89c8b80e6911fffb9b777665559a2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e2560a9_ed7745d8",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 82

@@ -165,6 +165,29 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_59f48f6e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-14T05:42:08Z",
+      "side": 1,
+      "message": "I think in this case, all the task in thread is done or timeout and can be removed from thread-\u003ecur_task, so this task can be inserted into this thread. If you just return error, this task would always waiting if no next task and no interrupt. So you have better to insert it.",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_7e979172",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83

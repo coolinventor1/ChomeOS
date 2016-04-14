@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0bc5eecd_5e591563",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-14T01:44:58Z",
+      "side": 1,
+      "message": "If these are registers that are defined for the chip, I am ok having them defined here, even if these registers are not actually used by the driver (yet).",
+      "parentUuid": "0bc5eecd_7eafb1a7",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_7ee171e1",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -59,6 +83,30 @@
       "writtenOn": "2016-04-14T01:33:47Z",
       "side": 1,
       "message": "Defined but never used.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 38
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc5eecd_bed80910",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-04-14T01:44:58Z",
+      "side": 1,
+      "message": "If these are register bits that are defined for the chip, I am ok having them defined here, even if these registers are not actually used by the driver (yet).",
+      "parentUuid": "0bc5eecd_de434590",
       "range": {
         "startLine": 115,
         "startChar": 0,

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8eb0862_bb13c73b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-15T12:18:46Z",
+      "side": 1,
+      "message": "We only guarantee no active tasks after suspend. CMDQ still could have idle or waiting tasks.",
+      "parentUuid": "0bc5eecd_be59290d",
+      "range": {
+        "startLine": 1687,
+        "startChar": 0,
+        "endLine": 1692,
+        "endChar": 43
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_de586506",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a8eb0862_9b3243d2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-15T12:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc5eecd_de586506",
+      "range": {
+        "startLine": 2206,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 21
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc5eecd_fe53a1e6",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2016-04-14T02:35:06Z",
       "side": 1,
       "message": "why not call cb when suspending?",
+      "range": {
+        "startLine": 2219,
+        "startChar": 0,
+        "endLine": 2221,
+        "endChar": 27
+      },
+      "revId": "071d5c683ab20b047b0c54d5c0836fb946df950a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8eb0862_7b377fc3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-15T12:18:46Z",
+      "side": 1,
+      "message": "This is because display is suspended.",
+      "parentUuid": "0bc5eecd_fe53a1e6",
       "range": {
         "startLine": 2219,
         "startChar": 0,

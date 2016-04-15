@@ -19,6 +19,97 @@
     },
     {
       "key": {
+        "uuid": "8859e447_28866bdc",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:03:14Z",
+      "side": 1,
+      "message": "i thought this was gqio12 for this board?",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_88967703",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:03:14Z",
+      "side": 1,
+      "message": "sure there is not a GPIO on this bus as well? gpio45 appears to be a CS line for the 6lowpan chip?",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_a8c01bfb",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:03:14Z",
+      "side": 1,
+      "message": "all the address-cells and size-cells need to be remove from the board dts",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_c8c34f07",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:03:14Z",
+      "side": 1,
+      "message": "still wrong, just print pinctrl-1 and the sleep name",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_686583ec",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:03:14Z",
+      "side": 1,
+      "message": "sleep can go away",
+      "range": {
+        "startLine": 307,
+        "startChar": 10,
+        "endLine": 307,
+        "endChar": 11
+      },
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8859e447_a8f5bb6e",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
         "patchSetId": 4

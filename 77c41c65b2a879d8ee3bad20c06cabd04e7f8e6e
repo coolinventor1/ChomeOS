@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_880b1745",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-15T18:52:06Z",
+      "side": 1,
+      "message": "gpio40 was entirely removed or am I just not seeing it?\nI think it should be exported someplace with a proper \"reset802_15_4\" name (or whatever seems appropriate that isn\u0027t trademarked.)",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_a8f5bb6e",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-15T18:52:06Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the white space changed from tabs (patch 3) to blanks (patch 4). My guess is DT folk prefer tabs though.",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

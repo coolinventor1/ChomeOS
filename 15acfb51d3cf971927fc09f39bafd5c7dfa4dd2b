@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8eb0862_76be76d7",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T14:57:55Z",
+      "side": 1,
+      "message": "Missing CS?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 6
+      },
+      "revId": "15acfb51d3cf971927fc09f39bafd5c7dfa4dd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8eb0862_56b3720d",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T14:57:55Z",
+      "side": 1,
+      "message": "need to reference the CS pin here too",
+      "range": {
+        "startLine": 246,
+        "startChar": 9,
+        "endLine": 246,
+        "endChar": 10
+      },
+      "revId": "15acfb51d3cf971927fc09f39bafd5c7dfa4dd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

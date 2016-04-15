@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "081fb456_d74bfe2d",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T15:12:29Z",
+      "side": 1,
+      "message": "do we need the different parts from the serial above? try to be consistent",
+      "revId": "15acfb51d3cf971927fc09f39bafd5c7dfa4dd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8eb0862_56b3720d",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
         "patchSetId": 3
@@ -42,6 +59,23 @@
         "endLine": 246,
         "endChar": 10
       },
+      "revId": "15acfb51d3cf971927fc09f39bafd5c7dfa4dd2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3e069d_83acecb2",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T15:12:29Z",
+      "side": 1,
+      "message": "All these address-cells and size-cells don\u0027t below in the board DTS",
       "revId": "15acfb51d3cf971927fc09f39bafd5c7dfa4dd2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

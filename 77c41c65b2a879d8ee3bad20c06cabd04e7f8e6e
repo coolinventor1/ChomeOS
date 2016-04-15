@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8859e447_886f97c5",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T19:04:29Z",
+      "side": 1,
+      "message": "gpio12\", \"gpio13\", \"gpio14\", \"gpio15 are the lines for this board. keep those, but pull our gpio12 as the CS",
+      "parentUuid": "8859e447_28866bdc",
+      "revId": "77c41c65b2a879d8ee3bad20c06cabd04e7f8e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8859e447_88967703",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
         "patchSetId": 4

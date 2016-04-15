@@ -145,6 +145,30 @@
       "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8eb0862_b5487859",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6239,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-04-15T06:10:50Z",
+      "side": 1,
+      "message": "Technically correct, but with the current implementation of off-channel passive scan 3 secs delay in starting scan is unlikely to happen. If scan duration is greater than beacon\ninterval, the scan started event is expected to come right right after the scan command. When scan duration is less than beacon interval, the worst time delay will be scan_duration - 1 + channel_change_time in msecs.",
+      "parentUuid": "a8eb0862_55fb6c5c",
+      "range": {
+        "startLine": 6239,
+        "startChar": 1,
+        "endLine": 6239,
+        "endChar": 63
+      },
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

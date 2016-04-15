@@ -272,6 +272,20 @@ static int mt6397_set_buck_vosel_reg(struct platform_device *pdev)
 	return 0;
 }
 
+static void mt6397_vgp5_set_hw_mode(struct platform_device *pdev)
+{
+	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
+	/* VGP5 power control by hwardware mode */
+	regmap_update_bits(mt6397->regmap, MT6397_DIGLDO_CON30, 0x800, 0x800);
+
+	/* Set VGP5 to 1.8V */
+	regmap_update_bits(mt6397->regmap, MT6397_DIGLDO_CON23, 0xE0, 0x60);
+
+	/* Hardware mode select by srclk_peri */
+	regmap_update_bits(mt6397->regmap, MT6397_DIGLDO_CON28, 0x3, 0x1);
+	regmap_update_bits(mt6397->regmap, MT6397_TOP_CKCON1, 0x800, 0x800);
+}
+
 static int mt6397_regulator_probe(struct platform_device *pdev)
 {
 	struct mt6397_chip *mt6397 = dev_get_drvdata(pdev->dev.parent);
@@ -300,6 +314,8 @@ static int mt6397_regulator_probe(struct platform_device *pdev)
 	default:
 		break;
 	}
+
+	mt6397_vgp5_set_hw_mode(pdev);
 
 	for (i = 0; i < MT6397_MAX_REGULATOR; i++) {
 		config.dev = &pdev->dev;

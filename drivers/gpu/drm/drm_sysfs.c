@@ -214,6 +214,16 @@ static ssize_t enabled_show(struct device *device,
 			"disabled");
 }
 
+extern int mtk_hdmi_hdcp_enable_conn(struct drm_connector *conn);
+static ssize_t content_protection_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	struct drm_connector *connector = to_drm_connector(dev);
+	mtk_hdmi_hdcp_enable_conn(connector);
+	return count;
+}
+
+
 static ssize_t content_protection_show(struct device *device,
 				       struct device_attribute *attr, char *buf)
 {
@@ -386,7 +396,7 @@ static struct device_attribute connector_attrs[] = {
 	__ATTR_RO(enabled),
 	__ATTR_RO(dpms),
 	__ATTR_RO(modes),
-	__ATTR_RO(content_protection),
+	__ATTR_RW(content_protection),
 	__ATTR_RO(content_protection_ksv),
 };
 

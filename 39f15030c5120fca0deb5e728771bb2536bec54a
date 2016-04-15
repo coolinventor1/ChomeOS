@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_eb784d8f",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:58:27Z",
+      "side": 1,
+      "message": "tabs vs space",
+      "revId": "39f15030c5120fca0deb5e728771bb2536bec54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_2b5f851e",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:58:27Z",
+      "side": 1,
+      "message": "need tabs",
+      "revId": "39f15030c5120fca0deb5e728771bb2536bec54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_cb758997",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:58:27Z",
+      "side": 1,
+      "message": "tabsvs. space",
+      "revId": "39f15030c5120fca0deb5e728771bb2536bec54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

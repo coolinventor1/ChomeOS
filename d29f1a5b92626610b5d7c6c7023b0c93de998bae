@@ -122,6 +122,29 @@
       "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8eb0862_55fb6c5c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6239,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-15T02:21:25Z",
+      "side": 1,
+      "message": "does this mean the user program can block upto 3 seconds ? this can happen if FW delays scheduling the off channel operation.",
+      "range": {
+        "startLine": 6239,
+        "startChar": 1,
+        "endLine": 6239,
+        "endChar": 63
+      },
+      "revId": "d29f1a5b92626610b5d7c6c7023b0c93de998bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "c3d19b3203036fe3555bde6b5828fa1c15012728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_eb9ded32",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-15T20:50:49Z",
+      "side": 0,
+      "message": "Given the extent of the changes, I think adding the Linux Foundation copyright is fine.\n\nI would omit the rest of the verbage since this file is already tagged with GPLV2 and I don\u0027t want a legal review to figure out which parts are compatible with GPL.",
+      "parentUuid": "8859e447_4b74f9cd",
+      "revId": "c3d19b3203036fe3555bde6b5828fa1c15012728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

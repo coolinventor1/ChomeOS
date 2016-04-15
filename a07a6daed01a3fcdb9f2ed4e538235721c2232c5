@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_8b80b1ea",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "remove gpio12 from this list",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_6b6fbdfd",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "remove 12",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_2b69c5f5",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "gpio needs to be removed from this list",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_0b6e01fe",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_cb5fc948",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "can you change this to just default? not sure if it matter but might as well be consistent",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_ab5c9554",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 1,
+      "message": "same default",
+      "revId": "a07a6daed01a3fcdb9f2ed4e538235721c2232c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

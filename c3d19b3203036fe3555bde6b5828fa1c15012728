@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_4b74f9cd",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-15T20:43:05Z",
+      "side": 0,
+      "message": "Don\u0027t remove Google\u0027s copyright",
+      "revId": "c3d19b3203036fe3555bde6b5828fa1c15012728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

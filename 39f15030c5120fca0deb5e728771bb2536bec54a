@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8859e447_8e9e7fda",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-15T22:37:34Z",
+      "side": 1,
+      "message": "I am not a lawyer. If you change anything about the license, I will need to engage a lawyer review it. Please do not change the license.",
+      "parentUuid": "8859e447_8bfaf119",
+      "range": {
+        "startLine": 2,
+        "startChar": 24,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "39f15030c5120fca0deb5e728771bb2536bec54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8859e447_eb784d8f",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
         "patchSetId": 6

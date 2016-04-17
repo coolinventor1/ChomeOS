@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_bcf739e5",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1117131
+      },
+      "writtenOn": "2016-04-17T20:20:41Z",
+      "side": 0,
+      "message": "SPI_BLSP\u003dy is removed, is that intentional?",
+      "range": {
+        "startLine": 4224,
+        "startChar": 0,
+        "endLine": 4224,
+        "endChar": 17
+      },
+      "revId": "9d3a588e7a6c718e76073776a7ccd537b7503fc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

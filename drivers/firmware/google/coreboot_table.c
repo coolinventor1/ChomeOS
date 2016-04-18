@@ -13,6 +13,7 @@
  *  GNU General Public License for more details.
  */
 
+#include <linux/device.h>
 #include <linux/err.h>
 #include <linux/init.h>
 #include <linux/io.h>
@@ -20,6 +21,41 @@
 #include <linux/module.h>
 #include <linux/of_address.h>
 #include <linux/platform_device.h>
+
+#ifdef CONFIG_ACPI
+#include <linux/dmi.h>
+
+#include "acpi_utils.h"
+
+#define COREBOOT_TABLE_ACPI_NAME  "\\CTBL"
+
+static bool coreboot_system;
+
+static int set_coreboot_system_flag(const struct dmi_system_id *unused)
+{
+	coreboot_system = true;
+	return true;
+}
+
+static struct dmi_system_id cros_dmi_table[] __initdata = {
+	{
+		.ident = "Google Board",
+		.matches = {
+			DMI_MATCH(DMI_BOARD_VENDOR, "Google, Inc."),
+		},
+	},
+	{
+		.ident = "Google Board",
+		.callback = set_coreboot_system_flag,
+		.matches = {
+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
+		},
+	},
+	{}
+};
+MODULE_DEVICE_TABLE(dmi, cros_dmi_table);
+
+#endif
 
 struct coreboot_table_header {
 	char signature[4];
@@ -78,10 +114,32 @@ int coreboot_table_find(int tag, void *data, size_t data_size)
 }
 EXPORT_SYMBOL(coreboot_table_find);
 
-static int coreboot_table_of_probe(struct platform_device *pdev)
+static int coreboot_table_probe(struct platform_device *pdev)
 {
 	int ret = 0;
 	struct device_node* fw_dn;
+
+#ifdef CONFIG_ACPI
+	phys_addr_t phyaddr;
+	struct coreboot_table_header* header = NULL;
+
+	if (coreboot_system) {
+		phyaddr = get_address_from_acpi(COREBOOT_TABLE_ACPI_NAME);
+		header = ioremap_cache(phyaddr, sizeof(*header));
+		if (header == NULL) {
+			ret = -ENOMEM;
+			goto fail;
+		}
+
+		ptr_header = ioremap_cache(phyaddr,
+				header->header_bytes + header->table_bytes);
+
+		iounmap(header);
+		return 0;
+	} else {
+		dev_err(&pdev->dev, "not a coreboot ACPI system\n");
+	}
+#endif
 
 	fw_dn = of_find_compatible_node(NULL, NULL, "coreboot");
 	if (!fw_dn) {
@@ -103,7 +161,7 @@ fail:
 	return ret;
 }
 
-static int coreboot_table_of_remove(struct platform_device *pdev)
+static int coreboot_table_remove(struct platform_device *pdev)
 {
 	if (!IS_ERR(ptr_header))
 		iounmap(ptr_header);
@@ -111,8 +169,8 @@ static int coreboot_table_of_remove(struct platform_device *pdev)
 }
 
 static struct platform_driver coreboot_table_driver = {
-	.probe = coreboot_table_of_probe,
-	.remove = coreboot_table_of_remove,
+	.probe = coreboot_table_probe,
+	.remove = coreboot_table_remove,
 	.driver = {
 		.name = "coreboot_table",
 	},
@@ -122,6 +180,12 @@ static int __init platform_coreboot_table_init(void)
 {
 	struct platform_device* pdev;
 	int ret = 0;
+
+#ifdef CONFIG_ACPI
+  /* Ignore the return check since a system might be using OF while still
+   * having ACPI at the same time. */
+	dmi_check_system(cros_dmi_table);
+#endif
 
 	pdev = platform_device_register_simple("coreboot_table", -1, NULL, 0);
 	if (pdev == NULL) {

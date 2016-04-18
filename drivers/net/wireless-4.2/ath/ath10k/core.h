@@ -332,6 +332,7 @@ struct ath10k_sta {
 	bool aggr_mode;
 	u64 rx_duration;
 #endif
+	u8 tpc;
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ (5*HZ)

@@ -21,7 +21,7 @@ config GOOGLE_SMI
 
 config GOOGLE_COREBOOT_TABLE
 	tristate "Coreboot Table Access"
-	depends on OF
+	depends on OF || (X86 && ACPI && DMI)
 	help
 	  This option enable the coreboot_table module, which provide other
 	  firmware modules to access coreboot table.

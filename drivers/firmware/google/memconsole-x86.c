@@ -16,6 +16,7 @@
 #include <linux/module.h>
 
 #include "memconsole.h"
+#include "acpi_utils.h"
 
 #define BIOS_MEMCONSOLE_V1_MAGIC	0xDEADBABE
 #define BIOS_MEMCONSOLE_V2_MAGIC	(('M')|('C'<<8)|('O'<<16)|('N'<<24))
@@ -84,20 +85,6 @@ static void found_v2_header(struct biosmemcon_ebda *hdr)
 
 	memconsole_setup(phys_to_virt(hdr->v2.buffer_addr + hdr->v2.start),
 			 hdr->v2.end - hdr->v2.start);
-}
-
-static phys_addr_t get_address_from_acpi(acpi_string pathname)
-{
-	acpi_handle handle;
-	unsigned long long addr;
-
-	if (!ACPI_SUCCESS(acpi_get_handle(NULL, pathname, &handle)))
-		return 0;
-
-	if (!ACPI_SUCCESS(acpi_evaluate_integer(handle, pathname, NULL, &addr)))
-		return 0;
-
-	return addr;
 }
 
 /*
@@ -216,7 +203,7 @@ static bool memconsole_ebda_init(void)
 	return false;
 }
 
-static struct dmi_system_id memconsole_dmi_table[] __initdata = {
+static struct dmi_system_id cros_dmi_table[] __initdata = {
 	{
 		.ident = "Google Board",
 		.matches = {
@@ -232,13 +219,13 @@ static struct dmi_system_id memconsole_dmi_table[] __initdata = {
 	},
 	{}
 };
-MODULE_DEVICE_TABLE(dmi, memconsole_dmi_table);
+MODULE_DEVICE_TABLE(dmi, cros_dmi_table);
 
 static bool __init memconsole_find(void)
 {
 	phys_addr_t physaddr;
 
-	if (!dmi_check_system(memconsole_dmi_table))
+	if (!dmi_check_system(cros_dmi_table))
 		return false;
 
 	if (coreboot_system) {

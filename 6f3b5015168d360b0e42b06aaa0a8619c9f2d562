@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "8859e447_62e7dafd",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8eb0862_6ae56b83",
+      "range": {
+        "startLine": 498,
+        "startChar": 1,
+        "endLine": 498,
+        "endChar": 12
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1d96f8_80903a7a",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -273,6 +297,30 @@
       "writtenOn": "2016-04-13T09:23:56Z",
       "side": 1,
       "message": "The definition of TASK_STATE_BUSY is \u0027task running on a thread\u0027 so I think a task which is reference by thread-\u003ecur_task must be BUSY. I\u0027ve traced the code and it is sure. So this checking is redundant.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_42ecd6dd",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1d96f8_80903a7a",
       "range": {
         "startLine": 639,
         "startChar": 0,
@@ -308,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "8859e447_22f1e2b3",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done.\nAdd queue_work() in cmdq_auto_release() to prevent no more flush or interrupt to consume waiting tasks.",
+      "parentUuid": "0bc5eecd_59f48f6e",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_7e979172",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -331,6 +403,30 @@
     },
     {
       "key": {
+        "uuid": "8859e447_6210faa5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Other queued tasks still can be run in the future, so only disable HW thread without any queued task.",
+      "parentUuid": "0e217c86_7e979172",
+      "range": {
+        "startLine": 894,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 32
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2baab253_bfa867e6",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -342,6 +438,30 @@
       "writtenOn": "2016-04-12T10:35:35Z",
       "side": 1,
       "message": "This is all the same as cmdq_handle_done() except cmdq_cb_data.err. Why these tasks are done but cmdq_cb_data.err \u003d true? I think it should be false and squash these code with cmdq_handle_done().",
+      "range": {
+        "startLine": 912,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 30
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_220a0276",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2baab253_bfa867e6",
       "range": {
         "startLine": 912,
         "startChar": 0,
@@ -400,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "8859e447_02fffe77",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_9e528db8",
+      "range": {
+        "startLine": 1149,
+        "startChar": 2,
+        "endLine": 1149,
+        "endChar": 19
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_3e3b597d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -411,6 +555,30 @@
       "writtenOn": "2016-04-11T07:59:50Z",
       "side": 1,
       "message": "I think num_cmd would be at lease 2 because of cmdq_rec_fill_command(). So do not need this check.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 3,
+        "endLine": 1160,
+        "endChar": 13
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_e2fbca87",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-18T13:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e217c86_3e3b597d",
       "range": {
         "startLine": 1159,
         "startChar": 3,

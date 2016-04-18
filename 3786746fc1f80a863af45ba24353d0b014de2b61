@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8859e447_ddd2e719",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-18T17:08:42Z",
+      "side": 1,
+      "message": "Do we really need both?\nUSB_DWC3_IPQ4019\u003dy and USB_DWC3_QCOM\u003dy\n\nBased on the names, I would expect IPQ8064 (whirlwind) would need the latter and gale only needs the former.\n\nAI for QCA: The help text for DWC3_QCOM could be more specific than \"recent chipsets\" by listing some examples.",
+      "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

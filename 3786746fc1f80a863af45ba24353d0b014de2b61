@@ -16,6 +16,24 @@
       "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8859e447_bd45f3f4",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-04-18T18:25:35Z",
+      "side": 1,
+      "message": "This is the result of make oldconfig and accept default.\nDWC3_QCOM is default is USB_DWC3, so it will be selected.\n \nNow we have both USB_DWC_QCOM and DWC3_IPQ4019, and they have the same compatible string as \"qca,dwc3\" for DT.\n\nMatthew/Sreedhar, which one should we use?",
+      "parentUuid": "8859e447_ddd2e719",
+      "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

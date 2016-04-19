@@ -497,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "8821e4e4_4edba767",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-19T02:41:57Z",
+      "side": 1,
+      "message": "IRQ is related to task but not thread.",
+      "parentUuid": "0e217c86_fe0621b7",
+      "range": {
+        "startLine": 1108,
+        "startChar": 0,
+        "endLine": 1111,
+        "endChar": 33
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e217c86_9e528db8",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 83
@@ -602,6 +626,30 @@
       "writtenOn": "2016-04-13T08:04:56Z",
       "side": 1,
       "message": "I think cascading previous task to next task has some risk. If PC is hang in previous task and previous task is waiting some event, after this cascading, HW thread is resume and previous task may get the event and run into next task, but the HW cookie does not match next task cookie. Maybe it is better that clean up all task before this one.",
+      "range": {
+        "startLine": 1148,
+        "startChar": 2,
+        "endLine": 1182,
+        "endChar": 2
+      },
+      "revId": "6f3b5015168d360b0e42b06aaa0a8619c9f2d562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_eee9bbfa",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 83
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-04-19T02:41:57Z",
+      "side": 1,
+      "message": "cmdq_thread_reorder_task_array() will move tasks\u0027 order to match cookie in GCE hardware.",
+      "parentUuid": "cb1d96f8_404462f4",
       "range": {
         "startLine": 1148,
         "startChar": 2,

@@ -954,33 +954,6 @@ static void pm_genpd_sync_poweron(struct generic_pm_domain *genpd)
 }
 
 /**
- * resume_needed - Check whether to resume a device before system suspend.
- * @dev: Device to check.
- * @genpd: PM domain the device belongs to.
- *
- * There are two cases in which a device that can wake up the system from sleep
- * states should be resumed by pm_genpd_prepare(): (1) if the device is enabled
- * to wake up the system and it has to remain active for this purpose while the
- * system is in the sleep state and (2) if the device is not enabled to wake up
- * the system from sleep states and it generally doesn't generate wakeup signals
- * by itself (those signals are generated on its behalf by other parts of the
- * system).  In the latter case it may be necessary to reconfigure the device's
- * wakeup settings during system suspend, because it may have been set up to
- * signal remote wakeup from the system's working state as needed by runtime PM.
- * Return 'true' in either of the above cases.
- */
-static bool resume_needed(struct device *dev, struct generic_pm_domain *genpd)
-{
-	bool active_wakeup;
-
-	if (!device_can_wakeup(dev))
-		return false;
-
-	active_wakeup = genpd_dev_active_wakeup(genpd, dev);
-	return device_may_wakeup(dev) ? active_wakeup : !active_wakeup;
-}
-
-/**
  * pm_genpd_prepare - Start power transition of a device in a PM domain.
  * @dev: Device to start the transition of.
  *
@@ -1014,40 +987,19 @@ static int pm_genpd_prepare(struct device *dev)
 		return -EBUSY;
 	}
 
-	if (resume_needed(dev, genpd))
-		pm_runtime_resume(dev);
-
-	/* If a delayed power-off for the domain is pending, turn it off now */
-	if (genpd->power_off_delay) {
-		if (delayed_work_pending(&genpd->power_off_delayed_work)) {
-			cancel_delayed_work_sync(
-				&genpd->power_off_delayed_work);
-			__pm_genpd_poweroff(genpd);
-		}
-	}
-
-	genpd_acquire_lock(genpd);
-
-	if (genpd->prepared_count++ == 0) {
-		genpd->suspended_count = 0;
-		genpd->suspend_power_off = genpd->status == GPD_STATE_POWER_OFF;
-	}
-
-	genpd_release_lock(genpd);
-
-	if (genpd->suspend_power_off) {
-		pm_runtime_put_noidle(dev);
-		return 0;
-	}
-
 	/*
-	 * The PM domain must be in the GPD_STATE_ACTIVE state at this point,
-	 * so pm_genpd_poweron() will return immediately, but if the device
-	 * is suspended (e.g. it's been stopped by genpd_stop_dev()), we need
-	 * to make it operational.
+	 * Always runtime resume the device. The mali driver doesn't work with
+	 * the genpd behavior of skipping all suspend callbacks if the power
+	 * domain is powered off.
+	 * TODO: Fix this without runtime resuming all devices for genpd.
 	 */
 	pm_runtime_resume(dev);
 	__pm_runtime_disable(dev, false);
+
+	/* Increment the prepared_count after we runtime resume the device. */
+	genpd_acquire_lock(genpd);
+	genpd->prepared_count++;
+	genpd_release_lock(genpd);
 
 	ret = pm_generic_prepare(dev);
 	if (ret) {

@@ -45,6 +45,30 @@
       "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_11ff0ec3",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-19T07:12:53Z",
+      "side": 1,
+      "message": "I should really replace the \u0027#else\u0027 in L142 and remove L158.\n\nThe thing is that some platform might have both CONFIG_ACPI and CONFIG_OF enabled. Like our current chromeos x86_64 config also enabled CONFIG_OF. There is also ACPI on ARM(https://wiki.linaro.org/LEG/Engineering/Kernel/ACPI) and devicetree on x86 (https://lwn.net/Articles/429318/). So a system could have CONFIG_ACPI enabled but actually use DT to pass the coreboot table pointer. This is why I\u0027m putting them together here.",
+      "parentUuid": "8821e4e4_3184d294",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

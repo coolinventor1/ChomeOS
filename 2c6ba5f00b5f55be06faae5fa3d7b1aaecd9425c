@@ -46,6 +46,30 @@
       "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8e420f9_7b363fde",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-04-19T14:39:50Z",
+      "side": 1,
+      "message": "\u003e I found that sometimes the first VBLANK/MSF irq received just after enabling vblank may not mean that the queued fb\u0027s memory is being scanned out as the vblank count is never updated\n\nThen wouldn\u0027t the highlighted bit here which checks the active address catch that? \n\nI\u0027m still confused. This function is only called from the irq handler, so the vblank must have fired to get here, and if the scanout address matches the front buffer, why isn\u0027t it being scanned out?",
+      "parentUuid": "ce6da4ee_facb696b",
+      "range": {
+        "startLine": 1465,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 42
+      },
+      "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

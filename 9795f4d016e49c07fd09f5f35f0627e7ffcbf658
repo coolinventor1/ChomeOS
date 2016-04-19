@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8821e4e4_f1519a55",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-19T03:23:50Z",
+      "side": 1,
+      "message": "I tried several approach to avoid duplicating this table with the memconsole-x86.c, but it seems that it\u0027s unavoidable.\n\nThe module itself requires this MODULE_DEVICE_TABLE to get auto loaded for both this module and memconsole-x86.\n\nIf we put this table definition in another file and export that symbol, we will have to make the set_coreboot_system_flag callback shared as well.",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

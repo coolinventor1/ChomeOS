@@ -34,6 +34,24 @@
       "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_cbd02972",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-19T00:21:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we need both although they are similar, it should not hurt gale board though. I actually have this working if DWC3_OF_SIMLPE upstream so still trying to make sure things completely work though.",
+      "parentUuid": "8859e447_ddd2e719",
+      "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

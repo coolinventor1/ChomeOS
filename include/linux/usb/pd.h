@@ -246,9 +246,11 @@ static inline unsigned int rdo_max_power(u32 rdo)
 #define PD_T_SINK_WAIT_CAP	240
 #define PD_T_PS_TRANSITION	500
 #define PD_T_SRC_TRANSITION	35
+#define PD_T_DRP_SNK		40
+#define PD_T_DRP_SRC		30
 #define PD_T_PS_SOURCE_OFF	920
 #define PD_T_PS_SOURCE_ON	480
-#define PD_T_PS_HARD_RESET	15
+#define PD_T_PS_HARD_RESET	30
 #define PD_T_SRC_RECOVER	760
 #define PD_T_SRC_RECOVER_MAX	1000
 #define PD_T_SRC_TURN_ON	275

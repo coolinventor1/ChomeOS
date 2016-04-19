@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a8c4e87d_02cc10b2",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-04-19T22:53:57Z",
+      "side": 1,
+      "message": "Why do you have to keep memconsole-x86.c at all (at least the coreboot parts of it)? We should use this opportunity to refactor the whole thing so the memconsole driver also finds the console through the coreboot table on x86. See what I wrote in http://crbug.com/589817 comment #3.\n\nI don\u0027t think you need to keep that whole coreboot_system flag at all. This is not a decision that needs to be made at runtime. memconsole-coreboot.c and memconsole-ebda.c can be separate files that provide a function to find the console, with only one of them linked in depending on Kconfig.",
+      "parentUuid": "8821e4e4_f1519a55",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8821e4e4_3184d294",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 4

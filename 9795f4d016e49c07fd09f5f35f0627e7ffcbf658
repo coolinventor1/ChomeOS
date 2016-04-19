@@ -22,6 +22,29 @@
       "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_3184d294",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2016-04-19T05:01:34Z",
+      "side": 1,
+      "message": "writing two implementations in one function by #ifdef is really confusing. Can we split them into two providers (coreboot_table_acpi, coreboot_table_of)?",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

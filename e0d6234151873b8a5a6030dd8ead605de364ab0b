@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a8c4e87d_22aa74de",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-04-19T22:53:57Z",
+      "side": 1,
+      "message": "Please prefer separate files over all these #ifdefs. Make a coreboot_table-acpi.c and a coreboot_table-of.c that export the same function to find the table, then link either one or the other together with this file depending on Kconfig.",
+      "revId": "e0d6234151873b8a5a6030dd8ead605de364ab0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8821e4e4_37e04274",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 5

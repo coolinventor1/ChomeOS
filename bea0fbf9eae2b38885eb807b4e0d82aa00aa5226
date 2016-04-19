@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8821e4e4_b725528b",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2016-04-19T17:06:31Z",
+      "side": 1,
+      "message": "Can this comment be moved to the else case?",
+      "range": {
+        "startLine": 2159,
+        "startChar": 24,
+        "endLine": 2159,
+        "endChar": 26
+      },
+      "revId": "bea0fbf9eae2b38885eb807b4e0d82aa00aa5226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8c4e87d_39eaafef",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-19T18:25:13Z",
+      "side": 1,
+      "message": "So we don\u0027t need this? Can be \"is not set\"?",
+      "parentUuid": "8821e4e4_0e3c0fbc",
+      "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

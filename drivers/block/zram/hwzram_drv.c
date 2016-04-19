@@ -402,6 +402,7 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 							      GFP_ATOMIC);
 		if (!cmpl) {
 			ret = -ENOMEM;
+			bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 			goto out;
 		}
 
@@ -416,17 +417,18 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		memcpy(cmpl->buffers, meta->table[index].compressed_buffers,
 		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
+		/* need to drop the lock here in case we finish inside decompress_page */
+		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
+
 		ret = hwzram_decompress_page_atomic(hwzram->hwz, page, cmpl);
 		/* !!! TODO(sonnyrao) handle errors here */
 		if (ret) {
 			pr_err("Error %d from hwzram_decompress_page "
 			       "not handled!!!\n", ret);
-			goto out;
 		}
 
 	}
 out:
-	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 	if (copied) {
 		if (ret) {

@@ -25,6 +25,7 @@
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/platform_device.h>
 #include <linux/usb/pd.h>
 #include <linux/usb/typec.h>
@@ -51,6 +52,9 @@ struct cros_tcpc {
 	bool controls_vbus;
 
 	struct tcpc_dev tcpc;
+	struct tcpc_mux_dev mux;
+
+	struct mutex lock;
 };
 
 static inline struct cros_tcpc *tcpc_to_cros(struct tcpc_dev *tcpc)
@@ -58,8 +62,13 @@ static inline struct cros_tcpc *tcpc_to_cros(struct tcpc_dev *tcpc)
 	return container_of(tcpc, struct cros_tcpc, tcpc);
 }
 
-static int cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
-			  void *val, unsigned int len)
+static inline struct cros_tcpc *mux_to_cros(struct tcpc_mux_dev *mux)
+{
+	return container_of(mux, struct cros_tcpc, mux);
+}
+
+static int _cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
+			   void *val, unsigned int len)
 {
 	struct cros_ec_command msg = {0};
 	struct ec_params_i2c_passthru *p =
@@ -108,8 +117,20 @@ static int cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
 	return 0;
 }
 
-static int cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
-			       const void *val, unsigned int len)
+static int cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
+			  void *val, unsigned int len)
+{
+	int ret;
+
+	mutex_lock(&cros_tcpc->lock);
+	ret = _cros_tcpc_read(cros_tcpc, reg, val, len);
+	mutex_unlock(&cros_tcpc->lock);
+
+	return ret;
+}
+
+static int _cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
+			        const void *val, unsigned int len)
 {
 	struct cros_ec_command msg = {0};
 	struct ec_params_i2c_passthru *p =
@@ -154,10 +175,22 @@ static int cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
 	return 0;
 }
 
+static int _cros_tcpc_write(struct cros_tcpc *cros_tcpc, unsigned int reg,
+			   unsigned int val, unsigned int len)
+{
+	return _cros_tcpc_write_raw(cros_tcpc, reg, &val, len);
+}
+
 static int cros_tcpc_write(struct cros_tcpc *cros_tcpc, unsigned int reg,
 			   unsigned int val, unsigned int len)
 {
-	return cros_tcpc_write_raw(cros_tcpc, reg, &val, len);
+	int ret;
+
+	mutex_lock(&cros_tcpc->lock);
+	ret = _cros_tcpc_write(cros_tcpc, reg, val, len);
+	mutex_unlock(&cros_tcpc->lock);
+
+	return ret;
 }
 
 static int cros_tcpc_set_cc(struct tcpc_dev *tcpc, enum typec_cc_status cc)
@@ -213,6 +246,8 @@ static int cros_tcpc_set_polarity(struct tcpc_dev *tcpc,
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
 	int ret;
 
+	dev_info(cros_tcpc->dev, "polarity %d\n", polarity);
+
 	ret = cros_tcpc_write(cros_tcpc, TCPC_TCPC_CTRL,
 			      (polarity == TYPEC_POLARITY_CC2) ?
 			      TCPC_TCPC_CTRL_ORIENTATION : 0, 1);
@@ -227,12 +262,46 @@ static int cros_tcpc_set_vconn(struct tcpc_dev *tcpc, bool enable)
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
 	int ret;
 
+	dev_info(cros_tcpc->dev, "vconn %d\n", enable);
+
 	ret = cros_tcpc_write(cros_tcpc, TCPC_POWER_CTRL,
 			      enable ? TCPC_POWER_CTRL_VCONN_ENABLE : 0, 1);
 	if (ret < 0)
 		return ret;
 
 	return 0;
+}
+
+static int cros_tcpc_set_vbus(struct tcpc_dev *tcpc, bool enable, bool charge)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	struct cros_ec_command msg = { };
+	struct ec_params_usb_pd_vbus_control *p =
+		(struct ec_params_usb_pd_vbus_control *)ec_outbuf;
+	int err;
+
+	mutex_lock(&cros_tcpc->lock);
+
+	dev_info(cros_tcpc->dev, "vbus %d charge %d\n", enable, charge);
+
+	p->port = 0;
+	p->control = enable;
+	p->charge = charge;
+
+	msg.command = EC_CMD_USB_PD_VBUS;
+	msg.outdata = (uint8_t *)p;
+	msg.outsize = sizeof(*p);
+
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	if (err < 0) {
+		dev_info(cros_tcpc->dev, "cros_tcpc_set_vbus: EC error %d", err);
+		err = -1;
+		goto out;
+	}
+	err = 0;
+out:
+	mutex_unlock(&cros_tcpc->lock);
+	return err;
 }
 
 static int cros_tcpc_set_pd_header(struct tcpc_dev *tcpc, enum typec_pwr_role pwr,
@@ -254,6 +323,44 @@ static int cros_tcpc_set_pd_header(struct tcpc_dev *tcpc, enum typec_pwr_role pw
 	return 0;
 }
 
+static int cros_tcpc_set_mux(struct tcpc_mux_dev *mux,
+			     enum tcpc_mux_mode mux_mode,
+			     enum tcpc_usb_switch usb_config,
+			     enum typec_cc_polarity polarity)
+{
+	struct cros_tcpc *cros_tcpc = mux_to_cros(mux);
+	struct cros_ec_command msg = {0};
+	struct ec_params_usb_pd_mux_control *p =
+		(struct ec_params_usb_pd_mux_control *)ec_outbuf;
+	int err;
+
+	mutex_lock(&cros_tcpc->lock);
+
+	dev_info(cros_tcpc->dev, "Requesting mux mode %d, config %d, polarity %d\n",
+		 mux_mode, usb_config, polarity);
+
+	p->port = 0;
+	p->mux = (mux_mode == TYPEC_MUX_USB) ? USB_PD_CTRL_MUX_USB
+					     : USB_PD_CTRL_MUX_NONE;
+	p->polarity = polarity;
+
+	msg.command = EC_CMD_USB_PD_MUX;
+	msg.outdata = (uint8_t *)p;
+	msg.outsize = sizeof(*p);
+
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	if (err < 0) {
+		dev_info(cros_tcpc->dev, "HC command 0x%x returned error %d",
+			 EC_CMD_USB_PD_MUX, err);
+		err = -1;
+		goto out;
+	}
+	err = 0;
+out:
+	mutex_unlock(&cros_tcpc->lock);
+	return err;
+}
+
 static int cros_tcpc_set_pd_rx(struct tcpc_dev *tcpc, bool enable)
 {
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
@@ -272,87 +379,14 @@ static int cros_tcpc_set_pd_rx(struct tcpc_dev *tcpc, bool enable)
 static int cros_tcpc_get_vbus(struct tcpc_dev *tcpc)
 {
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
-	unsigned int reg;
 	int ret;
+	u8 reg;
 
 	ret = cros_tcpc_read(cros_tcpc, TCPC_POWER_STATUS, &reg, 1);
 	if (ret < 0)
 		return ret;
 
 	return !!(reg & TCPC_POWER_STATUS_VBUS_PRES);
-}
-
-static int cros_tcpc_pd_transmit(struct tcpc_dev *tcpc,
-			     enum tcpm_transmit_type type,
-			     const struct pd_message *msg)
-{
-	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
-	unsigned int reg, cnt, header;
-	int ret;
-
-	cnt = msg ? pd_header_cnt(msg->header) * 4 : 0;
-	ret = cros_tcpc_write(cros_tcpc, TCPC_TX_BYTE_CNT, cnt, 1);
-	if (ret < 0)
-		return ret;
-
-	header = msg ? msg->header : 0;
-	ret = cros_tcpc_write(cros_tcpc, TCPC_TX_HDR, header, 2);
-	if (ret < 0)
-		return ret;
-
-	if (cnt > 0) {
-		ret = cros_tcpc_write_raw(cros_tcpc, TCPC_TX_DATA,
-					  &msg->payload, cnt);
-		if (ret < 0)
-			return ret;
-	}
-
-	reg = (PD_RETRY_COUNT << TCPC_TRANSMIT_RETRY_SHIFT) |
-		(type << TCPC_TRANSMIT_TYPE_SHIFT);
-	ret = cros_tcpc_write(cros_tcpc, TCPC_TRANSMIT, reg, 1);
-	if (ret < 0)
-		return ret;
-
-	return 0;
-}
-
-static int cros_tcpc_init(struct tcpc_dev *tcpc)
-{
-	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
-	unsigned long timeout = jiffies + msecs_to_jiffies(2000); /* XXX */
-	unsigned int reg;
-	int ret;
-
-	while (time_before_eq(jiffies, timeout)) {
-		ret = cros_tcpc_read(cros_tcpc, TCPC_POWER_STATUS, &reg, 1);
-		if (ret < 0)
-			return ret;
-		if (!(reg & TCPC_POWER_STATUS_UNINIT))
-			break;
-		usleep_range(10000, 20000);
-	}
-	if (time_after(jiffies, timeout))
-		return -ETIMEDOUT;
-
-	/* Clear all events */
-	ret = cros_tcpc_write(cros_tcpc, TCPC_ALERT, 0xffff, 2);
-	if (ret < 0)
-		return ret;
-
-	if (cros_tcpc->controls_vbus)
-		reg = TCPC_POWER_STATUS_VBUS_PRES;
-	else
-		reg = 0;
-	ret = cros_tcpc_write(cros_tcpc, TCPC_POWER_STATUS_MASK, reg, 1);
-	if (ret < 0)
-		return ret;
-
-	reg = TCPC_ALERT_TX_SUCCESS | TCPC_ALERT_TX_FAILED |
-		TCPC_ALERT_TX_DISCARDED | TCPC_ALERT_RX_STATUS |
-		TCPC_ALERT_RX_HARD_RST | TCPC_ALERT_CC_STATUS;
-	if (cros_tcpc->controls_vbus)
-		reg |= TCPC_ALERT_POWER_STATUS;
-	return cros_tcpc_write(cros_tcpc, TCPC_ALERT_MASK, reg, 2);
 }
 
 static enum typec_cc_status tcpci_to_typec_cc(unsigned int cc, bool sink)
@@ -371,12 +405,150 @@ static enum typec_cc_status tcpci_to_typec_cc(unsigned int cc, bool sink)
 	}
 }
 
+static int cros_tcpc_get_cc(struct tcpc_dev *tcpc, enum typec_cc_status *cc1,
+			    enum typec_cc_status *cc2)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	int ret;
+	u8 reg;
+
+	ret = cros_tcpc_read(cros_tcpc, TCPC_CC_STATUS, &reg, 1);
+	if (ret < 0)
+		return ret;
+
+	*cc1 = tcpci_to_typec_cc((reg >> TCPC_CC_STATUS_CC1_SHIFT) &
+				 TCPC_CC_STATUS_CC1_MASK,
+				 reg & TCPC_CC_STATUS_TERM);
+	*cc2 = tcpci_to_typec_cc((reg >> TCPC_CC_STATUS_CC2_SHIFT) &
+				 TCPC_CC_STATUS_CC2_MASK,
+				 reg & TCPC_CC_STATUS_TERM);
+	return 0;
+}
+
+static int cros_tcpc_pd_transmit(struct tcpc_dev *tcpc,
+			     enum tcpm_transmit_type type,
+			     const struct pd_message *msg)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	u8 payload[PD_MAX_PAYLOAD * sizeof(u32) + 4];
+	unsigned int reg, cnt;
+	int ret;
+
+	mutex_lock(&cros_tcpc->lock);
+
+	cnt = msg ? pd_header_cnt(msg->header) * 4 : 0;
+
+	payload[0] = cnt + 2;
+	if (msg) {
+		payload[1] = msg->header & 0xff;
+		payload[2] = (msg->header >> 8) & 0xff;
+		memcpy(&payload[3], msg->payload, cnt);
+	} else {
+		payload[1] = 0;
+		payload[2] = 0;
+	}
+
+	ret = _cros_tcpc_write_raw(cros_tcpc, TCPC_TX_BYTE_CNT, payload,
+				   cnt + 3);
+	if (ret < 0)
+		goto out;
+
+	reg = (PD_RETRY_COUNT << TCPC_TRANSMIT_RETRY_SHIFT) |
+		(type << TCPC_TRANSMIT_TYPE_SHIFT);
+	ret = _cros_tcpc_write(cros_tcpc, TCPC_TRANSMIT, reg, 1);
+	if (ret < 0)
+		goto out;
+
+	ret = 0;
+out:
+	mutex_unlock(&cros_tcpc->lock);
+	return ret;
+}
+
+static void cros_tcpc_update_cc(struct tcpc_dev *tcpc)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	enum typec_cc_status cc1, cc2;
+	int ret;
+
+	ret = cros_tcpc_get_cc(tcpc, &cc1, &cc2);
+	if (ret == 0)
+		tcpm_cc_change(cros_tcpc->port, cc1, cc2);
+}
+
+static void cros_tcpc_update_power(struct tcpc_dev *tcpc)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	int power;
+
+	power = cros_tcpc_get_vbus(tcpc);
+	if (power < 0)
+		return;
+
+	if (power)
+		tcpm_vbus_on(cros_tcpc->port);
+	else
+		tcpm_vbus_off(cros_tcpc->port);
+}
+
+static int cros_tcpc_init(struct tcpc_dev *tcpc)
+{
+	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
+	unsigned long timeout = jiffies + msecs_to_jiffies(2000); /* XXX */
+	unsigned int reg;
+	int ret;
+
+	mutex_lock(&cros_tcpc->lock);
+
+	while (time_before_eq(jiffies, timeout)) {
+		ret = _cros_tcpc_read(cros_tcpc, TCPC_POWER_STATUS, &reg, 1);
+		if (ret < 0)
+			goto out;
+		if (!(reg & TCPC_POWER_STATUS_UNINIT))
+			break;
+		usleep_range(10000, 20000);
+	}
+	if (time_after(jiffies, timeout)) {
+		ret = -ETIMEDOUT;
+		goto out;
+	}
+
+	/* Clear all events */
+	ret = _cros_tcpc_write(cros_tcpc, TCPC_ALERT, 0xffff, 2);
+	if (ret < 0)
+		goto out;
+
+	if (cros_tcpc->controls_vbus)
+		reg = TCPC_POWER_STATUS_VBUS_PRES;
+	else
+		reg = 0;
+	ret = _cros_tcpc_write(cros_tcpc, TCPC_POWER_STATUS_MASK, reg, 1);
+	if (ret < 0)
+		goto out;
+
+	reg = TCPC_ALERT_TX_SUCCESS | TCPC_ALERT_TX_FAILED |
+		TCPC_ALERT_TX_DISCARDED | TCPC_ALERT_RX_STATUS |
+		TCPC_ALERT_RX_HARD_RST | TCPC_ALERT_CC_STATUS;
+	if (cros_tcpc->controls_vbus)
+		reg |= TCPC_ALERT_POWER_STATUS;
+	ret = _cros_tcpc_write(cros_tcpc, TCPC_ALERT_MASK, reg, 2);
+	if (ret < 0)
+		goto out;
+	ret = 0;
+out:
+	mutex_unlock(&cros_tcpc->lock);
+	return ret;
+}
+
 static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 {
 	struct cros_tcpc *cros_tcpc = dev_id;
-	unsigned int status, reg;
+	u16 status;
 
-	cros_tcpc_read(cros_tcpc, TCPC_ALERT, &status, 2);
+	if (cros_tcpc_read(cros_tcpc, TCPC_ALERT, &status, 2) < 0) {
+		dev_warn(cros_tcpc->dev, "Failed to read status register\n");
+		return IRQ_HANDLED;
+	}
 
 	/*
 	 * Clear alert status for everything except RX_STATUS, which shouldn't
@@ -386,57 +558,43 @@ static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 		cros_tcpc_write(cros_tcpc, TCPC_ALERT,
 				status & ~TCPC_ALERT_RX_STATUS, 2);
 
-	if (status & TCPC_ALERT_CC_STATUS) {
-		enum typec_cc_status cc1, cc2;
+	if (status & TCPC_ALERT_CC_STATUS)
+		cros_tcpc_update_cc(&cros_tcpc->tcpc);
 
-		cros_tcpc_read(cros_tcpc, TCPC_CC_STATUS, &reg, 1);
-
-		cc1 = tcpci_to_typec_cc((reg >> TCPC_CC_STATUS_CC1_SHIFT) &
-					TCPC_CC_STATUS_CC1_MASK,
-					reg & TCPC_CC_STATUS_TERM);	
-		cc2 = tcpci_to_typec_cc((reg >> TCPC_CC_STATUS_CC2_SHIFT) &
-					TCPC_CC_STATUS_CC2_MASK,
-					reg & TCPC_CC_STATUS_TERM);
-
-		tcpm_cc_change(cros_tcpc->port, cc1, cc2);
-	}
-
-	if (status & TCPC_ALERT_POWER_STATUS) {
-		cros_tcpc_read(cros_tcpc, TCPC_POWER_STATUS_MASK, &reg, 1);
-
-		if (reg == 0xff) {
-			/*
-			 * If power status mask has been reset, then the TCPC
-			 * has reset.
-			 */
-			tcpm_tcpc_reset(cros_tcpc->port);
-		} else {
-			cros_tcpc_read(cros_tcpc, TCPC_POWER_STATUS, &reg, 1);
-			if (reg & TCPC_POWER_STATUS_VBUS_PRES)
-				tcpm_vbus_on(cros_tcpc->port);
-			else
-				tcpm_vbus_off(cros_tcpc->port);
-		}
-	}
+	if (status & TCPC_ALERT_POWER_STATUS)
+		cros_tcpc_update_power(&cros_tcpc->tcpc);
 
 	if (status & TCPC_ALERT_RX_STATUS) {
 		struct pd_message msg;
-		unsigned int cnt = 0;
+		u8 rx_buffer[32];
+		int cnt;
 
 		memset(&msg, 0, sizeof(msg));
 
-		cros_tcpc_read(cros_tcpc, TCPC_RX_BYTE_CNT, &cnt, 1);
+		cros_tcpc_read(cros_tcpc, TCPC_RX_BYTE_CNT, rx_buffer,
+			       sizeof(rx_buffer));
 
-		cros_tcpc_read(cros_tcpc, TCPC_RX_HDR, &reg, 2);
-		msg.header = reg;
+		cnt = rx_buffer[0];
+		if (cnt < 2) {
+			dev_warn(cros_tcpc->dev, "Rx data too small (%d)\n",
+				 rx_buffer[0]);
+			goto skip;
+		}
 
-		if (WARN_ON(cnt > sizeof(msg.payload)))
+		msg.header = rx_buffer[1] | (rx_buffer[2] << 8);
+
+		cnt -= 2;
+		if (cnt > sizeof(msg.payload)) {
+			dev_warn(cros_tcpc->dev,
+				 "Payload register reports %d bytes in receive queue, maximum %ld\n",
+				 cnt, sizeof(msg.payload));
 			cnt = sizeof(msg.payload);
+		}
 
 		if (cnt > 0)
-			cros_tcpc_read(cros_tcpc, TCPC_RX_DATA, &msg.payload,
-				       cnt);
+			memcpy(msg.payload, &rx_buffer[3], cnt);
 
+skip:
 		/* Read complete, clear RX status alert bit */
 		cros_tcpc_write(cros_tcpc, TCPC_ALERT, TCPC_ALERT_RX_STATUS, 2);
 
@@ -452,7 +610,7 @@ static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 		tcpm_pd_transmit_complete(cros_tcpc->port, TCPC_TX_DISCARDED);
 	else if (status & TCPC_ALERT_TX_FAILED)
 		tcpm_pd_transmit_complete(cros_tcpc->port, TCPC_TX_FAILED);
-
+	
 	return IRQ_HANDLED;
 }
 
@@ -516,18 +674,25 @@ static int cros_tcpc_probe(struct platform_device *pdev)
 
 	dev_info(dev, "cros_tcpc: probe\n");
 
+	mutex_init(&cros_tcpc->lock);
+
 	platform_set_drvdata(pdev, cros_tcpc);
 	cros_tcpc->ec_device = ec_dev->ec_dev;
 	cros_tcpc->dev = dev;
 
 	cros_tcpc->tcpc.init = cros_tcpc_init;
 	cros_tcpc->tcpc.get_vbus = cros_tcpc_get_vbus;
+	cros_tcpc->tcpc.get_cc = cros_tcpc_get_cc;
 	cros_tcpc->tcpc.set_cc = cros_tcpc_set_cc;
 	cros_tcpc->tcpc.set_polarity = cros_tcpc_set_polarity;
 	cros_tcpc->tcpc.set_vconn = cros_tcpc_set_vconn;
+	cros_tcpc->tcpc.set_vbus = cros_tcpc_set_vbus;
 	cros_tcpc->tcpc.set_pd_rx = cros_tcpc_set_pd_rx;
 	cros_tcpc->tcpc.set_pd_header = cros_tcpc_set_pd_header;
 	cros_tcpc->tcpc.pd_transmit = cros_tcpc_pd_transmit;
+
+	cros_tcpc->mux.set = cros_tcpc_set_mux;
+	cros_tcpc->tcpc.mux = &cros_tcpc->mux;
 
 	err = cros_tcpc_parse_config(cros_tcpc);
 	if (err < 0)

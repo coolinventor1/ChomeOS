@@ -88,6 +88,24 @@
       "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8c4e87d_5f9543b8",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-04-19T21:06:29Z",
+      "side": 1,
+      "message": "This doesn\u0027t matter. The dwc3_qcom driver will be built into the kernel image, but based on device tree, the dwc3_ipq4019 will be used.",
+      "parentUuid": "a8c4e87d_39eaafef",
+      "revId": "3786746fc1f80a863af45ba24353d0b014de2b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

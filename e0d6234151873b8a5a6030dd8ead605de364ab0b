@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8821e4e4_77863add",
+        "filename": "drivers/firmware/google/acpi_utils.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-04-19T16:42:42Z",
+      "side": 1,
+      "message": "This symbol is namespaced very well considering it has global scope for the whole kernel. If this is truly just an ACPI helper it should be moved into the ACPI infrastructure.",
+      "revId": "e0d6234151873b8a5a6030dd8ead605de364ab0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_37e04274",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-04-19T16:42:42Z",
+      "side": 1,
+      "message": "ioremap_cache() appears to fail with a NULL return value (at last on x86). As such IS_ERR() usage above wouldn\u0027t trigger a failure when it should. It looks like the of_iomap() path below handles that case accordingly  as well as the ioremap_cache() call prior to this one.",
+      "revId": "e0d6234151873b8a5a6030dd8ead605de364ab0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_b78f12ec",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-04-19T16:42:42Z",
+      "side": 1,
+      "message": "indention is off",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 37
+      },
+      "revId": "e0d6234151873b8a5a6030dd8ead605de364ab0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

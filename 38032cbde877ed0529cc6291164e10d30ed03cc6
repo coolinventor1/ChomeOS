@@ -52,6 +52,24 @@
       "revId": "38032cbde877ed0529cc6291164e10d30ed03cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_f1ad1aaf",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-04-19T02:59:59Z",
+      "side": 1,
+      "message": "Oops..my bad.. It was overlooked.. Unfortunately the same change also got into upstream.. Will remove this unused helper in followup patch.",
+      "parentUuid": "8859e447_92d69972",
+      "revId": "38032cbde877ed0529cc6291164e10d30ed03cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

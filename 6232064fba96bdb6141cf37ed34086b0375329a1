@@ -1,0 +1,351 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_28d32f20",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "I\u0027d drop all of this and used dev_err, dev_info and dev_dbg directly.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_e585f036",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "I\u0027d put it at the end.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_a58be84a",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "Can we do i2c_transfer() with 2 messages instead?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_0581f42a",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "memcpy()?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_e8f027b2",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "If we really want to keep the level it shoudl be module option I think.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_457bfcfa",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "BIT(). But realistically, just report the state and let input core filter out duplicate events.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_257878fc",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "Extra parenthesis.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_6572801e",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "return -EINVAL;",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_c88f234f",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "devm_kzalloc()",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_089aab8c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "devm_input_allocate_device(\u0026client-\u003edev);",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_e89e677e",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "More verbose name?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_28a16fbc",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "Drop all of this, i2c core should set up client-\u003eirq properly.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_88c7db62",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "devm_request_threaded_irq()",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_c8e1e3ea",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "Just use IRQF_ONESHOT, let trigger type come from DT (or platform setup).",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_88f99b92",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "In the spirit of pure devm conversion I\u0027d install debugfs teardown as devm action (devm_add_action).",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_a8e61ffe",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "Not needed if using devm*",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_a838df21",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "We need to add DT device table too.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_083e2b0c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "I\u0027d drop \"Bus\" work from module description.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_e842e78d",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-20T16:59:23Z",
+      "side": 1,
+      "message": "\"GPLv2\" to match license notice.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

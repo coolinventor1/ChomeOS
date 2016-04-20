@@ -70,6 +70,30 @@
       "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ac1406_0ccad76b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2016-04-20T04:39:19Z",
+      "side": 1,
+      "message": "Yes, this function is only called from irq handler and it means there is a VBLANK/MSF interrupt. But disabling vblank is just masking the interrupt, so we are not sure whether the signal at the irq line still works. IMO, the signal is still valid as the dc is still scanning out data though the vblank is disabled. So we can not say that the VBLANK/MSF interrupt triggered right after enabling vblank means it is scanning out the memory we just queued. Maybe dc is just scanning out the memory queued before vblank is disabled and triggering the VBLANK interrupt at the time of enabling vblank.\n\nYes, if the scanout address matches the front buffer, it is being scanned out. But it does not means the newly committed frame is being scanned out. Please consider the following scene:\n\nThe Nth frame has all 3 Windows enabled, but the N+1 frame disables Window B/C and the front/back buffer for Window A has the same address. This is what I observed sometimes when enabling the vblank. In normal case, the memory for Window B/C will be released once the frame N+1 is scanned out.But the VBLANK interrupt for scanning out Nth frame may be received after setting up N+1 frame and enabling vblank, and  then the commit for frame N+1 will be finished as the address check in the \"tegra_dc_finish_page_flip\" is passed. Finally, it will cause the memory for Window B/C to be released early and in turn the EMEM error will happen.",
+      "parentUuid": "e8e420f9_7b363fde",
+      "range": {
+        "startLine": 1465,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 42
+      },
+      "revId": "2c6ba5f00b5f55be06faae5fa3d7b1aaecd9425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

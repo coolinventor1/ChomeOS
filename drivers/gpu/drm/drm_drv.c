@@ -405,8 +405,10 @@ long drm_ioctl(struct file *filp,
 		  file_priv->authenticated);
 
 	if ((nr >= DRM_CORE_IOCTL_COUNT) &&
-	    ((nr < DRM_COMMAND_BASE) || (nr >= DRM_COMMAND_END)))
+	    ((nr < DRM_COMMAND_BASE) || (nr >= DRM_COMMAND_END))) {
+		printk("DDD ioctl out of valid range nr = %u\n", nr);
 		goto err_i1;
+	}
 	if ((nr >= DRM_COMMAND_BASE) && (nr < DRM_COMMAND_END) &&
 	    (nr < DRM_COMMAND_BASE + dev->driver->num_ioctls)) {
 		u32 drv_size;
@@ -427,8 +429,10 @@ long drm_ioctl(struct file *filp,
 			asize = drv_size;
 
 		cmd = ioctl->cmd;
-	} else
+	} else {
+		printk("DDD ioctl out of valid range2 nr = %u\n", nr);
 		goto err_i1;
+	}
 
 	flags = ioctl->flags;
 	if (drm_master_relax) {
@@ -446,12 +450,16 @@ long drm_ioctl(struct file *filp,
 
 	if (!func) {
 		DRM_DEBUG("no function\n");
+		printk("DDD no ioctl function %u\n", nr);
 		retcode = -EINVAL;
 	} else if (((flags & DRM_ROOT_ONLY) && !capable(CAP_SYS_ADMIN)) ||
 		   ((flags & DRM_AUTH) && !drm_is_render_client(file_priv) && !file_priv->authenticated) ||
 		   ((flags & DRM_MASTER) && !file_priv->is_master) ||
 		   (!(flags & DRM_CONTROL_ALLOW) && (file_priv->minor->type == DRM_MINOR_CONTROL)) ||
 		   (!(flags & DRM_RENDER_ALLOW) && drm_is_render_client(file_priv))) {
+		printk("DDD access denied %u\n", nr);
+		if ((flags & DRM_MASTER) && !file_priv->is_master)
+			printk("DDD because master is required\n");
 		retcode = -EACCES;
 	} else {
 		if (cmd & (IOC_IN | IOC_OUT)) {
@@ -460,6 +468,7 @@ long drm_ioctl(struct file *filp,
 			} else {
 				kdata = kmalloc(asize, GFP_KERNEL);
 				if (!kdata) {
+					printk("DDD out of memory %u\n", nr);
 					retcode = -ENOMEM;
 					goto err_i1;
 				}
@@ -472,6 +481,7 @@ long drm_ioctl(struct file *filp,
 			if (copy_from_user(kdata, (void __user *)arg,
 					   usize) != 0) {
 				retcode = -EFAULT;
+				printk("DDD fault during copy from user %u\n", nr);
 				goto err_i1;
 			}
 		} else
@@ -484,11 +494,15 @@ long drm_ioctl(struct file *filp,
 			retcode = func(dev, kdata, file_priv);
 			mutex_unlock(&drm_global_mutex);
 		}
+		if (retcode < 0)
+			printk("DDD failed func %u retcode %d\n", nr, retcode);
 
 		if (cmd & IOC_OUT) {
 			if (copy_to_user((void __user *)arg, kdata,
-					 usize) != 0)
+					 usize) != 0) {
+				printk("DDD fault during copy to user %u\n", nr);
 				retcode = -EFAULT;
+			}
 		}
 	}
 

@@ -1,4 +1,4 @@
-#
+/#
 # Automatically generated file; DO NOT EDIT.
 # Linux/arm 3.18.0 Kernel Configuration
 #
@@ -3391,6 +3391,8 @@ CONFIG_CHROMEOS_OF_FIRMWARE=y
 #
 CONFIG_QCOM_GSBI=y
 # CONFIG_QCOM_PM is not set
+CONFIG_QCOM_SCM=y
+CONFIG_QCA_SCM_RESTART_REASON=y
 # CONFIG_SOC_TI is not set
 
 #
@@ -3677,7 +3679,6 @@ CONFIG_RAS=y
 #
 # CONFIG_FIRMWARE_MEMMAP is not set
 CONFIG_HAVE_ARM_SMCCC=y
-CONFIG_QCOM_SCM=y
 CONFIG_GOOGLE_FIRMWARE=y
 
 #

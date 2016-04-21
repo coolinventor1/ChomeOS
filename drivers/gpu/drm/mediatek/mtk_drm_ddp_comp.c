@@ -276,6 +276,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 		comp->clk = NULL;
 
 	type = mtk_ddp_matches[comp_id].type;
+	comp->type = type;
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;

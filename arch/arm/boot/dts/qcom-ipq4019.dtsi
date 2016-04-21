@@ -405,5 +405,9 @@
                                 usb2-host-discon-mask = <0x100>;
                         };
                 };
+
+                qcom,restart_reason {
+                        compatible        = "qcom,restart_reason";
+                };
 	};
 };

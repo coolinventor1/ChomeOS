@@ -78,7 +78,7 @@ struct mtk_ddp_comp_funcs {
 	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx,
 			  struct cmdq_rec *handle);
 	void (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,
-			     struct mtk_plane_state *pending,
+			     struct mtk_plane_pending_state *pending,
 			     struct cmdq_rec *handle);
 	void (*gamma_set)(struct mtk_ddp_comp *comp, u16 *r, u16 *g, u16 *b,
 			  uint32_t start, uint32_t size);
@@ -90,6 +90,7 @@ struct mtk_ddp_comp {
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
+	enum mtk_ddp_comp_type type;
 	const struct mtk_ddp_comp_funcs *funcs;
 	struct cmdq_base *cmdq_base;
 };
@@ -150,7 +151,7 @@ static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
 					     unsigned int idx,
-					     struct mtk_plane_state *pending,
+					     struct mtk_plane_pending_state *pending,
 					     struct cmdq_rec *handle)
 {
 	if (comp->funcs && comp->funcs->layer_config)

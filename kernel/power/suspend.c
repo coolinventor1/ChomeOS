@@ -40,6 +40,7 @@ unsigned int pm_suspend_global_flags;
 EXPORT_SYMBOL_GPL(pm_suspend_global_flags);
 
 static const struct platform_suspend_ops *suspend_ops;
+static const struct sysfreeze_ops *sfreeze_ops;
 static const struct platform_freeze_ops *freeze_ops;
 static DECLARE_WAIT_QUEUE_HEAD(suspend_freeze_wait_head);
 
@@ -53,6 +54,23 @@ void freeze_set_ops(const struct platform_freeze_ops *ops)
 	unlock_system_sleep();
 }
 
+void sysfreeze_set_ops(const struct sysfreeze_ops *ops)
+{
+	lock_system_sleep();
+	sfreeze_ops = ops;
+	unlock_system_sleep();
+}
+
+static void platform_freeze_enter(void)
+{
+	sfreeze_ops && sfreeze_ops->enter ? sfreeze_ops->enter() : 0;
+}
+
+static int platform_freeze_again(void)
+{
+	return sfreeze_ops && sfreeze_ops->again ? sfreeze_ops->again() : 0;
+}
+
 static void freeze_begin(void)
 {
 	suspend_freeze_state = FREEZE_STATE_NONE;
@@ -60,6 +78,8 @@ static void freeze_begin(void)
 
 static void freeze_enter(void)
 {
+	platform_freeze_enter();
+
 	spin_lock_irq(&suspend_freeze_lock);
 	if (pm_wakeup_pending())
 		goto out;
@@ -351,7 +371,17 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 	 */
 	if (state == PM_SUSPEND_FREEZE) {
 		trace_suspend_resume(TPS("machine_suspend"), state, true);
-		freeze_enter();
+		do {
+			freeze_enter();
+
+			/* > 0 means continue to freeze */
+			/* 0 means wake with no error */
+			/* < 0 means wake with error */
+
+			error = platform_freeze_again();
+
+		} while (error > 0);
+
 		trace_suspend_resume(TPS("machine_suspend"), state, false);
 		goto Platform_wake;
 	}

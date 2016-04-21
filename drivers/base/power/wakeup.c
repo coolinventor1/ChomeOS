@@ -28,7 +28,7 @@
 bool events_check_enabled __read_mostly;
 
 /* If set and the system is suspending, terminate the suspend. */
-static bool pm_abort_suspend __read_mostly;
+static int pm_abort_suspend __read_mostly;
 
 /*
  * Combined counters of registered wakeup events and wakeup events in progress.
@@ -812,13 +812,19 @@ bool pm_wakeup_pending(void)
 
 void pm_system_wakeup(void)
 {
-	pm_abort_suspend = true;
+	pm_abort_suspend++;
 	freeze_wake();
 }
 
 void pm_wakeup_clear(void)
 {
-	pm_abort_suspend = false;
+	pm_abort_suspend = 0;
+}
+
+void pm_wakeup_clear_last(void)
+{
+	if (pm_abort_suspend)
+		pm_abort_suspend--; 
 }
 
 void pm_set_wakeup_type(enum pm_wakeup_type type)

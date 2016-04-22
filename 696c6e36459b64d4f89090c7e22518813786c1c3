@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_f02c8248",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3920,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-22T04:29:28Z",
+      "side": 1,
+      "message": "Somehow seems wrong that the goto order wasn\u0027t changed?\n\n...oh, the next patch.  ;)",
+      "range": {
+        "startLine": 3920,
+        "startChar": 3,
+        "endLine": 3920,
+        "endChar": 13
+      },
+      "revId": "696c6e36459b64d4f89090c7e22518813786c1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

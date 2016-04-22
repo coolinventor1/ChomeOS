@@ -21,6 +21,10 @@
  * expensive.
  */
 
+#ifdef CONFIG_ACPI
+#include <linux/acpi.h>
+#include "../drivers/acpi/acpica/accommon.h"
+#endif
 #include <linux/delay.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
@@ -28,6 +32,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/printk.h>
+#include <linux/suspend.h>
 
 #define MYNAME "cros_ec_lpc"
 
@@ -348,7 +353,7 @@ static int cros_ec_lpc_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
-static int cros_ec_lpc_suspend(struct device *dev)
+static int cros_ec_lpc_suspend_noirq(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
@@ -357,6 +362,18 @@ static int cros_ec_lpc_suspend(struct device *dev)
 
 static int cros_ec_lpc_resume(struct device *dev)
 {
+	if (!pm_resume_via_firmware()) {
+		acpi_write_bit_register(ACPI_BITREG_SCI_ENABLE, 0);
+		acpi_write_bit_register(ACPI_BITREG_SCI_ENABLE, 1);
+
+		acpi_disable_all_gpes();
+		acpi_hw_enable_all_wakeup_gpes();
+	}
+	return 0;
+}
+
+static int cros_ec_lpc_resume_noirq(struct device *dev)
+{
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
 	return cros_ec_resume(ec_dev);
@@ -364,8 +381,9 @@ static int cros_ec_lpc_resume(struct device *dev)
 #endif
 
 const struct dev_pm_ops cros_ec_lpc_pm_ops = {
-	.suspend_noirq = cros_ec_lpc_suspend,
-	.resume_noirq = cros_ec_lpc_resume,
+	.suspend_noirq = cros_ec_lpc_suspend_noirq,
+	.resume = cros_ec_lpc_resume,
+	.resume_noirq = cros_ec_lpc_resume_noirq,
 };
 
 static struct platform_driver cros_ec_lpc_driver = {

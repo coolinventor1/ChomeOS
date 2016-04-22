@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_36e54252",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-22T16:16:32Z",
+      "side": 1,
+      "message": "No reason to copy these, I think.  In \u0027struct regulator_desc\u0027 you can see that they are marked const:\n\n const struct regulator_ops *ops;\n\n...thus they never change and can be freely shared.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "e3e557e3c74d0e36d19ae6e1d7eb86ac9f76c163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_76c7cabc",
+        "filename": "drivers/regulator/pwm-regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-22T16:16:32Z",
+      "side": 1,
+      "message": "These should have all been moved to const probably.  ...and in fact, could probably be __initconst (and pwm_regulator_init_table should have been init as should probe I think).",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "e3e557e3c74d0e36d19ae6e1d7eb86ac9f76c163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

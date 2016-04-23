@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_255a22fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-23T00:31:35Z",
+      "side": 1,
+      "message": "Blank line separator missing",
+      "revId": "9aab881b210d66afff1f3fc63f7dc18f782993c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_854fae3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-23T00:31:35Z",
+      "side": 1,
+      "message": "Blank line separator missing",
+      "revId": "9aab881b210d66afff1f3fc63f7dc18f782993c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_65238a85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-23T00:31:35Z",
+      "side": 1,
+      "message": "breaks autolink",
+      "range": {
+        "startLine": 35,
+        "startChar": 22,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "9aab881b210d66afff1f3fc63f7dc18f782993c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_85268e93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-04-23T00:31:35Z",
+      "side": 1,
+      "message": "Describe the issue this is supposed to fix.",
+      "revId": "9aab881b210d66afff1f3fc63f7dc18f782993c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

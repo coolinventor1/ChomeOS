@@ -1,0 +1,985 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_faf9f890",
+        "filename": "drivers/input/touchscreen/sur40.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "No need to modify this file at all. This change doesn\u0027t add sur40_buffer. There\u0027s no vb2_buffer in this file in our branch. Revert this file entirely.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_daf6b49f",
+        "filename": "drivers/media/dvb-frontends/rtl2832_sdr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/dev/s/. There\u0027s no dev here.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a34002e",
+        "filename": "drivers/media/dvb-frontends/rtl2832_sdr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/dev/s/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a393c25",
+        "filename": "drivers/media/dvb-frontends/rtl2832_sdr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/dev/s/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a3e880d",
+        "filename": "drivers/media/dvb-frontends/rtl2832_sdr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/dev/s/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a454c96",
+        "filename": "drivers/media/pci/cx23885/cx23885-vbi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add this back.\nstruct cx23885_dev *dev \u003d vb-\u003evb2_queue-\u003edrv_priv",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 1
+      },
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa529858",
+        "filename": "drivers/media/pci/cx23885/cx23885-video.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add back\nstruct cx23885_dev *dev \u003d vb-\u003evb2_queue-\u003edrv_priv;",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba313035",
+        "filename": "drivers/media/pci/cx88/cx88-blackbird.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file. This file still uses videobuf_buffer, not vb2_buffer.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a2eecd1",
+        "filename": "drivers/media/pci/cx88/cx88-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa2bb8c0",
+        "filename": "drivers/media/pci/cx88/cx88-dvb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da2874c7",
+        "filename": "drivers/media/pci/cx88/cx88-mpeg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 265,
+        "endChar": 20
+      },
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a86c00d",
+        "filename": "drivers/media/pci/cx88/cx88-vbi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a8bfc14",
+        "filename": "drivers/media/pci/cx88/cx88-video.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a90483d",
+        "filename": "drivers/media/pci/cx88/cx88.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert entire file.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da8194ef",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line back. Change all vbuf to sgt from the original code.\n\n/* may discard all previous data in sgt-\u003esgl */\nif (!dma_map_sg(\u0026solo_dev-\u003epdev-\u003edev, sgt-\u003esgl, sgt-\u003enents,\n    DMA_FROM_DEVICE))\n  return -ENOMEM;\nret \u003d solo_send_desc(solo_enc, solo_enc-\u003ejpeg_len, sgt,\n  vop_jpeg_offset(vh) - SOLO_JPEG_EXT_ADDR(solo_dev)\n  frame_size, SOLO_JPEG_EXT_ADDR(solo_dev),\n  SOLO_JPEG_EXT_SIZE(solo_dev));",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a6968f5",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/vbuf-\u003esgl, vbuf-\u003enents,/sgt-\u003esgl, sgt-\u003enents,/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a749ccc",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/vbuf-\u003esgl, vbuf-\u003enents,/sgt-\u003esgl, sgt-\u003enents,/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a6fe0fd",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line back. Change all vbuf to sgt of the original file.\n\n/* may discard all previous data in sgt-\u003esgl */\nif (!dma_map_sg(\u0026solo_dev-\u003epdev-\u003edev, sgt-\u003esgl, sgt-\u003enents,\n  DMA_FROM_DEVICE))\nret \u003d solo_send_desc(solo_enc, skip, sgt, frame_off, frame_size,",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3ad8800d",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/vbuf-\u003esgl, vbuf-\u003enents,/sgt-\u003esgl, sgt-\u003enents,/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1addbcfc",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/vbuf-\u003esgl, vbuf-\u003enents,/sgt-\u003esgl, sgt-\u003enents,/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7ae208bd",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add back\nbool send_even \u003d false;",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5ae744ca",
+        "filename": "drivers/media/pci/solo6x10/solo6x10-v4l2-enc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part (line 781-810) back.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_baec90ac",
+        "filename": "drivers/media/pci/sta2x11/sta2x11_vip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/v4l2_get_timestamp/do_gettimeofday/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9ae9cc9d",
+        "filename": "drivers/media/pci/tw68/tw68-video.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add back\nstruct sg_table *dma \u003d vb2_dma_sg_plane_desc(vb, 0);",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_daf35487",
+        "filename": "drivers/media/platform/blackfin/bfin_capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part back (line 327-330).",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a01a02d",
+        "filename": "drivers/media/platform/blackfin/bfin_capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part back (line 434-447).",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a065c44",
+        "filename": "drivers/media/platform/blackfin/bfin_capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part back (line 449-456).",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba15b064",
+        "filename": "drivers/media/platform/blackfin/bfin_capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert this part",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a126c79",
+        "filename": "drivers/media/platform/blackfin/bfin_capture.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert this",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa0f3850",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add this back\ndma_sync_single_for_device(\u0026ctx-\u003edev-\u003eplat_dev-\u003edev,\n  ctx-\u003ebitstream.paddr, ctx-\u003ebitstream.size,\n  DMA_TO_DEVICE);",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1aaf7c5c",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/meta/ts/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7ab4c8ac",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove flags and start.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5ab904a2",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove these two lines.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da0cf45e",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert this part (line 226-249)",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3aaa404d",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert\ns/meta/ts/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba9e502c",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove line 263-274. Keep original\nlist_add_tail(\u0026ts-\u003elist, \u0026ctx-\u003etimestamp_list);",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a9b8c3d",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line.\npic_stream_buffer_size \u003d CODA_MAX_FRAME_SIZE;",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_faa8d84f",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line. Remove payload and flags.\nstruct coda_timestamp *ts;",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_daa51477",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3ad360dd",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "s/meta/ts/ for these two lines.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1ad81cf4",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part (line 1844-1857)",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7acde834",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this part",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5ad2a4d5",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove 563-565.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_bac77014",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9ac42c11",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fac1f8ff",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "remove 580-583",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_dabeb47e",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a7c008d",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "remove 597-600",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a813cc4",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove \u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\ns/vb2_buffer/vb2_v4l2_buffer/",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a8688dc",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove 1075-1077",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba90100c",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "remove line 1155-1157",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5a8bc4e1",
+        "filename": "drivers/media/platform/coda/coda-common.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Remove line 1159-1163",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a8d4cf5",
+        "filename": "drivers/media/platform/coda/coda.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert\n\nrevert entire file",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa9a9827",
+        "filename": "drivers/media/platform/coda/coda.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da97d4fe",
+        "filename": "drivers/media/platform/coda/coda.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "revert",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a6520ed",
+        "filename": "drivers/media/platform/davinci/vpbe_display.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "Revert this line and change to the following:\nktime_get_ts(\u0026timevalue);\nlayer-\u003ecur_frm-\u003evb.timestamp.tv_sec \u003d\n  timevalue.tv_sec;\nlayer-\u003ecur_frm-\u003evb.timestamp.tv_usec \u003d\n  timevalue.tv_nsec / NSEC_PER_USEC;",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a6adcbb",
+        "filename": "drivers/media/platform/davinci/vpbe_display.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 1,
+      "message": "add this back\nstruct vpbe_fh *fh \u003d vb2_get_drv_priv(vb-\u003evb2_queue);",
+      "revId": "724ad8805d6bc763deec62b8752f2ab6bf30aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

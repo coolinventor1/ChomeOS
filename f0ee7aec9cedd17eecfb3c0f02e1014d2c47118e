@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba4810ad",
+        "filename": "drivers/media/pci/cx23885/cx23885-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 0,
+      "message": "add \"int rc;\" back",
+      "revId": "f0ee7aec9cedd17eecfb3c0f02e1014d2c47118e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a22dcec",
+        "filename": "drivers/media/pci/cx25821/cx25821-video.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 0,
+      "message": "Revert the entire file. If a file still uses old videobuf1 (not videobuf2), no need to change it at all.",
+      "revId": "f0ee7aec9cedd17eecfb3c0f02e1014d2c47118e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a17a88d",
+        "filename": "drivers/media/pci/cx25821/cx25821.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-24T10:58:01Z",
+      "side": 0,
+      "message": "Revert the entire file. No need to change this file.",
+      "revId": "f0ee7aec9cedd17eecfb3c0f02e1014d2c47118e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

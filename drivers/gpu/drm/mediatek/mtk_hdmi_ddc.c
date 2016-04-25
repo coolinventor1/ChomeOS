@@ -106,13 +106,17 @@ static inline unsigned int sif_read_mask(struct mtk_hdmi_ddc *ddc,
 
 static void ddcm_trigger_mode(struct mtk_hdmi_ddc *ddc, int mode)
 {
-	u32 val;
+	int timeout = 20 * 1000;
 
 	sif_write_mask(ddc, DDC_DDCMCTL1, DDCM_SIF_MODE_MASK,
 		       DDCM_SIF_MODE_OFFSET, mode);
 	sif_set_bit(ddc, DDC_DDCMCTL1, DDCM_TRI);
-	readl_poll_timeout(ddc->regs + DDC_DDCMCTL1, val, val & DDCM_TRI, 4,
-			   20000);
+	while (sif_bit_is_set(ddc, DDC_DDCMCTL1, DDCM_TRI)) {
+		timeout -= 2;
+		udelay(2);
+		if (timeout <= 0)
+			break;
+	}
 }
 
 static int mtk_hdmi_ddc_read_msg(struct mtk_hdmi_ddc *ddc, struct i2c_msg *msg)

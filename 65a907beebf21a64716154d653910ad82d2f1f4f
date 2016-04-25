@@ -206,6 +206,29 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_5a22a43b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "This is a mask? What does each bit stand for?",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_fafe180f",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -297,6 +320,23 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_5ae58450",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "The parameter is too generic and doesn\u0027t match the function name. Many functions in this file have the same problem.\n\nstatic int vp9_setup_buf(struct vdec_vp9_work_buf *inst_work_buf, struct vp9_dram_buf *vsi_mv_buf)",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_7a0328f4",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -342,6 +382,23 @@
       "writtenOn": "2016-04-24T13:43:43Z",
       "side": 1,
       "message": "Add an error log here.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_bacad0c2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "The parameter is too generic and doesn\u0027t match the function name.\n\nstatic bool vp9_is_sf_ref_fb(struct vdec_vp9_vsi *vsi, struct vdec_fb *fb)",
       "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -416,6 +473,40 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_fa7bb846",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "This is strange. If fb-\u003ebase_y.va !\u003d addr, shouldn\u0027t this function return NULL?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fad45866",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Should we clean node-\u003efb to NULL before moving to  vp9_add_to_fb_free_list?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_da14f425",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -427,6 +518,23 @@
       "writtenOn": "2016-04-24T13:43:43Z",
       "side": 1,
       "message": "Can fb \u003d\u003d NULL? That is, is it a bug if |fb| is NULL? If fb should not be NULL, remove the check.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_dad19475",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "return false;",
       "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -456,6 +564,97 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_3abfe023",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Remove struct vdec_vp9_inst *inst parameter. Not used.",
+      "range": {
+        "startLine": 252,
+        "startChar": 57,
+        "endLine": 252,
+        "endChar": 58
+      },
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1ac49cb2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Remove return parameter.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5abe2424",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Need function documentation to explain what |idx| and |new_idx| do. What |idx| will return?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7ab9683b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "The function name is not descriptive. Choose a better name. Maybe vp9_increase_fb_ref_cnt. It looks like the purpose is to increase the reference count of a frame buffer?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_bab3f05a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "*idx is always set to new_idx in this function. No need to make it a pointer. \n\nstatic void vp9_ref_cnt_fb(struct vdec_vp9_inst *inst, int old_idx, int new_idx)",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_7a3168e4",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -467,6 +666,57 @@
       "writtenOn": "2016-04-24T13:43:43Z",
       "side": 1,
       "message": "ARRAY_SIZE(inst-\u003ework_buf.sf_ref_buf)",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9ab0ac4f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Why sf_ref_fb related values are put in two different data structures? |used| is in vsi and base_y/base_c are in vdec_vp9_inst? That\u0027s not good.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_faad78f6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Document what this function returns. The function name is not descriptive. What kind of fb is this function trying to return? Maybe vp9_get_unused_sf_ref_fb?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba3c9072",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "|i| will be returned and the function is long. Use a more descriptive name. s/i/idx/",
       "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -524,6 +774,23 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_7a3208a3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/mem/mem_basy_y/\n\nThis function is long. Let\u0027s not use the same |mem| to mean two different variables.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_3ae08074",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -541,6 +808,24 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_daaa34dd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "I mean if this device can do 4k, check against 4096. If not, check against 1920?",
+      "parentUuid": "c8e03c3f_3ae08074",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_da223496",
         "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
         "patchSetId": 224
@@ -552,6 +837,670 @@
       "writtenOn": "2016-04-24T13:43:43Z",
       "side": 1,
       "message": "Use constants.\nUse VCODEC_DEC_4K_CODED_WIDTH and VCODEC_DEC_4K_CODED_HEIGHT?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a288033",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Move inst-\u003efrm_hdr.width \u003e 4096 check to the beginning of the function. Also, why this check is done in this function. It doesn\u0027t seem very related.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a39cc83",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Why do we need duplicated data structures in vdec_vp9_vsi.sf_ref_fb.fb and vdec_vp9_inst.work_buf.sf_ref_buf?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5a374490",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/mem/mem_base_c/",
+      "range": {
+        "startLine": 357,
+        "startChar": 3,
+        "endLine": 357,
+        "endChar": 4
+      },
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa5f38b6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "This function does more than reallocating work buf. Maybe s/vp9_realloc_work_buf/vp9_handle_resoultion_change/? Any better suggestion?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da5cf4c4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "We shouldn\u0027t set width and height if they are invalid. No? If we shouldn\u0027t, move the check to the beginning of the function.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a626c7f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "VCODEC_DEC_4K_CODED_WIDTH, VCODEC_DEC_4K_CODED_HEIHGT.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a51a0b3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/First/first",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a565caa",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/Later/later/",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a4b2803",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "What are these magic numbers? 64, 2, 36, and 16? Make them constant.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1aff7cc2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Clean the size back to 0.\nmem-\u003esize \u003d 0;",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9aeb8c03",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "For these three lines,\ns/inst-\u003ework_buf.mv_buf/mem/",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da4354ed",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "sz is unsigned int. s/unsigned long/unsigned int/",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3afa40d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "We should free the buffer if failed. Right?\nmtk_vcodec_mem_free(mem)",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a236043",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "add an error log.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1a281c1a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Is this a bug? If yes, mtk_vcodec_err\n\nUse a better comment. Which list is full?\ns/List Full/fb_disp_list full/ ?\nOr \"no available fb node\"?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7a1de8fa",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Need a function documentation because the function parameters in this file do not tell the reader anything about the function. What does vp9_swap_frm_bufs swap between?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba1770da",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Add some comments about what the following does. Can\u0027t understand the code.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fa11f8e5",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "How big is the width and height here? How often is vp9_swap_frm_bufs called? Why we are doing memcpy here? Does this affect the performance a lot?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_da0eb4c4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Is this a bug? If yes, mtk_vcodec_error",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9a142cd7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Add a single line comment about what the following does.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3acc00b3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "What does this line mean? Add some comments.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5adbc467",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Do we need this? Just use ctx-\u003eirq_status?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1ad13c4a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Make 0x10000 a constant in mtk_vcodec_dec.h. All encoder irq status are defined in mtk_vcodec_enc.h.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7ad68842",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "return (irq_status \u0026 0x10000);",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_bae01012",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/void */struct mtk_vcodec_ctx */. Try not using void * if possible.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_faea98ed",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Let\u0027s clean mtk_vcodec_mem as a good habit.\nmemset(\u0026mem, 0, sizeof(mem));",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9add4c5b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Why * 2? If there\u0027s a good reason, need a comment here.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3ab52013",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/vp9_free_handle/vp9_free_inst/ to be consistent with vp9_alloc_inst",
+      "range": {
+        "startLine": 559,
+        "startChar": 15,
+        "endLine": 559,
+        "endChar": 16
+      },
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_1abadc01",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "No need to declare mem. Also, the ownership of memory is a bit confusing if we copy the mtk_vcodec_mem.\n\nif (inst-\u003emem.va)\n  mtk_vcodec_mem_free(inst-\u003ectx, \u0026inst-\u003emem);",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_7aafa8c2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "What\u0027s proc? Use a better name.\n\nThis function is not used. Remove?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_9ac6ec86",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/----\u003e HW limitation/Check against HW limitation/",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5ab46413",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Should we do also these checks in the beginning of the function?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_5a50e4ab",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "VCODEC_DEC_4K_CODED_WIDTH, VCODEC_DEC_4K_CODED_HEIHGT.\nThere are four size checks in this file. Can we consolidate the check against size to a single place?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_ba65b08a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "VCODEC_DEC_4K_CODED_WIDTH, VCODEC_DEC_4K_CODED_HEIHGT.",
+      "range": {
+        "startLine": 603,
+        "startChar": 35,
+        "endLine": 603,
+        "endChar": 36
+      },
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_bac9309a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "Remove. Not much information offered.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_3a9ec092",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "What does this function do? Use a better name. What\u0027s proc?",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_fac3b875",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "What\u0027s show_exist? Use a better name.",
+      "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_dac0746c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_vp9_if.c",
+        "patchSetId": 224
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-25T01:43:00Z",
+      "side": 1,
+      "message": "s/NG/failed/? Try not using uncommon abbreviation",
       "revId": "65a907beebf21a64716154d653910ad82d2f1f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

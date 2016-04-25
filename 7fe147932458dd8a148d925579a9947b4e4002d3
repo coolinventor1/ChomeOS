@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c8e03c3f_c6c0996c",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-25T20:53:17Z",
+      "side": 1,
+      "message": "Carried from Oak. We don\u0027t want them in rockchip64, for sure. But we might want them in the generic arm64 flavor, as it\u0027s ostensibly our \"multiplatform\" config, right?",
+      "parentUuid": "c8e03c3f_2690656e",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "7fe147932458dd8a148d925579a9947b4e4002d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_0bba8c01",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-04-25T19:02:24Z",
       "side": 1,
       "message": "I think we want it even on this platform\n(should stay \u003dy in base.config for everyboard)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "7fe147932458dd8a148d925579a9947b4e4002d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_269ea592",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-25T20:53:17Z",
+      "side": 1,
+      "message": "Will fix. Thanks.",
+      "parentUuid": "c8e03c3f_0bba8c01",
       "range": {
         "startLine": 19,
         "startChar": 0,

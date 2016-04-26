@@ -46,6 +46,7 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 		}
 
 		DRM_DEBUG("IOMMU context initialized\n");
+		dev_info(drm->dev, "IOMMU context initialized\n");
 		drm_mm_init(&tegra->mm, 0, SZ_2G);
 	}
 
@@ -82,6 +83,7 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 	if (err < 0)
 		goto vblank;
 
+	dev_info(drm->dev, "initialized\n");
 	return 0;
 
 vblank:

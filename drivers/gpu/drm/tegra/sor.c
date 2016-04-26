@@ -1599,6 +1599,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, sor);
+	dev_info(&pdev->dev, "initialized\n");
 
 	return 0;
 }

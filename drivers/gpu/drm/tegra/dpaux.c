@@ -355,6 +355,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	mutex_unlock(&dpaux_lock);
 
 	platform_set_drvdata(pdev, dpaux);
+	dev_info(&pdev->dev, "initialized\n");
 
 	return 0;
 }

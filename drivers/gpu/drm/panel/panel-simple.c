@@ -260,6 +260,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc)
 		goto free_ddc;
 
 	dev_set_drvdata(dev, panel);
+	dev_info(dev, "initialized\n");
 
 	return 0;
 

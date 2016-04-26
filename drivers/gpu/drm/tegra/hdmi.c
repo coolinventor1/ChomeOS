@@ -1542,6 +1542,7 @@ static int tegra_hdmi_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, hdmi);
+	dev_info(&pdev->dev, "initialized\n");
 
 	return 0;
 }

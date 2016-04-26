@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e03c3f_e13ca473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-26T08:16:53Z",
+      "side": 1,
+      "message": "is this a fix up for \u0027CHROMIUM: sdio: Add MMC_CAP_SDIO_IRQ support\u0027?\nIf so, the title should be:\n\n\u0027FIXUP: CHROMIUM: sdio: Add MMC_CAP_SDIO_IRQ support\u0027\n\nWhen you upstream the patch, you should squash this fixup and the original patch into a single one.",
+      "revId": "93cfe2ba526d52fa9a05852d23b3a09cf045f631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8e03c3f_8137988f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-04-26T08:16:53Z",
+      "side": 1,
+      "message": "What does this CL fix? Please provide more context and description.",
+      "revId": "93cfe2ba526d52fa9a05852d23b3a09cf045f631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

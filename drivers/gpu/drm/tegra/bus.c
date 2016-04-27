@@ -48,7 +48,7 @@ int drm_host1x_device_init(struct drm_device *drm, struct host1x_device *device)
 	int err;
 
 	mutex_lock(&clients_lock);
-	list_for_each_entry_reverse(client, &clients, list) {
+	list_for_each_entry(client, &clients, list) {
 		if (client->ops && client->ops->init) {
 			client->parent = drm->dev;
 			err = client->ops->init(client);

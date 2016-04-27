@@ -1773,6 +1773,7 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 			 hwz->complete_index);
 		hwz->stats->fifo_full_stalls++;
 		spin_unlock_irqrestore(&hwz->fifo_lock, flags);
+		mutex_unlock(&hwz->cached_bufs_lock);
 		return -EBUSY;
 	}
 

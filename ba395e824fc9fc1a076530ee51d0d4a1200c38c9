@@ -16,6 +16,24 @@
       "revId": "ba395e824fc9fc1a076530ee51d0d4a1200c38c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_680cb785",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-04-27T10:28:10Z",
+      "side": 1,
+      "message": "I added mmu-\u003eflush here to invalidate the page directory base address. And yes you\u0027re right, we can do it later because the PDB is not changed in this function.",
+      "parentUuid": "48d9ad3d_a83ebf17",
+      "revId": "ba395e824fc9fc1a076530ee51d0d4a1200c38c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

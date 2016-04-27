@@ -31,7 +31,7 @@
 #include <soc/mediatek/cmdq.h>
 
 #define CMDQ_MAX_THREAD_COUNT		3 /* general, main, sub */
-#define CMDQ_MAX_TASK_IN_THREAD		2
+#define CMDQ_MAX_TASK_IN_THREAD		20
 
 #define CMDQ_INITIAL_CMD_BLOCK_SIZE	PAGE_SIZE
 #define CMDQ_INST_SIZE			8 /* instruction is 64-bit */
@@ -96,7 +96,7 @@
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
-#define CMDQ_JUMP_TO_BEGIN		0x8
+#define CMDQ_JUMP_PASS			CMDQ_INST_SIZE
 
 #define CMDQ_WFE_UPDATE			BIT(31)
 #define CMDQ_WFE_WAIT			BIT(15)
@@ -105,6 +105,8 @@
 #define CMDQ_EOC_IRQ_EN			BIT(0)
 
 #define CMDQ_ENABLE_MASK		BIT(0)
+
+#define CMDQ_OP_CODE_MASK		0xff000000
 
 struct cmdq_command {
 	struct cmdq	*cmdq;
@@ -431,7 +433,7 @@ static void cmdq_thread_reorder_task_array(struct cmdq_thread *thread,
 		task = thread->cur_task[to_id];
 		task_base = task->va_base;
 		if ((task_base[task->num_cmd - 1] == CMDQ_JUMP_BY_OFFSET) &&
-		    (task_base[task->num_cmd - 2] == CMDQ_JUMP_TO_BEGIN)) {
+		    (task_base[task->num_cmd - 2] == CMDQ_JUMP_PASS)) {
 			break; /* reach the last task */
 		}
 		to_id = (to_id + 1) % CMDQ_MAX_TASK_IN_THREAD;
@@ -675,7 +677,7 @@ static int cmdq_thread_force_remove_task(struct cmdq_task *task)
 			if ((exec_task_base[exec_task->num_cmd - 1] ==
 			     CMDQ_JUMP_BY_OFFSET) &&
 			    (exec_task_base[exec_task->num_cmd - 2] ==
-			     CMDQ_JUMP_TO_BEGIN)) {
+			     CMDQ_JUMP_PASS)) {
 				/* reached the last task */
 				break;
 			}
@@ -803,6 +805,23 @@ static int cmdq_task_insert_into_thread(struct cmdq_task *task)
 	return 0;
 }
 
+/* we assume tasks in the same display thread are waiting the same event. */
+static void cmdq_task_remove_wfe(struct cmdq_task *task)
+{
+	u32 wfe_option = CMDQ_WFE_UPDATE | CMDQ_WFE_WAIT | CMDQ_WFE_WAIT_VALUE;
+	u32 wfe_op = CMDQ_CODE_WFE << CMDQ_OP_CODE_SHIFT;
+	u32 *base = task->va_base;
+	int i;
+
+	for (i = 0; i < task->num_cmd; i += 2) {
+		if (base[i] == wfe_option &&
+		    (base[i + 1] & CMDQ_OP_CODE_MASK) == wfe_op) {
+			base[i] = CMDQ_JUMP_PASS;
+			base[i + 1] = CMDQ_JUMP_BY_OFFSET;
+		}
+	}
+}
+
 static int cmdq_task_exec_async(struct cmdq_task *task,
 				struct cmdq_thread *thread)
 {
@@ -879,6 +898,10 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 					task;
 			thread->task_count++;
 		} else {
+			if (thread == &cmdq->thread[0] ||
+			    thread == &cmdq->thread[1])
+				cmdq_task_remove_wfe(task);
+
 			err = cmdq_task_insert_into_thread(task);
 			if (err < 0) {
 				spin_unlock_irqrestore(
@@ -1714,7 +1737,7 @@ static int cmdq_rec_fill_command(struct cmdq_rec *rec,
 
 		/* JUMP to begin */
 		err = cmdq_rec_append_command(rec, CMDQ_CODE_JUMP, 0,
-					      CMDQ_INST_SIZE);
+					      CMDQ_JUMP_PASS);
 		if (err)
 			return err;
 

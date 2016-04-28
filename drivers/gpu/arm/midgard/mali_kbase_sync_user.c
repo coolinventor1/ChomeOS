@@ -112,13 +112,13 @@ int kbase_stream_create_fence(int tl_fd)
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 7, 0)
 	fd = get_unused_fd_flags(O_RDWR | O_CLOEXEC);
 	if (fd < 0) {
-		sync_file_put(fence);
+		fput(fence->file);
 		goto out;
 	}
 #else
 	fd = get_unused_fd();
 	if (fd < 0) {
-		sync_file_put(fence);
+		fput(fence->file);
 		goto out;
 	}
 
@@ -134,7 +134,7 @@ int kbase_stream_create_fence(int tl_fd)
 #endif  /* LINUX_VERSION_CODE >= KERNEL_VERSION(3, 7, 0) */
 
 	/* bind fence to the new fd */
-	sync_file_install(fence, fd);
+	fd_install(fd, fence->file);
 
  out:
 	fput(tl_file);
@@ -150,7 +150,7 @@ int kbase_fence_validate(int fd)
 	if (!fence)
 		return -EINVAL;
 
-	sync_file_put(fence);
+	fput(fence->file);
 	return 0;
 }
 

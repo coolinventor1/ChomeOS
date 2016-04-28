@@ -1188,7 +1188,7 @@ int kbase_process_soft_job(struct kbase_jd_atom *katom)
 		KBASE_DEBUG_ASSERT(katom->fence != NULL);
 		katom->event_code = kbase_fence_trigger(katom, katom->event_code == BASE_JD_EVENT_DONE ? 0 : -EFAULT);
 		/* Release the reference as we don't need it any more */
-		sync_file_put(katom->fence);
+		fput(katom->fence->file);
 		katom->fence = NULL;
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
@@ -1337,13 +1337,13 @@ void kbase_finish_soft_job(struct kbase_jd_atom *katom)
 		if (katom->fence) {
 			kbase_fence_trigger(katom, katom->event_code ==
 					BASE_JD_EVENT_DONE ? 0 : -EFAULT);
-			sync_file_put(katom->fence);
+			fput(katom->fence->file);
 			katom->fence = NULL;
 		}
 		break;
 	case BASE_JD_REQ_SOFT_FENCE_WAIT:
 		/* Release the reference to the fence object */
-		sync_file_put(katom->fence);
+		fput(katom->fence->file);
 		katom->fence = NULL;
 		break;
 #endif				/* CONFIG_SYNC */

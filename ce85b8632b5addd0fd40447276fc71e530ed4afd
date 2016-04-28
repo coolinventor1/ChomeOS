@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480b6d61_24792884",
+        "filename": "drivers/media/pci/cx23885/cx23885-video.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-28T07:25:37Z",
+      "side": 1,
+      "message": "revert",
+      "revId": "ce85b8632b5addd0fd40447276fc71e530ed4afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_04bea40f",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-28T07:25:37Z",
+      "side": 1,
+      "message": "s/coda_buffer_meta/coda_timestamp/",
+      "revId": "ce85b8632b5addd0fd40447276fc71e530ed4afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_44370ca1",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-28T07:25:37Z",
+      "side": 1,
+      "message": "add back blank line",
+      "revId": "ce85b8632b5addd0fd40447276fc71e530ed4afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_8441f4fd",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-28T07:25:37Z",
+      "side": 1,
+      "message": "s/coda_buffer_meta/coda_timestamp/",
+      "revId": "ce85b8632b5addd0fd40447276fc71e530ed4afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_64469015",
+        "filename": "drivers/media/platform/coda/coda-bit.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-28T07:25:37Z",
+      "side": 1,
+      "message": "add back blank line",
+      "range": {
+        "startLine": 1803,
+        "startChar": 24,
+        "endLine": 1803,
+        "endChar": 31
+      },
+      "revId": "ce85b8632b5addd0fd40447276fc71e530ed4afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

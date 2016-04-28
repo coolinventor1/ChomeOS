@@ -84,6 +84,23 @@
     },
     {
       "key": {
+        "uuid": "68a4b1ba_77357f35",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "Can we also drop extra parentheses here and elsewhere?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_a58be84a",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -236,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "08edf5c9_a25a243e",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "Not too strong, if you want to keep it then you need to xor old and new state and only report changes. Right now you send duplicates for key that is kept pressed.",
+      "parentUuid": "480b6d61_95cac47c",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_257878fc",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -375,6 +410,58 @@
     },
     {
       "key": {
+        "uuid": "08edf5c9_02585845",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "Yes, a descriptive string. Something like \"AtmegaXX Capacitive Buttons\".",
+      "parentUuid": "480b6d61_9822f9ef",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "682111e2_d22571fb",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "Abort if there are no OF node?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68a4b1ba_37ee979c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "This should be \"linux,keycodes\". \"linux,\" because key-codes are linux-specific, and \"keycodes\" to match other dirvers.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_28a16fbc",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -410,6 +497,30 @@
       "side": 1,
       "message": "I tried dropping all of this but got this error output:\n[    2.044325] input: atmegaxx_captouch as /devices/soc/78b8000.i2c/i2c-1/1-0051/input/input0\n[    2.049734] atmegaxx_captouch 1-0051: atmegaxx_captouch_probe: failed to allocate irq 0, error:-22\n[    2.087924] atmegaxx_captouch: probe of 1-0051 failed with error -22\n\nThe \"irq 0\" suggests i2c core is not setting up the IRQ properly for some reason. I suspect something is missing from the atmegaxx_captouch@51 entry in arch/arm/boot/dts/qcom-ipq4019-gale.dts . Still investigating.\n\nBTW, I\u0027ve removed \"irq\" field in the atmegaxx data structure and replace all references with \"client-\u003eirq\" in the next version.",
       "parentUuid": "c8e03c3f_28a16fbc",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e84d01b0_990ccc86",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "The device has to have \"interrupts\" property instead of \"gpios\" that it has now.",
+      "parentUuid": "480b6d61_f84a2544",
       "range": {
         "startLine": 373,
         "startChar": 0,
@@ -527,6 +638,24 @@
     },
     {
       "key": {
+        "uuid": "08edf5c9_22659435",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "Very simple, see drivers/input/touchscreen/elants_i2c.c for example.",
+      "parentUuid": "480b6d61_a97331d6",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_a8e61ffe",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -603,6 +732,24 @@
       "side": 1,
       "message": "\"DT\" means Device Tree.  I initially assumed you meant struct of_device_id...but then I discovered \"driver.of_match_table\".\nPlease take another look to make sure you meant the former.",
       "parentUuid": "c8e03c3f_a838df21",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4880cd13_b01ff9f8",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:44:12Z",
+      "side": 1,
+      "message": "We need to have:\n\n#ifdef CONFIG_OF\nstatic const struct of_device_id atmegaxx_captouch_of_id[] \u003d {\n        { .compatible \u003d \"atmel,atmegaxx_captouch\" },\n        { /* sentinel */ }\n};\nMODULE_DEVICE_TABLE(of, atmegaxx_captouch_of_id);\n#endif\n\nand then in atmegaxx_captouch_driver do:\n\n.of_match_table \u003d of_match_ptr(atmegaxx_captouch_of_id),\n\nand you need to adjust DTS accordingly for the new compat string.",
+      "parentUuid": "480b6d61_a350724f",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

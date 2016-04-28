@@ -271,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_d02f02e5",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "ACK - I noticed the duplicate \"pressed\" events last night while staring at this code trying to unravel the logic. Symmetry in the logic was missing and it bugged me.\n\nI\u0027ll add a note to patch #4 to remind me.",
+      "parentUuid": "08edf5c9_a25a243e",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_257878fc",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -334,6 +352,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "devm_kzalloc()",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_307766f4",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_c88f234f",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -428,6 +464,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_70dbaefe",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "ACK - will add in next patch and add comment to patch #4.",
+      "parentUuid": "08edf5c9_02585845",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "682111e2_d22571fb",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -445,6 +499,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_70028e30",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "In theory if the device \"default state just worked\", this driver wouldn\u0027t need any of the DT node parameters. At least that\u0027s what I thought late last night. After some sleep and coffee, I noticed default value for num_of_buttons is Zero. So yes, abort seems like the right action.",
+      "parentUuid": "682111e2_d22571fb",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a4b1ba_37ee979c",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -456,6 +528,24 @@
       "writtenOn": "2016-04-28T18:44:12Z",
       "side": 1,
       "message": "This should be \"linux,keycodes\". \"linux,\" because key-codes are linux-specific, and \"keycodes\" to match other dirvers.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_30fc064e",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "ACK - carried this comment forward to patch #4.",
+      "parentUuid": "68a4b1ba_37ee979c",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -521,6 +611,30 @@
       "side": 1,
       "message": "The device has to have \"interrupts\" property instead of \"gpios\" that it has now.",
       "parentUuid": "480b6d61_f84a2544",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_70896eda",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "Instead of?!! Thank you!\n\nConfirms my suspicion: When I \"discovered\" interrupt-parent property I wondered why gpios was needed.",
+      "parentUuid": "e84d01b0_990ccc86",
       "range": {
         "startLine": 373,
         "startChar": 0,
@@ -656,6 +770,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_1090eafb",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "ACK - moving comment to patch #4.",
+      "parentUuid": "08edf5c9_22659435",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_a8e61ffe",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -750,6 +882,24 @@
       "side": 1,
       "message": "We need to have:\n\n#ifdef CONFIG_OF\nstatic const struct of_device_id atmegaxx_captouch_of_id[] \u003d {\n        { .compatible \u003d \"atmel,atmegaxx_captouch\" },\n        { /* sentinel */ }\n};\nMODULE_DEVICE_TABLE(of, atmegaxx_captouch_of_id);\n#endif\n\nand then in atmegaxx_captouch_driver do:\n\n.of_match_table \u003d of_match_ptr(atmegaxx_captouch_of_id),\n\nand you need to adjust DTS accordingly for the new compat string.",
       "parentUuid": "480b6d61_a350724f",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_b06c76f9",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "Sort of Done. :)\n\nLooks like you didn\u0027t see the proposed code in patch #4. It\u0027s pretty close to what you proposed above. I\u0027ll clean up details to mimic your example better. Cloning your comment into patch #4 so outstanding items are more obvious.\n\nTHANKS! :)",
+      "parentUuid": "4880cd13_b01ff9f8",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,57 @@
     },
     {
       "key": {
+        "uuid": "08edf5c9_e230acda",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:49:53Z",
+      "side": 1,
+      "message": "ARRAY_SIZE(msg)",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8594975_37630fa3",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:49:53Z",
+      "side": 1,
+      "message": "You want to check:\n\nif (error !\u003d ARRAY_SIZE(msg))\n        return error \u003c 0 ? error : -EIO;",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e84d01b0_d98814d9",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T18:49:53Z",
+      "side": 1,
+      "message": "Can we just say \"3\" [bytes] here?",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480b6d61_6417b042",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4

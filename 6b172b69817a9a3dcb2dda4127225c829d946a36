@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "480b6d61_24a00804",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T07:25:17Z",
+      "side": 1,
+      "message": "oops...forgot to clean this up...if the #else code works, I can drop this.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480b6d61_6417b042",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4

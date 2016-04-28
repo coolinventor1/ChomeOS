@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480b6d61_6417b042",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T06:15:31Z",
+      "side": 1,
+      "message": "client-\u003eirq probably shouldn\u0027t be zero. :(\n\n[    2.044325] input: atmegaxx_captouch as /devices/soc/78b8000.i2c/i2c-1/1-0051/input/input0\n[    2.049734] atmegaxx_captouch 1-0051: atmegaxx_captouch_probe: failed to allocate irq 0, error:-22\n[    2.087924] atmegaxx_captouch: probe of 1-0051 failed with error -22",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_241da864",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T06:15:31Z",
+      "side": 1,
+      "message": "dmitry, is this what you had in mind for DT table?",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_4418ac74",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T06:15:31Z",
+      "side": 1,
+      "message": "Can haz DT dox plz? :)\n\ncheck_patch.sh warns here:\n            WARNING: DT compatible string \"atmegaxx_captouch\" appears un-documented -- check ./Documentation/devicetree/bindings/\n            #460: FILE: drivers/input/misc/atmegaxx_captouch.c:403:\n            +           .compatible \u003d \"atmegaxx_captouch\",",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

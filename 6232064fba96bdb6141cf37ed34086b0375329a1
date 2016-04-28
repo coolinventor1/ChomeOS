@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48d9ad3d_0e7413ec",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_28d32f20",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_e585f036",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "I\u0027d put it at the end.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_ce85cbbe",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_e585f036",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_d5b56c42",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "(len+2 * sizeof(*atmegaxx-\u003exfer_buf)) is ridiculously misleading. It\u0027s so easy to overlook the \"*\" in front of atmegaxx.\n\nxfer_buf is an array of u8. I\u0027m making this \"len+2\".\n\ndone.",
+      "parentUuid": "c8e03c3f_a58be84a",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_0581f42a",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "memcpy()?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_ceaceb48",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_0581f42a",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_3582f862",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_e8f027b2",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_457bfcfa",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -110,6 +212,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "BIT(). But realistically, just report the state and let input core filter out duplicate events.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_95cac47c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "This system doesn\u0027t have extra CPU to burn. Only 700Mhz. This _looks_ much more efficient than sending an input event for all 8 buttons on each interrupt (even if the state isn\u0027t changing). Do you have a strong preference for sending everything to input core or just want this simplified?",
+      "parentUuid": "c8e03c3f_457bfcfa",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_b8a25da8",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_6572801e",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_c88f234f",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -184,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_78359535",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_089aab8c",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_e89e677e",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -195,6 +351,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "More verbose name?",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_9822f9ef",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "atmegaxx_multi_captouch? :D\n\nIs this supposed to be a descriptive string like MODULE_DESCRIPTION() or something shorter than that?",
+      "parentUuid": "c8e03c3f_e89e677e",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -224,6 +398,30 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_f84a2544",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "I tried dropping all of this but got this error output:\n[    2.044325] input: atmegaxx_captouch as /devices/soc/78b8000.i2c/i2c-1/1-0051/input/input0\n[    2.049734] atmegaxx_captouch 1-0051: atmegaxx_captouch_probe: failed to allocate irq 0, error:-22\n[    2.087924] atmegaxx_captouch: probe of 1-0051 failed with error -22\n\nThe \"irq 0\" suggests i2c core is not setting up the IRQ properly for some reason. I suspect something is missing from the atmegaxx_captouch@51 entry in arch/arm/boot/dts/qcom-ipq4019-gale.dts . Still investigating.\n\nBTW, I\u0027ve removed \"irq\" field in the atmegaxx data structure and replace all references with \"client-\u003eirq\" in the next version.",
+      "parentUuid": "c8e03c3f_28a16fbc",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_88c7db62",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -235,6 +433,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "devm_request_threaded_irq()",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_587371a1",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_88c7db62",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -258,6 +474,24 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_c33e5619",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_c8e1e3ea",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_88f99b92",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -269,6 +503,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "In the spirit of pure devm conversion I\u0027d install debugfs teardown as devm action (devm_add_action).",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_a97331d6",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Can I defer this to a follow up patch?\nOr is this really trivial to implement? I don\u0027t know anything about devm_add_action().",
+      "parentUuid": "c8e03c3f_88f99b92",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -298,6 +550,30 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_23176295",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_a8e61ffe",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 17
+      },
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_a838df21",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -309,6 +585,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "We need to add DT device table too.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_a350724f",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "\"DT\" means Device Tree.  I initially assumed you meant struct of_device_id...but then I discovered \"driver.of_match_table\".\nPlease take another look to make sure you meant the former.",
+      "parentUuid": "c8e03c3f_a838df21",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -332,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "480b6d61_8383aedb",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_083e2b0c",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_e842e78d",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 1
@@ -343,6 +655,24 @@
       "writtenOn": "2016-04-20T16:59:23Z",
       "side": 1,
       "message": "\"GPLv2\" to match license notice.",
+      "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_635faa63",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T05:49:27Z",
+      "side": 1,
+      "message": "\"GPL v2\" Done.",
+      "parentUuid": "c8e03c3f_e842e78d",
       "revId": "6232064fba96bdb6141cf37ed34086b0375329a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

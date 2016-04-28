@@ -121,6 +121,40 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_f02b1e22",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T22:10:48Z",
+      "side": 1,
+      "message": "Could you change this to of_property_read_bool() please?",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_d0bee2e3",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T22:10:48Z",
+      "side": 1,
+      "message": "I wonder if we actually need this property. Can we use:\n\natmegaxx-\u003enum_of_buttonds \u003d of_property_count_elems_of_size(node, \"linux,keycodes\", sizeof(u32));\n\ninstead? We should probably check if number does not exceed 8 as well.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_50ff9244",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -132,6 +166,23 @@
       "writtenOn": "2016-04-28T21:10:10Z",
       "side": 1,
       "message": "dtor on patch #1:\nThis should be \"linux,keycodes\". \"linux,\" because key-codes are linux-specific, and \"keycodes\" to match other dirvers.\n￼",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_50cb1283",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-28T22:10:48Z",
+      "side": 1,
+      "message": "I would not have this check.",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

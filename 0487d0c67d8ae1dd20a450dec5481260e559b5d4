@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480b6d61_b83d38ae",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-04-28T12:08:42Z",
+      "side": 1,
+      "message": "Maybe you should move these statement into below \u0027else\u0027 block because it should not remove wfe when curr_pa reach end_pa.",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 30
+      },
+      "revId": "0487d0c67d8ae1dd20a450dec5481260e559b5d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

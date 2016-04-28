@@ -1,0 +1,993 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48d9ad3d_54522a04",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably these should be common for all ARM64?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_f44a5e44",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably this should be common for all ARM64?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_9425929d",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "This is not platform specific.  Please enable.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_d4363ad7",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Sadness.  This is useless on ARM64 which uses PSCI.  Please disable for all arm64.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_3474c68b",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably this should be common for all ARM64?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_54794a82",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably this should be common for all ARM64?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_d41c7a06",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "How did you decide which errata to keep and which to drop?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_54bf8ae0",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "I\u0027d probably turn this on, or we can do it later.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 38
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_b4cd3699",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Probably all of this stuff should be in base.  Not arch specific, right?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 22
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_f4c7be72",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Want this one",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 31
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_b4945655",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably we could turn this on now since presumably we\u0027ll want it.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_34884632",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Probably not needed on Rockchip?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 22
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_7482ce11",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Don\u0027t need on Rockchip.  We don\u0027t have TI PALMAS series PMICs.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 20
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_9487521f",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Don\u0027t need this on Rockchip.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 16
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_8899f680",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Do we need this on Rockchip?  I don\u0027t know of any LEDs controlled by the AP.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 18
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_a89eba64",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Probably not needed on Rockchip.  I presume MT is mediatek and PALMAS is some other type of PMIC we don\u0027t have.",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 19
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_e89fe25e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "No ARM64 devices should have this.  Only old ARM32 ones.  Basically zero chance we\u0027ll ever use it again since it had a bunch of problems.",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 21
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_08ade698",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Pretty sure we don\u0027t have this on any Rockchip devices.",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 21
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_28aaaa80",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "This is mediatek.  Take out of Rockchip.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 16
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_e8c60259",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Rockchip devices don\u0027t have a PS2 port.  Don\u0027t know if any ARM64 devices in existence do...",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 29
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_28c1ca3e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Don\u0027t need mediatek stuff in Rockchip.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_e8cd226f",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably we want this on, at least eventually.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_084ec6b1",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Presumably this should be in base config, or removed?\n\nI think for 3.18 the arm64 configs have this on but have a blocking bug to turn it off.\n\nIdeally we\u0027d have a better way to turn this on for developers or during early development.",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 18
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_a8d6bad3",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "This probably should have been \u003dm for armel to match everyone else.  Then this would be in base.config.",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_28e2aaaf",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "None of these are present on Rockchip I think.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_c8013e2b",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Not on Rockchip.",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 27
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_a8edda9d",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "No arm64 has",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 27
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_08fc064e",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Not on Rockchip.",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 27
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_28f9ca5d",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Should be off, or in base.config",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 37
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_48952ef3",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Super useful for developers, but should be off.",
+      "range": {
+        "startLine": 603,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 35
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_e88522be",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Pretty sure this should be off for arm64.  PSCI.",
+      "range": {
+        "startLine": 604,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_68c112f4",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Curious why we need this instead of arch timers.",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_88b65699",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Not on Rockchip.",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_68f3d283",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "None of these are present on Rockchip.",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 619,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_a8bb1a81",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Not on Rockchip.",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "889ba58c_01ff6a12",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Seems unlikely we need this on Rockchip",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 17
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08a7b5d2_5dad5b40",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Start off until someone needs this, at least for Rockchip.",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 21
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8b03d0c_3bfcd74d",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Start off until someone needs this, at least for Rockchip.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_74264e5a",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we use an old 98090 on any ARM64 devices, but I could be wrong.",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48be0de4_f78e8036",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Start off until someone needs this, at least for Rockchip.",
+      "range": {
+        "startLine": 708,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_342cc63a",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "I don\u0027t think we use an old 98090 on any ARM64 devices, but I could be wrong.",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 34
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48be0de4_f7b560e0",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Don\u0027t need this for Rockchip.  Having it in arm-generic doesn\u0027t hurt.\n\nOr make it \u003dm everywhere and it will percolate into base.config, right?",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 20
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_f4541ebc",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 1,
+      "message": "Not arch specific.  Enable?",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 42
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

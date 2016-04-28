@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48d9ad3d_5404ea04",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 2539,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 0,
+      "message": "Should stay in common I think.  This config just enables other configs to show up, and we don\u0027t enable any of those other configs.  When I turn this off for rockchip64, the diff looks like:\n\n \u003c # CONFIG_V4L_PLATFORM_DRIVERS is not set\n ---\n \u003e CONFIG_V4L_PLATFORM_DRIVERS\u003dy\n \u003e # CONFIG_SOC_CAMERA is not set",
+      "range": {
+        "startLine": 2539,
+        "startChar": 0,
+        "endLine": 2539,
+        "endChar": 40
+      },
+      "revId": "0d981f3f0c8c6934aba158d55a52c59c736422f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48d9ad3d_7412ce53",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T18:08:31Z",
+      "side": 0,
+      "message": "Any reason why this is off for rockchip64?  Doesn\u0027t seem platform specific.",
+      "range": {
+        "startLine": 2558,
+        "startChar": 0,
+        "endLine": 2558,
+        "endChar": 26
+      },
+      "revId": "0d981f3f0c8c6934aba158d55a52c59c736422f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0816d58f_25c76e24",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-04-28T00:06:03Z",
+      "side": 0,
+      "message": "Leave this off in rockchip64 until we have some reason to believe we want it.\n\nhttp://crbug.com/607371\n\n          If in doubt, say N.",
+      "range": {
+        "startLine": 2587,
+        "startChar": 0,
+        "endLine": 2587,
+        "endChar": 46
+      },
+      "revId": "e26c52ee51bfead5aa1c0aaa1fa87aa4104692db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

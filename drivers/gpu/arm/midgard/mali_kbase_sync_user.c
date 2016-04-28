@@ -99,7 +99,7 @@ int kbase_stream_create_fence(int tl_fd)
 		goto out;
 	}
 
-	fence = sync_file_create("mali_fence", pt);
+	fence = sync_file_create(pt);
 	if (!fence) {
 		fence_put(pt);
 		fd = -EFAULT;

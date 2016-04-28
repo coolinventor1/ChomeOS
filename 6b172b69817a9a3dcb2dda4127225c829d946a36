@@ -70,6 +70,74 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_706dee21",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "As Dmitry noticed too:\nUse (A ^ B) \u0026 BIT(i) to detect change in state.\nThen use (A \u0026 BIT(i)) to report BTN state.\nThen set B \u003d A (already done in line 276 below)",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_b0d0f6da",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "Per dtor patch#1 comment: this should be more descriptive\ne.g. \"AtmegaXX Capacitive Button Controller\"",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_90ecdaa0",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "[response to dtor comment on patch #1]\nIn theory if the device \"default state just worked\", this driver wouldn\u0027t need any of the DT node parameters. At least that\u0027s what I thought late last night. After some sleep and coffee, I noticed default value for num_of_buttons is Zero. \n\nWill change this to abort if !node.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_50ff9244",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "dtor on patch #1:\nThis should be \"linux,keycodes\". \"linux,\" because key-codes are linux-specific, and \"keycodes\" to match other dirvers.\n￼",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480b6d61_6417b042",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -81,6 +149,23 @@
       "writtenOn": "2016-04-28T06:15:31Z",
       "side": 1,
       "message": "client-\u003eirq probably shouldn\u0027t be zero. :(\n\n[    2.044325] input: atmegaxx_captouch as /devices/soc/78b8000.i2c/i2c-1/1-0051/input/input0\n[    2.049734] atmegaxx_captouch 1-0051: atmegaxx_captouch_probe: failed to allocate irq 0, error:-22\n[    2.087924] atmegaxx_captouch: probe of 1-0051 failed with error -22",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_f0bb1e84",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "dtor: In the spirit of pure devm conversion I\u0027d install debugfs teardown as devm action (devm_add_action).\n￼\nVery simple, see drivers/input/touchscreen/elants_i2c.c for example.\n￼",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +189,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_90717ad3",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "We need to have:\n#ifdef CONFIG_OF\nstatic const struct of_device_id atmegaxx_captouch_of_id[] \u003d {\n        { .compatible \u003d \"atmel,atmegaxx_captouch\" },\n        { /* sentinel */ }\n};\nMODULE_DEVICE_TABLE(of, atmegaxx_captouch_of_id);\n#endif\nand then in atmegaxx_captouch_driver do:\n.of_match_table \u003d of_match_ptr(atmegaxx_captouch_of_id),\nand you need to adjust DTS accordingly for the new compat string.",
+      "parentUuid": "480b6d61_241da864",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480b6d61_4418ac74",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -115,6 +218,24 @@
       "writtenOn": "2016-04-28T06:15:31Z",
       "side": 1,
       "message": "Can haz DT dox plz? :)\n\ncheck_patch.sh warns here:\n            WARNING: DT compatible string \"atmegaxx_captouch\" appears un-documented -- check ./Documentation/devicetree/bindings/\n            #460: FILE: drivers/input/misc/atmegaxx_captouch.c:403:\n            +           .compatible \u003d \"atmegaxx_captouch\",",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_d0670214",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-28T21:10:10Z",
+      "side": 1,
+      "message": "In case it\u0027s not clear - this is a request for Daniel (original author)",
+      "parentUuid": "480b6d61_4418ac74",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

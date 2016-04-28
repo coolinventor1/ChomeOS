@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_33e77052",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-28T23:43:06Z",
+      "side": 1,
+      "message": "CPUIDLE, yes.\n\nI don\u0027t know about ARMV8_DEPRECATED. I presume this would be necessary for something like Android, right? But I see v3.18 mediatek doesn\u0027t have it on, but tegra did (I guess ryu?).\n\nAnyway, it does say choose Y if unsure...",
+      "parentUuid": "48d9ad3d_54522a04",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_f44a5e44",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 4
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_b3c920bf",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-28T23:43:06Z",
+      "side": 1,
+      "message": "Same story as above.",
+      "parentUuid": "48d9ad3d_3474c68b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_54794a82",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 4
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_93ce24c3",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-28T23:43:06Z",
+      "side": 1,
+      "message": "Same story as above.",
+      "parentUuid": "48d9ad3d_54794a82",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_d41c7a06",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 4
@@ -151,6 +223,30 @@
       "writtenOn": "2016-04-28T18:08:31Z",
       "side": 1,
       "message": "How did you decide which errata to keep and which to drop?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_d33b8c8b",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-28T23:43:06Z",
+      "side": 1,
+      "message": "Rockchip\u0027s config. Not necessarily the most reliable...\n\nI can keep them all on, to be safe, if you think that\u0027s reasonable.",
+      "parentUuid": "48d9ad3d_d41c7a06",
       "range": {
         "startLine": 54,
         "startChar": 0,

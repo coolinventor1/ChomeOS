@@ -45,6 +45,30 @@
       "revId": "0d981f3f0c8c6934aba158d55a52c59c736422f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_935ce4de",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 2558,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-04-28T23:43:06Z",
+      "side": 0,
+      "message": "No, probably an accident. (Possibly a typo while removing VIRTIO stuff from rockchip64.)",
+      "parentUuid": "48d9ad3d_7412ce53",
+      "range": {
+        "startLine": 2558,
+        "startChar": 0,
+        "endLine": 2558,
+        "endChar": 26
+      },
+      "revId": "0d981f3f0c8c6934aba158d55a52c59c736422f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

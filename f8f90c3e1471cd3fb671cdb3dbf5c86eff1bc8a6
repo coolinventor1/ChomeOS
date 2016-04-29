@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d5f532_c798627d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-04-29T16:35:44Z",
+      "side": 1,
+      "message": "is this just a name change and not functional difference ?\nlooks like the debugfs semantics is flipped from peer_stats (enabled) to peer_stats_disable , dont you need the code flip the functionality ?",
+      "range": {
+        "startLine": 2203,
+        "startChar": 16,
+        "endLine": 2203,
+        "endChar": 47
+      },
+      "revId": "f8f90c3e1471cd3fb671cdb3dbf5c86eff1bc8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

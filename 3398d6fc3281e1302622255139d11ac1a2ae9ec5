@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08d5f532_a1b426e1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-29T03:15:47Z",
+      "side": 1,
+      "message": "s/mtk_video_buf/mtk_video_dec_buf/ to be consistent with mtk_video_enc_buf.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -334,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "084335e3_606dec21",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-29T18:55:55Z",
+      "side": 1,
+      "message": "It is in Documentation/devicetree/bindings/input/cap11xx.txt. The keymap contains matrix keymap data, not simple list of keycodes.",
+      "parentUuid": "08d5f532_53f55c91",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_50cb1283",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4

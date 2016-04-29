@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084335e3_60f96cd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-04-29T20:26:55Z",
+      "side": 1,
+      "message": "There are 3 \"only\" on this line ;) I think my +2 will carry over if you update only commit message.",
+      "revId": "4aa7d0a0eba3b36558884b3779a09f7ce7ade8f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

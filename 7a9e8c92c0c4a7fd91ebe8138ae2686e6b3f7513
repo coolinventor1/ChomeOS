@@ -16,6 +16,24 @@
       "revId": "7a9e8c92c0c4a7fd91ebe8138ae2686e6b3f7513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_3c761d2f",
+        "filename": "drivers/spi/spi-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-04-29T16:33:19Z",
+      "side": 1,
+      "message": "I was trying to be consistent with the locking in the rest of the driver as it exists now. Actually I don\u0027t think this driver needs -any- locking at all anymore since we no longer get extra interrupts from previous fixes.",
+      "parentUuid": "a8594975_b778bf1c",
+      "revId": "7a9e8c92c0c4a7fd91ebe8138ae2686e6b3f7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -67,6 +67,11 @@ enum clock_event_mode {
  */
 #define CLOCK_EVT_FEAT_HRTIMER		0x000080
 
+/*
+ * Clockevent device may run during freeze
+ */
+#define CLOCK_EVT_FEAT_FREEZE		0x000100
+
 /**
  * struct clock_event_device - clock event device descriptor
  * @event_handler:	Assigned by the framework to be called by the low
@@ -164,6 +169,9 @@ extern void clockevents_set_mode(struct clock_event_device *dev,
 				 enum clock_event_mode mode);
 extern int clockevents_program_event(struct clock_event_device *dev,
 				     ktime_t expires, bool force);
+extern int clockevents_setup_freeze_event(struct clock_event_device *dev,
+					  ktime_t delta);
+extern void clockevents_cleanup_freeze_event(struct clock_event_device *dev);
 
 extern void clockevents_handle_noop(struct clock_event_device *dev);
 

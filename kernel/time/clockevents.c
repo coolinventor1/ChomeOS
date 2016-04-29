@@ -272,6 +272,49 @@ int clockevents_program_event(struct clock_event_device *dev, ktime_t expires,
 	return (rc && force) ? clockevents_program_min_delta(dev) : rc;
 }
 
+static int clockevents_program_freeze_event(struct clock_event_device *dev,
+					    ktime_t delta)
+{
+	int64_t delta_ns = ktime_to_ns(delta);
+	unsigned long long clc;
+
+	if (delta_ns > (int64_t) dev->max_delta_ns)
+		return -EINVAL;
+
+	delta_ns = max(delta_ns, (int64_t) dev->min_delta_ns);
+	clc = ((unsigned long long) delta_ns * dev->mult) >> dev->shift;
+	return dev->set_next_event((unsigned long) clc, dev);
+}
+
+int clockevents_setup_freeze_event(struct clock_event_device *dev,
+				   ktime_t delta)
+{
+	if (!timekeeping_suspended) {
+		WARN_ON(1);
+		return -EBUSY;
+	}
+
+	if (!(dev->features & CLOCK_EVT_FEAT_FREEZE))
+		return -ENOSYS;
+
+	clockevents_set_mode(dev, CLOCK_EVT_MODE_RESUME);
+	clockevents_set_mode(dev, CLOCK_EVT_MODE_ONESHOT);
+	return clockevents_program_freeze_event(dev, delta);
+}
+
+void clockevents_cleanup_freeze_event(struct clock_event_device *dev)
+{
+	if (!timekeeping_suspended) {
+		WARN_ON(1);
+		return;
+	}
+
+	if (!(dev->features & CLOCK_EVT_FEAT_FREEZE))
+		return;
+
+	clockevents_set_mode(dev, CLOCK_EVT_MODE_SHUTDOWN);
+}
+
 /*
  * Called after a notify add to make devices available which were
  * released from the notifier call.

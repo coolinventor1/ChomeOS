@@ -58,12 +58,17 @@
 #include <linux/clockchips.h>
 #include <trace/events/power.h>
 #include <linux/sched.h>
+#include <linux/tick.h>
 #include <linux/notifier.h>
 #include <linux/cpu.h>
 #include <linux/module.h>
+#include <linux/suspend.h>
+#include <linux/time64.h>
+#include <linux/pm_wakeup.h>
 #include <asm/cpu_device_id.h>
 #include <asm/mwait.h>
 #include <asm/msr.h>
+#include <asm/pmc_core.h>
 
 #define INTEL_IDLE_VERSION "0.4"
 #define PREFIX "intel_idle: "
@@ -93,12 +98,18 @@ struct idle_cpu {
 	bool disable_promotion_to_c1e;
 };
 
+static DEFINE_SPINLOCK(slp_s0_check_lock);
+static unsigned int slp_s0_num_cpus;
+static u64 slp_s0_saved_count;
+
 static const struct idle_cpu *icpu;
 static struct cpuidle_device __percpu *intel_idle_cpuidle_devices;
 static int intel_idle(struct cpuidle_device *dev,
 			struct cpuidle_driver *drv, int index);
 static void intel_idle_freeze(struct cpuidle_device *dev,
 			      struct cpuidle_driver *drv, int index);
+static void intel_idle_freeze_and_check(struct cpuidle_device *dev,
+					struct cpuidle_driver *drv, int index);
 static int intel_idle_cpu_init(int cpu);
 
 static struct cpuidle_state *cpuidle_state_table;
@@ -586,7 +597,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 2,
 		.target_residency = 2,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C1E-SKL",
 		.desc = "MWAIT 0x01",
@@ -594,7 +605,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 10,
 		.target_residency = 20,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C3-SKL",
 		.desc = "MWAIT 0x10",
@@ -602,7 +613,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 70,
 		.target_residency = 100,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C6-SKL",
 		.desc = "MWAIT 0x20",
@@ -610,7 +621,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 85,
 		.target_residency = 200,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C7s-SKL",
 		.desc = "MWAIT 0x33",
@@ -618,7 +629,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 124,
 		.target_residency = 800,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C8-SKL",
 		.desc = "MWAIT 0x40",
@@ -626,7 +637,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 200,
 		.target_residency = 800,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C9-SKL",
 		.desc = "MWAIT 0x50",
@@ -634,7 +645,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 480,
 		.target_residency = 5000,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.name = "C10-SKL",
 		.desc = "MWAIT 0x60",
@@ -642,7 +653,7 @@ static struct cpuidle_state skl_cstates[] = {
 		.exit_latency = 890,
 		.target_residency = 5000,
 		.enter = &intel_idle,
-		.enter_freeze = intel_idle_freeze, },
+		.enter_freeze = intel_idle_freeze_and_check, },
 	{
 		.enter = NULL }
 };
@@ -754,6 +765,60 @@ static void intel_idle_freeze(struct cpuidle_device *dev,
 	unsigned long eax = flg2MWAIT(drv->states[index].flags);
 
 	mwait_idle_with_hints(eax, ecx);
+}
+
+static void check_slp_s0(void)
+{
+	u64 slp_s0_post_count;
+
+	if (intel_pmc_slp_s0_counter_read(&slp_s0_post_count)) {
+		pr_warn("Unable to read SLP S0 residency counter\n");
+		return;
+	}
+
+	if (slp_s0_saved_count == slp_s0_post_count) {
+		pr_warn("CPU did not enter SLP S0 for suspend-to-idle\n");
+		pm_system_wakeup();
+	}
+}
+
+static void intel_idle_freeze_and_check(struct cpuidle_device *dev,
+					struct cpuidle_driver *drv, int index)
+{
+	/* Always use CPU 0 timer to make things simple. */
+	struct clock_event_device *evt = tick_get_device(0)->evtdev;
+	struct timespec start, end;
+	unsigned long flags;
+
+	/* The last CPU to freeze sets up checking SLP S0 assertion. */
+	spin_lock_irqsave(&slp_s0_check_lock, flags);
+	if (++slp_s0_num_cpus == num_online_cpus() && evt &&
+	    !intel_pmc_slp_s0_counter_read(&slp_s0_saved_count)) {
+		clockevents_setup_freeze_event(evt, ms_to_ktime(10000));
+	}
+	spin_unlock_irqrestore(&slp_s0_check_lock, flags);
+
+	intel_idle_freeze(dev, drv, index);
+
+	/*
+	 * The first CPU to leave (even if it's not the one to start the time.
+	 * Has to make sure the timer has stopped. If the irq handler or
+	 * callback are still inprogress, that's fine.
+	 */
+	spin_lock_irqsave(&slp_s0_check_lock, flags);
+	if (slp_s0_num_cpus-- == num_online_cpus() && evt) {
+		clockevents_cleanup_freeze_event(evt);
+		/*
+		 * Interrupts are disabled right now and we want to disable
+		 * checking SLP S0 after we leave this function. That makes
+		 * writing a callback to run from the timer IRQ handler
+		 * difficult, so just check if something aborted suspend here
+		 * (everything else that would wake us up).
+		 */
+		if (!pm_wakeup_pending())
+			check_slp_s0();
+	}
+	spin_unlock_irqrestore(&slp_s0_check_lock, flags);
 }
 
 static void __setup_broadcast_timer(void *arg)

@@ -43,8 +43,21 @@ nouveau_debugfs_vbios_image(struct seq_file *m, void *data)
 	return 0;
 }
 
+extern bool mmu_fault_trigger_is_done;
+
+static int
+nouveau_debugfs_trigger_mmu_fault(struct seq_file *m, void *data)
+{
+	seq_printf(m, "MMU fault will be triggerred\n");
+	mmu_fault_trigger_is_done = false;
+
+	return 0;
+}
+
+
 static struct drm_info_list nouveau_debugfs_list[] = {
 	{ "vbios.rom", nouveau_debugfs_vbios_image, 0, NULL },
+	{ "mmu_fault", nouveau_debugfs_trigger_mmu_fault, 0, NULL },
 };
 #define NOUVEAU_DEBUGFS_ENTRIES ARRAY_SIZE(nouveau_debugfs_list)
 

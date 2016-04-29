@@ -164,6 +164,8 @@ finish:
 	mmu->flush(vm);
 }
 
+bool mmu_fault_trigger_is_done = true;
+
 static void
 nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 		     struct nvkm_mem *mem)
@@ -217,7 +219,12 @@ nvkm_vm_map_sg_table_with_iommu(struct nvkm_vma *vma, u64 delta, u64 length,
 			end = max;
 		len = end - pte;
 
-		mmu->map_sg(vma, pgt, mem, pte, len, list, delta);
+		if (!mmu_fault_trigger_is_done) {
+			mmu_fault_trigger_is_done = true;
+			WARN(1, "Triggering mmu fault\n");
+			mmu->map_sg(vma, pgt, mem, pte, len - 1, list, delta);
+		} else
+			mmu->map_sg(vma, pgt, mem, pte, len, list, delta);
 
 		num  -= len;
 		list += len;
@@ -710,6 +717,7 @@ nvkm_vm_ref(struct nvkm_vm *ref, struct nvkm_vm **ptr, struct nvkm_gpuobj *pgd)
 	}
 
 	*ptr = ref;
+
 	return 0;
 }
 

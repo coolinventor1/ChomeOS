@@ -108,19 +108,20 @@ struct tcpc_dev {
 
 struct tcpm_port;
 
-extern struct tcpm_port *tcpm_register_port(struct device *dev,
-					    struct tcpc_dev *tcpc);
-extern void tcpm_unregister_port(struct tcpm_port *port);
+struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc);
+void tcpm_unregister_port(struct tcpm_port *port);
 
-extern void tcpm_vbus_on(struct tcpm_port *port);
-extern void tcpm_vbus_off(struct tcpm_port *port);
-extern void tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
-			   enum typec_cc_status cc2);
-extern void tcpm_pd_receive(struct tcpm_port *port,
-			    const struct pd_message *msg);
-extern void tcpm_pd_transmit_complete(struct tcpm_port *port,
-				      enum tcpm_transmit_status status);
-extern void tcpm_pd_hard_reset(struct tcpm_port *port);
-extern void tcpm_tcpc_reset(struct tcpm_port *port);
+void tcpm_vbus_on(struct tcpm_port *port);
+void tcpm_vbus_off(struct tcpm_port *port);
+void tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
+		    enum typec_cc_status cc2);
+void tcpm_pd_receive(struct tcpm_port *port,
+		     const struct pd_message *msg);
+void tcpm_pd_transmit_complete(struct tcpm_port *port,
+			       enum tcpm_transmit_status status);
+void tcpm_pd_hard_reset(struct tcpm_port *port);
+void tcpm_tcpc_reset(struct tcpm_port *port);
+
+void tcpm_log(struct tcpm_port *port, const char *fmt, ...);
 
 #endif /* __LINUX_USB_TCPM_H */

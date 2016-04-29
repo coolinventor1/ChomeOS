@@ -19,10 +19,13 @@
  */
 
 #include <linux/completion.h>
+#include <linux/debugfs.h>
 #include <linux/device.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/proc_fs.h>
+#include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/usb/pd.h>
 #include <linux/usb/pd_vdo.h>
@@ -61,52 +64,41 @@ enum tcpm_state {
 	AUDIO_ACC_ATTACHED,
 	AUDIO_ACC_DEBOUNCE,
 
-	GIVE_SINK_CAPS,
-	GIVE_SOURCE_CAPS,
-
-	HARD_RESET_SEND,		/* 25 */
+	HARD_RESET_SEND,
 	HARD_RESET_START,
 	SRC_HARD_RESET_VBUS_OFF,
 	SRC_HARD_RESET_VBUS_ON,
 	SNK_HARD_RESET_SINK_OFF,
-	SNK_HARD_RESET_WAIT_VBUS,	/* 30 */
+	SNK_HARD_RESET_WAIT_VBUS,
 	SNK_HARD_RESET_SINK_ON,
 
-	SOFT_RESET,			/* 32 */
+	SOFT_RESET,			/* 30 */
 	SOFT_RESET_SEND,
 
 	DR_SWAP_ACCEPT,
 	DR_SWAP_SEND,
 	DR_SWAP_SEND_TIMEOUT,
 	DR_SWAP_CANCEL,
-	DR_SWAP_REJECT,
-	DR_SWAP_WAIT,
-	DR_SWAP_CHANGE_DR,		/* 40 */
+	DR_SWAP_CHANGE_DR,
 
 	PR_SWAP_ACCEPT,
 	PR_SWAP_SEND,
 	PR_SWAP_SEND_TIMEOUT,
-	PR_SWAP_CANCEL,
-	PR_SWAP_REJECT,
-	PR_SWAP_WAIT,
+	PR_SWAP_CANCEL,			/* 40 */
 	PR_SWAP_START,
 	PR_SWAP_SRC_SNK_SOURCE_OFF,
 	PR_SWAP_SRC_SNK_SINK_ON,
-	PR_SWAP_SNK_SRC_SINK_OFF,	/* 50 */
+	PR_SWAP_SNK_SRC_SINK_OFF,
 	PR_SWAP_SNK_SRC_SOURCE_ON,
 
 	VCONN_SWAP_ACCEPT,
 	VCONN_SWAP_SEND,
 	VCONN_SWAP_SEND_TIMEOUT,
 	VCONN_SWAP_CANCEL,
-	VCONN_SWAP_REJECT,
-	VCONN_SWAP_WAIT,
-	VCONN_SWAP_START,
+	VCONN_SWAP_START,		/* 50 */
 	VCONN_SWAP_WAIT_FOR_VCONN,
-	VCONN_SWAP_TURN_ON_VCONN,	/* 60 */
+	VCONN_SWAP_TURN_ON_VCONN,
 	VCONN_SWAP_TURN_OFF_VCONN,
-
-	REQUEST_REJECT,			/* 62 */
 };
 
 enum vdm_states {
@@ -119,6 +111,17 @@ enum vdm_states {
 	VDM_STATE_BUSY = 2,
 	VDM_STATE_WAIT_RSP_BUSY = 3,
 };
+
+enum pd_msg_request {
+	PD_MSG_NONE = 0,
+	PD_MSG_CTRL_REJECT,
+	PD_MSG_CTRL_WAIT,
+	PD_MSG_DATA_SINK_CAP,
+	PD_MSG_DATA_SOURCE_CAP,
+};
+
+#define LOG_BUFFER_SIZE		1024
+#define LOG_BUFFER_ENTRY_SIZE	128
 
 struct tcpm_port {
 	struct device *dev;
@@ -141,10 +144,14 @@ struct tcpm_port {
 	bool vbus_source;
 	bool vbus_charge;
 
+	enum pd_msg_request queued_message;
+
 	enum tcpm_state enter_state;
 	enum tcpm_state prev_state;
 	enum tcpm_state state;
 	enum tcpm_state delayed_state;
+	unsigned long delayed_runtime;
+	unsigned long delay_ms;
 	struct delayed_work state_machine;
 	struct delayed_work vdm_state_machine;
 	bool state_machine_running;
@@ -157,7 +164,6 @@ struct tcpm_port {
 
 	unsigned int message_id;
 	unsigned int caps_count;
-	unsigned int reject_count;
 	unsigned int hard_reset_count;
 	bool pd_capable;
 	bool explicit_contract;
@@ -176,6 +182,14 @@ struct tcpm_port {
 	uint8_t vdo_count;
 	/* VDO to retry if UFP responder replied busy */
 	uint32_t vdo_retry;
+
+#ifdef CONFIG_DEBUG_FS
+	struct dentry *dentry;
+	struct mutex log_buffer_lock;
+	int log_buffer_head;
+	int log_buffer_tail;
+	u8 *log_buffer[LOG_BUFFER_SIZE];
+#endif
 };
 
 struct pd_rx_event {
@@ -183,6 +197,103 @@ struct pd_rx_event {
 	struct tcpm_port *port;
 	struct pd_message msg;
 };
+
+/*
+ * Logging
+ */
+
+#ifdef CONFIG_DEBUG_FS
+
+void tcpm_log(struct tcpm_port *port, const char *fmt, ...)
+{
+	char tmpbuffer[LOG_BUFFER_ENTRY_SIZE];
+	u64 ts_nsec = local_clock();
+	unsigned long rem_nsec;
+	struct device *dev;
+        va_list args;
+
+	if (!port)
+		return;
+
+	rem_nsec = do_div(ts_nsec, 1000000000);
+	dev = port->dev;
+
+	va_start(args, fmt);
+	vsnprintf(tmpbuffer, sizeof(tmpbuffer), fmt, args);
+	va_end(args);
+
+	if (port->log_buffer[port->log_buffer_head] == NULL) {
+		port->log_buffer[port->log_buffer_head] =
+				kzalloc(LOG_BUFFER_ENTRY_SIZE, GFP_KERNEL);
+		if (port->log_buffer[port->log_buffer_head] == NULL)
+			return;
+	}
+
+	mutex_lock(&port->log_buffer_lock);
+	scnprintf(port->log_buffer[port->log_buffer_head],
+		  LOG_BUFFER_ENTRY_SIZE, "[%5lu.%06lu] %s: %s",
+		  (unsigned long)ts_nsec, rem_nsec / 1000,
+		  dev_name(dev), tmpbuffer);
+	port->log_buffer_head = (port->log_buffer_head + 1) % LOG_BUFFER_SIZE;
+	if (port->log_buffer_head == port->log_buffer_tail)
+		port->log_buffer_tail =
+			(port->log_buffer_head + 1) % LOG_BUFFER_SIZE;
+	mutex_unlock(&port->log_buffer_lock);
+}
+
+static int tcpm_seq_show(struct seq_file *s, void *v)
+{
+	char tmpbuffer[LOG_BUFFER_ENTRY_SIZE];
+	struct tcpm_port *port = (struct tcpm_port *)s->private;
+
+	mutex_lock(&port->log_buffer_lock);
+	while (port->log_buffer_head != port->log_buffer_tail) {
+		memcpy(tmpbuffer, port->log_buffer[port->log_buffer_tail],
+		       LOG_BUFFER_ENTRY_SIZE);
+		port->log_buffer_tail =
+			(port->log_buffer_tail + 1) % LOG_BUFFER_SIZE;
+		mutex_unlock(&port->log_buffer_lock);
+		seq_printf(s, "%s\n", tmpbuffer);
+		mutex_lock(&port->log_buffer_lock);
+	}
+	mutex_unlock(&port->log_buffer_lock);
+
+	return 0;
+}
+
+static int tcpm_debug_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, tcpm_seq_show, inode->i_private);
+}
+
+static const struct file_operations tcpm_debug_operations = {
+	.open           = tcpm_debug_open,
+	.llseek		= seq_lseek,
+	.read           = seq_read,
+	.release        = single_release,
+};
+
+static void tcpm_debugfs_init(struct tcpm_port *port)
+{
+	mutex_init(&port->log_buffer_lock);
+	/* /sys/kernel/debug/tcpm */
+	port->dentry = debugfs_create_file("tcpm", S_IFREG | S_IRUGO, NULL,
+					   port, &tcpm_debug_operations);
+}
+
+static void tcpm_debugfs_exit(struct tcpm_port *port)
+{
+	if (port->dentry)
+		debugfs_remove(port->dentry);
+}
+
+#else
+
+void tcpm_log(const struct tcpm_port *port, const char *fmt, ...) { }
+static void tcpm_debugfs_init(const struct tcpm_port *port) { }
+static void tcpm_debugfs_exit(const struct tcpm_port *port) { }
+
+#endif
 
 static int tcpm_pd_transmit(struct tcpm_port *port,
 			    enum tcpm_transmit_type type,
@@ -193,9 +304,9 @@ static int tcpm_pd_transmit(struct tcpm_port *port,
 
 	if (!silent) {
 	    if (msg)
-		dev_info(port->dev, "PD TX, header: %#x\n", msg->header);
+		tcpm_log(port, "PD TX, header: %#x", msg->header);
 	    else
-		dev_info(port->dev, "PD TX, type: %#x\n", type);
+		tcpm_log(port, "PD TX, type: %#x", type);
 	}
 
 	reinit_completion(&port->tx_complete);
@@ -226,7 +337,7 @@ void tcpm_pd_transmit_complete(struct tcpm_port *port,
 			       enum tcpm_transmit_status status)
 {
 	if (!silent)
-		dev_info(port->dev, "PD TX complete, status: %u\n", status);
+		tcpm_log(port, "PD TX complete, status: %u", status);
 	port->tx_status = status;
 	complete(&port->tx_complete);
 }
@@ -320,14 +431,13 @@ static void tcpm_set_state(struct tcpm_port *port, enum tcpm_state state,
 			      unsigned int delay_ms)
 {
 	if (state != SRC_READY && state != SRC_UNATTACHED &&
-	    state != SNK_UNATTACHED && state != SRC_SEND_CAPABILITIES &&
-	    state != SRC_NEGOTIATE_CAPABILITIES)
+	    state != SNK_UNATTACHED)
 		silent = false;
 
 	if (delay_ms) {
 		if (!silent)
-		    dev_info(port->dev, "delayed state change %u -> %u @ %u ms\n",
-			 port->state, state, delay_ms);
+			tcpm_log(port, "delayed state change %u -> %u @ %u ms",
+				 port->state, state, delay_ms);
 		port->delayed_state = state;
 		silent = state == SRC_NEGOTIATE_CAPABILITIES ||
 			(state == SRC_READY && port->state == SRC_READY) ||
@@ -336,10 +446,12 @@ static void tcpm_set_state(struct tcpm_port *port, enum tcpm_state state,
 			(state == SNK_UNATTACHED && port->state == SRC_UNATTACHED);
 		mod_delayed_work(port->wq, &port->state_machine,
 				 msecs_to_jiffies(delay_ms));
+		port->delayed_runtime = jiffies + msecs_to_jiffies(delay_ms);
+		port->delay_ms = delay_ms;
 	} else {
 		if (!silent)
-		    dev_info(port->dev, "state change %u -> %u\n", port->state,
-			 state);
+			tcpm_log(port, "state change %u -> %u", port->state,
+				 state);
 		port->delayed_state = INVALID_STATE;
 		port->prev_state = port->state;
 		port->state = state;
@@ -364,10 +476,17 @@ static void tcpm_set_state_cond(struct tcpm_port *port, enum tcpm_state state,
 	if (port->enter_state == port->state)
 		tcpm_set_state(port, state, delay_ms);
 	else if (!silent)
-		dev_info(port->dev,
-			 "skipped %sstate change %u -> %u [%u ms], context state %u\n",
+		tcpm_log(port,
+			 "skipped %sstate change %u -> %u [%u ms], context state %u",
 			 delay_ms ? "delayed " : "",
 			 port->state, state, delay_ms, port->enter_state);
+}
+
+static void tcpm_queue_message(struct tcpm_port *port,
+			       enum pd_msg_request message)
+{
+	port->queued_message = message;
+	mod_delayed_work(port->wq, &port->state_machine, 0);
 }
 
 /*
@@ -389,7 +508,7 @@ int tcpm_pd_svdm(struct tcpm_port *port, const u32 *payload, int cnt, u32 *respo
 	int cmd_type = PD_VDO_CMDT(payload[0]);
 	int rlen = 0;
 
-	dev_info(port->dev, "Rx VDM cmd 0x%x type %d cmd %d\n",
+	tcpm_log(port, "Rx VDM cmd 0x%x type %d cmd %d",
 		 payload[0], cmd_type, cmd);
 
 	switch(cmd_type) {
@@ -588,14 +707,17 @@ static void tcpm_pd_data_request(struct tcpm_port *port,
 	case PD_DATA_SOURCE_CAP:
 		if (port->typec_port->pwr_role != TYPEC_PWR_SINK)
 			break;
-		memcpy(&port->source_caps, msg->payload, cnt * sizeof(u32));
-		port->nr_source_caps = cnt;
-		tcpm_set_state(port, SNK_NEGOTIATE_CAPABILITIES, 0);
+		if (port->state != SNK_NEGOTIATE_CAPABILITIES) {
+			memcpy(&port->source_caps, msg->payload,
+			       cnt * sizeof(u32));
+			port->nr_source_caps = cnt;
+			tcpm_set_state(port, SNK_NEGOTIATE_CAPABILITIES, 0);
+		}
 		break;
 	case PD_DATA_REQUEST:
 		if (port->typec_port->pwr_role != TYPEC_PWR_SOURCE ||
 		    cnt != 1) {
-			tcpm_set_state(port, REQUEST_REJECT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_REJECT);
 			break;
 		}
 		port->sink_request = msg->payload[0];
@@ -612,7 +734,7 @@ static void tcpm_pd_data_request(struct tcpm_port *port,
 	case PD_DATA_BIST:
 		/* TODO */
 	default:
-		dev_warn(port->dev, "Unhandled data message type %#x\n", type);
+		tcpm_log(port, "Unhandled data message type %#x", type);
 		break;
 	}
 }
@@ -630,10 +752,10 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 		switch (port->state) {
 		case SRC_READY:
 		case SNK_READY:
-			tcpm_set_state(port, GIVE_SOURCE_CAPS, 0);
+			tcpm_queue_message(port, PD_MSG_DATA_SOURCE_CAP);
 			break;
 		default:
-			tcpm_set_state(port, REQUEST_REJECT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_REJECT);
 			break;
 		}
 		break;
@@ -641,10 +763,10 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 		switch (port->state) {
 		case SRC_READY:
 		case SNK_READY:
-			tcpm_set_state(port, GIVE_SINK_CAPS, 0);
+			tcpm_queue_message(port, PD_MSG_DATA_SINK_CAP);
 			break;
 		default:
-			tcpm_set_state(port, REQUEST_REJECT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_REJECT);
 			break;
 		}
 		break;
@@ -720,7 +842,7 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 		break;
 	case PD_CTRL_DR_SWAP:
 		if (port->typec_caps.type != TYPEC_PORT_DRP) {
-			tcpm_set_state(port, DR_SWAP_REJECT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_REJECT);
 			break;
 		}
 		switch (port->state) {
@@ -729,13 +851,13 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 			tcpm_set_state(port, DR_SWAP_ACCEPT, 0);
 			break;
 		default:
-			tcpm_set_state(port, DR_SWAP_WAIT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_WAIT);
 			break;
 		}
 		break;
 	case PD_CTRL_PR_SWAP:
 		if (port->typec_caps.type != TYPEC_PORT_DRP) {
-			tcpm_set_state(port, PR_SWAP_REJECT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_REJECT);
 			break;
 		}
 		switch (port->state) {
@@ -744,7 +866,7 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 			tcpm_set_state(port, PR_SWAP_ACCEPT, 0);
 			break;
 		default:
-			tcpm_set_state(port, PR_SWAP_WAIT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_WAIT);
 			break;
 		}
 		break;
@@ -755,12 +877,12 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
 			tcpm_set_state(port, VCONN_SWAP_ACCEPT, 0);
 			break;
 		default:
-			tcpm_set_state(port, VCONN_SWAP_WAIT, 0);
+			tcpm_queue_message(port, PD_MSG_CTRL_WAIT);
 			break;
 		}
 		break;
 	default:
-		dev_warn(port->dev, "Unhandled ctrl message type %#x\n", type);
+		tcpm_log(port, "Unhandled ctrl message type %#x", type);
 		break;
 	}
 }
@@ -775,7 +897,7 @@ static void tcpm_pd_rx_handler(struct work_struct *work)
 
 	mutex_lock(&port->lock);
 
-	dev_info(port->dev, "PD RX, header: %#x [%d]\n", msg->header,
+	tcpm_log(port, "PD RX, header: %#x [%d]", msg->header,
 		 port->attached);
 
 	if (port->attached) {
@@ -817,6 +939,48 @@ static int tcpm_pd_send_control(struct tcpm_port *port,
 	return tcpm_pd_transmit(port, TCPC_TX_SOP, &msg);
 }
 
+/*
+ * Send queued message without affecting state.
+ * Return true if state machine should go back to sleep,
+ * false otherwise.
+ */
+static bool tcpm_send_queued_message(struct tcpm_port *port)
+{
+	enum pd_msg_request queued_message;
+
+	do {
+		queued_message = port->queued_message;
+		port->queued_message = PD_MSG_NONE;
+
+		switch (queued_message) {
+		case PD_MSG_CTRL_WAIT:
+			tcpm_pd_send_control(port, PD_CTRL_WAIT);
+			break;
+		case PD_MSG_CTRL_REJECT:
+			tcpm_pd_send_control(port, PD_MSG_CTRL_REJECT);
+			break;
+		case PD_MSG_DATA_SINK_CAP:
+			tcpm_pd_send_sink_caps(port);
+			break;
+		case PD_MSG_DATA_SOURCE_CAP:
+			tcpm_pd_send_source_caps(port);
+			break;
+		default:
+			break;
+		}
+	} while (port->queued_message != PD_MSG_NONE);
+
+	if (port->delayed_state != INVALID_STATE) {
+		if (time_is_after_jiffies(port->delayed_runtime)) {
+			mod_delayed_work(port->wq, &port->state_machine,
+					 port->delayed_runtime - jiffies);
+			return true;
+		}
+		port->delayed_state = INVALID_STATE;
+	}
+	return false;
+}
+
 static int tcpm_pd_check_request(struct tcpm_port *port)
 {
 	u32 pdo, rdo = port->sink_request;
@@ -841,17 +1005,15 @@ static int tcpm_pd_check_request(struct tcpm_port *port)
 		if (max > pdo_max && !(rdo & RDO_CAP_MISMATCH))
 			return -EINVAL;
 
-#if 0	/* Too noisy, we are racing against time */
 		if (type == PDO_TYPE_FIXED)
-			dev_info(port->dev,
+			tcpm_log(port,
 				 "Requested %u mV, %u mA for %u / %u mA",
 				 pdo_fixed_voltage(pdo), pdo_max, op, max);
 		else
-			dev_info(port->dev,
+			tcpm_log(port,
 				 "Requested %u -> %u mV, %u mA for %u / %u mA",
 				 pdo_min_voltage(pdo), pdo_max_voltage(pdo),
 				 pdo_max, op, max);
-#endif
 		break;
 	case PDO_TYPE_BATT:
 		max = rdo_max_power(rdo);
@@ -862,12 +1024,10 @@ static int tcpm_pd_check_request(struct tcpm_port *port)
 			return -EINVAL;
 		if (max > pdo_max && !(rdo & RDO_CAP_MISMATCH))
 			return -EINVAL;
-#if 0	/* Too noisy, we are racing against time */
-		dev_info(port->dev,
+		tcpm_log(port,
 			 "Requested %u -> %u mV, %u mW for %u / %u mW",
 			 pdo_min_voltage(pdo), pdo_max_voltage(pdo),
 			 pdo_max, op, max);
-#endif
 		break;
 	default:
 		return -EINVAL;
@@ -951,12 +1111,12 @@ static int tcpm_pd_build_request(struct tcpm_port *port, u32 *rdo)
 	if (type == PDO_TYPE_BATT) {
 		*rdo = RDO_BATT(index + 1, mw, mw, flags);
 
-		dev_info(port->dev, "Requesting PDO %d, %u mV, %u mW\n",
+		tcpm_log(port, "Requesting PDO %d, %u mV, %u mW",
 			 index, mv, mw);
 	} else {
 		*rdo = RDO_FIXED(index + 1, ma, ma, flags);
 
-		dev_info(port->dev, "Requesting PDO %d, %u mV, %u mA\n",
+		tcpm_log(port, "Requesting PDO %d, %u mV, %u mA",
 			 index, mv, ma);
 	}
 
@@ -1078,8 +1238,6 @@ out_disable_mux:
 
 static void tcpm_src_detach(struct tcpm_port *port)
 {
-	port->reject_count = 0;
-
 	if (!port->attached)
 		return;
 
@@ -1139,8 +1297,6 @@ out_disable_mux:
 
 static void tcpm_snk_detach(struct tcpm_port *port)
 {
-	port->reject_count = 0;
-
 	if (!port->attached)
 		return;
 
@@ -1368,16 +1524,6 @@ static void run_state_machine(struct tcpm_port *port)
 		tcpm_set_state(port, ACC_UNATTACHED, TYPEC_T_CC_DEBOUNCE);
 		break;
 
-	/* Give_{Sink,Source}_Caps states */
-	case GIVE_SINK_CAPS:
-		tcpm_pd_send_sink_caps(port);
-		tcpm_set_state_cond(port, port->prev_state, 0);
-		break;
-	case GIVE_SOURCE_CAPS:
-		tcpm_pd_send_source_caps(port);
-		tcpm_set_state_cond(port, port->prev_state, 0);
-		break;
-
 	/* Hard_Reset states */
 	case HARD_RESET_SEND:
 		port->hard_reset_count++;
@@ -1551,22 +1697,8 @@ static void run_state_machine(struct tcpm_port *port)
 		else
 			tcpm_set_state(port, SNK_READY, 0);
 		break;
-	case REQUEST_REJECT:
-	case DR_SWAP_REJECT:
-	case PR_SWAP_REJECT:
-	case VCONN_SWAP_REJECT:
-		tcpm_pd_send_control(port, PD_CTRL_REJECT);
-		if (++port->reject_count > 10) {
-			tcpm_set_state_cond(port, hard_reset_state(port), 0);
-			break;
-		}
-		tcpm_set_state_cond(port, port->prev_state, 0);
-		break;
-	case DR_SWAP_WAIT:
-	case PR_SWAP_WAIT:
-	case VCONN_SWAP_WAIT:
-		tcpm_pd_send_control(port, PD_CTRL_WAIT);
-		tcpm_set_state_cond(port, port->prev_state, 0);
+		/* States kept for now, but not used */
+		BUG_ON(1);
 		break;
 
 	default:
@@ -1584,8 +1716,14 @@ static void tcpm_state_machine_work(struct work_struct *work)
 	mutex_lock(&port->lock);
 	port->state_machine_running = true;
 
+	if (port->queued_message && tcpm_send_queued_message(port))
+		goto done;
+
 	/* If we were queued due to a delayed state change, update it now */
 	if (port->delayed_state) {
+		if (!silent)
+			tcpm_log(port, "state change %d -> %d [delayed %ld ms]",
+				 port->state, port->delayed_state, port->delay_ms);
 		port->prev_state = port->state;
 		port->state = port->delayed_state;
 		port->delayed_state = INVALID_STATE;
@@ -1598,8 +1736,11 @@ static void tcpm_state_machine_work(struct work_struct *work)
 	do {
 		prev_state = port->state;
 		run_state_machine(port);
+		if (port->queued_message)
+			tcpm_send_queued_message(port);
 	} while (port->state != prev_state && !port->delayed_state);
 
+done:
 	port->state_machine_running = false;
 	mutex_unlock(&port->lock);
 }
@@ -1615,7 +1756,7 @@ void tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 	old_cc2 = port->cc2;
 	port->cc1 = cc1;
 	port->cc2 = cc2;
-	dev_info(port->dev, "CC1: %u -> %u, CC2: %u -> %u\n", old_cc1, cc1,
+	tcpm_log(port, "CC1: %u -> %u, CC2: %u -> %u", old_cc1, cc1,
 		 old_cc2, cc2);
 
 	/*
@@ -1690,7 +1831,7 @@ EXPORT_SYMBOL_GPL(tcpm_cc_change);
 void tcpm_vbus_on(struct tcpm_port *port)
 {
 	mutex_lock(&port->lock);
-	dev_info(port->dev, "VBUS on\n");
+	tcpm_log(port, "VBUS on");
 	port->vbus_present = true;
 	switch (port->state) {
 	case SNK_DEBOUNCED:
@@ -1715,7 +1856,7 @@ EXPORT_SYMBOL_GPL(tcpm_vbus_on);
 void tcpm_vbus_off(struct tcpm_port *port)
 {
 	mutex_lock(&port->lock);
-	dev_info(port->dev, "VBUS off\n");
+	tcpm_log(port, "VBUS off");
 	port->vbus_present = false;
 	switch (port->state) {
 	case SNK_HARD_RESET_SINK_OFF:
@@ -1742,7 +1883,7 @@ EXPORT_SYMBOL_GPL(tcpm_vbus_off);
 
 void tcpm_pd_hard_reset(struct tcpm_port *port)
 {
-	dev_info(port->dev, "Received hard reset\n");
+	tcpm_log(port, "Received hard reset");
 	mutex_lock(&port->lock);
 	if (port->attached)
 		tcpm_set_state(port, HARD_RESET_START, 0);
@@ -1890,8 +2031,10 @@ struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
 		goto out_destroy_wq;
 	}
 
+	tcpm_debugfs_init(port);
 	tcpm_init(port);
 
+	tcpm_log(port, "registered");
 	return port;
 
 out_destroy_wq:
@@ -1903,6 +2046,7 @@ EXPORT_SYMBOL_GPL(tcpm_register_port);
 void tcpm_unregister_port(struct tcpm_port *port)
 {
 	typec_unregister_port(port->typec_port);
+	tcpm_debugfs_exit(port);
 	destroy_workqueue(port->wq);
 }
 EXPORT_SYMBOL_GPL(tcpm_unregister_port);

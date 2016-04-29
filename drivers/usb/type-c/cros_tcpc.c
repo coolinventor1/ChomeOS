@@ -103,12 +103,14 @@ static int _cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
 
 	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
 	if (err < 0) {
-		dev_info(cros_tcpc->dev, "HC returned error %d", err);
+		tcpm_log(cros_tcpc->port, "cros_tcpc: HC returned error %d",
+			 err);
 		return -1;
 	}
 
 	if (r->i2c_status & (EC_I2C_STATUS_NAK | EC_I2C_STATUS_TIMEOUT)) {
-		dev_info(cros_tcpc->dev, "i2c error %d", r->i2c_status);
+		tcpm_log(cros_tcpc->port, "cros_tcpc: i2c error %d",
+			 r->i2c_status);
 		return -1;
 	}
 
@@ -163,12 +165,14 @@ static int _cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
 
 	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
 	if (err < 0) {
-		dev_info(cros_tcpc->dev, "HC returned error %d", err);
+		tcpm_log(cros_tcpc->port, "cros_tcpc: HC returned error %d",
+			 err);
 		return -1;
 	}
 
 	if (r->i2c_status & (EC_I2C_STATUS_NAK | EC_I2C_STATUS_TIMEOUT)) {
-		dev_info(cros_tcpc->dev, "i2c error %d", r->i2c_status);
+		tcpm_log(cros_tcpc->port, "cros_tcpc: i2c error %d",
+			 r->i2c_status);
 		return -1;
 	}
 
@@ -246,7 +250,7 @@ static int cros_tcpc_set_polarity(struct tcpc_dev *tcpc,
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
 	int ret;
 
-	dev_info(cros_tcpc->dev, "polarity %d\n", polarity);
+	tcpm_log(cros_tcpc->port, "cros_tcpc: polarity %d", polarity);
 
 	ret = cros_tcpc_write(cros_tcpc, TCPC_TCPC_CTRL,
 			      (polarity == TYPEC_POLARITY_CC2) ?
@@ -262,7 +266,7 @@ static int cros_tcpc_set_vconn(struct tcpc_dev *tcpc, bool enable)
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
 	int ret;
 
-	dev_info(cros_tcpc->dev, "vconn %d\n", enable);
+	tcpm_log(cros_tcpc->port, "cros_tcpc: vconn %d", enable);
 
 	ret = cros_tcpc_write(cros_tcpc, TCPC_POWER_CTRL,
 			      enable ? TCPC_POWER_CTRL_VCONN_ENABLE : 0, 1);
@@ -282,7 +286,8 @@ static int cros_tcpc_set_vbus(struct tcpc_dev *tcpc, bool enable, bool charge)
 
 	mutex_lock(&cros_tcpc->lock);
 
-	dev_info(cros_tcpc->dev, "vbus %d charge %d\n", enable, charge);
+	tcpm_log(cros_tcpc->port, "cros_tcpc: vbus %d charge %d",
+		 enable, charge);
 
 	p->port = 0;
 	p->control = enable;
@@ -294,7 +299,8 @@ static int cros_tcpc_set_vbus(struct tcpc_dev *tcpc, bool enable, bool charge)
 
 	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
 	if (err < 0) {
-		dev_info(cros_tcpc->dev, "cros_tcpc_set_vbus: EC error %d", err);
+		tcpm_log(cros_tcpc->port,
+			 "cros_tcpc: cros_tcpc_set_vbus: EC error %d", err);
 		err = -1;
 		goto out;
 	}
@@ -336,7 +342,8 @@ static int cros_tcpc_set_mux(struct tcpc_mux_dev *mux,
 
 	mutex_lock(&cros_tcpc->lock);
 
-	dev_info(cros_tcpc->dev, "Requesting mux mode %d, config %d, polarity %d\n",
+	tcpm_log(cros_tcpc->port,
+		 "cros_tcpc: Requesting mux mode %d, config %d, polarity %d",
 		 mux_mode, usb_config, polarity);
 
 	p->port = 0;
@@ -350,7 +357,8 @@ static int cros_tcpc_set_mux(struct tcpc_mux_dev *mux,
 
 	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
 	if (err < 0) {
-		dev_info(cros_tcpc->dev, "HC command 0x%x returned error %d",
+		tcpm_log(cros_tcpc->port,
+			 "cros_tcpc: HC command 0x%x returned error %d",
 			 EC_CMD_USB_PD_MUX, err);
 		err = -1;
 		goto out;
@@ -546,7 +554,8 @@ static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 	u16 status;
 
 	if (cros_tcpc_read(cros_tcpc, TCPC_ALERT, &status, 2) < 0) {
-		dev_warn(cros_tcpc->dev, "Failed to read status register\n");
+		tcpm_log(cros_tcpc->port,
+			 "cros_tcpc: Failed to read status register");
 		return IRQ_HANDLED;
 	}
 
@@ -576,7 +585,7 @@ static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 
 		cnt = rx_buffer[0];
 		if (cnt < 2) {
-			dev_warn(cros_tcpc->dev, "Rx data too small (%d)\n",
+			tcpm_log(cros_tcpc->port, "cros_tcpc: Rx data too small (%d)",
 				 rx_buffer[0]);
 			goto skip;
 		}
@@ -585,8 +594,8 @@ static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
 
 		cnt -= 2;
 		if (cnt > sizeof(msg.payload)) {
-			dev_warn(cros_tcpc->dev,
-				 "Payload register reports %d bytes in receive queue, maximum %ld\n",
+			tcpm_log(cros_tcpc->port,
+				 "cros_tcpc: Payload register reports %d bytes in receive queue, maximum %ld",
 				 cnt, sizeof(msg.payload));
 			cnt = sizeof(msg.payload);
 		}
@@ -671,8 +680,6 @@ static int cros_tcpc_probe(struct platform_device *pdev)
 	cros_tcpc = devm_kzalloc(dev, sizeof(*cros_tcpc), GFP_KERNEL);
 	if (!cros_tcpc)
 		return -ENOMEM;
-
-	dev_info(dev, "cros_tcpc: probe\n");
 
 	mutex_init(&cros_tcpc->lock);
 

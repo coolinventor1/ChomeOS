@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_105fcaff",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08edf5c9_e230acda",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8594975_37630fa3",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -47,6 +65,24 @@
       "writtenOn": "2016-04-28T18:49:53Z",
       "side": 1,
       "message": "You want to check:\n\nif (error !\u003d ARRAY_SIZE(msg))\n        return error \u003c 0 ? error : -EIO;",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_f09afed4",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8594975_37630fa3",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_5022f2aa",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done. Sorry, I missed that one.",
+      "parentUuid": "e84d01b0_d98814d9",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_706dee21",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -81,6 +135,24 @@
       "writtenOn": "2016-04-28T21:10:10Z",
       "side": 1,
       "message": "As Dmitry noticed too:\nUse (A ^ B) \u0026 BIT(i) to detect change in state.\nThen use (A \u0026 BIT(i)) to report BTN state.\nThen set B \u003d A (already done in line 276 below)",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_10310add",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_706dee21",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_d0514200",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_b0d0f6da",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_90ecdaa0",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -115,6 +205,24 @@
       "writtenOn": "2016-04-28T21:10:10Z",
       "side": 1,
       "message": "[response to dtor comment on patch #1]\nIn theory if the device \"default state just worked\", this driver wouldn\u0027t need any of the DT node parameters. At least that\u0027s what I thought late last night. After some sleep and coffee, I noticed default value for num_of_buttons is Zero. \n\nWill change this to abort if !node.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_d09f02c3",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_90ecdaa0",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_33ad3099",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_f02b1e22",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_d0bee2e3",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -149,6 +275,24 @@
       "writtenOn": "2016-04-28T22:10:48Z",
       "side": 1,
       "message": "I wonder if we actually need this property. Can we use:\n\natmegaxx-\u003enum_of_buttonds \u003d of_property_count_elems_of_size(node, \"linux,keycodes\", sizeof(u32));\n\ninstead? We should probably check if number does not exceed 8 as well.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_736df821",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_d0bee2e3",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_53f55c91",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "-ENOKEYCODE :)\nDid find \"linux,code\" for single keys but will use \"linux,keymap\".\n\nKeycode[] is typically what the C code uses, not the property.",
+      "parentUuid": "08d5f532_50ff9244",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_50cb1283",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -183,6 +345,24 @@
       "writtenOn": "2016-04-28T22:10:48Z",
       "side": 1,
       "message": "I would not have this check.",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_d364ac3a",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Agreed. Done.",
+      "parentUuid": "08d5f532_50cb1283",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "08d5f532_53d8bcff",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_f0bb1e84",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "480b6d61_241da864",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4
@@ -252,6 +450,24 @@
       "side": 1,
       "message": "We need to have:\n#ifdef CONFIG_OF\nstatic const struct of_device_id atmegaxx_captouch_of_id[] \u003d {\n        { .compatible \u003d \"atmel,atmegaxx_captouch\" },\n        { /* sentinel */ }\n};\nMODULE_DEVICE_TABLE(of, atmegaxx_captouch_of_id);\n#endif\nand then in atmegaxx_captouch_driver do:\n.of_match_table \u003d of_match_ptr(atmegaxx_captouch_of_id),\nand you need to adjust DTS accordingly for the new compat string.",
       "parentUuid": "480b6d61_241da864",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_73dbb8fe",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-29T00:23:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_90717ad3",
       "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

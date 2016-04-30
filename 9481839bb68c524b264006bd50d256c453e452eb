@@ -1,0 +1,1042 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084335e3_2cfcbb4d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Add NAL prefix so it\u0027s easier to understand.\ns/NON_IDR_SLICE/NAL_NON_IDR_SLICE/\ns/IDR_SLICE/NAL_IDR_SLICE/\ns/H264_PPS/NAL_H264_PPS/",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c30df45",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document what these three are. What PP and LD stand for? What is prediction size? Is the unit byte?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_cc399733",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "What\u0027s the unit of this? It\u0027s not byte. Right? If so, use MB_UNIT_LEN is better. It seems the units of all other XXX_SZ are bytes.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac344b3a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "What\u0027s the unit of this? Also document this.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac9e8b15",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Move NAL_TYPE below line 24 (#define H264_PPS)",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c491bc1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "C is CbCr. Right? If yes, \ndma address of Y frame buffer (luma)\ndma address of C frame buffer (chroma)",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 12
+      },
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac6c4bf9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "What variables are passed from VPU to AP and what are passed from AP to VPU? It\u0027s better to document each variable which side is the reader and which side is the writer.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c653f34",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "This is a general question. I don\u0027t understand why some memory are allocated by AP and some are allocated by VPU. Can\u0027t we always allocate by AP or VPU to simplify the code?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac59ab80",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Is vdec_h264_vsi freed in vpu_dec_deinit by VPU? Please document it.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec11f3a0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document what ppl stands for.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4c46e7b0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document what mv stands for.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_cc5e7766",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Remove the tabs because other variables use spaces?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4c9027fd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "unsigned int buf_sz \u003d get_mv_buf_size(pic-\u003ebuf_w, pic-\u003ebuf_h);",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6c8963da",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "I\u0027m curious. Can this happen? When this happens, does it mean a bug?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8c862fc8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we free all mv_buf and clear mv_buf_dma if this fails?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c935b0c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "return err",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ecbb3384",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "This function name is \"free all working buf\" and it also frees mv_buf.\n\nBreak this function to free_working_buf and free_mv_buf.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac0beb6c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "return err;",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c7e9fd4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "vsi is shared between VPU and AP. So VPU can modify vsi. Right? If yes, I think we cannot trust any data in vsi. That is, we always need to verify the data in vsi.\n\nif (list-\u003ecount \u003c 0 || list-\u003ecount \u003e\u003d H264_MAX_FB_NUM) {\n  mtk_vcodec_err(); // please also print list-\u003ecount\n  return;\n}\n\nif (list-\u003ewrite_idx \u003c 0 || list-\u003ewrite_idx \u003e\u003d H264_MAX_FB_NUM) {\n  mtk_vcodec_err();  // please also print list-\u003ewrite_idx\n  return;\n}",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac820bd7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "*pic \u003d inst-\u003evsi-\u003epic; should be enough. Remove the above 8 lines.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c77dbf3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "cr-\u003ec \u003d inst-\u003evsi-\u003ecrop; is enough.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec5fb363",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "If allocate_working_buf fails, we should call vpu_dec_deinit to release vsi. Right? Otherwise, vsi is leaked?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4c4b47a1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "If data_sz \u003d\u003d 3, line 350 will be accessed out-of-bound. Righ? Change this to data_sz \u003e 3. Change the line 309 to if (data_sz \u003e 4",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ecc6d325",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Make the name more descriptive. s/idx/start_idx/. If you have a better idea, please use it.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c4efbb1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "nit: line 332-335 can be done when the variables are declared.\nuint64_t vdec_fb_va \u003d (u64)fb;\nuint64_t y_fb_dma \u003d fb ? (u64)fb-\u003ebase_y.dma_addr : 0;\nuint64_t c_fb_dma \u003d fb ? (u64)fb-\u003ebase_c.dma_addr : 0;",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_acb52b8f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Move this before line 356 because inst-\u003evsi-\u003ehdr_buf can fit 3 or 4 bytes because start code won\u0027t be copied.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ccbaf77e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Why do we need to copy the header to hdr_buf? VPU has the access of the bitstream anyway. VPU can copy the bitstream to hdr_buf if it wants to.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0cc1bff4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "I\u0027m curious. For H264_PPS, buf_size needs to subtract |idx|. But for NON_IDR_SLICE or IDR_SLICE, it doesn\u0027t need to subtract |idx|. Is that your intention? It\u0027s a little bit inconsistent.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6cb0839c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "This is not really needed unless you want to print the debug messages.\n\nerr \u003d alloc_mv_buf(inst, \u0026inst-\u003evsi-\u003epic);",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2caa7b2a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Should we always increase num_nalu even if there\u0027s a failure? Move this earlier?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6c540344",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "See above comment. AP cannot trust data in vsi because VPU may corrupt it. Check list-\u003ecount and list-\u003eread_idx are valid.\n\nif (list-\u003ecount \u003c 0 || list-\u003ecount \u003e H264_MAX_FB_NUM) {\n  mtk_vcodec_err();\n  return;\n}\n\nif (list-\u003eread_idx \u003c 0 || list-\u003eread_idx \u003e\u003d H264_MAX_FB_NUM) {\n  mtk_vcodec_err();\n  return;\n}",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4ca7c75f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Combine this to one line?\nfb \u003d (struct vdec_fb *)list-\u003efb_list[list-\u003eread_idx].vdec_fb_va;",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec625306",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "nit:\nfb-\u003estatus |\u003d (disp_list ? FB_ST_DISPLAY : FB_ST_FREE);",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_bcd0cdda",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "s/static struct/const struct/\n\nSee comment below.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_3c4e1db2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec/vdec_h264_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "This function only has one line and is not very useful. Remove get_h264_dec_comm_if, get_vp8_dec_comm_if, get_vp9_dec_comm_if, get_vp8_enc_comm_if, and get_h264_enc_comm_if.\n\nIn this file,\nconst struct vdec_common_if vdec_h264_if \u003d {\n\nIn vdec_drv_if.c, \nextern struct vdec_common_if vdec_h264_if;\n\nint vdec_if_init(..)\n{\n        switch (fourcc) {\n        case V4L2_PIX_FMT_H264:\n                ctx-\u003edec_if \u003d \u0026vdec_h264_if;\n\n}",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_7cdb85fe",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "extern struct vdec_common_if vdec_h264_if;\n\nSee comment in the end of vdec_h264_if.c.",
+      "range": {
+        "startLine": 27,
+        "startChar": 9,
+        "endLine": 27,
+        "endChar": 10
+      },
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_5cd8c9ff",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "ctx-\u003edec_if \u003d \u0026vdec_h264_if;\n\nSee comment in the end of vdec_h264_if.c.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_acfd2b80",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "s/vdec_inst/ap_inst_addr/",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_1ce241b0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "This patch is H264 decode driver. Move this change (ap_inst_addr) to \"Add Mediatek V4L2 Video Decoder Driver\". https://chromium-review.googlesource.com/#/c/304432.\n\nSame for other ap_inst_addr changes in this file.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c09bf85",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "s/vdec_inst/ap_inst_addr/",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4cd8272e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Any reason why vdec_ap_ipi_dec_start is added in this patch? If no special reason, move this to \"Add Mediatek V4L2 Video Decoder Driver\" patch.\nhttps://chromium-review.googlesource.com/#/c/304432/",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec033365",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document how many bytes are needed for each codec. For example, VP8 uses 1 byte, H264 uses 2 bytes, and VP9 uses 3 bytes. Also document what each byte means for each codec.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c177f94",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Who should initialize |vsi| to 0? AP or VPU? Please document it.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4cefc7c0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "s/a/an/",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec2a53d7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Move this to around line 65 with \"vpu-\u003esignaled \u003d 1;\". They should be together.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_9c3f51c6",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "uint32_t msg_id \u003d *(uint32_t *)msg;\n\nmtk_vcodec_debug(vpu, \"id\u003d%X\", msg_id);",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_cc02f75f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Remove line 110-111. They are set to 0 in vcodec_vpu_send_msg already.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6cf8838d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "|name| and |priv| parameter of vpu_ipi_register is not used at all. Remove |name| and |priv| parameter of vpu_ipi_register?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2cf27bab",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "s/unsigned int/uint32_t/ because vdec_ap_ipi_dec_start.data is uint32_t.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8cf5cf94",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "if (length \u003e ARRAY_SIZE(msg.data)) {\n  mtk_vcodec_err(...);\n  return -EINVAL;\n}",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_fc9415f9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document all the missing member variables.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_dc995931",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Sort. The order of variables here are wrong.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_1ca7e160",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document what value means success and what means failure.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_7c5ee536",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Use int32_t because vdec_vpu_ipi_ack.status is int32_t.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_3caa9d2a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t address be unsigned long?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_5c8689ca",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "vdec_vpu_wait_ack doesn\u0027t exist anymore. There\u0027s no line 127. There\u0027s no |signaled| here. The entire paragraph  should be updated. Are these functions thread-safe or not now?",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_9c7191d3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document what every function does, especially vpu_dec_reset.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_1c9001fc",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document |data| and |length|.\n\nChange |length| of vpu_dec_start to |len| to be consistent with vpu_dec_ipi_handler.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_fc49b57f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document why we need vpu_dec_end and encoder doesn\u0027t need vpu_enc_end.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_dcc039f3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-04-30T15:35:48Z",
+      "side": 1,
+      "message": "Document |data|, |len|, and |priv|. Document the type of |pric|.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

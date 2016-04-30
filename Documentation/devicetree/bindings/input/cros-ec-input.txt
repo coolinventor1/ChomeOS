@@ -1,0 +1,27 @@
+ChromeOS EC General Input Event
+
+Google's ChromeOS EC general input event drvier allow EC to pass an input
+event to AP. The device tree node should be a subnode of a "cros-ec" node.
+
+Required properties:
+	- compatible: "google,cros-ec-input"
+
+Each possible input event group is represented as a sub-node:
+Subnode properties:
+
+	- linux,input-type: Specify the event type of the input event.
+	- linux,code: An array of possible input key codes.
+
+Example nodes:
+
+	cros-ec-input {
+		compatible = "google,cros-ec-input";
+
+		lid_switches {
+			linux,input-type = <5>; /* EV_SW */
+			linux,code = <
+				0 /* SW_LID */
+				1 /* SW_TABLET_MODE */
+				>;
+		};
+	};

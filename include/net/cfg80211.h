@@ -2294,6 +2294,12 @@ struct cfg80211_qos_map {
  * @get_tx_power: store the current TX power into the dbm variable;
  *	return 0 if successful
  *
+ * @set_tx_power_mode: set the transmit power mode. Some device have the ability
+ *      to transform between different mode such as clamshell and tablet mode.
+ *      set_tx_power_mode allows setting of different TX power modes at runtime.
+ * @get_tx_power_mode: store the current TX power mode into the mode variable;
+ *	return 0 if successful
+ *
  * @set_wds_peer: set the WDS peer for a WDS interface
  *
  * @rfkill_poll: polls the hw rfkill line, use cfg80211 reporting
@@ -2529,6 +2535,13 @@ struct cfg80211_ops {
 				enum nl80211_tx_power_setting type, int mbm);
 	int	(*get_tx_power)(struct wiphy *wiphy, struct wireless_dev *wdev,
 				int *dbm);
+
+	int	(*set_tx_power_mode)(struct wiphy *wiphy,
+				     struct wireless_dev *wdev,
+				     enum nl80211_tx_power_mode mode);
+	int	(*get_tx_power_mode)(struct wiphy *wiphy,
+				     struct wireless_dev *wdev,
+				     enum nl80211_tx_power_mode *mode);
 
 	int	(*set_wds_peer)(struct wiphy *wiphy, struct net_device *dev,
 				const u8 *addr);

@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "084335e3_b198287c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-30T01:04:04Z",
+      "side": 1,
+      "message": "Next patch will have keycodes :)\n\nsorry - I was looking in chromeos-3.18 tree and cap11xx.txt doesn\u0027t exist. And yes, you are naturally correct that keymap is a matrix.\n\n(I would add some Documentation for this part if I understood what all the fields meant.)",
+      "parentUuid": "084335e3_606dec21",
+      "revId": "6b172b69817a9a3dcb2dda4127225c829d946a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_50cb1283",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 4

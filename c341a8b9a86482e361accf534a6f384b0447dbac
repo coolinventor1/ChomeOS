@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084335e3_f19470f9",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-04-30T01:04:04Z",
+      "side": 1,
+      "message": "master_send/rcv use needs to go...but interrupts appear to be working correctly now and I see events again. I suspect my previous experiments were \"blinded\" by bugs in the use of i2c_transfer below (#else code).",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 5
+      },
+      "revId": "c341a8b9a86482e361accf534a6f384b0447dbac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

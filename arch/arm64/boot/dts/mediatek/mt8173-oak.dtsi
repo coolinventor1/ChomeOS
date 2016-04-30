@@ -94,14 +94,6 @@
 			gpio-key,wakeup;
 		};
 
-		tablet_mode {
-			label = "Tablet_mode";
-			gpios = <&pio 121 GPIO_ACTIVE_HIGH>;
-			linux,code = <1>; /* SW_TABLET_MODE */
-			linux,input-type = <5>; /* EV_SW */
-			gpio-key,wakeup;
-		};
-
 		volume_down {
 			label = "Volume_down";
 			gpios = <&pio 124 GPIO_ACTIVE_LOW>;
@@ -1026,6 +1018,17 @@
 			thermal@4c {
 				compatible = "ti,tmp432";
 				reg = <0x4c>;
+			};
+		};
+
+		cros-ec-input {
+			compatible = "google,cros-ec-input";
+
+			lid_switch {
+				linux,input-type = <5>;    /* EV_SW */
+				linux,code = <1>;          /* SW_TABLET_MODE */
+				press_host_event = <26>;   /* TABLET_MODE_ON */
+				release_host_event = <27>; /* TABLET_MODE_OFF */
 			};
 		};
 	};

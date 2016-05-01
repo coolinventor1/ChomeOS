@@ -802,6 +802,23 @@
     },
     {
       "key": {
+        "uuid": "084335e3_6ce72323",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 293
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-01T11:29:23Z",
+      "side": 1,
+      "message": "also print vpu-\u003eid, msg_id, and len",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_cc02f75f",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
         "patchSetId": 293
@@ -1006,6 +1023,24 @@
     },
     {
       "key": {
+        "uuid": "084335e3_ecb9f3fd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-01T11:29:23Z",
+      "side": 1,
+      "message": "Why do we need to pass |data| to md32? Isn\u0027t that information already in |vpu|? For example, vdec_h264_vsi.dec.bs_dma. md32 should parse it by itself. Why this job is done by AP?",
+      "parentUuid": "08d5f532_1c9001fc",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_fc49b57f",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
         "patchSetId": 293
@@ -1017,6 +1052,23 @@
       "writtenOn": "2016-04-30T15:35:48Z",
       "side": 1,
       "message": "Document why we need vpu_dec_end and encoder doesn\u0027t need vpu_enc_end.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4c17c7dd",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-01T11:29:23Z",
+      "side": 1,
+      "message": "Document vpu_dec_reset flushes the decoder. Also define flush. Does it mean dropping all the previous buffers or return all previous buffers?",
       "revId": "9481839bb68c524b264006bd50d256c453e452eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

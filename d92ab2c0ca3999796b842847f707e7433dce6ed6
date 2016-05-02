@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "089df5d3_f00e3ed4",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2016-05-02T19:02:16Z",
+      "side": 1,
+      "message": "nit: probably missing tab on this as well as the following two lines.",
+      "range": {
+        "startLine": 2298,
+        "startChar": 2,
+        "endLine": 2298,
+        "endChar": 6
+      },
+      "revId": "d92ab2c0ca3999796b842847f707e7433dce6ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

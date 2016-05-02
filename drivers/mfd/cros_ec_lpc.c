@@ -21,7 +21,10 @@
  * expensive.
  */
 
+#include <linux/acpi.h>
 #include <linux/delay.h>
+#include <linux/dmi.h>
+#include <linux/io.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/mfd/cros_ec_lpc_reg.h>
@@ -30,6 +33,10 @@
 #include <linux/printk.h>
 
 #define MYNAME "cros_ec_lpcs"
+
+static bool cros_ec_lpc_acpi_mode = true;
+module_param(cros_ec_lpc_acpi_mode, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(cros_ec_lpc_acpi_mode, "Rely on ACPI to discover the module");
 
 static int ec_response_timed_out(void)
 {
@@ -265,43 +272,39 @@ static int cros_ec_lpc_read_u8(struct cros_ec_device *ec,
 {
 	return cros_ec_lpc_readmem(ec, offset, 1, dest);
 }
-
-static int cros_ec_lpc_probe(struct platform_device *pdev)
+static int cros_ec_lpc_common_add(struct device *dev,
+				  struct cros_ec_device **ec_dev_p)
 {
-	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_dev;
-	int err = -ENOTTY;
 	u8 buf[2];
 
-	if (!request_region(EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE, MYNAME)) {
-		dev_warn(dev, "couldn't reserve memmap region\n");
-		goto failed_memmap;
+	if (!devm_request_region(dev, EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE,
+				 dev_name(dev))) {
+		dev_err(dev, "couldn't reserve memmap region\n");
+		return -EBUSY;
 	}
 
 	cros_ec_lpc_read_bytes(EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID, 2, buf);
 	if (buf[0] != 'E' || buf[1] != 'C') {
-		dev_warn(dev, "EC ID not detected\n");
-		goto failed_ec_probe;
+		dev_err(dev, "EC ID not detected\n");
+		return -ENODEV;
 	}
 
-	if (!request_region(EC_HOST_CMD_REGION0, EC_HOST_CMD_REGION_SIZE,
-			    MYNAME)) {
-		dev_warn(dev, "couldn't reserve region0\n");
-		goto failed_region0;
+	if (!devm_request_region(dev, EC_HOST_CMD_REGION0,
+				 EC_HOST_CMD_REGION_SIZE, dev_name(dev))) {
+		dev_err(dev, "couldn't reserve region0\n");
+		return -EBUSY;
 	}
-	if (!request_region(EC_HOST_CMD_REGION1, EC_HOST_CMD_REGION_SIZE,
-			    MYNAME)) {
-		dev_warn(dev, "couldn't reserve region1\n");
-		goto failed_region1;
+	if (!devm_request_region(dev, EC_HOST_CMD_REGION1,
+				 EC_HOST_CMD_REGION_SIZE, dev_name(dev))) {
+		dev_err(dev, "couldn't reserve region1\n");
+		return -EBUSY;
 	}
 
 	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
-	if (!ec_dev) {
-		err = -ENOMEM;
-		goto failed_ec_dev;
-	}
+	if (!ec_dev)
+		return -ENOMEM;
 
-	platform_set_drvdata(pdev, ec_dev);
 	ec_dev->dev = dev;
 	ec_dev->phys_name = dev_name(dev);
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
@@ -314,22 +317,68 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
+	*ec_dev_p = ec_dev;
+	return 0;
+}
+
+static int cros_ec_lpc_acpi_add(struct acpi_device *acpi_device)
+{
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev;
+	int err = cros_ec_lpc_common_add(dev, &ec_dev);
+
+	if (err) {
+		dev_warn(dev, "couldn't create ec_dev\n");
+		return err;
+	}
+	dev_set_drvdata(dev, ec_dev);
 	err = cros_ec_register(ec_dev);
 	if (err) {
 		dev_warn(dev, "couldn't register ec_dev\n");
-		goto failed_ec_dev;
 	}
+	return err;
+}
 
+static int cros_ec_lpc_acpi_remove(struct acpi_device *acpi_device)
+{
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	cros_ec_remove(ec_dev);
 	return 0;
+}
 
-failed_ec_dev:
-	release_region(EC_HOST_CMD_REGION1, EC_HOST_CMD_REGION_SIZE);
-failed_region1:
-	release_region(EC_HOST_CMD_REGION0, EC_HOST_CMD_REGION_SIZE);
-failed_region0:
-failed_ec_probe:
-	release_region(EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE);
-failed_memmap:
+static const struct acpi_device_id cros_ec_lpc_acpi_device_ids[] = {
+	{ "GOOG0004", 0 },
+	{ }
+};
+
+MODULE_DEVICE_TABLE(acpi, cros_ec_lpc_acpi_device_ids);
+
+static struct acpi_driver cros_ec_lpc_acpi_driver = {
+	.name = MYNAME,
+	.class = MYNAME,
+	.ids = cros_ec_lpc_acpi_device_ids,
+	.ops = {
+		.add = cros_ec_lpc_acpi_add,
+		.remove = cros_ec_lpc_acpi_remove,
+	},
+};
+
+static int cros_ec_lpc_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_ec_device *ec_dev;
+	int err = cros_ec_lpc_common_add(dev, &ec_dev);
+
+	if (err) {
+		dev_warn(dev, "couldn't create ec_dev\n");
+		return err;
+	}
+	platform_set_drvdata(pdev, ec_dev);
+	err = cros_ec_register(ec_dev);
+	if (err)
+		dev_warn(dev, "couldn't register ec_dev\n");
 	return err;
 }
 
@@ -340,12 +389,45 @@ static int cros_ec_lpc_remove(struct platform_device *pdev)
 	ec_dev = platform_get_drvdata(pdev);
 	cros_ec_remove(ec_dev);
 
-	release_region(EC_HOST_CMD_REGION1, EC_HOST_CMD_REGION_SIZE);
-	release_region(EC_HOST_CMD_REGION0, EC_HOST_CMD_REGION_SIZE);
-	release_region(EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE);
-
 	return 0;
 }
+
+static struct dmi_system_id cros_ec_lpc_dmi_table[] __initdata = {
+	{
+		/*
+		 * Today all Chromebooks/boxes ship with Google_* as version and
+		 * coreboot as bios vendor. No other systems with this
+		 * combination are known to date.
+		 */
+		.matches = {
+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
+			DMI_MATCH(DMI_BIOS_VERSION, "Google_"),
+		},
+	},
+	{
+		/* x86-link, the Chromebook Pixel. */
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+	},
+	{
+		/* x86-samus, the Chromebook Pixel 2. */
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Samus"),
+		},
+	},
+	{
+		/* x86-peppy, the Acer C720 Chromebook. */
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Peppy"),
+		},
+	},
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(dmi, cros_ec_lpc_dmi_table);
 
 static struct platform_driver cros_ec_lpc_driver = {
 	.driver = {
@@ -373,29 +455,44 @@ static int __init cros_ec_lpc_init(void)
 	int ret;
 
 	cros_ec_lpc_reg_init();
+	if (cros_ec_lpc_acpi_mode) {
+		ret = acpi_bus_register_driver(&cros_ec_lpc_acpi_driver);
+	} else {
+		if (!dmi_check_system(cros_ec_lpc_dmi_table)) {
+			pr_err(MYNAME ": unsupported system.\n");
+			goto init_end;
+		}
 
-	/* Register the driver */
-	ret = platform_driver_register(&cros_ec_lpc_driver);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register driver: %d\n", ret);
-		return ret;
+		/* Register the driver */
+		ret = platform_driver_register(&cros_ec_lpc_driver);
+		if (ret < 0) {
+			pr_warn(MYNAME ": can't register driver: %d\n", ret);
+			goto init_end;
+		}
+
+		/* Register the device, and it'll get hooked up automatically */
+		ret = platform_device_register(&cros_ec_lpc_device);
+		if (ret < 0) {
+			pr_warn(MYNAME ": can't register device: %d\n", ret);
+			platform_driver_unregister(&cros_ec_lpc_driver);
+			goto init_end;
+		}
 	}
 
-	/* Register the device, and it'll get hooked up automaticaly */
-	ret = platform_device_register(&cros_ec_lpc_device);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register device: %d\n", ret);
-		platform_driver_unregister(&cros_ec_lpc_driver);
-		return ret;
-	}
-
-	return 0;
+init_end:
+	if (ret < 0)
+		cros_ec_lpc_reg_destroy();
+	return ret;
 }
 
 static void __exit cros_ec_lpc_exit(void)
 {
-	platform_device_unregister(&cros_ec_lpc_device);
-	platform_driver_unregister(&cros_ec_lpc_driver);
+	if (cros_ec_lpc_acpi_mode) {
+		acpi_bus_unregister_driver(&cros_ec_lpc_acpi_driver);
+	} else {
+		platform_device_unregister(&cros_ec_lpc_device);
+		platform_driver_unregister(&cros_ec_lpc_driver);
+	}
 	cros_ec_lpc_reg_destroy();
 }
 

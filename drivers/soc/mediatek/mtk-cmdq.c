@@ -224,7 +224,6 @@ struct cmdq {
 
 	/* mutex, spinlock, flag */
 	struct mutex		task_mutex;	/* for task list */
-	spinlock_t		thread_lock;	/* for cmdq hardware thread */
 	atomic_t		thread_usage;
 	spinlock_t		exec_lock;	/* for exec task */
 
@@ -1044,19 +1043,12 @@ static void cmdq_handle_irq(struct cmdq *cmdq, int tid)
 
 static int cmdq_resumed_notifier(struct cmdq *cmdq)
 {
-	unsigned long flags = 0L;
-
-	spin_lock_irqsave(&cmdq->thread_lock, flags);
-	cmdq->suspended = false;
-
 	/*
 	 * during suspended, there may be queued tasks.
 	 * we should process them if any.
 	 */
 	queue_work(cmdq->task_consume_wq,
 		   &cmdq->task_consume_wait_queue_item);
-
-	spin_unlock_irqrestore(&cmdq->thread_lock, flags);
 
 	return 0;
 }
@@ -1068,12 +1060,11 @@ static void cmdq_consume_waiting_list(struct work_struct *work)
 	struct device *dev = cmdq->dev;
 	struct cmdq_task *task, *tmp;
 
-	/*
-	 * when we're suspended,
-	 * do not execute any tasks. delay & hold them.
-	 */
-	if (cmdq->suspended)
+	/* do not execute any task after suspended */
+	if (cmdq->suspended) {
+		dev_warn(dev, "task is consumed after suspended\n");
 		return;
+	}
 
 	mutex_lock(&cmdq->task_mutex);
 
@@ -1462,7 +1453,6 @@ static int cmdq_initialize(struct cmdq *cmdq)
 
 	/* initial mutex, spinlock */
 	mutex_init(&cmdq->task_mutex);
-	spin_lock_init(&cmdq->thread_lock);
 	spin_lock_init(&cmdq->exec_lock);
 
 	/* initial wait queue for thread acquiring */
@@ -1721,6 +1711,13 @@ int cmdq_rec_flush(struct cmdq_rec *rec)
 	int err;
 	struct cmdq_command command;
 
+	/* do not allow flush after suspended */
+	if (rec->cmdq->suspended) {
+		dev_err(rec->cmdq->dev,
+			"%s is called after suspended\n", __func__);
+		return -EPERM;
+	}
+
 	err = cmdq_rec_fill_command(rec, &command);
 	if (err)
 		return err;
@@ -1736,6 +1733,13 @@ int cmdq_rec_flush_async(struct cmdq_rec *rec, cmdq_async_flush_cb cb,
 	struct cmdq_command command;
 	struct cmdq_task *task;
 	struct cmdq_task_cb task_cb;
+
+	/* do not allow flush after suspended */
+	if (rec->cmdq->suspended) {
+		dev_err(rec->cmdq->dev,
+			"%s is called after suspended\n", __func__);
+		return -EPERM;
+	}
 
 	err = cmdq_rec_fill_command(rec, &command);
 	if (err)
@@ -1865,9 +1869,7 @@ static int cmdq_suspend(struct device *dev)
 		memset(&cmdq->thread[0], 0, sizeof(cmdq->thread));
 	}
 
-	spin_lock_irqsave(&cmdq->thread_lock, flags);
 	cmdq->suspended = true;
-	spin_unlock_irqrestore(&cmdq->thread_lock, flags);
 	atomic_set(&cmdq->suspending, 0);
 
 	mutex_unlock(&cmdq->task_mutex);
@@ -1878,6 +1880,9 @@ static int cmdq_suspend(struct device *dev)
 
 static int cmdq_resume(struct device *dev)
 {
+	struct cmdq *cmdq = dev_get_drvdata(dev);
+
+	cmdq->suspended = false;
 	return 0;
 }
 

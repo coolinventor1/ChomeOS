@@ -21,6 +21,7 @@
  * expensive.
  */
 
+#include <linux/acpi.h>
 #include <linux/delay.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
@@ -266,9 +267,9 @@ static int cros_ec_lpc_read_u8(struct cros_ec_device *ec,
 	return cros_ec_lpc_readmem(ec, offset, 1, dest);
 }
 
-static int cros_ec_lpc_probe(struct platform_device *pdev)
+static int cros_ec_lpc_add(struct acpi_device *acpi_device)
 {
-	struct device *dev = &pdev->dev;
+	struct device *dev = &acpi_device->dev;
 	struct cros_ec_device *ec_dev;
 	int err = -ENOTTY;
 	u8 buf[2];
@@ -301,7 +302,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 		goto failed_ec_dev;
 	}
 
-	platform_set_drvdata(pdev, ec_dev);
+	dev_set_drvdata(dev, ec_dev);
 	ec_dev->dev = dev;
 	ec_dev->phys_name = dev_name(dev);
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
@@ -333,11 +334,11 @@ failed_memmap:
 	return err;
 }
 
-static int cros_ec_lpc_remove(struct platform_device *pdev)
+static int cros_ec_lpc_remove(struct acpi_device *acpi_device)
 {
-	struct cros_ec_device *ec_dev;
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
-	ec_dev = platform_get_drvdata(pdev);
 	cros_ec_remove(ec_dev);
 
 	release_region(EC_HOST_CMD_REGION1, EC_HOST_CMD_REGION_SIZE);
@@ -347,60 +348,55 @@ static int cros_ec_lpc_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static struct platform_driver cros_ec_lpc_driver = {
-	.driver = {
-		.name = MYNAME,
-		.owner = THIS_MODULE,
-	},
-	.probe = cros_ec_lpc_probe,
-	.remove = cros_ec_lpc_remove,
-};
-
-static void do_nothing(struct device *dev)
+static void cros_ec_lpc_notify(struct acpi_device *acpi_device, u32 event)
 {
-	/* not a physical device */
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	int ret = -EINVAL;
+
+	if (ec_dev->mkbp_event_supported)
+		ret = cros_ec_get_next_event(ec_dev);
+
+	if (ret > 0)
+		blocking_notifier_call_chain(&ec_dev->event_notifier,
+					     0, ec_dev);
+	else
+		dev_err(dev, "Unable to get next event: %d\n", ret);
 }
 
-static struct platform_device cros_ec_lpc_device = {
+static const struct acpi_device_id cros_ec_lpc_device_ids[] = {
+	{ "GOOG0004", 0 },
+	{ }
+};
+
+MODULE_DEVICE_TABLE(acpi, cros_ec_lpc_device_ids);
+
+static struct acpi_driver cros_ec_lpc_driver = {
 	.name = MYNAME,
-	.dev = {
-		.release = do_nothing,
+	.class = MYNAME,
+	.ids = cros_ec_lpc_device_ids,
+	.ops = {
+		.add = cros_ec_lpc_add,
+		.remove = cros_ec_lpc_remove,
+		.notify = cros_ec_lpc_notify,
 	},
 };
 
 static int __init cros_ec_lpc_init(void)
 {
-	int ret;
-
 	cros_ec_lpc_reg_init();
-
-	/* Register the driver */
-	ret = platform_driver_register(&cros_ec_lpc_driver);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register driver: %d\n", ret);
-		return ret;
-	}
-
-	/* Register the device, and it'll get hooked up automaticaly */
-	ret = platform_device_register(&cros_ec_lpc_device);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register device: %d\n", ret);
-		platform_driver_unregister(&cros_ec_lpc_driver);
-		return ret;
-	}
-
-	return 0;
+	return acpi_bus_register_driver(&cros_ec_lpc_driver);
 }
 
 static void __exit cros_ec_lpc_exit(void)
 {
-	platform_device_unregister(&cros_ec_lpc_device);
-	platform_driver_unregister(&cros_ec_lpc_driver);
+	acpi_bus_unregister_driver(&cros_ec_lpc_driver);
 	cros_ec_lpc_reg_destroy();
 }
 
 module_init(cros_ec_lpc_init);
 module_exit(cros_ec_lpc_exit);
+
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("ChromeOS EC LPC driver");

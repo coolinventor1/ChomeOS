@@ -206,6 +206,75 @@
       "revId": "d93759f9b5eaffbf1db71828db2ff5312809307e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_21923668",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-02T22:59:45Z",
+      "side": 1,
+      "message": "nit: should be in arm64-generic?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "d93759f9b5eaffbf1db71828db2ff5312809307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_7077eef2",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-02T22:59:45Z",
+      "side": 1,
+      "message": "Good; affects r0p4.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "d93759f9b5eaffbf1db71828db2ff5312809307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_d087c2e5",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-02T22:59:45Z",
+      "side": 1,
+      "message": "Good; affects r0p4.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "d93759f9b5eaffbf1db71828db2ff5312809307e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084335e3_57bbd41e",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-02T11:27:43Z",
+      "side": 1,
+      "message": "This... does\u0027t look right.\n\nIf we are constraining, this should be:\n\n  c-\u003exxx \u0026\u003d (A | B | C);\n\nWhat you are doing here is *overridding* constraints that may have been applied elsewhere.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 45
+      },
+      "revId": "bd866c3c794ffa5156714a67016e83f844fc80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

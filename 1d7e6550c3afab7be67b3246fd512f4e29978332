@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_41e78222",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-02T22:59:45Z",
+      "side": 1,
+      "message": "Actually, do we want EFI?  Now that I look at it again, I\u0027m not 100% sure.",
+      "parentUuid": "08d5f532_f6c67625",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_d4363ad7",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 4

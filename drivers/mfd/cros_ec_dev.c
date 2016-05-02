@@ -643,7 +643,7 @@ static const struct dev_pm_ops cros_ec_dev_pm_ops = {
 
 static struct platform_driver cros_ec_dev_driver = {
 	.driver = {
-		.name = "cros-ec-dev",
+		.name = "cros-ec-devs",
 		.owner = THIS_MODULE,
 		.pm = &cros_ec_dev_pm_ops,
 	},

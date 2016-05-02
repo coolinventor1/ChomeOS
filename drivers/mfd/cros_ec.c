@@ -495,7 +495,7 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 		.cmd_offset = 0,
 	};
 	struct mfd_cell ec_cell = {
-		.name = "cros-ec-dev",
+		.name = "cros-ec-devs",
 		.id = 0,
 		.platform_data = &ec_p,
 		.pdata_size = sizeof(ec_p),

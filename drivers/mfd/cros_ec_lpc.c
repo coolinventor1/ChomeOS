@@ -21,6 +21,7 @@
  * expensive.
  */
 
+#include <linux/acpi.h>
 #include <linux/delay.h>
 #include <linux/dmi.h>
 #include <linux/io.h>
@@ -32,6 +33,10 @@
 #include <linux/printk.h>
 
 #define MYNAME "cros_ec_lpcs"
+
+static bool cros_ec_lpc_acpi_mode = true;
+module_param(cros_ec_lpc_acpi_mode, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(cros_ec_lpc_acpi_mode, "Rely on ACPI to discover the module");
 
 static int ec_response_timed_out(void)
 {
@@ -267,12 +272,10 @@ static int cros_ec_lpc_read_u8(struct cros_ec_device *ec,
 {
 	return cros_ec_lpc_readmem(ec, offset, 1, dest);
 }
-
-static int cros_ec_lpc_probe(struct platform_device *pdev)
+static int cros_ec_lpc_common_add(struct device *dev,
+				  struct cros_ec_device **ec_dev_p)
 {
-	struct device *dev = &pdev->dev;
 	struct cros_ec_device *ec_dev;
-	int err = -ENOTTY;
 	u8 buf[2];
 
 	if (!devm_request_region(dev, EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE,
@@ -302,7 +305,6 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	if (!ec_dev)
 		return -ENOMEM;
 
-	platform_set_drvdata(pdev, ec_dev);
 	ec_dev->dev = dev;
 	ec_dev->phys_name = dev_name(dev);
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
@@ -315,10 +317,72 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
+	*ec_dev_p = ec_dev;
+	return 0;
+}
+
+static int cros_ec_lpc_acpi_add(struct acpi_device *acpi_device)
+{
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev;
+	int err = cros_ec_lpc_common_add(dev, &ec_dev);
+
+	if (err) {
+		dev_warn(dev, "couldn't create ec_dev\n");
+		return err;
+	}
+	dev_set_drvdata(dev, ec_dev);
+	err = cros_ec_register(ec_dev);
+	if (err)
+		dev_warn(dev, "couldn't register ec_dev\n");
+	return err;
+}
+
+static int cros_ec_lpc_acpi_remove(struct acpi_device *acpi_device)
+{
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	cros_ec_remove(ec_dev);
+	return 0;
+}
+
+static const struct acpi_device_id cros_ec_lpc_acpi_device_ids[] = {
+	{ "GOOG0004", 0 },
+	{ }
+};
+
+MODULE_DEVICE_TABLE(acpi, cros_ec_lpc_acpi_device_ids);
+
+static struct acpi_driver cros_ec_lpc_acpi_driver = {
+	.name = MYNAME,
+	.class = MYNAME,
+	.ids = cros_ec_lpc_acpi_device_ids,
+	.ops = {
+		.add = cros_ec_lpc_acpi_add,
+		.remove = cros_ec_lpc_acpi_remove,
+	},
+};
+
+static int cros_ec_lpc_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_ec_device *ec_dev;
+	int err = cros_ec_lpc_common_add(dev, &ec_dev);
+
+	if (err) {
+		dev_warn(dev, "couldn't create ec_dev\n");
+		return err;
+	}
+	platform_set_drvdata(pdev, ec_dev);
 	err = cros_ec_register(ec_dev);
 	if (err)
 		dev_warn(dev, "couldn't register ec_dev\n");
 
+	platform_set_drvdata(pdev, ec_dev);
+	err = cros_ec_register(ec_dev);
+	if (err)
+		dev_warn(dev, "couldn't register ec_dev\n");
 	return err;
 }
 
@@ -394,35 +458,46 @@ static int __init cros_ec_lpc_init(void)
 {
 	int ret;
 
-	if (!dmi_check_system(cros_ec_lpc_dmi_table)) {
-		pr_err(MYNAME ": unsupported system.\n");
-		return -ENODEV;
-	}
-
 	cros_ec_lpc_reg_init();
+	if (cros_ec_lpc_acpi_mode) {
+		ret = acpi_bus_register_driver(&cros_ec_lpc_acpi_driver);
+	} else {
+		if (!dmi_check_system(cros_ec_lpc_dmi_table)) {
+			pr_err(MYNAME ": unsupported system.\n");
+			ret = -ENODEV;
+			goto init_end;
+		}
 
-	/* Register the driver */
-	ret = platform_driver_register(&cros_ec_lpc_driver);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register driver: %d\n", ret);
-		return ret;
+		/* Register the driver */
+		ret = platform_driver_register(&cros_ec_lpc_driver);
+		if (ret < 0) {
+			pr_warn(MYNAME ": can't register driver: %d\n", ret);
+			goto init_end;
+		}
+
+		/* Register the device, and it'll get hooked up automatically */
+		ret = platform_device_register(&cros_ec_lpc_device);
+		if (ret < 0) {
+			pr_warn(MYNAME ": can't register device: %d\n", ret);
+			platform_driver_unregister(&cros_ec_lpc_driver);
+			goto init_end;
+		}
 	}
 
-	/* Register the device, and it'll get hooked up automatically */
-	ret = platform_device_register(&cros_ec_lpc_device);
-	if (ret < 0) {
-		pr_warn(MYNAME ": can't register device: %d\n", ret);
-		platform_driver_unregister(&cros_ec_lpc_driver);
-		return ret;
-	}
-
-	return 0;
+init_end:
+	if (ret < 0)
+		cros_ec_lpc_reg_destroy();
+	return ret;
 }
 
 static void __exit cros_ec_lpc_exit(void)
 {
-	platform_device_unregister(&cros_ec_lpc_device);
-	platform_driver_unregister(&cros_ec_lpc_driver);
+	if (cros_ec_lpc_acpi_mode) {
+		acpi_bus_unregister_driver(&cros_ec_lpc_acpi_driver);
+	} else {
+		platform_device_unregister(&cros_ec_lpc_device);
+		platform_driver_unregister(&cros_ec_lpc_driver);
+	}
 	cros_ec_lpc_reg_destroy();
 }
 

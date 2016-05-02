@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_1065cad0",
+        "filename": "drivers/input/misc/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_ed82e5d7",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_cd8729e6",
         "filename": "drivers/input/misc/Kconfig",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "\"atmel,atmegaxx_captouch\"",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_70624eca",
+        "filename": "drivers/input/misc/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_cd8729e6",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_909ffac3",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done - not needed. :)",
+      "parentUuid": "089df5d3_adb57de1",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_cdb449e3",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -70,6 +130,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "Call it atmegaxx_read()?",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_f0a47e19",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Sure - it\u0027s been bugging me the whole time. But since it\u0027s static I didn\u0027t consider it important enough to change.",
+      "parentUuid": "089df5d3_cdb449e3",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_d0f7c203",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "089df5d3_2df86d8c",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_addc5d29",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -104,6 +200,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "Spacer around the \"+\" operation please.",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_70e7ee50",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_addc5d29",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_50e4724a",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_2dd18d0c",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_0dce516a",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -138,6 +270,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "Should the reg be u8 as you are stuffing it into u8 buffer?",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_b0cf96c2",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_0dce516a",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_f0c91ebe",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Agree. Restructured to capture/return the error.",
+      "parentUuid": "089df5d3_8d088183",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_8d2fe1e5",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -172,6 +340,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "Should we bail out if read fails?",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_90625a9c",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Yes...but i still need to figure out how to rate limit the read failure messages. My first take is to dbg_info(...\"failed to read button state (%d)\\n\"...).",
+      "parentUuid": "089df5d3_8d2fe1e5",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -195,6 +381,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_53e2bcb0",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "ACK. Done.",
+      "parentUuid": "089df5d3_0d3c911e",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_6d20b5e8",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -206,6 +410,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "Not needed, structure as allocated with kzalloc.",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_d3718cd2",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Actually, should be reading current state and starting with that.",
+      "parentUuid": "089df5d3_6d20b5e8",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -229,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_736258ca",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "I don\u0027t know. Original code. Seems reasonable to abort if the property is missing. Done.",
+      "parentUuid": "089df5d3_6d49d5c0",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_ad11fda1",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -246,6 +486,24 @@
     },
     {
       "key": {
+        "uuid": "089df5d3_f37be869",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_ad11fda1",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "089df5d3_ed0b056c",
         "filename": "drivers/input/misc/atmegaxx_captouch.c",
         "patchSetId": 8
@@ -257,6 +515,24 @@
       "writtenOn": "2016-05-02T16:42:23Z",
       "side": 1,
       "message": "No need, of_match_prt() does right magic when !CONFIG_OF and of_match_table pointer is always present in driver structure.",
+      "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "089df5d3_b3e84028",
+        "filename": "drivers/input/misc/atmegaxx_captouch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-02T20:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "089df5d3_ed0b056c",
       "revId": "7c4dc0fa3564384c15d736ba4d4e6f0351aac8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

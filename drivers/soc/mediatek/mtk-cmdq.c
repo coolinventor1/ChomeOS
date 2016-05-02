@@ -291,20 +291,6 @@ static int cmdq_eng_get_thread(u64 flag)
 		return 2;
 }
 
-/*
- * It's a kmemcache creator for cmdq_task to initialize variables
- * without command buffer.
- */
-static void cmdq_task_ctor(void *param)
-{
-	struct cmdq_task *task = param;
-
-	memset(task, 0, sizeof(*task));
-	INIT_LIST_HEAD(&task->list_entry);
-	task->task_state = TASK_STATE_IDLE;
-	task->thread = NULL;
-}
-
 static void cmdq_task_free_command_buffer(struct cmdq_task *task)
 {
 	if (!task->va_base)
@@ -374,7 +360,9 @@ static struct cmdq_task *cmdq_task_create(struct cmdq *cmdq)
 	int err;
 
 	mutex_lock(&cmdq->task_mutex);
-	task = kmem_cache_alloc(cmdq->task_cache, GFP_KERNEL);
+	task = kmem_cache_zalloc(cmdq->task_cache, GFP_KERNEL);
+	INIT_LIST_HEAD(&task->list_entry);
+	task->task_state = TASK_STATE_IDLE;
 	task->cmdq = cmdq;
 	err = cmdq_task_realloc_command_buffer(
 			task, CMDQ_INITIAL_CMD_BLOCK_SIZE);
@@ -401,9 +389,11 @@ static void cmdq_task_release_unlocked(struct cmdq_task *task)
 
 static void cmdq_task_release_internal(struct cmdq_task *task)
 {
-	mutex_lock(&task->cmdq->task_mutex);
+	struct cmdq *cmdq = task->cmdq;
+
+	mutex_lock(&cmdq->task_mutex);
 	cmdq_task_release_unlocked(task);
-	mutex_unlock(&task->cmdq->task_mutex);
+	mutex_unlock(&cmdq->task_mutex);
 }
 
 /* After dropping error task, we have to reorder remaining valid tasks. */
@@ -1481,10 +1471,8 @@ static int cmdq_initialize(struct cmdq *cmdq)
 	/* create task pool */
 	cmdq->task_cache = kmem_cache_create(
 			CMDQ_DRIVER_DEVICE_NAME "_task",
-			sizeof(struct cmdq_task),
-			__alignof__(struct cmdq_task),
-			SLAB_POISON | SLAB_HWCACHE_ALIGN | SLAB_RED_ZONE,
-			&cmdq_task_ctor);
+			sizeof(struct cmdq_task), __alignof__(struct cmdq_task),
+			SLAB_POISON | SLAB_HWCACHE_ALIGN | SLAB_RED_ZONE, NULL);
 
 	/* initialize task lists */
 	INIT_LIST_HEAD(&cmdq->task_active_list);

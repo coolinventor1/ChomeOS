@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "084335e3_0c8d3f41",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/int/unsigned int/. GET_PARAM_DPB_SIZE returns unsigned int.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ac81ab0d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/int/unsigned int/",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_a1b426e1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
         "patchSetId": 194
@@ -13,6 +47,903 @@
       "writtenOn": "2016-04-29T03:15:47Z",
       "side": 1,
       "message": "s/mtk_video_buf/mtk_video_dec_buf/ to be consistent with mtk_video_enc_buf.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_379f2871",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Remove reason. It\u0027s not used and always MTK_INST_IRQ_RECEIVED. Remove int_type in struct mtk_vcodec_ctx.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b781f80d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "What does cg stand for? Document it.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_12947a45",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/unsigned int/u32/ for cg_status and dec_done_status because readl returns u32.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d7860423",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "reg_base[VDEC_SYS]\n\n+ (0) is not needed.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_777cd010",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/reg_base[1]/reg_base[VDEC_MISC]/.\n\nSame for all reg_base[1] in this function.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f28eae36",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/0x1 \u003c\u003c 16/0x10000/ to be consistent. Also, make 0x10000 a constant.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_5773d43d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Store dev-\u003ereg_base[1] + VDEC_IRQ_CFG_REG in a local variable in this function. Then replace all uses with the local variable.\n\nvoid __iomem *vdec_misc_addr \u003d dev-\u003ereg_base[VDEC_MISC] + VDEC_IRQ_CFG_REG;\n\nwritel((readl(vdec_misc_addr) | VDEC_IRQ_CFG), vdec_misc_addr);",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_72a37eaf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "houldn\u0027t we return here?\nif (!ctx) \n  return -ENOMEM;",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b2e6e6f6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Why encoder doesn\u0027t need to check vfd but decoder needs to check this?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d2eb72bf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/mtk_vdec_ctrls_setup/mtk_vcodec_dec_ctrls_setup/ to be consistent with mtk_vcodec_enc_ctrls_setup.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_32c4164f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Remove extra space. \"Invalid vfd!\"",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f2030e65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "this can fit with the previous line?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_92ce4a69",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/err_ctx_init/err_m2m_ctx_init/ to be consistent with encoder.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_52d8c22d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Remove mtk_vdec_ctrls_free and just use v4l2_ctrl_handler_free(\u0026ctx-\u003ectrl_hdl); to be consistent with encoder.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_127ebad4",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Please follow the same order like fops_vcodec_release in mtk_vcodec_enc_drv.c for consistency.\n\nmutex_lock(\u0026dev-\u003edev_mutex);\nmtk_vcodec_vdec_release(ctx);\nv4l2_fh_del(\u0026ctx-\u003efh);\nv4l2_fh_exit(\u0026ctx-\u003efh);\nmtk_vdec_ctrls_free(ctx);\nv4l2_m2m_ctx_release(ctx-\u003em2m_ctx);\nlist_del_init(\u0026ctx-\u003elist);\ndev-\u003enum_instances--;\nif (dev-\u003enum_instances \u003d\u003d 0)\n  mtk_vcodec_dec_pw_off(\u0026dev-\u003epm);\nkfree(ctx);\nmutex_unlock(\u0026dev-\u003edev_mutex);",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f278eeea",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/mtk_vcodec_vdec_release/mtk_vcodec_dec_release/ to be consistent with encoder.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_521d22ac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Just call v4l2_ctrl_handler_free(\u0026ctx-\u003ectrl_hdl); to be consistent with encoder.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_9223aaf5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "We should use the symmetric way to decide whether to call mtk_vcodec_dec_pw_on and mtk_vcodec_dec_pw_off.\n\nMove this before v4l2_fh_del(\u0026ctx-\u003efh);\nif (v4l2_fh_is_singular(\u0026ctx-\u003efh))\n  mtk_vcodec_dec_pw_off(\u0026dev-\u003epm);",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b28266d7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "mtk_v4l2_err",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 15
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f7a0e0b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "This function doesn\u0027t do anything. Remove. Also remove mtk_vcodec_vdec_pm_runtime_resume and mtk_vcodec_vdec_pm_ops.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_17a6acd1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/V4L2 driver/V4L2 decoder driver/",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_17654c34",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "|dev| is just used once. Right? Remove it\nnode \u003d of_parse_phandle(pdev-\u003edev.of_node, \"mediatek,larb\", 0);",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b759f880",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "add error log",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d75e0466",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Can we do pm_runtime_enable in the last line here?\nif (!ret) {\n  pm_runtime_enable(\u0026pdev-\u003edev);\n}\n\nIf we can\u0027t, we need to disable it if anything fails because mtk_vcodec_probe will fail.\nif (!ret) {\n  pm_runtime_disable(...);\n}",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_97239cf5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "I\u0027m curious. Why encoder doesn\u0027t use pm_runtime?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_97515c55",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Can we do this only once in mtk_vcodec_init_dec_pm?\n\nSame for clk_set_parent(pm-\u003eclk_cci400_sel, pm-\u003eunivpll_d2); and clk_set_parent(pm-\u003evdec_sel, pm-\u003evdecpll);?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f7c6a025",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Print the return value if clk_set_rate fails",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d7d5a4c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "\"clk_prepare_enable vcodecpll fail %d\"\n\nSame for others",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_17cc6c44",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "\"clk_set_parent clk_cci400_sel univpll_d2 fail %d\"",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b7d018db",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "\"clk_set_parent vdec_sel vdecpll fail %d\"",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_374e48b2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Why don\u0027t we need to disable clk for pm-\u003evcodecpll, pm-\u003eunivpll_d2, and pm-\u003eclk_cci400_sel?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_cc8757e6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Remove extra space at the end",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8c6aaf09",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Are 16 and 32 alignment still accurate? Last time you mentioned it was 64?",
+      "range": {
+        "startLine": 204,
+        "startChar": 32,
+        "endLine": 204,
+        "endChar": 33
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6c6de321",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "I still don\u0027t understand what length size means. Please document more.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c76fb2e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "add an error log",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_4c73473e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "add error log",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d79da46a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "This means vdec_if_init, vdec_if_get_param, and vdec_if_deinit won\u0027t trigger interrupts?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_f78ea036",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.c",
+        "patchSetId": 194
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Let\u0027s add a helper function in mtk_vcodec_util.c for this. So it\u0027s easier to make sure curr_ctx is always protected by irqlock.\n\nvoid mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *dev, struct mtk_vcodec_ctx *ctx) {\n  unsigned long flags;\n  spin_lock_irqsave(\u0026dev-\u003eirqlock, flags);\n  dev-\u003ecurr_ctx \u003d ctx;\n  spin_unlock_irqrestore(\u0026dev-\u003eirqlock, flags);  \n}\n\nstruct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *dev) {\n  unsigned long flags;\n  struct mtk_vcodec_ctx *ctx;\n  spin_lock_irqsave(\u0026dev-\u003eirqlock, flags);\n  ctx \u003d dev-\u003ecurr_ctx;\n  spin_unlock_irqrestore(\u0026dev-\u003eirqlock, flags);\n  return ctx;\n}",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8ce4ef1d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Do we need this state? Can we remove this? If we can remove this, can we change this to a boolean?",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ec87b320",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Document the type of each enum.\n\n/* For GET_PARAM_DISP_FRAME_BUFFER and GET_PARAM_FREE_FRAME_BUFFER, the caller does not own the returned buffer. The buffer will not be released before vdec_if_deinit.\n*/\nenum vdec_get_param_type {\n  GET_PARAM_DISP_FRAME_BUFFER, // struct vdec_fb**\n  GET_PARAM_FREE_FRAME_BUFFER, // struct vdec_fb**\n  GET_PARAM_PIC_INFO,          // struct vdec_pic_info*\n  GET_PARAM_CROP_INFO,         // struct v4l2_crop*\n  GET_PARAM_DPB_SIZE           // unsigned int*\n}",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ccaf57a3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Document the ownership. Does struct vdec_fb_node own this buffer and should release it?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0c3c5f82",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Why not use struct vdec_fb *fb;?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_6c95e34e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "There\u0027s no vdec_handle anymore. Update the comment. Are these functions thread-safe?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8c92af66",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "* @ctx : [in] v4l2 context",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_0cd8df62",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "It seems fb can be set to NULL. Please document what it means when there\u0027s no output buffer.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2c9fdb70",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Document what value means resolution change happens/\n\ns/happen/happens/",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ecd25344",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "The grammar is a bit strange.\n\nTo flush the decoder when reaching EOF, set input bitstream as NULL.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_8c794f22",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "* @ctx : [in] v4l2 context",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_2cdb5b2d",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "s/VPU_IPIMSG_XXX_DONE/VPU_IPIMSG_XXX_ACK/",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_ccce77c4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "This is the address in md32. Right? Is it guaranteed 32 bits can fit it? Do you have any 64-bits md32 on other chipsets?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d5f532_3c585d46",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-02T15:09:05Z",
+      "side": 1,
+      "message": "Document the first three variables must be the same as vdec_vpu_ipi_ack.",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

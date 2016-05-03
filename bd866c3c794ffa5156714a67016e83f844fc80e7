@@ -22,6 +22,30 @@
       "revId": "bd866c3c794ffa5156714a67016e83f844fc80e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d149734_19af6ba5",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2016-05-03T02:43:23Z",
+      "side": 1,
+      "message": "Oh...sorry for confusing. These code is try to \"add flag\" to the mask, so that can pass the condition check in the regualtor core driver.",
+      "parentUuid": "084335e3_57bbd41e",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 45
+      },
+      "revId": "bd866c3c794ffa5156714a67016e83f844fc80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

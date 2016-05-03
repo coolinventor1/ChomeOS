@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "8d149734_6d933d61",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-03T17:46:13Z",
+      "side": 1,
+      "message": "Yeah, I didn\u0027t really think EFI was relevant for these platforms, but I don\u0027t know much about EFI or our ARM64 firmware... so I trusted you :)",
+      "parentUuid": "089df5d3_41e78222",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "1d7e6550c3afab7be67b3246fd512f4e29978332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48d9ad3d_d4363ad7",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 4

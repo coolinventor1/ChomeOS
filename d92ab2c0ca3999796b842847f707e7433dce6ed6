@@ -22,6 +22,30 @@
       "revId": "d92ab2c0ca3999796b842847f707e7433dce6ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d149734_dc09e121",
+        "filename": "include/net/cfg80211.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-03T05:52:20Z",
+      "side": 1,
+      "message": "fixed, thanks Sameer!",
+      "parentUuid": "089df5d3_f00e3ed4",
+      "range": {
+        "startLine": 2298,
+        "startChar": 2,
+        "endLine": 2298,
+        "endChar": 6
+      },
+      "revId": "d92ab2c0ca3999796b842847f707e7433dce6ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

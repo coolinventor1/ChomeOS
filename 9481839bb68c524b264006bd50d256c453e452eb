@@ -1272,6 +1272,24 @@
     },
     {
       "key": {
+        "uuid": "8d149734_5c883180",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-05-03T06:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_acfd2b80",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_1ce241b0",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
         "patchSetId": 293
@@ -1283,6 +1301,24 @@
       "writtenOn": "2016-04-30T15:35:48Z",
       "side": 1,
       "message": "This patch is H264 decode driver. Move this change (ap_inst_addr) to \"Add Mediatek V4L2 Video Decoder Driver\". https://chromium-review.googlesource.com/#/c/304432.\n\nSame for other ap_inst_addr changes in this file.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d149734_3c7d7d5e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-05-03T06:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d5f532_1ce241b0",
       "revId": "9481839bb68c524b264006bd50d256c453e452eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1306,6 +1342,24 @@
     },
     {
       "key": {
+        "uuid": "8d149734_1c82b960",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-05-03T06:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_0c09bf85",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_4cd8272e",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
         "patchSetId": 293
@@ -1323,6 +1377,24 @@
     },
     {
       "key": {
+        "uuid": "8d149734_fc96e5a4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-05-03T06:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_4cd8272e",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_ec033365",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
         "patchSetId": 293
@@ -1334,6 +1406,24 @@
       "writtenOn": "2016-04-30T15:35:48Z",
       "side": 1,
       "message": "Document how many bytes are needed for each codec. For example, VP8 uses 1 byte, H264 uses 2 bytes, and VP9 uses 3 bytes. Also document what each byte means for each codec.",
+      "revId": "9481839bb68c524b264006bd50d256c453e452eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d149734_dc9321b3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 293
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1130154
+      },
+      "writtenOn": "2016-05-03T06:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_ec033365",
       "revId": "9481839bb68c524b264006bd50d256c453e452eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

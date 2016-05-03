@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8d149734_9c724901",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-03T04:01:01Z",
+      "side": 1,
+      "message": "\u003e chromeos-4.4 probably does not have the corresponding drivers/CONFIG options\n\nAnswering myself: actually, if you normalize the split config, this won\u0027t be a problem; you\u0027ll get the configs for whatever had already landed in mainline by v4.4.",
+      "parentUuid": "084335e3_97487c1f",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "7fe147932458dd8a148d925579a9947b4e4002d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_0bba8c01",
         "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
         "patchSetId": 1

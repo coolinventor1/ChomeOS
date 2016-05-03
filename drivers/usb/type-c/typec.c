@@ -22,6 +22,8 @@ static DEFINE_IDA(typec_index_ida);
 
 int typec_connect(struct typec_port *port)
 {
+	port->connected = true;
+
 	kobject_uevent(&port->dev.kobj, KOBJ_CHANGE);
 
 	return 0;
@@ -30,6 +32,8 @@ EXPORT_SYMBOL_GPL(typec_connect);
 
 void typec_disconnect(struct typec_port *port)
 {
+	port->connected = false;
+
 	kobject_uevent(&port->dev.kobj, KOBJ_CHANGE);
 }
 EXPORT_SYMBOL_GPL(typec_disconnect);

@@ -43,21 +43,11 @@
 
 		dc@54200000 {
 			compatible = "nvidia,tegra124-dc";
-			reg = <0x54200000 0x00040000>,
-			      <0x54540000 0x00040000>,
-			      <0x545c0000 0x00040000>;
-			reg-names = "dc", "sor", "dpaux";
-			interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
-				     <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH>;
-			interrupt-names = "dc", "dp";
+			reg = <0x54200000 0x00040000>;
+			interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&tegra_car TEGRA124_CLK_DISP1>,
-				 <&tegra_car TEGRA124_CLK_PLL_P>,
-				 <&tegra_car TEGRA124_CLK_DISP1_EMC>,
-				 <&tegra_car TEGRA124_CLK_SOR0>,
-				 <&tegra_car TEGRA124_CLK_CLK_M>,
-				 <&tegra_car TEGRA124_CLK_PLL_DP>,
-				 <&tegra_car TEGRA124_CLK_DPAUX>;
-			clock-names = "dc", "parent", "emc", "sor0", "clk_m", "pll_dp", "dpaux";
+				 <&tegra_car TEGRA124_CLK_DISP1_EMC>;
+			clock-names = "dc", "emc";
 			iommus = <&smmu TEGRA_SWGROUP_CELLS(DC)>;
 			resets = <&tegra_car TEGRA124_CLK_DISP1>;
 			reset-names = "dc";
@@ -66,16 +56,11 @@
 
 		dc@54240000 {
 			compatible = "nvidia,tegra124-dc";
-			reg = <0x54240000 0x00040000>,
-			      <0x54280000 0x00040000>;
-			reg-names = "dc", "hdmi";
+			reg = <0x54240000 0x00040000>;
 			interrupts = <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
-			interrupt-names = "dc";
 			clocks = <&tegra_car TEGRA124_CLK_DISP2>,
-				 <&tegra_car TEGRA124_CLK_PLL_P>,
-				 <&tegra_car TEGRA124_CLK_DISP2_EMC>,
-				 <&tegra_car TEGRA124_CLK_HDMI>;
-			clock-names = "dc", "parent", "emc", "hdmi";
+				 <&tegra_car TEGRA124_CLK_DISP2_EMC>;
+			clock-names = "dc", "emc";
 			iommus = <&smmu TEGRA_SWGROUP_CELLS(DCB)>;
 			resets = <&tegra_car TEGRA124_CLK_DISP2>;
 			reset-names = "dc";

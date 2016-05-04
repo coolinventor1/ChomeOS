@@ -18,20 +18,10 @@
 	};
 
 	host1x@50000000 {
-		dc@54200000 {
-			avdd-lcd-supply = <&avdd_lcd>;
-			vdd-lcd-bl-supply = <&vdd_lcd_bl>;
-			lcd-bl-en-supply = <&lcd_bl_en>;
-
-			bl-device = <&backlight>;
-		};
-
-		dc@54240000 {
-			avdd-hdmi-pex-supply = <&avdd_hdmi_pex>;
-			avdd-hdmi-pll-supply = <&avdd_hdmi_pll>;
-			vdd-hdmi-5v0-supply = <&vdd_hdmi_5v0>;
-
-			hdmi-hpd-gpios = <&gpio TEGRA_GPIO(N, 7) GPIO_ACTIVE_HIGH>;
+		hdmi@54280000 {
+			hdmi-supply = <&avdd_hdmi_pex>;
+			pll-supply = <&avdd_hdmi_pll>;
+			vdd-supply = <&vdd_hdmi_5v0>;
 		};
 
 		dpaux@545c0000 {

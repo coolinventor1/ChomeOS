@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed70b31a_6aa3d360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2016-05-04T20:54:05Z",
+      "side": 1,
+      "message": "Could you do the same for kernel-3.14 once this is landed? Our project uses that version too.",
+      "revId": "d240c3a53580e597934ab4c0394b728b2dee418b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

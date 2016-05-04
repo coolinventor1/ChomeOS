@@ -86,15 +86,6 @@
 	};
 
 	host1x@50000000 {
-		dc@54200000 {
-			depth = <18>;
-			width = <256>;
-			height = <144>;
-			power-off-time = <500>;
-			pwm-to-bl-on = <20>;
-			bl-off-to-pwm = <10>;
-		};
-
 		sor@54540000 {
 			status = "okay";
 

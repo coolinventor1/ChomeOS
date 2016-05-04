@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_28673318",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_4d2d5935",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_4dd27946",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 199
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-04T02:22:26Z",
       "side": 1,
       "message": "Remove this line. Just use return value from devm_request_irq. Same for mtk_vcodec_enc_drv.c.",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_48626708",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_4dd27946",
       "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_08ab4f2d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_8ddc9157",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_cde5e91c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 199
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-04T02:22:26Z",
       "side": 1,
       "message": "s/MTK_V4L2/MTK_V4L2_VDEC/ because mtk_vcodec_enc_drv.c uses MTK_V4L2_VENC.",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_a8ad0343",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_cde5e91c",
       "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_c8b0379f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_0df081d9",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_8db5b101",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 199
@@ -98,6 +188,24 @@
       "writtenOn": "2016-05-04T02:22:26Z",
       "side": 1,
       "message": "Why doesn\u0027t decoder have dma_set_attr(DMA_ATTR_ALLOC_SINGLE_PAGES, \u0026attrs); like mtk_vcodec_enc_drv.c?",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_68bc8b79",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 199
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-04T03:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_8db5b101",
       "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

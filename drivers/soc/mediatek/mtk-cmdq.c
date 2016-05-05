@@ -31,7 +31,11 @@
 #include <soc/mediatek/cmdq.h>
 
 #define CMDQ_MAX_THREAD_COUNT		3 /* general, main, sub */
-#define CMDQ_MAX_TASK_IN_THREAD		20
+/*
+ * Please calculate this value for each platform.
+ * task number = vblank time / ((task cmds * cmd ticks) / GCE freq)
+ */
+#define CMDQ_MAX_TASK_IN_THREAD		70
 
 #define CMDQ_INITIAL_CMD_BLOCK_SIZE	PAGE_SIZE
 #define CMDQ_INST_SIZE			8 /* instruction is 64-bit */
@@ -106,6 +110,10 @@
 
 #define CMDQ_OP_CODE_MASK		0xff000000
 
+#define CMDQ_THR_DISP_MAIN_IDX		0
+#define CMDQ_THR_DISP_SUB_IDX		1
+#define CMDQ_THR_DISP_MISC_IDX		2
+
 struct cmdq_command {
 	struct cmdq	*cmdq;
 	u64		engine_flag;
@@ -171,7 +179,6 @@ struct cmdq_task {
 };
 
 struct cmdq_thread {
-	int			id;
 	void __iomem		*base;
 	u32			task_count;
 	u32			wait_cookie;
@@ -249,11 +256,11 @@ static int cmdq_subsys_base_addr_to_id(u32 base_addr)
 static int cmdq_eng_get_thread(u64 flag)
 {
 	if (flag & BIT_ULL(CMDQ_ENG_DISP_DSI0))
-		return 0;
+		return CMDQ_THR_DISP_MAIN_IDX;
 	else if (flag & BIT_ULL(CMDQ_ENG_DISP_DPI0))
-		return 1;
+		return CMDQ_THR_DISP_SUB_IDX;
 	else
-		return 2;
+		return CMDQ_THR_DISP_MISC_IDX;
 }
 
 static void cmdq_task_free_command_buffer(struct cmdq_task *task)
@@ -383,15 +390,17 @@ static u32 cmdq_thread_get_cookie(struct cmdq_thread *thread)
 				 CMDQ_COOKIE_MASK;
 }
 
-static struct cmdq_thread *cmdq_thread_get(struct cmdq *cmdq, u64 flag)
+static struct cmdq_thread *cmdq_thread_get(struct cmdq *cmdq, int tid)
 {
-	int tid = cmdq_eng_get_thread(flag);
 	struct cmdq_thread *thread = &cmdq->thread[tid];
 	u32 next_cookie;
 
 	next_cookie = thread->next_cookie % CMDQ_MAX_TASK_IN_THREAD;
-	if (thread->cur_task[next_cookie])
+	if (thread->cur_task[next_cookie]) {
+		dev_err(cmdq->dev, "tasks full: thread=%d, count=%d\n",
+			tid, thread->task_count);
 		return NULL;
+	}
 	cmdq_clk_enable(cmdq);
 	return thread;
 }
@@ -638,8 +647,8 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 				return err;
 			}
 
-			if (thread == &cmdq->thread[0] ||
-			    thread == &cmdq->thread[1])
+			if (thread == &cmdq->thread[CMDQ_THR_DISP_MAIN_IDX] ||
+			    thread == &cmdq->thread[CMDQ_THR_DISP_SUB_IDX])
 				cmdq_task_remove_wfe(task);
 
 			smp_mb(); /* modify jump before enable thread */
@@ -796,6 +805,10 @@ static void cmdq_consume_waiting_list(struct work_struct *work)
 					 task_consume_wait_queue_item);
 	struct device *dev = cmdq->dev;
 	struct cmdq_task *task, *tmp;
+	u32 err_bits = 0;
+	const u32 disp_mask = BIT(CMDQ_THR_DISP_MAIN_IDX) |
+			      BIT(CMDQ_THR_DISP_SUB_IDX) |
+			      BIT(CMDQ_THR_DISP_MISC_IDX);
 
 	mutex_lock(&cmdq->task_mutex);
 
@@ -806,16 +819,27 @@ static void cmdq_consume_waiting_list(struct work_struct *work)
 
 	list_for_each_entry_safe(task, tmp, &cmdq->task_wait_list, list_entry) {
 		struct cmdq_thread *thread = NULL;
+		int candidate_tid = cmdq_eng_get_thread(task->engine_flag);
 		int err;
 
-		thread = cmdq_thread_get(cmdq, task->engine_flag);
+		/*
+		 * Once waiting occur,
+		 * skip following tasks to keep order of display tasks.
+		 */
+		if (err_bits & disp_mask & candidate_tid)
+			continue;
+
+		thread = cmdq_thread_get(cmdq, candidate_tid);
 		if (!thread) {
 			dev_warn(dev, "acquire thread fail. wait\n");
+			err_bits |= BIT(candidate_tid);
 			continue;
 		}
+
 		err = cmdq_task_exec_async(task, thread);
 		if (err < 0) {
 			dev_warn(dev, "start task fail. wait\n");
+			err_bits |= BIT(candidate_tid);
 			continue;
 		} else {
 			list_move_tail(&task->list_entry,

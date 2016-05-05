@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed70b31a_de580548",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-05-05T02:10:13Z",
+      "side": 1,
+      "message": "How will userland know whether this wakeup was trigerred by a SLP_S0 assertion failure or was a normal wakeup. This is needed for userland to decide on the next step.",
+      "revId": "7b981694aba809eb5c9ee7aee0b74c78b584bca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

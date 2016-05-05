@@ -16,6 +16,24 @@
       "revId": "7b981694aba809eb5c9ee7aee0b74c78b584bca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed70b31a_3eed9935",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-05-05T03:02:06Z",
+      "side": 1,
+      "message": "Yes, this is one of the areas that needs to be addressed, but isn\u0027t that difficult to. Creating an API to report suspend errors outside of the device suspend flow is one solution. I was waiting on feedback on this WIP CL first.",
+      "parentUuid": "ed70b31a_de580548",
+      "revId": "7b981694aba809eb5c9ee7aee0b74c78b584bca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

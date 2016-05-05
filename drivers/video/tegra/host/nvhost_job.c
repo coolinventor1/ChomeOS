@@ -270,6 +270,7 @@ static int pin_array_ids(struct platform_device *dev,
 			return -EINVAL;
 
 		attach = dma_buf_attach(buf, &dev->dev);
+		printk("[%s:%d] ATTACH %p\n",__func__,__LINE__,buf);
 		if (IS_ERR(attach))
 			return PTR_ERR(attach);
 
@@ -448,6 +449,7 @@ void nvhost_job_unpin(struct nvhost_job *job)
 		struct nvhost_job_unpin *unpin = &job->unpins[i];
 		dma_buf_unmap_attachment(unpin->attach, unpin->sgt,
 						DMA_BIDIRECTIONAL);
+		printk("[%s:%d] DETACH %p\n",__func__,__LINE__,unpin->buf);
 		dma_buf_detach(unpin->buf, unpin->attach);
 		dma_buf_put(unpin->buf);
 	}

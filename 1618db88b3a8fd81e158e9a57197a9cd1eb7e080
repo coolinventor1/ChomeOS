@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed70b31a_be3a6921",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_vinstr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-05-05T02:40:30Z",
+      "side": 1,
+      "message": "Feel free to leave this as is for this change, but it might be nicer to move\n\noffset \u003d vma-\u003evm_pgoff \u003c\u003c PAGE_SHIFT;\n\nhere and just check offset \u003e size.",
+      "revId": "1618db88b3a8fd81e158e9a57197a9cd1eb7e080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

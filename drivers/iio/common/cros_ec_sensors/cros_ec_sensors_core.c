@@ -193,7 +193,7 @@ static ssize_t cros_ec_sensors_loc(struct iio_dev *indio_dev,
 }
 
 const struct iio_chan_spec_ext_info cros_ec_sensors_ext_info[] = {
-#ifdef CONFIG_IIO_CROS_EC_SENSORS_RING
+#ifdef CONFIG_IIO_CROS_EC_SENSORS_FLUSH_NEEDED
 	{
 		.name = "flush",
 		.shared = IIO_SHARED_BY_ALL,

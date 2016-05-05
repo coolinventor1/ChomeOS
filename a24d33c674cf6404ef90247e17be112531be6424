@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed70b31a_cb904662",
+        "filename": "drivers/dma/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-05T16:52:49Z",
+      "side": 0,
+      "message": "You lost \"endif\" here which causes build failures.",
+      "revId": "a24d33c674cf6404ef90247e17be112531be6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

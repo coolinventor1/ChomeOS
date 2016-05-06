@@ -833,8 +833,13 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 
 	drm_vblank_off(drm, dc->pipe);
 
+	tegra_dc_writel(dc, 0, DC_CMD_INT_ENABLE);
+	synchronize_irq(dc->irq);
+
 	if (dc->emc_clk)
 		clk_set_rate(dc->emc_clk, 0);
+
+	tegra_dc_powergate_locked(dc);
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -967,6 +972,9 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 	u32 value;
 	int err;
 
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
+
 	drm_vblank_pre_modeset(crtc->dev, dc->pipe);
 
 	err = tegra_crtc_setup_clk(crtc, mode);
@@ -1016,6 +1024,8 @@ static int tegra_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
 	return tegra_dc_set_base(dc, x, y, crtc->fb);
 }
 
@@ -1024,6 +1034,9 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	unsigned int syncpt;
 	unsigned long value;
+
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
 
 	/* hardware initialization */
 	reset_control_deassert(dc->rst);
@@ -1079,7 +1092,27 @@ static void tegra_crtc_load_lut(struct drm_crtc *crtc)
 {
 }
 
+void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+
+	/*
+	 * Actually we don't need to do much here.
+	 * For suspend, dc will be turned off in encoder's dpms function.
+	 * e.g: sor.c will stop dc scanning and power off dc(by setting dc power regs).
+	 * For resume, we're using drm_helper_resume_force_mode which triggers a
+	 * full modeset, and that will initialize the dc from the beginning.
+	 */
+	if (mode != DRM_MODE_DPMS_ON)
+		tegra_crtc_disable(crtc);
+	else {
+		if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+			tegra_dc_unpowergate_locked(dc);
+	}
+}
+
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
+	.dpms = tegra_crtc_dpms,
 	.disable = tegra_crtc_disable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set = tegra_crtc_mode_set,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d1a9f04_71b138a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-06T09:18:12Z",
+      "side": 1,
+      "message": "Pi-Cheng, \n\nI would expect this to say \"(cherry picked from commit XXXXX)\".\nDid you use \"git cherry-pick -x -s\"?\nI\u0027ll fix it up this time and re-upload.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "e6e0d6132971c0b1eb6d0e0ecd570f44579e7236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

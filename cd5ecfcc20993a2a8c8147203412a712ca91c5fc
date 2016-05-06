@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52f5e03b_023dac1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2016-05-06T21:53:41Z",
+      "side": 1,
+      "message": "Remove \"now\"",
+      "revId": "cd5ecfcc20993a2a8c8147203412a712ca91c5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52f5e03b_2238b02a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002053
+      },
+      "writtenOn": "2016-05-06T21:53:41Z",
+      "side": 1,
+      "message": "I don\u0027t understand this one.\n\"Thus we can NOT neglect... : when the partition switch timeouts, the stack is sometimes in a bad state and does not recover...",
+      "revId": "cd5ecfcc20993a2a8c8147203412a712ca91c5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

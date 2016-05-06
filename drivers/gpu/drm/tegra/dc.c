@@ -1037,7 +1037,24 @@ static void tegra_crtc_load_lut(struct drm_crtc *crtc)
 {
 }
 
+void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+
+	/*
+	 * Actually we don't need to do much here.
+	 * For suspend, dc will be turned off in encoder's dpms function.
+	 * e.g: sor.c will stop dc scanning and power off dc(by setting dc power regs).
+	 * For resume, userspace will trigger a modeset normally so dc will be
+	 * initialized accordingly.
+	 * So putting the function here in case we need to add something later.
+	 */
+	if (mode != DRM_MODE_DPMS_ON)
+		tegra_crtc_disable(crtc);
+}
+
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
+	.dpms = tegra_crtc_dpms,
 	.disable = tegra_crtc_disable,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set = tegra_crtc_mode_set,

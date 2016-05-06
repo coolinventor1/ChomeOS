@@ -142,6 +142,30 @@
       "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d1a9f04_7124d8b6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-06T10:20:19Z",
+      "side": 1,
+      "message": "Done.\nWe have fixed this issue in cmdq tot #154. Display driver will flush all tasks into CMDQ driver, and then CMDQ driver will cascade all flushed tasks before vsync for each display output.",
+      "parentUuid": "2e2560a9_2d678d23",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 49
+      },
+      "revId": "29908240dc200fe4cc1f5c7d4831bbdfd879f951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

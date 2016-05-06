@@ -139,8 +139,8 @@ static void tegra_encoder_dpms(struct drm_encoder *encoder, int mode)
 		drm_panel_disable(panel);
 		tegra_output_disable(output);
 	} else {
-		tegra_output_enable(output);
 		drm_panel_enable(panel);
+		tegra_output_enable(output);
 	}
 }
 

@@ -813,30 +813,6 @@ static const struct drm_crtc_funcs tegra_crtc_funcs = {
 	.destroy = tegra_dc_destroy,
 };
 
-static void tegra_crtc_disable(struct drm_crtc *crtc)
-{
-	struct tegra_dc *dc = to_tegra_dc(crtc);
-	struct drm_device *drm = crtc->dev;
-	struct drm_plane *plane;
-
-	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
-		if (plane->crtc == crtc) {
-			tegra_plane_disable(plane);
-			plane->crtc = NULL;
-
-			if (plane->fb) {
-				drm_framebuffer_unreference(plane->fb);
-				plane->fb = NULL;
-			}
-		}
-	}
-
-	drm_vblank_off(drm, dc->pipe);
-
-	if (dc->emc_clk)
-		clk_set_rate(dc->emc_clk, 0);
-}
-
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
 				  const struct drm_display_mode *mode,
 				  struct drm_display_mode *adjusted)
@@ -967,6 +943,9 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 	u32 value;
 	int err;
 
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
+
 	drm_vblank_pre_modeset(crtc->dev, dc->pipe);
 
 	err = tegra_crtc_setup_clk(crtc, mode);
@@ -1008,6 +987,7 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 	if (err)
 		dev_err(dc->dev, "failed to program the EMC clock\n");
 
+	dc->enabled = true;
 	return err;
 }
 
@@ -1016,6 +996,8 @@ static int tegra_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
 	return tegra_dc_set_base(dc, x, y, crtc->fb);
 }
 
@@ -1024,6 +1006,9 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	unsigned int syncpt;
 	unsigned long value;
+
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
 
 	/* hardware initialization */
 	reset_control_deassert(dc->rst);
@@ -1079,8 +1064,40 @@ static void tegra_crtc_load_lut(struct drm_crtc *crtc)
 {
 }
 
+void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	struct drm_device *drm = crtc->dev;
+	struct drm_plane *plane;
+
+	if (mode == DRM_MODE_DPMS_OFF && dc->enabled) {
+		list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
+			if (plane->crtc == crtc) {
+				tegra_plane_disable(plane);
+				plane->crtc = NULL;
+
+				if (plane->fb) {
+					drm_framebuffer_unreference(plane->fb);
+					plane->fb = NULL;
+				}
+			}
+		}
+
+		drm_vblank_off(drm, dc->pipe);
+		if (dc->emc_clk)
+			clk_set_rate(dc->emc_clk, 0);
+		tegra_dc_powergate_locked(dc);
+		dc->enabled = false;
+	}
+
+	if (mode == DRM_MODE_DPMS_ON && !dc->enabled) {
+		if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+			tegra_dc_unpowergate_locked(dc);
+	}
+}
+
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {
-	.disable = tegra_crtc_disable,
+	.dpms = tegra_crtc_dpms,
 	.mode_fixup = tegra_crtc_mode_fixup,
 	.mode_set = tegra_crtc_mode_set,
 	.mode_set_base = tegra_crtc_mode_set_base,

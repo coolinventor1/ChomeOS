@@ -46,11 +46,6 @@ gm20b_gr_init_gpc_mmu(struct gf100_gr_priv *priv)
 	nv_wr32(priv, 0x418880, val);
 	nv_wr32(priv, 0x418890, 0);
 	nv_wr32(priv, 0x418894, 0);
-
-	nv_wr32(priv, 0x4188b0, nv_rd32(priv, 0x100cc4));
-	nv_wr32(priv, 0x4188b4, nv_rd32(priv, 0x100cc8));
-	nv_wr32(priv, 0x4188b8, nv_rd32(priv, 0x100ccc));
-
 	nv_wr32(priv, 0x4188ac, nv_rd32(priv, 0x100800));
 }
 
@@ -61,14 +56,69 @@ gm20b_gr_set_hww_esr_report_mask(struct gf100_gr_priv *priv)
 	nv_wr32(priv, 0x419e4c, 0x5);
 }
 
+int
+gm20b_gr_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
+	      struct nvkm_oclass *oclass, void *data, u32 size,
+	      struct nvkm_object **pobject)
+{
+	int ret, i;
+	struct gf100_gr_priv *priv;
+
+	ret = gk20a_gr_ctor(parent, engine, oclass, data, size, pobject);
+	if (ret)
+		return ret;
+
+	priv = (void *)*pobject;
+
+	nvkm_gpuobj_ref(NULL, &priv->unk4188b8);
+	nvkm_gpuobj_ref(NULL, &priv->unk4188b4);
+
+	ret = nvkm_gpuobj_new(nv_object(priv), NULL, 0x10000, 256, 0,
+			      &priv->unk4188b4);
+	if (ret)
+		return ret;
+
+	ret = nvkm_gpuobj_new(nv_object(priv), NULL, 0x10000, 256, 0,
+			      &priv->unk4188b8);
+	if (ret)
+		return ret;
+
+	for (i = 0; i < 0x10000; i += 4) {
+		nv_wo32(priv->unk4188b4, i, 0x00000000);
+		nv_wo32(priv->unk4188b8, i, 0x00000000);
+	}
+
+	return 0;
+}
+
+int
+gm20b_gr_init(struct nvkm_object *object)
+{
+	struct gf100_gr_priv *priv = (void *)object;
+	int ret = gk20a_gr_init(object);
+	if (ret)
+		return ret;
+
+	nv_wr32(priv, 0x4188b4, priv->unk4188b4->addr >> 8);
+	nv_wr32(priv, 0x4188b8, priv->unk4188b8->addr >> 8);
+	nv_mask(priv, 0x4188b0, 0x00020000, 0x00020000);
+
+	/*XXX: belongs in fb */
+	nv_wr32(priv, 0x100cc8, priv->unk4188b4->addr >> 8);
+	nv_wr32(priv, 0x100ccc, priv->unk4188b8->addr >> 8);
+	nv_mask(priv, 0x100cc4, 0x00020000, 0x00020000);
+
+	return 0;
+}
+
 struct nvkm_oclass *
 gm20b_gr_oclass = &(struct gk20a_gr_oclass) {
 	.gf100 = {
 		.base.handle = NV_ENGINE(GR, 0x2b),
 		.base.ofuncs = &(struct nvkm_ofuncs) {
-			.ctor = gk20a_gr_ctor,
+			.ctor = gm20b_gr_ctor,
 			.dtor = gf100_gr_dtor,
-			.init = gk20a_gr_init,
+			.init = gm20b_gr_init,
 			.fini = gk20a_gr_fini,
 		},
 		.cclass = &gm20b_grctx_oclass,

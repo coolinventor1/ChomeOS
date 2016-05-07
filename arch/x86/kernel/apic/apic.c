@@ -492,6 +492,14 @@ static int lapic_next_deadline(unsigned long delta,
 	return 0;
 }
 
+static bool lapic_event_pending(struct clock_event_device *evt)
+{
+	u64 msr;
+
+	rdmsrl(MSR_IA32_TSC_DEADLINE, msr);
+	return msr != 0;
+}
+
 /*
  * Setup the lapic timer in periodic or oneshot mode
  */
@@ -545,10 +553,12 @@ static void lapic_timer_broadcast(const struct cpumask *mask)
 static struct clock_event_device lapic_clockevent = {
 	.name		= "lapic",
 	.features	= CLOCK_EVT_FEAT_PERIODIC | CLOCK_EVT_FEAT_ONESHOT
-			| CLOCK_EVT_FEAT_C3STOP | CLOCK_EVT_FEAT_DUMMY,
+			| CLOCK_EVT_FEAT_C3STOP | CLOCK_EVT_FEAT_DUMMY
+			| CLOCK_EVT_FEAT_FREEZE,
 	.shift		= 32,
 	.set_mode	= lapic_timer_setup,
 	.set_next_event	= lapic_next_event,
+	.event_pending	= lapic_event_pending,
 	.broadcast	= lapic_timer_broadcast,
 	.rating		= 100,
 	.irq		= -1,

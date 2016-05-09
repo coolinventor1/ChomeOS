@@ -731,6 +731,18 @@ static int cmdq_task_submit_async(struct cmdq_command *command,
 	return 0;
 }
 
+static void cmdq_lock_task_mutex(struct cmdq *cmdq)
+{
+	if (!atomic_read(&cmdq->suspending))
+		mutex_lock(&cmdq->task_mutex);
+}
+
+static void cmdq_unlock_task_mutex(struct cmdq *cmdq)
+{
+	if (!atomic_read(&cmdq->suspending))
+		mutex_unlock(&cmdq->task_mutex);
+}
+
 static int cmdq_task_handle_error_result(struct cmdq_task *task)
 {
 	struct cmdq *cmdq = task->cmdq;
@@ -749,6 +761,8 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	err = cmdq_thread_suspend(cmdq, thread);
 	if (WARN_ON(err < 0))
 		return err;
+
+	cmdq_lock_task_mutex(cmdq);
 
 	/*
 	 * Save next_task and prev_task in advance
@@ -773,14 +787,17 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	cmdq_thread_writel(thread, ~irq_flag, CMDQ_THR_IRQ_STATUS_OFFSET);
 
 	/* success after handling pending irq */
-	if (task->task_state == TASK_STATE_DONE)
+	if (task->task_state == TASK_STATE_DONE) {
+		cmdq_unlock_task_mutex(cmdq);
 		return 0;
+	}
 
 	/* error in this task */
 	if (task->task_state == TASK_STATE_ERROR) {
 		if (next_task) /* move to next task */
 			cmdq_thread_writel(thread, next_task->mva_base,
 					   CMDQ_THR_CURR_ADDR_OFFSET);
+		cmdq_unlock_task_mutex(cmdq);
 		return -ECANCELED;
 	}
 
@@ -811,6 +828,7 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	}
 
 	list_del(&task->list_entry);
+	cmdq_unlock_task_mutex(cmdq);
 	return -ECANCELED;
 }
 
@@ -853,7 +871,7 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 			cmdq->thread_dispatch_queue,
 			task->thread, timeout);
 	if (!wait_q) {
-		mutex_lock(&cmdq->task_mutex);
+		cmdq_lock_task_mutex(cmdq);
 		/* Check if task was just consumed. */
 		if (!task->thread) {
 			dev_err(dev,
@@ -864,11 +882,11 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 			 * so it won't be consumed in the future.
 			 */
 			list_del_init(&task->list_entry);
-			mutex_unlock(&cmdq->task_mutex);
+			cmdq_unlock_task_mutex(cmdq);
 			return -EINVAL;
 		}
 		/* valid thread, so we keep going */
-		mutex_unlock(&cmdq->task_mutex);
+		cmdq_unlock_task_mutex(cmdq);
 	}
 
 	/* wait for execution */
@@ -1185,10 +1203,10 @@ int cmdq_rec_flush(struct cmdq_rec *rec)
 	int err;
 	struct cmdq_command command;
 
-	/* do not allow flush after suspended */
-	if (rec->cmdq->suspended) {
+	/* do not allow flush after suspending or suspended */
+	if (atomic_read(&rec->cmdq->suspending) || rec->cmdq->suspended) {
 		dev_err(rec->cmdq->dev,
-			"%s is called after suspended\n", __func__);
+			"%s is called after suspending\n", __func__);
 		return -EPERM;
 	}
 
@@ -1207,10 +1225,10 @@ int cmdq_rec_flush_async(struct cmdq_rec *rec, cmdq_async_flush_cb cb,
 	struct cmdq_task *task;
 	struct cmdq_task_cb task_cb;
 
-	/* do not allow flush after suspended */
-	if (rec->cmdq->suspended) {
+	/* do not allow flush after suspending or suspended */
+	if (atomic_read(&rec->cmdq->suspending) || rec->cmdq->suspended) {
 		dev_err(rec->cmdq->dev,
-			"%s is called after suspended\n", __func__);
+			"%s is called after suspending\n", __func__);
 		return -EPERM;
 	}
 
@@ -1272,6 +1290,8 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq_task *task, *tmp;
 	int i;
 
+	atomic_set(&cmdq->suspending, 1);
+
 	/*
 	 * lock to prevent cmdq_consume_waiting_list() and
 	 * cmdq_acquire_task(), i.e. no new active tasks
@@ -1279,8 +1299,6 @@ static int cmdq_suspend(struct device *dev)
 	mutex_lock(&cmdq->task_mutex);
 
 	ref_count = atomic_read(&cmdq->thread_usage);
-	atomic_set(&cmdq->suspending, 1);
-
 	if (ref_count <= 0 && !(exec_threads & CMDQ_THR_EXECUTING))
 		goto exit;
 
@@ -1345,8 +1363,8 @@ static int cmdq_suspend(struct device *dev)
 
 exit:
 	cmdq->suspended = true;
-	atomic_set(&cmdq->suspending, 0);
 	mutex_unlock(&cmdq->task_mutex);
+	atomic_set(&cmdq->suspending, 0);
 	/* ALWAYS allow suspend */
 	return 0;
 }

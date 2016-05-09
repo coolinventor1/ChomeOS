@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d5c9765_488ee737",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 199
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "One mutex for one decode buffer is way too many. There can be 100 mutex during Hangout. Can we use one mutex for one ctx?",
+      "revId": "7362d9c020a732ab1b9e4e817c6658929b93071d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_4d2d5935",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
         "patchSetId": 199

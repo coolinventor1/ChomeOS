@@ -155,6 +155,8 @@ static int MMapVAccess(struct vm_area_struct *ps_vma, unsigned long addr,
 	PVRSRV_ERROR eError;
 	int iRetVal = -EINVAL;
 
+	PMRLock();
+
 	if (write)
 	{
 		eError = PMR_WriteBytes(psPMR,
@@ -171,6 +173,8 @@ static int MMapVAccess(struct vm_area_struct *ps_vma, unsigned long addr,
 				       len,
 				       &uiBytesCopied);
 	}
+
+	PMRUnlock();
 
 	if (eError != PVRSRV_OK)
 	{

@@ -511,6 +511,29 @@ static IMG_BOOL _CleanupThreadProcessWorkList(PVRSRV_DATA *psPVRSRVData)
 // #define CLEANUP_DPFL PVR_DBG_WARNING
 #define CLEANUP_DPFL    PVR_DBG_MESSAGE
 
+/* Create/initialise data required by the cleanup thread,
+ * before the cleanup thread is started
+ */
+static PVRSRV_ERROR _CleanupThreadPrepare(PVRSRV_DATA *psPVRSRVData)
+{
+	PVRSRV_ERROR eError;
+
+	/* Create the clean up event object */
+
+	eError = OSEventObjectCreate("PVRSRV_CLEANUP_EVENTOBJECT", &gpsPVRSRVData->hCleanupEventObject);
+	PVR_LOGG_IF_ERROR(eError, "OSEventObjectCreate", Exit);
+
+	/* initialise the mutex and linked list required for the cleanup thread work list */
+
+	eError = OSLockCreate(&psPVRSRVData->hCleanupThreadWorkListLock, LOCK_TYPE_PASSIVE);
+	PVR_LOGG_IF_ERROR(eError, "OSLockCreate", Exit);
+
+	dllist_init(&psPVRSRVData->sCleanupThreadWorkList);
+
+Exit:
+	return eError;
+}
+
 static void CleanupThread(void *pvData)
 {
 	PVRSRV_DATA *psPVRSRVData = pvData;
@@ -528,11 +551,6 @@ static void CleanupThread(void *pvData)
 	 */
 	eRc = OSEventObjectOpen(psPVRSRVData->hCleanupEventObject, &hOSEvent);
 	PVR_ASSERT(eRc == PVRSRV_OK);
-
-	eRc = OSLockCreate(&psPVRSRVData->hCleanupThreadWorkListLock, LOCK_TYPE_PASSIVE);
-	PVR_ASSERT(eRc == PVRSRV_OK);
-
-	dllist_init(&psPVRSRVData->sCleanupThreadWorkList);
 
 	/* While the driver is in a good state and is not being unloaded
 	 * try to free any deferred items when signalled
@@ -940,9 +958,8 @@ PVRSRV_ERROR IMG_CALLCONV PVRSRVInit(void *hDevice)
 		goto Error;
 	}
 
-	/* Create the clean up event object */
-	eError = OSEventObjectCreate("PVRSRV_CLEANUP_EVENTOBJECT", &gpsPVRSRVData->hCleanupEventObject);
-	PVR_LOGG_IF_ERROR(eError, "OSEventObjectCreate", Error);
+	eError = _CleanupThreadPrepare(gpsPVRSRVData);
+	PVR_LOGG_IF_ERROR(eError, "_CleanupThreadPrepare", Error);
 
 	/* Create a thread which is used to do the deferred cleanup */
 	eError = OSThreadCreatePriority(&gpsPVRSRVData->hCleanupThread,
@@ -1248,6 +1265,7 @@ PVRSRV_ERROR LMA_PhyContigPagesAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSiz
 
 	bSuccess = RA_Alloc(pArena,
 						uiSize,
+						RA_NO_IMPORT_MULTIPLIER,
 						0,							/* No flags */
 						OSGetPageSize(),
 						&uiCardAddr,

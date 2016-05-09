@@ -179,6 +179,10 @@ static IMG_UINT32 _RGXGPUFreqCalibrationCalculate(PVRSRV_DEVICE_NODE *psDeviceNo
 
 	psGpuDVFSTable->aui32DVFSClock[psGpuDVFSTable->ui32CurrentDVFSId] = ui32CalibratedClockSpeed;
 
+	/* Reset time deltas to avoid recalibrating the same frequency over and over again */
+	psGpuDVFSTable->ui64CalibrationCRTimediff = 0;
+	psGpuDVFSTable->ui64CalibrationOSTimediff = 0;
+
 	return ui32CalibratedClockSpeed;
 #else
 	PVR_UNREFERENCED_PARAMETER(psDeviceNode);
@@ -316,9 +320,6 @@ void RGXGPUFreqCalibrateCorrelatePeriodic(IMG_HANDLE hDevHandle)
 	_RGXGPUFreqCalibrationCalculate(psDeviceNode, psGpuDVFSTable);
 	_RGXGPUFreqCalibrationPeriodStart(psDeviceNode, psGpuDVFSTable);
 	_RGXMakeTimeCorrData(psDeviceNode, IMG_TRUE);
-
-	/* Force Accumulate Period to false to not trigger a periodic calibration over and over again */
-	psGpuDVFSTable->bAccumulatePeriod = IMG_FALSE;
 
 	PVRSRVPowerUnlock();
 }

@@ -115,7 +115,7 @@ static int HWPerfFilterSeqShow(struct seq_file *psSeqFile, void *pvData)
 	switch (eStreamId)
 	{
 		case RGX_HWPERF_STREAM_ID0_FW:
-			if (OSSNPrintf(buff, sizeof(buff), "0x%llx\n", ui64Filter) < 0)
+			if (OSSNPrintf(buff, sizeof(buff), "0x%016llx\n", ui64Filter) < 0)
 			{
 				PVR_DPF((PVR_DBG_ERROR, "%s: OSSNPrintf failed to write"
 						" filter value of stream %d", __func__, eStreamId));
@@ -123,7 +123,7 @@ static int HWPerfFilterSeqShow(struct seq_file *psSeqFile, void *pvData)
 			}
 			break;
 		case RGX_HWPERF_STREAM_ID1_HOST:
-			if (OSSNPrintf(buff, sizeof(buff), "0x%x\n",
+			if (OSSNPrintf(buff, sizeof(buff), "0x%08x\n",
 			        (IMG_UINT32) ui64Filter) < 0)
 			{
 				PVR_DPF((PVR_DBG_ERROR, "%s: OSSNPrintf failed to write"
@@ -151,7 +151,7 @@ static struct seq_operations g_sSeqOps = {
 static ssize_t HWPerfFilterSet(const char __user *buffer, size_t count,
                                loff_t uiPosition, void *data)
 {
-	IMG_CHAR buff[sizeof("0x0123456789abcdef")];
+	IMG_CHAR buff[sizeof("0x0123456789abcdef") + 1];
 	RGX_HWPERF_STREAM_ID eStreamId = (RGX_HWPERF_STREAM_ID) data;
 	IMG_UINT64 ui64Filter = 0;
 	IMG_UINT uiBuffLen = 0;

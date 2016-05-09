@@ -49,7 +49,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include <linux/module.h>
 
-#include "rgxhwperf.h"
 #include "pvr_debugfs.h"
 #include "private_data.h"
 #include "linkage.h"

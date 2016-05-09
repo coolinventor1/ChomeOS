@@ -122,6 +122,17 @@ PVRSRV_ERROR DevPhysMemAlloc(PVRSRV_DEVICE_NODE	*psDevNode,
 		/*Fill the memory with given content */
 		OSMemSet(pvCpuVAddr, u8Value, ui32MemSize);
 
+		/*Map the page to the CPU VA space */
+		eError = psDevNode->pfnDevPxClean(psMemHandle,
+		                                  0,
+		                                  ui32MemSize);
+		if(PVRSRV_OK != eError)
+		{
+			PVR_DPF((PVR_DBG_ERROR,"Unable to clean the allocated page"));
+			psDevNode->pfnDevPxUnMap(psDevNode, psMemHandle, pvCpuVAddr);
+			psDevNode->pfnDevPxFree(psDevNode, psMemHandle);
+			return eError;
+		}
 
 #if defined(PDUMP)
 		/*P-Dumping of the page contents can be done in two ways
@@ -257,6 +268,17 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
 		(PVRSRV_GPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_GPU_CACHED_CACHE_COHERENT))
 	{
 		return PVRSRV_ERROR_UNSUPPORTED_CACHE_MODE;
+	}
+
+
+	if (uiLog2PageSize > OSGetPageShift())
+	{
+		/* If we do support it, this check must become a page size validation */
+		PVR_DPF((PVR_DBG_ERROR, "PVRSRV currently does not support "
+		        "page sizes that are larger than OS page size. Requested 2^%u, OS 2^%u ",
+		        uiLog2PageSize,
+		        (IMG_UINT32) OSGetPageShift()));
+		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
 	/* Apply memory budgeting policy */

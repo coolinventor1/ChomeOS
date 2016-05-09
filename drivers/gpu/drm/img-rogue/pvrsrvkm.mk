@@ -131,6 +131,8 @@ pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_PDUMP) += \
  rgxpdump.o \
  devicemem_pdump.o \
  devicememx_pdump.o
+pvrsrvkm-$(CONFIG_ARM)   += osfunc_arm.o
 pvrsrvkm-$(CONFIG_ARM64) += osfunc_arm64.o
 pvrsrvkm-$(CONFIG_EVENT_TRACING) += trace_events.o
-pvrsrvkm-$(CONFIG_X86) += osfunc_x86.o
+pvrsrvkm-$(CONFIG_MIPS)  += osfunc_mips.o
+pvrsrvkm-$(CONFIG_X86)   += osfunc_x86.o

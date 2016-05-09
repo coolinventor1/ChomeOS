@@ -1196,7 +1196,7 @@ void PDumpStopInitPhase(IMG_BOOL bPDumpClient, IMG_BOOL bInitClient)
 	}
 }
 
-IMG_BOOL PDumpIsLastCaptureFrameKM(void)
+PVRSRV_ERROR PDumpIsLastCaptureFrameKM(void)
 {
 	IMG_BOOL bIsLastCaptureFrame = IMG_FALSE;
 
@@ -1204,7 +1204,9 @@ IMG_BOOL PDumpIsLastCaptureFrameKM(void)
 	bIsLastCaptureFrame = PDumpCtrlIsLastCaptureFrame();
 	PDumpCtrlLockRelease();
 
-	return bIsLastCaptureFrame;
+	/* We're using INVALID_PARAMS error as true value and OK as false.
+	 * This is mapped to IMG_BOOL in user space. */
+	return bIsLastCaptureFrame ? PVRSRV_ERROR_INVALID_PARAMS : PVRSRV_OK;
 }
 
 

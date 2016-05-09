@@ -921,7 +921,8 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 
 	if(BRIDGE_DISPATCH_TABLE_START_ENTRY_COUNT <= psBridgePackageKM->ui32BridgeID)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: Out of range dispatch table group ID: %d",__FUNCTION__,psBridgePackageKM->ui32BridgeID));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Out of range dispatch table group ID: %d",
+		        __FUNCTION__, psBridgePackageKM->ui32BridgeID));
 		goto return_error;
 	}
 	ui32DispatchTableEntry = g_BridgeDispatchTableStartOffsets[psBridgePackageKM->ui32BridgeID][PVR_DISPATCH_OFFSET_FIRST_FUNC];
@@ -937,7 +938,8 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 				  psBridgeOut,
 				  psConnection);
 		goto return_error;
-	}else
+	}
+	else
 	{
 		ui32DispatchTableEntry +=  psBridgePackageKM->ui32FunctionID;
 	}
@@ -946,6 +948,15 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 		PVR_DPF((PVR_DBG_ERROR, "%s: Dispatch table entry=%d, boundary = %d, (bridge module %d, function %d)",
 					__FUNCTION__,
 					ui32DispatchTableEntry,ui32GroupBoundary, psBridgePackageKM->ui32BridgeID, psBridgePackageKM->ui32FunctionID));
+		goto return_error;
+	}
+	if(BRIDGE_DISPATCH_TABLE_ENTRY_COUNT <= ui32DispatchTableEntry)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: Dispatch table entry=%d, entry count = %lu,"
+		        " (bridge module %d, function %d)", __FUNCTION__,
+		        ui32DispatchTableEntry, BRIDGE_DISPATCH_TABLE_ENTRY_COUNT,
+		        psBridgePackageKM->ui32BridgeID,
+		        psBridgePackageKM->ui32FunctionID));
 		goto return_error;
 	}
 #if defined(DEBUG_BRIDGE_KM)
@@ -1027,12 +1038,6 @@ IMG_INT BridgedDispatchKM(CONNECTION_DATA * psConnection,
 		goto unlock_and_return_error;
 	}
 
-	if(ui32DispatchTableEntry >= (BRIDGE_DISPATCH_TABLE_ENTRY_COUNT))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: ui32DispatchTableEntry = %d is out if range!",
-				 __FUNCTION__, ui32DispatchTableEntry));
-		goto unlock_and_return_error;
-	}
 	pfBridgeHandler =
 		(BridgeWrapperFunction)g_BridgeDispatchTable[ui32DispatchTableEntry].pfFunction;
 	

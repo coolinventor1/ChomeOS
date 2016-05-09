@@ -174,7 +174,7 @@ PVRSRV_ERROR OSThreadDestroy(IMG_HANDLE hThread);
 void PVRSRVDeviceMemSet(void *pvDest, IMG_UINT8 ui8Value, size_t ui32Size);
 void PVRSRVDeviceMemCopy(void *pvDst, const void *pvSrc, size_t ui32Size);
 
-#if defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_SAFE_MEMSETCPY)
+#if defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_TEST_SAFE_MEMSETCPY)
 #define OSDeviceMemSet(a,b,c) PVRSRVDeviceMemSet((a), (b), (c))
 #define OSDeviceMemCopy(a,b,c) PVRSRVDeviceMemCopy((a), (b), (c))
 #define OSMemSet(a,b,c)  PVRSRVDeviceMemSet((a), (b), (c))

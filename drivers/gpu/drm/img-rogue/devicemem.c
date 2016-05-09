@@ -845,7 +845,7 @@ DevmemCreateHeap(DEVMEM_CONTEXT *psCtx,
     OSStringCopy(pszStr, aszBuf);
     psHeap->pszSubAllocRAName = pszStr;
 
-#if defined(PDUMP) && defined(ANDROID)
+#if defined(PDUMP)
     /* the META heap is shared globally so a single
      * physical memory import may be used to satisfy
      * allocations of different processes.
@@ -1157,7 +1157,7 @@ DevmemSubAllocate(IMG_UINT8 uiPreAllocMultiplier,
 	*/
 	uiFlagsForRA &= ~PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 	
-	bStatus = RA_PreAlloc(psHeap->psSubAllocRA,
+	bStatus = RA_Alloc(psHeap->psSubAllocRA,
 					   uiSize,
 					   uiPreAllocMultiplier,
 					   uiFlagsForRA,

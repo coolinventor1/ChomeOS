@@ -220,10 +220,20 @@ static int GetOPPValues(struct device *dev,
                         unsigned long *min_volt,
                         unsigned long *max_freq)
 {
+	struct OPP_STRUCT *opp;
 	int count, i, err = 0;
-	unsigned long *freq_table;
 	unsigned long freq;
-	struct dev_pm_opp *opp;
+
+	/* ChromiumOS kernels are carrying a fix which changes the type of
+	 * freq_table in struct devfreq_dev_profile to 'unsigned long'.
+	 * However, this change has not been merged upstream, so we need
+	 * to support using the older 'unsigned int' type too.
+	 */
+#if defined(CHROMIUMOS_WORKAROUNDS_KERNEL318)
+	unsigned long *freq_table;
+#else
+	unsigned int *freq_table;
+#endif
 
 	/* Start RCU read-side critical section to access device opp_list. */
 	rcu_read_lock();
@@ -340,7 +350,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	RGX_TIMING_INFORMATION *psRGXTimingInfo = NULL;
 	struct DEVICE_STRUCT   *psLDMDev = (struct DEVICE_STRUCT *) hDevice;
 	struct device          *psDev = &psLDMDev->dev;
-	unsigned long           min_freq, max_freq, min_volt;
+	unsigned long           min_freq = 0, max_freq = 0, min_volt = 0;
 	PVRSRV_ERROR            eError;
 	int                     i, err;
 
@@ -374,12 +384,14 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		return eError;
 	}
 
+#if defined(CONFIG_OF)
 	err = dev_pm_opp_of_add_table(psDev);
 	if (err) {
 		PVR_DPF((PVR_DBG_ERROR, "Failed to init opp table from devicetree, %d", err));
 		eError = TO_IMG_ERR(err);
 		goto err_exit;
 	}
+#endif
 
 	if (psDVFSDeviceCfg->pasOPPTable) {
 		err = FillOPPTable(psDev);
@@ -505,7 +517,9 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	kfree(img_devfreq_dev_profile.freq_table);
 #endif
 
+#if defined(CONFIG_OF) && ((LINUX_VERSION_CODE >= KERNEL_VERSION(3, 19, 0)) || defined(CHROMIUMOS_WORKAROUNDS_KERNEL318))
 	dev_pm_opp_of_remove_table(psDev);
+#endif
 
 	RGXUnregisterGpuUtilStats(psDVFSDevice->hGpuUtilUserDVFS);
 	psDVFSDevice->hGpuUtilUserDVFS = NULL;

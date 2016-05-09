@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_86e5ce1d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2452,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-09T20:58:48Z",
+      "side": 1,
+      "message": "isn\u0027t this a bit of a hack? Can\u0027t we just declare the field as bool?\n\nSee https://chromium-review.googlesource.com/#/c/343550/",
+      "revId": "100d51681b94ded0d9f3b09fd6b5dfb341600fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

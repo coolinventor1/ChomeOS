@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "084335e3_9792bc66",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "Remove. It\u0027s always MTK_INST_IRQ_RECEIVED. int_cond is enough.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_17946c45",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "add what variable this protects.\n * @irqlock: protect data accessed by IRQ handler and work thread -- curr_ctx.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_b798187c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "* @curr_ctx: The context that is waiting for codec hardware. Protected by irqlock and dec_mutex or enc_mutex.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_72ca9e61",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "The comment is confusing. The ctx could be already closed.\n\ns/id_counter/next_ctx_id/. An integer id given to the next opened instance.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_579c3479",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 220
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "Remove reason parameter. It\u0027s not used and always MTK_INST_IRQ_RECEIVED. Remove int_type in struct mtk_vcodec_ctx.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d29db26a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 220
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we return here?\nif (!ctx) \n  return -ENOMEM;",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_7795b04e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "Remove MTK_INST_IRQ_RECEIVED. int_cond is enough. There\u0027s no need for int_type because that\u0027s the only type.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084335e3_d7afe4a2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_intr.h",
+        "patchSetId": 220
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T13:53:47Z",
+      "side": 1,
+      "message": "Remove MTK_INST_WORK_THREAD_ABORT_DONE. It\u0027s not used.",
+      "revId": "fbaf1f585ab645a07c69958059aa99f2271bc356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

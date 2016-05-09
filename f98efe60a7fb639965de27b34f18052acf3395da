@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_9ccfa968",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "This is not good because we need to change the index whenever we add a format. It\u0027s easy to forget. We should use MTK_FMT_DEC and MTK_FMT_FRAME in mtk_video_formats to calculate the index.\n\nstatic struct mtk_video_fmt *mtk_vdec_get_default_out_fmt() {\n\tunsigned int i;\n\tfor (i \u003d 0; i \u003c NUM_FORMATS; i++)\n\t\tif (mtk_video_formats[i].type \u003d\u003d MTK_FMT_DEC)\n\t\t\treturn \u0026mtk_video_formats[i];\n\treturn NULL;\n}\n\nstatic struct mtk_video_fmt *mtk_vdec_get_default_cap_fmt() {\n\tunsigned int i;\n\tfor (i \u003d 0; i \u003c NUM_FORMATS; i++)\n\t\tif (mtk_video_formats[i].type \u003d\u003d MTK_FMT_FRAME)\n\t\t\treturn \u0026mtk_video_formats[i];\n\treturn NULL;\n}",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_5ceb518a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "The stepwise size are all the same. Also, fourcc here are duplicated information to mtk_video_formats. Remove mtk_vdec_framesizes. In vidioc_enum_framesizes, use mtk_video_formats to check against fourcc.\n\nHere we only need this:\n\n\nstatic const struct v4l2_frmsize_stepwise mtk_vdec_framesizes \u003d\n{MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,\n MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 };",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_bcb1cd9f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_7c42955b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "We cannot match H264 here.\n\nEncoder has the same problem. Please also fix the encoder driver.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_bc10ad3e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "We cannot match H264 here.\nif (fmt-\u003etype \u003d\u003d MTK_FMT_DEC)\n  return -EINVAL;",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_fc55050d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "if (!fmt)\n  return -EINVAL;\nWe should not adjust OUTPUT format.\n\nQuote from Pawel:\nFor decoder it can adjust for CAPTURE only, and only if the requested format is not supported by hardware/driver (should not adjust if it is supported but not preferred).\nFor encoder, the situation is the same, with queues swapped.\nThe rule is, we first specify codec/stream format and that cannot change, then we pick/negotiate raw format.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_9c0de92a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "We cannot match MT21 here.\nif (fmt-\u003etype \u003d\u003d MTK_FMT_FRAME)\n  return -EINVAL;",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_fcab452d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "s/mtk_venc_find_format/mtk_vdec_find_format/",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_997a1b11",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 202
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T15:00:30Z",
+      "side": 1,
+      "message": "s/nonrealdisplay/non_real_display/ to be consistent with ready_to_display and other variables.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

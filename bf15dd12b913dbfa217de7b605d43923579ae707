@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_39330f04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T04:01:56Z",
+      "side": 1,
+      "message": "Use the subject for the patch that breaks this and add FIXUP prefix.",
+      "revId": "bf15dd12b913dbfa217de7b605d43923579ae707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

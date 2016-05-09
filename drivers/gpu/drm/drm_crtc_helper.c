@@ -1058,7 +1058,7 @@ out:
 	if (crtc->funcs->atomic_destroy_state)
 		crtc->funcs->atomic_destroy_state(crtc, crtc_state);
 	else {
-		__drm_atomic_helper_crtc_destroy_state(crtc, crtc_state);
+		__drm_atomic_helper_crtc_destroy_state(crtc_state);
 		kfree(crtc_state);
 	}
 

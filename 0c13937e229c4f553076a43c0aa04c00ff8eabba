@@ -68,6 +68,30 @@
       "revId": "0c13937e229c4f553076a43c0aa04c00ff8eabba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_b926ffbe",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1114894
+      },
+      "writtenOn": "2016-05-09T04:30:08Z",
+      "side": 1,
+      "message": "There were some similar discussion in mt6323 but failed (https://lkml.org/lkml/2016/1/28/853).\nDon\u0027t know what is the key point that Mark Nak-ed the proposal to add the abilities.\nJust discussed with Henry, I suggest: \n1. explicitly add binding to link the normal/fast mode to auto/pwm mode for mt6397, and \n2. also mention that, according to designer\u0027s guideline, PWM mode is required to minimize voltage ripple, which would affect VBOOT voltage calibration flow in SVS.\nHowever, not sure if above two points can convince Mark this time.",
+      "parentUuid": "925cb865_99d5fbc7",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 94
+      },
+      "revId": "0c13937e229c4f553076a43c0aa04c00ff8eabba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

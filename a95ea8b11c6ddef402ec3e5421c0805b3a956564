@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "925cb865_590fe37a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T01:43:22Z",
+      "side": 1,
+      "message": "CHROMIUM\n\nAnd add a note explaining why not UPSTREAM/FROMLIST.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "a95ea8b11c6ddef402ec3e5421c0805b3a956564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925cb865_d943f39f",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
         "patchSetId": 13

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72a2e4c0_c6e516b7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-05-09T19:43:33Z",
+      "side": 1,
+      "message": "Would this work for 64 big pages?  I cannot be sure that having a 4k dummy page will give back 64K of zeros.\n\nIn patset 1, I did try in the for loop below from 0xf000 to 0x10000 and set the values to not zero and it would fail the sparse nonResidentStrict test.",
+      "parentUuid": "72a2e4c0_8624ae00",
+      "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_e666da42",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-09T19:35:11Z",
       "side": 1,
       "message": "If you keep this 0, you can use 4k dummy buffer.",
+      "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_e6f01a77",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-05-09T19:43:33Z",
+      "side": 1,
+      "message": "Again as above.\nalso the GM204 driver sets this to 128k.",
+      "parentUuid": "72a2e4c0_e666da42",
       "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

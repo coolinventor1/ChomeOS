@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_1c29d97b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 223
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T14:59:41Z",
+      "side": 1,
+      "message": "if (!fmt)\n  return -EINVAL;\nWe should not adjust CAPTURE format for encoder.\n\nQuote from Pawel:\nFor decoder it can adjust for CAPTURE only, and only if the requested format is not supported by hardware/driver (should not adjust if it is supported but not preferred).\nFor encoder, the situation is the same, with queues swapped.\nThe rule is, we first specify codec/stream format and that cannot change, then we pick/negotiate raw format.",
+      "revId": "d181cac57150d84201c20a6e154b0cfa65eaf650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_dc176132",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 223
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T14:59:41Z",
+      "side": 1,
+      "message": "We should not match V4L2_PIX_FMT_NV12M here.\nif (fmt-\u003etype !\u003d MTK_FMT_ENC)\n  return -EINVAL;",
+      "revId": "d181cac57150d84201c20a6e154b0cfa65eaf650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_3c249da3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 223
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-09T14:59:41Z",
+      "side": 1,
+      "message": "We should not match V4L2_PIX_FMT_H264 here.\nif (fmt-\u003etype !\u003d MTK_FMT_FRAME)\n  return -EINVAL;",
+      "revId": "d181cac57150d84201c20a6e154b0cfa65eaf650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

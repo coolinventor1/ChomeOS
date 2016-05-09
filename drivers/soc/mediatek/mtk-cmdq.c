@@ -811,6 +811,7 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	}
 
 	list_del(&task->list_entry);
+	thread->task_count--;
 	return -ECANCELED;
 }
 
@@ -840,6 +841,18 @@ static int cmdq_task_wait_result(struct cmdq_task *task)
 	return err;
 }
 
+static void cmdq_lock_task_mutex(struct cmdq *cmdq)
+{
+	if (!atomic_read(&cmdq->suspending))
+		mutex_lock(&cmdq->task_mutex);
+}
+
+static void cmdq_unlock_task_mutex(struct cmdq *cmdq)
+{
+	if (!atomic_read(&cmdq->suspending))
+		mutex_unlock(&cmdq->task_mutex);
+}
+
 static int cmdq_task_wait_done(struct cmdq_task *task)
 {
 	struct cmdq *cmdq = task->cmdq;
@@ -853,7 +866,7 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 			cmdq->thread_dispatch_queue,
 			task->thread, timeout);
 	if (!wait_q) {
-		mutex_lock(&cmdq->task_mutex);
+		cmdq_lock_task_mutex(cmdq);
 		/* Check if task was just consumed. */
 		if (!task->thread) {
 			dev_err(dev,
@@ -864,11 +877,11 @@ static int cmdq_task_wait_done(struct cmdq_task *task)
 			 * so it won't be consumed in the future.
 			 */
 			list_del_init(&task->list_entry);
-			mutex_unlock(&cmdq->task_mutex);
+			cmdq_unlock_task_mutex(cmdq);
 			return -EINVAL;
 		}
 		/* valid thread, so we keep going */
-		mutex_unlock(&cmdq->task_mutex);
+		cmdq_unlock_task_mutex(cmdq);
 	}
 
 	/* wait for execution */
@@ -916,9 +929,22 @@ static void cmdq_auto_release(struct work_struct *work_item)
 			   &cmdq->task_consume_wait_queue_item);
 }
 
-static void cmdq_task_auto_release(struct cmdq_task *task)
+static void cmdq_task_auto_release(struct cmdq *cmdq, struct cmdq_task *task)
 {
-	struct cmdq *cmdq = task->cmdq;
+	unsigned long flags;
+
+	spin_lock_irqsave(&cmdq->exec_lock, flags);
+
+	if (atomic_read(&cmdq->suspending) || cmdq->suspended) {
+		/*
+		 * This means system is suspened between
+		 * cmdq_task_submit_async() and cmdq_task_auto_release(),
+		 * so return immediately.
+		 * This task should be forced to remove by suspend flow.
+		 */
+		spin_unlock_irqrestore(&cmdq->exec_lock, flags);
+		return;
+	}
 
 	/*
 	 * the work item is embeded in task already
@@ -926,6 +952,8 @@ static void cmdq_task_auto_release(struct cmdq_task *task)
 	 */
 	INIT_WORK(&task->auto_release_work, cmdq_auto_release);
 	queue_work(cmdq->task_auto_release_wq, &task->auto_release_work);
+
+	spin_unlock_irqrestore(&cmdq->exec_lock, flags);
 }
 
 static int cmdq_task_submit(struct cmdq_command *command)
@@ -1185,10 +1213,10 @@ int cmdq_rec_flush(struct cmdq_rec *rec)
 	int err;
 	struct cmdq_command command;
 
-	/* do not allow flush after suspended */
-	if (rec->cmdq->suspended) {
+	/* do not allow flush after suspending or suspended */
+	if (atomic_read(&rec->cmdq->suspending) || rec->cmdq->suspended) {
 		dev_err(rec->cmdq->dev,
-			"%s is called after suspended\n", __func__);
+			"%s is called after suspending\n", __func__);
 		return -EPERM;
 	}
 
@@ -1207,10 +1235,10 @@ int cmdq_rec_flush_async(struct cmdq_rec *rec, cmdq_async_flush_cb cb,
 	struct cmdq_task *task;
 	struct cmdq_task_cb task_cb;
 
-	/* do not allow flush after suspended */
-	if (rec->cmdq->suspended) {
+	/* do not allow flush after suspending or suspended */
+	if (atomic_read(&rec->cmdq->suspending) || rec->cmdq->suspended) {
 		dev_err(rec->cmdq->dev,
-			"%s is called after suspended\n", __func__);
+			"%s is called after suspending\n", __func__);
 		return -EPERM;
 	}
 
@@ -1222,7 +1250,13 @@ int cmdq_rec_flush_async(struct cmdq_rec *rec, cmdq_async_flush_cb cb,
 	err = cmdq_task_submit_async(&command, &task, &task_cb);
 	if (err < 0)
 		return err;
-	cmdq_task_auto_release(task);
+
+	/*
+	 * Task could be released in suspend flow,
+	 * so we have to pass cmdq as parameter.
+	 */
+	cmdq_task_auto_release(rec->cmdq, task);
+
 	return 0;
 }
 EXPORT_SYMBOL(cmdq_rec_flush_async);
@@ -1272,6 +1306,8 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq_task *task, *tmp;
 	int i;
 
+	atomic_set(&cmdq->suspending, 1);
+
 	/*
 	 * lock to prevent cmdq_consume_waiting_list() and
 	 * cmdq_acquire_task(), i.e. no new active tasks
@@ -1279,8 +1315,6 @@ static int cmdq_suspend(struct device *dev)
 	mutex_lock(&cmdq->task_mutex);
 
 	ref_count = atomic_read(&cmdq->thread_usage);
-	atomic_set(&cmdq->suspending, 1);
-
 	if (ref_count <= 0 && !(exec_threads & CMDQ_THR_EXECUTING))
 		goto exit;
 
@@ -1345,8 +1379,8 @@ static int cmdq_suspend(struct device *dev)
 
 exit:
 	cmdq->suspended = true;
-	atomic_set(&cmdq->suspending, 0);
 	mutex_unlock(&cmdq->task_mutex);
+	atomic_set(&cmdq->suspending, 0);
 	/* ALWAYS allow suspend */
 	return 0;
 }

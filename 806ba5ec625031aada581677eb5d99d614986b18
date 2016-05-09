@@ -39,6 +39,29 @@
       "revId": "806ba5ec625031aada581677eb5d99d614986b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_f98d1790",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T07:30:42Z",
+      "side": 1,
+      "message": "Values here do not match the FROMLIST patch.\nWhy?\n\nPlease explain in commit message.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "806ba5ec625031aada581677eb5d99d614986b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

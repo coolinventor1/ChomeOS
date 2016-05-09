@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "72a2e4c0_a6a57266",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1137714
+      },
+      "writtenOn": "2016-05-09T19:46:21Z",
+      "side": 1,
+      "message": "We\u0027ve used 4k dummy page in production in nvgpu, and it\u0027s working.",
+      "parentUuid": "72a2e4c0_c6e516b7",
+      "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_e666da42",
         "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
         "patchSetId": 2

@@ -52,6 +52,24 @@
       "revId": "3dc540e65400211a2217bbb668ec19a7b79a5543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8eb0862_db0e8b56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T01:42:53Z",
+      "side": 1,
+      "message": "oh, great! I planned to review these patches a bit more tomorrow, and try to land some of the preliminaries (UPSTREAM/BACKPORT) if possible.",
+      "parentUuid": "a8eb0862_1b151363",
+      "revId": "3dc540e65400211a2217bbb668ec19a7b79a5543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

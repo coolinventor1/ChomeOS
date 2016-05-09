@@ -64,9 +64,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 /* DebugFS entry for the feature's on/off file */
 static PVR_DEBUGFS_ENTRY_DATA *gpsPVRDebugFSGpuTracingOnEntry = NULL;
 
-/* This variables is set when the gpu tracing is enabled but the HWPerf
- * resources have not been initialised yet. This may most likely happed
- * if the driver was build with SUPPORT_KERNEL_SRVINIT=1.
+/* This variable is set when the gpu tracing is enabled but the HWPerf
+ * resources have not been initialised yet. This may most likely happen
+ * if the driver was built with SUPPORT_KERNEL_SRVINIT=1.
  * If this variable is IMG_TRUE it means that the gpu tracing was enabled
  * but the full initialisation is yet to be done. */
 static IMG_BOOL gbFTraceGPUEventsPreEnabled = IMG_FALSE;

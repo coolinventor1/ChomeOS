@@ -57,9 +57,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <asm/ioctl.h>
 #include <drm/drmP.h>
 #include <drm/drm.h>
-#if defined(CHROMIUMOS_WORKAROUNDS_KERNEL314)
-#include <drm/drm_atomic.h>
-#endif
 
 #include "allocmem.h"
 #include "img_defs.h"
@@ -295,7 +292,7 @@ static const struct file_operations sPVRFileOps =
 	.mmap			= PVRSRV_MMap,
 	.poll			= drm_poll,
 	.read			= drm_read,
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0)) && !defined(CHROMIUMOS_WORKAROUNDS_KERNEL310)
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0))
 	.fasync			= drm_fasync,
 #endif
 };
@@ -349,13 +346,5 @@ struct drm_driver sPVRDRMDriver =
 	.minor			= PVRVERSION_MIN,
 	.patchlevel		= PVRVERSION_BUILD,
 
-#if defined(CHROMIUMOS_WORKAROUNDS_KERNEL314)
-	.atomic_begin		= drm_atomic_begin,
-	.atomic_set_event	= drm_atomic_set_event,
-	.atomic_check		= drm_atomic_check,
-	.atomic_commit		= drm_atomic_commit,
-	.atomic_end		= drm_atomic_end,
-	.atomic_funcs		= &drm_atomic_funcs,
-#endif
 };
 #endif	/* defined(SUPPORT_DRM) */

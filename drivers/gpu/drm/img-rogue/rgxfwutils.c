@@ -2909,15 +2909,24 @@ _exit:
 		RGX_DEFERRED_KCCB_CMD *psDeferredCommand;
 
 		psDeferredCommand = OSAllocMem(sizeof(*psDeferredCommand));
-		psDeferredCommand->sKCCBcmd = *psKCCBCmd;
-		psDeferredCommand->eDM = eKCCBType;
-		psDeferredCommand->uiPdumpFlags = uiPdumpFlags;
-		psDeferredCommand->psDevInfo = psDevInfo;
 
-		PVR_DPF((PVR_DBG_WARNING,"Deferring a KCCB command for DM %d" ,eKCCBType));
-		dllist_add_to_tail(&(psDevInfo->sKCCBDeferredCommandsListHead), &(psDeferredCommand->sListNode));
+		if(!psDeferredCommand)
+		{
+			PVR_DPF((PVR_DBG_WARNING,"Deferring a KCCB command failed: allocation failure: requesting retry "));
+			eError = PVRSRV_ERROR_RETRY;
+		}
+		else
+		{
+			psDeferredCommand->sKCCBcmd = *psKCCBCmd;
+			psDeferredCommand->eDM = eKCCBType;
+			psDeferredCommand->uiPdumpFlags = uiPdumpFlags;
+			psDeferredCommand->psDevInfo = psDevInfo;
 
-		eError = PVRSRV_OK;
+			PVR_DPF((PVR_DBG_WARNING,"Deferring a KCCB command for DM %d" ,eKCCBType));
+			dllist_add_to_tail(&(psDevInfo->sKCCBDeferredCommandsListHead), &(psDeferredCommand->sListNode));
+
+			eError = PVRSRV_OK;
+		}
 	}
 
 	return eError;

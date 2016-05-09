@@ -73,7 +73,7 @@ typedef IMG_HANDLE PVRSRV_REMOTE_DEVMEMCTX;                 /*!< Type to use wit
 typedef struct _PVRSRV_EXPORT_DEVMEMCTX_ *PVRSRV_EXPORT_DEVMEMCTX;
 
 /* To use with PVRSRVSubAllocDeviceMem() as the default factor if no
- * overallocation is desired. */
+ * over-allocation is desired. */
 #define PVRSRV_DEVMEM_PRE_ALLOC_MULTIPLIER_NONE     DEVMEM_NO_PRE_ALLOCATE_MULTIPLIER
 
 /* N.B.  Flags are now defined in pvrsrv_memallocflags.h as they need
@@ -201,7 +201,7 @@ PVRSRVDevmemGetHeapBaseDevVAddr(PVRSRV_HEAP hHeap,
                                       is set, the function will try to allocate
                                       from any pre-allocated memory first and -if
                                       successful- not pre-allocate anything more.
-                                      That means the flag can always be set and
+                                      That means the factor can always be set and
                                       the correct thing will be done internally.
 @Input          hHeap                 Handle to the heap from which memory will be
                                       allocated

@@ -2449,7 +2449,7 @@ int ath10k_debug_register(struct ath10k *ar)
 
 		debugfs_create_bool("dfs_block_radar_events", S_IWUSR,
 				    ar->debug.debugfs_phy,
-				    &ar->dfs_block_radar_events);
+				    (bool *)&ar->dfs_block_radar_events);
 
 		debugfs_create_file("dfs_stats", S_IRUSR,
 				    ar->debug.debugfs_phy, ar,

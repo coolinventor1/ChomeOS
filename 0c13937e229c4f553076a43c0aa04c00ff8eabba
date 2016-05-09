@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_d94c93bc",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:43:30Z",
+      "side": 1,
+      "message": "this comment doesn\u0027t match the code.\nAlso, proper style for multi-line comments is:\n\n /*\n  * Line 1\n  * Line 2\n  */",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 5
+      },
+      "revId": "0c13937e229c4f553076a43c0aa04c00ff8eabba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_99d5fbc7",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:43:30Z",
+      "side": 1,
+      "message": "All other REGULATOR_CHANGE_* bits of valid_ops_mask are set by of_regulator.c in of_get_regulation_constraints() based on device tree properties.  I\u0027m not sure why it isn\u0027t already supported.\n\nWhy can\u0027t this one be set that same way?\nPlease define a device tree property to allow specifying the set of supported modes (and enabling the ability to set a mode), instead of this hack, and send that upstream for review.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 94
+      },
+      "revId": "0c13937e229c4f553076a43c0aa04c00ff8eabba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_f94fd7ad",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:43:30Z",
+      "side": 1,
+      "message": "80-cols. please fix patchcheck warnings from \"repo upload\".",
+      "range": {
+        "startLine": 383,
+        "startChar": 47,
+        "endLine": 383,
+        "endChar": 48
+      },
+      "revId": "0c13937e229c4f553076a43c0aa04c00ff8eabba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

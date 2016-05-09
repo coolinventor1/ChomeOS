@@ -52,6 +52,24 @@
       "revId": "bdbf44072c46d1051a88bccd6e32833169b57c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_23bdd40f",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-09T18:56:56Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nYour comment is genuine. But this is the up streamed section of code. Only we changed to call this code in case of bus error also. The error in moving the QUP state to RUN state implies that QUP is already in RUN state. In this case, we can\u0027t free the scatter gather list since same has been submitted to DMA BAM controller and it is using the mapped pages internally. Freeing may lead to Crash or Bus hang.\n\nAs mentioned in my previous comment, Now this condition should not happen since the code can only come to this section if the bus error or qup error has been set. Since only place where this is being set is ISR and we are resetting the QUP state to RESET with our previous fix. The QUP will never generate error in moving from RESET to RUN state.\n\nhttps://chromium-review.googlesource.com/#/c/343022/\n\nThis error checking is now redundant after our previous fix but we can\u0027t remove since the same is part of upstream code. \n\nAll these fixes, we have submitted to LKML and once all the patches got merged in upstream code then we can remove this redundant if check or return error code.",
+      "parentUuid": "925cb865_ff1df7ad",
+      "revId": "bdbf44072c46d1051a88bccd6e32833169b57c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

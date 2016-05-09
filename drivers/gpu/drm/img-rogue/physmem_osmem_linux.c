@@ -92,6 +92,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define SHRINK_STOP (~0UL)
 #endif
 
+/* GFP_WAIT got renamed to GFP_RECLAIM in 4.4 */
+/* This allows our code to use the new name on older kernels */
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4,4,0)
+#define __GFP_RECLAIM __GFP_WAIT
+#endif
+
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,10,0))
 static IMG_UINT32 g_uiMaxOrder = PVR_LINUX_PHYSMEM_MAX_ALLOC_ORDER_NUM;
 #else
@@ -1528,7 +1534,7 @@ _AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 
 	unsigned int gfp_flags = _GetGFPFlags(psPageArrayData);
 	IMG_UINT32 ui32GfpFlags;
-	IMG_UINT32 ui32HighOrderGfpFlags = ((gfp_flags & ~__GFP_WAIT) | __GFP_NORETRY);
+	IMG_UINT32 ui32HighOrderGfpFlags = ((gfp_flags & ~__GFP_RECLAIM) | __GFP_NORETRY);
 
 	struct page **ppsPageArray = psPageArrayData->pagearray;
 

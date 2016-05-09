@@ -1178,6 +1178,20 @@ PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 	ui32DeviceFlags |= bDisableFEDLogging ? RGXKMIF_DEVICE_STATE_DISABLE_DW_LOGGING_EN : 0;
 	ui32DeviceFlags |= bDustRequestInject? RGXKMIF_DEVICE_STATE_DUST_REQUEST_INJECT_EN : 0;
 
+	if (bEnableHWPerfHost)
+	{
+		if (ui32HWPerfHostFilter == 0)
+		{
+			ui32HWPerfHostFilter = HW_PERF_FILTER_DEFAULT_ALL_ON;
+		}
+	}
+	else
+	{
+		if (ui32HWPerfHostFilter != 0)
+		{
+			bEnableHWPerfHost = IMG_TRUE;
+		}
+	}
 	ui32DeviceFlags |= bEnableHWPerfHost ? RGXKMIF_DEVICE_STATE_HWPERF_HOST_EN : 0;
 	if (bEnableHWPerf && (ui32HWPerfFilter0 == 0 && ui32HWPerfFilter1 == 0))
 	{

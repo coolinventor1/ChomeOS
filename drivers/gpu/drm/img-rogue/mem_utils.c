@@ -45,12 +45,23 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #if defined(__KERNEL__)
 #include "osfunc.h"
 #include <linux/string.h>
+#include <linux/version.h>
 #else
 #include "services.h"
 #include <string.h>
 #endif
 
-#if (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_SAFE_MEMSETCPY)) && !defined(__QNXNTO__)
+#if (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_TEST_SAFE_MEMSETCPY)) && !defined(__QNXNTO__)
+
+/*
+ * Make sure that a working kernel is used when compiling for ARM32 because memset() plus
+ * some compiler optimisations can lead to undefined behaviour.
+ */
+#if defined(__KERNEL__)
+#if defined(LINUX) && defined(CONFIG_ARM) && (LINUX_VERSION_CODE < KERNEL_VERSION(3,9,0))
+#error "PVRSRVDeviceMemSet() not usable with kernel versions < 3.9, check build config"
+#endif
+#endif
 
 #define ZERO_BUF_SIZE 1024
 
@@ -247,7 +258,7 @@ IMG_EXPORT void PVRSRVDeviceMemSet(
 	}
 }
 
-#else /* (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_SAFE_MEMSETCPY)) && !defined(__QNXNTO__) */
+#else /* (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_TEST_SAFE_MEMSETCPY)) && !defined(__QNXNTO__) */
 
 IMG_EXPORT void PVRSRVDeviceMemCopy(
         void*       pvDst,
@@ -265,4 +276,4 @@ IMG_EXPORT void PVRSRVDeviceMemSet(
 	memset(pvDest, ui8Value, uiSize);
 }
 
-#endif /* (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_SAFE_MEMSETCPY))) && !defined(__QNXNTO__) */
+#endif /* (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_TEST_SAFE_MEMSETCPY))) && !defined(__QNXNTO__) */

@@ -1568,7 +1568,6 @@ static PVRSRV_ERROR RGXAllocUFOBlock(PVRSRV_DEVICE_NODE *psDeviceNode,
 
 	return PVRSRV_OK;
 
-	DevmemFwFree(*psMemDesc);
 e0:
 	return eError;
 }

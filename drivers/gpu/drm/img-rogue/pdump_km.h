@@ -259,7 +259,7 @@ typedef PVRSRV_ERROR (*PFN_PDUMP_TRANSITION)(void **pvData, IMG_BOOL bInto, IMG_
 									 IMG_UINT32		ui32Flags,
 									 IMG_HANDLE		hUniqueTag);
 
-	IMG_BOOL PDumpIsLastCaptureFrameKM(void);
+	PVRSRV_ERROR PDumpIsLastCaptureFrameKM(void);
 
 	PVRSRV_ERROR PDumpIsCaptureFrameKM(IMG_BOOL *bIsCapturing);
 
@@ -649,10 +649,11 @@ PDumpCaptureError(PVRSRV_ERROR    ui32ErrorNo,
 #ifdef INLINE_IS_PRAGMA
 #pragma inline(PDumpIsLastCaptureFrameKM)
 #endif
-static INLINE IMG_BOOL
+static INLINE PVRSRV_ERROR
 PDumpIsLastCaptureFrameKM(void)
 {
-	return IMG_FALSE;
+	/* PVRSRV_OK means FALSE to the upper levels. */
+	return PVRSRV_OK;
 }
 
 #ifdef INLINE_IS_PRAGMA

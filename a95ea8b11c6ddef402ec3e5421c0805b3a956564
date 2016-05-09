@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_d943f39f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T01:42:53Z",
+      "side": 1,
+      "message": "This one is the same on all mt8173-oak, so drop from -rev3 / -rev4 .dts.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 37
+      },
+      "revId": "a95ea8b11c6ddef402ec3e5421c0805b3a956564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_19156b89",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T01:42:53Z",
+      "side": 1,
+      "message": "Please stick to 80-cols. (please also  fix \"clocks\" in this patch, b/c it is already \u003e 80).",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 65
+      },
+      "revId": "a95ea8b11c6ddef402ec3e5421c0805b3a956564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

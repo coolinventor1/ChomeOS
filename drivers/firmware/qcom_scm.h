@@ -48,4 +48,7 @@ extern int __qcom_scm_set_watchdog_regsave(void *buf, size_t size);
 #define QCOM_SCM_ERROR		-1
 #define QCOM_SCM_INTERRUPTED	1
 
+int qcom_scm_call(u32 svc_id, u32 cmd_id, const void *cmd_buf,
+		  size_t cmd_len, void *resp_buf, size_t resp_len);
+
 #endif

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_8624ae00",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1137714
+      },
+      "writtenOn": "2016-05-09T19:35:11Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure we allocate 4k in nvgpu - did you try that size? Would save a bit of memory.",
+      "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_e666da42",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/gr/gm20b.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1137714
+      },
+      "writtenOn": "2016-05-09T19:35:11Z",
+      "side": 1,
+      "message": "If you keep this 0, you can use 4k dummy buffer.",
+      "revId": "3398d2e2a2f616976dfcf8efe4c04703c8661ba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

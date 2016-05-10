@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_c79bcd73",
+        "filename": "drivers/gpu/drm/mediatek/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-10T12:14:41Z",
+      "side": 1,
+      "message": "Hmm I think this formatting change was incorrectly applied by Bibby in PS1.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "db85e7ecf4928028f20bab905d046bdb40e99125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

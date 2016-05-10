@@ -33,6 +33,24 @@
       "revId": "2dbfe3dbfbe1e886be00d220962591ff179db30a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52bec0e3_da1e015e",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T16:15:29Z",
+      "side": 1,
+      "message": "License added",
+      "parentUuid": "72a2e4c0_2ff135a3",
+      "revId": "2dbfe3dbfbe1e886be00d220962591ff179db30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "528fa07c_cf8c1d43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:19:19Z",
+      "side": 1,
+      "message": "UPSTREAM: v4l2: add device_caps to struct video_device",
+      "revId": "ede441ac0e039ab7dd4dc07a173c67d04a5abe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "528fa07c_8f96154b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:19:19Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:50455\nTEST\u003d...",
+      "revId": "ede441ac0e039ab7dd4dc07a173c67d04a5abe20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

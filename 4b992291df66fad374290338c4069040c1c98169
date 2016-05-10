@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2e0dc3d_c296e2fd",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:37:26Z",
+      "side": 1,
+      "message": "depends on QCOM_SCM or select QCOM_SCM?",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_82fa1a50",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:37:26Z",
+      "side": 1,
+      "message": "Writing where?",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_a2f0fe75",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:37:26Z",
+      "side": 1,
+      "message": "I do not see you doing of_node_put() anywhere. And you do not need get either, just use pdev-\u003edev.of_node directly.",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_02e60ac2",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:37:26Z",
+      "side": 1,
+      "message": "Hmm, I\u0027d prefer we either used gotos with unwinding, or local unwinding with direct returns, bit not local unwinding and gotos.",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_22afce3d",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:37:26Z",
+      "side": 1,
+      "message": "This does not quite match the license on the top of the file, which looks BSD-ish.",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

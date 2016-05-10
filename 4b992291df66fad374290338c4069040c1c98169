@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "b2653cc6_ba2db1f1",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:17:10Z",
+      "side": 1,
+      "message": "I changed it a bit again..\n\nSay y here to enable writing scm restart reason by invoking the SCM.\n+         This adds a reboot handler to invoke trusted software to disable\n+         software debug and magic cookie. This also registers for panic\n+          notification so that magic cookies can be set for download mode.",
+      "parentUuid": "b2e0dc3d_82fa1a50",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_a2f0fe75",
         "filename": "drivers/firmware/qcom_scm_restart_reason.c",
         "patchSetId": 7
@@ -153,6 +171,24 @@
       "writtenOn": "2016-05-10T16:37:26Z",
       "side": 1,
       "message": "This does not quite match the license on the top of the file, which looks BSD-ish.",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2653cc6_9a28ede2",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:17:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_22afce3d",
       "revId": "4b992291df66fad374290338c4069040c1c98169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

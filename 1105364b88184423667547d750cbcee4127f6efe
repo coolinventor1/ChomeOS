@@ -359,6 +359,40 @@
     },
     {
       "key": {
+        "uuid": "72a2e4c0_c76f4ded",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Merge with the previous line.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_877265d0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Combine these three lines if they fit in one.\nctx-\u003eid, buf.va, (u64)buf.dma_addr, buf.size, src_buf);",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_5a78b518",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 203
@@ -376,6 +410,23 @@
     },
     {
       "key": {
+        "uuid": "72a2e4c0_2748397c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Extract this line and line 397 to line 379. Also move line 402 together.\n\nsrc_buf \u003d v4l2_m2m_src_buf_remove(ctx-\u003em2m_ctx);\ndst_buf \u003d v4l2_m2m_dst_buf_remove(ctx-\u003em2m_ctx);\nif (ret) {\n  ...\n} else if (!res_chg) {\n  ...\n}",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_b518f270",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 203
@@ -387,6 +438,148 @@
       "writtenOn": "2016-05-10T08:18:35Z",
       "side": 1,
       "message": "if (!ret \u0026\u0026 res_chg) {",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_e7413157",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Do we have to do these after clean_display_buffer and clean_free_buffer? If no, we can simplify the code.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_e73c91d2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Remove the return value. It\u0027s not used. Same for mtk_venc_unlock.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_c7418d4e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Remove the return value. It\u0027s not used. Same for mtk_venc_lock.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_472e9d97",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "This is default parameters. Can you choose a default width and height that doesn\u0027t require alignment?\n\nDFT_CFG_WIDTH and DFT_CFG_HEIGHT are 64. They should multiple of 2^4 and 2^5. 64*64 is multiple of 2^6. This line can be removed?",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_c70bcd15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "s/QBUF/DQBUF/",
+      "range": {
+        "startLine": 532,
+        "startChar": 30,
+        "endLine": 532,
+        "endChar": 31
+      },
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "528fa07c_0fab0589",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "We can remove these two lines if https://chromium-review.googlesource.com/#/c/340104/ is merged. Please address the comments of 340104 and remove these two lines.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "528fa07c_afb2f9f1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Scan the formats in mtk_video_formats. We should not hardcode them again here.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "528fa07c_efb801d8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T15:24:54Z",
+      "side": 1,
+      "message": "Wrong indentation. Also combine these three lines.\nif (vdec_if_get_param(ctx, GET_PARAM_CROP_INFO, cr)) {",
       "revId": "1105364b88184423667547d750cbcee4127f6efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

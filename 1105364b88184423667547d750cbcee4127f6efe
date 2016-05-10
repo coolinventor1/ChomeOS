@@ -1,0 +1,412 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_15331e04",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "} else {\n  mtk_v4l2_err();\n}\nAdd an error log if used \u003d\u003d false because it shouldn\u0027t happen?",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_55564619",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "As discussed, queued_in_vb2 is true in this line and line 182. queued_in_vb2 can be removed completely. This if case and else case in line 182 can be combined.\nif (dstbuf-\u003equeued_in_v4l2) {\n  v4l2_m2m_buf_queue(ctx-\u003em2m_ctx, \u0026dstbuf-\u003evb);\n} else {\n  ...\n}",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_d5fff673",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "As discussed, GET_PARAM_FREE_FRAME_BUFFER cannot return a buffer not free. Remove this line.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_3ac3b16b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "No need to \u003d\u003d false.\n} else if (!dstbuf-\u003equeued_in_vb2 \u0026\u0026 dstbuf-\u003equeued_in_v4l2) {",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_9accfd9d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "As discussed, this indicates a bug. Change to mtk_v4l2_err.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_3553c229",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "} else {\n  mtk_v4l2_err();\n}\nAdd an error log if used \u003d\u003d false because it shouldn\u0027t happen.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_5550864b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "clean_display_buffer and clean_free_buffer are always called together. Combine them to one function.\n\nstatic void clean_all_buffers(struct mtk_vcodec_ctx *ctx) {\n  struct vb2_buffer *buf;\n  do {\n    buf \u003d get_display_buffer(ctx);\n  } while (buf);\n  do {\n    buf \u003d get_free_buffer(ctx);\n  } while (buf);\n}",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_d53c96d2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "bool res_chg \u003d false;\nInitialize this in case sub-driver has a bug.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_f5c9da38",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "print ret",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_b5d352e3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "Return value is not used. Remove or use the return value.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_35e062a8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "int dpbsize \u003d 0;\nInitialize it in case sub-driver has a bug.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_95d96e05",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "Does this indicate a bug? If yes, print mtk_v4l2_err.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_75fdca48",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "It\u0027s better to keep the main flow at the end of the function.\nif ((ctx-\u003elast_decoded_picinfo.pic_w \u003d\u003d ctx-\u003epicinfo.pic_w) \u0026\u0026\n  (ctx-\u003elast_decoded_picinfo.pic_h \u003d\u003d ctx-\u003epicinfo.pic_h)) {\n  mtk_v4l2_err();\n  return false;\n}",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_75d6ead2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "Remove extra blank line.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_55e3e6b6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "Print the return value if error.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_b5ea3285",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "dpbsize shouldn\u0027t be 0. Right? Remove the check or print a mtk_v4l2_err.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_15ec3ea3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "s/dpb_count/dpb_size/ to be consistent.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_35f74269",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "Use a better name. s/buf/src_mem/",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_15979efb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "What does pfb stand for? Use a more descriptive name so we don\u0027t need to document it.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_7524aab6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "s/unsigned int/size_t/. Cast to size_t because the type of |size| is size_t.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_5531a6f2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "What\u0027s y_len_sz? I understand what \"Y length size\" means.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_5a78b518",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "if (src_buf_info-\u003elastframe) {",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_b518f270",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "if (!ret \u0026\u0026 res_chg) {",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_da83a515",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 203
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T08:18:35Z",
+      "side": 1,
+      "message": "ready_to_display is not used? Remove.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

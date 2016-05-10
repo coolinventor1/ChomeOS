@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_6ff73d9a",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-10T00:44:56Z",
+      "side": 1,
+      "message": "Given the failure was to register the panic notifier, this error message makes no sense to me since presumably, the scm_restart_reason_reboot() won\u0027t be called until a panic() occurs.",
+      "revId": "2dbfe3dbfbe1e886be00d220962591ff179db30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_2ff135a3",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-10T00:44:56Z",
+      "side": 1,
+      "message": "Please add (required):\n   MODULE_LICENSE\n\nOptionally add (I prefer to see VERSION at least):\nMODULE_AUTHOR\nMODULE_VERSION",
+      "revId": "2dbfe3dbfbe1e886be00d220962591ff179db30a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

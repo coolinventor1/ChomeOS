@@ -53,6 +53,142 @@
     },
     {
       "key": {
+        "uuid": "72a2e4c0_6fe29d15",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "struct vdec_fb *disp_frame_buffer \u003d NULL;\nSet it to NULL. Just in case sub-driver has a bug.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_8f228143",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "Why do we need to do this check? The queue should have been initialized in v4l2_m2m_ctx_init. Remove |vq| and the check.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_8f496127",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "|frame_buffer| is not needed? Use |disp_frame_buffer| is enough. Remove.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_2f5015c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "What exactly does buffer lock protect? Please list all the things it protects. Does it protect |used|, |ready_to_display|, and |nonrealdisplay|? Does it ensure some functions to be executed atomically? You said without buffer lock, things would break. What will happen if there\u0027s no buffer lock?",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_cfdac959",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "Is it possible we get a buffer whose |used| \u003d\u003d false? Shouldn\u0027t GET_PARAM_DISP_FRAME_BUFFER always return a buffer ready for display?",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_0fb8b1f5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "void *tmp_frame_addr \u003d NULL;\nSet it to NULL. Just in case sub-driver has a bug.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_efa7cdcd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "s/frame_buffer/free_frame_buffer/ to be consistent with get_display_buffer. Remove |tmp_frame_addr|. We only need |free_frame_buffer|.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_efbc6deb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 202
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "Why do we need to do this check? The queue should have been initialized in v4l2_m2m_ctx_init. Remove |vq| and the check.",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "925cb865_7c42955b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 202
@@ -132,6 +268,23 @@
       "writtenOn": "2016-05-09T15:00:30Z",
       "side": 1,
       "message": "s/mtk_venc_find_format/mtk_vdec_find_format/",
+      "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_8ffba1cf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.h",
+        "patchSetId": 202
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-10T01:57:19Z",
+      "side": 1,
+      "message": "This is always false. Remove.",
       "revId": "f98efe60a7fb639965de27b34f18052acf3395da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

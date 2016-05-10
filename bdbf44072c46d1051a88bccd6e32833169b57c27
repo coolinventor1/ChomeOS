@@ -88,6 +88,24 @@
       "revId": "bdbf44072c46d1051a88bccd6e32833169b57c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_ba1581e0",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-10T05:47:59Z",
+      "side": 1,
+      "message": "Hi Grant/Dmitry,\n\nThe QUP works on state machine with following 3 states\n\nRESET_STATE\nRUN_STATE\nPAUSE_STATE\n\nNormally Transition is from RESET-\u003eRUN\nFollowed by multiple RUN-\u003ePAUSE-\u003eRUN-\u003ePAUSE states\nWe need to set the state in proper time and the state transition only valid if STATE_VALID is set after state writing. Please refer the function qup_i2c_change_state in line 289.\n\nThe transition from RUN TO RUN is not valid in the state machine that\u0027s why I mentioned in my comment. It is one of the scenario where QUP may generate error for that condition. The state transition validity is solely determined by QUP hardware not by software that\u0027s why there is no state check is happening in the code.\n\nWe are working for making this driver code more proper but currently we want to push the fixes for blocking cases in this cros branch. Once we got our fixes up streamed then we will cherry pick the same to 3.18 cros.",
+      "parentUuid": "72a2e4c0_5453ecd0",
+      "revId": "bdbf44072c46d1051a88bccd6e32833169b57c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

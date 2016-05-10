@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b2e0dc3d_88951bee",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_c296e2fd",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_82fa1a50",
         "filename": "drivers/firmware/Kconfig",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-10T16:37:26Z",
       "side": 1,
       "message": "Writing where?",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_c860c302",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:11:32Z",
+      "side": 1,
+      "message": "Honestly, not sure what the SCM is doing. I\u0027ve reworded it to:\n\nSay y here to enable writing scm restart reason by invoking a SCM call and from there it takes care of the underlying details.\n\nLet me know what you think, this will go in the next version for now.",
+      "parentUuid": "b2e0dc3d_82fa1a50",
       "revId": "4b992291df66fad374290338c4069040c1c98169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "926838a0_998c7b42",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_a2f0fe75",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_02e60ac2",
         "filename": "drivers/firmware/qcom_scm_restart_reason.c",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-10T16:37:26Z",
       "side": 1,
       "message": "Hmm, I\u0027d prefer we either used gotos with unwinding, or local unwinding with direct returns, bit not local unwinding and gotos.",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "926838a0_b9913f57",
+        "filename": "drivers/firmware/qcom_scm_restart_reason.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-10T19:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_02e60ac2",
       "revId": "4b992291df66fad374290338c4069040c1c98169",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

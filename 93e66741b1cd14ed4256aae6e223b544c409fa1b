@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72a2e4c0_756dca8a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-10T10:40:50Z",
+      "side": 1,
+      "message": "This is called in mtk_drm_remove().\nWhich is correct?",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 19
+      },
+      "revId": "93e66741b1cd14ed4256aae6e223b544c409fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_356742ab",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-10T10:40:50Z",
+      "side": 1,
+      "message": "Actually, I think you can skip this whole function now?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 1
+      },
+      "revId": "93e66741b1cd14ed4256aae6e223b544c409fa1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

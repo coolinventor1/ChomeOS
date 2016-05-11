@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "926838a0_fca56565",
+        "filename": "COMMIT-QUEUE.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-05-11T14:12:50Z",
+      "side": 1,
+      "message": "Technically, gru does not use 4.4 kernel yet, but I guess it does not hurt to have it already...",
+      "revId": "34f4d7c00937825bec82c3d53a7e6e55556c91cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

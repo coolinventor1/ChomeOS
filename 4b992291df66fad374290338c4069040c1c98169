@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b2e0dc3d_311f1af8",
+        "filename": "drivers/firmware/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-11T00:19:42Z",
+      "side": 1,
+      "message": "Uhm...not added?\nVery observant of dtor: qca_scm_restart_reason driver uses qcom_call_scm() which is only defined if QCOM_SCM is present. I think I\u0027d rather see \"select\" but either one would \"work\" (prevent link failures)",
+      "parentUuid": "b2e0dc3d_88951bee",
+      "revId": "4b992291df66fad374290338c4069040c1c98169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_82fa1a50",
         "filename": "drivers/firmware/Kconfig",
         "patchSetId": 7

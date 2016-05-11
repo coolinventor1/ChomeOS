@@ -51,6 +51,8 @@
 
 #include "workqueue_internal.h"
 
+#error "Compile Error!"
+
 enum {
 	/*
 	 * worker_pool flags

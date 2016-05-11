@@ -3861,9 +3861,9 @@ static int kbase_pm_notifier(struct notifier_block *nb, unsigned long action,
 
 	switch (action) {
 	case PM_SUSPEND_PREPARE:
-		return pm_runtime_get_sync(dev);
-	case PM_POST_SUSPEND:
-		return pm_runtime_put(dev);
+		if (pm_runtime_enabled(dev))
+			pm_runtime_resume(dev);
+		break;
 	}
 
 	return 0;

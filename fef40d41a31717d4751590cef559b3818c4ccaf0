@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "926838a0_9960fb01",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-11T04:26:45Z",
+      "side": 1,
+      "message": "I think your editor default indentation settings keeps changing your patches.\n\nThis should have been three tabs, then spaces.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "fef40d41a31717d4751590cef559b3818c4ccaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

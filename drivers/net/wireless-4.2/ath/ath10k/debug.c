@@ -2226,6 +2226,43 @@ static const struct file_operations fops_adjacent_wlan_interfrc = {
 	.open = simple_open
 };
 
+static ssize_t ath10k_write_reset_fw_rst_counter(struct file *file,
+						 const char __user *user_buf,
+						 size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	char buf[32];
+	size_t buf_size;
+	bool val;
+
+	buf_size = min(count, (sizeof(buf) - 1));
+	if (copy_from_user(buf, user_buf, buf_size))
+		return -EFAULT;
+
+	buf[buf_size] = '\0';
+
+	if (strtobool(buf, &val) != 0)
+		return -EINVAL;
+
+	if (!val)
+		return -EINVAL;
+
+	spin_lock_bh(&ar->data_lock);
+
+	memset(&(ar->stats), 0, sizeof(ar->stats));
+
+	spin_unlock_bh(&ar->data_lock);
+
+	return count;
+}
+
+static const struct file_operations fops_reset_fw_rst_counter = {
+	.write = ath10k_write_reset_fw_rst_counter,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 int ath10k_debug_create(struct ath10k *ar)
 {
 	ar->debug.fw_crash_data = vzalloc(sizeof(*ar->debug.fw_crash_data));
@@ -2345,6 +2382,9 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("adjacent_wlan_interfrc", S_IRUGO | S_IWUSR,
 			    ar->debug.debugfs_phy, ar,
 			    &fops_adjacent_wlan_interfrc);
+
+	debugfs_create_file("reset_fw_reset_counter", S_IRUSR | S_IWUSR,
+			    ar->debug.debugfs_phy, ar, &fops_reset_fw_rst_counter);
 
 	return 0;
 }

@@ -288,6 +288,7 @@
 				regulator-max-microamp  = <4400000>;
 				regulator-ramp-delay = <10000>;
 				regulator-always-on;
+				regulator-supported-modes = <0 1>;
 			};
 
 			da9211_vgpu_reg: BUCKB {
@@ -812,6 +813,7 @@
 				regulator-max-microvolt = <1350000>;
 				regulator-ramp-delay = <12500>;
 				regulator-always-on;
+				regulator-supported-modes = <0 1>;
 			};
 
 			mt6397_vpca7_reg: buck_vpca7 {

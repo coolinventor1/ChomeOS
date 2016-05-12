@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3753fe28_a62f2692",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "s/VCODEC_DEC_4K_CODED_WIDTH/MTK_VDEC_4K_MAX_W/\ns/VCODEC_DEC_4K_CODED_HEIGHT/MTK_VDEC_4K_MAX_H/ to have consistent naming.\nAlso move these three lines after line 37 (after #define MTK_VDEC_MAX_H\t1088U)",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_a6fa864e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -104,6 +127,23 @@
     },
     {
       "key": {
+        "uuid": "3753fe28_463752ef",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(f-\u003etype) \u0026\u0026\n\nvidioc_s_fmt_vid_out_mplane and vidioc_s_fmt_vid_cap_mplane guarantee the type is MPLANE.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_46c4f207",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -115,6 +155,23 @@
       "writtenOn": "2016-05-12T09:40:45Z",
       "side": 1,
       "message": "return -EBUSY;\nWe should not do the rest of the function in this state.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_263c56cf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "if (!V4L2_TYPE_IS_OUTPUT(f-\u003etype) \u0026\u0026",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +195,23 @@
     },
     {
       "key": {
+        "uuid": "3753fe28_a6196669",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "This won\u0027t be NULL after v4l2_m2m_ctx_init. Remove line 668-670.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_06befa6f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -155,6 +229,23 @@
     },
     {
       "key": {
+        "uuid": "3753fe28_06415a4d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(f-\u003etype)) {",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_8690aafc",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -166,6 +257,261 @@
       "writtenOn": "2016-05-12T09:40:45Z",
       "side": 1,
       "message": "These three lines should be done in vidioc_try_fmt_vid_out_mplane. This function should call vidioc_try_fmt_vid_out_mplane.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_e6251eb6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Remove else case and extract q_data-\u003efmt \u003d fmt; to line 675.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_c62222ac",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "The entire mtk_vdec_framesizes can be removed because they are all the same. Even .stepwise is not needed.\n\nstruct v4l2_frmsize_stepwise *s \u003d \u0026fsize-\u003estepwise;\n\nfor (i \u003d 0; i \u003c NUM_FORMATS; ++i) {\n  if (mtk_video_formats[i].fourcc \u003d\u003d fsize-\u003epixel_format \u0026\u0026 mtk_video_formats[i].type \u003d\u003d MTK_FMT_DEC) {\n    fsize-\u003etype \u003d V4L2_FRMSIZE_TYPE_STEPWISE;\n    s-\u003emin_width \u003d MTK_VDEC_MIN_W;\n    s-\u003emin_height \u003d MTK_VDEC_MIN_H;\n    s-\u003estep_width \u003d 16;\n    s-\u003estep_height \u003d 16;\n    if (ctx-\u003edev-\u003edec_capability \u0026 VCODEC_CAPABILITY_4K_DISABLED) {\n      s-\u003emax_width \u003d MTK_VDEC_MAX_W;\n      s-\u003emax_height \u003d MTK_VDEC_MAX_H;\n    } else {\n      s-\u003emax_width \u003d VCODEC_DEC_4K_CODED_WIDTH;\n      s-\u003emax_height \u003d VCODEC_DEC_4K_CODED_HEIGHT;\n    }\n    return 0;\n  }\n  return -EINVAL;\n}",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_862c2a9e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "s/j/num_matched/ to have a more readable name.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_661b6e6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "if (num_matched \u003d\u003d f-\u003eindex) {\n  f-\u003epixelformat \u003d mtk_video_formats[i].fourcc;\n  if (mtk_video_formats[i].type \u003d\u003d MTK_FMT_DEC)\n    f-\u003eflags \u003d V4L2_FMT_FLAG_COMPRESSED;\n  return 0;\n}\n\nLine 753-754 can be removed. |fmt| can be removed or add fmt \u003d \u0026mtk_video_formats[i]; in the loop.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_86166a37",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "This won\u0027t be NULL after v4l2_m2m_ctx_init. Remove line 782-787.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26157639",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(f-\u003etype) \u0026\u0026\n\n.vidioc_g_fmt_vid_cap_mplane and .vidioc_g_fmt_vid_out_mplane make sure the type is MPLANE.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_66fc8e1a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "context\u0027x is typo?",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_c60c622d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "ctx-\u003epicinfo \u003d ctx-\u003elast_decoded_picinfo;",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_6625aea0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be set when state is set to MTK_STATE_HEADER or resolution change? G_FMT should be only getting the format. Do you mean those variables are wrong if userspace doesn\u0027t call G_FMT? We shouldn\u0027t change state here. Move line 797-806 to the places when MTK_STATE_HEADER is set or resolution changes.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_e60f5e1f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "You mean setting pix_mp-\u003ewidth and pix_mp-\u003eheight to 0 will fail the compliance test?",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_060b9a16",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Line 844-852 is not needed if the resolution is not ready yet.\n\nif (V4L2_TYPE_IS_OUTPUT(f-\u003etype)) {\n  if (ctx-\u003estate \u003c MTK_STATE_HEADER) {\n    mtk_v4l2_debug(..);\n    return -EINVAL;\n  }\n  ...\n} else {\n  ...\n}",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26069610",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "return -EINVAL;\n\nI\u0027m confused. I think this should return -EINVAL because chrome V4L2VDA expects -EINVAL if the resolution is not known yet (#1). But how can -EAGAIN work now?\n\n#1:\nhttps://code.google.com/p/chromium/codesearch#chromium/src/media/gpu/v4l2_video_decode_accelerator.cc\u0026q\u003dv4l2_video_de\u0026sq\u003dpackage:chromium\u0026l\u003d1756",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_462ab270",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Remove line 874-877. mtk_vdec_get_q_data doesn\u0027t return NULL.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_261fb64a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Can we use q_data-\u003efmt-\u003enum_planes here? If yes, remove the comment (output plane count is 2).\n*nplanes \u003d q_data-\u003efmt-\u003enum_planes;",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_0624baa0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T14:33:00Z",
+      "side": 1,
+      "message": "Do not print sizes[1] if nplanes is only 1.",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -23,3 +23,8 @@ config SND_QCA_SOC_IPQ4019
 	depends on ARCH_QCOM && SND_QCA_SOC
 	help
 	  Say Y or M to support Sound Cards on IPQ4019 board.
+	select SND_IPQ4019_SOC_MBOX
+
+config SND_IPQ4019_SOC_MBOX
+	tristate
+	depends on SND_QCA_SOC

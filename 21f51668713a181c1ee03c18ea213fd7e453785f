@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753fe28_a6fa864e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "Error!! Cannot get param : GET_PARAM_FREE_FRAME_BUFFER\n\nTo be consistent with other logs.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_86f78a68",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "s/ERR// because it\u0027s redundant and not consistent to other logs.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26a0d655",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "Add this.\nif (V4L2_TYPE_IS_OUTPUT(cr-\u003etype)) {\n  mtk_v4l2_err(\"G_CROP on OUTPUT for decoder unsupported\");\n    return -EINVAL;\n}",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_06a5da65",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "These three lines shouldn\u0027t be needed after checking V4L2_TYPE_IS_OUTPUT at the beginning of the function. Also line 625-633 can be removed.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_e6899edc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "vdec_if_get_param shouldn\u0027t fail. Right? Change to this. No need to set default value for |cr|.\n\nret \u003d vdec_if_get_param(ctx, GET_PARAM_CROP_INFO, cr);\nif (ret) {\n  mtk_v4l2_err();\n  return ret;\n}",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_c6fd824a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "s/ ERR//. It\u0027s redundant and not consistent to other logs.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_46c4f207",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "return -EBUSY;\nWe should not do the rest of the function in this state.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26b9f687",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "return -EBUSY;\nWe should not do the rest of the function in this state.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_06befa6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "Remove the check. mtk_vdec_get_q_data won\u0027t return NULL.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_8690aafc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "These three lines should be done in vidioc_try_fmt_vid_out_mplane. This function should call vidioc_try_fmt_vid_out_mplane.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_6696ce01",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "s/ ERR//",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_469bd225",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-12T09:40:45Z",
+      "side": 1,
+      "message": "Check the return value of vdec_if_get_param.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

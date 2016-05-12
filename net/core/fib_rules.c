@@ -198,7 +198,8 @@ static int fib_uid_range_match(struct flowi *fl, struct fib_rule *rule)
 {
 	return (!uid_valid(rule->uid_start) && !uid_valid(rule->uid_end)) ||
 	       (uid_gte(fl->flowi_uid, rule->uid_start) &&
-		uid_lte(fl->flowi_uid, rule->uid_end));
+		uid_lte(fl->flowi_uid, rule->uid_end)) ||
+	       !uid_valid(fl->flowi_uid);
 }
 
 static int fib_rule_match(struct fib_rule *rule, struct fib_rules_ops *ops,

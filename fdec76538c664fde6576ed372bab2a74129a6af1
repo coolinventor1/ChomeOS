@@ -246,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "3753fe28_49164598",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T12:53:30Z",
+      "side": 1,
+      "message": "Sorry. Please keep this. I found go2001 driver also had this.",
+      "parentUuid": "3753fe28_46a752d1",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_26ac56b1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207

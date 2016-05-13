@@ -27,56 +27,6 @@
 
 static unsigned int hwzram_default_fifo_size = 64;
 
-#if defined(CONFIG_PCI)
-static void hwzram_pci_driver_remove(struct pci_dev *dev)
-{
-	struct hwzram_impl *hwz = pci_get_drvdata(dev);
-
-	hwzram_impl_destroy(hwz);
-	pci_disable_device(dev);
-}
-
-static int hwzram_pci_driver_probe(struct pci_dev *dev,
-			     const struct pci_device_id *id)
-{
-	struct hwzram_impl *hwz;
-
-	pr_devel("%s starting\n", __func__);
-
-	if (pci_enable_device(dev) < 0)
-		return -ENODEV;
-
-	pci_set_master(dev);
-
-	hwz = hwzram_impl_init(&dev->dev, hwzram_default_fifo_size,
-			       dev->resource[0].start,
-			       &dev->irq, 1);
-	if (IS_ERR(hwz))
-		return -EINVAL;
-
-	pci_set_drvdata(dev, hwz);
-
-	return 0;
-}
-
-static const struct pci_device_id hwzram_pci_ids[] = {
-	{
-		PCI_DEVICE(PCI_VENDOR_ID_INTEL, 0x0154),
-	},
-	{ /* end: all zeroes */ }
-};
-MODULE_DEVICE_TABLE(pci, hwzram_pci_ids);
-
-static struct pci_driver hwzram_pci_driver = {
-	.name = "hwzram",
-	.id_table = hwzram_pci_ids,
-	.probe = hwzram_pci_driver_probe,
-	.remove = hwzram_pci_driver_remove,
-};
-
-module_pci_driver(hwzram_pci_driver);
-#endif
-
 #ifdef CONFIG_OF
 
 static int hwzram_impl_of_probe(struct platform_device *pdev)

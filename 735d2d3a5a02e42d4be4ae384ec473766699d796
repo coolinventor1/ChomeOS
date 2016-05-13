@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753fe28_a977f9f0",
+        "filename": "drivers/net/wireless/mwifiex/sdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-05-13T13:58:56Z",
+      "side": 0,
+      "message": "Call read_regs first followed by card_reset.\n\nif (test_and_clear_bit(MWIFIEX_IFACE_WORK_READ_REGS, \u0026iface_work_flags))\n\t\tmwifiex_sdio_read_regs_work(save_adapter);\n\nif (test_and_clear_bit(MWIFIEX_IFACE_WORK_CARD_RESET,\n\t\t\t       \u0026iface_work_flags))\n\t\tmwifiex_sdio_card_reset_work(save_adapter);",
+      "revId": "735d2d3a5a02e42d4be4ae384ec473766699d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

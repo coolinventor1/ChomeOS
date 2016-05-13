@@ -13700,6 +13700,7 @@ intel_check_cursor_plane(struct drm_plane *plane,
 	enum pipe pipe = to_intel_plane(plane)->pipe;
 	unsigned stride;
 	int ret;
+	static int prev_crtc_x = 0;
 
 	ret = drm_plane_helper_check_update(plane, crtc, fb, &state->src,
 					    &state->dst, &state->clip,
@@ -13741,11 +13742,20 @@ intel_check_cursor_plane(struct drm_plane *plane,
 	 * display power well must be turned off and on again.
 	 * Refuse the put the cursor into that compromised position.
 	 */
+	/*
+	 * Skipping the initial -ve values of x in the case where
+	 * extended screen is on right of primary screen
+	 */
 	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C &&
-	    state->visible && state->base.crtc_x < 0) {
-		DRM_DEBUG_KMS("CHV cursor C not allowed to straddle the left screen edge\n");
-		return -EINVAL;
+	    state->visible) {
+		if (prev_crtc_x > 1000 && state->base.crtc_x < 0)
+			state->base.crtc_x = 0;
+		else if (state->base.crtc_x < 0) {
+			DRM_DEBUG_KMS("CHV cursor C not allowed to straddle the left screen edge\n");
+			return -EINVAL;
+		}
 	}
+	prev_crtc_x = state->base.crtc_x;
 
 	return 0;
 }

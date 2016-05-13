@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753fe28_69c46121",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 225
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T14:42:20Z",
+      "side": 1,
+      "message": "v4l2_m2m_ops.lock and .unlock are not used by m2m. Remove them. Also remove m2mops_venc_lock and dmops_venc_unlock. Having ctx-\u003em2m_ctx-\u003eq_lock \u003d \u0026ctx-\u003edev-\u003edev_mutex; is enough.",
+      "revId": "9246ca4df047f62b6d38525ad8a71cb92fe064f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

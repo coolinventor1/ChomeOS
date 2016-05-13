@@ -1,0 +1,333 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753fe28_a603a6aa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Single line is enough.\n/* Check if this buffer is ready to be used after decode. */",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_c6f6a2e6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)) {",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_4634f281",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Add a comment to explain this is expected.\n// Decode can fail if the first buffer is not SPS header.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_662fee31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Change to mtk_v4l2_debug.\n\nThis can happen if the first data is not SPS header. We should not spam the logs. https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d46007",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_062efa31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "ctx-\u003elast_decoded_picinfo \u003d ctx-\u003epicinfo;",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_46d51229",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "CAPTURE buffer doesn\u0027t use used, queued_in_vb2, queued_in_v4l2, and ready_to_display. Remove line 1033-1047. Extract v4l2_m2m_buf_queue to line 950.\n\nReturn if the buffer is CAPTURE so we don\u0027t have many layers to indentation.\n\nv4l2_m2m_buf_queue(ctx-\u003em2m_ctx, to_vb2_v4l2_buffer(vb));\nif (!V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype))\n  return;\n\nif (ctx-\u003estate !\u003d MTK_STATE_INIT)\n  return;\n \n... (line 962-1028)",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26da1659",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "if (!V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)) {",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_06df1a49",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "No need to check which queue. Do the same initialization for both queues. Remove.",
+      "range": {
+        "startLine": 1073,
+        "startChar": 10,
+        "endLine": 1073,
+        "endChar": 11
+      },
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_86eaeae7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "This wouldn\u0027t be needed after http://crosbug.com/p/53340 is fixed (change per-buffer mutex to per-ctx mutex). Then the entire function can be removed.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_a6ede603",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Remove all buf-\u003exxx \u003d false;. mtk_video_dec_buf is initialized to 0 by videobuf2-core. See __vb2_queue_alloc.\n\nvb \u003d kzalloc(q-\u003ebuf_struct_size, GFP_KERNEL);",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_66b92ef9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(q-\u003etype)) {",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_46be32e3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "doesn\u0027t need the if check.\n\nif (q-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {\n  ...\n} else {\n  ...\n}",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26b3361b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "This seems to be not needed anymore. The only place that checks if the state is MTK_STATE_FLUSH is m2mops_vdec_job_ready line 1171. But all buffers are removed here. There won\u0027t be any more job. Remove MTK_STATE_FLUSH completely. I tested it and it seemed to work. Note ctx-\u003estate \u003d MTK_STATE_ABORT; needs to be removed in  m2mops_vdec_job_abort() to make it work.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_46a752d1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Why do we need to set vb2_set_plane_payload to 0? I don\u0027t think userspace or v4l2-core will use VB2_BUF_STATE_ERROR buffers. Remove these two lines.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_26ac56b1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Why do we need to do this? Why line 1118-1123 is not enough?",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_869c2a78",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Line 1158-1162 can be removed. m2m makes sure input and output buffers are at least one respectively. See v4l2_m2m_try_schedule.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_46907259",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "This is for resolution change? Document why we need this check and why we cannot decode in this case.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_a6c6067a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "Remove. m2mops_vdec_job_abort can be called by m2m when streamoff. It\u0027s a normal use case.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_2685761b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-13T08:59:51Z",
+      "side": 1,
+      "message": "We shouldn\u0027t change the value when error. Remove.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

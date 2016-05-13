@@ -56,7 +56,6 @@ struct mtk_video_buf {
 	bool	queued_in_v4l2;
 	bool	lastframe;
 	struct vdec_fb	frame_buffer;
-	struct mutex	lock;
 };
 
 extern const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops;

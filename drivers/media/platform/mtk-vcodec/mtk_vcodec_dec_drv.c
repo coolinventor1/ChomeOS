@@ -106,6 +106,7 @@ static int fops_vcodec_open(struct file *file)
 	INIT_LIST_HEAD(&ctx->list);
 	ctx->dev = dev;
 	init_waitqueue_head(&ctx->queue);
+	mutex_init(&ctx->lock);
 
 	if (vfd == dev->vfd_dec) {
 		ctx->type = MTK_INST_DECODER;

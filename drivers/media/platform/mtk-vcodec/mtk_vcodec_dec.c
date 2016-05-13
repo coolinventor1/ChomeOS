@@ -136,7 +136,7 @@ static struct vb2_buffer *get_display_buffer(struct mtk_vcodec_ctx *ctx)
 
 	frame_buffer = disp_frame_buffer;
 	dstbuf = container_of(frame_buffer, struct mtk_video_buf, frame_buffer);
-	mutex_lock(&dstbuf->lock);
+	mutex_lock(&ctx->lock);
 	if (dstbuf->used) {
 		vb2_set_plane_payload(&dstbuf->vb.vb2_buf, 0,
 					ctx->picinfo.y_bs_sz);
@@ -154,7 +154,7 @@ static struct vb2_buffer *get_display_buffer(struct mtk_vcodec_ctx *ctx)
 		v4l2_m2m_buf_done(&dstbuf->vb, VB2_BUF_STATE_DONE);
 		ctx->decoded_frame_cnt++;
 	}
-	mutex_unlock(&dstbuf->lock);
+	mutex_unlock(&ctx->lock);
 	return &dstbuf->vb.vb2_buf;
 }
 
@@ -188,7 +188,7 @@ static struct vb2_buffer *get_free_buffer(struct mtk_vcodec_ctx *ctx)
 	frame_buffer = tmp_frame_addr;
 	dstbuf = container_of(frame_buffer, struct mtk_video_buf, frame_buffer);
 
-	mutex_lock(&dstbuf->lock);
+	mutex_lock(&ctx->lock);
 	if (dstbuf->used) {
 		if ((dstbuf->queued_in_vb2) &&
 		    (dstbuf->queued_in_v4l2) &&
@@ -217,7 +217,7 @@ static struct vb2_buffer *get_free_buffer(struct mtk_vcodec_ctx *ctx)
 		}
 		dstbuf->used = false;
 	}
-	mutex_unlock(&dstbuf->lock);
+	mutex_unlock(&ctx->lock);
 	return &dstbuf->vb.vb2_buf;
 }
 
@@ -391,9 +391,9 @@ void mtk_vdec_worker(struct work_struct *work)
 					= src_buf_info->vb.timestamp;
 		dst_buf_info->vb.timecode
 					= src_buf_info->vb.timecode;
-		mutex_lock(&dst_buf_info->lock);
+		mutex_lock(&ctx->lock);
 		dst_buf_info->used = true;
-		mutex_unlock(&dst_buf_info->lock);
+		mutex_unlock(&ctx->lock);
 		src_buf_info->used = true;
 
 		ret = vdec_if_decode(ctx, &buf, pfb, &res_chg);
@@ -1088,7 +1088,7 @@ static void vb2ops_vdec_buf_queue(struct vb2_buffer *vb)
 					ctx->id, ctx->state);
 		}
 	} else {
-		mutex_lock(&buf->lock);
+		mutex_lock(&ctx->lock);
 		if (buf->used == false) {
 			v4l2_m2m_buf_queue(ctx->m2m_ctx,
 					to_vb2_v4l2_buffer(vb));
@@ -1100,12 +1100,13 @@ static void vb2ops_vdec_buf_queue(struct vb2_buffer *vb)
 			buf->queued_in_v4l2 = true;
 			buf->ready_to_display = false;
 		}
-		mutex_unlock(&buf->lock);
+		mutex_unlock(&ctx->lock);
 	}
 }
 
 static void vb2ops_vdec_buf_finish(struct vb2_buffer *vb)
 {
+	struct mtk_vcodec_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
 	if (vb->vb2_queue->type ==
 		V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 		struct vb2_v4l2_buffer *vb2_v4l2;
@@ -1113,10 +1114,10 @@ static void vb2ops_vdec_buf_finish(struct vb2_buffer *vb)
 
 		vb2_v4l2 = container_of(vb, struct vb2_v4l2_buffer, vb2_buf);
 		buf = container_of(vb2_v4l2, struct mtk_video_buf, vb);
-		mutex_lock(&buf->lock);
+		mutex_lock(&ctx->lock);
 		buf->queued_in_v4l2 = false;
 		buf->queued_in_vb2 = false;
-		mutex_unlock(&buf->lock);
+		mutex_unlock(&ctx->lock);
 	}
 }
 
@@ -1132,7 +1133,6 @@ static int vb2ops_vdec_buf_init(struct vb2_buffer *vb)
 		buf->ready_to_display = false;
 		buf->nonrealdisplay = false;
 		buf->queued_in_v4l2 = false;
-		mutex_init(&buf->lock);
 	} else {
 		buf->lastframe = false;
 	}

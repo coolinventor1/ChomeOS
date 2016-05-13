@@ -255,6 +255,8 @@ struct vdec_pic_info {
  * @ycbcr_enc: enum v4l2_ycbcr_encoding, Y'CbCr encoding
  * @quantization: enum v4l2_quantization, colorspace quantization
  * @xfer_func: enum v4l2_xfer_func, colorspace transfer function
+ * @lock: protect variables accessed by V4L2 threads and worker thread such as
+ *	  mtk_video_dec_buf.
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -289,6 +291,7 @@ struct mtk_vcodec_ctx {
 	enum v4l2_colorspace colorspace;
 
 	int decoded_frame_cnt;
+	struct mutex lock;
 };
 
 /**

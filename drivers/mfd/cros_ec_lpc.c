@@ -348,6 +348,22 @@ static int cros_ec_lpc_acpi_remove(struct acpi_device *acpi_device)
 	return 0;
 }
 
+static void cros_ec_lpc_acpi_notify(struct acpi_device *acpi_device, u32 event)
+{
+	struct device *dev = &acpi_device->dev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	int ret = -EINVAL;
+
+	if (ec_dev->mkbp_event_supported)
+		ret = cros_ec_get_next_event(ec_dev);
+
+	if (ret > 0)
+		blocking_notifier_call_chain(&ec_dev->event_notifier,
+					     0, ec_dev);
+	else
+		dev_err(dev, "Unable to get next event: %d\n", ret);
+}
+
 static const struct acpi_device_id cros_ec_lpc_acpi_device_ids[] = {
 	{ "GOOG0004", 0 },
 	{ }
@@ -362,6 +378,7 @@ static struct acpi_driver cros_ec_lpc_acpi_driver = {
 	.ops = {
 		.add = cros_ec_lpc_acpi_add,
 		.remove = cros_ec_lpc_acpi_remove,
+		.notify = cros_ec_lpc_acpi_notify,
 	},
 };
 

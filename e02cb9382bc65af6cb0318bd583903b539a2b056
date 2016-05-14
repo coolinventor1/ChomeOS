@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_9108aa20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-14T01:50:21Z",
+      "side": 1,
+      "message": "typo: capture\nCan be more specific since this change is for max98357a and not all maxim parts.\n\nPlease add:\nBUG\u003d\nTEST\u003d",
+      "revId": "e02cb9382bc65af6cb0318bd583903b539a2b056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

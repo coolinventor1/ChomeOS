@@ -64,6 +64,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 
 	if (pm_runtime_en) {
 		error = pm_runtime_get_sync(kbdev->dev);
+		dev_info(kbdev->dev, "%s: DOUG: get\n", __func__);
 		if (error < 0) {
 			dev_err(kbdev->dev,
 				"failed to runtime resume device: %d\n",
@@ -78,6 +79,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 		}
 	} else {
 		error = kbase_rk_rt_power_on_callback(kbdev);
+		dev_info(kbdev->dev, "%s: DOUG: power on w/ no get\n", __func__);
 		if (error)
 			return error;
 	}
@@ -121,10 +123,12 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	clk_disable(kbase_rk->clk);
 
 	if (kbase_rk->runtime_get_count) {
+		dev_info(kbdev->dev, "%s: DOUG: put\n", __func__);
 		pm_runtime_mark_last_busy(kbdev->dev);
 		pm_runtime_put_autosuspend(kbdev->dev);
 		kbase_rk->runtime_get_count--;
 	} else {
+		dev_info(kbdev->dev, "%s: DOUG: power off w/ no put\n", __func__);
 		kbase_rk_rt_power_off_callback(kbdev);
 	}
 }

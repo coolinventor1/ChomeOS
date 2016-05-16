@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_9b7d8fa2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 208
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "get_display_buffer only return next display buffer.\nclean_display_buffer will get all available display buffer one by one in display order.",
+      "parentUuid": "3753fe28_891b1db7",
+      "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_497f65ce",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 208
@@ -64,6 +82,24 @@
       "writtenOn": "2016-05-13T14:57:19Z",
       "side": 1,
       "message": "I tried to remove line 1125-1140. I could not reproduce the warning you mentioned (#1) by pressing ctrl+c when running vda unittest. I think if v4l2-core shows the warning, it means mtk_vcodec_dec.c is not calling v4l2_m2m_dst_buf_remove and v4l2_m2m_buf_done the same number of times. It means mtk_vcodec_dec.c has a bug somewhere. Please remove this for loop. If you can reproduce the warning, let me know the repro steps and I\u0027ll help you debug.\n\n\n#1\n /*\n* If you see this warning, then the driver isn\u0027t cleaning up properly\n* in stop_streaming(). See the stop_streaming() documentation in\n* videobuf2-core.h for more information how buffers should be returned\n* to vb2 in stop_streaming().\n*/\nif (WARN_ON(atomic_read(\u0026q-\u003eowned_by_drv_count))) {",
+      "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5b1b776e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 208
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "Remove these.\nIf there is buffer in VB2_BUF_STATE_ACTIVE, __vb2_queue_cancel will help clean it",
+      "parentUuid": "3753fe28_a91ed9a6",
       "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -115,6 +151,24 @@
       "writtenOn": "2016-05-13T14:57:19Z",
       "side": 1,
       "message": "Make line 1303-1316 a function and call it for src and dst queue.\n\nint mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq) {\n  ret \u003d mtk_vcodec_dec_init_vb2_queue(src_vq);\n  if (ret) {\n    return ret;\n  }\n  ret \u003d mtk_vcodec_dec_init_vb2_queue(dst_vq);\n  if (ret)\n    mtk_v4l2_err(...);\n  return ret;\n}",
+      "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_bba97336",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 208
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "The function is short, logic is simple and code flow only used here.\nWhy we need to make it as function.\nIt\u0027s more clear in this way",
+      "parentUuid": "3753fe28_c96a350b",
       "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -352,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_1b3c1fcf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753fe28_e6251eb6",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_c62222ac",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206

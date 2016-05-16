@@ -76,6 +76,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_bb9093fc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "will replace vidioc_vdec_g_crop vidioc_vdec_g_selection later",
+      "parentUuid": "3753fe28_26a0d655",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_06a5da65",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -144,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_5bbff76e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "why we need to use function to check this since we could use single check to make sure it\u0027s V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.",
+      "parentUuid": "3753fe28_463752ef",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_46c4f207",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -172,6 +208,24 @@
       "writtenOn": "2016-05-12T14:33:00Z",
       "side": 1,
       "message": "if (!V4L2_TYPE_IS_OUTPUT(f-\u003etype) \u0026\u0026",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_7bc43b08",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "why we need to use function to check this since we could use single check to make sure it\u0027s V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE.",
+      "parentUuid": "3753fe28_263c56cf",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -246,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_1bb97f87",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "why we need to use function to check this since we could use single check to make sure it\u0027s V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.",
+      "parentUuid": "3753fe28_06415a4d",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_8690aafc",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 206
@@ -291,6 +363,24 @@
       "writtenOn": "2016-05-12T14:33:00Z",
       "side": 1,
       "message": "The entire mtk_vdec_framesizes can be removed because they are all the same. Even .stepwise is not needed.\n\nstruct v4l2_frmsize_stepwise *s \u003d \u0026fsize-\u003estepwise;\n\nfor (i \u003d 0; i \u003c NUM_FORMATS; ++i) {\n  if (mtk_video_formats[i].fourcc \u003d\u003d fsize-\u003epixel_format \u0026\u0026 mtk_video_formats[i].type \u003d\u003d MTK_FMT_DEC) {\n    fsize-\u003etype \u003d V4L2_FRMSIZE_TYPE_STEPWISE;\n    s-\u003emin_width \u003d MTK_VDEC_MIN_W;\n    s-\u003emin_height \u003d MTK_VDEC_MIN_H;\n    s-\u003estep_width \u003d 16;\n    s-\u003estep_height \u003d 16;\n    if (ctx-\u003edev-\u003edec_capability \u0026 VCODEC_CAPABILITY_4K_DISABLED) {\n      s-\u003emax_width \u003d MTK_VDEC_MAX_W;\n      s-\u003emax_height \u003d MTK_VDEC_MAX_H;\n    } else {\n      s-\u003emax_width \u003d VCODEC_DEC_4K_CODED_WIDTH;\n      s-\u003emax_height \u003d VCODEC_DEC_4K_CODED_HEIGHT;\n    }\n    return 0;\n  }\n  return -EINVAL;\n}",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_3bbec370",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "prefer original, it may be different in feature",
+      "parentUuid": "3753fe28_c62222ac",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +449,24 @@
       "writtenOn": "2016-05-12T14:33:00Z",
       "side": 1,
       "message": "if (V4L2_TYPE_IS_OUTPUT(f-\u003etype) \u0026\u0026\n\n.vidioc_g_fmt_vid_cap_mplane and .vidioc_g_fmt_vid_out_mplane make sure the type is MPLANE.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_dbb227a3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "why we need to use function to check this since we could use single check to make sure it\u0027s V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE.",
+      "parentUuid": "3753fe28_26157639",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -546,6 +654,24 @@
       "writtenOn": "2016-05-12T09:40:45Z",
       "side": 1,
       "message": "Check the return value of vdec_if_get_param.",
+      "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_fbafeb39",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 206
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753fe28_469bd225",
       "revId": "21f51668713a181c1ee03c18ea213fd7e453785f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

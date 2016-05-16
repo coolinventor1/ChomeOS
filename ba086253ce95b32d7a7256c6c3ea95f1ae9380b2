@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7767360f_db56a74b",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T10:02:57Z",
+      "side": 1,
+      "message": "nit: no periods, no numbers.  Just provide a link to the header file that defines these values.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "ba086253ce95b32d7a7256c6c3ea95f1ae9380b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9be10fb1",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T10:02:57Z",
+      "side": 1,
+      "message": "Do not use linux kernel values directly.\n\nRather, define these values in a header file in:\n include/dt-bindings",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "ba086253ce95b32d7a7256c6c3ea95f1ae9380b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_1bce5f3f",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T10:02:57Z",
+      "side": 1,
+      "message": "nit: remove this extra blank line",
+      "revId": "ba086253ce95b32d7a7256c6c3ea95f1ae9380b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

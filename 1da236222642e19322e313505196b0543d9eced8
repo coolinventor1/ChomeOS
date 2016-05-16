@@ -22,6 +22,30 @@
       "revId": "1da236222642e19322e313505196b0543d9eced8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_98acb547",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-05-16T07:54:40Z",
+      "side": 1,
+      "message": "My bad, cleaned up all bad hash values, and two typo (UG -\u003e BUG) of this commit and next one.",
+      "parentUuid": "7767360f_78c9a135",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "1da236222642e19322e313505196b0543d9eced8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

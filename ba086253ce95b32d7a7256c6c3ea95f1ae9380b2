@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7767360f_bb53b327",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2016-05-16T11:40:21Z",
+      "side": 1,
+      "message": "Do you mean to create a header and define on it? \n(arch/arm64/boot/dts/include/dt-bindings/regulator/regulator.h)",
+      "parentUuid": "7767360f_9be10fb1",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "ba086253ce95b32d7a7256c6c3ea95f1ae9380b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_1bce5f3f",
         "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
         "patchSetId": 1

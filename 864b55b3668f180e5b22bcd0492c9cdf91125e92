@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3753fe28_4662b2a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 135
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Please fix this commit message",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_2657b6bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 135
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "missing BUG\u003d/TEST\u003d",
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_665daed9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Don\u0027t use the \"handle\" as variable name - here or anywhere.  Use something more specific, like \"cmdq\".",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_864e6a28",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Use inline functions, not macros.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 64
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_a65166ca",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "this isn\u0027t added.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 78
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3753fe28_c644620e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "don\u0027t change this",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_38ec89a0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Please use a descriptive name; what does this mark the completion of?\n\nAlso, please document in the comment above this struct  - same for all fields added here.",
+      "range": {
+        "startLine": 49,
+        "startChar": 20,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_d800ed2a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Please use a better name.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_f8fdb149",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "need 1 more tab, and move \u0027\u003d\u0027 up one line.",
+      "range": {
+        "startLine": 308,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 3
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_98fa754f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "inline functions preferred.  Also, it isn\u0027t clear why you need this at all.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_18a0a555",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 135
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-16T03:00:46Z",
+      "side": 1,
+      "message": "Not as part of this patch.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 31
+      },
+      "revId": "864b55b3668f180e5b22bcd0492c9cdf91125e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

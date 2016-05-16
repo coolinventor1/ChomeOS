@@ -50,6 +50,7 @@ static int kbase_rk_rt_idle_callback(struct kbase_device *kbdev)
 static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 {
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
+	int pm_runtime_en = pm_runtime_enabled(kbdev->dev);
 	int ret = 1; /* Assume GPU has been powered off */
 	int error;
 
@@ -61,7 +62,7 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 
 	dev_dbg(kbdev->dev, "%s: powering on\n", __func__);
 
-	if (pm_runtime_enabled(kbdev->dev)) {
+	if (pm_runtime_en) {
 		error = pm_runtime_get_sync(kbdev->dev);
 		if (error < 0) {
 			dev_err(kbdev->dev,
@@ -85,13 +86,16 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 	if (error) {
 		dev_err(kbdev->dev, "failed to enable clock: %d\n", error);
 
-		if (pm_runtime_enabled(kbdev->dev))
+		if (pm_runtime_en)
 			pm_runtime_put_sync(kbdev->dev);
 		else
 			kbase_rk_rt_power_off_callback(kbdev);
 
 		return error;
 	}
+
+	if (pm_runtime_en)
+		kbase_rk->runtime_get_count++;
 
 	kbase_rk->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
@@ -116,9 +120,10 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 
 	clk_disable(kbase_rk->clk);
 
-	if (pm_runtime_enabled(kbdev->dev)) {
+	if (kbase_rk->runtime_get_count) {
 		pm_runtime_mark_last_busy(kbdev->dev);
 		pm_runtime_put_autosuspend(kbdev->dev);
+		kbase_rk->runtime_get_count--;
 	} else {
 		kbase_rk_rt_power_off_callback(kbdev);
 	}

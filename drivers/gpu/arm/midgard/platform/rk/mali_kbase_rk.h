@@ -34,6 +34,7 @@ struct kbase_rk {
 	struct kbase_rk_dvfs dvfs;
 	struct mutex set_level_lock;
 	bool is_powered;
+	int runtime_get_count;
 };
 
 int kbase_rk_set_freq(struct kbase_device *kbdev, unsigned long freq);

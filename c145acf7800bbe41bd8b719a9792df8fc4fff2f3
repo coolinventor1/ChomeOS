@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_58fcdd19",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_base.h",
+        "patchSetId": 188
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T07:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_0de744fd",
+      "revId": "c145acf7800bbe41bd8b719a9792df8fc4fff2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_9a78acfe",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 188
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_9808351f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 188
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T07:58:31Z",
+      "side": 1,
+      "message": "Its default state, FB_ST_DISPLAY and FB_ST_FREE are set by vpud.",
+      "parentUuid": "c8e03c3f_9a78acfe",
+      "revId": "c145acf7800bbe41bd8b719a9792df8fc4fff2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8e03c3f_ba1db04b",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 188
@@ -47,6 +83,24 @@
       "writtenOn": "2016-04-24T12:25:47Z",
       "side": 1,
       "message": "Why can\u0027t we use struct vdec_fb *fb; ?",
+      "revId": "c145acf7800bbe41bd8b719a9792df8fc4fff2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_b805f907",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 188
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T07:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e03c3f_ba1db04b",
       "revId": "c145acf7800bbe41bd8b719a9792df8fc4fff2f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

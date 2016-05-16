@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_3cb26615",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-16T22:03:14Z",
+      "side": 1,
+      "message": "Not sure it terribly matters, but I\u0027d bet that more things source from vccsys.\n\nI think there were a bunch of interesting bits around this when dealing with some of our platforms.  See how in rialto we needed an early definition of vccsys to avoid some deferrals.  No idea if that would be needed...",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "646a2ce776c6ef2e8526de2a638ab0e8c485b5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_3cdb465f",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-16T22:03:14Z",
+      "side": 1,
+      "message": "Adding a regulator level like this doesn\u0027t actually provide much, unless there\u0027s a GPIO to enable this regulator somewhere.  Is there?\n\nIf there\u0027s no enable bit, then just use vcc33_io instead of vcc33_touch below.  If you need the alias, you can add this, I think (below, outside the main chunk):\n\n vcc33_touch: \u0026vcc33io {\n };",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "646a2ce776c6ef2e8526de2a638ab0e8c485b5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_dcc32268",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-16T22:03:14Z",
+      "side": 1,
+      "message": "Since you removed this comment, technically the pinctrl belongs under the touchscreen.\n\n...and you wouldn\u0027t include the i2c bit, then, so:\n\n touchscreen@10 {\n   compatible \u003d \"elan,ekth3912\";\n   reg \u003d \u003c0x10\u003e;\n   pinctrl-names \u003d \"default\";\n   pinctrl-0 \u003d \u003c\u0026touch_int \u0026touch_rst\u003e;\n   ...\n };",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 48
+      },
+      "revId": "646a2ce776c6ef2e8526de2a638ab0e8c485b5a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

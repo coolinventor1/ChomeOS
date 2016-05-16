@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_bb7ad3a5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "Don\u0027t need to use function to check this",
+      "parentUuid": "3753fe28_c6f6a2e6",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_4634f281",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_fb592b49",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "I don\u0027t get it, CAPTURE queue need used, queued_in_vb2, queued_in_v4l2 to determine if it could call v4l2_m2m_buf_queue",
+      "parentUuid": "3753fe28_46d51229",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_26da1659",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207
@@ -115,6 +151,24 @@
       "writtenOn": "2016-05-13T08:59:51Z",
       "side": 1,
       "message": "if (!V4L2_TYPE_IS_OUTPUT(vb-\u003evb2_queue-\u003etype)) {",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9b56ef18",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T13:13:44Z",
+      "side": 1,
+      "message": "don\u0027t need to use function to check this",
+      "parentUuid": "3753fe28_26da1659",
       "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

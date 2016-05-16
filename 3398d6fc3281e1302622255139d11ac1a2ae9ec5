@@ -1472,6 +1472,30 @@
     },
     {
       "key": {
+        "uuid": "7767360f_b8ead9e7",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "This for vdec_fb not in FB_ST_DISPLA and FB_ST_FREE state set by vpu",
+      "parentUuid": "084335e3_8ce4ef1d",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_ec87b320",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 194
@@ -1483,6 +1507,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "Document the type of each enum.\n\n/* For GET_PARAM_DISP_FRAME_BUFFER and GET_PARAM_FREE_FRAME_BUFFER, the caller does not own the returned buffer. The buffer will not be released before vdec_if_deinit.\n*/\nenum vdec_get_param_type {\n  GET_PARAM_DISP_FRAME_BUFFER, // struct vdec_fb**\n  GET_PARAM_FREE_FRAME_BUFFER, // struct vdec_fb**\n  GET_PARAM_PIC_INFO,          // struct vdec_pic_info*\n  GET_PARAM_CROP_INFO,         // struct v4l2_crop*\n  GET_PARAM_DPB_SIZE           // unsigned int*\n}",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_58b93df8",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_ec87b320",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1506,6 +1548,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_18b3c51a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_ccaf57a3",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_0c3c5f82",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 194
@@ -1517,6 +1577,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "Why not use struct vdec_fb *fb;?",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_78be81e3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_0c3c5f82",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1540,6 +1618,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_38b809f2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "084335e3_6c95e34e",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_8c92af66",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 194
@@ -1551,6 +1647,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "* @ctx : [in] v4l2 context",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_d8cc6d9e",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_8c92af66",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1574,6 +1688,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_f8c9318b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_0cd8df62",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_2c9fdb70",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 194
@@ -1585,6 +1717,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "Document what value means resolution change happens/\n\ns/happen/happens/",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_98c6f57a",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_2c9fdb70",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1608,6 +1758,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_b8c3b969",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_ecd25344",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_8c794f22",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
         "patchSetId": 194
@@ -1619,6 +1787,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "* @ctx : [in] v4l2 context",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_58a29dc2",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_drv_if.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_8c794f22",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1642,6 +1828,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_78a761d1",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084335e3_2cdb5b2d",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "084335e3_ccce77c4",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
         "patchSetId": 194
@@ -1659,6 +1863,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_989fd56c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "now there is no 64-bits requirements",
+      "parentUuid": "084335e3_ccce77c4",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08d5f532_3c585d46",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
         "patchSetId": 194
@@ -1670,6 +1892,24 @@
       "writtenOn": "2016-05-02T15:09:05Z",
       "side": 1,
       "message": "Document the first three variables must be the same as vdec_vpu_ipi_ack.",
+      "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_b89c1978",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 194
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-16T10:36:55Z",
+      "side": 1,
+      "message": "Don\u0027t understand why first three variable must be the same as vdec_vpu_ipi_ack.",
+      "parentUuid": "08d5f532_3c585d46",
       "revId": "3398d6fc3281e1302622255139d11ac1a2ae9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

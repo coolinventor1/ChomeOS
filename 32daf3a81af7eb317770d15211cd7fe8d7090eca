@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_75fa4185",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-05-17T00:40:52Z",
+      "side": 1,
+      "message": "note that I haven\u0027t defined this alt-syscall table here",
+      "range": {
+        "startLine": 164,
+        "startChar": 28,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "32daf3a81af7eb317770d15211cd7fe8d7090eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_95f7ad98",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2016-05-17T00:40:52Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 165,
+        "startChar": 28,
+        "endLine": 165,
+        "endChar": 42
+      },
+      "revId": "32daf3a81af7eb317770d15211cd7fe8d7090eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

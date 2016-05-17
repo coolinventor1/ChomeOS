@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9733ca1f_41ded21f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-17T17:42:47Z",
+      "side": 1,
+      "message": "This is clean but technically not necessary.  Regulators have a completely separate state at suspend time that is unrelated to their state before suspend (yes, it\u0027s weird).\n\nSee that the GPU has the property \"regulator-suspend-mem-disabled\".  That means that no matter what the state of the regulator before suspend it will turn off in suspend.\n\nIn rk808\u0027s case (and in the case of many regulators) this uses a feature of the regulator.  The regulator actually has two settings for this regulator and we switch between the two settings based on a GPIO.  That GPIO automatically changes at suspend time and is very important for the CPU rail where code _can\u0027t_ turn it on and off.  It is less important for the GPU rail, but the feature is still there.\n\nIn any case, that\u0027s a whole separate topic.",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9733ca1f_c1f942d7",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-17T17:42:47Z",
+      "side": 1,
+      "message": "This is still sorta a halfway solution.  True that you\u0027re powering off the regulators but we\u0027re leaving the power domain control bits turned on (the ones controlled by arch/arm/mach-rockchip/pm_domains.c).\n\nI doubt that it matters much, but rather than doing this halfway solution I\u0027d rather just rely on the stopgap solution we already have: regulator will turn off in suspend because device tree says it should be so.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9733ca1f_214e2e88",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-17T17:42:47Z",
+      "side": 1,
+      "message": "Interesting.  So pm_runtime_get_sync() will _always_ increment the usage_count even if it returns an error.  Presumably that means you need a pm_runtime_put_sync() in the error case.\n\nThat explains why you still do a put when you do -EACCES too...",
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9733ca1f_41637235",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-17T17:42:47Z",
+      "side": 1,
+      "message": "Not that anything looks at the return result of this function, but I\u0027d tend to return \"1\" (GPU might have lost state) at least if -EACCES was returned. During a suspend/resume you would have lost state.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

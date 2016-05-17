@@ -24,4 +24,27 @@ obj-$(CONFIG_PCMCIA_WL3501)	+= wl3501_cs.o
 
 obj-$(CONFIG_USB_NET_RNDIS_WLAN)	+= rndis_wlan.o
 
+<<<<<<< HEAD   (d81f66 UPSTREAM: mwifiex: use SYNC flag for canceling host sleep)
+=======
+obj-$(CONFIG_USB_ZD1201)	+= zd1201.o
+obj-$(CONFIG_LIBERTAS)		+= libertas/
+
+obj-$(CONFIG_LIBERTAS_THINFIRM)	+= libertas_tf/
+
+obj-$(CONFIG_ADM8211)	+= adm8211.o
+
+obj-$(CONFIG_MWL8K)	+= mwl8k.o
+
+obj-$(CONFIG_IWLWIFI)	+= iwlwifi/
+obj-$(CONFIG_IWLEGACY)	+= iwlegacy/
+obj-$(CONFIG_IWL7000)	+= iwl7000/
+obj-$(CONFIG_RT2X00)	+= rt2x00/
+
+obj-$(CONFIG_WL_MEDIATEK)	+= mediatek/
+
+obj-$(CONFIG_P54_COMMON)	+= p54/
+
+obj-$(CONFIG_ATH_CARDS)		+= ath/
+
+>>>>>>> BRANCH (141404 CHROMIUM: iwl7000: mvm: increase scan timeout to 20 seconds)
 obj-$(CONFIG_MAC80211_HWSIM)	+= mac80211_hwsim.o

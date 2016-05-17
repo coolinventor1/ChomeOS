@@ -73,6 +73,7 @@ static int hwzram_impl_of_remove(struct platform_device *pdev)
 
 static const struct of_device_id hwzram_impl_of_match[] = {
 	{ .compatible = "google,zram", },
+	{ .compatible = "mediatek,zram", },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, hwzram_impl_of_match);

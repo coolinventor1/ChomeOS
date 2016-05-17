@@ -283,7 +283,8 @@ struct compr_desc_1 {
 #define ZRAM_FEATURES2_DESC_TYPE(val)   SHIFT_AND_MASK(val,  5, 0x7)
 #define ZRAM_FEATURES2_FIFOS(val)       SHIFT_AND_MASK(val,  0, 0x1F)
 
-#define ZRAM_VENDOR_ID_GOOGLE   1
+#define ZRAM_VENDOR_ID_GOOGLE   0
+#define ZRAM_VENDOR_ID_MEDIATEK 1
 
 /* compression related */
 #define ZRAM_CDESC_LOC     0x400

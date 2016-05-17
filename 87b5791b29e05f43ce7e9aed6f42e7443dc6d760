@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7767360f_3bdfa349",
+        "filename": "drivers/input/misc/atmel_captouch.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1136349
+      },
+      "writtenOn": "2016-05-17T08:54:37Z",
+      "side": 1,
+      "message": "missing \";\"",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 1
+      },
+      "revId": "87b5791b29e05f43ce7e9aed6f42e7443dc6d760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

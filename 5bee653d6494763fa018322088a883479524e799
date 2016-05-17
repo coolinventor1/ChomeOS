@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "d242b02f_75b241a4",
+        "filename": "drivers/clk/qcom/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "\"Say Y if you need support for the audio clock controller on IPQ4019 devices.\"",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_d5a93537",
+        "filename": "drivers/clk/qcom/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "Are these acronyms well understood but anyone working on Audio?\n\nBetter might be:\n   \"Audio TXM, RXM, TXB, RXB clocks depend on ADCC.\"",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_95724dd0",
+        "filename": "drivers/clk/qcom/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "\"this\" is the ADCC? If yes, more clear would be:\n\"ADCC driver also selects pads as sources for \u003cwhat?\u003e.\"",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_5fb3a4f7",
         "filename": "drivers/clk/qcom/adcc-ipq4019.c",
         "patchSetId": 6
@@ -19,6 +70,63 @@
         "endLine": 668,
         "endChar": 17
       },
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_151f3d5b",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "remove the comments - or replace them with comments that provide some insight to the clocks. Just repeating the name given as a parameter isn\u0027t helpful.\n\nRemove line breaks - these easily fit in 80 col.",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 25
+      },
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_950ecd22",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "error handling? qcom_cc_map() can return an error though I expect it generally won\u0027t.",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_5542a552",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:16:46Z",
+      "side": 1,
+      "message": "Nearly everywhere, ADCC is used - including most device tree and file names. Why is ADSS used in the MODULE_DESCRIPTION?\n\nCan this be \"IPQ40xx Audio Digital Clock Controller driver\"?\n(Or whatever is correct)",
       "revId": "5bee653d6494763fa018322088a883479524e799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

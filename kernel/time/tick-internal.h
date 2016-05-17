@@ -35,6 +35,14 @@ extern void clockevents_shutdown(struct clock_event_device *dev);
 
 extern ssize_t sysfs_get_uname(const char *buf, char *dst, size_t cnt);
 
+#ifdef CONFIG_SUSPEND
+extern bool get_next_freeze_event(struct timespec64 *delta);
+extern void run_freeze_timers(struct timespec64 ts);
+#else
+static inline bool get_next_freeze_event(struct timespec64 *delta);
+static inline void run_freeze_timers(struct timespec64 ts);
+#endif
+
 /*
  * NO_HZ / high resolution timer shared code
  */

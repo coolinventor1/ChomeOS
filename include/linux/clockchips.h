@@ -175,7 +175,7 @@ extern void clockevents_set_mode(struct clock_event_device *dev,
 extern int clockevents_program_event(struct clock_event_device *dev,
 				     ktime_t expires, bool force);
 extern int clockevents_program_freeze_event(struct clock_event_device *dev,
-					  ktime_t delta);
+					    struct timespec64 delta);
 extern bool clockevents_freeze_event_pending(struct clock_event_device *dev);
 extern void clockevents_cleanup_freeze_event(struct clock_event_device *dev);
 

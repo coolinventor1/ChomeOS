@@ -58,6 +58,7 @@
 #include <linux/debugfs.h>
 #include <linux/clockchips.h>
 #include <trace/events/power.h>
+#include <linux/freeze_timer.h>
 #include <linux/sched.h>
 #include <linux/tick.h>
 #include <linux/notifier.h>
@@ -107,8 +108,10 @@ static struct dentry *debugfs_dir;
 static struct dentry *slp_s0_file;
 static unsigned int slp_s0_seconds = DEFAULT_SLP_S0_SECONDS;
 
-static DEFINE_SPINLOCK(slp_s0_check_lock);
-static unsigned int slp_s0_num_cpus;
+static struct freeze_timer slp_s0_watchdog;
+static u64 slp_s0_saved_count;
+//static DEFINE_SPINLOCK(slp_s0_check_lock);
+//static unsigned int slp_s0_num_cpus;
 
 static const struct idle_cpu *icpu;
 static struct cpuidle_device __percpu *intel_idle_cpuidle_devices;
@@ -779,22 +782,17 @@ static int intel_idle_freeze(struct cpuidle_device *dev,
 	return 0;
 }
 
-static int check_slp_s0(u64 slp_s0_saved_count)
+static void check_slp_s0(void *unused)
 {
 	u64 slp_s0_new_count;
 
-	if (intel_pmc_slp_s0_counter_read(&slp_s0_new_count)) {
+	if (intel_pmc_slp_s0_counter_read(&slp_s0_new_count))
 		pr_warn("Unable to read SLP S0 residency counter\n");
-		return 0;
-	}
 
 	if (slp_s0_saved_count == slp_s0_new_count) {
 		pr_warn("CPU did not enter SLP S0 for suspend-to-idle.\n");
 		pm_system_wakeup();
-		return -EIO;
 	}
-
-	return 0;
 }
 
 /**
@@ -813,38 +811,27 @@ static int check_slp_s0(u64 slp_s0_saved_count)
 static int intel_idle_freeze_and_check(struct cpuidle_device *dev,
 				       struct cpuidle_driver *drv, int index)
 {
-	unsigned int cpu = smp_processor_id();
-	struct clock_event_device *evt = tick_get_device(cpu)->evtdev;
-	bool check_on_this_cpu = false;
+	/*bool check_on_this_cpu = false;
 	unsigned long flags;
-	u64 slp_s0_saved_count;
+	u64 slp_s0_saved_count; */
 	int ret = 0;
 
+	intel_pmc_slp_s0_counter_read(&slp_s0_saved_count);
 	/* The last CPU to freeze sets up checking SLP S0 assertion. */
-	spin_lock_irqsave(&slp_s0_check_lock, flags);
+/*	spin_lock_irqsave(&slp_s0_check_lock, flags);
 	if (slp_s0_seconds &&
-	    ++slp_s0_num_cpus == num_online_cpus() &&
-	    evt &&
+	    ++slp_s0_num_cpus == num_online_cpus()
 	    !intel_pmc_slp_s0_counter_read(&slp_s0_saved_count)) {
-		/* This will wakeup this CPU only. */
-		clockevents_program_freeze_event(evt,
-						 ktime_set(slp_s0_seconds, 0));
 		check_on_this_cpu = true;
 	}
-	spin_unlock_irqrestore(&slp_s0_check_lock, flags);
+	spin_unlock_irqrestore(&slp_s0_check_lock, flags);*/
 
 	ret = intel_idle_freeze(dev, drv, index);
 
-	spin_lock_irqsave(&slp_s0_check_lock, flags);
+	/*spin_lock_irqsave(&slp_s0_check_lock, flags);*/
 	/* Make sure the cpu that setup the freeze event checks it. */
-	if (check_on_this_cpu) {
-		if (!clockevents_freeze_event_pending(evt))
-			ret = check_slp_s0(slp_s0_saved_count);
-
-		clockevents_cleanup_freeze_event(evt);
-	}
-	slp_s0_num_cpus--;
-	spin_unlock_irqrestore(&slp_s0_check_lock, flags);
+	/*slp_s0_num_cpus--;
+	spin_unlock_irqrestore(&slp_s0_check_lock, flags);*/
 	return ret;
 }
 
@@ -1273,6 +1260,9 @@ static int __init intel_idle_init(void)
 		return 0;
 	}
 
+	init_freeze_timer(&slp_s0_watchdog, check_slp_s0, NULL,
+			(struct timespec64) {slp_s0_seconds, 0}, true);
+	add_freeze_timer(&slp_s0_watchdog);
 	slp_s0_file = debugfs_create_file("slp_s0_seconds", S_IRUSR | S_IWUSR,
 					  debugfs_dir, NULL, &slp_s0_fops);
 	if (!slp_s0_file)

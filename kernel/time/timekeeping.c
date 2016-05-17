@@ -21,6 +21,7 @@
 #include <linux/time.h>
 #include <linux/tick.h>
 #include <linux/stop_machine.h>
+#include <linux/suspend.h>
 #include <linux/pvclock_gtod.h>
 #include <linux/compiler.h>
 
@@ -1203,8 +1204,10 @@ void timekeeping_resume(void)
 		suspendtime_found = true;
 	}
 
-	if (suspendtime_found)
+	if (suspendtime_found) {
 		__timekeeping_inject_sleeptime(tk, &ts_delta);
+		run_freeze_timers(ts_delta);
+	}
 
 	/* Re-base the last cycle value */
 	tk->tkr.cycle_last = cycle_now;
@@ -1274,6 +1277,14 @@ int timekeeping_suspend(void)
 	clockevents_notify(CLOCK_EVT_NOTIFY_SUSPEND, NULL);
 	clocksource_suspend();
 	clockevents_suspend();
+
+	if (use_freeze_timers()) {
+		struct tick_device *td = tick_get_device(smp_processor_id());
+		struct timespec64 ts;
+
+		if (td && td->evtdev && get_next_freeze_event(&ts))
+			clockevents_program_freeze_event(td->evtdev, ts);
+	}
 
 	return 0;
 }

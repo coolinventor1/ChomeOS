@@ -273,9 +273,9 @@ int clockevents_program_event(struct clock_event_device *dev, ktime_t expires,
 }
 
 int clockevents_program_freeze_event(struct clock_event_device *dev,
-				     ktime_t delta)
+				     struct timespec64 delta)
 {
-	int64_t delta_ns = ktime_to_ns(delta);
+	int64_t delta_ns = timespec64_to_ns(&delta);
 	unsigned long long clc;
 	int rc;
 

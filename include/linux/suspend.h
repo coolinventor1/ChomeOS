@@ -246,6 +246,11 @@ static inline bool idle_should_freeze(void)
 	return unlikely(suspend_freeze_state == FREEZE_STATE_ENTER);
 }
 
+static inline bool use_freeze_timers(void)
+{
+	return suspend_freeze_state != FREEZE_STATE_NONE;
+}
+
 extern void freeze_set_ops(const struct platform_freeze_ops *ops);
 extern void freeze_wake(void);
 

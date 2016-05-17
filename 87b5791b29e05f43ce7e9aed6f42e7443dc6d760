@@ -22,6 +22,30 @@
       "revId": "87b5791b29e05f43ce7e9aed6f42e7443dc6d760",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_1c262dc2",
+        "filename": "drivers/input/misc/atmel_captouch.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T20:19:13Z",
+      "side": 1,
+      "message": "Good catch!\n\nBut I\u0027m confused since this should have failed to compile:\n$ fgrep CONFIG_OF\u003d arch/arm/configs/ipq4019_gale_defconfig \nCONFIG_OF\u003dy\n\nI\u0027ve \"resync\" with my FROMLIST posting and the latest patchset includes the missing semicolon.",
+      "parentUuid": "7767360f_3bdfa349",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 1
+      },
+      "revId": "87b5791b29e05f43ce7e9aed6f42e7443dc6d760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

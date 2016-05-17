@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7767360f_bb8bb378",
+        "filename": "drivers/thermal/mtk_thermal.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T06:43:15Z",
+      "side": 0,
+      "message": "leave this line, but perhaps change to:\n\n/* lock: hold between switch_bank and accessing the bank */",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 42
+      },
+      "revId": "c9a3900e87330543767cff87e28e699a83aefd12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

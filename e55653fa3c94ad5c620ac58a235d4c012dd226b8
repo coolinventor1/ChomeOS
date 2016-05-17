@@ -22,6 +22,30 @@
       "revId": "e55653fa3c94ad5c620ac58a235d4c012dd226b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f766c635_948664cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-17T21:42:11Z",
+      "side": 1,
+      "message": "I don\u0027t know. Is that an official label for us?",
+      "parentUuid": "f766c635_54a5ec64",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e55653fa3c94ad5c620ac58a235d4c012dd226b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

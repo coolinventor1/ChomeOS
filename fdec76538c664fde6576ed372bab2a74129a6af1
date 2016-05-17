@@ -232,6 +232,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_3b5c83da",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "It\u0027s more clear that we use different field for src/dst and initial value.",
+      "parentUuid": "3753fe28_a6ede603",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_66b92ef9",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207
@@ -277,6 +295,24 @@
       "writtenOn": "2016-05-13T08:59:51Z",
       "side": 1,
       "message": "This seems to be not needed anymore. The only place that checks if the state is MTK_STATE_FLUSH is m2mops_vdec_job_ready line 1171. But all buffers are removed here. There won\u0027t be any more job. Remove MTK_STATE_FLUSH completely. I tested it and it seemed to work. Note ctx-\u003estate \u003d MTK_STATE_ABORT; needs to be removed in  m2mops_vdec_job_abort() to make it work.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5b34d79a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "I prefer to keep our current state machine at this stage except it has bug.\nWe need MTK_STATE_ABORT in job abort to do not continuous next decode run.\nIt\u0027s really time consuming to check every advised change will not cause any side effect.",
+      "parentUuid": "3753fe28_26b3361b",
       "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -352,6 +388,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_7bd8bb88",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3753fe28_869c2a78",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_46907259",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207
@@ -386,6 +440,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_3bd24369",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "need change state in this function",
+      "parentUuid": "3753fe28_a6c6067a",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_2685761b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 207
@@ -397,6 +469,24 @@
       "writtenOn": "2016-05-13T08:59:51Z",
       "side": 1,
       "message": "We shouldn\u0027t change the value when error. Remove.",
+      "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_5bea9721",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 207
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "actually we cannot return error, if HEADER not ready, we should just return default value.\nSo return 1 and print error value for both use case",
+      "parentUuid": "3753fe28_2685761b",
       "revId": "fdec76538c664fde6576ed372bab2a74129a6af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

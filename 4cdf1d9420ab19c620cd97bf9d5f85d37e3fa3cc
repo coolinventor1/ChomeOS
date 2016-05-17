@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e8ce66_5c715597",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Why aren\u0027t these declared static? Who else is referencing them? Please add a comment explaining the external reference.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_1c6bcda9",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Please add a reference (Name, version, publication date?) to the document which describes why 5 milliseconds is the right amount to wait.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_d7dbfe26",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Please declare all functions static. AFAICT, this function is not called by any other C file.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_bc6181c7",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "A comment explaining the mdelay(5) : what are we waiting for? Why is 5 milliseconds the right value?",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_1c398dc5",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Remove all EXPORT_SYMBOL(). Well, nearly all. AFAICT only two functions are referenced in another file.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_9c8b5d30",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "reg_val \u003d GLB_PCM_RST_CTRL(enable); maybe?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_f7c5e250",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Comment doesn\u0027t make sense. Is this a statement? e.g. I2S _is_ in reset?\nIf it\u0027s just repeating what \"glb_i2s_reset(1)\" means, can be removed.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_f7ce026b",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Given the function name and parameter passed in...this comment is useless - please remove.\n\nA useful comment here would be one that explains why audio_blk_rst() needs to be called before i2s_reset().",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_d58bf578",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Audio is redundant with A in ADSS? Can this acronym just be spelled out please?",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9733ca1f_c4d1500c",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "Please remove all extern declarations that are not called from a difference *.c file than the one the function is declared in.\n\nAnd remove corresponding EXPORT_SYMBOL() that aren\u0027t actually called from a *.c file that could be compiled as a module.",
+      "range": {
+        "startLine": 562,
+        "startChar": 0,
+        "endLine": 592,
+        "endChar": 78
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_5c1f1549",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T21:00:00Z",
+      "side": 1,
+      "message": "get_mbox_id() is an ipq40xx specific API provided by ipq4019-cpu-dai.c and called from ipq4019-pcm-i2s.c in the open function. Please rename this function to be something ipq40xx specific.\n\n(ie call ie qca_mbox_get_id() if all qca systems will be using this...but then rename the file qca-cpu-dai.c)\n\nSame thing for get_stereo_id().\n\nipq4019_get_act_bit_width() name is good but it\u0027s not referenced externally. Remove the extern declaration and define this function as a static.",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 62
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

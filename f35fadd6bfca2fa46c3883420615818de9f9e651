@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d242b02f_95408d28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-17T01:26:14Z",
+      "side": 1,
+      "message": "Please update with step-by-step instructions to test OR link to a document. Assume someone built the code with all needed changes and now just needed to verify it actually works.",
+      "revId": "f35fadd6bfca2fa46c3883420615818de9f9e651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

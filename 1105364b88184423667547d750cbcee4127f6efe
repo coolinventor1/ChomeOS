@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_7b019bf6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "This is dummy, but this could help us identify this buffer is reused from previous decode end, its not queued from user space.\nIn sps/pps and resolution change case, we re-queue frame buffer instead return it to userspace.",
+      "parentUuid": "72a2e4c0_55564619",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_d5fff673",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 203
@@ -47,6 +65,24 @@
       "writtenOn": "2016-05-10T08:18:35Z",
       "side": 1,
       "message": "As discussed, GET_PARAM_FREE_FRAME_BUFFER cannot return a buffer not free. Remove this line.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9b9fcf6c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "After double check, it will have problem we remove FB_ST_FREE.\nWhen this buffer is display buffer and also not a referenced buffer by later decode. \nIt will in display_list and free_list.\nWe only could q capture buffer back to vb2 queue when it is \nnot a display buffer",
+      "parentUuid": "72a2e4c0_d5fff673",
       "revId": "1105364b88184423667547d750cbcee4127f6efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "7767360f_fb7b6b13",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "I will keep this as it is, so we could more understanding buffer flow in driver.\nI will also add document for this function and code flow",
+      "parentUuid": "72a2e4c0_3ac3b16b",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a2e4c0_9accfd9d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 203
@@ -81,6 +135,24 @@
       "writtenOn": "2016-05-10T08:18:35Z",
       "side": 1,
       "message": "As discussed, this indicates a bug. Change to mtk_v4l2_err.",
+      "revId": "1105364b88184423667547d750cbcee4127f6efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7767360f_9b782f19",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 203
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-17T09:54:43Z",
+      "side": 1,
+      "message": "After double confirm, this is normal flow",
+      "parentUuid": "72a2e4c0_9accfd9d",
       "revId": "1105364b88184423667547d750cbcee4127f6efe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

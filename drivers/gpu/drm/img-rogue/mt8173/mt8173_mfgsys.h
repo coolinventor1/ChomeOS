@@ -18,7 +18,7 @@
 #include <linux/device.h>
 
 /* unit ms, timeout interval for DVFS detection */
-#define MTK_DVFS_SWITCH_INTERVAL  300
+#define MTK_DVFS_SWITCH_INTERVAL  50
 
 #define ENABLE_MTK_MFG_DEBUG 0
 

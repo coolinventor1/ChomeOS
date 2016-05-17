@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_c5481a4f",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-05-17T22:54:20Z",
+      "side": 1,
+      "message": "Probably going to pull this into the clockevents_notify for the CLOCK_EVT_NOTIFY_RESUME step. The important part is to make sure clocksource_resume is called before running these since that starts the watchdog again.\n\nThe benefit of moving this code into clockevents is  that we can cleanup the freeze event on the clock event device if one was programmed when it is resumed through tick_unfreeze.",
+      "revId": "ba8a8a3c7fed469bc351948786599003117cfda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

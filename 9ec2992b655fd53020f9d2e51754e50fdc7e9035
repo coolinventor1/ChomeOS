@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_1dccd1cd",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-17T16:41:55Z",
+      "side": 1,
+      "message": "Yes you\u0027re right.",
+      "parentUuid": "d242b02f_bda81d8b",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "9ec2992b655fd53020f9d2e51754e50fdc7e9035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_5e6d748a",
         "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2016-05-13T17:28:55Z",
       "side": 1,
       "message": "All other veyron devices don\u0027t have the \"v\" (vcc5_host1 vs vcc5v_host1).  Is there a good reason not to match them?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "9ec2992b655fd53020f9d2e51754e50fdc7e9035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_bd61fdc6",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-17T16:41:55Z",
+      "side": 1,
+      "message": "I wanted to align with usb_otg (which is called vcc5v_otg). But I can change the name back to vcc5_hostx.",
+      "parentUuid": "d242b02f_5e6d748a",
       "range": {
         "startLine": 46,
         "startChar": 1,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_bdb49d43",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-17T16:41:55Z",
+      "side": 1,
+      "message": "Will remove the comment.",
+      "parentUuid": "d242b02f_7e5310d1",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "9ec2992b655fd53020f9d2e51754e50fdc7e9035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_fdf0e576",
         "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2016-05-13T19:15:00Z",
       "side": 1,
       "message": "are you sure ?\nvcc33_touch seems to be an alias of vcc33_pmuio (coming from vcc33_sys through the TPS229158 switch)",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 4
+      },
+      "revId": "9ec2992b655fd53020f9d2e51754e50fdc7e9035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_5dad79fb",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-17T16:41:55Z",
+      "side": 1,
+      "message": "Just confirmed with Jerry. There is a mismatch on the datasheet. But as you said vcc33_pmuio does power touch screen.",
+      "parentUuid": "d242b02f_fdf0e576",
       "range": {
         "startLine": 155,
         "startChar": 0,

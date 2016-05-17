@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7767360f_dbab07e7",
+        "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-17T04:17:13Z",
+      "side": 1,
+      "message": "Yes. Although arch/arm64/boot/dts/include/dt-bindings is just a symlink to include/dt-bindings",
+      "parentUuid": "7767360f_bb53b327",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "ba086253ce95b32d7a7256c6c3ea95f1ae9380b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_1bce5f3f",
         "filename": "Documentation/devicetree/bindings/regulator/regulator.txt",
         "patchSetId": 1

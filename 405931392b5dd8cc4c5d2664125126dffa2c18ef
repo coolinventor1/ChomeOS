@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_a50ebe2a",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-17T22:43:27Z",
+      "side": 1,
+      "message": "OK, I think I\u0027m wrong and these are correct, actually.  Looks like we typically do regulator off first, then PD off.  ...so this will accomplish it.",
+      "parentUuid": "9733ca1f_c1f942d7",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9733ca1f_214e2e88",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 2

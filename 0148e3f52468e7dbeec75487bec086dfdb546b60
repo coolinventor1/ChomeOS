@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_533ec479",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T12:21:48Z",
+      "side": 1,
+      "message": "My point is, that if either resumed_notifier() or cmdq_suspend() can execute in parallel to cmdq_core_consume_waiting_list() [I think they can], that the value of \"cqctx-\u003esuspended\" can change here after you read it.  And hence, you may be executing the rest of this function when you do not wish to.\n\nThe read of suspended, and any action taken due to its value, must be protected by the same lock used to protect setting its value.",
+      "parentUuid": "d7bd42cb_13d36c70",
+      "range": {
+        "startLine": 1735,
+        "startChar": 0,
+        "endLine": 1735,
+        "endChar": 22
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_b33558cc",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 6

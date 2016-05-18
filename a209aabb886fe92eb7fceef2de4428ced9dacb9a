@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_cbe4a950",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-05-18T02:10:47Z",
+      "side": 1,
+      "message": "Might be cleaner to move the direction reversal logic to the caller in ipq4019_mbox_dma_prepare. Or rename this function to something like ipq4019_is_other_chn_active.",
+      "range": {
+        "startLine": 183,
+        "startChar": 12,
+        "endLine": 183,
+        "endChar": 20
+      },
+      "revId": "a209aabb886fe92eb7fceef2de4428ced9dacb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

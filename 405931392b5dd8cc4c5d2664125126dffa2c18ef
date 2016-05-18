@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_2e258ba1",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-18T03:48:51Z",
+      "side": 1,
+      "message": "Yup, Derek and Dmitry pointed out to me that I was wrong about this, which is why I said I was wrong.\n\nI think your code gets it right.",
+      "parentUuid": "d7bd42cb_53e884c5",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9733ca1f_214e2e88",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 2
@@ -148,6 +172,30 @@
       "side": 1,
       "message": "I believe -EACCES is defined to mean \"runtime PM disabled - device always on\".",
       "parentUuid": "9733ca1f_41637235",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_4e5d670e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-18T03:48:51Z",
+      "side": 1,
+      "message": "Sure.  ...but I think returning 0 from this function means \"I can guarantee that state wasn\u0027t lost, so you don\u0027t need to restore it.\n\nI\u0027m not sure we can really guarantee that.  ...but given that (I think) nobody checks this, I guess we can return whatever we want.  If you want to put -EACCES back in, that\u0027s OK with me.",
+      "parentUuid": "d7bd42cb_73ed80d4",
       "range": {
         "startLine": 81,
         "startChar": 2,

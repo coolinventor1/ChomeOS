@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_3165eb10",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "No need for this of_node_get(), the node is not going anywhere.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_d173b7d5",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "What is the purpose of doubling parenthesis?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_f17a33a6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "No need to split messages in pr_xxx() or dev_xxx().",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_b170bbca",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "And here...",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_9143ff5e",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "Error handling? Also why not devm_kzalloc()?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_71480379",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "devm_request_irq()?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_d15c573c",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "What if we did not allocate it?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_51322700",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "I do not see probe() acquiring dma, why are we releasing them here?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_3137abf0",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "We do not always allocate mbox_rtime[i].",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_d12577b6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "No need to set owner.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_f12cf39e",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "Can we %s/uint32_t/u32/g please?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_9115bf3b",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "No need for parenthesis around \u0027id\u0027, this is not a macro. Also spaces around operations (such as /, %, etc).",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_b10b9b1a",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_f1051307",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "Volatile why?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_1130afef",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:33:52Z",
+      "side": 1,
+      "message": "This is quite a bit of code to be inline in a header. Why is it here?\n\nAlso, how do you synchronize driver/device initialization and users accessing driver\u0027s resources? I mean what if driver is unbound while we are in the middle of this function?",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 20
+      },
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

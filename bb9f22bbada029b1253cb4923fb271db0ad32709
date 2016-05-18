@@ -22,6 +22,30 @@
       "revId": "bb9f22bbada029b1253cb4923fb271db0ad32709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_13328cff",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-05-18T07:32:49Z",
+      "side": 1,
+      "message": "Yes, that\u0027s good idea. But how do we check if a video card has display or not? I roughly checked the code and couldn\u0027t find the capability? Can we do that by reading some well-defined display registers?",
+      "parentUuid": "d7bd42cb_b359d84a",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "bb9f22bbada029b1253cb4923fb271db0ad32709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,24 @@
       "revId": "000383535fac37ccd57c158f075f36841e4804e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_74a0f656",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-18T16:09:37Z",
+      "side": 1,
+      "message": "Right.  I noticed this when I noticed that we weren\u0027t decrementing on -EACCES.\n\n99% of the callers to pm_runtime_get_sync() don\u0027t seem to check the return code, so perhaps that\u0027s why.",
+      "parentUuid": "d7bd42cb_73a58065",
+      "revId": "000383535fac37ccd57c158f075f36841e4804e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

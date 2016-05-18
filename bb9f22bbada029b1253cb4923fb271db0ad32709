@@ -46,6 +46,30 @@
       "revId": "bb9f22bbada029b1253cb4923fb271db0ad32709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_7341004d",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_drm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115039
+      },
+      "writtenOn": "2016-05-18T07:40:55Z",
+      "side": 1,
+      "message": "At this time the main device will be initialized, so you should be able if an oclass is set for NVDEV_ENGINE_DISP (see nvkm/engine/device/gk104.c).\n\nOn gk20a/gm20b we do not set a NVDEV_ENGINE_DISP oclass, so you can use this as a safer way to check whether display functionality is used.",
+      "parentUuid": "d7bd42cb_13328cff",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 17
+      },
+      "revId": "bb9f22bbada029b1253cb4923fb271db0ad32709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

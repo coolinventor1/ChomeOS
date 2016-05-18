@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_3fde571f",
+        "filename": "drivers/clk/qcom/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T17:27:19Z",
+      "side": 1,
+      "message": "Done, Updated the Kconfig help",
+      "parentUuid": "d242b02f_95724dd0",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_5fb3a4f7",
         "filename": "drivers/clk/qcom/adcc-ipq4019.c",
         "patchSetId": 6

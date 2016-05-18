@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_94af723b",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-18T16:09:37Z",
+      "side": 1,
+      "message": "Would be nice to have some sort of comment explaining why this isn\u0027t symmetric so someone doesn\u0027t \"fix\" it later.",
+      "revId": "c43bd965fe32420f34ba00b93c0a4496eef0c11d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

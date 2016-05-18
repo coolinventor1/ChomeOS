@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_735d800e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 208
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-05-18T09:41:32Z",
+      "side": 1,
+      "message": "Remove last_decoded_picinfo access from g_fmt to stop_streaming.\nstop_streaming is only called after work_thread complete this ctx job.\nIn this case V4L2 thread and work thread will not have chance to access last_decoded_picinfo at the same time",
+      "parentUuid": "3753fe28_09d3ade5",
+      "revId": "278d970c1f434e708f2b633f19c605c5eb130edb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3753fe28_891b1db7",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 208

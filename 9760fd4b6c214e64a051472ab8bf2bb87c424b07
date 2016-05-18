@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_512507a0",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:38:52Z",
+      "side": 1,
+      "message": "Nit: no need for parenthesis around scalar operand to \u0027~\u0027 here and elsewhere.",
+      "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_d138d7c3",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:38:52Z",
+      "side": 1,
+      "message": "How do you ensure that this driver is initialized and is bound (and stays bound) to the device for the callers to use these methods? I.e. what guarantees that adss_audio_local_base is valid when this function is called?",
+      "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_b10c3b2c",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:38:52Z",
+      "side": 1,
+      "message": "No need to set owner.",
+      "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

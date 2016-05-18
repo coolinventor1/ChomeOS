@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_f3e43050",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-18T12:05:45Z",
+      "side": 1,
+      "message": "This is because auto release work could be still running and I don\u0027t want to add another mutex or spinlock.",
+      "parentUuid": "d7bd42cb_d332d4e0",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_f32fd077",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_13d36c70",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-18T12:05:45Z",
+      "side": 1,
+      "message": "Original design is to allow waiting tasks but deny active tasks, so we return in this condition to keep new coming tasks into waiting list. However, this is not make sense for display. I change this rule in CMDQ v6 and also deny waiting tasks.",
+      "parentUuid": "d7bd42cb_f32fd077",
+      "range": {
+        "startLine": 1735,
+        "startChar": 0,
+        "endLine": 1735,
+        "endChar": 22
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_b33558cc",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2016-05-18T09:20:26Z",
       "side": 1,
       "message": "What prevents this read from racing with the atomic_set in line 2759?\n\nWhy are you using an atomic here, anyway?",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_33d86888",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-18T12:05:45Z",
+      "side": 1,
+      "message": "If CMDQ suspending, CMDQ should not allow callback since display has already suspended. Using atomic is because auto release work and cmdq_suspend process are running in parallel, and I don\u0027t want to add another mutex or spinlock.",
+      "parentUuid": "d7bd42cb_b33558cc",
       "range": {
         "startLine": 2220,
         "startChar": 6,

@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_53e884c5",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-18T02:41:35Z",
+      "side": 1,
+      "message": "Yeah, I was basing on the assumption that current runtime PM code behaves correctly with turning off the regulator before the domain. It doesn\u0027t seem fully correct to me, but I don\u0027t think we can do anything else at driver level. To control the regulator correctly, we would have to make the power domain code do it.",
+      "parentUuid": "1716fa8f_a50ebe2a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9733ca1f_214e2e88",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
         "patchSetId": 2
@@ -100,6 +124,30 @@
       "writtenOn": "2016-05-17T17:42:47Z",
       "side": 1,
       "message": "Not that anything looks at the return result of this function, but I\u0027d tend to return \"1\" (GPU might have lost state) at least if -EACCES was returned. During a suspend/resume you would have lost state.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "405931392b5dd8cc4c5d2664125126dffa2c18ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_73ed80d4",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-18T02:41:35Z",
+      "side": 1,
+      "message": "I believe -EACCES is defined to mean \"runtime PM disabled - device always on\".",
+      "parentUuid": "9733ca1f_41637235",
       "range": {
         "startLine": 81,
         "startChar": 2,

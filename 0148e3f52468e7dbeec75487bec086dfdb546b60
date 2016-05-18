@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7bd42cb_d332d4e0",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T09:20:26Z",
+      "side": 1,
+      "message": "why atomic_t?  Why not just bool?",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f32fd077",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T09:20:26Z",
+      "side": 1,
+      "message": "AFAICT, this is the only place that reads cqctx-\u003esuspended.\n\nSince we aren\u0027t grabbing the cqctx-\u003ethread_lock around this, so either:\n (a) this races with the resumed_notifier() \u0026 cmdq_suspend(), and/or\n (b) the locking in resumed_notifier() \u0026 cmdq_suspend() is pointless",
+      "range": {
+        "startLine": 1735,
+        "startChar": 0,
+        "endLine": 1735,
+        "endChar": 22
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_b33558cc",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T09:20:26Z",
+      "side": 1,
+      "message": "What prevents this read from racing with the atomic_set in line 2759?\n\nWhy are you using an atomic here, anyway?",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

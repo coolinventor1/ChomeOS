@@ -464,9 +464,13 @@ nouveau_drm_load(struct drm_device *dev, unsigned long flags)
 	if (ret)
 		goto fail_bios;
 
-	ret = nouveau_display_create(dev);
-	if (ret)
-		goto fail_dispctor;
+	if (dev->pdev) {
+		ret = nouveau_display_create(dev);
+		if (ret)
+			goto fail_dispctor;
+	} else {
+		drm_mode_config_init(dev);
+	}
 
 	if (dev->mode_config.num_crtc) {
 		ret = nouveau_display_init(dev);
@@ -489,7 +493,10 @@ nouveau_drm_load(struct drm_device *dev, unsigned long flags)
 	return 0;
 
 fail_dispinit:
-	nouveau_display_destroy(dev);
+	if (dev->pdev)
+		nouveau_display_destroy(dev);
+	else
+		drm_mode_config_cleanup(dev);
 fail_dispctor:
 	nouveau_bios_takedown(dev);
 fail_bios:
@@ -517,7 +524,10 @@ nouveau_drm_unload(struct drm_device *dev)
 
 	if (dev->mode_config.num_crtc)
 		nouveau_display_fini(dev);
-	nouveau_display_destroy(dev);
+	if (dev->pdev)
+		nouveau_display_destroy(dev);
+	else
+		drm_mode_config_cleanup(dev);
 
 	nouveau_bios_takedown(dev);
 

@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_34d31e71",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T17:26:13Z",
+      "side": 1,
+      "message": "Done, this was the error thrown for not matching the device",
+      "parentUuid": "d242b02f_5fb3a4f7",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 17
+      },
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_2bed7da0",
         "filename": "drivers/clk/qcom/adcc-ipq4019.c",
         "patchSetId": 6
@@ -150,6 +174,24 @@
       "writtenOn": "2016-05-17T01:16:46Z",
       "side": 1,
       "message": "Nearly everywhere, ADCC is used - including most device tree and file names. Why is ADSS used in the MODULE_DESCRIPTION?\n\nCan this be \"IPQ40xx Audio Digital Clock Controller driver\"?\n(Or whatever is correct)",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_947bf214",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T17:26:13Z",
+      "side": 1,
+      "message": "Done, \nIt was mentioned as ADSS since this clock controller is used for ADSS. but you are right it will be more appropriate if we use ADCC. Updated the CL",
+      "parentUuid": "d242b02f_5542a552",
       "revId": "5bee653d6494763fa018322088a883479524e799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -140,6 +140,30 @@
       "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f3bd1010",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T12:16:24Z",
+      "side": 1,
+      "message": "This is not how atomic_t works.\n\nYou cannot use them to avoid mutex/spinlocks.\n\natomic_t operations just guarantee that operations on the variable itself are atomic, they don\u0027t guarantee that anything else is synchronized.\n\nIn this case, this atomic_t does nothing, since you are just reading and setting it, both of which are already atomic.\n\nWhat you are trying to do here is to guarantee that you only call \"cb.done_cb()\" when cqctx-\u003esuspending \u003d\u003d false.\n\nYou cannot use an atomic_t by itself to achieve this.  The value of suspending can change between reading it (atomically) and when you actually call cb.done_cb().\n\nWhat you want to make \"atomic\" is both reading the variable, and also taking the action (in this case calling cb.done_cb()).",
+      "parentUuid": "d7bd42cb_33d86888",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

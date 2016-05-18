@@ -22,6 +22,7 @@
 #include <linux/platform_device.h>
 #include <drm/drmP.h>
 #include <soc/mediatek/cmdq.h>
+#include <soc/mediatek/smi.h>
 #include "mtk_drm_drv.h"
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
@@ -348,6 +349,10 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 		of_node_put(larb_node);
 		return -EPROBE_DEFER;
 	}
+
+	if (!mtk_smi_larb_ready(&larb_pdev->dev))
+		return -EPROBE_DEFER;
+
 	of_node_put(larb_node);
 
 	comp->larb_dev = &larb_pdev->dev;

@@ -44,6 +44,9 @@ struct mtk_smi_iommu {
 int mtk_smi_larb_get(struct device *larbdev);
 void mtk_smi_larb_put(struct device *larbdev);
 
+bool mtk_smi_larb_ready(struct device *larbdev);
+
+
 #else
 
 static inline int mtk_smi_larb_get(struct device *larbdev)

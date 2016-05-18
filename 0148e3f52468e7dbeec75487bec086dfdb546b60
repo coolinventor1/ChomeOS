@@ -236,6 +236,30 @@
       "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_f34ef028",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-18T12:51:32Z",
+      "side": 1,
+      "message": "\"suspending\" is only written while holding cqctx-\u003etask_mutex.  So, when reading suspending \u0026 taking action, tasks should also first acquire task_mutex.\n\nIn fact it looks like this:\n\ncmdq_suspend()\n{ \n\n  mutex_lock(\u0026cqctx-\u003etask_mutex);\n  atomic_set(\u0026cqctx-\u003esuspending, 1);\n  ...\n  atomic_set(\u0026cqctx-\u003esuspending, 0);\n  mutex_unlock(\u0026cqctx-\u003etask_mutex);\n}\n\n\"suspending\" is only written twice, both times while holding  cqctx-\u003etask_mutex.\n\nSo... suspending itself is actually completely pointless.  Since anybody who reads it should also take task_mutex - and if they do so, they will *always* read suspending \u003d\u003d 0.\n\nI think the point here is that where you are currently checking suspending, you should really be take task_mutex, and just read \"suspended\".",
+      "parentUuid": "d7bd42cb_b344780d",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -181,6 +181,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_cefaf281",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T19:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d242b02f_950ecd22",
+      "revId": "5bee653d6494763fa018322088a883479524e799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_5542a552",
         "filename": "drivers/clk/qcom/adcc-ipq4019.c",
         "patchSetId": 6

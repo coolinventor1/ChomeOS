@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_b1a8bbeb",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-18T22:57:39Z",
+      "side": 1,
+      "message": "Why did HW team suggest adding the mdelay(5)?\nA short comment explaining the race will help here in case 5ms isn\u0027t long enough OR something changes that would allow us to make this 1ms.",
+      "parentUuid": "d7bd42cb_937e9c05",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_1c398dc5",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3

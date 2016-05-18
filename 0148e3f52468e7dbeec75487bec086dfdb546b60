@@ -260,6 +260,30 @@
       "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_336228a1",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-18T13:27:24Z",
+      "side": 1,
+      "message": "suspending is nothing related to task_mutex, so I don\u0027t put it inside task_mutex in CMDQ v6. Furthermore, We cannot use task_mutex instead of suspending. If we do so, system will deadlock. In cmdq_suspend(), it will kill active tasks and flush their works. suspending is used to tell these auto release works, which tasks are killed, to change their flow to meet suspending requirements. So, I think we can just change its type to bool.",
+      "parentUuid": "d7bd42cb_f34ef028",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

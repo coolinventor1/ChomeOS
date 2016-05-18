@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_531084f0",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e8ce66_5c715597",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 36
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_1c6bcda9",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2016-05-17T21:00:00Z",
       "side": 1,
       "message": "Please add a reference (Name, version, publication date?) to the document which describes why 5 milliseconds is the right amount to wait.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_d39f346b",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "HW team has suggested to do this.",
+      "parentUuid": "b7e8ce66_1c6bcda9",
       "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_f39c3079",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e8ce66_d7dbfe26",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_bc6181c7",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2016-05-17T21:00:00Z",
       "side": 1,
       "message": "A comment explaining the mdelay(5) : what are we waiting for? Why is 5 milliseconds the right value?",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_937e9c05",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Based on HW team\u0027s suggestion we have added this.",
+      "parentUuid": "b7e8ce66_bc6181c7",
       "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_138b6c31",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e8ce66_1c398dc5",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_9c8b5d30",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3
@@ -104,6 +200,30 @@
       "writtenOn": "2016-05-17T21:00:00Z",
       "side": 1,
       "message": "reg_val \u003d GLB_PCM_RST_CTRL(enable); maybe?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 32
+      },
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_738ae02a",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Removed the functions that are not used.",
+      "parentUuid": "b7e8ce66_9c8b5d30",
       "range": {
         "startLine": 372,
         "startChar": 0,
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "d7bd42cb_33906859",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e8ce66_f7ce026b",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d242b02f_d58bf578",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3
@@ -161,6 +299,24 @@
       "writtenOn": "2016-05-17T21:00:00Z",
       "side": 1,
       "message": "Audio is redundant with A in ADSS? Can this acronym just be spelled out please?",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_5385e419",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-18T18:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d242b02f_d58bf578",
       "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_b186fbca",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-18T22:18:19Z",
+      "side": 1,
+      "message": "Just FYI: this multi-line style of comments is used only in networking; the rest of teh kernel prefers\n\n/*\n * This is \n * multi-line\n * comment.\n */\n\ni.e. No comment text on opening line. ;)",
+      "parentUuid": "1716fa8f_2e0106f8",
+      "revId": "928840317aa76e1ac2615cef3ecaf389ed09d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_0e788ade",
         "filename": "drivers/clk/qcom/adcc-ipq4019.c",
         "patchSetId": 11

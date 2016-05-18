@@ -16,6 +16,24 @@
       "revId": "000383535fac37ccd57c158f075f36841e4804e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bd42cb_73a58065",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_rk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-18T06:08:31Z",
+      "side": 1,
+      "message": "pm_runtime_get_sync() doesn\u0027t seem to decrement the usage count on error.",
+      "parentUuid": "1716fa8f_0ed52f2a",
+      "revId": "000383535fac37ccd57c158f075f36841e4804e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

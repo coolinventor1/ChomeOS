@@ -203,6 +203,7 @@ struct compr_desc_1 {
 #define ZRAM_PROT                0x110
 #define ZRAM_INTCFG              0x118
 #define ZRAM_BUSCFG3             0x120
+#define ZRAM_ERRINJ              0x170
 #define ZRAM_DBGCTRL             0x200
 #define ZRAM_DBGSEL              0x208
 #define ZRAM_DBGBUF              0x210
@@ -217,6 +218,8 @@ struct compr_desc_1 {
   (((val) >> (uint64_t)shift) & (uint64_t)(mask))
 
 /* meanings of some of the register bits for global */
+#define ZRAM_HWID_VENDOR_SHIFT                  0ULL
+#define ZRAM_HWID_DEVICE_SHIFT                 16ULL
 #define ZRAM_FEATURES2_RESULT_WRITE_SHIFT      23ULL
 #define ZRAM_FEATURES2_WIDE_REG_SHIFT          22ULL
 #define ZRAM_FEATURES2_DESC_FIXED_SHIFT        21ULL
@@ -303,6 +306,8 @@ struct compr_desc_1 {
 #define ZRAM_CDESC_CTRL_COMPRESS_ERROR_SHIFT    19ULL
 #define ZRAM_CDESC_CTRL_COMPRESS_HALTED_SHIFT   20ULL
 #define ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK       0xFFFFULL
+#define ZRAM_CINTERP_CTRL_IDX_MASK               0xFFFFULL
+#define ZRAM_CINTERP_CTRL_ENABLE_SHIFT           16ULL
 
 enum decompr_status {
   DCMD_STATUS_IDLE         = 0x0,

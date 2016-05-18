@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_ee4d2eb6",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-18T20:14:07Z",
+      "side": 1,
+      "message": "thank you - but please use linux kernel Coding style for multiline comments.\n/* this is a very\n * long comment.\n */",
+      "revId": "928840317aa76e1ac2615cef3ecaf389ed09d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_0e788ade",
+        "filename": "drivers/clk/qcom/adcc-ipq4019.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-18T20:14:07Z",
+      "side": 1,
+      "message": "If this didn\u0027t have to use the core_initcall(), this driver could use module_platform_driver() instead to register init() and exit functions. Is that possible?",
+      "revId": "928840317aa76e1ac2615cef3ecaf389ed09d77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

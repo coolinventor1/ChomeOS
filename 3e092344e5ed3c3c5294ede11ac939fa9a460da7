@@ -16,6 +16,24 @@
       "revId": "3e092344e5ed3c3c5294ede11ac939fa9a460da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_a8f973d7",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-18T00:42:36Z",
+      "side": 1,
+      "message": "The touch controller in tiger is ekth3912.",
+      "parentUuid": "1716fa8f_68f49b01",
+      "revId": "3e092344e5ed3c3c5294ede11ac939fa9a460da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "773e564b_497579e6",
+        "filename": "drivers/net/tun.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_a7e0790c",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_67dfa148",
         "filename": "include/net/netns/core.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-19T03:07:50Z",
       "side": 1,
       "message": "Should this this be inherited on CLONE_NEWNET (copy_net_ns in net/core/net_namespace.c)?\n\n(Although for the use case where used in a chroot, it should be impossible to create a new network namespace without already having CAP_SYS_ADMIN, hmm.)",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_140c6495",
+        "filename": "include/net/netns/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "From my reading of the code, it looks like copy_net_ns() calls setup_net() which calls each init function in pernet_list.  sysctl_core_net_init() is one of these, and the other per-netns net/core sysctl, somaxconn, is not inherited from the parent.\n\nAre you thinking about making a special case for this one because of the risk of somebody creating a new netns in order to circumvent the restrictions, or due to a more general desire to inherit the parent namespace\u0027s settings?",
+      "parentUuid": "1716fa8f_67dfa148",
       "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "773e564b_c90ae911",
+        "filename": "include/net/sock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Not sure.  Dylan / Olof - what do you prefer?",
+      "parentUuid": "1716fa8f_e7ea71e8",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_07c7cd78",
         "filename": "net/core/sock.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-19T03:07:50Z",
       "side": 1,
       "message": "Is this ever called with a GID other than AID_INET?",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_34f5e890",
+        "filename": "net/core/sock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Not in the current implementation.",
+      "parentUuid": "1716fa8f_07c7cd78",
       "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "773e564b_d436fc3f",
+        "filename": "net/core/sock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_675cc1db",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_e76711a9",
         "filename": "net/core/sock.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2016-05-19T03:07:50Z",
       "side": 1,
       "message": "Perhaps also return false if net-\u003euser_ns !\u003d user",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_344648b4",
+        "filename": "net/core/sock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_e76711a9",
       "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "773e564b_74d850fe",
+        "filename": "net/core/sysctl_net_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "It requires root access inside the container.  If an app can write to that entry, then we have much bigger problems than circumventing the network check.\n\nI think I could use proc_taint instead of proc_dointvec_minmax to prevent it from being disabled, but that would require a little extra hacking (like exporting the proc_taint handler to other modules).",
+      "parentUuid": "1716fa8f_47d0a53a",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_07522dcd",
         "filename": "net/core/sysctl_net_core.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2016-05-19T03:07:50Z",
       "side": 1,
       "message": "nit: This comment might need to be updated.",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_149b0427",
+        "filename": "net/core/sysctl_net_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-05-19T22:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_07522dcd",
       "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1716fa8f_07eeadfe",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-19T21:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_512507a0",
+      "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_d138d7c3",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 6
@@ -47,6 +65,24 @@
       "writtenOn": "2016-05-18T22:38:52Z",
       "side": 1,
       "message": "No need to set owner.",
+      "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_47b9c5f8",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-19T21:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716fa8f_b10c3b2c",
       "revId": "9760fd4b6c214e64a051472ab8bf2bb87c424b07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

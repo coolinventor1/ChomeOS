@@ -13689,6 +13689,38 @@ void intel_create_rotation_property(struct drm_device *dev, struct intel_plane *
 				plane->base.state->rotation);
 }
 
+static char __iomem * vlv_cursor_crop(struct intel_plane_state *state, int prev_x)
+{
+	struct drm_i915_gem_object *obj = intel_fb_obj(state->base.fb);
+	struct drm_i915_private *dev_priv = obj->base.dev->dev_private;
+	static char __iomem *buffer = NULL;
+	char __iomem *base, *buffer_ptr;
+	int size = obj->base.size;
+	int i, x = state->base.crtc_x;
+
+	base = ioremap_wc(dev_priv->gtt.mappable_base +
+				i915_gem_obj_ggtt_offset(obj), size);
+	if (prev_x >= 0) {
+		if (buffer != NULL)
+			kfree(buffer);
+		buffer = kzalloc(size, GFP_KERNEL);
+		memcpy(buffer, base, size);
+	}
+
+	/*TODO: replace 4 with something*/
+	buffer_ptr = buffer;
+	x = -x;
+	for (i = 0; i < state->base.crtc_h; i++) {
+		buffer_ptr += x * 4;
+		memcpy(base, buffer_ptr, (state->base.crtc_w - x) * 4);
+		base += (state->base.crtc_w - x) * 4;
+		memset(base, 0, x * 4);
+		buffer_ptr += (state->base.crtc_w - x) * 4;
+	}
+
+	return buffer;
+}
+
 static int
 intel_check_cursor_plane(struct drm_plane *plane,
 			 struct intel_crtc_state *crtc_state,
@@ -13697,8 +13729,11 @@ intel_check_cursor_plane(struct drm_plane *plane,
 	struct drm_crtc *crtc = crtc_state->base.crtc;
 	struct drm_framebuffer *fb = state->base.fb;
 	struct drm_i915_gem_object *obj = intel_fb_obj(fb);
+	enum pipe pipe = to_intel_plane(plane)->pipe;
 	unsigned stride;
 	int ret;
+	static int crtc_prev_x = 0;
+	static char __iomem *org_image = NULL;
 
 	ret = drm_plane_helper_check_update(plane, crtc, fb, &state->src,
 					    &state->dst, &state->clip,
@@ -13719,6 +13754,26 @@ intel_check_cursor_plane(struct drm_plane *plane,
 		return -EINVAL;
 	}
 
+	/*
+	 * There is an issue in CHV PIPE C where we hit underrun on
+	 * -ve value of cursor. To avoid this we are cropping the
+	 *  image for all PIPE C -ve values.
+	 */
+	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C && state->visible &&
+		state->base.crtc_x < 0)
+	    		org_image = vlv_cursor_crop(state, crtc_prev_x);
+	else if (crtc_prev_x < 0) {
+			/* Restore the image back */
+			struct drm_i915_private *dev_priv = obj->base.dev->dev_private;
+			char __iomem *base;
+			int size = obj->base.size;
+			if (org_image != NULL) {
+				base = ioremap_wc(dev_priv->gtt.mappable_base +
+						i915_gem_obj_ggtt_offset(obj), size);
+				memcpy(base, org_image, size);
+			}
+	}
+
 	stride = roundup_pow_of_two(state->base.crtc_w) * 4;
 	if (obj->base.size < stride * state->base.crtc_h) {
 		DRM_DEBUG_KMS("buffer is too small\n");
@@ -13729,6 +13784,14 @@ intel_check_cursor_plane(struct drm_plane *plane,
 		DRM_DEBUG_KMS("cursor cannot be tiled\n");
 		return -EINVAL;
 	}
+
+	if (IS_CHERRYVIEW(plane->dev) && pipe == PIPE_C &&
+	    state->visible && state->base.crtc_x < 0) {
+		crtc_prev_x = state->base.crtc_x;
+		state->base.crtc_x = 0;
+	} else
+		crtc_prev_x = state->base.crtc_x;
+
 
 	return 0;
 }

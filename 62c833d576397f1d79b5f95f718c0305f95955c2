@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "773e564b_54174c34",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-19T22:46:49Z",
+      "side": 1,
+      "message": "The whole structure is completely fragile and will break if someone were to unbind any part of the device(s), i..e via sysfs unbind attribute. We rely on devices being probed in right order and sequentially (so no multithreaded probes for this platform).",
+      "parentUuid": "773e564b_b4aed890",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_14e304ee",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -161,6 +185,29 @@
         "startChar": 10,
         "endLine": 516,
         "endChar": 16
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773e564b_d4235c99",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-19T22:46:49Z",
+      "side": 1,
+      "message": "This is completely wrong, because you allocated with devm (plus other things I mentioned in my review of previosu iteration of this patch).",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 24
       },
       "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

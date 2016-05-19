@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_cbf1957b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T08:46:36Z",
+      "side": 1,
+      "message": "I don\u0027t understand.\nLine 2808 is:\n   flush_work(\u0026task-\u003eauto_release_work);\n\nWhat is the invalid address?",
+      "parentUuid": "d7de225a_4b548541",
+      "range": {
+        "startLine": 2202,
+        "startChar": 0,
+        "endLine": 2203,
+        "endChar": 35
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_b36d588d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 6
@@ -512,6 +536,30 @@
       "side": 1,
       "message": "Done.\n(1) Change suspending\u0027s type to bool.\n(2) Display has suspended, so CMDQ doesn\u0027t need to call display\u0027s callback.",
       "parentUuid": "d7bd42cb_330b08c9",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7de225a_0bdf9de4",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-19T08:46:36Z",
+      "side": 1,
+      "message": "How does the display know that the cmdq \"killed\" its req?\n\nWhy doesn\u0027t this confuse the display driver?",
+      "parentUuid": "d7de225a_0b4e7db1",
       "range": {
         "startLine": 2220,
         "startChar": 6,

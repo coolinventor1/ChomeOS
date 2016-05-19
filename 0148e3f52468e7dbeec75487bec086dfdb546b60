@@ -310,6 +310,30 @@
     },
     {
       "key": {
+        "uuid": "d7de225a_6bb3c1a8",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2203,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-19T12:01:18Z",
+      "side": 1,
+      "message": "When line 2789 set task_state as TASK_STATE_KILLED, auto release work can start to run from line 2169, so line 2203 could be run before line 2808. If we don\u0027t protect it by line 2202, task in line 2808 is destroyed and become an invalid address. (\"task\"-\u003eauto_release_work)",
+      "parentUuid": "d7de225a_cbf1957b",
+      "range": {
+        "startLine": 2202,
+        "startChar": 0,
+        "endLine": 2203,
+        "endChar": 35
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7bd42cb_b36d588d",
         "filename": "drivers/soc/mediatek/mtk-cmdq.c",
         "patchSetId": 6
@@ -560,6 +584,30 @@
       "side": 1,
       "message": "How does the display know that the cmdq \"killed\" its req?\n\nWhy doesn\u0027t this confuse the display driver?",
       "parentUuid": "d7de225a_0b4e7db1",
+      "range": {
+        "startLine": 2220,
+        "startChar": 6,
+        "endLine": 2220,
+        "endChar": 38
+      },
+      "revId": "0148e3f52468e7dbeec75487bec086dfdb546b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7de225a_abb88984",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-19T12:01:18Z",
+      "side": 1,
+      "message": "Done. Remove this condition. After discussed with display owner, it is better to keep flush/callback pair, so we still need to call callback when task is killed.",
+      "parentUuid": "d7de225a_0bdf9de4",
       "range": {
         "startLine": 2220,
         "startChar": 6,

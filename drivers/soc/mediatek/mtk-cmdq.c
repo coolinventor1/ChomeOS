@@ -97,13 +97,6 @@ enum cmdq_thread_index {
 	CMDQ_THR_MAX_COUNT,	/* max */
 };
 
-struct cmdq_command {
-	struct cmdq	*cmdq;
-	u64		engine_flag;
-	void		*base; /* command buffer pointer */
-	size_t		size; /* command buffer size (bytes) */
-};
-
 /*
  * CMDQ_CODE_MOVE:
  *   move value into internal register as mask
@@ -155,14 +148,12 @@ struct cmdq_task {
 	size_t			command_size;
 	u32			num_cmd; /* 2 * number of commands */
 	struct cmdq_thread	*thread;
-	struct cmdq_task_cb	cb; /* callback */
-	/* work item when auto release is used */
-	struct work_struct	auto_release_work;
+	struct cmdq_task_cb	cb;
+	struct work_struct	release_work;
 };
 
 struct cmdq_thread {
 	void __iomem		*base;
-	u32			task_count;
 	struct list_head	task_busy_list;
 	wait_queue_head_t	wait_queue; /* wait task done */
 };
@@ -173,16 +164,14 @@ struct cmdq {
 	u32			irq;
 
 	/*
-	 * task_cache: struct cmdq_task object cache
 	 * task_consume_wait_queue_item: task consuming work
-	 * task_consume_wq: task consuming workqueue
-	 * task_auto_release_wq: auto-release workqueue
+	 * task_consume_wq: task consume workqueue
+	 * task_release_wq: task release workqueue
 	 */
-	struct kmem_cache	*task_cache;
 	struct list_head	task_wait_list;
 	struct work_struct	task_consume_wait_queue_item;
 	struct workqueue_struct	*task_consume_wq;
-	struct workqueue_struct	*task_auto_release_wq;
+	struct workqueue_struct	*task_release_wq;
 
 	struct cmdq_thread	thread[CMDQ_THR_MAX_COUNT];
 	struct mutex		task_mutex;	/* for task list */
@@ -201,25 +190,6 @@ static const struct cmdq_subsys g_subsys[] = {
 	{0x1401, 2},
 	{0x1402, 3},
 };
-
-static int cmdq_clk_enable(struct cmdq *cmdq)
-{
-	struct device *dev = cmdq->dev;
-	int err;
-
-	err = clk_prepare_enable(cmdq->clock);
-	if (err < 0) {
-		dev_err(dev, "prepare and enable clk:%s fail\n",
-			CMDQ_CLK_NAME);
-		return err;
-	}
-	return 0;
-}
-
-static void cmdq_clk_disable(struct cmdq *cmdq)
-{
-	clk_disable_unprepare(cmdq->clock);
-}
 
 static int cmdq_subsys_base_addr_to_id(u32 base_addr)
 {
@@ -241,43 +211,42 @@ static int cmdq_eng_get_thread(u64 flag)
 		return CMDQ_THR_DISP_MISC_IDX;
 }
 
-static void cmdq_task_release_internal(struct cmdq_task *task)
+static void cmdq_task_release(struct cmdq_task *task)
 {
 	struct cmdq *cmdq = task->cmdq;
 
 	mutex_lock(&cmdq->task_mutex);
 	dma_free_coherent(cmdq->dev, task->command_size, task->va_base,
 			  task->mva_base);
-	kmem_cache_free(cmdq->task_cache, task);
+	kfree(task);
 	mutex_unlock(&cmdq->task_mutex);
 }
 
-static struct cmdq_task *cmdq_task_acquire(struct cmdq_command *command,
-					   struct cmdq_task_cb *cb)
+static struct cmdq_task *cmdq_task_acquire(struct cmdq_rec *rec,
+					   struct cmdq_task_cb cb)
 {
-	struct cmdq *cmdq = command->cmdq;
+	struct cmdq *cmdq = rec->cmdq;
 	struct device *dev = cmdq->dev;
 	struct cmdq_task *task;
 
 	mutex_lock(&cmdq->task_mutex);
-	task = kmem_cache_zalloc(cmdq->task_cache, GFP_KERNEL);
+	task = kzalloc(sizeof(*task), GFP_KERNEL);
 	INIT_LIST_HEAD(&task->list_entry);
-	task->va_base = dma_alloc_coherent(dev, command->size, &task->mva_base,
-					   GFP_KERNEL);
+	task->va_base = dma_alloc_coherent(dev, rec->command_size,
+					   &task->mva_base, GFP_KERNEL);
 	if (!task->va_base) {
 		dev_err(dev, "allocate command buffer failed\n");
-		kmem_cache_free(cmdq->task_cache, task);
+		kfree(task);
 		mutex_unlock(&cmdq->task_mutex);
 		return NULL;
 	}
 
 	task->cmdq = cmdq;
-	task->command_size = command->size;
-	task->engine_flag = command->engine_flag;
+	task->command_size = rec->command_size;
+	task->engine_flag = rec->engine_flag;
 	task->task_state = TASK_STATE_WAITING;
-	if (cb)
-		task->cb = *cb;
-	memcpy(task->va_base, command->base, command->size);
+	task->cb = cb;
+	memcpy(task->va_base, rec->buf, rec->command_size);
 	task->num_cmd = task->command_size / sizeof(u32);
 	list_add_tail(&task->list_entry, &cmdq->task_wait_list);
 	mutex_unlock(&cmdq->task_mutex);
@@ -293,21 +262,6 @@ static void cmdq_thread_writel(struct cmdq_thread *thread, u32 value,
 static u32 cmdq_thread_readl(struct cmdq_thread *thread, u32 offset)
 {
 	return readl(thread->base + offset);
-}
-
-static struct cmdq_thread *cmdq_thread_get(struct cmdq *cmdq, int tid)
-{
-	struct cmdq_thread *thread = &cmdq->thread[tid];
-
-	cmdq_clk_enable(cmdq);
-	return thread;
-}
-
-static void cmdq_thread_put(struct cmdq *cmdq, struct cmdq_thread *thread)
-{
-	if (WARN_ON(thread == NULL))
-		return;
-	cmdq_clk_disable(cmdq);
 }
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -385,8 +339,7 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 			&thread->task_busy_list, typeof(*task), list_entry);
 	u32 *prev_task_base;
 
-	/* insert task, and let previous task jump to this task */
-	list_move_tail(&task->list_entry, &thread->task_busy_list);
+	/* let previous task jump to this task */
 	prev_task_base = prev_task->va_base;
 	prev_task_base[prev_task->num_cmd - 1] = CMDQ_JUMP_BY_PA;
 	prev_task_base[prev_task->num_cmd - 2] = task->mva_base;
@@ -403,13 +356,12 @@ static void cmdq_task_remove_wfe(struct cmdq_task *task)
 	u32 *base = task->va_base;
 	int i;
 
-	for (i = 0; i < task->num_cmd; i += 2) {
+	for (i = 0; i < task->num_cmd; i += 2)
 		if (base[i] == wfe_option &&
 		    (base[i + 1] & CMDQ_OP_CODE_MASK) == wfe_op) {
 			base[i] = CMDQ_JUMP_PASS;
 			base[i + 1] = CMDQ_JUMP_BY_OFFSET;
 		}
-	}
 }
 
 static int cmdq_task_exec_async(struct cmdq_task *task,
@@ -421,7 +373,7 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 	spin_lock_irqsave(&cmdq->exec_lock, flags);
 	task->thread = thread;
 	task->task_state = TASK_STATE_BUSY;
-	if (thread->task_count <= 0) {
+	if (list_empty(&thread->task_busy_list)) {
 		if (WARN_ON(cmdq_thread_reset(cmdq, thread) < 0)) {
 			spin_unlock_irqrestore(&cmdq->exec_lock, flags);
 			return -EFAULT;
@@ -438,7 +390,6 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 
 		list_move_tail(&task->list_entry,
 			       &thread->task_busy_list);
-		thread->task_count = 1;
 
 		/* enable HW thread */
 		cmdq_thread_writel(thread, CMDQ_THR_ENABLED,
@@ -464,12 +415,6 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 			/* set to task directly */
 			cmdq_thread_writel(thread, task->mva_base,
 					   CMDQ_THR_CURR_ADDR_OFFSET);
-			cmdq_thread_writel(thread,
-					   task->mva_base + task->command_size,
-					   CMDQ_THR_END_ADDR_OFFSET);
-			list_move_tail(&task->list_entry,
-				       &thread->task_busy_list);
-			thread->task_count++;
 		} else {
 			cmdq_task_insert_into_thread(task);
 
@@ -478,12 +423,11 @@ static int cmdq_task_exec_async(struct cmdq_task *task,
 				cmdq_task_remove_wfe(task);
 
 			smp_mb(); /* modify jump before enable thread */
-			cmdq_thread_writel(thread,
-					   task->mva_base + task->command_size,
-					   CMDQ_THR_END_ADDR_OFFSET);
-			thread->task_count++;
 		}
 
+		cmdq_thread_writel(thread, task->mva_base + task->command_size,
+				   CMDQ_THR_END_ADDR_OFFSET);
+		list_move_tail(&task->list_entry, &thread->task_busy_list);
 		cmdq_thread_resume(thread);
 	}
 	spin_unlock_irqrestore(&cmdq->exec_lock, flags);
@@ -512,7 +456,6 @@ static void cmdq_handle_error_done(struct cmdq *cmdq,
 		}
 		task->task_state = TASK_STATE_DONE;
 		list_del(&task->list_entry);
-		thread->task_count--;
 	}
 
 	if (curr_task) {
@@ -526,13 +469,12 @@ static void cmdq_handle_error_done(struct cmdq *cmdq,
 		else
 			task->task_state = TASK_STATE_DONE;
 		list_del(&curr_task->list_entry);
-		thread->task_count--;
 	}
 
 	wake_up(&thread->wait_queue);
 }
 
-static void cmdq_handle_irq(struct cmdq *cmdq, int tid)
+static void cmdq_thread_irq_handler(struct cmdq *cmdq, int tid)
 {
 	struct device *dev = cmdq->dev;
 	struct cmdq_thread *thread = &cmdq->thread[tid];
@@ -610,7 +552,8 @@ static void cmdq_consume_waiting_list(struct work_struct *work)
 		if (err_bits & disp_mask & candidate_tid)
 			continue;
 
-		thread = cmdq_thread_get(cmdq, candidate_tid);
+		WARN_ON(clk_prepare_enable(cmdq->clock) < 0);
+		thread = &cmdq->thread[candidate_tid];
 		err = cmdq_task_exec_async(task, thread);
 		if (err < 0) {
 			dev_warn(dev, "start task fail. wait\n");
@@ -629,14 +572,14 @@ static void cmdq_consume_waiting_list(struct work_struct *work)
 	mutex_unlock(&cmdq->task_mutex);
 }
 
-static int cmdq_task_submit_async(struct cmdq_command *command,
+static int cmdq_task_submit_async(struct cmdq_rec *rec,
 				  struct cmdq_task **task_out,
-				  struct cmdq_task_cb *cb)
+				  struct cmdq_task_cb cb)
 {
-	struct cmdq *cmdq = command->cmdq;
+	struct cmdq *cmdq = rec->cmdq;
 
 	/* creates a new task and put into tail of waiting list */
-	*task_out = cmdq_task_acquire(command, cb);
+	*task_out = cmdq_task_acquire(rec, cb);
 	if (!(*task_out))
 		return -EFAULT;
 	/* Do consumption here to gain some time if HW thread is available. */
@@ -685,13 +628,11 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 		cmdq_handle_error_done(cmdq, thread, false);
 	cmdq_thread_writel(thread, ~irq_flag, CMDQ_THR_IRQ_STATUS_OFFSET);
 
-	/* success after handling pending irq */
 	if (task->task_state == TASK_STATE_DONE) {
 		cmdq_thread_resume(thread);
 		return 0;
 	}
 
-	/* error in this task */
 	if (task->task_state == TASK_STATE_ERROR) {
 		if (next_task) /* move to next task */
 			cmdq_thread_writel(thread, next_task->mva_base,
@@ -727,8 +668,17 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	}
 
 	list_del(&task->list_entry);
-	thread->task_count--;
 	cmdq_thread_resume(thread);
+
+	/* call cb here to prevent lock */
+	if (task->cb.cb) {
+		struct cmdq_cb_data cmdq_cb_data;
+
+		cmdq_cb_data.err = true;
+		cmdq_cb_data.data = task->cb.data;
+		task->cb.cb(cmdq_cb_data);
+	}
+
 	return -ECANCELED;
 }
 
@@ -742,7 +692,7 @@ static int cmdq_task_wait_result(struct cmdq_task *task)
 	spin_lock_irqsave(&cmdq->exec_lock, flags);
 	if (task->task_state != TASK_STATE_DONE)
 		err = cmdq_task_handle_error_result(task);
-	if (thread->task_count <= 0)
+	if (list_empty(&thread->task_busy_list))
 		cmdq_thread_disable(cmdq, thread);
 	spin_unlock_irqrestore(&cmdq->exec_lock, flags);
 	return err;
@@ -796,26 +746,20 @@ static int cmdq_task_wait_and_release(struct cmdq_task *task)
 	int err = cmdq_task_wait_done(task);
 
 	/* release regardless of success or not */
-	cmdq_thread_put(task->cmdq, task->thread);
-	cmdq_task_release_internal(task);
+	if (task->thread != NULL)
+		clk_disable_unprepare(task->cmdq->clock);
+	else
+		WARN_ON(1);
+	cmdq_task_release(task);
 	return err;
 }
 
-static void cmdq_auto_release(struct work_struct *work_item)
+static void cmdq_task_wait_release_work(struct work_struct *work_item)
 {
 	struct cmdq_task *task = container_of(work_item, struct cmdq_task,
-					      auto_release_work);
+					      release_work);
 	struct cmdq *cmdq = task->cmdq;
-	struct cmdq_task_cb cb = task->cb;
 	int err = cmdq_task_wait_and_release(task);
-	struct cmdq_cb_data cmdq_cb_data;
-
-	/* isr fail, so call cb here to prevent lock */
-	if (err < 0 && cb.cb) {
-		cmdq_cb_data.err = true;
-		cmdq_cb_data.data = cb.data;
-		cb.cb(cmdq_cb_data);
-	}
 
 	/* prevent no more flush or interrupt to consume waiting tasks */
 	if (err < 0)
@@ -823,7 +767,7 @@ static void cmdq_auto_release(struct work_struct *work_item)
 			   &cmdq->task_consume_wait_queue_item);
 }
 
-static void cmdq_task_auto_release(struct cmdq_task *task)
+static void cmdq_task_wait_release_schedule(struct cmdq_task *task)
 {
 	struct cmdq *cmdq = task->cmdq;
 
@@ -831,48 +775,8 @@ static void cmdq_task_auto_release(struct cmdq_task *task)
 	 * the work item is embeded in task already
 	 * but we need to initialized it
 	 */
-	INIT_WORK(&task->auto_release_work, cmdq_auto_release);
-	queue_work(cmdq->task_auto_release_wq, &task->auto_release_work);
-}
-
-static int cmdq_task_submit(struct cmdq_command *command)
-{
-	struct device *dev = command->cmdq->dev;
-	int err;
-	struct cmdq_task *task;
-
-	err = cmdq_task_submit_async(command, &task, NULL);
-	if (err < 0) {
-		dev_err(dev, "cmdq_task_submit_async failed=%d\n", err);
-		return err;
-	}
-	err = cmdq_task_wait_and_release(task);
-	if (err < 0)
-		dev_err(dev, "task(0x%p) wait fail\n", task);
-	return err;
-}
-
-static int cmdq_remove(struct platform_device *pdev)
-{
-	struct cmdq *cmdq = platform_get_drvdata(pdev);
-	struct cmdq_task *task, *tmp;
-
-	destroy_workqueue(cmdq->task_consume_wq);
-	cmdq->task_consume_wq = NULL;
-	destroy_workqueue(cmdq->task_auto_release_wq);
-	cmdq->task_auto_release_wq = NULL;
-
-	/* release task_wait_list */
-	list_for_each_entry_safe(task, tmp, &cmdq->task_wait_list, list_entry) {
-		dma_free_coherent(cmdq->dev, task->command_size, task->va_base,
-				  task->mva_base);
-		list_del(&task->list_entry);
-		kmem_cache_free(cmdq->task_cache, task);
-	}
-
-	kmem_cache_destroy(cmdq->task_cache);
-	cmdq->task_cache = NULL;
-	return 0;
+	INIT_WORK(&task->release_work, cmdq_task_wait_release_work);
+	queue_work(cmdq->task_release_wq, &task->release_work);
 }
 
 static irqreturn_t cmdq_irq_handler(int irq, void *dev)
@@ -891,41 +795,11 @@ static irqreturn_t cmdq_irq_handler(int irq, void *dev)
 	while (irq_status) {
 		i = ffs(irq_status) - 1;
 		irq_status &= ~BIT(i);
-		cmdq_handle_irq(cmdq, i);
+		cmdq_thread_irq_handler(cmdq, i);
 	}
 
 	queue_work(cmdq->task_consume_wq, &cmdq->task_consume_wait_queue_item);
 	return IRQ_HANDLED;
-}
-
-static int cmdq_initialize(struct cmdq *cmdq)
-{
-	int i;
-
-	mutex_init(&cmdq->task_mutex);
-	spin_lock_init(&cmdq->exec_lock);
-	init_waitqueue_head(&cmdq->thread_dispatch_queue);
-	cmdq->task_cache = kmem_cache_create(
-			CMDQ_DRIVER_DEVICE_NAME "_task",
-			sizeof(struct cmdq_task), __alignof__(struct cmdq_task),
-			SLAB_POISON | SLAB_HWCACHE_ALIGN | SLAB_RED_ZONE, NULL);
-	INIT_LIST_HEAD(&cmdq->task_wait_list);
-	INIT_WORK(&cmdq->task_consume_wait_queue_item,
-		  cmdq_consume_waiting_list);
-	cmdq->task_auto_release_wq = alloc_ordered_workqueue(
-			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI, "cmdq_auto_release");
-	cmdq->task_consume_wq = alloc_ordered_workqueue(
-			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI, "cmdq_task");
-
-	/* initialize cmdq thread */
-	for (i = 0; i < ARRAY_SIZE(cmdq->thread); i++) {
-		cmdq->thread[i].base = cmdq->base + CMDQ_THR_BASE +
-				CMDQ_THR_SHIFT * i;
-		init_waitqueue_head(&cmdq->thread[i].wait_queue);
-		INIT_LIST_HEAD(&cmdq->thread[i].task_busy_list);
-	}
-
-	return 0;
 }
 
 static int cmdq_rec_realloc_cmd_buffer(struct cmdq_rec *rec, size_t size)
@@ -1061,8 +935,7 @@ int cmdq_rec_clear_event(struct cmdq_rec *rec, enum cmdq_event event)
 }
 EXPORT_SYMBOL(cmdq_rec_clear_event);
 
-static int cmdq_rec_fill_command(struct cmdq_rec *rec,
-				 struct cmdq_command *command)
+static int cmdq_rec_finalize(struct cmdq_rec *rec)
 {
 	if (!rec->finalized) {
 		int err;
@@ -1082,42 +955,52 @@ static int cmdq_rec_fill_command(struct cmdq_rec *rec,
 		rec->finalized = true;
 	}
 
-	command->cmdq = rec->cmdq;
-	command->engine_flag = rec->engine_flag;
-	command->base = rec->buf;
-	command->size = rec->command_size;
+	return 0;
+}
+
+static int _cmdq_rec_flush(struct cmdq_rec *rec, struct cmdq_task **task_out,
+			   cmdq_async_flush_cb cb, void *data)
+{
+	struct cmdq_task_cb task_cb;
+	int err = cmdq_rec_finalize(rec);
+
+	if (err < 0)
+		return err;
+
+	if (cb) {
+		task_cb.cb = cb;
+		task_cb.data = data;
+	} else {
+		task_cb.cb = NULL;
+		task_cb.data = NULL;
+	}
+	err = cmdq_task_submit_async(rec, task_out, task_cb);
+	if (err < 0)
+		return err;
+
 	return 0;
 }
 
 int cmdq_rec_flush(struct cmdq_rec *rec)
 {
-	int err;
-	struct cmdq_command command;
+	struct cmdq_task *task;
+	int err = _cmdq_rec_flush(rec, &task, NULL, NULL);
 
-	err = cmdq_rec_fill_command(rec, &command);
 	if (err < 0)
 		return err;
-	return cmdq_task_submit(&command);
+	return cmdq_task_wait_and_release(task);
 }
 EXPORT_SYMBOL(cmdq_rec_flush);
 
 int cmdq_rec_flush_async(struct cmdq_rec *rec, cmdq_async_flush_cb cb,
 			 void *data)
 {
-	int err;
-	struct cmdq_command command;
 	struct cmdq_task *task;
-	struct cmdq_task_cb task_cb;
+	int err = _cmdq_rec_flush(rec, &task, cb, data);
 
-	err = cmdq_rec_fill_command(rec, &command);
 	if (err < 0)
 		return err;
-	task_cb.cb = cb;
-	task_cb.data = data;
-	err = cmdq_task_submit_async(&command, &task, &task_cb);
-	if (err < 0)
-		return err;
-	cmdq_task_auto_release(task);
+	cmdq_task_wait_release_schedule(task);
 	return 0;
 }
 EXPORT_SYMBOL(cmdq_rec_flush_async);
@@ -1128,6 +1011,53 @@ void cmdq_rec_destroy(struct cmdq_rec *rec)
 	kfree(rec);
 }
 EXPORT_SYMBOL(cmdq_rec_destroy);
+
+static int cmdq_initialize(struct cmdq *cmdq)
+{
+	int i;
+
+	mutex_init(&cmdq->task_mutex);
+	spin_lock_init(&cmdq->exec_lock);
+	init_waitqueue_head(&cmdq->thread_dispatch_queue);
+	INIT_LIST_HEAD(&cmdq->task_wait_list);
+	INIT_WORK(&cmdq->task_consume_wait_queue_item,
+		  cmdq_consume_waiting_list);
+	cmdq->task_release_wq = alloc_ordered_workqueue(
+			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI,
+			"cmdq_task_wait_release");
+	cmdq->task_consume_wq = alloc_ordered_workqueue(
+			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI,
+			"cmdq_task_consume_waiting_list");
+
+	for (i = 0; i < ARRAY_SIZE(cmdq->thread); i++) {
+		cmdq->thread[i].base = cmdq->base + CMDQ_THR_BASE +
+				CMDQ_THR_SHIFT * i;
+		init_waitqueue_head(&cmdq->thread[i].wait_queue);
+		INIT_LIST_HEAD(&cmdq->thread[i].task_busy_list);
+	}
+
+	return 0;
+}
+
+static int cmdq_remove(struct platform_device *pdev)
+{
+	struct cmdq *cmdq = platform_get_drvdata(pdev);
+	struct cmdq_task *task, *tmp;
+
+	destroy_workqueue(cmdq->task_consume_wq);
+	cmdq->task_consume_wq = NULL;
+	destroy_workqueue(cmdq->task_release_wq);
+	cmdq->task_release_wq = NULL;
+
+	list_for_each_entry_safe(task, tmp, &cmdq->task_wait_list, list_entry) {
+		dma_free_coherent(cmdq->dev, task->command_size, task->va_base,
+				  task->mva_base);
+		list_del(&task->list_entry);
+		kfree(task);
+	}
+
+	return 0;
+}
 
 static int cmdq_probe(struct platform_device *pdev)
 {
@@ -1158,7 +1088,6 @@ static int cmdq_probe(struct platform_device *pdev)
 	dev_dbg(dev, "cmdq device: addr:0x%p, va:0x%p, irq:%d\n",
 		dev, cmdq->base, cmdq->irq);
 
-	/* init cmdq and save to device private data */
 	err = cmdq_initialize(cmdq);
 	if (err < 0) {
 		dev_err(dev, "failed to init cmdq\n");

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_a4e0770c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "which platform drivers and CPU driver?\nIn other words, please reference a unique driver name I can find in the source code. (either a file name or module name)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "13c3bdc40abc8bf5ee2a53347f0858eb1ce0778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_c4e3f317",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "Sreedhar, can this be updated too please?",
+      "revId": "13c3bdc40abc8bf5ee2a53347f0858eb1ce0778d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

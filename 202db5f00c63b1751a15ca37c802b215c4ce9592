@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "773e564b_b4d9f865",
+        "filename": "include/net/sock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-05-19T23:13:43Z",
+      "side": 1,
+      "message": "we\u0027re pretty good using git blame, we can figure out where it came from if needed.  We don\u0027t generally mark our changes with CHROMIUM configs in the code.",
+      "parentUuid": "773e564b_c90ae911",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_07c7cd78",
         "filename": "net/core/sock.c",
         "patchSetId": 1

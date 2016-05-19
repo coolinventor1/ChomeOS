@@ -2,6 +2,200 @@
   "comments": [
     {
       "key": {
+        "uuid": "1716fa8f_47b545de",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "can this be static? (I\u0027m assuming it can)",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_47dee51f",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "remove all uses of volatile. I don\u0027t see any need for them in this driver.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_84a29b0d",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "Is there any requirement that DMA or FIFO not be active when resetting the FIFO? or will alsa core make sure that\u0027s true?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_e461cfc6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "This comment gives me hope! :) But I still have questions. :D\n\n1) What is \"dynamically calculated\"? I\u0027m assuming it\u0027s referring to \"10\" that is hard coded.\n\n2) Why can\u0027t we poll the DMA engine to see if it\u0027s active?\n\n3) Can this code use msleep() instead?  If it\u0027s called from interrupt context, the answer is No.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_a7c51952",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "remove volatile - readl()/writel() take care of this.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_e42f0f78",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "two general issues:\n1) no comment explaining why mdelay(10) is necessary. 10ms is a long time to be sitting here and monopolizing a CPU.\n\n2) potential for \"MMIO posted write\" problems.\n   See section 4 of https://kernel.org/doc/ols/2002/ols2002-pages-183-190.pdf.\n\nPosted writes might not be a problem for IPQ4019 but it\u0027s a good practice to not code this way.",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_a40cf72b",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "please split into at least two or three lines of code.\n   foo \u003d readl()\n   foo |\u003d ADSS_MBOX...;\n   writel(foo, mbox_reg + ...);",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 47
+      },
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_847bbb67",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "same as above: please split into 3 lines.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 47
+      },
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_24a767d2",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "What Dmitry said - move the intr_enable function into this file and declare it static. No other file should be touching mbox interrupt stuff.\n\nAnd please give it a shorter name. :)",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_a47b5714",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "Before releasing this memory, have to make sure DMA has actually stopped. Disabling interrupts is good but not sufficient.\n\nIf an IOMMU loses acceess to mappings in use by DMA, the system is going to \"have a bad day\".",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_3165eb10",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 5
@@ -234,6 +428,24 @@
       "writtenOn": "2016-05-18T22:33:52Z",
       "side": 1,
       "message": "Volatile why?",
+      "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_046b4b77",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-19T00:33:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be declared volatile. readl/writel will take care of that.",
+      "parentUuid": "1716fa8f_f1051307",
       "revId": "4b0c7811aa4086a1b05633f90a4c3261bb375f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -740,8 +740,12 @@ mwifiex_shutdown_drv(struct mwifiex_adapter *adapter)
 int mwifiex_dnld_fw(struct mwifiex_adapter *adapter,
 		    struct mwifiex_fw_image *pmfw)
 {
-	int ret;
+	int ret = 0;
 	u32 poll_num = 1;
+	struct sdio_mmc_card *card = adapter->card;
+
+	if (adapter->iface_type == MWIFIEX_SDIO)
+		sdio_claim_host(card->func);
 
 	if (adapter->if_ops.check_fw_status) {
 		adapter->winner = 0;
@@ -751,7 +755,8 @@ int mwifiex_dnld_fw(struct mwifiex_adapter *adapter,
 		if (!ret) {
 			mwifiex_dbg(adapter, MSG,
 				    "WLAN FW already running! Skip FW dnld\n");
-			return 0;
+			ret = 0;
+			goto release_host;
 		}
 
 		poll_num = MAX_FIRMWARE_POLL_TRIES;
@@ -770,7 +775,7 @@ int mwifiex_dnld_fw(struct mwifiex_adapter *adapter,
 		if (ret) {
 			mwifiex_dbg(adapter, ERROR,
 				    "prog_fw failed ret=%#x\n", ret);
-			return ret;
+			goto release_host
 		}
 	}
 
@@ -780,6 +785,10 @@ poll_fw:
 	if (ret)
 		mwifiex_dbg(adapter, ERROR,
 			    "FW failed to be active in time\n");
+
+release_host:
+	if (adapter->iface_type == MWIFIEX_SDIO)
+		sdio_release_host(card->func);
 
 	return ret;
 }

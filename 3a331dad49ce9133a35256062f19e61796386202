@@ -22,6 +22,30 @@
       "revId": "3a331dad49ce9133a35256062f19e61796386202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_f640204c",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T14:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_093f69a2",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 4
+      },
+      "revId": "3a331dad49ce9133a35256062f19e61796386202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

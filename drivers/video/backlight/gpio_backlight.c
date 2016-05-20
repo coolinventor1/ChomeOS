@@ -38,6 +38,11 @@ static int gpio_backlight_update_status(struct backlight_device *bl)
 	    bl->props.state & (BL_CORE_SUSPENDED | BL_CORE_FBBLANK))
 		brightness = 0;
 
+	if (brightness == 0) {
+		printk("YKK ERROR: don't turn off the backlight for hack\n");
+		return 0;
+	}
+
 	gpio_set_value_cansleep(gbl->gpio,
 				brightness ? gbl->active : !gbl->active);
 

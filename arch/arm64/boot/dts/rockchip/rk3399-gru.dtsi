@@ -458,6 +458,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&bl_en>;
 		gpios = <&gpio1 17 GPIO_ACTIVE_HIGH>;
+		default-on;
 	};
 
 	edp_panel: edp-panel {

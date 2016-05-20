@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_d63b24d7",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T14:55:28Z",
+      "side": 1,
+      "message": "These can\u0027t be clubbed. Audio subsystem contains many blocks. I2S/PCM/S/PDIF/TDM. this has to be done in sequence. First Audio block should be brought out of reset \nfollowed by the interfaces. so we can\u0027t merge this to single function.",
+      "parentUuid": "97daeaa7_891fd958",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_d7dbfe26",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3

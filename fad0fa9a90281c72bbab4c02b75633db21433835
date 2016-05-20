@@ -22,6 +22,30 @@
       "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_16fbdc87",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-05-20T05:30:52Z",
+      "side": 1,
+      "message": "Yes. if pdev_set_param is failed, then ATH10K_FLAG_BTCOEX should not be set/cleared.",
+      "parentUuid": "773e564b_54df4ce3",
+      "range": {
+        "startLine": 2171,
+        "startChar": 0,
+        "endLine": 2174,
+        "endChar": 2
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

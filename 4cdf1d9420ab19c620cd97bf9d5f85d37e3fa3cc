@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "97daeaa7_891fd958",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-20T00:35:07Z",
+      "side": 1,
+      "message": "That\u0027s good the HW team did. Please ask them why they suggested this and add that as a comment here.\n\nplease also ask them if the audio_blk_rst() and glb_i2s_reset() be done at the same time and use just one 5ms delay?\n\n(that means the two functions get merged into one function and there is only one mdelay(5) call.)",
+      "parentUuid": "d7bd42cb_d39f346b",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_d7dbfe26",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3
@@ -166,6 +184,24 @@
       "side": 1,
       "message": "Why did HW team suggest adding the mdelay(5)?\nA short comment explaining the race will help here in case 5ms isn\u0027t long enough OR something changes that would allow us to make this 1ms.",
       "parentUuid": "d7bd42cb_937e9c05",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97daeaa7_c919d174",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-20T00:35:07Z",
+      "side": 1,
+      "message": "Done - not the most informative comment but someone with a scope could verify.",
+      "parentUuid": "1716fa8f_b1a8bbeb",
       "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -265,6 +301,24 @@
       "writtenOn": "2016-05-17T21:00:00Z",
       "side": 1,
       "message": "Comment doesn\u0027t make sense. Is this a statement? e.g. I2S _is_ in reset?\nIf it\u0027s just repeating what \"glb_i2s_reset(1)\" means, can be removed.",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97daeaa7_a9761d91",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-20T00:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7e8ce66_f7c5e250",
       "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "37793e74_7606d013",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_54174c34",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_b61f8858",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_b4aed890",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_14e304ee",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2016-05-19T22:29:29Z",
       "side": 1,
       "message": "change to void",
+      "range": {
+        "startLine": 266,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 10
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_d614043f",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_14e304ee",
       "range": {
         "startLine": 266,
         "startChar": 7,
@@ -95,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_f6190074",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_94c6345b",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 17
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_5443cca2",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -106,6 +202,24 @@
       "writtenOn": "2016-05-19T22:29:29Z",
       "side": 1,
       "message": "Is anyone outside of this driver touching this register?\n\nIf not, the driver should cache this value and always just writel() the new value. Way more efficient than reading this from HW (even within the same SoC since it is effectively a cache miss).\n\nOnly the code in ipq4019_mbox_intr_disable(), ipq4019_mbox_intr_en(), and probe (initialize the cache) needs to change.",
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_96fb6c22",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "This should be read from the HW. Once the PCM stream is closed in pcm close call back . mbox_dma_release is invoked and subsequently mbox_intr_disable() is called. This register holds other status as well.",
+      "parentUuid": "773e564b_5443cca2",
       "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -129,6 +243,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_160f5c29",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_b4e7b8f6",
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54d98c2d",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -146,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_360c5832",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_54d98c2d",
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_89a941f1",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -157,6 +307,30 @@
       "writtenOn": "2016-05-19T22:29:29Z",
       "side": 1,
       "message": "sorry...missed some before: please rename chan",
+      "range": {
+        "startLine": 506,
+        "startChar": 10,
+        "endLine": 506,
+        "endChar": 15
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_762df097",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_89a941f1",
       "range": {
         "startLine": 506,
         "startChar": 10,
@@ -192,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_961a8c69",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_29b6f54d",
+      "range": {
+        "startLine": 516,
+        "startChar": 10,
+        "endLine": 516,
+        "endChar": 16
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_d4235c99",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 9
@@ -203,6 +401,30 @@
       "writtenOn": "2016-05-19T22:46:49Z",
       "side": 1,
       "message": "This is completely wrong, because you allocated with devm (plus other things I mentioned in my review of previosu iteration of this patch).",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 24
+      },
+      "revId": "62c833d576397f1d79b5f95f718c0305f95955c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_5609d420",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-20T18:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773e564b_d4235c99",
       "range": {
         "startLine": 620,
         "startChar": 0,

@@ -14,6 +14,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
@@ -78,6 +79,7 @@
 struct rockchip_emmc_phy {
 	unsigned int	reg_offset;
 	struct regmap	*reg_base;
+	struct clk	*sdclk;
 };
 
 static int rockchip_emmc_phy_power(struct rockchip_emmc_phy *rk_phy,
@@ -170,13 +172,36 @@ static int rockchip_emmc_phy_power_off(struct phy *phy)
 static int rockchip_emmc_phy_power_on(struct phy *phy)
 {
 	struct rockchip_emmc_phy *rk_phy = phy_get_drvdata(phy);
+	int freqsel = PHYCTRL_FREQSEL_200M;
 	int ret = 0;
 
-	/* DLL operation: 200 MHz */
+	if (rk_phy->sdclk) {
+		unsigned long rate = clk_get_rate(rk_phy->sdclk);
+
+		switch (rate) {
+		case 0 ... 74999999:
+			/* Nominal  50 MHz */
+			freqsel = PHYCTRL_FREQSEL_50M;
+			break;
+		case 75000000 ... 124999999:
+			/* Nominal 100 MHz */
+			freqsel = PHYCTRL_FREQSEL_100M;
+			break;
+		case 125000000 ... 174999999:
+			/* Nominal 150 MHz */
+			freqsel = PHYCTRL_FREQSEL_150M;
+			break;
+		default:
+			if (rate > 200000000)
+				pr_warn("%s: Unsupported rate: %lu\n",
+					 __func__, rate);
+			break;
+		};
+	}
+
 	regmap_write(rk_phy->reg_base,
 		     rk_phy->reg_offset + GRF_EMMCPHY_CON0,
-		     HIWORD_UPDATE(PHYCTRL_FREQSEL_200M,
-				   PHYCTRL_FREQSEL_MASK,
+		     HIWORD_UPDATE(freqsel, PHYCTRL_FREQSEL_MASK,
 				   PHYCTRL_FREQSEL_SHIFT));
 
 	/* Drive impedance: 50 Ohm */
@@ -235,6 +260,13 @@ static int rockchip_emmc_phy_probe(struct platform_device *pdev)
 	rk_phy = devm_kzalloc(dev, sizeof(*rk_phy), GFP_KERNEL);
 	if (!rk_phy)
 		return -ENOMEM;
+
+	rk_phy->sdclk = devm_clk_get(&pdev->dev, "sdclk");
+	if (IS_ERR(rk_phy->sdclk)) {
+		if (PTR_ERR(rk_phy->sdclk) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+		rk_phy->sdclk = NULL;
+	}
 
 	if (of_property_read_u32(dev->of_node, "reg", &reg_offset)) {
 		dev_err(dev, "missing reg property in node %s\n",

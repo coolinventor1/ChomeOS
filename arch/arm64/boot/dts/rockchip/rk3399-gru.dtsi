@@ -408,6 +408,8 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pp3300_disp_en>;
 
+		regulator-always-on;			// TODO: for bringup???
+		regulator-boot-on;			// TODO: for bringup???
 		enable-active-high;
 
 		gpio = <&gpio4 27 GPIO_ACTIVE_HIGH>;

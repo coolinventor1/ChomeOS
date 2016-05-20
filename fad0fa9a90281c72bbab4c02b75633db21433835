@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "97daeaa7_eccca3cf",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1117131
+      },
+      "writtenOn": "2016-05-20T06:56:54Z",
+      "side": 1,
+      "message": "not a good idea using the chip rev for default enable/disable purpose.  how about create a configurable flag like other features.",
+      "range": {
+        "startLine": 1814,
+        "startChar": 8,
+        "endLine": 1814,
+        "endChar": 24
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54df4ce3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

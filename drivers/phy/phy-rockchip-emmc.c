@@ -175,7 +175,7 @@ static int rockchip_emmc_phy_power_on(struct phy *phy)
 	/* DLL operation: 200 MHz */
 	regmap_write(rk_phy->reg_base,
 		     rk_phy->reg_offset + GRF_EMMCPHY_CON0,
-		     HIWORD_UPDATE(PHYCTRL_FREQSEL_200M,
+		     HIWORD_UPDATE(PHYCTRL_FREQSEL_150M,
 				   PHYCTRL_FREQSEL_MASK,
 				   PHYCTRL_FREQSEL_SHIFT));
 

@@ -312,7 +312,7 @@
 		clocks = <&cru SCLK_EMMC>, <&cru ACLK_EMMC>;
 		clock-names = "clk_xin", "clk_ahb";
 		assigned-clocks = <&cru SCLK_EMMC>;
-		assigned-clock-rates = <200000000>;
+		assigned-clock-rates = <150000000>;
 		phys = <&emmc_phy>;
 		phy-names = "phy_arasan";
 		status = "disabled";

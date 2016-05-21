@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97daeaa7_326bb111",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-21T16:46:06Z",
+      "side": 1,
+      "message": "Don\u0027t you need to check for overflows here?",
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97daeaa7_526e2521",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-21T16:46:06Z",
+      "side": 1,
+      "message": "What if total is INT_MAX - 2 and k_tmp_len is 3? I think the proper check should be:\n\nif (total \u003c k_tmp-\u003elen || total \u003e INT_MAX) {\n        ...\n}\n\nYou also do not account properly for alignment rounding maybe? Not sure about that...",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97daeaa7_92789de1",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-21T16:46:06Z",
+      "side": 1,
+      "message": "How do we ensure that we will not overflow these buffers?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 44
+      },
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

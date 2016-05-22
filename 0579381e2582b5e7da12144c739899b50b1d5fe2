@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97daeaa7_3271f1ce",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-05-22T01:08:51Z",
+      "side": 1,
+      "message": "Why do you beed this?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "0579381e2582b5e7da12144c739899b50b1d5fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

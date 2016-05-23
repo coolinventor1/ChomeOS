@@ -86,6 +86,14 @@
 					bias-pull,down;
 			};
 
+			bt_pins: bt_mux {
+				bt_reset {
+					function = "bt_rst";
+					pins = "gpio42";
+					output-high;
+				};
+			};
+
 			spi_0_pins: spi_0_pinmux {
 				pinmux {
 					function = "blsp_spi0";
@@ -504,6 +512,12 @@
 			pinctrl-names = "default";
 			vqmmc-supply = <&vccq_sd0>;
 			non-removable;
+		};
+
+		bluetooth: bluetooth@0 {
+			status = "ok";
+			pinctrl-0 = <&bt_pins>;
+			pinctrl-names = "default";
 		};
 
 		gpio_keys {

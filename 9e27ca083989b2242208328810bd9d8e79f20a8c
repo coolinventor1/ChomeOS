@@ -19,6 +19,42 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_5bd4e35b",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-23T17:47:51Z",
+      "side": 1,
+      "message": "It would be caught by the check in the for loop below, but let\u0027s just move the overflow check to this first for loop and not do it a second time.",
+      "parentUuid": "97daeaa7_326bb111",
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_bbe7274b",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-23T17:47:51Z",
+      "side": 1,
+      "message": "Assuming we overflow here we\u0027ll just end up not resetting alignment to 1 below. So we\u0027ll do the same calculation in the second for loop and catch the overflow there.\n\nIf we\u0027re already doing a total size calculation here though, maybe we should just move the overflow check to this first for loop and be done with it.",
+      "parentUuid": "97daeaa7_326bb111",
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_526e2521",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 2
@@ -42,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_7b38bf8b",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-23T17:47:51Z",
+      "side": 1,
+      "message": "You\u0027re right, the alignment patch here is local to our tree and I didn\u0027t take the alignment into account.",
+      "parentUuid": "97daeaa7_526e2521",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_92789de1",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 2
@@ -53,6 +113,30 @@
       "writtenOn": "2016-05-21T16:46:06Z",
       "side": 1,
       "message": "How do we ensure that we will not overflow these buffers?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 44
+      },
+      "revId": "9e27ca083989b2242208328810bd9d8e79f20a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_de8461c8",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-23T17:47:51Z",
+      "side": 1,
+      "message": "The check used to be against total (total was compared against bufsiz instead of INT_MAX) but we should probably pick \"spi: spidev: only use up TX/RX bounce buffer space when needed\"",
+      "parentUuid": "97daeaa7_92789de1",
       "range": {
         "startLine": 288,
         "startChar": 0,

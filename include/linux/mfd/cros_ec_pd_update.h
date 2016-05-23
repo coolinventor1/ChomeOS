@@ -82,4 +82,7 @@ enum cros_ec_pd_find_update_firmware_result {
  */
 #define PD_UPDATE_CHECK_DELAY msecs_to_jiffies(2000)
 
+void cros_ec_pd_notify_register(void (*callback)(u32, void *), void *dev_id);
+void cros_ec_pd_notify_unregister(void);
+
 #endif /* __LINUX_MFD_CROS_EC_H */

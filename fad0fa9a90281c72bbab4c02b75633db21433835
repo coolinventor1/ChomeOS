@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_1b717bcd",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-05-23T16:00:08Z",
+      "side": 1,
+      "message": "zhifeng,\n  thats a good point.\nRaj,\n  the WMI_SERVICE_COEX_GPIO indicates tha FW supports the COEX GPIO, the ATH10K_FLAG_BTCOEX indicates that the user wants to enable it. so It is not clear why we need to check the chip revision ?  whatwould it take to fix it properly ?",
+      "parentUuid": "37793e74_d68324de",
+      "range": {
+        "startLine": 1814,
+        "startChar": 8,
+        "endLine": 1814,
+        "endChar": 24
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54df4ce3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

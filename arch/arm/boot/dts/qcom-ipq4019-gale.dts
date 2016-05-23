@@ -86,6 +86,13 @@
 					bias-pull,down;
 			};
 
+			bt_pins: bt_mux {
+				bt_reset {
+					pins = "gpio42";
+					bias-pull,up;
+				};
+			};
+
 			spi_0_pins: spi_0_pinmux {
 				pinmux {
 					function = "blsp_spi0";

@@ -16,6 +16,24 @@
       "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_79496350",
+        "filename": "drivers/gpu/arm/midgard/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-23T13:04:44Z",
+      "side": 0,
+      "message": "Okay, Done",
+      "parentUuid": "37793e74_3987ebc9",
+      "revId": "deecedee47c8c3674a0eaa418aec642803ae675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

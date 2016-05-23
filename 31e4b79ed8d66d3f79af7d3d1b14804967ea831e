@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_b985bb6d",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/Kbuild",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-23T13:05:44Z",
+      "side": 1,
+      "message": "Miss to upload it.",
+      "parentUuid": "37793e74_799163ff",
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_b9c3fbff",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
         "patchSetId": 3

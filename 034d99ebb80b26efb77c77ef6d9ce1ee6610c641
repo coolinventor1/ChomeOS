@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc9c332b_cabc9bc4",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-05-23T22:42:58Z",
+      "side": 1,
+      "message": "Why pull it down? Holding it at reset by default and wait for driver to take it out of reset?",
+      "revId": "034d99ebb80b26efb77c77ef6d9ce1ee6610c641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

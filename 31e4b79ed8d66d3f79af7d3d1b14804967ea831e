@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_b9d77b59",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-05-23T13:56:00Z",
+      "side": 1,
+      "message": "That range shoud be 100MHz~500MHz.",
+      "parentUuid": "37793e74_d9b8b786",
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_f9bd7373",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
         "patchSetId": 3

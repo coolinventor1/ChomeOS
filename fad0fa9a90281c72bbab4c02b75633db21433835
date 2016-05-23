@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_d93d177d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-05-23T16:19:35Z",
+      "side": 1,
+      "message": "let me explain. Till now COEX_GPIO_SUPPORT of resource config is set based on ATH10K_FLAG_BTCOEX. i.e whenever user enables btcoex, this res. config. bit is set upon firmware reload. \n\nBut 10.4 firmware does support btcoex on/off without reloading firmware via pdev param. To support this, COEX_GOPI_SUPPORT of res. config. should be set always irrespective of btcoex status (ATH10K_FLAG_BTCOEX). Either this can be done by 10.4 WMI op version or by hw revision (though it is ugly). Since qca99x0 does have btcoex support, I went w/ hw revision check instead of wmi op version. I hope this clarifies.",
+      "parentUuid": "bc9c332b_1b717bcd",
+      "range": {
+        "startLine": 1814,
+        "startChar": 8,
+        "endLine": 1814,
+        "endChar": 24
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54df4ce3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

@@ -34,6 +34,7 @@ struct regulator_init_data *of_get_regulator_init_data(struct device *dev,
 					  const struct regulator_desc *desc)
 {
 	struct regulator_init_data *init_data;
+	int i, cnt;
 
 	if (!node)
 		return NULL;
@@ -43,6 +44,20 @@ struct regulator_init_data *of_get_regulator_init_data(struct device *dev,
 		return NULL; /* Out of memory? */
 
 	device_get_regulation_constraints(&node->fwnode, init_data, desc);
+
+	cnt = of_property_count_elems_of_size(node,
+					      "regulator-supported-modes",
+					      sizeof(u32));
+	if (cnt > 0)
+		init_data->constraints.valid_ops_mask |= REGULATOR_CHANGE_MODE;
+
+	for (i = 0; i < cnt; i++) {
+		u32 mode;
+
+		of_property_read_u32_index(node, "regulator-supported-modes",
+					   i, &mode);
+		init_data->constraints.valid_modes_mask |= (1 << mode);
+	}
 
 	return init_data;
 }

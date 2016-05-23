@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_995f1f3a",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_9838c18e",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_d8d19965",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_b964db14",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_d8d19965",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_f8cc5dcf",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -47,6 +83,24 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "ndescs \u003d DIV_ROUND_UP(bufsize, period_bytes);",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_d96997eb",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_f8cc5dcf",
       "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -76,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_f96e53f0",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_5862c9cb",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 2
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_78650dd2",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -87,6 +165,24 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "No need to cast.",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_1974efbd",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_78650dd2",
       "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_3971abce",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_38def57a",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 50
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_18db318b",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_597e679d",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_18db318b",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_d8a6b921",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -144,6 +282,30 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "Drop curly braces.",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 2
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_797b23ac",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_d8a6b921",
       "range": {
         "startLine": 506,
         "startChar": 0,
@@ -179,6 +341,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_9948ff7d",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_18a971ef",
+      "range": {
+        "startLine": 510,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 43
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_78b6ad4e",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -190,6 +376,30 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "This never happens.",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 17
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_b94dbb8c",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_78b6ad4e",
       "range": {
         "startLine": 529,
         "startChar": 0,
@@ -259,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_d942775b",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_d8f879f5",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_f8f3bd17",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -299,6 +527,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_f9473368",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_b8e9452e",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 2
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_788fcd86",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 11
@@ -310,6 +562,24 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "Why do we have this check? I can see if you would ensure that we do not have 2 devices with the same dma-index value, but then you\u0027d need to set it atomically and abort on duplicates, not simply avoid to allocate another instance of ipq4019_mbox_rt_priv structure.",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_195dcf35",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_788fcd86",
       "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -333,6 +603,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_395a8b3e",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_3871d567",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_186e9187",
         "filename": "sound/soc/qca/ipq4019-mbox.h",
         "patchSetId": 11
@@ -350,6 +638,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_59574715",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_186e9187",
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_b805c5b6",
         "filename": "sound/soc/qca/ipq4019-mbox.h",
         "patchSetId": 11
@@ -361,6 +667,30 @@
       "writtenOn": "2016-05-20T21:37:28Z",
       "side": 1,
       "message": "This does not belong to a header file as an inline function. In fact, I\u0027d say none of them aside of ipq4019_convert_id_to_channel() and ipq4019_convert_id_to_dir() should be in header file.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 1
+      },
+      "revId": "ace64d449c58c5433de9941718c292ef0d382e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_79540310",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_b805c5b6",
       "range": {
         "startLine": 247,
         "startChar": 0,

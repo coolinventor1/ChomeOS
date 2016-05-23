@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_596587d1",
+        "filename": "sound/soc/qca/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T12:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_580129a1",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_b8cf859b",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 11
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "37793e74_796243cc",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T12:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_b8cf859b",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_781d0dfb",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 11
@@ -53,6 +95,24 @@
       "writtenOn": "2016-05-20T21:45:29Z",
       "side": 1,
       "message": "Do you need to take the i2c_ctrl_lock spinlock here?",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_f95c9314",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-23T12:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97daeaa7_781d0dfb",
       "revId": "e8343394900f03155d30919abaf71c2047108487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

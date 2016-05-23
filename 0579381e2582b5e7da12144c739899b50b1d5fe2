@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_bbbe4709",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-05-23T16:32:47Z",
+      "side": 1,
+      "message": "Ok I will try without it.",
+      "parentUuid": "bc9c332b_db61d3f2",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "0579381e2582b5e7da12144c739899b50b1d5fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_3271f1ce",
         "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Why do you need this and what is gmac?",
       "parentUuid": "97daeaa7_3271f1ce",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 2
+      },
+      "revId": "0579381e2582b5e7da12144c739899b50b1d5fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_9bc10b96",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-05-23T16:32:47Z",
+      "side": 1,
+      "message": "gmac is the ethernet MAC/PHY configuration you have included in the device tree when importing \u0027rk3288-veyron-ethernet.dtsi\u0027.\nThis DT chunk assumes that the PHY power supply is vcc_lan which is straight off vcc33-sys.\nHere we need to enable \u0027SW2\u0027 in the RK808 PMIC to turn on the PHY supply",
+      "parentUuid": "97daeaa7_727b69ac",
       "range": {
         "startLine": 196,
         "startChar": 0,

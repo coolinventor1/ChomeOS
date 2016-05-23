@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37793e74_19d86ffd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T06:36:45Z",
+      "side": 1,
+      "message": "Would be nice to have some basic explanation of the reasons for this change.",
+      "revId": "59d419ea55b1da5cd35bfe3d33a1cb683a314915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

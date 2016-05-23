@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc9c332b_db61d3f2",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-23T16:02:57Z",
+      "side": 1,
+      "message": "Technically might not need these?  You\u0027d have to test and see...",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "0579381e2582b5e7da12144c739899b50b1d5fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_3271f1ce",
         "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
         "patchSetId": 1

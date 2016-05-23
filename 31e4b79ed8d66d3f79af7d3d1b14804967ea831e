@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37793e74_799163ff",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/Kbuild",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:30:48Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see this file in the tree.",
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_b9c3fbff",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:30:48Z",
+      "side": 1,
+      "message": "Some leftover comment in Chinese I suppose. :)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 60
+      },
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_d9b8b786",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:30:48Z",
+      "side": 1,
+      "message": "Hmm, are we clocking at 5 MHz?",
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_f9bd7373",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_platform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-05-23T07:30:48Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "31e4b79ed8d66d3f79af7d3d1b14804967ea831e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

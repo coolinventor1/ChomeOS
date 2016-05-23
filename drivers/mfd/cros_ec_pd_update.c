@@ -906,9 +906,29 @@ static SIMPLE_DEV_PM_OPS(cros_ec_pd_pm,
 	cros_ec_pd_suspend, cros_ec_pd_resume);
 
 #ifdef CONFIG_ACPI
+static void *tcpci;
+static void (*tcpci_notify_callback)(u32, void *);
+
+void cros_ec_pd_notify_register(void (*callback)(u32, void *), void *dev_id)
+{
+	tcpci_notify_callback = callback;
+	tcpci = dev_id;
+}
+EXPORT_SYMBOL(cros_ec_pd_notify_register);
+
+void cros_ec_pd_notify_unregister(void)
+{
+	tcpci_notify_callback = NULL;
+	tcpci = NULL;
+}
+EXPORT_SYMBOL(cros_ec_pd_notify_unregister);
+
 static void acpi_cros_ec_pd_notify(struct acpi_device *acpi_device, u32 event)
 {
-	cros_ec_pd_notify(&acpi_device->dev, event);
+	if (tcpci_notify_callback)
+		tcpci_notify_callback(event, tcpci);
+	else
+		cros_ec_pd_notify(&acpi_device->dev, event);
 }
 
 static int acpi_cros_ec_pd_add(struct acpi_device *acpi_device)

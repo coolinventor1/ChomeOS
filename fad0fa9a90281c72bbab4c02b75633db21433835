@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_7baaff93",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-05-23T18:14:50Z",
+      "side": 1,
+      "message": "Here is my understanding. corremt me if I am wrong.\nBefore 10.4 fw, WMI_10_4_COEX_GPIO_SUPPORT turn on the COEX GPIO functionality in FW.\n10.4 fw has the support for turning on/off coex then what would the WMI_10_4_COEX_GPIO_SUPPORT flag do in the case of 10.4 fw ? \nI guess, If we just remove this QCA_REV check then the default GCOEX_GPIO is turned off for 10.4 and can be turned on later dynamically. is that correct ?",
+      "parentUuid": "37793e74_d93d177d",
+      "range": {
+        "startLine": 1814,
+        "startChar": 8,
+        "endLine": 1814,
+        "endChar": 24
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54df4ce3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

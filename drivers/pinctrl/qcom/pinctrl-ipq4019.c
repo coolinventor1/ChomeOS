@@ -307,6 +307,7 @@ enum ipq4019_functions {
 	qca_mux_i2s_tx_bclk,
 	qca_mux_i2s_tx_fsync,
 	qca_mux_i2s_txd,
+	qca_mux_bt_rst,
 	qca_mux_NA,
 };
 
@@ -399,6 +400,9 @@ static const char * const i2s_txd_groups[] = {
 static const char * const i2s_tx_bclk_groups[] = {
 	"gpio53",
 };
+static const char * const bt_rst_groups[] = {
+	"gpio42",
+};
 
 static const struct msm_function ipq4019_functions[] = {
 	FUNCTION(gpio),
@@ -425,6 +429,7 @@ static const struct msm_function ipq4019_functions[] = {
 	FUNCTION(i2s_rxd),
 	FUNCTION(i2s_txd),
 	FUNCTION(i2s_tx_bclk),
+	FUNCTION(bt_rst),
 };
 
 static const struct msm_pingroup ipq4019_groups[] = {
@@ -470,7 +475,7 @@ static const struct msm_pingroup ipq4019_groups[] = {
 	PINGROUP(39, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
 	PINGROUP(40, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
 	PINGROUP(41, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-	PINGROUP(42, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
+	PINGROUP(42, NA, bt_rst, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
 	PINGROUP(43, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
 	PINGROUP(44, NA, blsp_spi1, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),
 	PINGROUP(45, NA, blsp_spi1, blsp_spi0, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA),

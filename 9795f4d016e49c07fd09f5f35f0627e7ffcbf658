@@ -117,6 +117,30 @@
       "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_2c153b8d",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-24T09:45:40Z",
+      "side": 1,
+      "message": "Please ignore the above comment.",
+      "parentUuid": "8821e4e4_dc0bcd43",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

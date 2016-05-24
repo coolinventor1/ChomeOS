@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccccf7e_c28122b6",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-24T17:40:39Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why the module parameter is needed, and I am a bit concerned about behavioral changes because of it. Is it really necessary ? Can it be detected automatically if the module should be loaded or not ?",
+      "revId": "d2a8fe4deafef21b217385d54acb61efa32cb8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ccccf7e_82a0fa4f",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-24T17:40:39Z",
+      "side": 1,
+      "message": "Can you split the devm_ changes from the functional changes ? It would simplify review a lot.",
+      "revId": "d2a8fe4deafef21b217385d54acb61efa32cb8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

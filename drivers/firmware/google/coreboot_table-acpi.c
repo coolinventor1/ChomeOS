@@ -17,7 +17,6 @@
 
 #include <linux/acpi.h>
 #include <linux/device.h>
-#include <linux/dmi.h>
 #include <linux/err.h>
 #include <linux/init.h>
 #include <linux/io.h>
@@ -27,23 +26,6 @@
 #include "coreboot_table.h"
 
 #define COREBOOT_TABLE_ACPI_NAME  "\\CTBL"
-
-static struct dmi_system_id cros_dmi_table[] __initdata = {
-	{
-		.ident = "Google Board",
-		.matches = {
-			DMI_MATCH(DMI_BOARD_VENDOR, "Google, Inc."),
-		},
-	},
-	{
-		.ident = "Google Board",
-		.matches = {
-			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-		},
-	},
-	{}
-};
-MODULE_DEVICE_TABLE(dmi, cros_dmi_table);
 
 static phys_addr_t get_address_from_acpi(acpi_string pathname)
 {

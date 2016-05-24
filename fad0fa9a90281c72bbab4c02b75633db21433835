@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_90756285",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1117131
+      },
+      "writtenOn": "2016-05-24T05:43:49Z",
+      "side": 1,
+      "message": "we will need to turn coex on for Dakota.   so I think the right fix is to keep WMI_10_4_COEX_GPIO_SUPPORT turn on, and introduce a driver side on/off control flag.\n\nSince we are not using the ath10k driver in 3.18 for qca988x silicon, to get the rest of the changes checked in (since they are +2\u0027ed by Srini), you may add a \"HACK\" tag before the \"CHROMIUM\" tag, and just remove the QCA_REV check, thus coex is on always. \n\nplease still fix it in the right way and make the code upstream too ( i.e., I don\u0027t think using the QCA_REV will get it accepted upstream).",
+      "parentUuid": "bc9c332b_7baaff93",
+      "range": {
+        "startLine": 1814,
+        "startChar": 8,
+        "endLine": 1814,
+        "endChar": 24
+      },
+      "revId": "fad0fa9a90281c72bbab4c02b75633db21433835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "773e564b_54df4ce3",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

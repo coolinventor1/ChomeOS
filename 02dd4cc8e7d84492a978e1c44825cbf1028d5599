@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccccf7e_fca5e954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-24T23:37:59Z",
+      "side": 1,
+      "message": "this still isn\u0027t a proper revert. Here is an example of the format of a proper revert:\n\n\n    Revert \"CHROMIUM: config: Turn on CONFIG_COMPACTION\"\n    \n    This reverts commit cf138290113266aa26a56d5d3caa6d3b237e1301.\n    \n    This commit causes freezes in the socket buffer allocation code (skb)\n    when under memory pressure.\n    \n    BUG\u003dchromium:603594\n    TEST\u003dcompiles\n    \n    Change-Id: I34d01031180d9bb56544d9df2c04540260a60290\n    Reviewed-on: https://chromium-review.googlesource.com/339876\n    Commit-Ready: Stéphane Marchesin \u003cmarcheu@chromium.org\u003e\n    Tested-by: Stéphane Marchesin \u003cmarcheu@chromium.org\u003e\n    Reviewed-by: Stéphane Marchesin \u003cmarcheu@chromium.org\u003e",
+      "revId": "02dd4cc8e7d84492a978e1c44825cbf1028d5599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

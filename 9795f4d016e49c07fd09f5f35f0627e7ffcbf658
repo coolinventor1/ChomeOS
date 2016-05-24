@@ -93,6 +93,30 @@
       "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8821e4e4_dc0bcd43",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-24T09:45:07Z",
+      "side": 1,
+      "message": "I think making vpd a built-in module is a",
+      "parentUuid": "8821e4e4_11ff0ec3",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 18
+      },
+      "revId": "9795f4d016e49c07fd09f5f35f0627e7ffcbf658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

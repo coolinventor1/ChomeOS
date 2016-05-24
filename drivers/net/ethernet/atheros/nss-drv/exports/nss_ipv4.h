@@ -69,6 +69,13 @@ enum nss_ipv4_message_types {
 #define NSS_IPV4_RULE_CREATE_VLAN_VALID 0x10		/**< VLAN fields are valid */
 #define NSS_IPV4_RULE_CREATE_DSCP_MARKING_VALID 0x20	/**< DSCP marking fields are valid */
 #define NSS_IPV4_RULE_CREATE_VLAN_MARKING_VALID 0x40	/**< VLAN marking fields are valid */
+#define NSS_IPV4_RULE_CREATE_SRC_MAC_VALID 0x80		/**< Src MAC address fields are valid */
+
+/**
+ * Source MAC address valid flags (to be used with mac_valid_flags field of nss_ipv4_src_mac_rule structure)
+ */
+#define NSS_IPV4_SRC_MAC_FLOW_VALID 0x01		/**< FLOW interface MAC address is valid */
+#define NSS_IPV4_SRC_MAC_RETURN_VALID 0x02		/**< Return interface MAC address is valid */
 
 /**
  * Common 5 tuple structure
@@ -149,6 +156,15 @@ struct nss_ipv4_qos_rule {
 };
 
 /**
+ * Src MAC address rule structure
+ */
+struct nss_ipv4_src_mac_rule {
+	uint32_t mac_valid_flags;	/**< MAC address valid flags */
+	uint16_t flow_src_mac[3];	/**< Source MAC address for flow direction */
+	uint16_t return_src_mac[3];	/**< Source MAC address for return direction */
+};
+
+/**
  * Error types for ipv4 messages
  */
 enum nss_ipv4_error_response_types {
@@ -182,6 +198,7 @@ struct nss_ipv4_rule_create_msg {
 	struct nss_ipv4_dscp_rule dscp_rule;		/**< DSCP related accleration parameters */
 	struct nss_ipv4_vlan_rule vlan_primary_rule;	/**< Primary VLAN related accleration parameters */
 	struct nss_ipv4_vlan_rule vlan_secondary_rule;	/**< Secondary VLAN related accleration parameters */
+	struct nss_ipv4_src_mac_rule src_mac_rule;	/**< Source MAC address related acceleration parameters */
 
 	/* Response */
 	uint32_t index;					/**< Slot ID for cache stats to host OS */

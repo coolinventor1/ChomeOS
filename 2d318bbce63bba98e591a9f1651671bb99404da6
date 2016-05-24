@@ -22,6 +22,30 @@
       "revId": "2d318bbce63bba98e591a9f1651671bb99404da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_29e68d24",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-05-24T08:16:34Z",
+      "side": 1,
+      "message": "Ah? For minnie\u0027s chip_type should be RK3288_DP, so output mode would always set to AAAA, that\u0027s to say this three wouldn\u0027t make any sense to minnie, strange",
+      "parentUuid": "97daeaa7_122312b2",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "2d318bbce63bba98e591a9f1651671bb99404da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

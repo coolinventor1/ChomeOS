@@ -49,6 +49,23 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_956c74f7",
+        "filename": "sound/soc/qca/Makefile",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "You are not introducing ipq4019-stereo.o nor snd-soc-ipq4019-cpu-dai.o in this CL so you should not be adding them to Makefile/Kconfig.",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97daeaa7_b8cf859b",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 11
@@ -113,6 +130,91 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "97daeaa7_781d0dfb",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_157864ae",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "Sorry, I have not noticed this before - this is not safe, you need to enclose macro arguments in parenthesis, like this ((x) \u003c\u003c 0).",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_b58410b5",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "If used, it would not compile",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_554d8c8a",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "Not safe. Please update all macros to enclose parameters in parenthesis.",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_953a34d3",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "This is not safe either, please do \"(ADSS_BASE + 0x2000)\" and similarly to other macros.",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_f5285888",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T00:50:20Z",
+      "side": 1,
+      "message": "What is significance of \u0027\\\\\u0027? To suppress newline you\u0027d need to use single backward slash.",
       "revId": "e8343394900f03155d30919abaf71c2047108487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

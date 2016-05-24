@@ -120,6 +120,24 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_7016969e",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-24T02:16:38Z",
+      "side": 1,
+      "message": "If the reset order is critical, please add a comment to where this function is called.\n\nThe reason is if the HW hangs (maybe due to SW bug), recovery would require resetting all the dependent blocks in the correct order again.",
+      "parentUuid": "37793e74_d63b24d7",
+      "revId": "4cdf1d9420ab19c620cd97bf9d5f85d37e3fa3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7e8ce66_d7dbfe26",
         "filename": "sound/soc/qca/ipq4019-adss.c",
         "patchSetId": 3

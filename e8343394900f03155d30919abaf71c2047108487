@@ -153,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_8c46a743",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T15:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_157864ae",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_b58410b5",
         "filename": "sound/soc/qca/ipq4019-adss.h",
         "patchSetId": 11
@@ -164,6 +182,24 @@
       "writtenOn": "2016-05-24T00:50:20Z",
       "side": 1,
       "message": "If used, it would not compile",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_ac436b32",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T15:24:48Z",
+      "side": 1,
+      "message": "Removed the non used part.",
+      "parentUuid": "bc9c332b_b58410b5",
       "revId": "e8343394900f03155d30919abaf71c2047108487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -187,6 +223,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_4c70af93",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T15:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_554d8c8a",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_953a34d3",
         "filename": "sound/soc/qca/ipq4019-adss.h",
         "patchSetId": 11
@@ -204,6 +258,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_6c757382",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T15:24:48Z",
+      "side": 1,
+      "message": "Removed the macros that are not used.",
+      "parentUuid": "bc9c332b_953a34d3",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_f5285888",
         "filename": "sound/soc/qca/ipq4019-adss.h",
         "patchSetId": 11
@@ -215,6 +287,24 @@
       "writtenOn": "2016-05-24T00:50:20Z",
       "side": 1,
       "message": "What is significance of \u0027\\\\\u0027? To suppress newline you\u0027d need to use single backward slash.",
+      "revId": "e8343394900f03155d30919abaf71c2047108487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_0c6ab7a1",
+        "filename": "sound/soc/qca/ipq4019-adss.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T15:24:48Z",
+      "side": 1,
+      "message": "Removed the macros that are not used.",
+      "parentUuid": "bc9c332b_f5285888",
       "revId": "e8343394900f03155d30919abaf71c2047108487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

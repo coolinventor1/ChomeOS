@@ -50,6 +50,7 @@ static DEFINE_SPINLOCK(hwzram_list_lock);
 static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
 static bool hwzram_force_timer = false;
+static bool hwzram_enable_cinterp_ctrl = true;
 /* static bool hwzram_force_atomic_decompress = false; */
 
 /*
@@ -306,7 +307,7 @@ static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
 	}
 }
 
-static void update_complete_index(struct hwzram_impl *hwz);
+static void update_complete_index(struct hwzram_impl *hwz, bool update_int_idx);
 
 static void hwzram_impl_rearm_timer(struct hwzram_impl *hwz)
 {
@@ -447,7 +448,7 @@ static void hwzram_impl_timer_fn(unsigned long data)
 		do {
 			/* clear interrupt first, then process */
 			hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
-			update_complete_index(hwz);
+			update_complete_index(hwz, true);
 		} while ((compr = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP)));
 
 		if ((hwz->need_timer) && (hwz->write_index != hwz->complete_index))
@@ -500,7 +501,7 @@ static irqreturn_t hwzram_impl_compr_irq(int irq, void *data)
 	do {
 		/* clear interrupt first, then process */
 		hwzram_write_register(hwz, ZRAM_INTRP_STS_CMP, compr);
-		update_complete_index(hwz);
+		update_complete_index(hwz, true);
 	} while ((compr = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP)));
 
 	if ((hwz->need_timer) && (hwz->write_index != hwz->complete_index))
@@ -1517,6 +1518,10 @@ static int setup_desc_1(struct hwzram_impl *hwz, dma_addr_t src,
 
 	/* for now always interrupt */
 	desc->u2.status.interrupt_request = 1;
+	if (hwzram_enable_cinterp_ctrl) {
+		desc->u2.status.interrupt_request = 0;
+	}
+
 
 	/* mark it as pend for hardware */
 	desc->u2.status.status = HWZRAM_PEND;
@@ -1549,6 +1554,11 @@ static int setup_desc_0(struct hwzram_impl *hwz, dma_addr_t src,
 
 	desc->u1.src_addr = src;
 	desc->u1.s1.intr_request = 1;
+
+	if (hwzram_enable_cinterp_ctrl) {
+		desc->u1.s1.intr_request = 0;
+	}
+
 
 	/* mark it as pend for hardware */
 	desc->u1.s1.status = HWZRAM_PEND;
@@ -1718,13 +1728,27 @@ static void process_completions(struct hwzram_impl *hwz, uint16_t start,
 	}
 }
 
-static void update_complete_index(struct hwzram_impl *hwz)
+static void update_interrupt_index(struct hwzram_impl *hwz, uint16_t idx)
 {
-	uint16_t new_complete_index = hwzram_read_register(hwz,
-							   ZRAM_CDESC_CTRL) &
-		ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK;
+	if (hwzram_enable_cinterp_ctrl) {
+		if (hwz->fifo_interrupt_index != idx) {
+			uint64_t data = 1ULL << ZRAM_CINTERP_CTRL_ENABLE_SHIFT |
+			idx;
+
+			hwzram_write_register(hwz, ZRAM_CINTERP_CTRL, data);
+			hwz->fifo_interrupt_index = idx;
+		}
+	}
+}
+
+static void update_complete_index(struct hwzram_impl *hwz, bool update_int_idx)
+{
+	uint16_t raw = hwzram_read_register(hwz, ZRAM_CDESC_CTRL);
+	uint16_t new_complete_index = raw & ZRAM_CDESC_CTRL_COMPLETE_IDX_MASK;
 
 	if (new_complete_index != hwz->complete_index) {
+		if (update_int_idx)
+			update_interrupt_index(hwz, new_complete_index);
 		process_completions(hwz, hwz->complete_index, new_complete_index);
 		hwz->complete_index = new_complete_index;
 	}
@@ -1736,7 +1760,7 @@ static bool fifo_full(struct hwzram_impl *hwz, uint16_t new_write_index)
 		hwz->fifo_color_mask;
 
 	if (diff >= hwz->fifo_size) {
-		update_complete_index(hwz);
+		update_complete_index(hwz, false);
 		diff = (new_write_index - hwz->complete_index) &
 			hwz->fifo_color_mask;
 		if (diff >= hwz->fifo_size)
@@ -1821,6 +1845,7 @@ int hwzram_impl_compress_page(struct hwzram_impl *hwz, struct page *page,
 
 	/* write barrier to force writes to be visible everywhere */
 	wmb();
+	update_interrupt_index(hwz, new_write_index);
 	hwzram_write_register(hwz, ZRAM_CDESC_WRIDX, new_write_index);
 
 	pr_devel("%s: desc 0x%x submitted\n", hwz->name, hwz->write_index);
@@ -2263,7 +2288,7 @@ EXPORT_SYMBOL(hwzram_raw_test_reinit);
 module_param(hwzram_force_non_coherent, bool, 0644);
 module_param(hwzram_force_4B_reg_access, bool, 0644);
 module_param(hwzram_force_timer, bool, 0644);
+module_param(hwzram_enable_cinterp_ctrl, bool, 0644);
 
 MODULE_AUTHOR("Sonny Rao");
 MODULE_DESCRIPTION("Google Hardware Memory compression accelerator");
-

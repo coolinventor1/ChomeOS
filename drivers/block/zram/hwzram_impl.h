@@ -134,6 +134,11 @@ struct hwzram_impl {
 
 	uint16_t write_index;
 
+	/* a flag telling us to use cinterp_ctrl vs an interrupt per command */
+	bool use_cinterp_ctrl;
+	/* the current location of the interrupt index (includes color bit) */
+	uint16_t fifo_interrupt_index;
+
 	/* cached copy of HW complete index */
 	uint16_t complete_index;
 

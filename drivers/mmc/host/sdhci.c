@@ -45,7 +45,9 @@
 #define MAX_TUNING_LOOP 40
 
 #define CSTATE_EXIT_LATENCY_C1	1
-
+u32 sdhci_tegra_get_tap(struct sdhci_host *host);
+void sdhci_tegra_set_tap(struct sdhci_host *host,
+				      u32 tap_delay);
 static unsigned int debug_quirks = 0;
 static unsigned int debug_quirks2;
 
@@ -1856,9 +1858,12 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 	unsigned long flags;
 	unsigned int tuning_count = 0;
 	bool hs400_tuning;
+	u32 saved_tap;
 
 	sdhci_runtime_pm_get(host);
 	spin_lock_irqsave(&host->lock, flags);
+
+	saved_tap = sdhci_tegra_get_tap(host);
 
 	hs400_tuning = host->flags & SDHCI_HS400_TUNING;
 	host->flags &= ~SDHCI_HS400_TUNING;
@@ -2021,11 +2026,17 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 				"Buffer Read Ready interrupt during tuning "
 				"procedure, falling back to fixed sampling "
 				"clock\n");
+			pr_err("%s: restoring saved tap and not switching to fixed"
+				"sampling clock.  Tap: %d\n",
+				mmc_hostname(host->mmc), saved_tap);
+			pr_err("%s: tuning failed on iteration: %d\n",
+				mmc_hostname(host->mmc), tuning_loop_counter);
+
 			ctrl = sdhci_readw(host, SDHCI_HOST_CONTROL2);
-			ctrl &= ~SDHCI_CTRL_TUNED_CLK;
+			// ctrl &= ~SDHCI_CTRL_TUNED_CLK;
 			ctrl &= ~SDHCI_CTRL_EXEC_TUNING;
 			sdhci_writew(host, ctrl, SDHCI_HOST_CONTROL2);
-
+			sdhci_tegra_set_tap(host, saved_tap);
 			/*
 			 * Timeout could result in data inhibit bit
 			 * not being released.
@@ -2034,7 +2045,7 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 				sdhci_do_reset(host,
 					SDHCI_RESET_CMD | SDHCI_RESET_DATA);
 
-			err = -EIO;
+			err = 0;
 			goto out;
 		}
 

@@ -357,6 +357,59 @@ static int sdhci_tegra_do_calibration(struct sdhci_host *host)
 	return 0;
 }
 
+u32 sdhci_tegra_get_tap(struct sdhci_host *host)
+{
+	u32 val;
+
+	val = sdhci_readl(host, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	val &= SDHCI_CLK_CTRL_TAP_VAL_MASK << SDHCI_CLK_CTRL_TAP_VAL_SHIFT;
+
+	return val >> SDHCI_CLK_CTRL_TAP_VAL_SHIFT;
+}
+void sdhci_tegra_set_tap(struct sdhci_host *host,
+				      u32 tap_delay)
+{
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
+	bool clk_on;
+	u32 val;
+
+	clk_on = !!(sdhci_readw(host, SDHCI_CLOCK_CONTROL) &
+		    SDHCI_CLOCK_CARD_EN);
+	if ((host->quirks2 & SDHCI_QUIRK2_TUNING_CLOCK_OFF) && clk_on) {
+		val = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
+		val &= ~SDHCI_CLOCK_CARD_EN;
+		sdhci_writew(host, val, SDHCI_CLOCK_CONTROL);
+	}
+
+	if (tegra_host->soc_data->nvquirks & NVQUIRK_USE_HW_TUNING) {
+		val = sdhci_readl(host, SDHCI_VNDR_TUN_CTRL0);
+		val &= ~SDHCI_VNDR_TUN_CTRL0_TAP_VAL_UPDATED_BY_HW;
+		sdhci_writel(host, val, SDHCI_VNDR_TUN_CTRL0);
+	}
+
+	val = sdhci_readl(host, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	val &= ~(SDHCI_CLK_CTRL_TAP_VAL_MASK << SDHCI_CLK_CTRL_TAP_VAL_SHIFT);
+	val |= tap_delay << SDHCI_CLK_CTRL_TAP_VAL_SHIFT;
+	sdhci_writel(host, val, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+
+	if (tegra_host->soc_data->nvquirks & NVQUIRK_USE_HW_TUNING) {
+		val = sdhci_readl(host, SDHCI_VNDR_TUN_CTRL0);
+		val |= SDHCI_VNDR_TUN_CTRL0_TAP_VAL_UPDATED_BY_HW;
+		sdhci_writel(host, val, SDHCI_VNDR_TUN_CTRL0);
+	}
+
+	if (host->quirks2 & SDHCI_QUIRK2_TUNING_CLOCK_OFF) {
+		udelay(1);
+		sdhci_reset(host, SDHCI_RESET_CMD | SDHCI_RESET_DATA);
+		if (clk_on) {
+			val = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
+			val |= SDHCI_CLOCK_CARD_EN;
+			sdhci_writew(host, val, SDHCI_CLOCK_CONTROL);
+		}
+	}
+}
+
 static void sdhci_tegra_set_tap_delay(struct sdhci_host *host,
 				      unsigned int uhs)
 {

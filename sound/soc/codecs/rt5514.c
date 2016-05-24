@@ -1039,6 +1039,23 @@ static const struct of_device_id rt5514_of_match[] = {
 MODULE_DEVICE_TABLE(of, rt5514_of_match);
 #endif
 
+static void rt5514_wakeup_work(struct work_struct *work)
+{
+	pr_info("xing: %s -- line = %d, work, OK GOOGLE!\n", __func__, __LINE__);
+}
+
+static irqreturn_t rt5514_irq(int irq, void *data)
+{
+	struct rt5514_priv *rt5514 = data;
+
+	pr_info("xing: %s -- line = %d, irq, ok google!\n", __func__, __LINE__);
+
+	queue_delayed_work(system_power_efficient_wq,
+			   &rt5514->wakeup_work, msecs_to_jiffies(2));
+
+	return IRQ_HANDLED;
+}
+
 static int rt5514_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
@@ -1074,6 +1091,18 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 		dev_err(&i2c->dev,
 			"Device with ID register %x is not rt5514\n", val);
 		return -ENODEV;
+	}
+
+	INIT_DELAYED_WORK(&rt5514->wakeup_work, rt5514_wakeup_work);
+
+	if (i2c->irq) {
+		ret = request_threaded_irq(i2c->irq, NULL, rt5514_irq,
+			IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING
+			| IRQF_ONESHOT, "rt5514", rt5514);
+		if (ret) {
+			dev_err(&i2c->dev, "Failed to reguest IRQ: %d\n", ret);
+			return -ENODEV;
+		}
 	}
 
 	ret = regmap_multi_reg_write(rt5514->i2c_regmap, rt5514_i2c_patch,

@@ -16,6 +16,24 @@
       "revId": "c6e733320a281bd4b62fd0a37649ade0c4fa8314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_e9c95566",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-05-24T01:29:15Z",
+      "side": 1,
+      "message": "Right, __dma_flush_range() is a bad idea. Upstream complained  it in https://patchwork.kernel.org/patch/9131039/,\nUgh, please don\u0027t use arch-private cache maintenance functions directly from a driver. Allocating/mapping page tables to be read by the IOMMU is still DMA, so using the DMA APIs is the correct way to manage them, *especially* if it needs to work across multiple architectures.\n\nRobin.",
+      "parentUuid": "37793e74_59e2e7b4",
+      "revId": "c6e733320a281bd4b62fd0a37649ade0c4fa8314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

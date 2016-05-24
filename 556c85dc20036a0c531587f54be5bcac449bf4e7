@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc9c332b_901b22c4",
+        "filename": "sound/soc/qca/ipq4019-adss.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-24T02:16:38Z",
+      "side": 1,
+      "message": "Comment in patch 3 indicated the reset order was critical due to dependencies of the logic blocks. Can you please add \"/* reset order is critical */\" comment?\n\nIs a delay required between deasserting reset signal for audio_blk_rst and resetting i2s logic block?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 25
+      },
+      "revId": "556c85dc20036a0c531587f54be5bcac449bf4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_10cab25a",
         "filename": "sound/soc/qca/ipq4019-adss.h",
         "patchSetId": 12

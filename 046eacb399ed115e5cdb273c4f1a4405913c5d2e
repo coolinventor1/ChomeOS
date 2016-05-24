@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_6cc81336",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_fe327dde",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_3e0a2515",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-23T18:17:40Z",
       "side": 1,
       "message": "Since you seem to be exporting this function you need EXPORT_SYMBOL().",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_a9435d32",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_3e0a2515",
       "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_895d390d",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_be15d532",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_9e5d790d",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-23T18:17:40Z",
       "side": 1,
       "message": "Does not seem to be used by the driver. Didn\u0027t you get \"defined but unused\" warning? Either make global and export (with EXPORT_SYMBOL) if it is needed by other modules, or drop.",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_096aa9a1",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_9e5d790d",
       "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_c9d1f138",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_1e1c095a",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_be439532",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 12
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_0ccdd744",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_be439532",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_de6301c9",
         "filename": "sound/soc/qca/ipq4019-mbox.h",
         "patchSetId": 12
@@ -115,6 +223,24 @@
       "writtenOn": "2016-05-23T18:17:40Z",
       "side": 1,
       "message": "Is this really needed?",
+      "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_2cd21be6",
+        "filename": "sound/soc/qca/ipq4019-mbox.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-24T11:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc9c332b_de6301c9",
       "revId": "046eacb399ed115e5cdb273c4f1a4405913c5d2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

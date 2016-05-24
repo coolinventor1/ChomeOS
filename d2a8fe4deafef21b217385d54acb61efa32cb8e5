@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9ccccf7e_9163e62a",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-05-24T22:42:05Z",
+      "side": 1,
+      "message": "Right now, if the module is compiled, we will load a platform device object.\nI want instead to load an ACPI device if coreboot declares the proper ACPI device.\nIf coreboot is not up to date, I need to fall back and load the platform device object.\nThe only way I found is when at boot time, when the appropriate ACPI device is not present, but we have an ACPI device, I try to load the driver and ask it to register the plaform device.\n\nOtherwise, if coreboot has been upgraded, cros_ec_lpc module will be automagically loaded - without option - by the ACPI stack and the ACPI device will be created.",
+      "parentUuid": "9ccccf7e_c28122b6",
+      "revId": "d2a8fe4deafef21b217385d54acb61efa32cb8e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_82a0fa4f",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1

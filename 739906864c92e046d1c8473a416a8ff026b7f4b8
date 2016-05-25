@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_5cc69d5f",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-05-25T03:41:56Z",
+      "side": 1,
+      "message": "nit: the (upstream) Linux kernel should probably not contain a reference to depthcharge. This is (supposed to be) the official coreboot device tree interface, although only depthcharge implements it right now (since coreboot can\u0027t boot kernels with device tree by itself). Just say something like \u0027is exposed by the device tree node /firmware/coreboot.\u0027",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_fcdd2928",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-05-25T03:41:56Z",
+      "side": 1,
+      "message": "nit: don\u0027t put() a NULL pointer\n\nAlso, you could simplify the rest to:\n\n ptr \u003d of_iomap(...);\n of_node_put(...);\n if (!ptr)\n   return -ENOMEM;\n return coreboot_table_init(...);",
+      "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

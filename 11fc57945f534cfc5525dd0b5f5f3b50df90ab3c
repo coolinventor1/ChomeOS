@@ -113,6 +113,29 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_3f2143e7",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-05-25T14:52:38Z",
+      "side": 1,
+      "message": "Hm I don\u0027t see this ACPI object getting created in coreboot at all yet, is this a proposed change?  How is it being tested?  Your test notes indicate it is working on cyan?",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_1f4d67d0",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 10

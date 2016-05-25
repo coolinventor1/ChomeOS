@@ -546,6 +546,11 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
+&pci_express {
+	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+};
+
 /* HACK THE PWM REGULATORS OUT
  *
  * Poorly formatted on purpose so you it's a hack.

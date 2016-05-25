@@ -160,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_9f47376c",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-05-25T15:41:55Z",
+      "side": 1,
+      "message": "You can drop CBMEM_TOC since that is indeed fairly old. Keeping the \\\\CBMC support means all those devices will continue to work on 3.18.\n\nWe still want a proper HID allocated and a ACPI device. I\u0027ll talk to Stefan today about requesting \u0027CORE\u0027 as a HID from the ACPI folks. I don\u0027t think we want another global variable like \\\\CTBL.",
+      "parentUuid": "fc422bdd_e0633c2d",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_1f4d67d0",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 10

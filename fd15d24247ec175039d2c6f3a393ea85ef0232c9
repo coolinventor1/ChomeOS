@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_0005086c",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_e85b6745",
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_486c53f6",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -30,6 +48,30 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "With the code changes proposed to ipq4019_mbox_dma_irq() the  ipq4019_mbox_interrupt_ack() function isn\u0027t needed.\n\nI\u0027m not 100% sure I\u0027ve got this right though. Please confirm.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 1
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_a0f9b490",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Yes. ipq4019_mbox_dma_irq() is now equipped to handle acknowledging interrupts. So this function is not needed.",
+      "parentUuid": "9ccccf7e_486c53f6",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_7da91731",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "The call flow for FIFO reset is as follows\n\n\n\tsoc_pcm_hw_params(..., cpu_dai) -\u003e soc_dai_hw_params -\u003e dai-\u003edriver-\u003eops-\u003ehw_params(substream, params, dai) -\u003e ipq4019_audio_hw_params -\u003e ipq4019_mbox_fifo_reset\n\n\nThis happens while opening the playback/capture stream. Hence, no DMA activity will be active at this point.",
+      "parentUuid": "9ccccf7e_a8287f87",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 47
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_28fb8f22",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -76,6 +142,30 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "1) What is \"dynamically calculated\"? I\u0027m assuming it\u0027s referring to \"10\" that is hard coded.\n2) Can the DMA engine be polled to see if it\u0027s active?\n3) Can this code use msleep() instead?  If it\u0027s called from interrupt context, the answer is No.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 12
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_60f40c94",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "The dynamic delay calculation is now implemented in ipq4019-pcm-i2s.c\nipq4019_pcm_i2s_trigger() in the case SNDRV_PCM_TRIGGER_STOP. where the ipq4019_mbox_dma_stop() is invoked. Since this can be called from interrupt context we can\u0027t have msleep here.",
+      "parentUuid": "9ccccf7e_28fb8f22",
       "range": {
         "startLine": 265,
         "startChar": 0,
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_80f118a5",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Removed mdelay(10) and added wmb() to ensure this gets executed in order.",
+      "parentUuid": "9ccccf7e_082deb7b",
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_c83943bd",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -116,6 +224,24 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "Before releasing this memory, what guarantees  DMA has actually stopped?\n\nDisabling interrupts is good but not sufficient.\nIf an IOMMU loses access to mappings in use by DMA, the system is going to \"have a bad day\".",
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_bd9f9f15",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "ALSA framework ensures that\n\n\n\tsnd_pcm_ops-\u003etrigger(SNDRV_PCM_TRIGGER_STOP)\n\n\nis invoked before snd_pcm_ops-\u003eclose() is called.\n\nIn snd_pcm_ops-\u003etrigger(SNDRV_PCM_TRIGGER_STOP) (i.e. ipq4019-pcm-i2s.c:ipq4019_pcm_i2s_trigger(SNDRV_PCM_TRIGGER_STOP))\n\n\n\tipq4019_mbox_dma_stop()\n\n\nsets the ADSS_MBOXn_MBOXn_DMA_RX/TX_CONTROL_REG bits to ensure all DMA activities are stopped.\n\n\nipq4019_mbox_dma_release() is invoked from snd_pcm_ops-\u003eclose(), hence we can be sure that DMA has stopped.",
+      "parentUuid": "9ccccf7e_c83943bd",
       "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_20ee04c2",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_4869b30c",
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_08decbee",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -150,6 +294,30 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "s/curr_rtime-\u003embox_reg_base/mbox_reg/\n\nthen it might fit all on one line.",
+      "range": {
+        "startLine": 538,
+        "startChar": 16,
+        "endLine": 538,
+        "endChar": 41
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_40eb10b1",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_08decbee",
       "range": {
         "startLine": 538,
         "startChar": 16,
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_e02edce6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_282f0fe5",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 544,
+        "endChar": 36
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_c83f830f",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -196,6 +388,30 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "status \u0026\u003d ~MBOX_INT_STATUS_TX_DMA_COMPLETE;",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 36
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_00342835",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_c83f830f",
       "range": {
         "startLine": 553,
         "startChar": 0,
@@ -231,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_a038d42b",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_488293de",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_a8295fd4",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -254,6 +494,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_c03de01a",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_a8295fd4",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 39
+      },
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_888c9b11",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 15
@@ -265,6 +529,24 @@
       "writtenOn": "2016-05-24T20:04:13Z",
       "side": 1,
       "message": "Add:\n/* clear the status bits that have been handled */\nwritel(status, mbox_reg + ADSS_MBOXn_MBOX_INT_STATUS_REG);",
+      "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_6043aca7",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-25T14:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_888c9b11",
       "revId": "fd15d24247ec175039d2c6f3a393ea85ef0232c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

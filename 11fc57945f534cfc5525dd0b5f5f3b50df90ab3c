@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_7d0d9730",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T08:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_bc1a416d",
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_fc2689a4",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-25T06:04:35Z",
       "side": 1,
       "message": "This is a new path we\u0027re evaluating? This would be breaking all existing boards out in the wild employing \\\\CBMC including ones that recently shipped and are shipping. Did we want to explicitly break them?",
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_5d10db4b",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T08:20:20Z",
+      "side": 1,
+      "message": "For the already shipped device, they should have their own firmware branch so this shouldn\u0027t affect them?",
+      "parentUuid": "dc51e7a9_fc2689a4",
       "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

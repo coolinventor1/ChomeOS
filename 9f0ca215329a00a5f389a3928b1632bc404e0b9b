@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccccf7e_b7429aa0",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-25T00:33:58Z",
+      "side": 1,
+      "message": "Not sure if you\u0027re still working on this CL, but Doug\u0027s comment still applies. If you\u0027re turning this on for rockchip64, turn it on for this arm64 flavor too. The net effect will be that this ends up in the arm64/common.config instead.\n\nYou have a similar problem on the other \u0027config\u0027 CLs; you are only turning these on in the rockchip64 config, but you want them in both.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "9f0ca215329a00a5f389a3928b1632bc404e0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

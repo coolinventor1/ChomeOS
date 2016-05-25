@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_20c0443f",
+        "filename": "sound/soc/rockchip/rockchip_max98357a_rt5514_da7219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2016-05-25T12:24:01Z",
+      "side": 1,
+      "message": "Can we hard code these names just like the codec_dai_name on other dai-links? or are these names going to change?",
+      "range": {
+        "startLine": 335,
+        "startChar": 39,
+        "endLine": 335,
+        "endChar": 52
+      },
+      "revId": "12a39170ae7b61d9db594e673dac91d0d228d5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

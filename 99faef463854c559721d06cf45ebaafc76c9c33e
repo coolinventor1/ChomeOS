@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ccccf7e_573a2ed5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T00:52:21Z",
+      "side": 1,
+      "message": "Base atop \u003chttps://chromium-review.googlesource.com/#/c/344905/\u003e, which means that these bits aren\u0027t needed.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "99faef463854c559721d06cf45ebaafc76c9c33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

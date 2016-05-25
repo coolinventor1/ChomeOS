@@ -22,6 +22,30 @@
       "revId": "12a39170ae7b61d9db594e673dac91d0d228d5d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_20d7e403",
+        "filename": "sound/soc/rockchip/rockchip_max98357a_rt5514_da7219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-05-25T13:02:55Z",
+      "side": 1,
+      "message": "Yes, these names need to refer the spi bus number, it is not fixed, for example, the rt5514 with spi bus number name maybe spi32764.0 or spi32765.0 in different boards. Thereofore, we need to acquire it dynamically.\n\nThanks.",
+      "parentUuid": "fc422bdd_20c0443f",
+      "range": {
+        "startLine": 335,
+        "startChar": 39,
+        "endLine": 335,
+        "endChar": 52
+      },
+      "revId": "12a39170ae7b61d9db594e673dac91d0d228d5d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -774,8 +774,7 @@ void kbase_jm_wait_for_zero_jobs(struct kbase_context *kctx)
 	struct zap_reset_data reset_data;
 	unsigned long flags;
 
-	hrtimer_init_on_stack(&reset_data.timer, CLOCK_MONOTONIC,
-							HRTIMER_MODE_REL);
+	hrtimer_init(&reset_data.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 	reset_data.timer.function = zap_timeout_callback;
 
 	spin_lock_init(&reset_data.lock);
@@ -810,7 +809,6 @@ void kbase_jm_wait_for_zero_jobs(struct kbase_context *kctx)
 				atomic_read(&kbdev->hwaccess.backend.reset_gpu)
 						== KBASE_RESET_GPU_NOT_PENDING);
 	}
-	destroy_hrtimer_on_stack(&reset_data.timer);
 
 	dev_dbg(kbdev->dev, "Zap: Finished Context %p", kctx);
 

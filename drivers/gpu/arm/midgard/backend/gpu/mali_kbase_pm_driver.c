@@ -1215,7 +1215,7 @@ int kbase_pm_init_hw(struct kbase_device *kbdev, unsigned int flags)
 	rtdata.timed_out = 0;
 
 	/* Create a timer to use as a timeout on the reset */
-	hrtimer_init_on_stack(&rtdata.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+	hrtimer_init(&rtdata.timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 	rtdata.timer.function = kbasep_reset_timeout;
 
 	hrtimer_start(&rtdata.timer, HR_TIMER_DELAY_MSEC(RESET_TIMEOUT),
@@ -1227,7 +1227,6 @@ int kbase_pm_init_hw(struct kbase_device *kbdev, unsigned int flags)
 	if (rtdata.timed_out == 0) {
 		/* GPU has been reset */
 		hrtimer_cancel(&rtdata.timer);
-		destroy_hrtimer_on_stack(&rtdata.timer);
 		goto out;
 	}
 
@@ -1239,7 +1238,6 @@ int kbase_pm_init_hw(struct kbase_device *kbdev, unsigned int flags)
 		 * interrupts are not getting to the CPU */
 		dev_err(kbdev->dev, "Reset interrupt didn't reach CPU. Check interrupt assignments.\n");
 		/* If interrupts aren't working we can't continue. */
-		destroy_hrtimer_on_stack(&rtdata.timer);
 		return -EINVAL;
 	}
 
@@ -1263,11 +1261,8 @@ int kbase_pm_init_hw(struct kbase_device *kbdev, unsigned int flags)
 	if (rtdata.timed_out == 0) {
 		/* GPU has been reset */
 		hrtimer_cancel(&rtdata.timer);
-		destroy_hrtimer_on_stack(&rtdata.timer);
 		goto out;
 	}
-
-	destroy_hrtimer_on_stack(&rtdata.timer);
 
 	dev_err(kbdev->dev, "Failed to hard-reset the GPU (timed out after %d ms)\n",
 								RESET_TIMEOUT);

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_8efefb74",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_68059703",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_08308beb",
         "filename": "drivers/firmware/google/Kconfig",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "nit: \"Coreboot Table Access - Device Tree\" (while all the file names and Kconfig options in the kernel still use the abbreviation OF (Open Firmware) for this, I think the descriptions and common parlance have moved on to group all of that under device tree)",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 37
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_6ef4ef93",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_08308beb",
       "range": {
         "startLine": 35,
         "startChar": 35,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_4ef133a2",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_4827f3a1",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_c83223df",
         "filename": "drivers/firmware/google/Kconfig",
         "patchSetId": 7
@@ -70,6 +130,30 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "or ACPI",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_2eeee7c1",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_c83223df",
       "range": {
         "startLine": 61,
         "startChar": 28,
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_0eeb2bb2",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_2849cf5a",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_08440b3a",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 7
@@ -116,6 +224,30 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "Check result for 0 before mapping it",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_ce33e34e",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_08440b3a",
       "range": {
         "startLine": 50,
         "startChar": 1,
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_ae38972b",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "right, missed that. Thanks!",
+      "parentUuid": "9ccccf7e_88ae5bf3",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_08e88b1a",
         "filename": "drivers/firmware/google/coreboot_table.c",
         "patchSetId": 7
@@ -156,6 +306,30 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "I think this should still return -EPROBE_DEFER, otherwise it will break if the modules get loaded in the wrong order.",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_8e3ddb1b",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_08e88b1a",
       "range": {
         "startLine": 45,
         "startChar": 10,
@@ -191,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_6e43cfa7",
+        "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_e8ea8714",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_08132bf6",
         "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
         "patchSetId": 7
@@ -202,6 +400,24 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "We\u0027re cutting the ACPI CBMEM_CONSOLE path out entirely now. Did you check with Aaron or Duncan whether that was okay?\n\nIf not, I guess we could throw it in here with an #ifdef or something... (but it would need a way to differentiate between \"coreboot table is definitely not there\" and \"coreboot table module hasn\u0027t been loaded yet\", which is kinda tricky :/ )",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_2e4dc7d0",
+        "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Let\u0027s let them comment it this :) I\u0027ve talked to hungte and he agrees with you.",
+      "parentUuid": "9ccccf7e_08132bf6",
       "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -231,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_4e401399",
+        "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_0865eb9a",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_4838d38b",
         "filename": "drivers/firmware/google/memconsole-x86-legacy.c",
         "patchSetId": 7
@@ -248,6 +488,24 @@
     },
     {
       "key": {
+        "uuid": "1cda9f64_0e4a0bb9",
+        "filename": "drivers/firmware/google/memconsole-x86-legacy.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_4838d38b",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_8859fbf3",
         "filename": "drivers/firmware/google/memconsole-x86-legacy.c",
         "patchSetId": 7
@@ -259,6 +517,30 @@
       "writtenOn": "2016-05-24T20:57:58Z",
       "side": 1,
       "message": "Why did this name change to cros_dmi_table? If anything, this is the part that is *not* Chrome OS.",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 39
+      },
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cda9f64_ee157f90",
+        "filename": "drivers/firmware/google/memconsole-x86-legacy.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T02:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ccccf7e_8859fbf3",
       "range": {
         "startLine": 131,
         "startChar": 25,

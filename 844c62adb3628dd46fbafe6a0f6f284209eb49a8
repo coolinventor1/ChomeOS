@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_626e5285",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "move this assignment to the declaration of mbox_reg.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_c2416600",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "wmb() isn\u0027t needed. writel() already guarantees write ordering to MMIO address space.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_22512ace",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "wmb() not needed. please remove.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_42c9d68a",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Why is the code reading back a register it just wrote?\n\nSeems we could drop both writel (line 389) and readl (line 394). If this is necessary, a comment should explain what is happening.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_02066ec1",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "wmb() not needed. please remove.\n\nipq4019_mbox_intr_en() also uses readl/writel to kick off DMA and AFAICT everything is written to a register. I don\u0027t see any control data (meta data controlling playback or capture) written to host memory.\n\nThe \"desc\" is already setup and I believe writel() will make updates to \"desc\" visible to dma.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_c20f26d3",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Why is the code reading back the value it just wrote?\n\nDoes this register accept multiple values like a FIFO for different things?\n\nOr can we drop both the writel (line 410) and this readl (line 412)?",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_621c1209",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "wmb() not needed. please remove.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_e57cacda",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Not needed. memory was just cleared with memset() above.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_c58bb0f7",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Use MBOX_DMA_MASK (as suggested on line 473) and drop the parens.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_65717cfb",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "dma_addr_t is wrong. NextPtr is 28-bit bit field (type unsigned long if anything).",
+      "range": {
+        "startLine": 473,
+        "startChar": 3,
+        "endLine": 473,
+        "endChar": 15
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_e5b10cf1",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "This 28-bit mask shows up in a lot of places.\n\n1) It is easily confused with 32-bit mask.\n   Please #define MBOX_DMA_MASK 0xfffffff in this file and use that instead in all locations.\n\n2) dma_map_coherent_mask needs to be set to 28 bits.\n   See dma_set_mask() and dma_set_coherent_mask() in DMA-API.txt.\n\n3) I don\u0027t see why \"% ndescs\" and \" \u0026 0xfffffff\" are really needed here. The allocation and for loop guarantee we won\u0027t exceed those bounds.",
+      "range": {
+        "startLine": 473,
+        "startChar": 46,
+        "endLine": 473,
+        "endChar": 55
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_05b758e4",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "While \"+\u003d 1\" is technically correct, it implies desc is an int. \n\nPlease use \"desc++\" and move this to the for() declaration:\n   for ( i \u003d 0; ....; i++, desc++) {\n   ....",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_258ff4e2",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Please make irq_check_status a static function.\n\nWhile I like this macro, type checking is better and I don\u0027t like the \"hidden\" use of mbox_priv.\n\nC compiler is clever enough to inline this.",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 2
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_25f85456",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-25T18:46:37Z",
+      "side": 1,
+      "message": "Overall, this is much cleaner.\n\nNit: don\u0027t need \"! \u003d 0\". Just test mask.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

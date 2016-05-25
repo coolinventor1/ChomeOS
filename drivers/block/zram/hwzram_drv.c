@@ -396,6 +396,7 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 	if (copied) {
 		ret = hwzram_copy_buf(hwzram->hwz, page,
 				      meta->table[index].compressed_buffers);
+		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	} else {
 		int ret;
 		struct hwzram_impl_completion *cmpl = kzalloc(sizeof(*cmpl),

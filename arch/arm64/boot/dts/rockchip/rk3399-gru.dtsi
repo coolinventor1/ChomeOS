@@ -343,6 +343,9 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&wlan_module_pd_l>;
 
+		regulator-always-on;
+		regulator-boot-on;
+
 		enable-active-high;
 		gpio = <&gpio0 4 GPIO_ACTIVE_HIGH>;
 

@@ -81,6 +81,8 @@ static void sdhci_runtime_pm_bus_off(struct sdhci_host *host)
 
 static void sdhci_dumpregs(struct sdhci_host *host)
 {
+	u32 val;
+	u32 i;
 	pr_err(DRIVER_NAME ": =========== REGISTER DUMP (%s)===========\n",
 		mmc_hostname(host->mmc));
 
@@ -131,6 +133,23 @@ static void sdhci_dumpregs(struct sdhci_host *host)
 				 readl(host->ioaddr + SDHCI_ADMA_ERROR),
 				 readl(host->ioaddr + SDHCI_ADMA_ADDRESS));
 	}
+	pr_err(DRIVER_NAME ": tune ctrl0: 0x%08x | tune ctrl1:  0x%08x\n",
+		sdhci_readl(host, 0x1c0),
+		sdhci_readl(host, 0x1c4));
+	for (i = 0; i < 8; i++) {
+		val = sdhci_readl(host, 0x1c0);
+		val &= ~0x7;
+		val |= i;
+		sdhci_writel(host, val, 0x1c0);
+		pr_err(DRIVER_NAME ": tuning Status 0 [%d]: 0x%08x\n",
+			i, sdhci_readl(host, 0x1c8));
+	}
+	val = sdhci_readl(host, 0x1c0);
+	val &= ~0x7;
+	sdhci_writel(host, val, 0x1c0);
+
+	pr_err(DRIVER_NAME ": tuning Status 1: 0x%08x\n",
+		sdhci_readl(host, 0x1cc));
 
 	pr_err(DRIVER_NAME ": ===========================================\n");
 }
@@ -2031,6 +2050,7 @@ static int sdhci_execute_tuning(struct mmc_host *mmc, u32 opcode)
 				mmc_hostname(host->mmc), saved_tap);
 			pr_err("%s: tuning failed on iteration: %d\n",
 				mmc_hostname(host->mmc), tuning_loop_counter);
+			sdhci_dumpregs(host);
 
 			ctrl = sdhci_readw(host, SDHCI_HOST_CONTROL2);
 			// ctrl &= ~SDHCI_CTRL_TUNED_CLK;

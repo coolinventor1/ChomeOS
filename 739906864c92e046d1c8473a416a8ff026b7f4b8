@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_bdb0ffe9",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T03:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_5cc69d5f",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_fcdd2928",
         "filename": "drivers/firmware/google/coreboot_table-of.c",
         "patchSetId": 8
@@ -36,6 +60,24 @@
       "writtenOn": "2016-05-25T03:41:56Z",
       "side": 1,
       "message": "nit: don\u0027t put() a NULL pointer\n\nAlso, you could simplify the rest to:\n\n ptr \u003d of_iomap(...);\n of_node_put(...);\n if (!ptr)\n   return -ENOMEM;\n return coreboot_table_init(...);",
+      "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_5dc69b5f",
+        "filename": "drivers/firmware/google/coreboot_table-of.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-25T03:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_fcdd2928",
       "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

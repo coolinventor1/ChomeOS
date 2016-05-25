@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_90f2c4ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "Real name please",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_d09fec14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "No BRANCH for kernel changes.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_70f5b8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "Real name please.",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_a2e0da08",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "tabs vs spaces;  Please use tabs everywhere for indentation.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 4
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_1096b403",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "Use a discrete regulator.",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_f090e809",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "wrong on -r1; this is where it is on -r2 (apparently--I don\u0027t have those schematics yet).",
+      "range": {
+        "startLine": 70,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_b07020cb",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "No need for internal pull, has external (at least on the schematics I have).",
+      "range": {
+        "startLine": 117,
+        "startChar": 52,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_d075acb9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "No need for internal pull, has external (at least on the schematics I have).",
+      "range": {
+        "startLine": 121,
+        "startChar": 51,
+        "endLine": 121,
+        "endChar": 66
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_f066a815",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-25T20:51:57Z",
+      "side": 1,
+      "message": "Should use schematic names exactly to facilitate finding in schematics.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 10
+      },
+      "revId": "e6a43523ee5fd6de014f9c2e7952e5860418c589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

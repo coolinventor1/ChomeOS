@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_7f402b99",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-05-25T14:48:38Z",
+      "side": 1,
+      "message": "This isn\u0027t really accessing coreboot tables through ACPI but rather using ACPI to locate the table.\n\nSeems silly but it is an important distinction because the former implies that ACPI methods are being called to read the table itself.",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 4,
+        "endChar": 37
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_fc2689a4",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 10
@@ -66,6 +89,70 @@
       "side": 1,
       "message": "For the already shipped device, they should have their own firmware branch so this shouldn\u0027t affect them?",
       "parentUuid": "dc51e7a9_fc2689a4",
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_9f38972c",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-05-25T14:48:38Z",
+      "side": 1,
+      "message": "This is a kernel change so it affects everything and the firmware branch is unrelated.\n\nIt will directly break skylake, and soon baytrail, devices  that are on the 3.18 kernel.\n\nThat said, we never upstreamed any of these changes before so it isn\u0027t like older systems would actually lose functionality with upstream kernels.  So I wouldn\u0027t be concerned about those being dropped if this were targeting the 4.4 kernel.",
+      "parentUuid": "fc422bdd_5d10db4b",
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_1f4d67d0",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-05-25T14:48:38Z",
+      "side": 1,
+      "message": "nit: no space here I think for coding style",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_3f4aa3b9",
+        "filename": "drivers/firmware/google/memconsole-x86-legacy.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-05-25T14:48:38Z",
+      "side": 1,
+      "message": "\u003e80 columns\n\nI know it was this way in the existing chromium tree, but upstream it is properly formatted.",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 73
+      },
       "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

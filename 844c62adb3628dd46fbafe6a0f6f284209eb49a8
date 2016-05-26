@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_32c88d35",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-26T21:34:16Z",
+      "side": 1,
+      "message": "Done - even better. :)",
+      "parentUuid": "fc422bdd_e321068f",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_c2416600",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dc51e7a9_02066ec1",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_52e199a6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-26T21:34:16Z",
+      "side": 1,
+      "message": "ah! thanks for correcting my misunderstanding.",
+      "parentUuid": "fc422bdd_633656d6",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

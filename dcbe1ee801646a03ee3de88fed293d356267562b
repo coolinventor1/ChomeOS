@@ -442,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_57f50bc4",
+        "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-05-26T19:40:05Z",
+      "side": 1,
+      "message": "Well... then you\u0027re putting memconsole_coreboot_init() into memconsole.c, which is also weird (if you have a memconsole-coreboot.c). And the \\\\CBMC code doesn\u0027t really have anything to do with the EBDA code, after all.\n\nDo we even need the DMI match? What happens if we just try acpi_get_handle() directly? Maybe if you do it that way it would look less weird to move it into this file.\n\nAlso, are we sure (are we guaranteeing in firmware) that \\\\CTBL and \\\\CBMC can\u0027t exist at the same time? Otherwise we\u0027ll need to think more about how we can prevent those two from clashing.",
+      "parentUuid": "fc422bdd_c05720f4",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_0865eb9a",
         "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
         "patchSetId": 7

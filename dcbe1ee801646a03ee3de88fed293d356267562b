@@ -424,6 +424,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_c05720f4",
+        "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-26T04:02:04Z",
+      "side": 1,
+      "message": "It seems a bit weird to put CBMC path in \"memconsole-coreboot\" module, should we put it in memconsole-x86-legacy instead? (where it used to be)",
+      "parentUuid": "9ccccf7e_08132bf6",
+      "revId": "dcbe1ee801646a03ee3de88fed293d356267562b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ccccf7e_0865eb9a",
         "filename": "drivers/firmware/google/memconsole-coreboot_table.c",
         "patchSetId": 7

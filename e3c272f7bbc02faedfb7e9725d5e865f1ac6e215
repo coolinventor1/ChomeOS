@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_f2e54517",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-26T21:34:16Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right to me. dmitry?\nIf we want to clear this bit, just clear it and don\u0027t bother testing it.\n\nBut I\u0027m thinking if the bit is set, is it still safe to clobber all the pointers below?",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 43
+      },
+      "revId": "e3c272f7bbc02faedfb7e9725d5e865f1ac6e215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

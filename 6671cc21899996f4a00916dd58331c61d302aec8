@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_4d4d7ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-26T21:44:55Z",
+      "side": 1,
+      "message": "We definitely need this on ARM64 too.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "6671cc21899996f4a00916dd58331c61d302aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_2d1b52c6",
+        "filename": "drivers/gpu/arm/midgard/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-26T21:44:55Z",
+      "side": 1,
+      "message": "depends on ARM || ARM64",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "6671cc21899996f4a00916dd58331c61d302aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_ed148a92",
+        "filename": "drivers/gpu/arm/midgard/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-26T21:44:55Z",
+      "side": 1,
+      "message": "maybe a comment here about why?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "6671cc21899996f4a00916dd58331c61d302aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

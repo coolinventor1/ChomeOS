@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_4016b03e",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-26T04:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_7f402b99",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 4,
+        "endChar": 37
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_fc2689a4",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 10
@@ -195,6 +219,30 @@
       "writtenOn": "2016-05-25T14:48:38Z",
       "side": 1,
       "message": "nit: no space here I think for coding style",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "11fc57945f534cfc5525dd0b5f5f3b50df90ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_a01bf462",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-26T04:02:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_1f4d67d0",
       "range": {
         "startLine": 47,
         "startChar": 39,

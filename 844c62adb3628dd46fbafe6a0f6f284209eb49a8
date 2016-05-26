@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_e321068f",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Modified argument to directly pass the mbox reg baseaddr.",
+      "parentUuid": "dc51e7a9_626e5285",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_c2416600",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "wmb() isn\u0027t needed. writel() already guarantees write ordering to MMIO address space.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_c0ade0f8",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_c2416600",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_60b3ac5d",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_22512ace",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_42c9d68a",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "Why is the code reading back a register it just wrote?\n\nSeems we could drop both writel (line 389) and readl (line 394). If this is necessary, a comment should explain what is happening.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_032752a2",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_42c9d68a",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_633656d6",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "ipq4019_mbox_intr_en() will enable the mbox dma interrupts. The DMA will be kicked on only during ipq4019_pcm_i2s_trigger()-\u003ecase SNDRV_PCM_TRIGGER_START:\nipq4019_mbox_dma_start().",
+      "parentUuid": "dc51e7a9_02066ec1",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_c20f26d3",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -98,6 +188,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "Why is the code reading back the value it just wrote?\n\nDoes this register accept multiple values like a FIFO for different things?\n\nOr can we drop both the writel (line 410) and this readl (line 412)?",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_833362e3",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_c20f26d3",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_23304ed5",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_621c1209",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_e57cacda",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -132,6 +258,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "Not needed. memory was just cleared with memset() above.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_20bda426",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_e57cacda",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -201,6 +345,54 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_432d5a7a",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_65717cfb",
+      "range": {
+        "startLine": 473,
+        "startChar": 3,
+        "endLine": 473,
+        "endChar": 15
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_0353d234",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "we are working on dma_set_mask().",
+      "parentUuid": "dc51e7a9_e5b10cf1",
+      "range": {
+        "startLine": 473,
+        "startChar": 46,
+        "endLine": 473,
+        "endChar": 55
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_05b758e4",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -212,6 +404,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "While \"+\u003d 1\" is technically correct, it implies desc is an int. \n\nPlease use \"desc++\" and move this to the for() declaration:\n   for ( i \u003d 0; ....; i++, desc++) {\n   ....",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_e3482659",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_05b758e4",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -241,6 +451,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_034e7262",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_258ff4e2",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 2
+      },
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_25f85456",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 16
@@ -252,6 +486,24 @@
       "writtenOn": "2016-05-25T18:46:37Z",
       "side": 1,
       "message": "Overall, this is much cleaner.\n\nNit: don\u0027t need \"! \u003d 0\". Just test mask.",
+      "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_a3521e05",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-05-26T17:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_25f85456",
       "revId": "844c62adb3628dd46fbafe6a0f6f284209eb49a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

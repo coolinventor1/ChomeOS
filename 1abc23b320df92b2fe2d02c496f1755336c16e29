@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_63e8911c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-05-26T01:57:36Z",
+      "side": 1,
+      "message": "Do you happen to know why this isn\u0027t exported? It\u0027s even listed in the header under:\n\n/* Exported timer functions: */\n\nalthough \"exported\" may be more of a colloquial term than the technical EXPORT_SYMBOL...() meaning.",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "1abc23b320df92b2fe2d02c496f1755336c16e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9cd76f7e_8d0525b7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "Done, filed a bug for looking into fixing bl_en.",
+      "parentUuid": "9cd76f7e_8a050bb7",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_0ae8fbec",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-05-27T20:58:10Z",
       "side": 1,
       "message": "Is this just always 0x85 for ti,lp8556?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_0dfbf555",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "It depends on how we want to configure the backlight driver. We want 0x85 now since that sets the backlight driver to use i2c for brightness control, vs the pwm input which we don\u0027t have connected right now. That could change next revision.",
+      "parentUuid": "9cd76f7e_0ae8fbec",
       "range": {
         "startLine": 115,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9cd76f7e_6df8b157",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd76f7e_cabc23e8",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_0a447b0b",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2016-05-27T20:58:10Z",
       "side": 1,
       "message": "nit: blank line?",
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_4df5ed5b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cd76f7e_0a447b0b",
       "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9cd76f7e_edb1419f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "Discussed offline, we need to keep the reset gpio but things will probably be okay.\n\nAdded pinctrl.",
+      "parentUuid": "9cd76f7e_ed94a14b",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cd76f7e_cab3830c",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2016-05-27T20:58:10Z",
       "side": 1,
       "message": "optional nit: usually reg comes after compatible, though I\u0027m not sure there\u0027s a standard.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_ad3469e8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-05-27T22:47:07Z",
+      "side": 1,
+      "message": "I lifted this from rk3288-veyron-chromebook.dtsi but agreed, consistency is good.",
+      "parentUuid": "9cd76f7e_cab3830c",
       "range": {
         "startLine": 150,
         "startChar": 2,

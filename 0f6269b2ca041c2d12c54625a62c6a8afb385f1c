@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc422bdd_e6b114f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-05-27T08:05:22Z",
+      "side": 1,
+      "message": "because currently 1) and 3) are not atomic, it\u0027s what we want to fix.",
+      "parentUuid": "fc422bdd_030672c1",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "0f6269b2ca041c2d12c54625a62c6a8afb385f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc422bdd_43655a99",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

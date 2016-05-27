@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd76f7e_8a050bb7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "Worth filing a bug or putting a TODO about the fact that nobody is actually adjusting this?\n\nAlso: really should be a fixed regulator for now, right?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_0ae8fbec",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "Is this just always 0x85 for ti,lp8556?",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_cabc23e8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "On veyron the default was 128 / 256.  Should we set to 0x80?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_0a447b0b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "nit: blank line?",
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_ed94a14b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "Missing pinctrl for interrupt and reset?\n\nAlso: should confirm that this reset gpio really does what we want it to.  Need to check about elan, but for Atmel I think Dmitry said that having a reset-gpio made the driver think that it had full control over the regulators, which we don\u0027t have here.  See http://crosbug.com/p/53734",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cd76f7e_cab3830c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-05-27T20:58:10Z",
+      "side": 1,
+      "message": "optional nit: usually reg comes after compatible, though I\u0027m not sure there\u0027s a standard.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "5806dd009d7384104409d6a3a947643c16ed5cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

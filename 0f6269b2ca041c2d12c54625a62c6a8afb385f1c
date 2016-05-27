@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc422bdd_030672c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-27T04:19:53Z",
+      "side": 1,
+      "message": "How can they both be the winner?\nI thought the idea is that only bt or wifi would be the \u0027winner\u0027, not both.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "0f6269b2ca041c2d12c54625a62c6a8afb385f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_43655a99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-27T04:19:53Z",
+      "side": 1,
+      "message": "mwifiex",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "0f6269b2ca041c2d12c54625a62c6a8afb385f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_23684e74",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-27T04:19:53Z",
+      "side": 1,
+      "message": "Nit, you could move this here:\n\nstruct sdio_mmc_card *card \u003d adapter-\u003ecard;",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 9
+      },
+      "revId": "0f6269b2ca041c2d12c54625a62c6a8afb385f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc422bdd_e30026a8",
+        "filename": "drivers/net/wireless/mwifiex/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-27T04:19:53Z",
+      "side": 1,
+      "message": "Hm.  Why not move the critical section inside mwifiex_dnld_fw()?   You are passing adapter in anyway...\n\nAnd, it would make the critical section slightly shorter (remove the function call / return).",
+      "range": {
+        "startLine": 489,
+        "startChar": 8,
+        "endLine": 489,
+        "endChar": 23
+      },
+      "revId": "0f6269b2ca041c2d12c54625a62c6a8afb385f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

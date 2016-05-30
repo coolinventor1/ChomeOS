@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd1778b_c8b6ef94",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-05-30T08:42:51Z",
+      "side": 1,
+      "message": "Does this always enable dithering? It\u0027s better to enable it by some condition.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1324,6 +1324,57 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_e8f65305",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-30T14:15:12Z",
+      "side": 1,
+      "message": "This should also allow V4L2_BUF_TYPE_VIDEO_CAPTURE and V4L2_BUF_TYPE_VIDEO_OUTPUT. Please keep MPLANE because chrome has a bug that it still use MPLANE.\n\nFrom the spec:\nDo not use the multiplanar buffer types. Use V4L2_BUF_TYPE_VIDEO_CAPTURE instead of V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE and use V4L2_BUF_TYPE_VIDEO_OUTPUT instead of V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE.\n\nhttps://linuxtv.org/downloads/v4l-dvb-apis/vidioc-g-selection.html",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_c8fb8fed",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-30T14:15:12Z",
+      "side": 1,
+      "message": "This should also allow V4L2_BUF_TYPE_VIDEO_CAPTURE and V4L2_BUF_TYPE_VIDEO_OUTPUT.",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_08de4780",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-05-30T14:15:12Z",
+      "side": 1,
+      "message": "This should also allow V4L2_BUF_TYPE_VIDEO_OUTPUT. Use V4L2_TYPE_IS_OUTPUT(s-\u003etype)",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_f6b74002",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 242

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd1778b_a848db57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-30T13:46:42Z",
+      "side": 1,
+      "message": "mediatek",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "92b8ad216249cc05bd39bfd9eb243da7c84554f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_884d1768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-30T13:46:42Z",
+      "side": 1,
+      "message": "This needs a better commit message that doesn\u0027t reference elm directly (also \"enabled\").\n\nInstead, please describe how dithering is enabled - ie, what you need to configure (OD module), and what dithering options are available, and how the OD module knows which dithering to use.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "92b8ad216249cc05bd39bfd9eb243da7c84554f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_c820af89",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-30T13:46:42Z",
+      "side": 1,
+      "message": "please be consistent, use a space not tab.  also, align with other BIT definitions.\n\nDon\u0027t remove the definition of BIT(0)!",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "92b8ad216249cc05bd39bfd9eb243da7c84554f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_2836abd4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-30T13:46:42Z",
+      "side": 1,
+      "message": "What are these magic values?\nIt looks like you are setting a few register fields.\n\nPlease add a macro for each field, not just a big mask.",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "92b8ad216249cc05bd39bfd9eb243da7c84554f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_482ddf7a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-30T13:46:42Z",
+      "side": 1,
+      "message": "is this always enabling dithering?\n\n\nShouldn\u0027t this depend on the panel .bpc?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 65
+      },
+      "revId": "92b8ad216249cc05bd39bfd9eb243da7c84554f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

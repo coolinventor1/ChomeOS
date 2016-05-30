@@ -22,6 +22,30 @@
       "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_08a92732",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-05-30T08:44:25Z",
+      "side": 1,
+      "message": "This is not related to cmdq, so seperate this to independent patch.",
+      "parentUuid": "5cd1778b_c8b6ef94",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

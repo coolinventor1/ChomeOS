@@ -46,6 +46,54 @@
       "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_48a31f50",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-05-30T08:47:55Z",
+      "side": 1,
+      "message": "Ok, I will fix that.",
+      "parentUuid": "5cd1778b_c8b6ef94",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_a8661b14",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-05-30T08:47:55Z",
+      "side": 1,
+      "message": "The dithering function is already a separate patch (https://chromium-review.googlesource.com/348190). This patch just modify to use CMDQ API.",
+      "parentUuid": "5cd1778b_08a92732",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "08b05a6b872f1905709446022429dd0bf217d1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

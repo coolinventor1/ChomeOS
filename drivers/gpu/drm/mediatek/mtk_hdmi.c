@@ -1205,7 +1205,7 @@ static void hdmi_conn_destroy(struct drm_connector *conn)
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_conn(conn);
 
 	mtk_cec_set_hpd_event(hdmi->cec_dev, NULL, NULL);
-
+	drm_connector_unregister(conn);
 	drm_connector_cleanup(conn);
 }
 
@@ -1311,6 +1311,12 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 	hdmi->conn.polled = DRM_CONNECTOR_POLL_HPD;
 	hdmi->conn.interlace_allowed = true;
 	hdmi->conn.doublescan_allowed = false;
+
+	ret = drm_connector_register(&hdmi->conn);
+	if (ret) {
+		dev_err(hdmi->dev, "Failed to register connector: %d\n", ret);
+		return ret;
+	}
 
 	ret = drm_mode_connector_attach_encoder(&hdmi->conn,
 						bridge->encoder);

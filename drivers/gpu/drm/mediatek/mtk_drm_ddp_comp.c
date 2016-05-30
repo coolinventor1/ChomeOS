@@ -31,6 +31,10 @@
 #define DISP_OD_INTSTA				0x000c
 #define DISP_OD_CFG				0x0020
 #define DISP_OD_SIZE				0x0030
+#define DISP_OD_DITHER_5			0x0114
+#define DISP_OD_DITHER_7			0x011c
+#define DISP_OD_DITHER_15			0x013c
+#define DISP_OD_DITHER_16			0x0140
 
 #define DISP_REG_UFO_START			0x0000
 
@@ -54,7 +58,9 @@
 #define GAMMA_EN		BIT(0)
 #define GAMMA_LUT_EN		BIT(1)
 
-#define	OD_RELAY_MODE		BIT(0)
+#define	OD_DITHERING			BIT(2)
+#define OD_DITHERING_SETTING_15		0x40400001
+#define OD_DITHERING_SETTING_16		0x40404040
 
 #define	UFO_BYPASS		BIT(2)
 
@@ -79,12 +85,16 @@ static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int h, unsigned int vrefresh)
 {
 	writel(w << 16 | h, comp->regs + DISP_OD_SIZE);
+	writel(0, comp->regs + DISP_OD_DITHER_5);
+	writel(0, comp->regs + DISP_OD_DITHER_7);
+	writel(OD_DITHERING_SETTING_15, comp->regs +  DISP_OD_DITHER_15);
+	writel(OD_DITHERING_SETTING_16, comp->regs + DISP_OD_DITHER_16);
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp)
 {
-	writel(OD_RELAY_MODE, comp->regs + DISP_OD_CFG);
-	writel(1, comp->regs + DISP_OD_EN);
+	writel(OD_DITHERING, comp->regs + DISP_OD_CFG);
+	writel(1, comp->regs + DISP_OD_EN)
 }
 
 static void mtk_ufoe_start(struct mtk_ddp_comp *comp)

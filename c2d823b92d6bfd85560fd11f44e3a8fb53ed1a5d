@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_86e9aa21",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "I think this should just be \"if (!ts-\u003ereset_gpio)\" - also see below.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_a642a62e",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "Unusual. ENODEV ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_86bbea31",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "The point of devm_gpiod_get_optional() is to not return an error but NULL if the pin is not available. If it _does_ return an error there is a real problem which should not be ignored. SO I think the error should always result in an error exit.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_a69146af",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "ENODEV ? Also, I am not sure if this should produce an error message.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_a6e6264f",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t this already generate a memory allocation error message elsewhere ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_06cffac5",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "ENOMEM ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_4632d2ae",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "Unusual. Why is this needed in addition to the second ID ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_2641d6ff",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T23:49:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt, but raydium_of_match isn\u0027t really needed because the i2c subsystem already handles the match.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd1778b_eb1bed61",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-31T11:17:43Z",
+      "side": 0,
+      "message": "I still see this line upstream in commit 2e54c14e310f655bb0915413e8e4a3da67c78a66",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 39
+      },
+      "revId": "bb4623754cb5f0ba44ba8de32d9fe89d211e7704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

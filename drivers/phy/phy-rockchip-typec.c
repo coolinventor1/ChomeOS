@@ -603,6 +603,22 @@ static int tcphy_phy_deinit(struct rockchip_typec_phy *tcphy)
 	return 0;
 }
 
+static int rockchip_typec_phy_power_on(struct phy *_phy)
+{
+	return 0;
+}
+
+static int rockchip_typec_phy_power_off(struct phy *_phy)
+{
+	return 0;
+}
+
+static const struct phy_ops rockchip_tcphy_ops = {
+	.power_on	= rockchip_typec_phy_power_on,
+	.power_off	= rockchip_typec_phy_power_off,
+	.owner		= THIS_MODULE,
+};
+
 int tcphy_register_notifier(struct phy *_phy, struct notifier_block *nb)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(_phy);
@@ -719,12 +735,74 @@ int tcphy_parse_reg(struct rockchip_typec_phy *tcphy, struct device *dev)
 	return ret;
 }
 
+struct rockchip_typec_phy *g_tcphy;
+static ssize_t event_show(struct device *kdev, struct device_attribute *attr,
+			  char *buf)
+{
+	return snprintf(buf, PAGE_SIZE, "pluged, ori, dfp, is_dp, pin_map\n");
+}
+
+static ssize_t event_store(struct device *kdev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	int pluged, orientation, data_role,
+	    is_enter_mode, pin_assignment_def, ret;
+	char *token, *sptr;
+	int priv, state;
+	char mem[50];
+
+	strcpy(mem, buf);
+	//	return -EFAULT;
+	sptr = mem;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &pluged);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &orientation);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &data_role);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &is_enter_mode);
+	if (ret)
+		return ret;
+
+	token = strsep(&sptr, ",");
+	ret = kstrtou32(token, 0, &pin_assignment_def);
+	if (ret)
+		return ret;
+
+	printk("ori = %d, dfp = %d, is_dp = %d, pin_map = %x \n",
+		orientation, data_role, is_enter_mode, pin_assignment_def);
+
+	priv = SET_PIN_MAP(pin_assignment_def) |
+		SET_DP(is_enter_mode) |
+		SET_DFP(data_role) |
+		SET_FLIP(orientation);
+
+	state = pluged;
+	tcphy_notifier_call_chain(g_tcphy, state, &priv);
+
+	return count;
+}
+static DEVICE_ATTR(event_test,  S_IRUGO | S_IWUSR, event_show, event_store);
+
 static int rockchip_typec_phy_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct rockchip_typec_phy *tcphy;
 	struct resource *res;
 	struct phy_provider *phy_provider;
+	int ret;
 
 	tcphy = devm_kzalloc(dev, sizeof(*tcphy), GFP_KERNEL);
 	if (!tcphy)
@@ -779,7 +857,7 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 	tcphy_parse_reg(tcphy, dev);
 	tcphy->mode = MODE_DISCONNECT;
 
-	tcphy->phy = devm_phy_create(dev, NULL, NULL);
+	tcphy->phy = devm_phy_create(dev, NULL, &rockchip_tcphy_ops);
 
 	phy_set_drvdata(tcphy->phy, tcphy);
 
@@ -790,6 +868,9 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 	tcphy->event_nb.notifier_call = tcphy_pd_event;
 	INIT_DELAYED_WORK(&tcphy->event_wq, tcphy_event_wq);
 	tcphy_register_notifier(tcphy->phy, &tcphy->event_nb);
+
+	g_tcphy = tcphy;
+	ret = sysfs_create_file(&pdev->dev.kobj, &dev_attr_event_test.attr);
 
 	return PTR_ERR_OR_ZERO(phy_provider);
 }

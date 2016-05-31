@@ -686,6 +686,18 @@ regulator-max-microvolt = <900000>;
 	status = "okay";
 };
 
+&cdn_dp {
+	status = "okay";
+};
+
+&cdn_dp_audio {
+	status = "okay";
+};
+
+&tcphy0 {
+	status = "okay";
+};
+
 &vopb {
 	status = "okay";
 };

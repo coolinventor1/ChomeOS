@@ -104,9 +104,30 @@ static s64 cros_ec_get_time_ns(void)
 	return timespec_to_ns(&ts);
 }
 
+static int cros_ec_ring_trigger_set_state(struct iio_trigger *trig,
+					  bool trig_state)
+{
+	struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);
+	struct cros_ec_sensors_ring_state *state = iio_priv(indio_dev);
+	int ret;
+
+	state->core.param.cmd = MOTIONSENSE_CMD_FIFO_ENABLE;
+	state->core.param.fifo_enable.enable = trig_state;
+	ret = cros_ec_motion_send_host_cmd(&state->core, 0);
+
+	if (ret == EC_RES_INVALID_PARAM) {
+		/* unsupported command, that fine. */
+		return 0;
+	} else if (ret == EC_RES_SUCCESS) {
+		return 0;
+	} else {
+		return -EIO;
+	}
+}
 
 static const struct iio_trigger_ops cros_ec_ring_trigger_ops = {
 	.owner = THIS_MODULE,
+	.set_trigger_state = &cros_ec_ring_trigger_set_state,
 };
 
 /*

@@ -23,6 +23,20 @@
 
 #define MCLK_FOR_CODECS		12288000
 
+struct mt8173_rt5650_platform_data {
+	unsigned int pll_from;
+	/* 0 = external oscillator; 1 = internal */
+};
+
+static struct mt8173_rt5650_platform_data mt8173_rt5650_priv = {
+	.pll_from = 0,
+};
+
+enum mt8173_rt5650_mclk {
+	MT8173_RT5650_MCLK_EXTERNAL = 0,
+	MT8173_RT5650_MCLK_INTERNAL,
+};
+
 static const struct snd_soc_dapm_widget mt8173_rt5650_widgets[] = {
 	SND_SOC_DAPM_SPK("Speaker", NULL),
 	SND_SOC_DAPM_MIC("Int Mic", NULL),
@@ -59,9 +73,26 @@ static int mt8173_rt5650_hw_params(struct snd_pcm_substream *substream,
 	for (i = 0; i < rtd->num_codecs; i++) {
 		struct snd_soc_dai *codec_dai = rtd->codec_dais[i];
 
-		/* pll from mclk 12.288M */
-		ret = snd_soc_dai_set_pll(codec_dai, 0, 0, MCLK_FOR_CODECS,
-					  params_rate(params) * 512);
+		switch (mt8173_rt5650_priv.pll_from) {
+		case MT8173_RT5650_MCLK_EXTERNAL:
+			/* pll from mclk 12.288M */
+			ret = snd_soc_dai_set_pll(codec_dai, 0, 0,
+						  MCLK_FOR_CODECS,
+						  params_rate(params) * 512);
+			break;
+		case MT8173_RT5650_MCLK_INTERNAL:
+			/* pll from mclk = sampling rate*256 */
+			ret = snd_soc_dai_set_pll(codec_dai, 0, 0,
+						  params_rate(params) * 256,
+						  params_rate(params) * 512);
+			break;
+		default:
+			/* pll from mclk 12.288M */
+			ret = snd_soc_dai_set_pll(codec_dai, 0, 0,
+						  MCLK_FOR_CODECS,
+						  params_rate(params) * 512);
+			break;
+		}
 		if (ret)
 			return ret;
 
@@ -241,6 +272,17 @@ static int mt8173_rt5650_dev_probe(struct platform_device *pdev)
 			return ret;
 		}
 		mt8173_rt5650_codecs[1].dai_name = codec_capture_dai;
+	}
+
+	if (device_property_present(&pdev->dev, "mediatek,mclk")) {
+		ret = device_property_read_u32(&pdev->dev,
+					       "mediatek,mclk",
+					       &mt8173_rt5650_priv.pll_from);
+		if (ret) {
+			dev_err(&pdev->dev,
+				"%s snd_soc_register_card fail %d\n",
+				__func__, ret);
+		}
 	}
 
 	card->dev = &pdev->dev;

@@ -514,6 +514,10 @@
 	status = "okay";
 };
 
+&i2s2 {
+	status = "okay";
+};
+
 &pci_express {
 	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
 	status = "okay";
@@ -679,7 +683,7 @@ regulator-max-microvolt = <900000>;
 };
 
 &edp {
-	status = "okay";
+	status = "disabled";
 
 	ports {
 		edp_out: port@1 {
@@ -693,6 +697,18 @@ regulator-max-microvolt = <900000>;
 			};
 		};
 	};
+};
+
+&cdn_dp {
+	status = "okay";
+};
+
+&cdn_dp_audio {
+	status = "okay";
+};
+
+&tcphy0 {
+	status = "okay";
 };
 
 &vopb {

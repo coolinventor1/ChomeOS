@@ -284,6 +284,7 @@ MODULE_DEVICE_TABLE(platform, cros_ec_sensors_ids);
 static struct platform_driver cros_ec_sensors_platform_driver = {
 	.driver = {
 		.name	= "cros-ec-activity",
+		.owner	= THIS_MODULE,
 	},
 	.probe		= cros_ec_sensors_probe,
 	.remove		= cros_ec_sensors_remove,

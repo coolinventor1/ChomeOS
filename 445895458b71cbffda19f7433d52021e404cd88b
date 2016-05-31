@@ -1,0 +1,463 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79700dc4_bc772d26",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "either version 2 or what ? MODULE_LICENSE says GPLv2 only.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_df10d34e",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "I am personally not in favor of code macros. They are hard to understand, it is almost impossible to find errors, and often result in more, not less code. Any chance to convert this into a real function and call it with the necessary parameters ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_7fb8a7d2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Unnecessary noise.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_3fb22ff3",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Unnecessary noise.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_bfbddfbe",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "static ? Also, this variable is not used. What is it for ?\nIf it is to make the pointer to the data structure globally available, isn\u0027t there more than one instance of this driver ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_7fdd0726",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Unnecessary ( )",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_ff6b576f",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "The read sequence for rdata2 is odd here. It might be better to read rdata2 here instead of further up, where it isn\u0027t clear how things fit together.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_7f0507b5",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "if (!(val \u0026 0x01)). Ok, I admit, personal preference.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_dff3f3f3",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "timeout. No error return ? I would prefer an error return over logging noise. Any reason for using pr_warn() instead of dev_warn() ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_bf14ff36",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "clk_disable_unprepare() for clk_core missing.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_1f1deb55",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "No error return ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_dfcbf35c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "static ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_9feedbbf",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "static ?\n\nAlso, this function is never called.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_5f17e399",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "tcphy_ is a very generic prefix for a chip specific function. I think global functions in this driver should have a driver specific prefix.\n\nThe user case for the notifier is odd. Why not just call tcphy_pd_event() directly ? Also, where does the caller get the reference to rockchip_typec_phy * from ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_1fe08b07",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "That error check does not make sense with container_of().",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_7fdbc763",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "That error check does not make sense with container_of().",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_1ffbab87",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "static ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_02c4b054",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Unnecessary variable. The function always returns 0, so it might as well be void and not return anything. On the other side, if the properties are mandatory, an error should be returned.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_42e708f1",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Either this is an error, then the function should abort, or dev_err() is wrong.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_e2cbbc5c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_22fbf487",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "I don\u0027t see any calls to clk_prepare_enable(). I thought this is always needed ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_bfe63f4f",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "With the notifier attached to the driver instance, I am not sure how it can be prevented that external code calls notifier functions after this function has been called.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_1f3e4bc7",
+        "filename": "include/linux/phy/phy-rockchip-typec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Does this structure have to be available outside the driver ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_1f708bc9",
+        "filename": "include/linux/phy/phy-rockchip-typec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Those are very generic defines for a global include file. Do they need to be visible outside the driver ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_3fb8ef7f",
+        "filename": "include/linux/phy/phy-rockchip-typec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Does this data structure have to be available outside the driver ? If no, it should be kept driver-private. If yes, it might be a good idea to split the structure into private and public objects.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_5fb92386",
+        "filename": "include/linux/phy/phy-rockchip-typec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "Ok, guess I am missing the context here. Who is supposed to call those functions ?\nIf the functions need to be global, they should be exported, and they should have a less generic name.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79700dc4_ff27d7fc",
+        "filename": "include/linux/phy/phy-rockchip-typec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-31T21:25:48Z",
+      "side": 1,
+      "message": "There is no such function. Even if it would exist, there are multiple instances of the driver, meaning it would not be well defined which pointer to return.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

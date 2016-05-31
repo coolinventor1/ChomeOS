@@ -36,6 +36,12 @@ static inline struct sync_timeline *sync_pt_parent(struct sync_pt *pt)
 }
 #endif
 
+struct mali_sync_timeline {
+	struct sync_timeline *timeline;
+	int counter;
+	spinlock_t counter_lock;
+};
+
 /*
  * Create a stream object.
  * Built on top of timeline object.
@@ -72,7 +78,7 @@ int kbase_sync_timeline_is_ours(struct sync_timeline *timeline);
  *
  * One timeline should be allocated per API context.
  */
-struct sync_timeline *kbase_sync_timeline_alloc(const char *name);
+struct mali_sync_timeline *kbase_sync_timeline_alloc(const char *name);
 
 /* Allocates a sync point within the timeline.
  *
@@ -80,7 +86,7 @@ struct sync_timeline *kbase_sync_timeline_alloc(const char *name);
  *
  * Sync points must be triggered in *exactly* the same order as they are allocated.
  */
-struct fence *kbase_fence_alloc(struct sync_timeline *parent);
+struct fence *kbase_fence_alloc(struct mali_sync_timeline *mtl);
 
 /* Signals a particular sync point
  *

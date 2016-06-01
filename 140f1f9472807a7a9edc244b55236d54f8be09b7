@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97ad9a9_0e0b7f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "BUG\u003dchromium:478339\nTEST\u003dnone",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d97ad9a9_ae17eb3a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "this can live in struct tegra_dc right?",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d97ad9a9_4e22d791",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "we don\u0027t really need put this under #ifdef, it\u0027s all Chrome OS code anyway :)",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_9564c4d4",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "nit: one blank line here, and remove the blank line above",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_75fba8ed",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "do you need to check the return value of kmap? AFAIK it can return NULL (and maybe error codes? I\u0027m not sure there)",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_55522c08",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T23:12:31Z",
+      "side": 1,
+      "message": "nit: spaces around operators: \"PAGE_SIZE / 4\"",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

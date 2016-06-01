@@ -16,6 +16,52 @@
       "revId": "66a5609cd3ae44e182b643dae6a59cad804c42d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c510fa4e",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-01T06:37:59Z",
+      "side": 1,
+      "message": "MT8173_RT5650_MCLK_EXTERNAL",
+      "range": {
+        "startLine": 32,
+        "startChar": 13,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "66a5609cd3ae44e182b643dae6a59cad804c42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_850a0217",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-01T06:37:59Z",
+      "side": 1,
+      "message": "Move these to a header file.\nMake them #define\n\nAnd then use these names directly in the .dts file.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "66a5609cd3ae44e182b643dae6a59cad804c42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

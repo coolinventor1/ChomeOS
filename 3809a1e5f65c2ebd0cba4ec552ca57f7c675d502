@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_0cb95bf5",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:22:24Z",
+      "side": 1,
+      "message": "my understanding is that this allows getting the first domain, is that the case? If so please add a comment saying so.",
+      "revId": "3809a1e5f65c2ebd0cba4ec552ca57f7c675d502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

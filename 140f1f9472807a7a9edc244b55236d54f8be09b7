@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_608192b5",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-06-01T23:57:49Z",
+      "side": 1,
+      "message": "ok, you are thinking of mirroring and not extended desktop.\nyes in that case we\u0027ll need two buffers then.",
+      "parentUuid": "59a269c0_20494ac3",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97ad9a9_4e22d791",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1

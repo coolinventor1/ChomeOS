@@ -16,6 +16,24 @@
       "revId": "675131b127e6663be585b58dd238f9d457986613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_1a174d49",
+        "filename": "drivers/platform/chrome/cros_kbd_led_backlight.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T16:49:50Z",
+      "side": 1,
+      "message": "Frankly I do not like doing this (returning result of last action) when we have multiple actions, in which case I prefer to have dedicated success exit point, like this:\n\nerror \u003d action1();\nif (error) {\n     ...\n     return error;\n}\n\nerror \u003d action2();\nif (error) {\n     ...\n     return error;\n}\n\n/* success exit point */\nreturn 0;",
+      "parentUuid": "19af1163_4c875378",
+      "revId": "675131b127e6663be585b58dd238f9d457986613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

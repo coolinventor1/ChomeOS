@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c31d58_7522c891",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-01T23:19:36Z",
+      "side": 1,
+      "message": "+\u003d , chrome-os-partner:51382",
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_354db065",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-01T23:19:36Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 25,
+        "startChar": 49,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_1548b454",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-01T23:19:36Z",
+      "side": 1,
+      "message": "How does one check that?",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_b538e0b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-01T23:19:36Z",
+      "side": 1,
+      "message": "this patch isn\u0027t specific to this platform, is it?",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9c31d58_959a04cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-01T23:19:36Z",
+      "side": 1,
+      "message": "+ (harmless context change)",
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

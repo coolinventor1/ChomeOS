@@ -34,6 +34,24 @@
       "revId": "3809a1e5f65c2ebd0cba4ec552ca57f7c675d502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d97ad9a9_489f2f16",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T20:30:24Z",
+      "side": 1,
+      "message": "Ok then there should be a comment saying that we are getting the last domain because we run after the smmu init :) At least now the patch makes some sense to me, thanks.",
+      "parentUuid": "f9a95d5f_688f9b36",
+      "revId": "3809a1e5f65c2ebd0cba4ec552ca57f7c675d502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

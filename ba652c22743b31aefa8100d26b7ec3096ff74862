@@ -34,6 +34,24 @@
       "revId": "ba652c22743b31aefa8100d26b7ec3096ff74862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_a52e1e8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-01T06:33:57Z",
+      "side": 1,
+      "message": "\u003e Why did this work before? Could you point to upstream changes\n \u003e breaking the original assumption?\n\nBecause the upcoming CL:346346 will create a group for DRM:\n\tgroup \u003d iommu_group_get(dev);\n\tif (!group) {\n\t\tgroup \u003d iommu_group_alloc();\n\t\tif (IS_ERR(group)) {\n\t\t\tdev_err(dev, \"Failed to allocate IOMMU group\\n\");\n\t\t\tgoto err_put_cookie;\n\t\t}",
+      "parentUuid": "37793e74_99c39f19",
+      "revId": "ba652c22743b31aefa8100d26b7ec3096ff74862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

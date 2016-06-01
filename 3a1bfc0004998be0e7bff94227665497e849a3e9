@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_653906de",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-01T06:09:05Z",
+      "side": 1,
+      "message": "So we should keep the previous way.  the same way with the following., right?\n\nif (!kbdev-\u003eregulator) {\n\t\tdev_warn(kbdev-\u003edev, \"no mali regulator control\\n\");\n\t\tgoto EXIT;\n}",
+      "parentUuid": "f9a95d5f_25b8ee7f",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a95d5f_c5ac7a44",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
         "patchSetId": 10

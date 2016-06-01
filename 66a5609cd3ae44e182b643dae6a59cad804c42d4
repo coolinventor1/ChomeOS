@@ -110,6 +110,30 @@
       "revId": "66a5609cd3ae44e182b643dae6a59cad804c42d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_45ec0a36",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-01T08:30:22Z",
+      "side": 1,
+      "message": "Ok by me.",
+      "parentUuid": "f9a95d5f_a5429e2e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "66a5609cd3ae44e182b643dae6a59cad804c42d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

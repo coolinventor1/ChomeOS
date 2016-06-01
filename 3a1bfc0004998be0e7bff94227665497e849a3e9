@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9a95d5f_25b8ee7f",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "Well, I only asked what kind of value kbase sets to this field, just didn\u0027t have time myself to dig into the code...\n\nIt indeed sets this to NULL if regulator or clock can\u0027t be find, so the previous version was fine.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c5ac7a44",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "We don\u0027t call anything in this function that would require regulator_put().",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 33
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_e5a97631",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 2
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_85a68260",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_a5a37e4f",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "See above.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

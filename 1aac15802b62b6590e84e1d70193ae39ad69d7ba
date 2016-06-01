@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_6537c69d",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1138905
+      },
+      "writtenOn": "2016-06-01T09:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a95d5f_65f1060f",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "1aac15802b62b6590e84e1d70193ae39ad69d7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a95d5f_c5df9a7b",
         "filename": "sound/soc/mediatek/mt8173-rt5650.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2016-06-01T08:30:22Z",
       "side": 1,
       "message": "Why did you remove the comments?  Do they no longer apply?",
+      "revId": "1aac15802b62b6590e84e1d70193ae39ad69d7ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c5455a0c",
+        "filename": "sound/soc/mediatek/mt8173-rt5650.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1138905
+      },
+      "writtenOn": "2016-06-01T09:06:17Z",
+      "side": 1,
+      "message": "Sorry, I forgot. I have added the comment.",
+      "parentUuid": "f9a95d5f_c5df9a7b",
       "revId": "1aac15802b62b6590e84e1d70193ae39ad69d7ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

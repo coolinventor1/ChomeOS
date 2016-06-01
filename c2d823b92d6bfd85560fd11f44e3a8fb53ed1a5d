@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19af1163_29ea0980",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "19af1163_86e9aa21",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_a642a62e",
         "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-31T23:49:09Z",
       "side": 1,
       "message": "Unusual. ENODEV ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_898d3dea",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "No, ENXIO is actually better suited to be used as \"non-existing device\" in drivers according to HPA. I agree since that is what SUS says:\n\n[ENODEV]\n    No such device. An attempt was made to apply an inappropriate\n    function to a device; for example, trying to read a write-only\n    device such as a printer.\n\n[ENXIO]\n    No such device or address. Input or output on a special file\n    refers to a device that does not exist, or makes a request\n    beyond the capabilities of the device. It may also occur when,\n    for example, a tape drive is not on-line.\n\nSo ENXIO -\u003e device is physically not there.",
+      "parentUuid": "19af1163_a642a62e",
       "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "19af1163_69f00174",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "Right, only error message should have been in the if() branch. I\u0027ll fix upstream.",
+      "parentUuid": "19af1163_86bbea31",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_a69146af",
         "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-31T23:49:09Z",
       "side": 1,
       "message": "ENODEV ? Also, I am not sure if this should produce an error message.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_696b21de",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "As mentioned above, ENXIO is correct. Also, we do believe that the device should be there - we have it in DT or ACPI or in board file, so the fact that it is not there is surprising to us.",
+      "parentUuid": "19af1163_a69146af",
       "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "19af1163_a9a3594f",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "It might. Or it might not. Or it might change. Unlike kmalloc and friends when we have defined behavior (i.e. if you do not want to see messages you specify GFP_NOWARN) this API does not say one way or another, so emitting error message is appropriate.",
+      "parentUuid": "19af1163_a6e6264f",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_06cffac5",
         "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2016-05-31T23:49:09Z",
       "side": 1,
       "message": "ENOMEM ?",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_09cced46",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "Hmm, right.. I\u0027ll fix it upstream.",
+      "parentUuid": "19af1163_06cffac5",
       "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -132,6 +240,24 @@
       "writtenOn": "2016-05-31T23:49:09Z",
       "side": 1,
       "message": "Doesn\u0027t hurt, but raydium_of_match isn\u0027t really needed because the i2c subsystem already handles the match.",
+      "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_69c7a127",
+        "filename": "drivers/input/touchscreen/raydium_i2c_ts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T00:42:17Z",
+      "side": 1,
+      "message": "Hopefully one day we\u0027ll fix the mess that is OF/I2C matching and they will stop dropping the vedor prefix. Then we can remove the \"rm32380\" from raydium_i2c_id[] and leave canonical \"raydium_i2c\" for board files and \"raydium,rm32380\" for OF.",
+      "parentUuid": "19af1163_2641d6ff",
       "revId": "c2d823b92d6bfd85560fd11f44e3a8fb53ed1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

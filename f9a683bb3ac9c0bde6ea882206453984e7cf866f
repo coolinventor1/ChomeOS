@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_1ab3cda8",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T16:40:40Z",
+      "side": 1,
+      "message": "The only suggestion is maybe factor out the function pointers into\n\nstruct timed_freeze_ops {\n        int (*enter)(void *);\n        int (*callback)(void *);\n};\n\nas having a function with 2 function arguments is a bit unconventional.",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_daac5544",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T16:40:40Z",
+      "side": 1,
+      "message": "No need to initialize.",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_3ab80980",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T16:40:40Z",
+      "side": 1,
+      "message": "Drop extra parenthesis and dont compare directly against NULL:\n\n       if (!td || !td-\u003eevtdev ||\n           !(td-\u003eevtdev-\u003efeatures \u0026 CLOCK_EVT_FEAT_FREEZE)) {",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

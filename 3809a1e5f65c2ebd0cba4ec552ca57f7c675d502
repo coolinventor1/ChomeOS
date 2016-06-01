@@ -16,6 +16,24 @@
       "revId": "3809a1e5f65c2ebd0cba4ec552ca57f7c675d502",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_688f9b36",
+        "filename": "drivers/gpu/drm/tegra/drm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-01T12:05:43Z",
+      "side": 1,
+      "message": "No, actually it will get the last domain. Because smmu driver is subsys_init which runs before host1x_drm_init.\nAnd in tegra_smmu_probe, it calls \"tegra_smmu_create_default_map\", this function will allocate (num_as - NUM_OF_RESERVED_AS) domains, so when tegradrm starts probing, it will get the last domain(which is what we reserved).",
+      "parentUuid": "19af1163_0cb95bf5",
+      "revId": "3809a1e5f65c2ebd0cba4ec552ca57f7c675d502",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

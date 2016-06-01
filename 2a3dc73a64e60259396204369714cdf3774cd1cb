@@ -614,6 +614,24 @@
       "revId": "2a3dc73a64e60259396204369714cdf3774cd1cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_45664a19",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-01T05:34:43Z",
+      "side": 1,
+      "message": "I believe we have to make the power domain code control the regulator or at least hook the driver into \"pre-power-domain-enable\" and \"post-power-domain-disable\" events to control the regulator properly from here.\n\nNote that every time regulator_enable() is called it increments a refcount. If we don\u0027t want to disable the regulator now (until the power domains are handled properly) let\u0027s keep the code ready for it anyway and just add regulator-always-on to device tree.",
+      "parentUuid": "fc422bdd_26f85c56",
+      "revId": "2a3dc73a64e60259396204369714cdf3774cd1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

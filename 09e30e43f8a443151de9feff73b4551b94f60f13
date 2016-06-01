@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97ad9a9_e89abbcb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T20:55:27Z",
+      "side": 1,
+      "message": "you still need to implement the dpms on case?",
+      "revId": "09e30e43f8a443151de9feff73b4551b94f60f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

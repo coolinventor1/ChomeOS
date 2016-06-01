@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97ad9a9_2e867bf2",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/smart_ant.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-01T22:06:08Z",
+      "side": 1,
+      "message": "can you explain what this change is and why this is needed ?\nhas the structure definition changed ?",
+      "revId": "71f58bd01071ef339dabf6def443435d80026339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

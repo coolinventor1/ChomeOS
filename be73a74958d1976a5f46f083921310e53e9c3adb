@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9c31d58_b50d4033",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T23:01:26Z",
+      "side": 1,
+      "message": "Nit: add empty line after declaration.",
+      "revId": "be73a74958d1976a5f46f083921310e53e9c3adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

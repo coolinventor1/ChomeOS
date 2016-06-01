@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97ad9a9_e3c89cbb",
+        "filename": "arch/arm/boot/dts/tegra124-nyan-big.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T21:57:18Z",
+      "side": 0,
+      "message": "isn\u0027t that required by the tegra downstream driver? In that case, it would break non-freon nyan.",
+      "revId": "0af924c67dc88f6ee914f06f1abeaf3e28420753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

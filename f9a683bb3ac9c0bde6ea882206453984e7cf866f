@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d97ad9a9_a37944e3",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-01T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_1ab3cda8",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_daac5544",
         "filename": "kernel/time/clockevents.c",
         "patchSetId": 6
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d97ad9a9_8381a8db",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-01T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_daac5544",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_3ab80980",
         "filename": "kernel/time/clockevents.c",
         "patchSetId": 6
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-01T16:40:40Z",
       "side": 1,
       "message": "Drop extra parenthesis and dont compare directly against NULL:\n\n       if (!td || !td-\u003eevtdev ||\n           !(td-\u003eevtdev-\u003efeatures \u0026 CLOCK_EVT_FEAT_FREEZE)) {",
+      "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d97ad9a9_438b90f7",
+        "filename": "kernel/time/clockevents.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-01T21:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_3ab80980",
       "revId": "f9a683bb3ac9c0bde6ea882206453984e7cf866f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

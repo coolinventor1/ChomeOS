@@ -22,6 +22,30 @@
       "revId": "bb4623754cb5f0ba44ba8de32d9fe89d211e7704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_45016a61",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-01T01:41:20Z",
+      "side": 0,
+      "message": "Because the mail ([PATCH] drm/mediatek: mtk_dsi: Remove spurious drm_connector_unregister) which I forward to you. So we have to remove this line.",
+      "parentUuid": "5cd1778b_eb1bed61",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 39
+      },
+      "revId": "bb4623754cb5f0ba44ba8de32d9fe89d211e7704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

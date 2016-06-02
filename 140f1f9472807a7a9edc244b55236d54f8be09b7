@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "1990f1c9_5ecd7596",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-02T18:39:39Z",
+      "side": 1,
+      "message": "With different DPIs, you will have two different cursor images.",
+      "parentUuid": "1990f1c9_fe4001fe",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97ad9a9_4e22d791",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "upstream does \n\n if (!PageHighMem(page))\n        return page_address(page);\n return kmap_high(page);\n\nand page_address for lowmem,\n\n if (!PageHighMem(page))\n        return lowmem_page_address(page);\n\nI don\u0027t see where it would return null",
       "parentUuid": "59a269c0_c980895f",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1990f1c9_9e8c5d4b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-02T18:39:39Z",
+      "side": 1,
+      "message": "Sure, but that\u0027s relying on implementation details. The day the implementation changes this code will break. In general, kmap can return NULL, so that should be handled.",
+      "parentUuid": "1990f1c9_be759985",
       "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -632,6 +632,24 @@
       "revId": "2a3dc73a64e60259396204369714cdf3774cd1cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_36699878",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-02T13:26:02Z",
+      "side": 1,
+      "message": "pm_runtime_put_autosuspend(kbdev-\u003edev)--\u003ewill call the powerdoamin to disable the PD.\nwe need disable the VD(regulator) to save power.\n \nIf we use the autosusoend,\nI think maybe wil cause some issues in the future. (Maybe.... I\u0027m no sure if will cause the issue since the power-domain has not supported on now)\n\n1) The MALI will register the devfreq, I\u0027m afraid the frequent (power on/ff) will cause the issue for changing frequency.  \n\n2) if we use the pm_runtime_put_sync_suspend(kbdev-\u003edev) will sync to the power domain control.\nThen it\u0027s no wise select.  As  you fix the bug on https://chromium-review.googlesource.com/#/c/344821/\n\n3) As the IC design:\n The PD need turn off firstly, then turn off the VD (regulator).",
+      "parentUuid": "f9a95d5f_45664a19",
+      "revId": "2a3dc73a64e60259396204369714cdf3774cd1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

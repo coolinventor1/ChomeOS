@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1990f1c9_e185c0e5",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-06-02T19:09:09Z",
+      "side": 1,
+      "message": "nit: This is probably not the most fitting error code (something like EINVAL might be better).",
+      "range": {
+        "startLine": 64,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "6beffd50dc64416bd71aea955c2ebcc32c5cfa8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1990f1c9_416d941b",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-06-02T19:09:09Z",
+      "side": 1,
+      "message": "This is the same check as above",
+      "revId": "6beffd50dc64416bd71aea955c2ebcc32c5cfa8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1990f1c9_81dddcf2",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-06-02T19:09:09Z",
+      "side": 1,
+      "message": "Why did we add the DMI check now? Shouldn\u0027t the ACPI CORE0000 match be enough?\n\nI think you should at least take the \"Google_\" out of the match. This should be a generic driver that works for all coreboot systems, not just Chromebooks.",
+      "revId": "6beffd50dc64416bd71aea955c2ebcc32c5cfa8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

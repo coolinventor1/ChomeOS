@@ -16,6 +16,24 @@
       "revId": "09e30e43f8a443151de9feff73b4551b94f60f13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_b6ac8894",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-02T01:01:18Z",
+      "side": 1,
+      "message": "Sorry this patch is not ready for review yet. :)\nI didn\u0027t verify all suspend/resume patches yet, will let you know when it\u0027s done.",
+      "parentUuid": "d97ad9a9_e89abbcb",
+      "revId": "09e30e43f8a443151de9feff73b4551b94f60f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

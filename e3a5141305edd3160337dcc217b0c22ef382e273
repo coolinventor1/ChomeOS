@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "79364dc9_b28b0681",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-02T23:38:16Z",
+      "side": 1,
+      "message": "Wonder if it even makes sense to register this clock, as it is only used internally, and enabling / disabling it might as well be done by directly calling the enable/disable functions. Is this a suggestion coming from upstream ? AFAICS it only complicates the code, so I don\u0027t entirely see the benefits of using the clock subsystem to manage it.",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_32d396ea",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1

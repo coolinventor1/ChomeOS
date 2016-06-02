@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79364dc9_ef21158d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T22:21:39Z",
+      "side": 1,
+      "message": "This was incorrectly sorted in a previous patch.  Posted in \u003chttps://chromium-review.googlesource.com/#/c/346338/8\u003e",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 687,
+        "endChar": 2
+      },
+      "revId": "8c5e474448dc68f16710386fb9d18496ba37de72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79364dc9_af271da1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T22:21:39Z",
+      "side": 1,
+      "message": "Incorrectly sorted.  \"c\" comes before \"u\" if nothing else.",
+      "range": {
+        "startLine": 689,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 2
+      },
+      "revId": "8c5e474448dc68f16710386fb9d18496ba37de72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

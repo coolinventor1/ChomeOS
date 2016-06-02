@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "1990f1c9_fe4001fe",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-06-02T18:31:54Z",
+      "side": 1,
+      "message": "sure from the userspace perspective it makes sense.\njust out of curiosity, is there a realworld scenario where there would be two different cursors?\nI mean in extended desktop mode, there can only be one cursor.  In mirror mode, although each dc head will have a cursor plane, but its the same cursor (hmm, does the browser create two separate cursor buffers?) so by chance a single shadow buffer might of worked.",
+      "parentUuid": "59a269c0_003406e7",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97ad9a9_4e22d791",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -189,6 +207,24 @@
       "side": 1,
       "message": "At least in upstream, kmap() can call page_address(), which can return NULL. So we should probably test the return value.",
       "parentUuid": "59a269c0_40c1ee43",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1990f1c9_be759985",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-06-02T18:31:54Z",
+      "side": 1,
+      "message": "upstream does \n\n if (!PageHighMem(page))\n        return page_address(page);\n return kmap_high(page);\n\nand page_address for lowmem,\n\n if (!PageHighMem(page))\n        return lowmem_page_address(page);\n\nI don\u0027t see where it would return null",
+      "parentUuid": "59a269c0_c980895f",
       "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_d669440e",
+        "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-02T03:22:41Z",
+      "side": 1,
+      "message": "Yep, that\u0027s done on set#11",
+      "parentUuid": "f9a95d5f_08a867e6",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "3a1bfc0004998be0e7bff94227665497e849a3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a95d5f_c5ac7a44",
         "filename": "drivers/gpu/arm/midgard/platform/rk/mali_kbase_config_rk.c",
         "patchSetId": 10

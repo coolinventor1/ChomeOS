@@ -16,6 +16,24 @@
       "revId": "71f58bd01071ef339dabf6def443435d80026339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_f631e0a9",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/smart_ant.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2016-06-02T11:56:42Z",
+      "side": 1,
+      "message": "Hi Srini,\n\nThere are couple of upstream commits that you might want to look into. That will give you all the information why we went for this change.\n\n1. \"commit 05a2cb0daa49af4e240834ff3736fd35ba83320f\nAuthor: Peter Oh \u003cpoh@qca.qualcomm.com\u003e\nDate:   Wed Jul 15 19:01:20 2015 -0700\n\n    ath10k: redefine rx_ppdu_end_common structure to cover qca99x0\n    \n    rx_ppdu_end_common structure is valid for both of qca998x and\n    qca6174, but not for qca99x0 since it has new additional members.\n    Hence update the common structure to cover qca99x0 as well.\"\n\n2. commit 1f5dbfbb64c92e1c22305ac2b3951d6e3cf7a9a7\nAuthor: Peter Oh \u003cpoh@qca.qualcomm.com\u003e\nDate:   Wed Jul 15 19:01:21 2015 -0700\n\n    ath10k: add support for qca99x0 Rx descriptors",
+      "parentUuid": "d97ad9a9_2e867bf2",
+      "revId": "71f58bd01071ef339dabf6def443435d80026339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

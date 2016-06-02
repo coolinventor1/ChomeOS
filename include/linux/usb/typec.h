@@ -182,14 +182,18 @@ struct typec_capability {
 	unsigned int		audio_accessory:1;
 	unsigned int		debug_accessory:1;
 
-	int			(*fix_role)(struct typec_port *, void *,
+	/* FIXME: change to prefer_role? */
+	int			(*fix_role)(const struct typec_capability *,
 					    enum typec_data_role);
 
-	int			(*dr_set)(struct typec_port *, void *, enum typec_usb_role);
-	int			(*pr_set)(struct typec_port *, void *, enum typec_pwr_role);
-	int			(*vconn_set)(struct typec_port *, void *, enum typec_pwr_role);
+	int			(*dr_set)(const struct typec_capability *,
+					  enum typec_usb_role);
+	int			(*pr_set)(const struct typec_capability *,
+					  enum typec_pwr_role);
+	int			(*vconn_set)(const struct typec_capability *,
+					     enum typec_pwr_role);
 
-	int			(*activate_mode)(struct typec_altmode *, void *,
+	int			(*activate_mode)(struct typec_altmode *,
 						 int mode, int activate);
 };
 
@@ -217,8 +221,7 @@ struct typec_connection {
 };
 
 struct typec_port *typec_register_port(struct device *dev,
-				       struct typec_capability *cap,
-				       void *driver_data);
+				       const struct typec_capability *cap);
 void typec_unregister_port(struct typec_port *port);
 
 int typec_connect(struct typec_port *port, struct typec_connection *con);

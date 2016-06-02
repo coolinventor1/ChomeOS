@@ -27,8 +27,6 @@ struct typec_port {
 	struct typec_partner	*partner;
 	struct typec_cable	*cable;
 
-	void			*driver_data;
-
 	unsigned int		connected:1;
 
 	int			n_altmode;
@@ -101,29 +99,10 @@ static int
 typec_add_partner(struct typec_port *port, struct typec_partner *partner)
 {
 	struct device *dev = &partner->dev;
-	struct device *parent;
 	int ret;
 
-	/*
-	 * REVISIT: Maybe it would be better to make the port always as the
-	 * parent of the partner? Or not even that. Would it be enough to just
-	 * create the symlink to the partner like we do below in any case?
-	 */
-	if (port->cable) {
-		if (port->cable->active) {
-			if (port->cable->sop_pp_controller)
-				parent = &port->cable->plug[1].dev;
-			else
-				parent = &port->cable->plug[0].dev;
-		} else {
-			parent = &port->cable->dev;
-		}
-	} else {
-		parent = &port->dev;
-	}
-
 	dev->class = &typec_class;
-	dev->parent = parent;
+	dev->parent = &port->dev;
 	dev->type = &typec_partner_dev_type;
 	dev_set_name(dev, "%s-partner", dev_name(&port->dev));
 
@@ -132,18 +111,6 @@ typec_add_partner(struct typec_port *port, struct typec_partner *partner)
 		put_device(dev);
 		return ret;
 	}
-
-	ret = typec_register_altmodes(dev, partner->alt_modes);
-	if (ret) {
-		device_unregister(dev);
-		return ret;
-	}
-
-	/* REVISIT: Creating symlink for the port device for now. */
-	ret = sysfs_create_link(&port->dev.kobj, &dev->kobj, "partner");
-	if (ret)
-		dev_WARN(&port->dev, "failed to create link to %s (%d)\n",
-			 dev_name(dev), ret);
 
 	port->partner = partner;
 	return 0;
@@ -181,12 +148,6 @@ typec_add_plug(struct typec_port *port, struct typec_plug *plug)
 	ret = device_register(dev);
 	if (ret) {
 		put_device(dev);
-		return ret;
-	}
-
-	ret = typec_register_altmodes(dev, plug->alt_modes);
-	if (ret) {
-		device_unregister(dev);
 		return ret;
 	}
 
@@ -278,7 +239,6 @@ static int typec_add_cable(struct typec_port *port, struct typec_cable *cable)
 	int ret;
 
 	dev->class = &typec_class;
-	/* REVISIT: We could have just the symlink also for the cable. */
 	dev->parent = &port->dev;
 	dev->type = &typec_cable_dev_type;
 	dev_set_name(dev, "%s-cable", dev_name(&port->dev));
@@ -631,7 +591,7 @@ current_usb_data_role_store(struct device *dev, struct device_attribute *attr,
 	else
 		return -EINVAL;
 
-	ret = port->cap->dr_set(port, port->driver_data, role);
+	ret = port->cap->dr_set(port->cap, role);
 	if (ret)
 		return ret;
 
@@ -667,46 +627,6 @@ static ssize_t supported_data_roles_show(struct device *dev,
 }
 static DEVICE_ATTR_RO(supported_data_roles);
 
-static ssize_t
-current_data_role_store(struct device *dev, struct device_attribute *attr,
-			const char *buf, size_t size)
-{
-	struct typec_port *port = to_typec_port(dev);
-	enum typec_data_role role;
-	int ret;
-
-	if (port->cap->role != TYPEC_PORT_DRP)
-		return -EOPNOTSUPP;
-
-	if (!port->cap->fix_role)
-		return -EOPNOTSUPP;
-
-	if (!strcmp(buf, "DFP"))
-		role = TYPEC_PORT_DFP;
-	else if (!strcmp(buf, "UFP"))
-		role = TYPEC_PORT_UFP;
-	else if (!strcmp(buf, "DRP"))
-		role = TYPEC_PORT_DRP;
-	else
-		return -EINVAL;
-
-	ret = port->cap->fix_role(port, port->driver_data, role);
-	if (ret)
-		return ret;
-
-	return size;
-}
-
-static ssize_t
-current_data_role_show(struct device *dev, struct device_attribute *attr,
-		       char *buf)
-{
-	struct typec_port *port = to_typec_port(dev);
-
-	return sprintf(buf, "%s\n", typec_data_roles[port->fixed_role]);
-}
-static DEVICE_ATTR_RW(current_data_role);
-
 static ssize_t current_power_role_store(struct device *dev,
 					struct device_attribute *attr,
 					const char *buf, size_t size)
@@ -737,7 +657,7 @@ static ssize_t current_power_role_store(struct device *dev,
 	else
 		return -EINVAL;
 
-	ret = port->cap->pr_set(port, port->driver_data, role);
+	ret = port->cap->pr_set(port->cap, role);
 	if (ret)
 		return ret;
 
@@ -816,7 +736,7 @@ static ssize_t current_vconn_role_store(struct device *dev,
 	else
 		return -EINVAL;
 
-	ret = port->cap->vconn_set(port, port->driver_data, role);
+	ret = port->cap->vconn_set(port->cap, role);
 	if (ret)
 		return ret;
 
@@ -870,7 +790,6 @@ static ssize_t supports_usb_power_delivery_show(struct device *dev,
 static DEVICE_ATTR_RO(supports_usb_power_delivery);
 
 static struct attribute *typec_attrs[] = {
-	&dev_attr_current_data_role.attr,
 	&dev_attr_current_power_role.attr,
 	&dev_attr_current_vconn_role.attr,
 	&dev_attr_current_usb_data_role.attr,
@@ -902,6 +821,10 @@ static struct attribute *altmode_attrs[] = {
 	NULL,
 };
 
+/*
+ * FIXME: Now this group is useless, but is there any use for the
+ * number_of_alternate_modes attribute?
+ */
 static const struct attribute_group altmode_group = {
 	.name = "supported_alternate_modes",
 	.attrs = altmode_attrs,
@@ -940,8 +863,7 @@ static struct device_type typec_port_dev_type = {
 };
 
 struct typec_port *typec_register_port(struct device *dev,
-				       struct typec_capability *cap,
-				       void *driver_data)
+				       const struct typec_capability *cap)
 {
 	struct typec_port *port;
 	int ret;
@@ -959,7 +881,6 @@ struct typec_port *typec_register_port(struct device *dev,
 
 	port->id = id;
 	port->cap = cap;
-	port->driver_data = driver_data;
 	port->dev.type = &typec_port_dev_type;
 	port->dev.class = &typec_class;
 	port->dev.parent = dev;
@@ -978,28 +899,6 @@ struct typec_port *typec_register_port(struct device *dev,
 		return ERR_PTR(ret);
 	}
 
-	/*
-	 * The alternate modes that the port supports must be created before
-	 * registering the port. They are just linked to the port here.
-	 */
-	if (cap->alt_modes) {
-		struct typec_altmode *alt;
-
-		for (alt = cap->alt_modes; alt->svid; alt++) {
-			ret = sysfs_add_link_to_group(&port->dev.kobj,
-						"supported_alternate_modes",
-						&alt->dev.kobj,
-						alt->name ? alt->name :
-						dev_name(&alt->dev));
-			if (ret) {
-				dev_WARN(&port->dev,
-					 "failed to create sysfs symlink\n");
-			} else {
-				port->n_altmode++;
-			}
-		}
-	}
-
 	return port;
 }
 EXPORT_SYMBOL_GPL(typec_register_port);
@@ -1009,15 +908,6 @@ void typec_unregister_port(struct typec_port *port)
 	if (port->connected)
 		typec_disconnect(port);
 
-	if (port->cap->alt_modes) {
-		struct typec_altmode *alt;
-
-		for (alt = port->cap->alt_modes; alt->svid; alt++)
-			sysfs_remove_link_from_group(&port->dev.kobj,
-						     "alternate_modes",
-						     alt->name ? alt->name :
-						     dev_name(&alt->dev));
-	}
 	device_unregister(&port->dev);
 }
 EXPORT_SYMBOL_GPL(typec_unregister_port);

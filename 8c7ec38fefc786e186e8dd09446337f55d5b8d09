@@ -229,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_f6ea0082",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T05:31:09Z",
+      "side": 1,
+      "message": "modify mod_ to align_, and move ffs() to mtk_mdp_bound_align_image(), so align_w and align_h mean the alignment of width/height.",
+      "parentUuid": "37793e74_76b3305d",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_9697ecaa",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
         "patchSetId": 242
@@ -310,6 +328,24 @@
       "writtenOn": "2016-05-22T12:14:45Z",
       "side": 1,
       "message": "It\u0027s hard to understand. Document this section of code. Also document why -1 and -2.",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_d6ef0490",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T05:31:09Z",
+      "side": 1,
+      "message": "mvoe to mtk_mdp_bound_align_image().\nffs \u003d Find First Set in word (LSB to MSB)\nresult: [1-32], 0 if all 0\u0027s",
+      "parentUuid": "37793e74_9680cc5e",
       "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -1261,6 +1297,24 @@
       "writtenOn": "2016-05-22T12:14:45Z",
       "side": 1,
       "message": "Document the variables in mtk_mdp_variant and mtk_mdp_variant.",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_36f9985a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 242
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T05:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37793e74_768c1091",
       "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

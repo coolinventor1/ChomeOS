@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "59a269c0_003406e7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-02T00:00:34Z",
+      "side": 1,
+      "message": "Indeed mirror mode is one way which exercises this, but I\u0027m not really thinking about a specific scenario -- the expectation from user space is that you can have different cursors on different monitors, so we need to preserve that.",
+      "parentUuid": "59a269c0_608192b5",
+      "revId": "140f1f9472807a7a9edc244b55236d54f8be09b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d97ad9a9_4e22d791",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1

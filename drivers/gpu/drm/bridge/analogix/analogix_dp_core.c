@@ -39,6 +39,44 @@ struct bridge_init {
 	struct device_node *node;
 };
 
+#include <linux/debugfs.h>
+#define DP_DEBUG_ENTRY(name) \
+static int dp_##name##_debugfs_open(struct inode *inode, struct file *file) \
+{ \
+        return single_open(file, dp_##name##_debugfs_show, inode->i_private); \
+} \
+\
+static const struct file_operations dp_##name##_debugfs_fops = { \
+        .owner = THIS_MODULE, \
+        .open = dp_##name##_debugfs_open, \
+        .read = seq_read, \
+        .llseek = seq_lseek, \
+        .release = single_release, \
+}
+
+void analogix_dp_bridge_enable(struct drm_bridge *bridge);
+void analogix_dp_bridge_disable(struct drm_bridge *bridge);
+
+static int dp_flip_test_debugfs_show(struct seq_file *s, void *v)
+{
+        struct analogix_dp_device *dp = s->private;
+
+	clk_disable_unprepare(dp->clock);
+	analogix_dp_bridge_disable(dp->bridge);
+	drm_panel_unprepare(dp->plat_data->panel);
+
+	ssleep(1);
+
+	clk_prepare_enable(dp->clock);
+	drm_panel_prepare(dp->plat_data->panel);
+	mdelay(100);
+	analogix_dp_bridge_enable(dp->bridge);
+
+        return 0;
+}
+
+DP_DEBUG_ENTRY(flip_test);
+
 int analogix_dp_active_psr(struct device *dev)
 {
 	struct analogix_dp_device *dp = dev_get_drvdata(dev);
@@ -1104,7 +1142,7 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge)
 	return 0;
 }
 
-static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
+void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 {
 	struct analogix_dp_device *dp = bridge->driver_private;
 
@@ -1124,7 +1162,7 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 	dp->dpms_mode = DRM_MODE_DPMS_ON;
 }
 
-static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
+void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 {
 	struct analogix_dp_device *dp = bridge->driver_private;
 
@@ -1429,6 +1467,16 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		drm_encoder_cleanup(dp->encoder);
 		goto err_disable_pm_runtime;
 	}
+
+{
+        struct dentry *debugfs_dir;
+
+        debugfs_dir = debugfs_create_dir("edp", NULL);
+        if (IS_ERR(debugfs_dir))
+                dev_err(dp->dev, "failed to create debugfs dir for edp!\n");
+        debugfs_create_file("flip_test", S_IRUSR, debugfs_dir,
+                            dp, &dp_flip_test_debugfs_fops);
+}
 
 	return 0;
 

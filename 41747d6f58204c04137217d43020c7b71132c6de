@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1990f1c9_e1930062",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-02T18:41:13Z",
+      "side": 1,
+      "message": "Should we simply mark it as RTL_VER_06 and be done then?",
+      "revId": "41747d6f58204c04137217d43020c7b71132c6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

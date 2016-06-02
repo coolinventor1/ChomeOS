@@ -16,6 +16,24 @@
       "revId": "0af924c67dc88f6ee914f06f1abeaf3e28420753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_56c41455",
+        "filename": "arch/arm/boot/dts/tegra124-nyan-big.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-02T01:03:20Z",
+      "side": 0,
+      "message": "oh! yes... but this means we\u0027ll have to live with this? I mean, a dts which has tegradrm/tegradc mixed entries? IMO, that\u0027s ugly, do you have a better way to fix this?",
+      "parentUuid": "d97ad9a9_e3c89cbb",
+      "revId": "0af924c67dc88f6ee914f06f1abeaf3e28420753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

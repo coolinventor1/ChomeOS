@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "79364dc9_b2f0660d",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T23:41:43Z",
+      "side": 1,
+      "message": "This is important, actually.  This clock is (oddly) available to other parts of the system, including some peripherals that have nothing to do with USB.  For instance, you can use this as your source clock to your UART, I believe.\n\nTruth is stranger than fiction.",
+      "parentUuid": "79364dc9_b28b0681",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_32d396ea",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1

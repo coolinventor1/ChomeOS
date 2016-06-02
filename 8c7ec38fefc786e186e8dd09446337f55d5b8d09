@@ -1840,6 +1840,24 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_96b74c92",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 242
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T06:09:19Z",
+      "side": 1,
+      "message": "Remove the checking of curr_ctx. After ctrl+c to break multiple sessions, it still works normally, and all driver context are freed.",
+      "parentUuid": "37793e74_366e1888",
+      "revId": "8c7ec38fefc786e186e8dd09446337f55d5b8d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37793e74_56ee34ff",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 242

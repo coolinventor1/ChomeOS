@@ -16,6 +16,24 @@
       "revId": "4a6c3068ad084738e33b414f2f92f1687a0666ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_96e4ec1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-02T14:34:08Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a quote. Don\u0027t bother then (or add [sic] ,-)))",
+      "parentUuid": "19d5512a_d6da645f",
+      "revId": "4a6c3068ad084738e33b414f2f92f1687a0666ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

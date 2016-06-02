@@ -61,19 +61,24 @@ static void psr_set_state(struct psr_drv *psr, enum psr_state state)
 {
 	mutex_lock(&psr->state_mutex);
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	if (psr->state == state) {
+		printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 		mutex_unlock(&psr->state_mutex);
 		return;
 	}
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	psr->state = state;
 	switch (state) {
 	case PSR_ENABLE:
+		printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 		psr->set(psr->encoder, true);
 		break;
 
 	case PSR_DISABLE:
 	case PSR_FLUSH:
+		printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 		psr->set(psr->encoder, false);
 		break;
 	};
@@ -102,9 +107,11 @@ int rockchip_drm_psr_enable(struct drm_crtc *crtc)
 {
 	struct psr_drv *psr = find_psr_by_crtc(crtc);
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	if (IS_ERR(psr))
 		return PTR_ERR(psr);
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	psr_set_state(psr, PSR_ENABLE);
 	return 0;
 }
@@ -121,9 +128,11 @@ int rockchip_drm_psr_disable(struct drm_crtc *crtc)
 {
 	struct psr_drv *psr = find_psr_by_crtc(crtc);
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	if (IS_ERR(psr))
 		return PTR_ERR(psr);
 
+	printk("[PSR]: ------- %s:%d\n", __func__, __LINE__);
 	psr_set_state(psr, PSR_DISABLE);
 	return 0;
 }

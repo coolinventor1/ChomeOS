@@ -629,6 +629,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	pm_runtime_put(vop->dev);
 
 	if (vop->psr_enabled) {
+		dev_info(vop->dev, "disable VOP\n");
 		vop->psr_enabled = false;
 		schedule_delayed_work(&vop->psr_work, VOP_PSR_SET_DELAY_TIME);
 	}
@@ -919,10 +920,13 @@ static void vop_psr_work(struct work_struct *work)
 {
 	struct vop *vop = container_of(work, typeof(*vop), psr_work.work);
 
-	if (vop->psr_enabled)
+	if (vop->psr_enabled) {
+		dev_info(vop->dev, "VOP enable PSR\n");
 		rockchip_drm_psr_enable(&vop->crtc);
-	else
+	} else {
+		dev_info(vop->dev, "VOP disable PSR\n");
 		rockchip_drm_psr_disable(&vop->crtc);
+	}
 }
 
 static int vop_crtc_enable_vblank(struct drm_crtc *crtc)
@@ -939,6 +943,7 @@ static int vop_crtc_enable_vblank(struct drm_crtc *crtc)
 
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
+	dev_info(vop->dev, "VOP enable VBLANK\n");
 	vop->psr_enabled = false;
 	schedule_delayed_work(&vop->psr_work, VOP_PSR_SET_DELAY_TIME);
 
@@ -959,6 +964,7 @@ static void vop_crtc_disable_vblank(struct drm_crtc *crtc)
 
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
+	dev_info(vop->dev, "VOP disable VBLANK\n");
 	vop->psr_enabled = true;
 	schedule_delayed_work(&vop->psr_work, VOP_PSR_SET_DELAY_TIME);
 }

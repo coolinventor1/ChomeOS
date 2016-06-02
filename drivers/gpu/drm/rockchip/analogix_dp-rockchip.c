@@ -107,10 +107,13 @@ static void analogix_dp_psr_work(struct work_struct *work)
 		return;
 	}
 
-	if (psr_state == EDP_VSC_PSR_STATE_ACTIVE)
+	if (psr_state == EDP_VSC_PSR_STATE_ACTIVE) {
+		dev_info(dp->dev, "eDP-Rockchip enable PSR\n");
 		analogix_dp_enable_psr(dp->dev);
-	else
+	} else {
+		dev_info(dp->dev, "eDP-Rockchip disable PSR\n");
 		analogix_dp_disable_psr(dp->dev);
+	}
 }
 
 static int rockchip_dp_pre_init(struct rockchip_dp_device *dp)

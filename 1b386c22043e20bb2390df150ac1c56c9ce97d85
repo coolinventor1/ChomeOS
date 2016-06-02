@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_a59e1e74",
+        "filename": "drivers/media/platform/Kconfig",
+        "patchSetId": 236
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_588cdd3f",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_7891a154",
         "filename": "drivers/media/platform/mtk-mdp/Makefile",
         "patchSetId": 236
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Do we need these two paths?",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_458dea44",
+        "filename": "drivers/media/platform/mtk-mdp/Makefile",
+        "patchSetId": 236
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7767360f_7891a154",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_6592666a",
+        "filename": "drivers/media/platform/mtk-mdp/Makefile",
+        "patchSetId": 236
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_1896654e",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_d89f8d5d",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 236
@@ -64,6 +118,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "This is simpler. Same for mtk_mdp_matches.\nstatic const char * const mtk_mdp_comp_stem[MTK_MDP_COMP_TYPE_MAX] \u003d {\n  \"mdp_rdma\",\n  \"mdp_rsz\",\n  \"mdp_wdma\",\n  \"mdp_wrot\",\n};",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_0587f226",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_d89f8d5d",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_2899a380",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_f89cd16a",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_98a91590",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 236
@@ -98,6 +188,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "This shouldn\u0027t happen and it means a bug. Remove. This is not an external API. If comp is NULL, line 71 will crash and we\u0027ll catch the bug before production.",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c89d6f6d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_98a91590",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_e89aab72",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Added. It should happen when larb property of mdp device node is wrong.",
+      "parentUuid": "7767360f_b8a659bd",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_78ba01cf",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 236
@@ -132,6 +258,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "print mtk_mdp_comp.type, mtk_mdp_comp.id, and i.",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_88a777b5",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_78ba01cf",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_a8a4b3b0",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_58b5bddd",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_18af4590",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 236
@@ -166,6 +328,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "print an error log",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_48b3bff9",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_18af4590",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_68b8fbd2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Only rmda node has two clocks. Rewrite the checking",
+      "parentUuid": "7767360f_38b489df",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_d8c8ed69",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
         "patchSetId": 236
@@ -200,6 +398,30 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 8
+      },
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_08adc78f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_d8c8ed69",
       "range": {
         "startLine": 156,
         "startChar": 7,
@@ -235,6 +457,30 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_28b203f3",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_comp.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_389b2975",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_18e8a5c4",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -246,6 +492,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Document the time. Is this 100ms?",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c8c6cf5f",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_18e8a5c4",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -269,6 +533,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_e8c38b4c",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7767360f_78e3e1ec",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_98c27546",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -280,6 +562,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Is this used by other projects in MTK? If not, MTK_MDP_RGB, MTK_MDP_YUV422, and MTK_MDP_YUV444 are not used. Remove. Also remove entire mtk_mdp_color_fmt and MTK_MDP_YUV420 because it\u0027s the only one left.",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_88c0d741",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Remove code which are related to RGB, YUV444, YUV422",
+      "parentUuid": "7767360f_98c27546",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -309,6 +609,30 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_a8bd93be",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7767360f_38ed69d5",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_d8d1cd0b",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -320,6 +644,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Document the meaning of each bit.",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_48d89f37",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_d8d1cd0b",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -343,6 +685,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_68dd5b26",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_f8ce116b",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_780c4197",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -354,6 +714,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "mtk_mdp_pix_max is the super set of mtk_mdp_pix_min. Can we use mtk_mdp_pix_max for both? For example, rename mtk_mdp_pix_max to mtk_mdp_pix_limit.\n\nstruct mtk_mdp_variant {\n  struct mtk_mdp_pix_limit\t\t*pix_max;\n  struct mtk_mdp_pix_limit\t\t*pix_min;\n  ...\n}",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_08e2a7e1",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_780c4197",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -411,6 +789,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_28e763f2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_3806c977",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_b8d8992b",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -422,6 +818,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Move the prototype of mtk_mdp_ctx_error, mtk_mdp_m2m_job_finish, and mtk_mdp_ctx_get_frame to mtk_mdp_m2m.h. The convention is the prototype of foo.c should be in foo.h. It\u0027s easier to find the code. The dependency is also more clear this way.",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c8cb2f5d",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_b8d8992b",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -445,6 +859,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_e8c86b62",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_f8c5b150",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_98db5528",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -462,6 +894,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_88d537fd",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_98db5528",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_782d21ee",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
         "patchSetId": 236
@@ -473,6 +923,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "if (err) {",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_a8d27310",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_vpu.c",
+        "patchSetId": 236
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T02:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_782d21ee",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

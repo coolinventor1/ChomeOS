@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79364dc9_2f0b2d17",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T22:21:39Z",
+      "side": 1,
+      "message": "Oh, whoops.  Wasn\u0027t looking at latest version.",
+      "parentUuid": "79364dc9_6f08c51f",
+      "range": {
+        "startLine": 686,
+        "startChar": 1,
+        "endLine": 686,
+        "endChar": 21
+      },
+      "revId": "df266d3156dc27e7da7f95758dd89a22b0dec175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_affe3d0d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2

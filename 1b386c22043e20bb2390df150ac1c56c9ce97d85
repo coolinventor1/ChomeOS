@@ -755,6 +755,24 @@
     },
     {
       "key": {
+        "uuid": "19d5512a_d6bdc473",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_5807fd75",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7767360f_1801855e",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
         "patchSetId": 236
@@ -766,6 +784,24 @@
       "writtenOn": "2016-05-15T14:24:36Z",
       "side": 1,
       "message": "Needs documentation. Also, what is a variant?",
+      "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_b6b248a2",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_core.h",
+        "patchSetId": 236
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-02T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7767360f_1801855e",
       "revId": "1b386c22043e20bb2390df150ac1c56c9ce97d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

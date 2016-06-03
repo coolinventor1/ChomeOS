@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266d9211_993dff18",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-03T08:51:53Z",
+      "side": 1,
+      "message": "Should call drm_dp_aux_unregister() in error paths...\n￼",
+      "range": {
+        "startLine": 933,
+        "startChar": 2,
+        "endLine": 933,
+        "endChar": 13
+      },
+      "revId": "3acbe75a7e4818b0fc79ea84e46fa2d070aad378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_d9ec97cc",
+        "filename": "drivers/gpu/drm/bridge/anx78xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-03T08:51:53Z",
+      "side": 1,
+      "message": "We should call drm_connector_cleanup() in this error path.\n\n(this bug is not introduced by this patch)",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 945,
+        "endChar": 13
+      },
+      "revId": "3acbe75a7e4818b0fc79ea84e46fa2d070aad378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

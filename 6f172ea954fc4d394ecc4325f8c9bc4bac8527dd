@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_2d6a99dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T18:15:11Z",
+      "side": 1,
+      "message": "Label as HACK?",
+      "revId": "6f172ea954fc4d394ecc4325f8c9bc4bac8527dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

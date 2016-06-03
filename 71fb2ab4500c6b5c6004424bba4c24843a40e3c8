@@ -45,6 +45,30 @@
       "revId": "71fb2ab4500c6b5c6004424bba4c24843a40e3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_797e2357",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-03T13:15:24Z",
+      "side": 1,
+      "message": "I upload the new config, I\u0027m no sure if we need these.\nThen IPA is working for gru.",
+      "parentUuid": "2644b287_e11e00ac",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "71fb2ab4500c6b5c6004424bba4c24843a40e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

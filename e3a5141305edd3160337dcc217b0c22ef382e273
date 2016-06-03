@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "2644b287_21f468fc",
+        "filename": "drivers/phy/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-03T05:22:56Z",
+      "side": 1,
+      "message": "Sorry, I think I must be missing something. If there is no plan to make the driver modular, why declare the configuration option as tristate and not as boolean ? tristate suggests that it _can_ be built as module. Someone several years from now may decide to enable it, just to find out the hard way that it doesn\u0027t work. If tristate is not supported, it should be boolean.",
+      "parentUuid": "266d9211_16ed3c9c",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_afc39d71",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Ah, it represent \"GPL-2.0 (GNU General Public License, version 2.0)\", it seems lots of drivers in Linux Kernel described as this.",
       "parentUuid": "79364dc9_afc39d71",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_81f9fcf6",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-03T05:22:56Z",
+      "side": 1,
+      "message": "At issue here is the word \"either\", which implies an \"or\" which is not given. If the driver is v2 only, a typical wording would be \"GNU General Public License version 2 as ...\". If it is GPL v2 or later, a typical wording would be \"... either version 2, or (at your option) any later version\".",
+      "parentUuid": "266d9211_f6f5205d",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -335,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "2644b287_01edec2e",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-03T05:22:56Z",
+      "side": 1,
+      "message": "The device exists, so ENODEV doesn\u0027t sound correct either. EINVAL, maybe, but I am not entirely sure.",
+      "parentUuid": "266d9211_9694ac9e",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_06bf7edd",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -539,6 +593,24 @@
       "side": 1,
       "message": "All right, I will remove sentinel. For another, it may not define the array index by \nUSB2PHY_PORT_OTG or USB2PHY_PORT_HOST, because someone may only want to use host-phy driver, so we can not specify hard index for otg-port or host-port. I mean their subscript can not be fixed.",
       "parentUuid": "79364dc9_12593280",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_61d5d052",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-03T05:22:56Z",
+      "side": 1,
+      "message": "My concern is that this ties a dynamic value (the order in devicetreee) with a fixed value (the index into this array). If someone provides the devicetree data in different order (host first, then otg), the values in the port_cfgs array suddenly apply to the other port.",
+      "parentUuid": "266d9211_76f910f4",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

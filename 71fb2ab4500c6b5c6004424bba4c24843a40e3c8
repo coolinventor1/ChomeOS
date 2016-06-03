@@ -22,6 +22,29 @@
       "revId": "71fb2ab4500c6b5c6004424bba4c24843a40e3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_e11e00ac",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-03T02:23:24Z",
+      "side": 1,
+      "message": "Actually do we also want:\nCONFIG_ARM_BIG_LITTLE_CPUFREQ\u003dy\nand maybe\nCONFIG_ARM_DT_BL_CPUFREQ\u003dy",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "71fb2ab4500c6b5c6004424bba4c24843a40e3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

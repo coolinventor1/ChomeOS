@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "2644b287_6d46616b",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-03T18:35:28Z",
+      "side": 1,
+      "message": "define this in ipq4019-pcm-i2s.c file where the memory allocation is being done. The code there already knows about this constraint.\n\nDefine as static since it\u0027s not used anywhere else.\nDo not export this symbol.\nRemove function prototype from the header file.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_eda4315b",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-03T18:35:28Z",
+      "side": 1,
+      "message": "desc will never be zero. Maybe test \"area\" first?\nbut I don\u0027t expect area to ever be zero either since that is being tested when it\u0027s allocated by the PCM driver.\n\nI think this code block can just be removed if dtor doesn\u0027t mind.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_278478ea",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -19,6 +59,23 @@
     },
     {
       "key": {
+        "uuid": "26311283_16bebcb9",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-03T18:35:28Z",
+      "side": 1,
+      "message": "So does this mean the buffers (not just the descriptors) are being allocated here?\n\nSo we are back to where we were before using uncached memory for payload data? :(\n\nMy question and dtor\u0027s question above suggests a comment describing the allocation layout would be helpful.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_477f04cc",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -30,6 +87,40 @@
       "writtenOn": "2016-06-03T16:39:34Z",
       "side": 1,
       "message": "And?",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a682624f_729ab874",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-03T18:35:28Z",
+      "side": 1,
+      "message": "buf-\u003earea_size \u003d size; as well?\n\nAnd then re-use that below when free-ing.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a682624f_72c15846",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-03T18:35:28Z",
+      "side": 1,
+      "message": "save the size instead of recomputing it here.",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

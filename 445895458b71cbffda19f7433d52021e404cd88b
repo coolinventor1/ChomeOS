@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "79700dc4_3cd47d59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T16:33:38Z",
+      "side": 1,
+      "message": "nit: FROMLIST",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_bc772d26",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3

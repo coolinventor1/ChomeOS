@@ -1343,6 +1343,10 @@ struct ieee80211_local {
 
 	struct work_struct restart_work;
 
+#ifdef CONFIG_MAC80211_PACKET_TRACE
+	void *pt_config;
+#endif
+
 #ifdef CONFIG_MAC80211_DEBUGFS
 	struct local_debugfsdentries {
 		struct dentry *rcdir;

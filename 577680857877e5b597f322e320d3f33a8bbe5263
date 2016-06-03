@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66030ac0_bba673ce",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T22:05:42Z",
+      "side": 1,
+      "message": "As discussed elsewhere, we want to use Brian\u0027s patches before we\u0027re ready to land this.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "577680857877e5b597f322e320d3f33a8bbe5263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66030ac0_fbb58bf8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T22:05:42Z",
+      "side": 1,
+      "message": "This is wrong.  It\u0027s simple-panel, not panel-simple.",
+      "range": {
+        "startLine": 89,
+        "startChar": 41,
+        "endLine": 89,
+        "endChar": 55
+      },
+      "revId": "577680857877e5b597f322e320d3f33a8bbe5263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66030ac0_5bc75779",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T22:05:42Z",
+      "side": 1,
+      "message": "I don\u0027t believe this is the right panel, at least not on my -rev2.  I\u0027ll write in email.",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "577680857877e5b597f322e320d3f33a8bbe5263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

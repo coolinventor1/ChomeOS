@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_16841cea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1109049
+      },
+      "writtenOn": "2016-06-03T02:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c31d58_7522c891",
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c31d58_354db065",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -65,6 +83,54 @@
     },
     {
       "key": {
+        "uuid": "266d9211_76891002",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1109049
+      },
+      "writtenOn": "2016-06-03T02:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c31d58_354db065",
+      "range": {
+        "startLine": 25,
+        "startChar": 49,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_36667841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1109049
+      },
+      "writtenOn": "2016-06-03T02:33:43Z",
+      "side": 1,
+      "message": "I check MST related information in drm log. when receiving hotplug or intel_dp_detect(), make sure it didn\u0027t go through intel_dp_probe_mst() (i.e. \u0027without Sink is MST capable\u0027 or \u0027Sink is not MST capable\u0027). Please refer following link,\nhttp://lxr.free-electrons.com/source/drivers/gpu/drm/i915/intel_dp.c#L3962",
+      "parentUuid": "f9c31d58_1548b454",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c31d58_b538e0b7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "266d9211_166b7c09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1109049
+      },
+      "writtenOn": "2016-06-03T02:33:43Z",
+      "side": 1,
+      "message": "Yes. I has changed this description to CrOS SKL/BSW platforms. Thanks!",
+      "parentUuid": "f9c31d58_b538e0b7",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9c31d58_959a04cb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -99,6 +189,24 @@
       "writtenOn": "2016-06-01T23:19:36Z",
       "side": 1,
       "message": "+ (harmless context change)",
+      "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_f653605a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1109049
+      },
+      "writtenOn": "2016-06-03T02:33:43Z",
+      "side": 1,
+      "message": "It should have no side effect just like DP 1.1 without supporting DP MST.",
+      "parentUuid": "f9c31d58_959a04cb",
       "revId": "06b02b2b8006a722b7fd338cbca9de9b70bb9be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

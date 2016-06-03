@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_763bd085",
+        "filename": "drivers/phy/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T07:17:04Z",
+      "side": 1,
+      "message": "I know what you mean, actually, the driver self can be supportted building as module, but in Rockchip\u0027s default configuration (rockchip_defconfig), the MODULES item is not enable, so you could not select it as module here not everywhere.",
+      "parentUuid": "2644b287_21f468fc",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_afc39d71",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "At issue here is the word \"either\", which implies an \"or\" which is not given. If the driver is v2 only, a typical wording would be \"GNU General Public License version 2 as ...\". If it is GPL v2 or later, a typical wording would be \"... either version 2, or (at your option) any later version\".",
       "parentUuid": "266d9211_f6f5205d",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_165d3cde",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T07:17:04Z",
+      "side": 1,
+      "message": "All right, I supplement it later.",
+      "parentUuid": "2644b287_81f9fcf6",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -389,6 +425,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_7652b0cd",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T07:17:04Z",
+      "side": 1,
+      "message": "OK, I try to correct it as EINVAL first.",
+      "parentUuid": "2644b287_01edec2e",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_06bf7edd",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -611,6 +665,24 @@
       "side": 1,
       "message": "My concern is that this ties a dynamic value (the order in devicetreee) with a fixed value (the index into this array). If someone provides the devicetree data in different order (host first, then otg), the values in the port_cfgs array suddenly apply to the other port.",
       "parentUuid": "266d9211_76f910f4",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_56297424",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T07:17:04Z",
+      "side": 1,
+      "message": "Yeah, it is a problem, frankly, I have not thought a good way to solve it, would you like to give some good suggestions?\n\n@Heiko, what is your opinion?",
+      "parentUuid": "2644b287_61d5d052",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

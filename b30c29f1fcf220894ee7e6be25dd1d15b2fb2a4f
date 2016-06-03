@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "a682624f_12f00c9b",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-06-03T18:42:08Z",
+      "side": 1,
+      "message": "nit: Same thing as above (should be EINVAL or something else more appropriate -- ENOMEM really only means \"we\u0027ve run out of memory to allocate\").",
+      "range": {
+        "startLine": 52,
+        "startChar": 10,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "b30c29f1fcf220894ee7e6be25dd1d15b2fb2a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_442a621e",
         "filename": "drivers/firmware/google/coreboot_table-acpi.c",
         "patchSetId": 17

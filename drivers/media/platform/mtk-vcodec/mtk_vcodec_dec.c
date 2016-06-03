@@ -1125,6 +1125,10 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 					VB2_BUF_STATE_ERROR);
 
 	} else if (q->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+		int i;
+		struct vb2_v4l2_buffer *vb2_v4l2;
+		struct mtk_video_dec_buf *buf;
+
 		if (ctx->state >= MTK_STATE_HEADER) {
 
 			/* Until STREAMOFF is called on the CAPTURE queue
@@ -1152,6 +1156,23 @@ static void vb2ops_vdec_stop_streaming(struct vb2_queue *q)
 			vb2_set_plane_payload(dst_buf, 1, 0);
 			v4l2_m2m_buf_done(to_vb2_v4l2_buffer(dst_buf),
 					VB2_BUF_STATE_ERROR);
+		}
+
+		for (i = 0; i < q->num_buffers; ++i) {
+			if (q->bufs[i]->state == VB2_BUF_STATE_ACTIVE) {
+				vb2_v4l2 = container_of(q->bufs[i],
+					struct vb2_v4l2_buffer, vb2_buf);
+				buf = container_of(vb2_v4l2,
+					struct mtk_video_dec_buf, vb);
+
+				mtk_v4l2_debug(1, "[%d] id=%d, type=%d, [%d %d] %d -> VB2_BUF_STATE_ERROR",
+						ctx->id, i, q->type,
+						buf->queued_in_vb2,
+						buf->queued_in_v4l2,
+						(int)q->bufs[i]->state);
+				v4l2_m2m_buf_done(vb2_v4l2,
+						VB2_BUF_STATE_ERROR);
+			}
 		}
 	}
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_12c41ca5",
+        "filename": "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T17:57:53Z",
+      "side": 1,
+      "message": "Even without the mdelay in the reset path, wouldn\u0027t this have yelled about the spinlock?",
+      "range": {
+        "startLine": 2930,
+        "startChar": 2,
+        "endLine": 2930,
+        "endChar": 39
+      },
+      "revId": "2c3d995c0fb3dcbc815fd837519475be601efd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_a41a4608",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 17
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-03T15:52:31Z",
+      "side": 1,
+      "message": "This is now not quite correct.",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "b30c29f1fcf220894ee7e6be25dd1d15b2fb2a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_64295e25",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-03T15:52:31Z",
+      "side": 1,
+      "message": "Should be able to remove this now.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "b30c29f1fcf220894ee7e6be25dd1d15b2fb2a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_04017aa5",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-03T15:52:31Z",
+      "side": 1,
+      "message": "Should be able to remove this now.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "b30c29f1fcf220894ee7e6be25dd1d15b2fb2a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_442a621e",
+        "filename": "drivers/firmware/google/coreboot_table-acpi.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-03T15:52:31Z",
+      "side": 1,
+      "message": "Should be able to just \"return platform_driver_register...\"",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "b30c29f1fcf220894ee7e6be25dd1d15b2fb2a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

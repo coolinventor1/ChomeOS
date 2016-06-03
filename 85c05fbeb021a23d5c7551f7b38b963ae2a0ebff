@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2644b287_01604cbc",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T04:43:03Z",
+      "side": 1,
+      "message": "Weird that this was also already here.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "85c05fbeb021a23d5c7551f7b38b963ae2a0ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_61715092",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-03T04:43:03Z",
+      "side": 1,
+      "message": "Weird, so it was right here and just broken above.",
+      "range": {
+        "startLine": 724,
+        "startChar": 20,
+        "endLine": 724,
+        "endChar": 31
+      },
+      "revId": "85c05fbeb021a23d5c7551f7b38b963ae2a0ebff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

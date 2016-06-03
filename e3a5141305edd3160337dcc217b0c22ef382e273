@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_16ed3c9c",
+        "filename": "drivers/phy/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Yeah, but for Rockchip compiling, we disable loadable module support, instead of building-in way.\n\nIt can be builded as module but we always build in for SoCs in reality.",
+      "parentUuid": "59a269c0_69d05d34",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_afc39d71",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "either version 2 or what ? MODULE_LICENSE suggests _only_ version 2.",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_f6f5205d",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Ah, it represent \"GPL-2.0 (GNU General Public License, version 2.0)\", it seems lots of drivers in Linux Kernel described as this.",
+      "parentUuid": "79364dc9_afc39d71",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_769d901c",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "\"your current 60 seconds make sense, but I guess that is more a question for the consumption-savy people and needs to balance idle-time savings vs. savings by suspending the phy earlier.\" --From Heiko\u0027s view.",
+      "parentUuid": "59a269c0_e9a8ed9a",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_8998418d",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_56717491",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "I Will be corrected in the next patch.",
+      "parentUuid": "59a269c0_8998418d",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_2fd08d33",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "\u0027!\u003d\u0027 is unusual. Why not \u0027\u003c\u0027 ?",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_36f95827",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Just implement in two different ways.\nAnyway, these codes have been cleaned up in patch v2 according to Heiko\u0027s comments.",
+      "parentUuid": "79364dc9_2fd08d33",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_76411051",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Just as Douglas said.",
+      "parentUuid": "79364dc9_b28b0681",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_32d396ea",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -133,6 +241,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "Is clk_prepare_enable() not needed here ?",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_5646946a",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "surely not!",
+      "parentUuid": "79364dc9_32d396ea",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -156,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_b69728a2",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "I Will be corrected in the next patch.",
+      "parentUuid": "59a269c0_c6df564d",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_e6da5a5f",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -167,6 +311,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "Is this really ENOMEM ?",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_9694ac9e",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "It is \"ENODEV\", right?",
+      "parentUuid": "59a269c0_e6da5a5f",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -190,6 +352,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_7603d002",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Yeah, but it have already been improved in patch v2.",
+      "parentUuid": "59a269c0_06bf7edd",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_f2ff3e6f",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -201,6 +381,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "What is the purpose of using port_cfgs[index] ? Unless I am missing something, the port_cfgs[] array only has one entry, from rk3366_phy_cfgs. The port configuration for index 1 (if provided) will therefore always be empty. At the same time, there _are_ two entries in the sample devicetree file.\n\nI also have problems with indexing. In the sample devicetree file, the otg port index happens to be 0 (it being the first entry), and the host port index happens to be one. However, nothing mandates that the otg port shall be listed first in the devicetree file, and there is no code to validate that index\u003d\u003d0, ie the first entry, is in fact the otg entry. At the same time, the use of port_cfgs[index] as well as enum rockchip_usb2phy_port_id suggests that the first entry in port_cfgs[] should reflect the otg port, and that the second entry should reflect the host port.",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_766c70bf",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "In a fact, this driver will also support OTG function, but it is not ready now, it will be supplemented later.\n\nwe mark the port which is otg-port or host-port via port_id in rockchip_usb2phy_port, but not index here.",
+      "parentUuid": "79364dc9_f2ff3e6f",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -224,6 +422,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_761ab05e",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Yes, agreed. I will correct it in the next patch.",
+      "parentUuid": "79364dc9_ef8bd52d",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_06d65e3d",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -235,6 +451,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "No cleanup required in case of error ?",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_f62d2080",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "Have corrected int patch v2.",
+      "parentUuid": "59a269c0_06d65e3d",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -258,6 +492,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_56fe94dd",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "I will try to remove it.",
+      "parentUuid": "59a269c0_2614c2dc",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79364dc9_12593280",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -269,6 +521,24 @@
       "writtenOn": "2016-06-02T23:13:52Z",
       "side": 1,
       "message": "Is this really a sentinel ? I don\u0027t see any code walking through this array.\n\nIf the index into the array reflects USB2PHY_PORT_OTG or \tUSB2PHY_PORT_HOST, it might make sense to use an explicit indexed initialization.\n\n    [USB2PHY_PORT_OTG] \u003d {\n        ...\n    },\n    [USB2PHY_PORT_HOST} \u003d {\n        ...\n    },",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_76f910f4",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:45:45Z",
+      "side": 1,
+      "message": "All right, I will remove sentinel. For another, it may not define the array index by \nUSB2PHY_PORT_OTG or USB2PHY_PORT_HOST, because someone may only want to use host-phy driver, so we can not specify hard index for otg-port or host-port. I mean their subscript can not be fixed.",
+      "parentUuid": "79364dc9_12593280",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

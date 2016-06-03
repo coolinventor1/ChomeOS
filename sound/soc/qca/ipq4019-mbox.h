@@ -116,7 +116,7 @@ int ipq4019_mbox_dma_reset_swap(int channel_id);
 int ipq4019_mbox_dma_swap(int channel_id, snd_pcm_format_t format);
 int ipq4019_mbox_dma_prepare(int channel_id);
 int ipq4019_mbox_dma_resume(int channel_id);
-int ipq4019_mbox_form_ring(int channel_id, dma_addr_t baseaddr,
+int ipq4019_mbox_form_ring(int channel_id, dma_addr_t baseaddr, u8 *base,
 				int period_bytes, int bufsize);
 int ipq4019_mbox_dma_release(int channel);
 int ipq4019_mbox_dma_init(struct device *dev, int channel_id,
@@ -125,6 +125,7 @@ void ipq4019_mbox_vuc_setup(int channel_id);
 u32 ipq4019_mbox_get_played_offset(u32 channel_id);
 int ipq4019_mbox_dma_deinit(u32 channel_id);
 void ipq4019_mbox_desc_own(u32 channel_id, int desc_no, int cpu);
+int ipq4019_mbox_buf_is_aligned(void *c_ptr, ssize_t size);
 
 static inline u32 ipq4019_convert_id_to_channel(u32 id)
 {

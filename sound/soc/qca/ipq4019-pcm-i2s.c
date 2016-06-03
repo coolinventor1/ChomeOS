@@ -95,18 +95,18 @@ static int ipq4019_pcm_preallocate_dma_buffer(struct snd_pcm *pcm,
 						int stream)
 {
 	struct snd_pcm_substream *substream = pcm->streams[stream].substream;
+	struct snd_pcm_hardware *pcm_hw;
 	struct snd_dma_buffer *buf = &substream->dma_buffer;
 	size_t size;
-	enum dma_data_direction dir;
+	u8 *area;
+	dma_addr_t addr;
 
 	switch (substream->stream) {
 	case SNDRV_PCM_STREAM_PLAYBACK:
-		size = ipq4019_pcm_hardware_playback.buffer_bytes_max;
-		dir = DMA_TO_DEVICE;
+		pcm_hw = &ipq4019_pcm_hardware_playback;
 		break;
 	case SNDRV_PCM_STREAM_CAPTURE:
-		size = ipq4019_pcm_hardware_capture.buffer_bytes_max;
-		dir = DMA_FROM_DEVICE;
+		pcm_hw = &ipq4019_pcm_hardware_capture;
 		break;
 	default:
 		dev_err(ss2dev(substream), "Invalid stream: %d\n",
@@ -114,18 +114,38 @@ static int ipq4019_pcm_preallocate_dma_buffer(struct snd_pcm *pcm,
 		return -EINVAL;
 	}
 
+	size = pcm_hw->buffer_bytes_max +
+		(pcm_hw->periods_min * sizeof(struct ipq4019_mbox_desc));
 	buf->dev.type = SNDRV_DMA_TYPE_DEV;
 	buf->dev.dev = pcm->card->dev;
 	buf->private_data = NULL;
-	buf->area = devm_kmalloc(pcm->card->dev, size, GFP_KERNEL | GFP_DMA);
-	if (!buf->area)
-		return -ENOMEM;
 
-	buf->addr = dma_map_single(pcm->card->dev, buf->area, size, dir);
-	if (dma_mapping_error(pcm->card->dev, buf->addr))
-		return -ENOMEM;
+	area = dma_alloc_coherent(pcm->card->dev, size, &addr, GFP_KERNEL);
 
-	buf->bytes = size;
+	if (!area) {
+		dev_info(ss2dev(substream), "Alloc coherent memory failed\n");
+		return -ENOMEM;
+	}
+
+	if (!ipq4019_mbox_buf_is_aligned(area, size)) {
+		dev_info(ss2dev(substream),
+			 "First allocation %p not within 256M region\n",
+			 area);
+
+		buf->area = dma_alloc_coherent(pcm->card->dev, size,
+						&buf->addr, GFP_KERNEL);
+
+		if (!buf->area)
+			dev_info(ss2dev(substream),
+				 "Second Alloc coherent memory failed\n");
+
+		dma_free_coherent(pcm->card->dev, size, area, addr);
+	} else {
+		buf->area = area;
+		buf->addr = addr;
+	}
+
+	buf->bytes = pcm_hw->buffer_bytes_max;
 
 	return 0;
 }
@@ -133,25 +153,26 @@ static int ipq4019_pcm_preallocate_dma_buffer(struct snd_pcm *pcm,
 static void ipq4019_pcm_free_dma_buffer(struct snd_pcm *pcm, int stream)
 {
 	struct snd_pcm_substream *substream;
+	struct snd_pcm_hardware *pcm_hw;
 	struct snd_dma_buffer *buf;
 	size_t size;
-	enum dma_data_direction dir;
 
 	substream = pcm->streams[stream].substream;
 	buf = &substream->dma_buffer;
 
 	switch (stream) {
 	case SNDRV_PCM_STREAM_PLAYBACK:
-		size = ipq4019_pcm_hardware_playback.buffer_bytes_max;
-		dir = DMA_TO_DEVICE;
+		pcm_hw = &ipq4019_pcm_hardware_playback;
 		break;
 	case SNDRV_PCM_STREAM_CAPTURE:
-		size = ipq4019_pcm_hardware_capture.buffer_bytes_max;
-		dir = DMA_FROM_DEVICE;
+		pcm_hw = &ipq4019_pcm_hardware_capture;
 		break;
 	}
 
-	dma_unmap_single(pcm->card->dev, buf->addr, size, dir);
+	size = pcm_hw->buffer_bytes_max +
+			pcm_hw->periods_min * sizeof(struct ipq4019_mbox_desc);
+
+	dma_free_coherent(pcm->card->dev, size, buf->area, buf->addr);
 
 	buf->addr = 0;
 }
@@ -195,17 +216,9 @@ static int ipq4019_pcm_i2s_copy(struct snd_pcm_substream *substream, int chan,
 	hwbuf = buf->area + offset;
 
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-
 		if (copy_from_user(hwbuf, ubuf, size))
 			return -EFAULT;
-
-		dma_sync_single_for_device(ss2dev(substream),
-						buf->addr + offset,
-						size, DMA_TO_DEVICE);
 	} else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
-		dma_sync_single_for_cpu(ss2dev(substream),
-						buf->addr + offset,
-						size, DMA_FROM_DEVICE);
 		if (copy_to_user(ubuf, hwbuf, size))
 			return -EFAULT;
 	}
@@ -343,6 +356,7 @@ static int ipq4019_pcm_i2s_hw_params(struct snd_pcm_substream *substream,
 
 	ret = ipq4019_mbox_form_ring(pcm_rtpriv->channel,
 			substream->dma_buffer.addr,
+			substream->dma_buffer.area,
 			params_period_bytes(hw_params),
 			params_buffer_bytes(hw_params));
 	if (ret) {

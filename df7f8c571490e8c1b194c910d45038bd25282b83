@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_3cab3180",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-04T04:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046b026b_aaed0f85",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64591ee8_e5857641",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_1cb075e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-04T04:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64591ee8_e5857641",
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2453a6cb_a3ed3a85",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2015-09-11T01:40:25Z",
       "side": 1,
       "message": "How can one tell if this patch actually enables the PMU?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 29
+      },
+      "revId": "df7f8c571490e8c1b194c910d45038bd25282b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_fcc4a95a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-04T04:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2453a6cb_a3ed3a85",
       "range": {
         "startLine": 12,
         "startChar": 5,

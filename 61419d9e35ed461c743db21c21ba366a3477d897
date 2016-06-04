@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_7c15398e",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2644b287_6d46616b",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 43
+      },
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_eda4315b",
         "filename": "sound/soc/qca/ipq4019-mbox.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-06-03T18:35:28Z",
       "side": 1,
       "message": "desc will never be zero. Maybe test \"area\" first?\nbut I don\u0027t expect area to ever be zero either since that is being tested when it\u0027s allocated by the PCM driver.\n\nI think this code block can just be removed if dtor doesn\u0027t mind.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_5c1a7dbe",
+        "filename": "sound/soc/qca/ipq4019-mbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "Sure. Sorry missed that, when we moved the allocation.\nDone",
+      "parentUuid": "2644b287_eda4315b",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_fc7149fb",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "About 512K. yes",
+      "parentUuid": "2644b287_278478ea",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26311283_16bebcb9",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2016-06-03T18:35:28Z",
       "side": 1,
       "message": "So does this mean the buffers (not just the descriptors) are being allocated here?\n\nSo we are back to where we were before using uncached memory for payload data? :(\n\nMy question and dtor\u0027s question above suggests a comment describing the allocation layout would be helpful.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_3c0fb180",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "Buffers were always being allocated here. Descriptors were\ngetting allocated in mbox.c. Now we are allocating both of them\nhere.\n\nYes! But we do plan to move to using cached memory",
+      "parentUuid": "26311283_16bebcb9",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -110,6 +188,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_7c7e59d0",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "Unfortunately, \u0027buf\u0027 is of type \u0027struct snd_dma_buffer\u0027, an ALSA structure. Can\u0027t add fields there.",
+      "parentUuid": "a682624f_729ab874",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a682624f_72c15846",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -121,6 +217,24 @@
       "writtenOn": "2016-06-03T18:35:28Z",
       "side": 1,
       "message": "save the size instead of recomputing it here.",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_3c88d1fc",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-04T10:24:44Z",
+      "side": 1,
+      "message": "Unfortunately, the structures/pointers we get here are all ALSA provided. We couldn\u0027t figure a straight forward way to correlate those structures and our structures. Retrieving the pointers seemed very convoluted and felt this to be more presentable/understandable. Will revisit to see if a cleaner way is possible.",
+      "parentUuid": "a682624f_72c15846",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

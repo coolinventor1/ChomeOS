@@ -154,6 +154,24 @@
     },
     {
       "key": {
+        "uuid": "66030ac0_d22ce4f2",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:04:18Z",
+      "side": 1,
+      "message": "The comment added above is helpful.\n\nPlease include your plan with the comment - typically this is what TODO(xxx) comments are for. Explain this is using uncached memory for the Buffer and you plan to move to dma_map_single() when you have more time.",
+      "parentUuid": "e3052cff_3c0fb180",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2644b287_477f04cc",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -165,6 +183,24 @@
       "writtenOn": "2016-06-03T16:39:34Z",
       "side": 1,
       "message": "And?",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66030ac0_32f3a0ab",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:04:18Z",
+      "side": 1,
+      "message": "Done but not done. :)",
+      "parentUuid": "2644b287_477f04cc",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "66030ac0_92f0ac9d",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:04:18Z",
+      "side": 1,
+      "message": "Sorry - I didn\u0027t realize that - and yes, unfortunate.",
+      "parentUuid": "e3052cff_7c7e59d0",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a682624f_72c15846",
         "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
         "patchSetId": 1
@@ -235,6 +289,24 @@
       "side": 1,
       "message": "Unfortunately, the structures/pointers we get here are all ALSA provided. We couldn\u0027t figure a straight forward way to correlate those structures and our structures. Retrieving the pointers seemed very convoluted and felt this to be more presentable/understandable. Will revisit to see if a cleaner way is possible.",
       "parentUuid": "a682624f_72c15846",
+      "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66030ac0_72ed18c5",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:04:18Z",
+      "side": 1,
+      "message": "Yes, recomputing is certainly less convoluted than those alternatives. My concern is this computation is repeated and both locations need to always get the same answer - even after additional code changes. I want this dependency on the same answer baked into the code.\n\nAlternative: please move the computation into a static function that is called from both locations and returns the size. Something like:\n\nstatic size_t ip4019_dma_buffer_size(struct snd_pcm_hardware *pcm_hw)\n{\n    return (pcw_hw-\u003ebuffer_bytes_max...);\n}",
+      "parentUuid": "e3052cff_3c88d1fc",
       "revId": "61419d9e35ed461c743db21c21ba366a3477d897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66030ac0_52f6149b",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-05T01:04:18Z",
+      "side": 1,
+      "message": "This is insufficient: Leaking dma_coherent allocation",
+      "revId": "c1c52abb306cf1ec0fd56ba9b9d557888bc0e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

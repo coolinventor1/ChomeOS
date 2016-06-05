@@ -16,6 +16,24 @@
       "revId": "c1c52abb306cf1ec0fd56ba9b9d557888bc0e35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_1ccf553f",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1147704
+      },
+      "writtenOn": "2016-06-05T05:47:14Z",
+      "side": 1,
+      "message": "Bala,\n\nPlease move the free at line 174 to line 167.\n\n\n\n\t/*\n\t * If we are here, the previously allocated buffer is not\n\t * usable for the driver. Have to free it anyway regardless\n\t * of the success/failure of the second allocation.\n\t */\n\tdma_free_coherent(pcm-\u003ecard-\u003edev, size, area, addr);",
+      "parentUuid": "66030ac0_52f6149b",
+      "revId": "c1c52abb306cf1ec0fd56ba9b9d557888bc0e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

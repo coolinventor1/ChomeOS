@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_9ca5a558",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-06T09:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266d9211_165d3cde",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_e9a8ed9a",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "I Will be corrected in the next patch.",
       "parentUuid": "59a269c0_8998418d",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_5c695de5",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-06T09:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266d9211_56717491",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -372,6 +408,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_3c6e91ef",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-06T09:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266d9211_b69728a2",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a269c0_e6da5a5f",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -437,6 +491,24 @@
       "side": 1,
       "message": "OK, I try to correct it as EINVAL first.",
       "parentUuid": "2644b287_01edec2e",
+      "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_1c73d5d5",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-06T09:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266d9211_7652b0cd",
       "revId": "e3a5141305edd3160337dcc217b0c22ef382e273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -313,6 +313,7 @@
 		clock-names = "clk_xin", "clk_ahb";
 		assigned-clocks = <&cru SCLK_EMMC>;
 		assigned-clock-rates = <200000000>;
+		arasan,soc-ctl-syscon = <&grf>;
 		phys = <&emmc_phy>;
 		phy-names = "phy_arasan";
 		status = "disabled";

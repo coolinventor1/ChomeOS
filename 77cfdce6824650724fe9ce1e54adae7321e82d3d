@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63677c0f_9bb90f3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-06T17:59:02Z",
+      "side": 1,
+      "message": "...not quite... You\u0027ve left CONFIG_MALI_MIDGARD_DVFS undecided. But then, CONFIG_MALI_MIDGARD_DVFS doesn\u0027t build (you broke it in your last commits; so we should mark it BROKEN), and we probably want to use CONFIG_MALI_DEVFREQ anyway (which doesn\u0027t build).\n\nI\u0027ll upload a new patchset.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "77cfdce6824650724fe9ce1e54adae7321e82d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

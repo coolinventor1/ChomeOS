@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3610821_73fda077",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-06-06T19:43:41Z",
+      "side": 1,
+      "message": "nit: Does this still depend on CONFIG_DMI?",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "15539645d16b670abfb067d83923075c841975f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

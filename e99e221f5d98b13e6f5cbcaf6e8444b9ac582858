@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3610821_f6819ea7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-06-06T21:27:58Z",
+      "side": 1,
+      "message": "This makes those requests fall back to non-wake timers.  Is that the right thing to do or should we return an error?\n\nIt feels a little dirty, but silent fallback is certainly nice for us w.r.t. not modifying android\u0027s userspace.\n\nMaybe we should post/ask upstream?",
+      "revId": "e99e221f5d98b13e6f5cbcaf6e8444b9ac582858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

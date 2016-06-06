@@ -52,6 +52,16 @@ static inline bool isalarm(struct timerfd_ctx *ctx)
 		ctx->clockid == CLOCK_BOOTTIME_ALARM;
 }
 
+static inline int remove_alarm_capability(int clockid)
+{
+	if (clockid == CLOCK_REALTIME_ALARM)
+		return CLOCK_REALTIME;
+	else if (clockid == CLOCK_BOOTTIME_ALARM)
+		return CLOCK_BOOTTIME;
+
+	return clockid;
+}
+
 /*
  * This gets called when the timer event triggers. We set the "expired"
  * flag, but we do not re-arm the timer (in case it's necessary,
@@ -163,7 +173,6 @@ static int timerfd_setup(struct timerfd_ctx *ctx, int flags,
 {
 	enum hrtimer_mode htmode;
 	ktime_t texp;
-	int clockid = ctx->clockid;
 
 	htmode = (flags & TFD_TIMER_ABSTIME) ?
 		HRTIMER_MODE_ABS: HRTIMER_MODE_REL;
@@ -173,13 +182,16 @@ static int timerfd_setup(struct timerfd_ctx *ctx, int flags,
 	ctx->ticks = 0;
 	ctx->tintv = timespec_to_ktime(ktmr->it_interval);
 
+	if (!capable(CAP_WAKE_ALARM))
+		ctx->clockid = remove_alarm_capability(ctx->clockid);
+
 	if (isalarm(ctx)) {
 		alarm_init(&ctx->t.alarm,
 			   ctx->clockid == CLOCK_REALTIME_ALARM ?
 			   ALARM_REALTIME : ALARM_BOOTTIME,
 			   timerfd_alarmproc);
 	} else {
-		hrtimer_init(&ctx->t.tmr, clockid, htmode);
+		hrtimer_init(&ctx->t.tmr, ctx->clockid, htmode);
 		hrtimer_set_expires(&ctx->t.tmr, texp);
 		ctx->t.tmr.function = timerfd_tmrproc;
 	}
@@ -394,7 +406,10 @@ SYSCALL_DEFINE2(timerfd_create, int, clockid, int, flags)
 		return -ENOMEM;
 
 	init_waitqueue_head(&ctx->wqh);
-	ctx->clockid = clockid;
+	if (!capable(CAP_WAKE_ALARM))
+		ctx->clockid = remove_alarm_capability(clockid);
+	else
+		ctx->clockid = clockid;
 
 	if (isalarm(ctx))
 		alarm_init(&ctx->t.alarm,

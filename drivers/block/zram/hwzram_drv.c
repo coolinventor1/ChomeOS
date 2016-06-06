@@ -750,19 +750,29 @@ static int __hwzram_make_request(struct hwzram_drv *hwzram, struct bio *bio)
 	       __func__, bio->bi_phys_segments, atomic_read(&bio->bi_remaining),
 	       bio->bi_vcnt);
 
+	/*
+	 * grab a reference to the bio before we call into any
+	 * functions that might call bio_endio() before we
+	 * complete this loop
+	 */
+	bio_get(bio);
+
 	bio_for_each_segment(bvec, bio, iter) {
 		int segment = 0;
 		bool last = false;
 		int max_transfer_size = PAGE_SIZE - offset;
 
 		/* !!! hack to deal with large bios */
-		if (iter.bi_size == bvec.bv_len)
+		if (iter.bi_size == bvec.bv_len) {
+			pr_devel("%s: large bio size hack bvec.bv_len == %d\n", __func__,
+				 bvec.bv_len);
 			last = true;
+		}
 
-		/* pr_devel("%s: segment %d bvec.bv_len = %u iter.bi_sector = %lu " */
-		/*	 "iter.bi_size = %u iter.bi_idx = %u iter.bi_bvec_done = %u last = %u\n", */
-		/*	 __func__, segment, bvec.bv_len, iter.bi_sector, iter.bi_size, */
-		/*	 iter.bi_idx, iter.bi_bvec_done, last); */
+		pr_devel("%s: segment %d bvec.bv_len = %u iter.bi_sector = %lu "
+			 "iter.bi_size = %u iter.bi_idx = %u iter.bi_bvec_done = %u last = %u\n",
+			 __func__, segment, bvec.bv_len, iter.bi_sector, iter.bi_size,
+			 iter.bi_idx, iter.bi_bvec_done, last);
 
 		if (bvec.bv_len > max_transfer_size) {
 			/*
@@ -794,10 +804,13 @@ static int __hwzram_make_request(struct hwzram_drv *hwzram, struct bio *bio)
 		update_position(&index, &offset, &bvec);
 		segment++;
 	}
+	/* now release our reference */
+	bio_put(bio);
 
 	return 0;
 
 out:
+	bio_put(bio);
 	bio_io_error(bio);
 	return 1;
 }

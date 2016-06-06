@@ -34,6 +34,24 @@
       "revId": "c1c52abb306cf1ec0fd56ba9b9d557888bc0e35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3052cff_dcf20dee",
+        "filename": "sound/soc/qca/ipq4019-pcm-i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1153255
+      },
+      "writtenOn": "2016-06-06T12:16:16Z",
+      "side": 1,
+      "message": "sorry missed this. done.",
+      "parentUuid": "e3052cff_1ccf553f",
+      "revId": "c1c52abb306cf1ec0fd56ba9b9d557888bc0e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

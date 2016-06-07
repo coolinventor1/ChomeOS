@@ -720,6 +720,11 @@ struct ieee80211_if_mesh {
 
 	u8 bitrate_avg_weight;
 	u8 path_switch_threshold;
+
+	/* mpath debugfs structures */
+	spinlock_t path_debugfs_lock;
+	struct list_head *path_df_list;
+
 };
 
 #ifdef CONFIG_MAC80211_MESH

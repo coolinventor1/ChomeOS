@@ -613,6 +613,9 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
 	int grow = 0;
 	int err;
 	u32 hash_idx;
+#if CONFIG_MAC80211_DEBUGFS
+	struct path_debugfs_work *new_df_work;
+#endif
 
 	if (ether_addr_equal(dst, sdata->vif.addr))
 		/* never add ourselves as neighbours */
@@ -648,6 +651,12 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
 	if (!new_node)
 		goto err_node_alloc;
 
+#if CONFIG_MAC80211_DEBUGFS
+	new_df_work = kzalloc(sizeof(struct path_debugfs_work), GFP_ATOMIC);
+	if (!new_df_work)
+		goto err_debugfs_alloc;
+#endif
+
 	memcpy(new_mpath->dst, dst, ETH_ALEN);
 	eth_broadcast_addr(new_mpath->rann_snd_addr);
 	new_mpath->is_root = false;
@@ -672,15 +681,24 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
 		set_bit(MESH_WORK_GROW_MPATH_TABLE,  &ifmsh->wrkq_flags);
 		ieee80211_queue_work(&local->hw, &sdata->work);
 	}
-#ifdef CONFIG_MAC80211_DEBUGFS
-	mesh_path_debugfs_add(new_mpath);
-#endif
 	mpath = new_mpath;
+
+#if CONFIG_MAC80211_DEBUGFS
+	new_df_work->add_entry = true;
+	memcpy(new_df_work->dst, dst, ETH_ALEN);
+	spin_lock(&ifmsh->path_debugfs_lock);
+	list_add_tail_rcu(&new_df_work->list, ifmsh->path_df_list);
+	spin_unlock(&ifmsh->path_debugfs_lock);
+	set_bit(MESH_WORK_UPDATE_PATH_DEBUGFS,  &ifmsh->wrkq_flags);
+	ieee80211_queue_work(&local->hw, &sdata->work);
+#endif
 found:
 	spin_unlock(&tbl->hashwlock[hash_idx]);
 	read_unlock_bh(&pathtbl_resize_lock);
 	return mpath;
 
+err_debugfs_alloc:
+	kfree(new_node);
 err_node_alloc:
 	kfree(new_mpath);
 err_path_alloc:
@@ -866,9 +884,6 @@ static void mesh_path_node_reclaim(struct rcu_head *rp)
 	struct mpath_node *node = container_of(rp, struct mpath_node, rcu);
 
 	del_timer_sync(&node->mpath->timer);
-#ifdef CONFIG_MAC80211_DEBUGFS
-	mesh_path_debugfs_remove(node->mpath);
-#endif
 	kfree(node->mpath);
 	kfree(node);
 }
@@ -878,7 +893,26 @@ static void __mesh_path_del(struct mesh_table *tbl, struct mpath_node *node)
 {
 	struct mesh_path *mpath = node->mpath;
 	struct ieee80211_sub_if_data *sdata = node->mpath->sdata;
+#if CONFIG_MAC80211_DEBUGFS
+	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+	struct path_debugfs_work *new_df_work;
 
+	if (mpath->debugfs.add_has_run && mpath->debugfs.dir) {
+		new_df_work = kzalloc(sizeof(struct path_debugfs_work),
+				      GFP_ATOMIC);
+		if (WARN_ON(!new_df_work))
+			goto err_debugfs_alloc;
+		new_df_work->add_entry = false;
+		new_df_work->dst_dir = mpath->debugfs.dir;
+		spin_lock(&ifmsh->path_debugfs_lock);
+		list_add_tail_rcu(&new_df_work->list, ifmsh->path_df_list);
+		spin_unlock(&ifmsh->path_debugfs_lock);
+		set_bit(MESH_WORK_UPDATE_PATH_DEBUGFS,  &ifmsh->wrkq_flags);
+		ieee80211_queue_work(&sdata->local->hw, &sdata->work);
+	}
+#endif
+
+err_debugfs_alloc:
 	spin_lock(&mpath->state_lock);
 	mpath->flags |= MESH_PATH_RESOLVING;
 	if (mpath->is_gate)
@@ -1268,4 +1302,33 @@ void mesh_pathtbl_unregister(void)
 	/* no need for locking during exit path */
 	mesh_table_free(rcu_dereference_protected(mesh_paths, 1), true);
 	mesh_table_free(rcu_dereference_protected(mpp_paths, 1), true);
+}
+
+void mesh_path_debugfs_work(struct ieee80211_sub_if_data *sdata)
+{
+	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+	struct path_debugfs_work *p, *n;
+	struct mesh_path *mpath;
+
+	spin_lock(&ifmsh->path_debugfs_lock);
+	list_for_each_entry_safe(p, n, ifmsh->path_df_list, list) {
+		list_del_rcu(&p->list);
+		spin_unlock(&ifmsh->path_debugfs_lock);
+		synchronize_rcu();
+		if (p->add_entry) {
+			rcu_read_lock();
+			mpath = mesh_path_lookup(sdata, p->dst);
+			if (mpath && !mpath->debugfs.add_has_run) {
+				rcu_read_unlock();
+				mesh_path_debugfs_add(mpath);
+			} else {
+				rcu_read_unlock();
+			}
+		} else {
+			mesh_path_debugfs_remove(p->dst_dir);
+		}
+		kfree(p);
+		spin_lock(&ifmsh->path_debugfs_lock);
+	}
+	spin_unlock(&ifmsh->path_debugfs_lock);
 }

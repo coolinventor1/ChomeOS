@@ -1396,6 +1396,10 @@ void ieee80211_mesh_work(struct ieee80211_sub_if_data *sdata)
 
 	if (test_and_clear_bit(MESH_WORK_MBSS_CHANGED, &ifmsh->wrkq_flags))
 		mesh_bss_info_changed(sdata);
+
+	if (test_and_clear_bit(MESH_WORK_UPDATE_PATH_DEBUGFS,
+			       &ifmsh->wrkq_flags))
+		mesh_path_debugfs_work(sdata);
 out:
 	sdata_unlock(sdata);
 }
@@ -1448,4 +1452,28 @@ void ieee80211_mesh_init_sdata(struct ieee80211_sub_if_data *sdata)
 	RCU_INIT_POINTER(ifmsh->beacon, NULL);
 
 	sdata->vif.bss_conf.bssid = zero_addr;
+
+	spin_lock_init(&ifmsh->path_debugfs_lock);
+	path_debugfs_init(sdata);
+}
+
+int path_debugfs_init(struct ieee80211_sub_if_data *sdata)
+{
+	sdata->u.mesh.path_df_list = kmalloc(
+			sizeof(*sdata->u.mesh.path_df_list), GFP_KERNEL);
+	if (!sdata->u.mesh.path_df_list)
+		return -ENOMEM;
+	INIT_LIST_HEAD(sdata->u.mesh.path_df_list);
+	return 0;
+}
+
+void path_debugfs_free(struct ieee80211_sub_if_data *sdata)
+{
+	struct list_head *path_df_list = sdata->u.mesh.path_df_list;
+
+	if (!path_df_list)
+		return;
+
+	kfree(path_df_list);
+	sdata->u.mesh.path_df_list = NULL;
 }

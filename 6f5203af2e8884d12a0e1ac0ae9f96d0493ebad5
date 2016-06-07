@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83c4707e_1ca6b962",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1129901
+      },
+      "writtenOn": "2016-06-07T19:30:47Z",
+      "side": 1,
+      "message": "Why is this pin not configured as an output? It should be an output and high by default to have BT chip out of reset",
+      "revId": "6f5203af2e8884d12a0e1ac0ae9f96d0493ebad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "63d69c0e_20156a8f",
+        "filename": "drivers/firmware/google/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-07T02:19:55Z",
+      "side": 1,
+      "message": "sorry i overritten it in the new version.",
+      "parentUuid": "c3610821_131a6cbd",
+      "range": {
+        "startLine": 42,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "739906864c92e046d1c8473a416a8ff026b7f4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_fcdd2928",
         "filename": "drivers/firmware/google/coreboot_table-of.c",
         "patchSetId": 8

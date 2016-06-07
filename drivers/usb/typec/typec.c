@@ -40,7 +40,7 @@ struct typec_port {
 static DEFINE_IDA(typec_index_ida);
 
 static struct class typec_class = {
-	.name = "type-c",
+	.name = "typec",
 };
 
 /* -------------------------------- */

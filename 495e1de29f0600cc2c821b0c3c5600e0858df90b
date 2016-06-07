@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63d69c0e_20b1eaee",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2016-06-07T00:56:54Z",
+      "side": 1,
+      "message": "gru-kevin also has problem under hs400 with 200MHZ? As far as I know, only gru-gru board can\u0027t play it. I miss something?",
+      "revId": "495e1de29f0600cc2c821b0c3c5600e0858df90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

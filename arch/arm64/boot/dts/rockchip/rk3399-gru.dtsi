@@ -549,6 +549,18 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
+&i2s2 {
+	status = "okay";
+	rockchip,i2s-broken-burst-len;
+	rockchip,playback-channels = <8>;
+	#sound-dai-cells = <0>;
+};
+
+&spdif {
+	status = "okay";
+	#sound-dai-cells = <0>;
+};
+
 &pci_express {
 	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
 	status = "okay";
@@ -675,6 +687,28 @@ regulator-max-microvolt = <900000>;
 	};
 };
 
+&tcphy0{
+	status = "okay";
+	extcon = <&cros_ec>;
+};
+
+&cdn_dp {
+	status = "okay";
+	extcon = <&cros_ec>;
+};
+
+&cdn_dp_sound {
+	status = "okay";
+};
+
+&display_subsystem {
+	status = "okay";
+};
+
+&edp {
+	status = "okay";
+};
+
 &uart2 {
 	status = "okay";
 };
@@ -711,14 +745,6 @@ regulator-max-microvolt = <900000>;
 &usbdrd_dwc3_1 {
 	status = "okay";
 	dr_mode = "host";
-};
-
-&display_subsystem {
-	status = "okay";
-};
-
-&edp {
-	status = "okay";
 };
 
 &vopb {

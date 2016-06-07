@@ -673,6 +673,27 @@ ap_i2c_audio: &i2c8 {
 	rockchip,hw-tshut-polarity = <1>; /* tshut polarity 0:LOW 1:HIGH */
 };
 
+&tcphy0{
+	status = "okay";
+	extcon = <&usbc_extcon0>;
+};
+
+/*
+&cdn_dp {
+	status = "okay";
+	extcon = <&cros_ec>;
+};
+
+&cdn_dp_sound {
+	status = "okay";
+};
+
+&display_subsystem {
+	status = "okay";
+};
+
+*/
+
 &uart2 {
 	status = "okay";
 };

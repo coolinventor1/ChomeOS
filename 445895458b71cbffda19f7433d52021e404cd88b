@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_a5805ea0",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_bc772d26",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_df10d34e",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "I am personally not in favor of code macros. They are hard to understand, it is almost impossible to find errors, and often result in more, not less code. Any chance to convert this into a real function and call it with the necessary parameters ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_65ffc60c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_df10d34e",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_0504d207",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_7fb8a7d2",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_3fb22ff3",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -81,6 +135,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "Unnecessary noise.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_2509ce1e",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_3fb22ff3",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_c50d5a2b",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_bfbddfbe",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_7fdd0726",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -115,6 +205,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "Unnecessary ( )",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_e50ad610",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_7fdd0726",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_8517623b",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_ff6b576f",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_7f0507b5",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -149,6 +275,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "if (!(val \u0026 0x01)). Ok, I admit, personal preference.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_a514de36",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_7f0507b5",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_4523aa97",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_dff3f3f3",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_bf14ff36",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -183,6 +345,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "clk_disable_unprepare() for clk_core missing.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_65282671",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_bf14ff36",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_25222e91",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_1f1deb55",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_dfcbf35c",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -217,6 +415,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "static ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c536bad5",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "no, dp need register a notification",
+      "parentUuid": "79700dc4_dfcbf35c",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -240,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "266d9211_b9fb9b52",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_9feedbbf",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_5f17e399",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -251,6 +485,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "tcphy_ is a very generic prefix for a chip specific function. I think global functions in this driver should have a driver specific prefix.\n\nThe user case for the notifier is odd. Why not just call tcphy_pd_event() directly ? Also, where does the caller get the reference to rockchip_typec_phy * from ?",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_99f85f57",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_5f17e399",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -274,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_e533b6e2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_1fe08b07",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_7fdbc763",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -285,6 +555,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "That error check does not make sense with container_of().",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_8530c2d7",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_7fdbc763",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -308,6 +596,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_a52dbe7c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_1ffbab87",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_02c4b054",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -319,6 +625,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "Unnecessary variable. The function always returns 0, so it might as well be void and not return anything. On the other side, if the properties are mandatory, an error should be returned.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_45488a55",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_02c4b054",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -342,6 +666,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_654d8664",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_42e708f1",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_e2cbbc5c",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -353,6 +695,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_25578ef8",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_e2cbbc5c",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -376,6 +736,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_c53b1ab3",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "if nothing plugged in to type-c port, these clk is not needed.",
+      "parentUuid": "79700dc4_22fbf487",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79700dc4_bfe63f4f",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 3
@@ -387,6 +765,24 @@
       "writtenOn": "2016-05-31T21:25:48Z",
       "side": 1,
       "message": "With the notifier attached to the driver instance, I am not sure how it can be prevented that external code calls notifier functions after this function has been called.",
+      "revId": "445895458b71cbffda19f7433d52021e404cd88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_d9f2d772",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-06-07T13:13:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79700dc4_bfe63f4f",
       "revId": "445895458b71cbffda19f7433d52021e404cd88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

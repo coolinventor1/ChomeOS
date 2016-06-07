@@ -16,6 +16,24 @@
       "revId": "495e1de29f0600cc2c821b0c3c5600e0858df90b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3610821_dc15a1d9",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-07T02:32:07Z",
+      "side": 1,
+      "message": "I have no trouble with Kevin, but I think Jongpil said that some of his boards did have problems.  Maybe he can chime in?\n\nWe should benchmark, though.  If performance is the same then running at 300 MHz still could be a good idea.  Presumably driving things more slowly will decrease power consumption.  We could also try to measure that...",
+      "parentUuid": "63d69c0e_20b1eaee",
+      "revId": "495e1de29f0600cc2c821b0c3c5600e0858df90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

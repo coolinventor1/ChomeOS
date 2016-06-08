@@ -629,13 +629,13 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 
 	dev_dbg(dev, "cros_usb_pd_charger_probe\n");
 	if (!ec_dev) {
-		WARN(1, "%s: No EC dev found\n", dev_name(dev));
+		dev_err(dev, "No EC dev found\n");
 		return -EINVAL;
 	}
 
 	ec_device = ec_dev->ec_dev;
 	if (!ec_device) {
-		WARN(1, "%s: No EC device found\n", dev_name(dev));
+		dev_err(dev, "No EC device found.\n");
 		return -EINVAL;
 	}
 

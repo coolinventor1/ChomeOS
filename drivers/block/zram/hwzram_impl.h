@@ -51,11 +51,6 @@ struct hwzram_impl_allocator {
 };
 
 struct hwzram_impl_completion {
-	u32 index;
-	void *hwzram;
-	void *data;
-	uint32_t flags;
-
 	void (*callback)(struct hwzram_impl_completion *);
 
 	/* used for returning status of a compression */

@@ -69,6 +69,14 @@ enum hwzram_pageflags {
 
 /*-- Data structures */
 
+struct hwzram_completion {
+	struct hwzram_impl_completion impl;
+	struct hwzram_drv *hwzram;
+	struct bio *bio;
+	bool endio;
+	u32 index;
+};
+
 /* Allocated for each disk page */
 struct hwzram_table_entry {
 	unsigned long value;

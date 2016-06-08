@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4f0b7c18_5b76f7f4",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-08T23:54:05Z",
+      "side": 1,
+      "message": "My concern is with total + aligned_len overflowing, but result being more than original len. I.e total \u003d 10, len \u003d UINT_MAX - 3, align \u003d 2.",
+      "parentUuid": "038b20a4_c0db6088",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 2
+      },
+      "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c4707e_d96853e5",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 1

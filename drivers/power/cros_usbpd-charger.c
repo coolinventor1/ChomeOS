@@ -909,22 +909,31 @@ struct attribute_group cros_usb_pd_charger_attr_group = {
 	.name = "usb-pd-charger",
 	.attrs = __ext_power_cmds_attrs,
 };
+EXPORT_SYMBOL(cros_usb_pd_charger_attr_group);
 
 static SIMPLE_DEV_PM_OPS(cros_usb_pd_charger_pm_ops,
 	cros_usb_pd_charger_suspend, cros_usb_pd_charger_resume);
 
+static const struct platform_device_id cros_usb_pd_charger_ids[] = {
+	{
+		.name = "cros-usb-pd-charger",
+	},
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(platform, cros_usb_pd_charger_ids);
+
 static struct platform_driver cros_usb_pd_charger_driver = {
 	.driver = {
-		.name = "cros-usb-pd-charger",
+		.name = "cros_usbpd-charger",
 		.owner = THIS_MODULE,
 		.pm = &cros_usb_pd_charger_pm_ops,
 	},
 	.probe = cros_usb_pd_charger_probe,
 	.remove = cros_usb_pd_charger_remove,
+	.id_table	= cros_usb_pd_charger_ids,
 };
 
 module_platform_driver(cros_usb_pd_charger_driver);
 
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("Chrome USB PD charger");
-MODULE_ALIAS("power_supply:cros-usb-pd-charger");

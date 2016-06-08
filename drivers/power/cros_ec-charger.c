@@ -252,7 +252,7 @@ static SIMPLE_DEV_PM_OPS(cros_ec_charger_pm_ops, NULL,
 
 static struct platform_driver cros_ec_charger_driver = {
 	.driver = {
-		.name = "cros-ec-charger",
+		.name = "cros_ec-charger",
 		.owner = THIS_MODULE,
 		.pm = &cros_ec_charger_pm_ops,
 	},

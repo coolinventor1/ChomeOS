@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "035a40dd_65266606",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-08T03:03:14Z",
+      "side": 1,
+      "message": "Same comments on this commit message as previous patch.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "34ad3f07ffe635322a2c8e693bbabfc149460546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035a40dd_054a12bb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-08T03:03:14Z",
+      "side": 1,
+      "message": "remove extra blank line.",
+      "revId": "34ad3f07ffe635322a2c8e693bbabfc149460546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035a40dd_e519f6c9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-08T03:03:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this just:\n\ndst_vb2_v4l2-\u003etimestamp \u003d src_vb2_v4l2-\u003etimestamp;\n\nI think you can remove the \"_info\" stuff from this patch.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 1,
+        "endLine": 1132,
+        "endChar": 13
+      },
+      "revId": "34ad3f07ffe635322a2c8e693bbabfc149460546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035a40dd_a53a1e1e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-08T03:03:14Z",
+      "side": 1,
+      "message": "These can fit on one line.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 32
+      },
+      "revId": "34ad3f07ffe635322a2c8e693bbabfc149460546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035a40dd_850e0281",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-08T03:03:14Z",
+      "side": 1,
+      "message": "didn\u0027t you just do this on line 1128?",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 71
+      },
+      "revId": "34ad3f07ffe635322a2c8e693bbabfc149460546",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

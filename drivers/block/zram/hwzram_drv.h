@@ -73,8 +73,9 @@ struct hwzram_completion {
 	struct hwzram_impl_completion impl;
 	struct hwzram_drv *hwzram;
 	struct bio *bio;
-	bool endio;
 	u32 index;
+	bool endio;
+	bool used;
 };
 
 /* Allocated for each disk page */
@@ -120,6 +121,17 @@ struct hwzram_drv {
 	 * the number of pages zram can consume for storing compressed data
 	 */
 	unsigned long limit_pages;
+
+	/* number of possible outstanding completions */
+	unsigned int compr_cmpl_count;
+	unsigned int decompr_cmpl_count;
+
+	/* hints on what should be used */
+	int compr_cmpl_next_free;
+	int decompr_cmpl_next_free;
+
+	struct hwzram_completion *compr_cmpls;
+	struct hwzram_completion *decompr_cmpls;
 
 };
 #endif /* _HWZRAM_DRV_H */

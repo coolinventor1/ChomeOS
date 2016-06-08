@@ -330,6 +330,100 @@ static void hwzram_free_page(struct hwzram_drv *hwzram, size_t index)
 	}
 }
 
+
+static int hwzram_find_next_free_cmpl(struct hwzram_completion *cmpls, unsigned int size,
+				      int start)
+{
+	int i = start;
+
+	if (i < 0 || i >= size)
+		i = start = 0;
+
+	while (1) {
+		if (cmpls[i].used != true)
+			return i;
+		i++;
+		if (i == start)
+			return -1;
+
+		if (i >= size)
+			i = 0;
+	}
+}
+
+static struct hwzram_completion *hwzram_get_compr_cmpl(struct hwzram_drv *hwzram)
+{
+	struct hwzram_completion *cmpl = NULL;
+
+	pr_devel("%s: next_free %d\n", __func__, hwzram->compr_cmpl_next_free);
+	if (hwzram->compr_cmpl_next_free >= 0) {
+		cmpl = hwzram->compr_cmpls + hwzram->compr_cmpl_next_free;
+		cmpl->used = 1;
+		hwzram->compr_cmpl_next_free = hwzram_find_next_free_cmpl(hwzram->compr_cmpls,
+									  hwzram->compr_cmpl_count,
+									  hwzram->compr_cmpl_next_free);
+		pr_devel("%s: updated next_free to %d\n", __func__, hwzram->compr_cmpl_next_free);
+	} else {
+		unsigned int idx = hwzram_find_next_free_cmpl(hwzram->compr_cmpls,
+							      hwzram->compr_cmpl_count,
+							      hwzram->compr_cmpl_next_free);
+		if (idx < 0) {
+			pr_warn("%s: all completions in use\n", __func__);
+			return NULL;
+		}
+		cmpl = hwzram->compr_cmpls + idx;
+		cmpl->used = 1;
+		hwzram->compr_cmpl_next_free = hwzram_find_next_free_cmpl(hwzram->compr_cmpls,
+									  hwzram->compr_cmpl_count,
+									  hwzram->compr_cmpl_next_free);
+		pr_devel("%s: updated next_free to %d\n", __func__, hwzram->compr_cmpl_next_free);
+	}
+
+	return cmpl;
+}
+
+static struct hwzram_completion *hwzram_get_decompr_cmpl(struct hwzram_drv *hwzram)
+{
+	struct hwzram_completion *cmpl = NULL;
+
+	pr_devel("%s: next_free %d\n", __func__, hwzram->decompr_cmpl_next_free);
+	if (hwzram->decompr_cmpl_next_free >= 0) {
+		cmpl = hwzram->decompr_cmpls + hwzram->decompr_cmpl_next_free;
+		cmpl->used = 1;
+		hwzram->decompr_cmpl_next_free = hwzram_find_next_free_cmpl(hwzram->decompr_cmpls,
+									  hwzram->decompr_cmpl_count,
+									  hwzram->decompr_cmpl_next_free);
+		pr_devel("%s: updated next_free to %d\n", __func__, hwzram->decompr_cmpl_next_free);
+	} else {
+		unsigned int idx = hwzram_find_next_free_cmpl(hwzram->decompr_cmpls,
+							      hwzram->decompr_cmpl_count,
+							      hwzram->decompr_cmpl_next_free);
+		if (idx < 0) {
+			pr_warn("%s: all completions in use\n", __func__);
+			return NULL;
+		}
+		cmpl = hwzram->decompr_cmpls + idx;
+		cmpl->used = 1;
+		hwzram->decompr_cmpl_next_free = hwzram_find_next_free_cmpl(hwzram->decompr_cmpls,
+									  hwzram->decompr_cmpl_count,
+									  hwzram->decompr_cmpl_next_free);
+		pr_devel("%s: updated next_free to %d\n", __func__, hwzram->decompr_cmpl_next_free);
+	}
+
+	return cmpl;
+}
+
+static void hwzram_return_compr_cmpl(struct hwzram_drv *hwzram, struct hwzram_completion *cmpl)
+{
+	cmpl->used = false;
+}
+
+static void hwzram_return_decompr_cmpl(struct hwzram_drv *hwzram, struct hwzram_completion *cmpl)
+{
+	cmpl->used = false;
+}
+
+
 static void hwzram_impl_decompr_cb(struct hwzram_impl_completion *impl)
 {
 	struct hwzram_completion *cmpl = container_of(impl, struct hwzram_completion, impl);
@@ -350,7 +444,7 @@ static void hwzram_impl_decompr_cb(struct hwzram_impl_completion *impl)
 		bio_io_error(bio);
 	}
 
-	kfree(cmpl);
+	hwzram_return_decompr_cmpl(cmpl->hwzram, cmpl);
 }
 
 static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
@@ -400,8 +494,7 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 	} else {
 		int ret;
-		struct hwzram_completion *cmpl = kzalloc(sizeof(*cmpl),
-							 GFP_ATOMIC);
+		struct hwzram_completion *cmpl = hwzram_get_decompr_cmpl(hwzram);
 		if (!cmpl) {
 			ret = -ENOMEM;
 			bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
@@ -506,19 +599,17 @@ static void hwzram_impl_compr_cb(struct hwzram_impl_completion *impl)
 		bio_io_error(bio);
 	}
 
-	kfree(cmpl);
+	hwzram_return_compr_cmpl(hwzram, cmpl);
 }
 
 static int hwzram_bvec_write(struct hwzram_drv *hwzram, struct bio_vec *bvec, u32 index,
 			     int offset, struct bio *bio, bool last)
 {
 	int ret;
-	struct hwzram_completion *cmpl = kzalloc(sizeof(*cmpl),
-						 GFP_ATOMIC);
+	struct hwzram_completion *cmpl = hwzram_get_compr_cmpl(hwzram);
 
-	/* !!! make this a static allocation of fifo_size */
 	if (!cmpl) {
-		ret = -ENOMEM;
+		ret = -EBUSY;
 		goto out;
 	}
 
@@ -948,7 +1039,7 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 			 struct hwzram *hwz)
 {
 	int ret = -ENOMEM;
-	unsigned int queue_depth;
+	unsigned int max_completions;
 
 	hwzram->hwz = hwz;
 	init_rwsem(&hwzram->init_lock);
@@ -960,6 +1051,20 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 		goto out;
 	}
 
+	max_completions = hwzram->decompr_cmpl_count = hwzram_get_dcmd_count(hwz);
+	max_completions += hwzram->compr_cmpl_count = hwzram_get_fifo_size(hwz);
+
+	hwzram->compr_cmpls = kzalloc(sizeof(struct hwzram_completion) *
+				max_completions, GFP_KERNEL);
+	if (!hwzram->compr_cmpls) {
+		pr_warn("Error allocating completion array\n");
+		goto out_free_queue;
+	}
+	hwzram->decompr_cmpls = hwzram->compr_cmpls + hwzram->compr_cmpl_count;
+
+	pr_info("%s: fifo size %u decompression sets %u", hwzram->disk->disk_name,
+		hwzram_get_fifo_size(hwz), hwzram_get_dcmd_count(hwz));
+
 	blk_queue_make_request(hwzram->queue, hwzram_make_request);
 	hwzram->queue->queuedata = hwzram;
 
@@ -968,7 +1073,7 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 	if (!hwzram->disk) {
 		pr_warn("Error allocating disk structure for device %d\n",
 			device_id);
-		goto out_free_queue;
+		goto out_free_cmpls;
 	}
 
 	hwzram->disk->major = hwzram_major;
@@ -978,20 +1083,11 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 	hwzram->disk->private_data = hwzram;
 	snprintf(hwzram->disk->disk_name, 16, "hwzram%d", device_id);
 
-	/*
-	 * for now let's limit the queue depth to the number of decompression
-	 * command sets.
-	 * TODO(sonnyrao) implement a queue in software to handle up to compression fifo size
-	 * number of decompression requests
-	 */
-	queue_depth = hwzram_get_dcmd_count(hwz);
-	pr_info("%s: queue depth %u", hwzram->disk->disk_name, queue_depth);
-
 	/* set max request size to one page */
 	blk_queue_max_hw_sectors(hwzram->disk->queue, PAGE_SIZE >> 9);
 
 	/* set max queue size */
-	blk_queue_max_segments(hwzram->disk->queue, queue_depth);
+	blk_queue_max_segments(hwzram->disk->queue, hwzram->decompr_cmpl_count);
 
 	/* Actual capacity set using syfs (/sys/block/hwzram<id>/disksize */
 	set_capacity(hwzram->disk, 0);
@@ -1039,6 +1135,10 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 out_free_disk:
 	del_gendisk(hwzram->disk);
 	put_disk(hwzram->disk);
+
+out_free_cmpls:
+	kfree(hwzram->compr_cmpls);
+
 out_free_queue:
 	blk_cleanup_queue(hwzram->queue);
 out:
@@ -1058,6 +1158,10 @@ static void destroy_device(struct hwzram_drv *hwzram)
 		del_gendisk(hwzram->disk);
 		put_disk(hwzram->disk);
 	}
+
+	if (hwzram->compr_cmpls)
+		kfree(hwzram->compr_cmpls);
+
 	if (hwzram->queue)
 		blk_cleanup_queue(hwzram->queue);
 

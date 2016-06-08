@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "038b20a4_c0db6088",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-08T20:05:07Z",
+      "side": 1,
+      "message": "But I think the invariant that we\u0027re most interested in here is that the total should always be \u003e\u003d any individual transfer length (pre-alignment).\n\nConsider the case with a single transfer, len \u003d\u003d UINT_MAX, total will be 0 (round_up will overflow trying to align to 4) and we find that total (0) \u003c UINT_MAX, catching the round_up overflow. If we compare against the aligned length, we will miss the round_up overflow because aligned_len \u003d\u003d total \u003d\u003d 0.\n\nYou\u0027re right about -EMSGSIZE, I think the right thing to do here is just break from this loop and let the code below try with an alignment of 1.",
+      "parentUuid": "83c4707e_19a6cb62",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 2
+      },
+      "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c4707e_d96853e5",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-06-07T17:23:28Z",
       "side": 1,
       "message": "I wonder if this should be \u0027\u003e\u0027, not \u0027\u003e\u003d\u0027.",
+      "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_4032f0df",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-08T20:05:07Z",
+      "side": 1,
+      "message": "Yes, I think this should be \u0027\u003e\u0027 but may warrant a separate patch since this just affects performance.",
+      "parentUuid": "83c4707e_d96853e5",
       "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

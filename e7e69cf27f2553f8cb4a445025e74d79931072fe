@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "038b20a4_bd34bf96",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-08T19:38:55Z",
+      "side": 1,
+      "message": "The { } are now no longer needed.",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_e01a1c5c",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-08T19:38:55Z",
+      "side": 1,
+      "message": "Not really needed. The driver won\u0027t be instantiated if the function fails.",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_4009101e",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-08T19:38:55Z",
+      "side": 1,
+      "message": "FWIW, this error message is unnecessary.",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

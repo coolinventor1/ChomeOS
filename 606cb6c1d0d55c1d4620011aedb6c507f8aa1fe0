@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "038b20a4_9d8e2343",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "CHROMIUM: mfd:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_bd075f77",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "-ENODEV",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_3d6fcf18",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "suggest passing dev and adding log,\n  dev_info(dev, \"Initialized, GPE \u003d 0x%lx\\n\", GPE_LID_OPEN);",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_1db0534e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "not defined in EC firmware",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_fd064711",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "+ ec-\u003ecmd_offset",
+      "range": {
+        "startLine": 180,
+        "startChar": 38,
+        "endLine": 180,
+        "endChar": 39
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_5dbadb2d",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "NULL",
+      "range": {
+        "startLine": 184,
+        "startChar": 14,
+        "endLine": 184,
+        "endChar": 25
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_7db79744",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 185,
+        "startChar": 14,
+        "endLine": 185,
+        "endChar": 26
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_bd191fcb",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "won\u0027t build without CONFIG_ACPI",
+      "range": {
+        "startLine": 669,
+        "startChar": 23,
+        "endLine": 669,
+        "endChar": 35
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_ddb6eb04",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "Should we bother sending S3 events?  It doesn\u0027t look to do anything on the EC side.  Guess it would future proof kernel side at the cost of unnecessary LPC traffic currently.\n\nAlso should add error handling of return value I\u0027d think.",
+      "range": {
+        "startLine": 682,
+        "startChar": 1,
+        "endLine": 682,
+        "endChar": 42
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "038b20a4_1d83f31a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "same questions/points as suspend above.",
+      "range": {
+        "startLine": 726,
+        "startChar": 1,
+        "endLine": 726,
+        "endChar": 42
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "638cdc87_24906a00",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-08T18:57:22Z",
+      "side": 1,
+      "message": "won\u0027t build w/o CONFIG_PM_SLEEP",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 2
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

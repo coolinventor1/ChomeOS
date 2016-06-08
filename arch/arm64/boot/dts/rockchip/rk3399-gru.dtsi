@@ -417,6 +417,7 @@
 		gpio = <&gpio4 27 GPIO_ACTIVE_HIGH>;
 
 		vin-supply = <&pp3300>;
+		startup-delay-us = <15000>;
 	};
 
 	pp3300_wifi_bt:pp3300-wifi-bt {

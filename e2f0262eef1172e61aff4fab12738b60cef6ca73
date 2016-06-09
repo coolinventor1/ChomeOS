@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_ec33d355",
+        "filename": "sound/soc/intel/boards/cht_bsw_rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-09T17:05:02Z",
+      "side": 1,
+      "message": "1. I assume only one codec in the system\n2. Isn\u0027t more logical to leave .codec_name in cht_dailink to blank and do kstrdup unconditionally?\n3. It is only i \u003d\u003d 2 that is impacted, the other codec-name have snd-xxx value for sure.",
+      "revId": "e2f0262eef1172e61aff4fab12738b60cef6ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_8c23370a",
+        "filename": "sound/soc/intel/boards/cht_bsw_rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-09T17:05:02Z",
+      "side": 1,
+      "message": "use devm_kstrdup instead, to free at unload.",
+      "revId": "e2f0262eef1172e61aff4fab12738b60cef6ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

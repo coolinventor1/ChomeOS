@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3920d0_d161c425",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-09T09:15:23Z",
+      "side": 1,
+      "message": "Actually, isn\u0027t of_graph_get_port_by_id() buggy? I just checked  how it looks in chromeos-4.4 (and upstream 4.6) and it looks like this:\n\nstruct device_node *of_graph_get_port_by_id(struct device_node *parent, u32 id)\n{\n\tstruct device_node *node, *port;\n\n\tnode \u003d of_get_child_by_name(parent, \"ports\");\n\tif (node)\n\t\tparent \u003d node;\n\n\tfor_each_child_of_node(parent, port) {\n\t\tu32 port_id \u003d 0;\n\n\t\tif (of_node_cmp(port-\u003ename, \"port\") !\u003d 0)\n\t\t\tcontinue;\n\t\tof_property_read_u32(port, \"reg\", \u0026port_id);\n\t\tif (id \u003d\u003d port_id)\n\t\t\tbreak;\n\t}\n\n\tof_node_put(node);\n\n\treturn port;\n}\n\nNote that the port variable is not initialized to NULL, so if I\u0027m not overlooking something, the function will return an indefinite value if no port node is found...",
+      "revId": "8ee2de1b4f4aaa7622698017415bdf5e0414e7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

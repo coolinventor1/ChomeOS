@@ -771,12 +771,11 @@ static int drm_helper_choose_crtc_dpms(struct drm_crtc *crtc)
  */
 void drm_helper_dpms_attached_encoders(struct drm_crtc *crtc, int mode)
 {
-	struct drm_mode_config *config = &crtc->dev->mode_config;
 	struct drm_connector *connector;
 	struct drm_encoder *encoder;
-	struct drm_encoder_helper_funcs *funcs;
+	const struct drm_encoder_helper_funcs *funcs;
 
-	list_for_each_entry(connector, &config->connector_list, head) {
+	drm_for_each_connector(connector, crtc->dev) {
 		if (connector->state->crtc != crtc)
 			continue;
 

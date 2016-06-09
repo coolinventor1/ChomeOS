@@ -34,6 +34,24 @@
       "revId": "b7fe9d4d1f0e6fb696e8a5ce892298bfb0613a3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_8720b0a6",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-09T18:42:56Z",
+      "side": 1,
+      "message": "Yeah, I can confirm that the panel comes up much slower if we make this a module. (I think we intentionally delay udev\u0027s automatic module loading by quite a bit?) So that seems like a dealbreaker.\n\n(Also, I don\u0027t actually see correct display output if the panel device probe gets deferred that long; probably a rk3399 driver bug, as all that code is still WIP. But still, not wise to hamstring ourselves like that!)",
+      "parentUuid": "4f0b7c18_6c98e3e3",
+      "revId": "b7fe9d4d1f0e6fb696e8a5ce892298bfb0613a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

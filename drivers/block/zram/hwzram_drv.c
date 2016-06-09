@@ -320,9 +320,6 @@ static void hwzram_free_page(struct hwzram_drv *hwzram, size_t index)
 	if (hwzram_get_obj_size(meta, index)) {
 		hwzram_free_buffers(hwzram->hwz,
 				    meta->table[index].compressed_buffers);
-		memset(meta->table[index].compressed_buffers, 0,
-		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
-
 		atomic64_sub(hwzram_get_obj_size(meta, index),
 			     &hwzram->stats.compr_data_size);
 		atomic64_dec(&hwzram->stats.pages_stored);

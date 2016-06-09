@@ -130,7 +130,7 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs)
 			" cache %p\n",
 			__func__, &bufs[i], size, &addr, cache);
 
-
+		bufs[i] = 0;
 		kmem_cache_free(cache, phys_to_virt(addr));
 		atomic64_dec(&hwz->allocator->size_count[index]);
 	}
@@ -1614,8 +1614,6 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 
 	cmpl->compr_status = desc->u1.s1.status;
 	cmpl->compr_size = desc->compr_len;
-	memset(cmpl->buffers, 0, sizeof(dma_addr_t) *
-	       HWZRAM_MAX_BUFFERS_USED);
 
 	if (hwzram_non_coherent(hwz)) {
 		dma_addr_t src = desc->u1.src_addr &
@@ -1657,7 +1655,10 @@ static int process_completed_descriptor(struct hwzram_impl *hwz,
 				if (desc1)
 					desc1->dst_addr[index -1] = 0;
 				buf_sel = buf_sel & ~(1 << (index -1));
+			} else {
+				cmpl->buffers[i] = 0;
 			}
+
 		}
 	}
 	break;

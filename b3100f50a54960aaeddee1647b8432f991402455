@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3920d0_7171f8fa",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/analogix_dp-rockchip.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-09T09:05:48Z",
+      "side": 0,
+      "message": "Don\u0027t we have a typo here? The driver binds to the \"rockchip,rk3288-dp\" as in the example.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "b3100f50a54960aaeddee1647b8432f991402455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

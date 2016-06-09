@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3920d0_d11ae4bf",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-09T08:58:54Z",
+      "side": 1,
+      "message": "nit: I think the code would be more clear about what it does if it was changed into\n\n\t\t/* RK3288 has the REF_CLK field flipped */\n\t\tif (dp-\u003eplat_data-\u003esubdev_type \u003d\u003d RK3288_DP)\n\t\t\treg ^\u003d REF_CLK_MASK;",
+      "revId": "b3100f50a54960aaeddee1647b8432f991402455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

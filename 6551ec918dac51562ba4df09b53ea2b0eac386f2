@@ -22,6 +22,30 @@
       "revId": "6551ec918dac51562ba4df09b53ea2b0eac386f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f0b7c18_de97954e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-09T01:36:10Z",
+      "side": 1,
+      "message": "I don\u0027t know of any better solution.  This is similar to how the (upstream) \"arch/arm/boot/dts/cros-ec-sbs.dtsi\" works.  Basically dtsi fragments just need to make assumptions about phandles that are defined.  It\u0027s sorta like doing programming and the only way to communicate between functions is with global variables.  :-/\n\nIn general, I was given the advice upstream that dtsi fragments were preferred to long inheritance chains.  Obviously it\u0027s 6 of one and half dozen of the other, of course...",
+      "parentUuid": "4f0b7c18_bb219345",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 7
+      },
+      "revId": "6551ec918dac51562ba4df09b53ea2b0eac386f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

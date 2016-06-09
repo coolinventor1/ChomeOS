@@ -30,6 +30,7 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/usb/pd.h>
+#include <linux/usb/pd_vdo.h>
 #include <linux/usb/typec.h>
 
 #include "tcpci.h"
@@ -646,6 +647,49 @@ const struct svdm_mode chell_supported_modes[] = {
 };
 #endif
 
+static struct typec_mode chell_dp_modes[] = {
+	{
+	.vdo = VDO_MODE_DP(0,             /* UFP pin cfg supported : none */
+	                   MODE_DP_PIN_C | MODE_DP_PIN_D, /* DFP pin cfg supported */
+			   0,             /* usb2.0 signalling even in AMode */
+			   CABLE_PLUG,    /* its a plug */
+			   MODE_DP_V13,   /* DPv1.3 Support, no Gen2 */
+			   MODE_DP_SRC),  /* source only */
+	.desc = "DisplayPort",
+	},
+};
+
+static struct typec_mode chell_google_modes[] = {
+	{
+	.vdo = VDO_MODE_GOOGLE(MODE_GOOGLE_FU),
+	.desc = "Firmware Update",
+	},
+};
+
+static struct typec_altmode chell_alt_modes[] = {
+	{
+	.svid = USB_SID_DISPLAYPORT,
+	.n_modes = ARRAY_SIZE(chell_dp_modes),
+	.modes = chell_dp_modes,
+	},
+	{
+	.svid = USB_VID_GOOGLE,
+	.n_modes = ARRAY_SIZE(chell_google_modes),
+	.modes = chell_google_modes,
+	},
+	{ },
+};
+
+#ifdef __NOTYET
+static struct tcpm_alt_callbacks chell_alt_callbacks[] =
+{
+	{
+	},
+	{
+	},
+};
+#endif
+
 static struct tcpc_config chell_board_config = {
 	.src_pdo = chell_board_src_pdo,
 	.nr_src_pdo = ARRAY_SIZE(chell_board_src_pdo),
@@ -664,6 +708,8 @@ static struct tcpc_config chell_board_config = {
 
 	.type = TYPEC_PORT_DRP,
 	.default_role = TYPEC_SINK,
+
+	.alt_modes = chell_alt_modes,
 };
 
 static const struct dmi_system_id cros_tcpc_dmi_table[] = {

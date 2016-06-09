@@ -379,7 +379,7 @@ static int rockchip_pcie_parse_dt(struct rockchip_pcie_port *port)
 	struct device_node *node = dev->of_node;
 	struct resource *regs;
 	int irq;
-	int err;
+	int err = -EINVAL;
 
 	regs = platform_get_resource_byname(pdev,
 					    IORESOURCE_MEM,
@@ -453,7 +453,7 @@ static int rockchip_pcie_parse_dt(struct rockchip_pcie_port *port)
 		return PTR_ERR(port->pipe_rst);
 	}
 
-	port->ep_gpio = gpiod_get(dev, "ep", GPIOD_OUT_HIGH);
+	port->ep_gpio = devm_gpiod_get(dev, "ep", GPIOD_OUT_HIGH);
 	if (IS_ERR(port->ep_gpio)) {
 		dev_err(dev, "missing ep-gpios property in node %s\n",
 			node->name);
@@ -520,25 +520,34 @@ static int rockchip_pcie_parse_dt(struct rockchip_pcie_port *port)
 		return err;
 	}
 
-	port->vpcie3v3 = devm_regulator_get_optional(dev, "vpcie3v3");
+	port->vpcie3v3 = devm_regulator_get(dev, "vpcie3v3");
 	if (IS_ERR(port->vpcie3v3)) {
-		if (PTR_ERR(port->vpcie3v3) == -EPROBE_DEFER)
+		err = PTR_ERR(port->vpcie3v3);
+
+		if (err == -EPROBE_DEFER)
 			return -EPROBE_DEFER;
-		dev_info(dev, "No vpcie3v3 regulator found.\n");
+		dev_info(dev, "Error getting vpcie3v3: %d\n", err);
+		return err;
 	}
 
-	port->vpcie1v8 = devm_regulator_get_optional(dev, "vpcie1v8");
+	port->vpcie1v8 = devm_regulator_get(dev, "vpcie1v8");
 	if (IS_ERR(port->vpcie1v8)) {
-		if (PTR_ERR(port->vpcie1v8) == -EPROBE_DEFER)
+		err = PTR_ERR(port->vpcie1v8);
+
+		if (err == -EPROBE_DEFER)
 			return -EPROBE_DEFER;
-		dev_info(dev, "No vpcie1v8 regulator found.\n");
+		dev_info(dev, "Error getting vpcie1v8: %d\n", err);
+		return err;
 	}
 
-	port->vpcie0v9 = devm_regulator_get_optional(dev, "vpcie0v9");
+	port->vpcie0v9 = devm_regulator_get(dev, "vpcie0v9");
 	if (IS_ERR(port->vpcie0v9)) {
-		if (PTR_ERR(port->vpcie0v9) == -EPROBE_DEFER)
+		err = PTR_ERR(port->vpcie0v9);
+
+		if (err == -EPROBE_DEFER)
 			return -EPROBE_DEFER;
-		dev_info(dev, "No vpcie0v9 regulator found.\n");
+		dev_info(dev, "Error getting vpcie0v9: %d\n", err);
+		return err;
 	}
 
 	return 0;
@@ -548,81 +557,22 @@ static int rockchip_pcie_set_vpcie(struct rockchip_pcie_port *port)
 {
 	int err;
 
-	if (!IS_ERR(port->vpcie3v3)) {
-		err = regulator_enable(port->vpcie3v3);
-		if (err) {
-			dev_err(port->dev, "Fail to enable vpcie3v3 regulator.\n");
-			goto err_out;
-		}
+	err = regulator_enable(port->vpcie3v3);
+	if (err)
+		return err;
 
-		/* Check if supported first to avoid errors. */
-		if (!regulator_is_supported_voltage(port->vpcie3v3,
-						    VPCIE_3V3, VPCIE_3V3)) {
-			dev_err(port->dev, "3v3 voltage ranges isn't supported.\n");
-			err = -EINVAL;
-			goto err_disable_3v3;
-		}
+	err = regulator_enable(port->vpcie1v8);
+	if (err)
+		goto err_3v3_enabled;
 
-		err = regulator_set_voltage_triplet(port->vpcie3v3, VPCIE_3V3,
-						    VPCIE_3V3, VPCIE_3V3);
-		if (err)
-			goto err_disable_3v3;
-	}
+	err = regulator_enable(port->vpcie0v9);
+	if (!err)
+		return 0;
 
-	if (!IS_ERR(port->vpcie1v8)) {
-		err = regulator_enable(port->vpcie1v8);
-		if (err) {
-			dev_err(port->dev, "Fail to enable vpcie1v8 regulator.\n");
-			goto err_disable_3v3;
-		}
+	regulator_disable(port->vpcie1v8);
+err_3v3_enabled:
+	regulator_disable(port->vpcie3v3);
 
-		/* Check if supported first to avoid errors. */
-		if (!regulator_is_supported_voltage(port->vpcie1v8,
-						    VPCIE_1V8, VPCIE_1V8)) {
-			dev_err(port->dev, "1v8 voltage ranges isn't supported.\n");
-			err = -EINVAL;
-			goto err_disable_1v8;
-		}
-
-		err = regulator_set_voltage_triplet(port->vpcie1v8, VPCIE_1V8,
-						    VPCIE_1V8, VPCIE_1V8);
-		if (err)
-			goto err_disable_1v8;
-	}
-
-	if (!IS_ERR(port->vpcie0v9)) {
-		err = regulator_enable(port->vpcie0v9);
-		if (err) {
-			dev_err(port->dev, "Fail to enable vpcie0v9 regulator.\n");
-			goto err_disable_1v8;
-		}
-
-		/* Check if supported first to avoid errors. */
-		if (!regulator_is_supported_voltage(port->vpcie0v9,
-						    VPCIE_0V9, VPCIE_0V9)) {
-			dev_err(port->dev, "0v9 voltage ranges isn't supported.\n");
-			err = -EINVAL;
-			goto err_disable_0v9;
-		}
-
-		err = regulator_set_voltage_triplet(port->vpcie0v9, VPCIE_0V9,
-						    VPCIE_0V9, VPCIE_0V9);
-		if (err)
-			goto err_disable_0v9;
-	}
-
-	return 0;
-
-err_disable_0v9:
-	if (!IS_ERR(port->vpcie0v9))
-		regulator_disable(port->vpcie0v9);
-err_disable_1v8:
-	if (!IS_ERR(port->vpcie1v8))
-		regulator_disable(port->vpcie1v8);
-err_disable_3v3:
-	if (!IS_ERR(port->vpcie3v3))
-		regulator_disable(port->vpcie3v3);
-err_out:
 	return err;
 }
 

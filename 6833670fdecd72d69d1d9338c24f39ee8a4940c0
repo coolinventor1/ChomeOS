@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_be6e2114",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-09T02:02:14Z",
+      "side": 1,
+      "message": "I think even 1ms works here, but I need to test...",
+      "range": {
+        "startLine": 420,
+        "startChar": 21,
+        "endLine": 420,
+        "endChar": 28
+      },
+      "revId": "6833670fdecd72d69d1d9338c24f39ee8a4940c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

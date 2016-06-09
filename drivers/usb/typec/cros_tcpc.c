@@ -41,10 +41,8 @@
 /* hard-coded for our TCPC port 0 */
 #define TCPC_ADDR 0x4e
 
-#define EC_MAX_IN_SIZE 128
-#define EC_MAX_OUT_SIZE 128
-static uint8_t ec_inbuf[EC_MAX_IN_SIZE];
-static uint8_t ec_outbuf[EC_MAX_OUT_SIZE];
+#define EC_BUFSIZ	128
+static uint8_t ec_buffer[EC_BUFSIZ];
 
 struct cros_tcpc {
 	struct device *dev;
@@ -73,14 +71,16 @@ static inline struct cros_tcpc *mux_to_cros(struct tcpc_mux_dev *mux)
 static int _cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
 			   void *val, unsigned int len)
 {
-	struct cros_ec_command msg = {0};
+	struct cros_ec_command *msg = (struct cros_ec_command *)ec_buffer;
 	struct ec_params_i2c_passthru *p =
-		(struct ec_params_i2c_passthru *)ec_outbuf;
+		(struct ec_params_i2c_passthru *)msg->data;
 	struct ec_response_i2c_passthru *r =
-		(struct ec_response_i2c_passthru *)ec_inbuf;
+		(struct ec_response_i2c_passthru *)msg->data;
 	struct ec_params_i2c_passthru_msg *i2c_msg = p->msg;
 	uint8_t *pdata;
 	int size, err;
+
+	memset(ec_buffer, 0, sizeof(ec_buffer));
 
 	p->num_msgs = 2;
 	p->port = 2; /* i2c port */
@@ -98,13 +98,11 @@ static int _cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
 	i2c_msg->addr_flags = TCPC_ADDR | EC_I2C_FLAG_READ;
 	i2c_msg->len = len;
 
-	msg.command = EC_CMD_I2C_PASSTHRU;
-	msg.outdata = (uint8_t *)p;
-	msg.outsize = size + 1;
-	msg.indata = (uint8_t *)r;
-	msg.insize = sizeof(*r) + len;
+	msg->command = EC_CMD_I2C_PASSTHRU;
+	msg->outsize = size + 1;
+	msg->insize = sizeof(*r) + len;
 
-	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, msg);
 	if (err < 0)
 		return -EPROTO;
 
@@ -134,14 +132,16 @@ static int cros_tcpc_read(struct cros_tcpc *cros_tcpc, unsigned int reg,
 static int _cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
 				const void *val, unsigned int len)
 {
-	struct cros_ec_command msg = {0};
+	struct cros_ec_command *msg = (struct cros_ec_command *)ec_buffer;
 	struct ec_params_i2c_passthru *p =
-		(struct ec_params_i2c_passthru *)ec_outbuf;
+		(struct ec_params_i2c_passthru *)msg->data;
 	struct ec_response_i2c_passthru *r =
-		(struct ec_response_i2c_passthru *)ec_inbuf;
+		(struct ec_response_i2c_passthru *)msg->data;
 	struct ec_params_i2c_passthru_msg *i2c_msg = p->msg;
 	uint8_t *pdata;
 	int size, err;
+
+	memset(ec_buffer, 0, sizeof(ec_buffer));
 
 	p->num_msgs = 1;
 	p->port = 2; /* i2c port */
@@ -157,13 +157,11 @@ static int _cros_tcpc_write_raw(struct cros_tcpc *cros_tcpc, unsigned int reg,
 	/* Write data */
 	memcpy(&pdata[1], val, len);
 
-	msg.command = EC_CMD_I2C_PASSTHRU;
-	msg.outdata = (uint8_t *)p;
-	msg.outsize = size + 1 + len;
-	msg.indata = (uint8_t *)r;
-	msg.insize = sizeof(*r);
+	msg->command = EC_CMD_I2C_PASSTHRU;
+	msg->outsize = size + 1 + len;
+	msg->insize = sizeof(*r);
 
-	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, msg);
 	if (err < 0)
 		return -EPROTO;
 
@@ -257,22 +255,23 @@ static int cros_tcpc_set_vconn(struct tcpc_dev *tcpc, bool enable)
 static int cros_tcpc_set_vbus(struct tcpc_dev *tcpc, bool enable, bool charge)
 {
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
-	struct cros_ec_command msg = { };
+	struct cros_ec_command *msg = (struct cros_ec_command *)ec_buffer;
 	struct ec_params_usb_pd_vbus_control *p =
-		(struct ec_params_usb_pd_vbus_control *)ec_outbuf;
+		(struct ec_params_usb_pd_vbus_control *)msg->data;
 	int err;
 
 	mutex_lock(&cros_tcpc->lock);
+
+	memset(ec_buffer, 0, sizeof(ec_buffer));
 
 	p->port = 0;
 	p->control = enable;
 	p->charge = charge;
 
-	msg.command = EC_CMD_USB_PD_VBUS;
-	msg.outdata = (uint8_t *)p;
-	msg.outsize = sizeof(*p);
+	msg->command = EC_CMD_USB_PD_VBUS;
+	msg->outsize = sizeof(*p);
 
-	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, msg);
 	if (err < 0) {
 		err = -EPROTO;
 		goto out;
@@ -287,22 +286,23 @@ static int cros_tcpc_set_current_limit(struct tcpc_dev *tcpc,
 				       u32 max_ma, u32 mv)
 {
 	struct cros_tcpc *cros_tcpc = tcpc_to_cros(tcpc);
-	struct cros_ec_command msg = { };
+	struct cros_ec_command *msg = (struct cros_ec_command *)ec_buffer;
 	struct ec_params_usb_pd_current_limit *p =
-		(struct ec_params_usb_pd_current_limit *)ec_outbuf;
+		(struct ec_params_usb_pd_current_limit *)msg->data;
 	int err;
 
 	mutex_lock(&cros_tcpc->lock);
+
+	memset(ec_buffer, 0, sizeof(ec_buffer));
 
 	p->port = 0;
 	p->current_limit = max_ma;
 	p->supply_voltage = mv;
 
-	msg.command = EC_CMD_USB_PD_CURRENT_LIMIT;
-	msg.outdata = (uint8_t *)p;
-	msg.outsize = sizeof(*p);
+	msg->command = EC_CMD_USB_PD_CURRENT_LIMIT;
+	msg->outsize = sizeof(*p);
 
-	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, msg);
 	if (err < 0) {
 		err = -EPROTO;
 		goto out;
@@ -335,23 +335,24 @@ static int cros_tcpc_set_mux(struct tcpc_mux_dev *mux,
 			     enum typec_cc_polarity polarity)
 {
 	struct cros_tcpc *cros_tcpc = mux_to_cros(mux);
-	struct cros_ec_command msg = {0};
+	struct cros_ec_command *msg = (struct cros_ec_command *)ec_buffer;
 	struct ec_params_usb_pd_mux_control *p =
-		(struct ec_params_usb_pd_mux_control *)ec_outbuf;
+		(struct ec_params_usb_pd_mux_control *)msg->data;
 	int err;
 
 	mutex_lock(&cros_tcpc->lock);
+
+	memset(ec_buffer, 0, sizeof(ec_buffer));
 
 	p->port = 0;
 	p->mux = (mux_mode == TYPEC_MUX_USB) ? USB_PD_CTRL_MUX_USB
 					     : USB_PD_CTRL_MUX_NONE;
 	p->polarity = polarity;
 
-	msg.command = EC_CMD_USB_PD_MUX;
-	msg.outdata = (uint8_t *)p;
-	msg.outsize = sizeof(*p);
+	msg->command = EC_CMD_USB_PD_MUX;
+	msg->outsize = sizeof(*p);
 
-	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, &msg);
+	err = cros_ec_cmd_xfer_status(cros_tcpc->ec_device, msg);
 	if (err < 0) {
 		err = -EPROTO;
 		goto out;
@@ -791,9 +792,9 @@ static int cros_tcpc_probe(struct platform_device *pdev)
 	 * XXX or register an interrupt handler
 	 */
 	cros_ec_pd_notify_register(cros_ec_tcpci_notify, cros_tcpc);
-	cros_tcpc->ec_device->cmd_read_u32(cros_tcpc->ec_device, 0x34,
-					   &host_events);
-
+	/* XXX What is this for ? */
+	cros_tcpc->ec_device->cmd_readmem(cros_tcpc->ec_device, 0x34, 4,
+					  &host_events);
 	return 0;
 }
 

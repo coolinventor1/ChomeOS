@@ -635,6 +635,10 @@ ap_i2c_audio: &i2c8 {
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};
+
+		rtc: rtc {
+			compatible = "google,cros-ec-rtc";
+		};
 	};
 };
 

@@ -2212,7 +2212,8 @@ static int tegra_dc_set_latency_allowance(struct drm_crtc *crtc,
 	if (!dc->emc_la_clk)
 		return 0;
 
-	old_dcs = to_dc_state(old_state->crtc_states[drm_crtc_index(crtc)]);
+	old_dcs = to_dc_state(drm_atomic_get_existing_crtc_state(old_state,
+								 crtc));
 
 	for_each_plane_in_state(old_state, plane, old_plane_state, i) {
 		if (!plane->state->crtc || plane->state->crtc != crtc ||

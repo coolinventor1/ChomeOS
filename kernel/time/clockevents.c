@@ -17,6 +17,7 @@
 #include <linux/module.h>
 #include <linux/smp.h>
 #include <linux/device.h>
+#include <linux/suspend.h>
 
 #include "tick-internal.h"
 
@@ -339,6 +340,14 @@ int clockevents_program_event(struct clock_event_device *dev, ktime_t expires,
 	rc = dev->set_next_event((unsigned long) clc, dev);
 
 	return (rc && force) ? clockevents_program_min_delta(dev) : rc;
+}
+
+bool clockevents_event_expired(struct clock_event_device *dev)
+{
+	if (dev->event_expired)
+		return dev->event_expired(dev);
+
+	return false;
 }
 
 /*

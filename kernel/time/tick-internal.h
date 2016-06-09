@@ -54,6 +54,7 @@ extern void clockevents_switch_state(struct clock_event_device *dev,
 				     enum clock_event_state state);
 extern int clockevents_program_event(struct clock_event_device *dev,
 				     ktime_t expires, bool force);
+extern bool clockevents_event_expired(struct clock_event_device *dev);
 extern void clockevents_handle_noop(struct clock_event_device *dev);
 extern int __clockevents_update_freq(struct clock_event_device *dev, u32 freq);
 extern ssize_t sysfs_get_uname(const char *buf, char *dst, size_t cnt);

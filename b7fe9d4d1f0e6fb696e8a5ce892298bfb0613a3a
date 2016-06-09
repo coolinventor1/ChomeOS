@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_ac3f1baa",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-09T17:44:03Z",
+      "side": 1,
+      "message": "why can\u0027t it be a module?",
+      "revId": "b7fe9d4d1f0e6fb696e8a5ce892298bfb0613a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f800813_e7338203",
+        "filename": "security/commoncap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-06-10T23:54:59Z",
+      "side": 1,
+      "message": "The group check should probably happen via cred instead of current_cred (which is what in_egroup_p in in_android_group ends up using)?\n\nAlso, to make things slightly more paranoid and easy to reason about, how about also testing for cred-\u003euser_ns \u003d\u003d ns?\n\nFinally, the use of current-\u003ensproxy-\u003enet_ns feels incorrect here. There don\u0027t appear to be any restrictions on what context this function can be called from, so there isn\u0027t any guarantee that current\u0027s net namespace has any relation to cred or targ_ns.\n\nSince Linux likes to tie all capability-related stuff into the user namespace, perhaps it would be better to place the bit for android paranoid network mode in the struct user_namespace instead?",
+      "revId": "90996198d5d83439c2f8cb42e70b672b4421fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

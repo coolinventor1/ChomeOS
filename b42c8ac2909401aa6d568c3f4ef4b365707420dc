@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f21bce1_e887f372",
+        "filename": "drivers/video/backlight/lp855x_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2016-06-10T18:37:40Z",
+      "side": 1,
+      "message": "LP",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 7
+      },
+      "revId": "b42c8ac2909401aa6d568c3f4ef4b365707420dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

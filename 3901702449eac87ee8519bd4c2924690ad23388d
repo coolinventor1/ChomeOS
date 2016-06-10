@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f0b7c18_38ac5e57",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1129901
+      },
+      "writtenOn": "2016-06-10T17:15:59Z",
+      "side": 1,
+      "message": "What does this have to do with the bt gpio?",
+      "revId": "3901702449eac87ee8519bd4c2924690ad23388d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

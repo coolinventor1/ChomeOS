@@ -6,7 +6,7 @@
 
 struct typec_port;
 
-enum typec_data_role {
+enum typec_port_type {
 	TYPEC_PORT_DFP,
 	TYPEC_PORT_UFP,
 	TYPEC_PORT_DRP,
@@ -16,8 +16,7 @@ enum typec_partner_type {
 	TYPEC_PARTNER_USB,
 	TYPEC_PARTNER_CHARGER,
 	TYPEC_PARTNER_ALTMODE,
-	TYPEC_PARTNER_AUDIO,
-	TYPEC_PARTNER_DEBUG,
+	TYPEC_PARTNER_ACCESSORY,
 };
 
 enum typec_plug_type {
@@ -28,14 +27,14 @@ enum typec_plug_type {
 	USB_PLUG_CAPTIVE,
 };
 
-enum typec_usb_role {
+enum typec_data_role {
 	TYPEC_DEVICE,
 	TYPEC_HOST,
 };
 
-enum typec_pwr_role {
-	TYPEC_PWR_SINK,
-	TYPEC_PWR_SOURCE,
+enum typec_role {
+	TYPEC_SINK,
+	TYPEC_SOURCE,
 };
 
 enum typec_pwr_opmode {
@@ -44,6 +43,13 @@ enum typec_pwr_opmode {
 	TYPEC_PWR_MODE_1_5A,
 	TYPEC_PWR_MODE_3_0A,
 	TYPEC_PWR_MODE_PD,
+};
+
+enum typec_accessory {
+	TYPEC_ACCESSORY_NONE,
+	TYPEC_ACCESSORY_AUDIO,
+	TYPEC_ACCESSORY_DEBUG,
+	TYPEC_ACCESSORY_DAUDIO,
 };
 
 /*
@@ -57,7 +63,9 @@ enum typec_pwr_opmode {
  * @attrs: The attributes for the sysfs group
  * @vdo_attr: Device attribute to expose the VDO of the mode
  * @desc_attr: Device attribute to expose the description of the mode
- * @acctive_attr: Device attribute to expose active of the mode
+ * @active_attr: Device attribute to expose active of the mode
+ * @roles: Only for ports. DRP if the mode is awailable in both roles
+ * @roles_attr: Device attribute, only for ports, to expose the supported roles
  *
  * Details about a mode of an Alternate Mode which a connector, cable plug or
  * partner supports. Every mode will have it's own sysfs group. The details are
@@ -68,14 +76,20 @@ struct typec_mode {
 	u32			vdo;
 	char			*desc;
 	unsigned int		active:1;
+	/* Only for ports */
+	enum typec_port_type	roles;
+
+	struct typec_altmode	*alt_mode;
 
 	int			index;
 	char			group_name[8];
 	struct attribute_group	group;
-	struct attribute	*attrs[4];
+	struct attribute	*attrs[5];
 	struct device_attribute vdo_attr;
 	struct device_attribute desc_attr;
 	struct device_attribute active_attr;
+	/* Only for ports */
+	struct device_attribute roles_attr;
 };
 
 /*
@@ -157,6 +171,7 @@ struct typec_cable {
 struct typec_partner {
 	struct device		dev;
 	enum typec_partner_type	type;
+	enum typec_accessory	accessory;
 	struct typec_altmode	*alt_modes;
 };
 
@@ -165,9 +180,8 @@ struct typec_partner {
  * @role: DFP (Host-only), UFP (Device-only) or DRP (Dual Role)
  * @usb_pd: USB Power Delivery support
  * @alt_modes: Alternate Modes the connector supports (null terminated)
- * @audio_accessory: Audio Accessory Adapter Mode support
- * @debug_accessory: Debug Accessory Mode support
- * @fix_role: Set a fixed data role for DRP port
+ * @accessors: Supported Accessory Modes (null terminated)
+ * @try_role: Set a fixed data role for DRP port
  * @dr_set: Set Data Role
  * @pr_set: Set Power Role
  * @vconn_set: Set VCONN Role
@@ -176,22 +190,19 @@ struct typec_partner {
  * Static capabilities of a single USB Type-C port.
  */
 struct typec_capability {
-	enum typec_data_role	role;
+	enum typec_port_type	type;
 	unsigned int		usb_pd:1;
 	struct typec_altmode	*alt_modes;
-	unsigned int		audio_accessory:1;
-	unsigned int		debug_accessory:1;
 
-	/* FIXME: change to prefer_role? */
-	int			(*fix_role)(const struct typec_capability *,
-					    enum typec_data_role);
+	int			(*try_role)(const struct typec_capability *,
+					    enum typec_role);
 
 	int			(*dr_set)(const struct typec_capability *,
-					  enum typec_usb_role);
+					  enum typec_data_role);
 	int			(*pr_set)(const struct typec_capability *,
-					  enum typec_pwr_role);
+					  enum typec_role);
 	int			(*vconn_set)(const struct typec_capability *,
-					     enum typec_pwr_role);
+					     enum typec_role);
 
 	int			(*activate_mode)(struct typec_altmode *,
 						 int mode, int activate);
@@ -201,7 +212,7 @@ struct typec_capability {
  * struct typec_connection - Details about USB Type-C port connection event
  * @partner: The attached partner
  * @cable: The attached cable
- * @usb_role: Initial USB data role (host or device)
+ * @data_role: Initial USB data role (host or device)
  * @pwr_role: Initial Power role (source or sink)
  * @vconn_role: Initial VCONN role (source or sink)
  * @pwr_opmode: The power mode of the connection
@@ -214,9 +225,9 @@ struct typec_connection {
 	struct typec_partner	*partner;
 	struct typec_cable	*cable;
 
-	enum typec_usb_role	usb_role;
-	enum typec_pwr_role	pwr_role;
-	enum typec_pwr_role	vconn_role;
+	enum typec_data_role	data_role;
+	enum typec_role		pwr_role;
+	enum typec_role		vconn_role;
 	enum typec_pwr_opmode	pwr_opmode;
 };
 
@@ -233,9 +244,9 @@ struct typec_port *typec_dev2port(struct device *dev);
 
 /* Callbacks from driver */
 
-void typec_set_usb_role(struct typec_port *, enum typec_usb_role);
-void typec_set_pwr_role(struct typec_port *, enum typec_pwr_role);
-void typec_set_vconn_role(struct typec_port *, enum typec_pwr_role);
+void typec_set_data_role(struct typec_port *, enum typec_data_role);
+void typec_set_pwr_role(struct typec_port *, enum typec_role);
+void typec_set_vconn_role(struct typec_port *, enum typec_role);
 void typec_set_pwr_opmode(struct typec_port *, enum typec_pwr_opmode);
 
 #endif /* __LINUX_USB_TYPEC_H */

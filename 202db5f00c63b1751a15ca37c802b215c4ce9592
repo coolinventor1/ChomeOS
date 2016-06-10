@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "0f034492_c68bc22d",
+        "filename": "include/net/netns/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-06-10T23:54:59Z",
+      "side": 1,
+      "message": "Yeah, I was generally paranoid about someone creating a new netns to bypass restrictions. I think tying this bit to the user namespace instead would address these fears without the need to make this inherited.",
+      "parentUuid": "773e564b_140c6495",
+      "revId": "202db5f00c63b1751a15ca37c802b215c4ce9592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1716fa8f_e7ea71e8",
         "filename": "include/net/sock.h",
         "patchSetId": 1

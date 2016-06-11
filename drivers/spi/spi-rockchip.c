@@ -175,6 +175,9 @@ struct rockchip_spi {
 	u8 n_bytes;
 	u32 rsd_nsecs;
 	unsigned len;
+#ifdef CONFIG_TCG_TIS_SPI
+	unsigned tcg_wait_after;
+#endif
 	u32 speed;
 
 	const void *tx;
@@ -237,19 +240,19 @@ static u32 get_fifo_len(struct rockchip_spi *rs)
 	return (fifo == 31) ? 0 : fifo;
 }
 
-static inline u32 tx_max(struct rockchip_spi *rs)
+static inline u32 tx_max(struct rockchip_spi *rs, const void *tx_end)
 {
 	u32 tx_left, tx_room;
 
-	tx_left = (rs->tx_end - rs->tx) / rs->n_bytes;
+	tx_left = (tx_end - rs->tx) / rs->n_bytes;
 	tx_room = rs->fifo_len - readl_relaxed(rs->regs + ROCKCHIP_SPI_TXFLR);
 
 	return min(tx_left, tx_room);
 }
 
-static inline u32 rx_max(struct rockchip_spi *rs)
+static inline u32 rx_max(struct rockchip_spi *rs, const void *rx_end)
 {
-	u32 rx_left = (rs->rx_end - rs->rx) / rs->n_bytes;
+	u32 rx_left = (rx_end - rs->rx) / rs->n_bytes;
 	u32 rx_room = (u32)readl_relaxed(rs->regs + ROCKCHIP_SPI_RXFLR);
 
 	return min(rx_left, rx_room);
@@ -338,9 +341,10 @@ static int rockchip_spi_unprepare_message(struct spi_master *master,
 	return 0;
 }
 
-static void rockchip_spi_pio_writer(struct rockchip_spi *rs)
+static void rockchip_spi_pio_writer(struct rockchip_spi *rs,
+					const void *tx_end)
 {
-	u32 max = tx_max(rs);
+	u32 max = tx_max(rs, tx_end);
 	u32 txw = 0;
 
 	while (max--) {
@@ -354,9 +358,10 @@ static void rockchip_spi_pio_writer(struct rockchip_spi *rs)
 	}
 }
 
-static void rockchip_spi_pio_reader(struct rockchip_spi *rs)
+static void rockchip_spi_pio_reader(struct rockchip_spi *rs,
+					const void *rx_end)
 {
-	u32 max = rx_max(rs);
+	u32 max = rx_max(rs, rx_end);
 	u32 rxw;
 
 	while (max--) {
@@ -369,23 +374,80 @@ static void rockchip_spi_pio_reader(struct rockchip_spi *rs)
 	}
 }
 
-static int rockchip_spi_pio_transfer(struct rockchip_spi *rs)
+static void rockchip_spi_pio_transfer_upto(struct rockchip_spi *rs,
+						const void *tx_end,
+						const void *rx_end)
 {
 	int remain = 0;
 
 	do {
 		if (rs->tx) {
-			remain = rs->tx_end - rs->tx;
-			rockchip_spi_pio_writer(rs);
+			rockchip_spi_pio_writer(rs, tx_end);
+			remain = tx_end - rs->tx;
 		}
 
 		if (rs->rx) {
-			remain = rs->rx_end - rs->rx;
-			rockchip_spi_pio_reader(rs);
+			rockchip_spi_pio_reader(rs, rx_end);
+			remain = rx_end - rs->rx;
 		}
 
 		cpu_relax();
 	} while (remain);
+}
+
+#ifdef CONFIG_TCG_TIS_SPI
+static u8 rockchip_spi_pio_poll_byte(struct rockchip_spi *rs)
+{
+	u32 rxw;
+
+	/* Write byte to drive the clock */
+	while (rs->fifo_len <= readl_relaxed(rs->regs + ROCKCHIP_SPI_TXFLR))
+		;
+	writel_relaxed(0, rs->regs + ROCKCHIP_SPI_TXDR);
+
+	/* Read byte back */
+	while (readl_relaxed(rs->regs + ROCKCHIP_SPI_RXFLR) == 0)
+		;
+	rxw = readl_relaxed(rs->regs + ROCKCHIP_SPI_RXDR);
+
+	return (u8)(rxw & 0xff);
+}
+#endif
+
+static int rockchip_spi_pio_transfer(struct rockchip_spi *rs)
+{
+#ifdef CONFIG_TCG_TIS_SPI
+	if (rs->tcg_wait_after) {
+		/*
+		 * The TCG TPM over SPI specification introduces the notion
+		 * of SPI flow control (Section "6.4.5 Flow Control" of the
+		 * TCG issued "TPM Profile (PTP) Specification Rev 00.43).
+		 *
+		 * The slave (TPM device) expects each transaction to start
+		 * with a 4 byte header trasmitted by master. If the slave
+		 * needs to stall the transaction, it sets the MOSI bit to 0
+		 * during the last clock of the 4 byte header.
+		 *
+		 * In this case the master is supposed to start polling the
+		 * line, byte at time, until the last bit in the received
+		 * byte (transferred during the last clock of the byte) is
+		 * set to 1.
+		 */
+
+		u8 rb;
+		/* Transfer header */
+		rockchip_spi_pio_transfer_upto(rs,
+						rs->tx + rs->tcg_wait_after,
+						rs->rx + rs->tcg_wait_after);
+
+		/* Wait for MOSI high */
+		rb = *(u8 *)(rs->rx - 1);
+		while (!(rb & 1))
+			rb = rockchip_spi_pio_poll_byte(rs);
+	}
+#endif
+
+	rockchip_spi_pio_transfer_upto(rs, rs->tx_end, rs->rx_end);
 
 	/* If tx, wait until the FIFO data completely. */
 	if (rs->tx)
@@ -580,7 +642,6 @@ static int rockchip_spi_transfer_one(
 {
 	int ret = 1;
 	struct rockchip_spi *rs = spi_master_get_devdata(master);
-
 	WARN_ON(readl_relaxed(rs->regs + ROCKCHIP_SPI_SSIENR) &&
 		(readl_relaxed(rs->regs + ROCKCHIP_SPI_SR) & SR_BUSY));
 
@@ -609,6 +670,12 @@ static int rockchip_spi_transfer_one(
 	else if (rs->rx)
 		rs->tmode = CR0_XFM_RO;
 
+#ifdef CONFIG_TCG_TIS_SPI
+	if (rs->tmode == CR0_XFM_TR)
+		rs->tcg_wait_after = xfer->tcg_wait_after;
+	else
+		rs->tcg_wait_after = 0;
+#endif
 	/* we need prepare dma before spi was enabled */
 	if (master->can_dma && master->can_dma(master, spi, xfer))
 		rs->use_dma = 1;

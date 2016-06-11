@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0f034492_664c0eb3",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-11T00:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038b20a4_bd34bf96",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "038b20a4_e01a1c5c",
         "filename": "drivers/mfd/cros_ec_pd_update.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0f034492_464912a1",
+        "filename": "drivers/mfd/cros_ec_pd_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-11T00:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038b20a4_e01a1c5c",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "038b20a4_4009101e",
         "filename": "drivers/power/cros_usbpd-charger.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-08T19:38:55Z",
       "side": 1,
       "message": "FWIW, this error message is unnecessary.",
+      "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f034492_e657de42",
+        "filename": "drivers/power/cros_usbpd-charger.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-11T00:17:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038b20a4_4009101e",
       "revId": "e7e69cf27f2553f8cb4a445025e74d79931072fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

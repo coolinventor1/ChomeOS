@@ -681,6 +681,9 @@ struct spi_transfer {
 	const void	*tx_buf;
 	void		*rx_buf;
 	unsigned	len;
+#ifdef CONFIG_TCG_TIS_SPI
+	unsigned	tcg_wait_after;
+#endif
 
 	dma_addr_t	tx_dma;
 	dma_addr_t	rx_dma;

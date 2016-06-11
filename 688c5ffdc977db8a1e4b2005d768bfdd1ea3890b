@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f034492_093e8d1e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-11T03:35:00Z",
+      "side": 1,
+      "message": "Not actually 2+ anymore.",
+      "range": {
+        "startLine": 2,
+        "startChar": 25,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "688c5ffdc977db8a1e4b2005d768bfdd1ea3890b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -705,6 +705,8 @@ ap_i2c_audio: &i2c8 {
 };
 
 &vopb {
+	assigned-clocks = <&cru ACLK_VOP0>, <&cru HCLK_VOP0>;
+	assigned-clock-rates = <400000000>, <200000000>;
 	status = "okay";
 };
 
@@ -713,6 +715,8 @@ ap_i2c_audio: &i2c8 {
 };
 
 &vopl {
+	assigned-clocks = <&cru ACLK_VOP1>, <&cru HCLK_VOP1>;
+	assigned-clock-rates = <400000000>, <200000000>;
 	status = "okay";
 };
 

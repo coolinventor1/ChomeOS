@@ -16,6 +16,24 @@
       "revId": "8ee2de1b4f4aaa7622698017415bdf5e0414e7f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f7c9458_c20e0286",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-12T07:11:24Z",
+      "side": 1,
+      "message": "part would be assigned to NULL in \"for_each_child_of_node(parent, port)\" :)\n\n\n#define for_each_child_of_node(parent, child) \\                         \n        for (child \u003d of_get_next_child(parent, NULL); child !\u003d NULL; \\  \n             child \u003d of_get_next_child(parent, child))                  \n\n\nstruct device_node *of_get_next_child(const struct device_node *node,  \n        struct device_node *prev)   \n        .......                           \n        next \u003d __of_get_next_child(node, prev); \n        .......                           \n        return next;\n\n\nstatic struct device_node *__of_get_next_child(const struct device_node *node,\n                                                struct device_node *prev)     \n        if (!node)             \n                return NULL;",
+      "parentUuid": "6f3920d0_d161c425",
+      "revId": "8ee2de1b4f4aaa7622698017415bdf5e0414e7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

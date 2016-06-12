@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8f7c9458_4234b23e",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/analogix_dp-rockchip.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-12T07:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3920d0_5176f4f4",
+      "revId": "327e8f3162286f2e99305f4251dcdb7b1a602032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3920d0_317b70dd",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
         "patchSetId": 10
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8f7c9458_6241b68f",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-12T07:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3920d0_317b70dd",
+      "revId": "327e8f3162286f2e99305f4251dcdb7b1a602032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f3920d0_11806cd5",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
         "patchSetId": 10
@@ -47,6 +83,30 @@
       "writtenOn": "2016-06-09T09:05:48Z",
       "side": 1,
       "message": "I assume this is safe to call on rk3288 as well? Maybe it\u0027s jut better to move this under the switch case, since the result is only used there?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 11
+      },
+      "revId": "327e8f3162286f2e99305f4251dcdb7b1a602032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f7c9458_823eba1c",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-12T07:04:59Z",
+      "side": 1,
+      "message": "It\u0027s safe to call on RK3288. And i think it\u0027s better to get the vop type before the switch case, usually this isn\u0027t specific to RK3399, it\u0027s normal that different vop have different output ability, while RK3288 is the special case :)",
+      "parentUuid": "6f3920d0_11806cd5",
       "range": {
         "startLine": 170,
         "startChar": 0,

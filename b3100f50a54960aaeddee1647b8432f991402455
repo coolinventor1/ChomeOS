@@ -22,6 +22,30 @@
       "revId": "b3100f50a54960aaeddee1647b8432f991402455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f7c9458_2237ae45",
+        "filename": "Documentation/devicetree/bindings/display/rockchip/analogix_dp-rockchip.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-12T07:04:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6f3920d0_7171f8fa",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "b3100f50a54960aaeddee1647b8432f991402455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

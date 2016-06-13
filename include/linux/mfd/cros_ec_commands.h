@@ -3230,6 +3230,7 @@ struct ec_response_pd_status {
 #define PD_EVENT_POWER_CHANGE      (1 << 1)
 #define PD_EVENT_IDENTITY_RECEIVED (1 << 2)
 #define PD_EVENT_DATA_SWAP         (1 << 3)
+#define PD_EVENT_ACC_ETH_LINK      (1 << 4)
 struct ec_response_host_event_status {
 	uint32_t status;      /* PD MCU host event status */
 } __packed;
@@ -3528,6 +3529,8 @@ struct ec_params_pd_write_log_entry {
 	uint8_t type; /* event type : see PD_EVENT_xx above */
 	uint8_t port; /* port#, or 0 for events unrelated to a given port */
 } __packed;
+
+#define EC_CMD_PD_ETH_LINK_STATUS 0x11A
 
 #endif  /* !__ACPI__ */
 

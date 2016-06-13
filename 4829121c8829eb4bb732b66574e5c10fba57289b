@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1d041b_3c6099b9",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-13T17:50:56Z",
+      "side": 0,
+      "message": "Looks like you\u0027re breaking \"arm,pl330-broken-no-flushp\" support.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1164,
+        "endChar": 16
+      },
+      "revId": "4829121c8829eb4bb732b66574e5c10fba57289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

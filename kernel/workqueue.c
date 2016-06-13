@@ -4730,6 +4730,7 @@ bool freeze_workqueues_busy(void)
 		for_each_pwq(pwq, wq) {
 			WARN_ON_ONCE(pwq->nr_active < 0);
 			if (pwq->nr_active) {
+				pr_err("Debug, busy workqueue = %s\n", pwq->wq->name);
 				busy = true;
 				rcu_read_unlock_sched();
 				goto out_unlock;

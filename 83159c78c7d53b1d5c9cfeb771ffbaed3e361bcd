@@ -22,6 +22,30 @@
       "revId": "83159c78c7d53b1d5c9cfeb771ffbaed3e361bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_8110baa4",
+        "filename": "drivers/net/wireless-3.8/iwl7000/iwlwifi/pcie/trans.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1256,
+      "author": {
+        "id": 1149599
+      },
+      "writtenOn": "2016-06-13T21:22:46Z",
+      "side": 1,
+      "message": "Yes, sorry I had missed this. \n\nLooking back at the file history - it appears that before the \"iwl7000: pcie: fix RF-Kill vs. firmware load race\" (which we have reverted now, and which this CL is a replacement for) all of iwl_trans_pcie_start_fw including this particular code block (\"/*This may fail...\") was mutex-protected. \n\nGiven that both the reverted commit and this replacement here move things out of the mutex, there might be a good reason to do so. Can we have that documented in the commit message?",
+      "parentUuid": "748739d2_818bda2c",
+      "range": {
+        "startLine": 1256,
+        "startChar": 2,
+        "endLine": 1256,
+        "endChar": 10
+      },
+      "revId": "83159c78c7d53b1d5c9cfeb771ffbaed3e361bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

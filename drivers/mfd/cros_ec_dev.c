@@ -47,7 +47,10 @@ static const struct attribute_group *cros_ec_groups[] = {
 	&cros_ec_pd_attr_group,
 #endif
 #ifdef CONFIG_CHARGER_CROS_USB_PD
-	&cros_usb_pd_charger_attr_group,
+  &cros_usb_pd_charger_attr_group,
+#endif
+#ifdef CONFIG_MFD_CROS_EC_PD_ETH_LINK
+	&cros_ec_pd_eth_link_attr_group,
 #endif
 	NULL,
 };

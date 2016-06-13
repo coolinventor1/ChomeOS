@@ -140,15 +140,26 @@ config MFD_CROS_EC_DEV
 	  called cros_ec_dev.
 
 config MFD_CROS_EC_PD_UPDATE
-	tristate "ChromeOS Embedded Controller PD device update driver"
-	depends on MFD_CROS_EC_DEV && (ACPI || OF)
+  tristate "ChromeOS Embedded Controller PD device update driver"
+  depends on MFD_CROS_EC_DEV && (ACPI || OF)
+
+  help
+    If you say Y here, you get support for updating ChromeOS
+    PD device firmware.
+
+    To compile this driver as a module, choose M here: the module will be
+    called cros_ec_pd_update.
+
+config MFD_CROS_EC_PD_ETH_LINK
+	tristate "ChromeOS Embedded Controller PD device Ethernet link status driver"
+	depends on MFD_CROS_EC_DEV
 
 	help
-	  If you say Y here, you get support for updating ChromeOS
-	  PD device firmware.
+	  If you say Y here, you get support for accessing ChromeOS
+	  PD device Ethernet interface link status.
 
 	  To compile this driver as a module, choose M here: the module will be
-	  called cros_ec_pd_update.
+	  called cros_ec_pd_eth_link.
 
 config MFD_ASIC3
 	bool "Compaq ASIC3"

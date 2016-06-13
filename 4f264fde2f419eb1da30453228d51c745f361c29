@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1d041b_5f3467ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-13T18:46:08Z",
+      "side": 1,
+      "message": "Note: are we sure we don\u0027t want to wait until we test that things are OK before landing this?  Leaving things as-is seems safer until we\u0027ve done the testing...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "4f264fde2f419eb1da30453228d51c745f361c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

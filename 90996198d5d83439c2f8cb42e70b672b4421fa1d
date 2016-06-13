@@ -16,6 +16,24 @@
       "revId": "90996198d5d83439c2f8cb42e70b672b4421fa1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_41c4f2fb",
+        "filename": "security/commoncap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-06-13T21:52:00Z",
+      "side": 1,
+      "message": "I\u0027m just going to remove this code.  We don\u0027t currently have a use case for it, and I think the checks probably belong at a higher layer in order to avoid some of the issues that you raised.",
+      "parentUuid": "2f800813_e7338203",
+      "revId": "90996198d5d83439c2f8cb42e70b672b4421fa1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

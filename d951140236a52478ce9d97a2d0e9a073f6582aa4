@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f1d041b_3c0a5950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-13T17:21:38Z",
+      "side": 1,
+      "message": "nit: could be \"TEST-ONLY\".  Generally I use \"TEST-ONLY\" for things that are totally unlandable and \"WIP\" or things that are work-in-progress but not quite ready yet.\n\n...not everyone is consistent, though...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "d951140236a52478ce9d97a2d0e9a073f6582aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

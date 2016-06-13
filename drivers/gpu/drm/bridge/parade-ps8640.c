@@ -96,7 +96,8 @@ struct ps8640 {
 	struct mipi_dsi_device dsi;
 	struct i2c_client *page[MAX_DEVS];
 	struct i2c_client *ddc_i2c;
-	struct regulator_bulk_data supplies[2];
+	struct regulator *supply0;
+	struct regulator *supply1;
 	struct drm_panel *panel;
 	struct gpio_desc *gpio_rst_n;
 	struct gpio_desc *gpio_slp_n;
@@ -227,16 +228,24 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		return;
 	}
 	DRM_INFO("[jitao test]ps8640_pre_enable 000\n");
-	err = regulator_bulk_enable(ARRAY_SIZE(ps_bridge->supplies),
-				    ps_bridge->supplies);
+
+	err = regulator_enable(ps_bridge->supply0);
 	if (err < 0) {
-		DRM_ERROR("cannot enable regulators %d\n", err);
+		DRM_ERROR("failed to enable supply0: %d\n", err);
+		return;
+	}
+
+	usleep_range(2000, 2500);
+
+	err = regulator_enable(ps_bridge->supply1);
+	if (err < 0) {
+		DRM_ERROR("failed to enable supply1: %d\n", err);
 		goto err_panel_unprepare;
 	}
 
 	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
-	usleep_range(2000, 2500);
+	usleep_range(1000, 1500);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 1);
 
 	/*
@@ -272,8 +281,8 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	return;
 
 err_regulators_disable:
-	regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
-			       ps_bridge->supplies);
+	regulator_disable(ps_bridge->supply1);
+	regulator_disable(ps_bridge->supply0);
 err_panel_unprepare:
 	drm_panel_unprepare(ps_bridge->panel);
 }
@@ -319,10 +328,13 @@ static void ps8640_post_disable(struct drm_bridge *bridge)
 
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	gpiod_set_value(ps_bridge->gpio_slp_n, 0);
-	err = regulator_bulk_disable(ARRAY_SIZE(ps_bridge->supplies),
-				     ps_bridge->supplies);
+	err = regulator_disable(ps_bridge->supply0);
 	if (err < 0)
-		DRM_ERROR("cannot disable regulators %d\n", err);
+		DRM_ERROR("cannot disable regulators supply0 %d\n", err);
+
+	err = regulator_disable(ps_bridge->supply1);
+	if (err < 0)
+		DRM_ERROR("cannot disable regulators supply1 %d\n", err);
 
 	err = drm_panel_unprepare(ps_bridge->panel);
 	if (err)

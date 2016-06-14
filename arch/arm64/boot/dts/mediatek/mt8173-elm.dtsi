@@ -130,6 +130,10 @@
 	/delete-node/pins_wp;
 };
 
+&panel {
+	compatible = "lg,lp133wf2";
+};
+
 &pio {
 	/delete-node/anx7814_pins;
 	/delete-node/rt5514_irq;

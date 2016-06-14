@@ -145,6 +145,7 @@
 		regulator-name = "PS8640_1V2";
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
+		regulator-enable-ramp-delay = <2000>;
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;

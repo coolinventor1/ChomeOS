@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b47531bb_f3fcf0c0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-14T12:00:28Z",
+      "side": 1,
+      "message": "no need to store this in the crtc struct.  You just look it up and use it immediately mtk_crtc_ddp_hw_init().",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "c0f75c28c4eee0c6db93d952962792ca35c15d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b47531bb_331b481f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-14T12:00:28Z",
+      "side": 1,
+      "message": "Hmm.  This doesn\u0027t look like it supports hardware mirroring very well - where one crtc drives two encoders / connectors (ie., both the MIPI/DSI/eDP internal and DPI/HDMI/DP external).",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 2
+      },
+      "revId": "c0f75c28c4eee0c6db93d952962792ca35c15d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b47531bb_d3ff74b3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-14T12:00:28Z",
+      "side": 1,
+      "message": "don\u0027t duplicate these.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "c0f75c28c4eee0c6db93d952962792ca35c15d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

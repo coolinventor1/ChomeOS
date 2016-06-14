@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "b47531bb_7311c0fe",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-06-14T11:47:04Z",
+      "side": 1,
+      "message": "The cros_ec_pkt_xfer_lpc was not checking the result field in response. Have added code to return the result and this is now checked in the host command functions. \n\ncros_ec_pkt_xfer_lpc is a common function - have done only limited testing in the sleep flows.",
+      "parentUuid": "748739d2_15df04e1",
+      "range": {
+        "startLine": 682,
+        "startChar": 1,
+        "endLine": 682,
+        "endChar": 42
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "038b20a4_1d83f31a",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 20

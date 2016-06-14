@@ -34,6 +34,24 @@
       "revId": "b3100f50a54960aaeddee1647b8432f991402455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9484adcd_e535103e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-14T15:17:31Z",
+      "side": 1,
+      "message": "Note: you didn\u0027t actually take the comment that Tomasz suggested, only the code change.  ...but I guess with the new code it\u0027s obvious enough...",
+      "parentUuid": "8f7c9458_e22ce6fa",
+      "revId": "b3100f50a54960aaeddee1647b8432f991402455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

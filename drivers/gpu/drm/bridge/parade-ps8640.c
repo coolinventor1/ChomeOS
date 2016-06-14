@@ -233,10 +233,10 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		goto err_panel_unprepare;
 	}
 
-	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
-	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
-	usleep_range(2000, 2500);
+	usleep_range(10000, 12500);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 1);
+	usleep_range(10000, 12500);
+	gpiod_set_value(ps_bridge->gpio_slp_n, 1);
 
 	/*
 	 * Wait for the ps8640 embed mcu ready

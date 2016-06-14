@@ -220,12 +220,16 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_refcount;
 	}
 
-	phy_power_on(dsi->phy);
+	ret = clk_prepare_enable(dsi->hs_clk);
+	if (ret < 0) {
+		dev_err(dev, "Failed to enable hs_clk clock: %d\n", ret);
+		goto err_refcount;
+	}
 
 	ret = clk_prepare_enable(dsi->engine_clk);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable engine clock: %d\n", ret);
-		goto err_phy_power_off;
+		goto err_disable_hs_clk;
 	}
 
 	ret = clk_prepare_enable(dsi->digital_clk);
@@ -242,8 +246,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
-err_phy_power_off:
-	phy_power_off(dsi->phy);
+err_disable_hs_clk:
+	clk_disable_unprepare(dsi->hs_clk);
 err_refcount:
 	dsi->refcount--;
 	return ret;
@@ -457,6 +461,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 	clk_disable_unprepare(dsi->digital_clk);
 
 	phy_power_off(dsi->phy);
+	clk_disable_unprepare(dsi->hs_clk);
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
@@ -478,6 +483,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 		DRM_ERROR("failed to power on dsi\n");
 		return;
 	}
+
+	phy_power_on(dsi->phy);
 
 	dsi_rxtx_control(dsi);
 

@@ -22,6 +22,30 @@
       "revId": "4829121c8829eb4bb732b66574e5c10fba57289b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b47531bb_53afe496",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-06-14T01:12:07Z",
+      "side": 0,
+      "message": "That shouldn\u0027t break the \"arm,pl330-broken-no-flushp\" support.\n\ne.g.:\n....\n\t\tif (!(pl330-\u003equirks \u0026 PL330_QUIRK_BROKEN_NO_FLUSHP))\n\t\t\toff +\u003d _emit_FLUSHP(dry_run, \u0026buf[off],\n\t\t\t\t\t    pxs-\u003edesc-\u003eperi);\n\t}\n\n---\nThe rk3399/rk3366/rk3228 support flushp and burst mode.\nrk3288/rk3036 is not flushp, but support the burst mode only.",
+      "parentUuid": "0f1d041b_3c6099b9",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1164,
+        "endChar": 16
+      },
+      "revId": "4829121c8829eb4bb732b66574e5c10fba57289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "748739d2_5547cc58",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-14T03:58:17Z",
+      "side": 1,
+      "message": "\u0027cond\u0027 is different here, thanks to your patch",
+      "range": {
+        "startLine": 1164,
+        "startChar": 39,
+        "endLine": 1164,
+        "endChar": 43
+      },
+      "revId": "de85fd76b32e96d96a80c7600b09dcb448fc0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_15294494",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-14T03:58:17Z",
+      "side": 1,
+      "message": "same here. And plenty more.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 39,
+        "endLine": 1165,
+        "endChar": 43
+      },
+      "revId": "de85fd76b32e96d96a80c7600b09dcb448fc0f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

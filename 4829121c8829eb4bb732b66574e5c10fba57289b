@@ -46,6 +46,30 @@
       "revId": "4829121c8829eb4bb732b66574e5c10fba57289b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "748739d2_3542484a",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-14T03:58:17Z",
+      "side": 0,
+      "message": "You are changing the way cond gets calculated, so any platform that was using \"arm,pl330-broken-no-flushp\" no longer will work the same.",
+      "parentUuid": "b47531bb_53afe496",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1164,
+        "endChar": 16
+      },
+      "revId": "4829121c8829eb4bb732b66574e5c10fba57289b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "748739d2_15df04e1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-14T05:55:58Z",
+      "side": 1,
+      "message": "We should still check the return value For example if its an old EC it won\u0027t recognize host command ...\n\n  [105.397887 HC 0xa9]\n  [105.398189 HC err 1]\n\nand return value \u003c 0",
+      "parentUuid": "6f3920d0_31d930ff",
+      "range": {
+        "startLine": 682,
+        "startChar": 1,
+        "endLine": 682,
+        "endChar": 42
+      },
+      "revId": "606cb6c1d0d55c1d4620011aedb6c507f8aa1fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "038b20a4_1d83f31a",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 20

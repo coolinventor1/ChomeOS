@@ -21,8 +21,40 @@
 
 #include "tegra210-emc-reg.h"
 
-#define DVFS_CLOCK_CHANGE_VERSION	21018
+#define DVFS_CLOCK_CHANGE_VERSION	21019
 #define EMC_PRELOCK_VERSION		2101
+
+static void dll_disable(int channel_mode)
+{
+	u32 emc_cfg_dig_dll;
+
+	emc_cfg_dig_dll = emc_readl(EMC_CFG_DIG_DLL);
+	emc_cfg_dig_dll &= ~EMC_CFG_DIG_DLL_CFG_DLL_EN;
+	emc_writel(emc_cfg_dig_dll, EMC_CFG_DIG_DLL);
+	emc_timing_update(channel_mode);
+
+	wait_for_update(EMC_CFG_DIG_DLL, EMC_CFG_DIG_DLL_CFG_DLL_EN,
+			0, REG_EMC);
+	if (channel_mode == DUAL_CHANNEL)
+		wait_for_update(EMC_CFG_DIG_DLL,
+				EMC_CFG_DIG_DLL_CFG_DLL_EN, 0, REG_EMC1);
+}
+
+static void dll_enable(int channel_mode)
+{
+	u32 emc_cfg_dig_dll;
+
+	emc_cfg_dig_dll = emc_readl(EMC_CFG_DIG_DLL);
+	emc_cfg_dig_dll |= EMC_CFG_DIG_DLL_CFG_DLL_EN;
+	emc_writel(emc_cfg_dig_dll, EMC_CFG_DIG_DLL);
+	emc_timing_update(channel_mode);
+
+	wait_for_update(EMC_CFG_DIG_DLL, EMC_CFG_DIG_DLL_CFG_DLL_EN,
+			1, REG_EMC);
+	if (channel_mode == DUAL_CHANNEL)
+		wait_for_update(EMC_CFG_DIG_DLL,
+				EMC_CFG_DIG_DLL_CFG_DLL_EN, 1, REG_EMC1);
+}
 
 static void __update_emc_alt_timing(struct emc_table *current_timing)
 {
@@ -557,8 +589,14 @@ u32 __do_periodic_emc_compensation_r21015(struct emc_table *current_timing)
 		EMC_DATA_BRLSHFT_1
 	};
 	u32 items = ARRAY_SIZE(list);
+	u32 emc_cfg_update;
 
 	if (current_timing->periodic_training) {
+		channel_mode = !!(current_timing->
+				  burst_regs[EMC_FBIO_CFG7_INDEX] &
+				 (1 << 2));
+		dram_dev_num = 1 + (mc_readl(MC_EMEM_ADR_CFG) & 0x1);
+
 		emc_dbg_o = emc_readl(EMC_DBG);
 		emc_cfg_o = emc_readl(EMC_CFG);
 		emc_cfg = emc_cfg_o & ~(EMC_CFG_DYN_SELF_REF |
@@ -566,13 +604,9 @@ u32 __do_periodic_emc_compensation_r21015(struct emc_table *current_timing)
 					EMC_CFG_DRAM_CLKSTOP_PD |
 					EMC_CFG_DRAM_CLKSTOP_PD);
 
-		channel_mode = !!(current_timing->
-				  burst_regs[EMC_FBIO_CFG7_INDEX] &
-				 (1 << 2));
-		dram_dev_num = 1 + (mc_readl(MC_EMEM_ADR_CFG) & 0x1);
-
 		emc_writel(emc_cfg, EMC_CFG);
-		emc_timing_update(channel_mode);
+
+		dll_disable(channel_mode);
 
 		wait_for_update(EMC_EMC_STATUS,
 				EMC_EMC_STATUS_DRAM_IN_POWERDOWN_MASK,
@@ -589,6 +623,12 @@ u32 __do_periodic_emc_compensation_r21015(struct emc_table *current_timing)
 			wait_for_update(EMC_EMC_STATUS,
 				      EMC_EMC_STATUS_DRAM_IN_SELF_REFRESH_MASK,
 				      0, REG_EMC1);
+
+		emc_cfg_update = emc_readl(EMC_CFG_UPDATE);
+		emc_writel((emc_cfg_update &
+			    ~EMC_CFG_UPDATE_UPDATE_DLL_IN_UPDATE_MASK) |
+			   (2 << EMC_CFG_UPDATE_UPDATE_DLL_IN_UPDATE_SHIFT),
+			   EMC_CFG_UPDATE);
 
 		start_periodic_compensation();
 
@@ -610,6 +650,10 @@ u32 __do_periodic_emc_compensation_r21015(struct emc_table *current_timing)
 		emc_writel(emc_cfg_o, EMC_CFG);
 
 		emc_timing_update(channel_mode);
+
+		emc_writel(emc_cfg_update, EMC_CFG_UPDATE);
+
+		dll_enable(channel_mode);
 
 		__update_emc_alt_timing(current_timing);
 	}
@@ -1024,22 +1068,6 @@ static u32 dll_prelock(struct emc_table *next_timing,
 	return emc_dig_dll_status & EMC_DIG_DLL_STATUS_DLL_OUT_MASK;
 }
 
-static void dll_disable(int channel_mode)
-{
-	u32 emc_cfg_dig_dll;
-
-	emc_cfg_dig_dll = emc_readl(EMC_CFG_DIG_DLL);
-	emc_cfg_dig_dll &= ~EMC_CFG_DIG_DLL_CFG_DLL_EN;
-	emc_writel(emc_cfg_dig_dll, EMC_CFG_DIG_DLL);
-	emc_timing_update(channel_mode);
-
-	wait_for_update(EMC_CFG_DIG_DLL, EMC_CFG_DIG_DLL_CFG_DLL_EN,
-			0, REG_EMC);
-	if (channel_mode == DUAL_CHANNEL)
-		wait_for_update(EMC_CFG_DIG_DLL,
-				EMC_CFG_DIG_DLL_CFG_DLL_EN, 0, REG_EMC1);
-}
-
 void emc_set_clock_r21015(struct emc_table *next_timing,
 			  struct emc_table *last_timing,
 			  int training, u32 clksrc)
@@ -1343,14 +1371,14 @@ void emc_set_clock_r21015(struct emc_table *next_timing,
 
 	}
 
-	if ((((last_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
-	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQ_E_IVREF) == 0) &&
-	     ((next_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
-	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQ_E_IVREF) == 1)) ||
-	    (((last_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
-	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQS_E_IVREF) == 0) &&
-	     ((next_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
-	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQS_E_IVREF) == 1))) {
+	if ((!(last_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
+	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQ_E_IVREF) &&
+	     (next_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
+	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQ_E_IVREF)) ||
+	    (!(last_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
+	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQS_E_IVREF) &&
+	     (next_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX] &
+	       EMC_PMACRO_DATA_PAD_TX_CTRL_DATA_DQS_E_IVREF))) {
 		u32 pad_tx_ctrl =
 		    next_timing->burst_regs[EMC_PMACRO_DATA_PAD_TX_CTRL_INDEX];
 		u32 last_pad_tx_ctrl =
@@ -1377,6 +1405,7 @@ void emc_set_clock_r21015(struct emc_table *next_timing,
 		dll_out = dll_prelock(next_timing, 0, clksrc);
 		prelock_dll_en = 1;
 	} else {
+		change_dll_src(next_timing, clksrc);
 		dll_disable(channel_mode);
 	}
 
@@ -1478,23 +1507,19 @@ void emc_set_clock_r21015(struct emc_table *next_timing,
 			   opt_zcal_en_cc &&
 			   !opt_cc_short_zcal &&
 			   opt_short_zcal) {
-			wval = (wval &
-			      ~(EMC_MRS_WAIT_CNT_SHORT_WAIT_MASK <<
-				EMC_MRS_WAIT_CNT_SHORT_WAIT_SHIFT)) |
-			      ((zq_wait_long &
-				EMC_MRS_WAIT_CNT_SHORT_WAIT_MASK) <<
-				EMC_MRS_WAIT_CNT_SHORT_WAIT_SHIFT);
+			wval = (wval & ~EMC_MRS_WAIT_CNT_SHORT_WAIT_MASK) |
+			       ((zq_wait_long <<
+				 EMC_MRS_WAIT_CNT_SHORT_WAIT_SHIFT) &
+				 EMC_MRS_WAIT_CNT_SHORT_WAIT_MASK);
 		} else if (var == EMC_ZCAL_WAIT_CNT &&
 			   dram_type == DRAM_TYPE_DDR3 &&
 			   opt_zcal_en_cc &&
 			   !opt_cc_short_zcal &&
 			   opt_short_zcal) {
-			wval = (wval &
-			      ~(EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK <<
-				EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_SHIFT)) |
-			      ((zq_wait_long &
-				EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK) <<
-				EMC_MRS_WAIT_CNT_SHORT_WAIT_SHIFT);
+			wval = (wval & ~EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK) |
+			       ((zq_wait_long <<
+				 EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_SHIFT) &
+				 EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK);
 		} else if (var == EMC_ZCAL_INTERVAL && opt_zcal_en_cc) {
 			wval = 0;
 		} else if (var == EMC_PMACRO_AUTOCAL_CFG_COMMON) {

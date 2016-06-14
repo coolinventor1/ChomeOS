@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b47531bb_33a10810",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-14T09:02:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right. vdec_if_init is run after fops_vcodec_open. For symmetry, vdec_if_deinit should be run in the beginning of fops_vcodec_release.\n\nAlso, after mtk_vcodec_dec_pw_off is called in line 192, mtk_vcodec_dec_clock_on in mtk_vcodec_vdec_release won\u0027t work. Right?",
+      "revId": "3c93a10c7bd8f3abcf37ea5e7356fbdf9988e417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

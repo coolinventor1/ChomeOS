@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b0d10a_046d3cb5",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-14T23:44:53Z",
+      "side": 1,
+      "message": "The way I see it, there are two options here:\n- either these two lines aren\u0027t needed and should be removed\n- or interrupts can still come in after drm_vblank_off, in which case this is a serious problem and these two lines should go to tegra_dc_enable_vblank/tegra_dc_disable_vblank",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4de1159_8bf5cd5f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-14T23:44:53Z",
+      "side": 1,
+      "message": "I don\u0027t understand that. Either you have a -\u003edisable hook and it overrides -\u003edpms, or you have a -\u003edpms and no -\u003edisable and the, -\u003edpms is used. But having both doesn\u0027t make sense.",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4de1159_ab41a946",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-14T23:44:53Z",
+      "side": 1,
+      "message": "so should this be removed from _probe() then?",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4de1159_4b292594",
+        "filename": "drivers/gpu/drm/tegra/output.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-14T23:44:53Z",
+      "side": 1,
+      "message": "what is the reason for inverting this? AFAICS this isn\u0027t needed",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

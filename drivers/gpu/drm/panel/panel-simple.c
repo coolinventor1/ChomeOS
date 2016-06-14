@@ -635,6 +635,34 @@ static const struct panel_desc lg_lp129qe = {
 	},
 };
 
+static const struct drm_display_mode lg_lp133wf2_mode = {
+	.clock = 138700,
+	.hdisplay = 1920,
+	.hsync_start = 1920 + 48,
+	.hsync_end = 1920 + 48 + 32,
+	.htotal = 1920 + 48 + 32 + 80,
+	.vdisplay = 1080,
+	.vsync_start = 1080 + 3,
+	.vsync_end = 1080 + 3 + 5,
+	.vtotal = 1080 + 3 + 5 + 23,
+	.vrefresh = 60,
+};
+
+static const struct panel_desc lg_lp133wf2 = {
+	.modes = &lg_lp133wf2_mode,
+	.num_modes = 1,
+	.bpc = 6,
+	.size = {
+		.width = 306,
+		.height = 189,
+	},
+	.delay = {
+		.enable = 200,
+		.disable = 200,
+		.unprepare = 500,
+	},
+};
+
 static const struct drm_display_mode samsung_ltn101nt05_mode = {
 	.clock = 54030,
 	.hdisplay = 1024,
@@ -701,6 +729,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "lg,lp129qe",
 		.data = &lg_lp129qe,
+	}, {
+		.compatible = "lg,lp133wf2",
+		.data = &lg_lp133wf2,
 	}, {
 		.compatible = "samsung,ltn101nt05",
 		.data = &samsung_ltn101nt05,

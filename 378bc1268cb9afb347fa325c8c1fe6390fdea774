@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_f01ac071",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "Please replace with a static inline function. In general, if something can be done using a static inline function, it should be preferred over macros because of more safety provided by the compiler.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_50858cb2",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "In case of error, things done earlier should be cleaned up. Note that devm_ functions will help a lot here, because unregistering a platform device will automatically free all devm_ resources.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_1064a4fc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "dma_coerce_mask_and_coherent() can be used here.",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 814,
+        "endChar": 53
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_7061b0ec",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "nit: I guess simply DMA_BIT_MASK(32) could be used instead of \"size\" variable.",
+      "range": {
+        "startLine": 818,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 53
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_708890cc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "devm_kzalloc() could be used here to simplify clean-up.",
+      "range": {
+        "startLine": 821,
+        "startChar": 9,
+        "endLine": 821,
+        "endChar": 16
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_b052f823",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "Clean-up.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_903c14dc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "I think we agreed yesterday that this check isn\u0027t necessary, because we wouldn\u0027t enter this function if group was set. Did I miss something?",
+      "range": {
+        "startLine": 829,
+        "startChar": 0,
+        "endLine": 830,
+        "endChar": 14
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_f0412046",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "If I\u0027m looking correctly, this whole block of code can be replaced by a call to iommu_group_get_for_dev().",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 842,
+        "endChar": 2
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_5033cc06",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "Platform device should be unregistered as a part of the clean-up here. Also if \"iommu\" is allocated using devm_kzalloc() then manual free won\u0027t be needed.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_b02038a8",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "Platform device clean-up.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_902534b8",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T06:38:40Z",
+      "side": 1,
+      "message": "nit: if (!iommu) is the typical convention instead of implicit \u003d\u003d NULL.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

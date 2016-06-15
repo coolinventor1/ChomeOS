@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_507c6c04",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-15T11:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b8753d_b0903866",
+      "revId": "fe2d36ed9a691a1ae49121068f57a95934cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_309c4883",
         "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-15T10:23:42Z",
       "side": 1,
       "message": "This line and mtk_mdp_m2m_job_abort can be removed because mtk_mdp_m2m_job_abort is empty.",
+      "revId": "fe2d36ed9a691a1ae49121068f57a95934cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_707ff0fa",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-06-15T11:27:29Z",
+      "side": 1,
+      "message": "Can not remove them. v4l2_m2m_init() check if it is registered.\n\nstruct v4l2_m2m_dev *v4l2_m2m_init(const struct v4l2_m2m_ops *m2m_ops)\n{\n\tstruct v4l2_m2m_dev *m2m_dev;\n\n\tif (!m2m_ops || WARN_ON(!m2m_ops-\u003edevice_run) ||\n\t\t\tWARN_ON(!m2m_ops-\u003ejob_abort))\n\t\treturn ERR_PTR(-EINVAL);",
+      "parentUuid": "54b8753d_309c4883",
       "revId": "fe2d36ed9a691a1ae49121068f57a95934cfc6f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

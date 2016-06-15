@@ -30,13 +30,6 @@ struct tegra_drm_file {
 	struct mutex lock;
 };
 
-static void tegra_atomic_schedule(struct tegra_drm *tegra,
-				  struct drm_atomic_state *state)
-{
-	tegra->commit.state = state;
-	schedule_work(&tegra->commit.work);
-}
-
 static bool framebuffer_changed(struct drm_device *dev,
 				struct drm_atomic_state *old_state,
 				struct drm_crtc *crtc)
@@ -117,10 +110,9 @@ static void tegra_atomic_wait_for_flip_complete(struct drm_device *dev,
 	}
 }
 
-static void tegra_atomic_complete(struct tegra_drm *tegra,
-				  struct drm_atomic_state *state)
+static void tegra_atomic_commit_tail(struct drm_atomic_state *state)
 {
-	struct drm_device *drm = tegra->drm;
+	struct drm_device *drm = state->dev;
 
 	/*
 	 * Everything below can be run asynchronously without the need to grab
@@ -142,21 +134,12 @@ static void tegra_atomic_complete(struct tegra_drm *tegra,
 	drm_atomic_helper_commit_modeset_disables(drm, state);
 	drm_atomic_helper_commit_planes(drm, state, false);
 	drm_atomic_helper_commit_modeset_enables(drm, state);
-
 	tegra_atomic_wait_for_flip_complete(drm, state);
+	drm_atomic_helper_commit_hw_done(state);
 
 	tegra_dc_update_emc_post_commit(state);
 
 	drm_atomic_helper_cleanup_planes(drm, state);
-	drm_atomic_state_free(state);
-}
-
-static void tegra_atomic_work(struct work_struct *work)
-{
-	struct tegra_drm *tegra = container_of(work, struct tegra_drm,
-					       commit.work);
-
-	tegra_atomic_complete(tegra, tegra->commit.state);
 }
 
 static int tegra_atomic_check(struct drm_device *drm,
@@ -180,37 +163,6 @@ static int tegra_atomic_check(struct drm_device *drm,
 	return 0;
 }
 
-static int tegra_atomic_commit(struct drm_device *drm,
-			       struct drm_atomic_state *state, bool nonblock)
-{
-	struct tegra_drm *tegra = drm->dev_private;
-	int err;
-
-	err = drm_atomic_helper_prepare_planes(drm, state);
-	if (err)
-		return err;
-
-	/* serialize outstanding nonblocking commits */
-	mutex_lock(&tegra->commit.lock);
-	flush_work(&tegra->commit.work);
-
-	/*
-	 * This is the point of no return - everything below never fails except
-	 * when the hw goes bonghits. Which means we can commit the new state on
-	 * the software side now.
-	 */
-
-	drm_atomic_helper_swap_state(state, true);
-
-	if (nonblock)
-		tegra_atomic_schedule(tegra, state);
-	else
-		tegra_atomic_complete(tegra, state);
-
-	mutex_unlock(&tegra->commit.lock);
-	return 0;
-}
-
 extern void host1x_set_drm_device(struct device *dev, struct drm_device *);
 
 static const struct drm_mode_config_funcs tegra_drm_mode_funcs = {
@@ -219,7 +171,11 @@ static const struct drm_mode_config_funcs tegra_drm_mode_funcs = {
 	.output_poll_changed = tegra_fb_output_poll_changed,
 #endif
 	.atomic_check = tegra_atomic_check,
-	.atomic_commit = tegra_atomic_commit,
+	.atomic_commit = drm_atomic_helper_commit,
+};
+
+static struct drm_mode_config_helper_funcs tegra_drm_mode_helper_funcs = {
+	.atomic_commit_tail = tegra_atomic_commit_tail,
 };
 
 static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
@@ -256,9 +212,6 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 	mutex_init(&tegra->clients_lock);
 	INIT_LIST_HEAD(&tegra->clients);
 
-	mutex_init(&tegra->commit.lock);
-	INIT_WORK(&tegra->commit.work, tegra_atomic_work);
-
 	drm->dev_private = tegra;
 	tegra->drm = drm;
 
@@ -271,6 +224,7 @@ static int tegra_drm_load(struct drm_device *drm, unsigned long flags)
 	drm->mode_config.max_height = 4096;
 
 	drm->mode_config.funcs = &tegra_drm_mode_funcs;
+	drm->mode_config.helper_private = &tegra_drm_mode_helper_funcs;
 
 	err = tegra_drm_fb_prepare(drm);
 	if (err < 0)

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_f0dda01a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-15T01:53:43Z",
+      "side": 1,
+      "message": "Agree. We should remove these 2 lines. I add them is because I\u0027m worrying there may have other interrupts(not VBLANK) happens here. I can check whether that\u0027s true and fix it.",
+      "parentUuid": "b4b0d10a_046d3cb5",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4de1159_8bf5cd5f",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-14T23:44:53Z",
       "side": 1,
       "message": "I don\u0027t understand that. Either you have a -\u003edisable hook and it overrides -\u003edpms, or you have a -\u003edpms and no -\u003edisable and the, -\u003edpms is used. But having both doesn\u0027t make sense.",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d0e21cdc",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-15T01:53:43Z",
+      "side": 1,
+      "message": "Hm.. right, let me refactor this and try to remove all -\u003edpms in dc/sor. Currently \"tegra_crtc_dpms\" only gets called when suspend (because we call \"connector-\u003edpms\" to trigger the suspend of dc and sor). Meanwhile, let me know if you have good ideas on this. Thanks in advance.",
+      "parentUuid": "b4de1159_8bf5cd5f",
       "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_30c8c855",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-15T01:53:43Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "b4de1159_ab41a946",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4de1159_4b292594",
         "filename": "drivers/gpu/drm/tegra/output.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2016-06-14T23:44:53Z",
       "side": 1,
       "message": "what is the reason for inverting this? AFAICS this isn\u0027t needed",
+      "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_10c5c43d",
+        "filename": "drivers/gpu/drm/tegra/output.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-15T01:53:43Z",
+      "side": 1,
+      "message": "The SOR tries to probe the EDP panel(via reading DPCD through dpaux) when enable. So we need to power on panel first otherwise SOR enable fails.",
+      "parentUuid": "b4de1159_4b292594",
       "revId": "535e8b3230198580b02f0ff00cf980339afa80d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

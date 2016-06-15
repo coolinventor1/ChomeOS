@@ -1059,7 +1059,7 @@ static void vdm_run_state_machine(struct tcpm_port *port)
 		 * so we need to retry.
 		 */
 		if (port->vdm_retries < 3) {
-			tcpm_log(port, "VDM Tx error, retry\n");
+			tcpm_log(port, "VDM Tx error, retry");
 			port->vdm_retries++;
 			port->vdm_state = VDM_STATE_READY;
 		}

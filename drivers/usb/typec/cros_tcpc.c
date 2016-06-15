@@ -27,6 +27,7 @@
 #include <linux/mfd/cros_ec_pd_update.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/notifier.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/usb/pd.h>
@@ -56,6 +57,8 @@ struct cros_tcpc {
 	struct tcpc_mux_dev mux;
 
 	struct mutex lock;
+
+	struct notifier_block notifier;
 };
 
 static inline struct cros_tcpc *tcpc_to_cros(struct tcpc_dev *tcpc)
@@ -542,15 +545,20 @@ out:
 	return ret;
 }
 
-static irqreturn_t cros_tcpc_alert(int irq, void *dev_id)
+static int cros_ec_tcpc_notify(struct notifier_block *nb, unsigned long event,
+				void *data)
 {
-	struct cros_tcpc *cros_tcpc = dev_id;
+	struct cros_tcpc *cros_tcpc;
 	u16 status;
 
+	cros_tcpc = container_of(nb, struct cros_tcpc, notifier);
 	if (cros_tcpc_read(cros_tcpc, TCPC_ALERT, &status, 2) < 0) {
 		dev_err(cros_tcpc->dev, "Failed to read status register");
-		return IRQ_HANDLED;
+		return NOTIFY_DONE;
 	}
+
+	dev_info(cros_tcpc->dev, "cros_ec_tcpc_notify(0x%lx), status=0x%x\n",
+		 event, status);
 
 	/*
 	 * Clear alert status for everything except RX_STATUS, which shouldn't
@@ -613,12 +621,7 @@ skip:
 	else if (status & TCPC_ALERT_TX_FAILED)
 		tcpm_pd_transmit_complete(cros_tcpc->port, TCPC_TX_FAILED);
 
-	return IRQ_HANDLED;
-}
-
-static void cros_ec_tcpci_notify(u32 event, void *dev_id)
-{
-	cros_tcpc_alert(0, dev_id);
+	return NOTIFY_OK;
 }
 
 #define PDO_FIXED_FLAGS (PDO_FIXED_DUAL_ROLE | PDO_FIXED_DATA_SWAP |\
@@ -786,12 +789,11 @@ static int cros_tcpc_probe(struct platform_device *pdev)
 	if (IS_ERR(cros_tcpc->port))
 		return PTR_ERR(cros_tcpc->port);
 
-	/*
-	 * TODO: wire up ACPI so we don't have to use existing PD update
-	 * host event to get alert messages.
-	 * XXX or register an interrupt handler
-	 */
-	cros_ec_pd_notify_register(cros_ec_tcpci_notify, cros_tcpc);
+	/* XXX This notifier only works with ACPI  */
+	cros_tcpc->notifier.notifier_call = cros_ec_tcpc_notify;
+	err = blocking_notifier_chain_register(&cros_ec_pd_notifier,
+					       &cros_tcpc->notifier);
+
 	/* XXX What is this for ? */
 	cros_tcpc->ec_device->cmd_readmem(cros_tcpc->ec_device, 0x34, 4,
 					  &host_events);
@@ -802,6 +804,8 @@ static int cros_tcpc_remove(struct platform_device *pd)
 {
 	struct cros_tcpc *cros_tcpc = platform_get_drvdata(pd);
 
+	blocking_notifier_chain_unregister(&cros_ec_pd_notifier,
+					   &cros_tcpc->notifier);
 	tcpm_unregister_port(cros_tcpc->port);
 
 	return 0;

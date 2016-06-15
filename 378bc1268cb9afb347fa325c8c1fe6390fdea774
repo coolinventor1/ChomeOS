@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_b0f5d82a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "54b8753d_f01ac071",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_50858cb2",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_d01dfc59",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Yes, I missed the unregister routine.",
+      "parentUuid": "54b8753d_50858cb2",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_1064a4fc",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -47,6 +83,30 @@
       "writtenOn": "2016-06-15T06:38:40Z",
       "side": 1,
       "message": "dma_coerce_mask_and_coherent() can be used here.",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 814,
+        "endChar": 53
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d0a05c0e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "The dma_coerce_mask_and_coherent() calls dma_support(), which is a dummy routine until arch_setup_dma_ops(). I\u0027ll try to move the arch_setup_dma_ops() before this statement.",
+      "parentUuid": "54b8753d_1064a4fc",
       "range": {
         "startLine": 813,
         "startChar": 0,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_50ad8cfd",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "54b8753d_7061b0ec",
+      "range": {
+        "startLine": 818,
+        "startChar": 0,
+        "endLine": 819,
+        "endChar": 53
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_708890cc",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -93,6 +177,30 @@
       "writtenOn": "2016-06-15T06:38:40Z",
       "side": 1,
       "message": "devm_kzalloc() could be used here to simplify clean-up.",
+      "range": {
+        "startLine": 821,
+        "startChar": 9,
+        "endLine": 821,
+        "endChar": 16
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_503f4ca9",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Yes, I put the devm_kzalloc() in the other patch, should move to here.",
+      "parentUuid": "54b8753d_708890cc",
       "range": {
         "startLine": 821,
         "startChar": 9,
@@ -145,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_3061e8bf",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Yes, should remove this check.",
+      "parentUuid": "54b8753d_903c14dc",
+      "range": {
+        "startLine": 829,
+        "startChar": 0,
+        "endLine": 830,
+        "endChar": 14
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_f0412046",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -156,6 +288,30 @@
       "writtenOn": "2016-06-15T06:38:40Z",
       "side": 1,
       "message": "If I\u0027m looking correctly, this whole block of code can be replaced by a call to iommu_group_get_for_dev().",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 842,
+        "endChar": 2
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_30a60828",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "I\u0027ll try.",
+      "parentUuid": "54b8753d_f0412046",
       "range": {
         "startLine": 831,
         "startChar": 0,
@@ -213,6 +369,24 @@
       "writtenOn": "2016-06-15T06:38:40Z",
       "side": 1,
       "message": "nit: if (!iommu) is the typical convention instead of implicit \u003d\u003d NULL.",
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_10a30418",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T07:00:51Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "54b8753d_902534b8",
       "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

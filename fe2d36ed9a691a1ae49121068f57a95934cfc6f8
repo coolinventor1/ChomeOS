@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_b0903866",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T10:23:42Z",
+      "side": 1,
+      "message": "These cannot be NULL because mtk_mdp_m2m_worker is only called when src and dst buffer both exist. For example, mtk_mdp_m2m_get_bufs doesn\u0027t check NULL, either.\n\nAlso, buffer can be only removed in mtk_mdp_process_done or mtk_mdp_m2m_stop_streaming. m2m makes sure the worker thread is stopped before calling stop_streaming. This means we are sure we have at least one src and one dst buffer here.\n\nSo we can safely remove all NULL checks of src_vb, dst_vb, src_vbuf, and dst_vbuf in this function.",
+      "revId": "fe2d36ed9a691a1ae49121068f57a95934cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_309c4883",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T10:23:42Z",
+      "side": 1,
+      "message": "This line and mtk_mdp_m2m_job_abort can be removed because mtk_mdp_m2m_job_abort is empty.",
+      "revId": "fe2d36ed9a691a1ae49121068f57a95934cfc6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

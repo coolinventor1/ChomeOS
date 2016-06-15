@@ -68,6 +68,29 @@
       "revId": "c0f75c28c4eee0c6db93d952962792ca35c15d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_f07920e3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-06-15T03:14:16Z",
+      "side": 1,
+      "message": "Are these related to dithering?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "c0f75c28c4eee0c6db93d952962792ca35c15d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

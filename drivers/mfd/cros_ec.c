@@ -573,6 +573,11 @@ static int cros_ec_dev_register(struct cros_ec_device *ec_dev,
 			       NULL, ec_dev->irq, NULL);
 }
 
+static const struct mfd_cell ec_extcon_cell = {
+	.name = "extcon-cros-ec",
+	.id = 1,
+};
+
 int cros_ec_register(struct cros_ec_device *ec_dev)
 {
 	static int ec_dev_id;
@@ -637,6 +642,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			dev_err(dev, "Failed to register sub-devices\n");
 			return err;
 		}
+	} else {
+		err = mfd_add_devices(ec_dev->dev, 0,
+				      &ec_extcon_cell, 1, NULL, 0, NULL);
 	}
 
 	dev_info(dev, "Chrome EC device registered\n");

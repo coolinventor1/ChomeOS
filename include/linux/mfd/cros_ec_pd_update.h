@@ -17,6 +17,7 @@
 #define __LINUX_MFD_CROS_EC_PD_H
 
 #include <linux/mfd/cros_ec_commands.h>
+#include <linux/notifier.h>
 
 enum cros_ec_pd_device_type {
 	PD_DEVICE_TYPE_NONE = 0,
@@ -82,7 +83,8 @@ enum cros_ec_pd_find_update_firmware_result {
  */
 #define PD_UPDATE_CHECK_DELAY msecs_to_jiffies(2000)
 
-void cros_ec_pd_notify_register(void (*callback)(u32, void *), void *dev_id);
-void cros_ec_pd_notify_unregister(void);
+#ifdef CONFIG_ACPI
+extern struct blocking_notifier_head cros_ec_pd_notifier;
+#endif
 
 #endif /* __LINUX_MFD_CROS_EC_H */

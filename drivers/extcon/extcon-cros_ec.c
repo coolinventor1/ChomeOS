@@ -14,18 +14,22 @@
  *
  */
 
+#include <linux/dmi.h>
 #include <linux/extcon.h>
 #include <linux/kernel.h>
 #include <linux/kobject.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
+#include <linux/mfd/cros_ec_pd_update.h>
 #include <linux/module.h>
 #include <linux/notifier.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/sched.h>
-#include <linux/usb/class-dual-role.h>
+#include <linux/usb/pd.h>
+#include <linux/usb/pd_vdo.h>
+#include <linux/usb/typec.h>
 #include <linux/wakelock.h>
 
 #define CROS_EC_USB_POLLING_DELAY msecs_to_jiffies(1000)
@@ -46,6 +50,11 @@
  */
 #define DATA_SWAP_TIMEOUT msecs_to_jiffies(150)
 
+struct extcon_cros_ec_config {
+	enum typec_port_type type;
+	struct typec_altmode *alt_modes;
+};
+
 struct cros_ec_extcon_info {
 	struct device *dev;
 	struct extcon_dev *edev;
@@ -58,14 +67,29 @@ struct cros_ec_extcon_info {
 	struct wake_lock wakelock;
 	bool wakelock_held;
 
-	unsigned int dr; /* data role */
-	unsigned int pr; /* power role */
-	unsigned int power_type;
-	unsigned int writeable;
+	bool connected;
+
 	wait_queue_head_t role_wait;
 
-	struct dual_role_phy_instance *drp_inst;
+	struct extcon_cros_ec_config *config;
+
+	struct typec_partner partner;
+	struct typec_port *port;
+	struct typec_connection con;
+	struct typec_capability caps;
+
+	int naltmodes;
+	int nmodes;
+	struct typec_altmode altmodes[16];
+	struct typec_mode modes[32];
+	bool altmodes_registered;
 };
+
+static inline struct
+cros_ec_extcon_info *typec_cap_to_info(const struct typec_capability *cap)
+{
+	return container_of(cap, struct cros_ec_extcon_info, caps);
+}
 
 /* List of detectable cables */
 enum {
@@ -123,8 +147,8 @@ static int cros_ec_pd_command(struct cros_ec_extcon_info *info,
 }
 
 /**
- * cros_ec_usb_get_power_type() - Get power type info about PD device attached to
- * given port.
+ * cros_ec_usb_get_power_type() - Get power type info about PD device
+ * attached to given port.
  * @info: pointer to struct cros_ec_extcon_info
  *
  * Return: power type on success, <0 on failure.
@@ -144,8 +168,6 @@ static int cros_ec_usb_get_power_type(struct cros_ec_extcon_info *info)
 
 	return resp.type;
 }
-
-
 
 /**
  * cros_ec_usb_get_role() - Get role info about possible PD device attached to a
@@ -198,38 +220,63 @@ static int cros_ec_pd_get_num_ports(struct cros_ec_extcon_info *info)
 	return resp.num_ports;
 }
 
-static const char *cros_ec_usb_role_string(unsigned int role)
+/**
+ * cros_ec_pd_get_info - Get info about a PD device attached to the port.
+ *
+ * Returns 0 on success, <0 on failure.
+ *
+ * @info: pointer to struct cros_ec_extcon_info
+ * @discovery_entry: Stores received PD device USB info, if device present
+ */
+static int
+cros_ec_pd_get_info(struct cros_ec_extcon_info *info,
+		    struct ec_params_usb_pd_discovery_entry *de)
 {
-	return DUAL_ROLE_PROP_DR_NONE == role ? "DISCONNECTED" :
-		(DUAL_ROLE_PROP_DR_HOST == role ? "DFP" : "UFP");
+	struct ec_params_usb_pd_info_request info_request;
+	int ret;
+
+	info_request.port = info->port_id;
+	ret = cros_ec_pd_command(info, EC_CMD_USB_PD_DISCOVERY, 0,
+				 &info_request, sizeof(info_request),
+				 de, sizeof(*de));
+	if (ret < 0)
+		return ret;
+
+	if (de->vid == 0)
+		return -ENOENT;
+
+	return 0;
 }
 
-static const char *cros_ec_usb_power_type_string(unsigned int type)
+/**
+ * cros_ec_pd_get_amode - Get alternate mode information for a partner
+ *			  on a given port.
+ *
+ * Returns 0 on success, <0 on failure.
+ *
+ * @info: pointer to struct cros_ec_extcon_info
+ * @amode: Stores received PD device USB info, if device present
+ */
+static int
+cros_ec_pd_get_amode(struct cros_ec_extcon_info *info, int index,
+		     struct ec_params_usb_pd_get_mode_response *amode)
 {
-	switch (type) {
-	case USB_CHG_TYPE_NONE:
-		return "USB_CHG_TYPE_NONE";
-	case USB_CHG_TYPE_PD:
-		return "USB_CHG_TYPE_PD";
-	case USB_CHG_TYPE_PROPRIETARY:
-		return "USB_CHG_TYPE_PROPRIETARY";
-	case USB_CHG_TYPE_C:
-		return "USB_CHG_TYPE_C";
-	case USB_CHG_TYPE_BC12_DCP:
-		return "USB_CHG_TYPE_BC12_DCP";
-	case USB_CHG_TYPE_BC12_CDP:
-		return "USB_CHG_TYPE_BC12_CDP";
-	case USB_CHG_TYPE_BC12_SDP:
-		return "USB_CHG_TYPE_BC12_SDP";
-	case USB_CHG_TYPE_OTHER:
-		return "USB_CHG_TYPE_OTHER";
-	case USB_CHG_TYPE_VBUS:
-		return "USB_CHG_TYPE_VBUS";
-	case USB_CHG_TYPE_UNKNOWN:
-		return "USB_CHG_TYPE_UNKNOWN";
-	default:
-		return "USB_CHG_TYPE_UNKNOWN";
-	}
+	struct ec_params_usb_pd_get_mode_request p;
+	struct ec_params_usb_pd_get_mode_response r;
+	int ret;
+
+	p.port = info->port_id;
+	p.svid_idx = index;
+
+	ret = cros_ec_pd_command(info, EC_CMD_USB_PD_GET_AMODE, 0,
+				 &p, sizeof(p), &r, sizeof(r));
+	if (ret < 0)
+		return ret;
+	if (r.svid == 0)
+		return -ENOENT;
+
+	*amode = r;
+	return 0;
 }
 
 static bool cros_ec_usb_power_type_is_wall_wart(unsigned int type,
@@ -245,11 +292,7 @@ static bool cros_ec_usb_power_type_is_wall_wart(unsigned int type,
 	case USB_CHG_TYPE_BC12_DCP:
 		return true;
 	case USB_CHG_TYPE_PD:
-#if 0		/* TODO(crosbug.com/p/45871) use USB comm bit when available */
 		return !(role & PD_CTRL_RESP_ROLE_USB_COMM);
-#else
-		return false;
-#endif
 	case USB_CHG_TYPE_C:
 	case USB_CHG_TYPE_BC12_CDP:
 	case USB_CHG_TYPE_BC12_SDP:
@@ -262,24 +305,71 @@ static bool cros_ec_usb_power_type_is_wall_wart(unsigned int type,
 	}
 }
 
-static unsigned int cros_ec_usb_role_is_writeable(unsigned int role)
+static int extcon_cros_ec_register_altmodes(struct cros_ec_extcon_info *info)
 {
-	unsigned int write_mask = 0;
+	int ret = 0;
 
-	if (role & PD_CTRL_RESP_ROLE_DR_POWER)
-		write_mask |= (1 << DUAL_ROLE_PROP_PR);
-	if ((role & PD_CTRL_RESP_ROLE_DR_DATA) &&
-	    (role & PD_CTRL_RESP_ROLE_USB_COMM))
-		write_mask |= (1 << DUAL_ROLE_PROP_DR);
+	if (!info->altmodes_registered && info->port) {
+		struct ec_params_usb_pd_discovery_entry de;
+		int i;
 
-	return write_mask;
+		ret = cros_ec_pd_get_info(info, &de);
+		if (ret < 0)
+			return ret;
+
+		dev_info(info->dev, "Partner %04x:%04x type %d\n",
+			 de.vid, de.pid, de.ptype);
+
+		info->naltmodes = 0;
+		info->nmodes = 0;
+		memset(info->altmodes, 0, sizeof(info->altmodes));
+		for (i = 0; i < ARRAY_SIZE(info->altmodes) - 1; i++) {
+			struct ec_params_usb_pd_get_mode_response amode;
+			int j;
+
+			ret = cros_ec_pd_get_amode(info, i, &amode);
+			if (ret < 0)
+				break;
+
+			info->altmodes[info->naltmodes].svid = amode.svid;
+			info->altmodes[info->naltmodes].modes =
+						&info->modes[info->nmodes];
+
+			for (j = 0; j < ARRAY_SIZE(amode.vdo) &&
+				    info->nmodes < ARRAY_SIZE(info->modes);
+			     j++) {
+				struct typec_mode *pmode;
+
+				pmode = &info->modes[info->nmodes];
+				if (amode.vdo[j] == 0)
+					break;
+				memset(pmode, 0, sizeof(*pmode));
+				pmode->vdo = amode.vdo[j];
+				pmode->index = j - 1;
+				info->altmodes[info->naltmodes].n_modes++;
+				info->nmodes++;
+			}
+			info->naltmodes++;
+		}
+
+		if (info->naltmodes) {
+			ret = typec_register_altmodes(&info->partner.dev,
+						      info->altmodes);
+			if (!ret)
+				info->altmodes_registered = true;
+		}
+	}
+	return ret;
 }
 
 static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 {
 	struct device *dev = info->dev;
-	int role, power_type;
-	unsigned int dr, pr;
+	bool connected, state_change = false;
+	enum typec_pwr_opmode pwr_opmode;
+	enum typec_data_role dr;
+	enum typec_role pr, vr;
+	int power_type, role;
 
 	power_type = cros_ec_usb_get_power_type(info);
 	if (power_type < 0) {
@@ -288,45 +378,84 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 		return power_type;
 	}
 
+	pwr_opmode = power_type == USB_CHG_TYPE_PD ? TYPEC_PWR_MODE_PD
+						   : TYPEC_PWR_MODE_USB;
+
 	role = cros_ec_usb_get_role(info);
 	if (role < 0) {
 		if (role != -ENOTCONN) {
 			dev_err(dev, "failed getting role err = %d\n", role);
 			return role;
 		}
-		dr = DUAL_ROLE_PROP_DR_NONE;
-		pr = DUAL_ROLE_PROP_PR_NONE;
+		connected = false;
+		dev_info(dev, "disconnected\n");
 	} else {
+		connected = true;
 		dr = (role & PD_CTRL_RESP_ROLE_DATA) ?
-			DUAL_ROLE_PROP_DR_HOST : DUAL_ROLE_PROP_DR_DEVICE;
+						TYPEC_HOST : TYPEC_DEVICE;
 		pr = (role & PD_CTRL_RESP_ROLE_POWER) ?
-			DUAL_ROLE_PROP_PR_SRC : DUAL_ROLE_PROP_PR_SNK;
+						TYPEC_SOURCE : TYPEC_SINK;
+		vr = (role & PD_CTRL_RESP_ROLE_VCONN) ?
+						TYPEC_SOURCE : TYPEC_SINK;
+		dev_info(dev, "connected role 0x%x opmode %d dr %d pr %d vr %d\n",
+			 role, pwr_opmode, dr, pr, vr);
 	}
 
-	/*
-	 * When there is no USB host (e.g. USB PD charger),
-	 * we are not really a UFP for the AP.
-	 */
-	if (dr == DUAL_ROLE_PROP_DR_DEVICE &&
-	    cros_ec_usb_power_type_is_wall_wart(power_type, role))
-		dr = DUAL_ROLE_PROP_DR_NONE;
+	if (!connected && info->connected) {
+		if (info->port) {
+			if (info->altmodes_registered) {
+				info->altmodes_registered = false;
+				typec_unregister_altmodes(&info->partner.dev);
+			}
+			typec_disconnect(info->port);
+		}
+		state_change = true;
+	} else if (connected && !info->connected) {
+		memset(&info->partner, 0, sizeof(info->partner));
+		info->con.vconn_role = vr;
+		info->con.data_role = dr;
+		info->con.pwr_role = pr;
+		info->con.pwr_opmode = pwr_opmode;
+		if (info->port)
+			typec_connect(info->port, &info->con);
+		state_change = true;
+	} else if (connected) {
+		if (vr != info->con.vconn_role) {
+			info->con.vconn_role = vr;
+			if (info->port)
+				typec_set_vconn_role(info->port, vr);
+			state_change = true;
+		}
+		if (dr != info->con.data_role) {
+			info->con.data_role = dr;
+			if (info->port)
+				typec_set_data_role(info->port, dr);
+			state_change = true;
+		}
+		if (pr != info->con.pwr_role) {
+			info->con.pwr_role = pr;
+			if (info->port)
+				typec_set_pwr_role(info->port, pr);
+			state_change = true;
+		}
+		if (pwr_opmode != info->con.pwr_opmode) {
+			info->con.pwr_opmode = pwr_opmode;
+			if (info->port)
+				typec_set_pwr_opmode(info->port, pwr_opmode);
+			state_change = true;
+		}
+	}
+	info->connected = connected;
 
-	if (info->dr != dr || info->pr != pr ||
-	    info->power_type != power_type) {
-		bool host_connected = false, device_connected = false;
+	if (connected)
+		extcon_cros_ec_register_altmodes(info);
 
-		dev_dbg(dev, "Type/Role switch! type = %s role = %s\n",
-			cros_ec_usb_power_type_string(power_type),
-			cros_ec_usb_role_string(dr));
-		info->dr = dr;
-		info->pr = pr;
-		info->power_type = power_type;
-		info->writeable = cros_ec_usb_role_is_writeable(role);
+	if (state_change) {
+		bool host_connected, device_connected;
 
-		if (dr == DUAL_ROLE_PROP_DR_DEVICE)
-			device_connected = true;
-		else if (dr == DUAL_ROLE_PROP_DR_HOST)
-			host_connected = true;
+		host_connected = connected && dr == TYPEC_HOST;
+		device_connected = connected && dr == TYPEC_DEVICE &&
+			!cros_ec_usb_power_type_is_wall_wart(power_type, role);
 
 		/* Set a wakelock if device is connected, otherwise release */
 		if (device_connected && !info->wakelock_held) {
@@ -342,209 +471,141 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 		extcon_set_cable_state_(info->edev, EXTCON_USB,
 					device_connected);
 		wake_up_all(&info->role_wait);
-		dual_role_instance_changed(info->drp_inst);
 	}
 	return 0;
 }
 
 static int extcon_cros_ec_event(struct notifier_block *nb,
-	unsigned long queued_during_suspend, void *_notify)
+				unsigned long event, void *_notify)
 {
 	struct cros_ec_extcon_info *info;
-	struct cros_ec_device *ec;
-	u32 host_event;
 
 	info = container_of(nb, struct cros_ec_extcon_info, notifier);
-	ec = info->ec;
 
-	host_event = cros_ec_get_host_event(ec);
-	if (host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU)) {
+#ifndef CONFIG_ACPI
+	event = cros_ec_get_host_event(info->ec);
+#endif
+	if (event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU)) {
 		extcon_cros_ec_detect_cable(info);
 		return NOTIFY_OK;
 	}
 	return NOTIFY_DONE;
 }
 
-static bool extcon_cros_ec_has_vconn(struct cros_ec_extcon_info *info)
+static int extcon_cros_ec_swap_role(struct cros_ec_extcon_info *info,
+				    u8 swap_cmd)
 {
-	int role;
-
-	role = cros_ec_usb_get_role(info);
-
-	return (role >= 0) && (role & PD_CTRL_RESP_ROLE_VCONN);
-}
-
-static int extcon_cros_ec_force_data_role(struct cros_ec_extcon_info *info,
-					   unsigned int new_dr)
-{
-	struct device *dev = info->dev;
 	struct ec_params_usb_pd_control pd_control;
 	struct ec_response_usb_pd_control_v1 resp;
 	int ret;
 
-	dev_info(dev, "Force Data Role to %d (from %d)\n", new_dr, info->dr);
-
-	if ((new_dr != DUAL_ROLE_PROP_DR_HOST) &&
-	    (new_dr != DUAL_ROLE_PROP_DR_DEVICE))
-		return -EINVAL;
-
-	if (new_dr == info->dr)
-		return 0;
-
 	pd_control.port = info->port_id;
 	pd_control.role = USB_PD_CTRL_ROLE_NO_CHANGE;
 	pd_control.mux = USB_PD_CTRL_MUX_NO_CHANGE;
-	pd_control.swap = USB_PD_CTRL_SWAP_DATA;
+	pd_control.swap = swap_cmd;
+
 	ret = cros_ec_pd_command(info, EC_CMD_USB_PD_CONTROL, 1,
 				 &pd_control, sizeof(pd_control),
 				 &resp, sizeof(resp));
-	dev_dbg(dev, "EC data swap to %s = %d\n",
-		new_dr == DUAL_ROLE_PROP_DR_HOST ? "dfp" : "ufp", ret);
 	if (ret < 0)
 		return ret;
 
-	/* wait for the swap to happen or timeout */
-	ret = wait_event_timeout(info->role_wait, new_dr == info->dr,
-				 DATA_SWAP_TIMEOUT);
-	dev_dbg(dev, "data swap %s role %s\n",
-		ret == 0 ? "timed out" : "succeeded", info->dr ? "UFP" : "DFP");
-
-	return ret == 0 ? -ETIMEDOUT : ret;
+	return 0;
 }
 
-static int extcon_cros_ec_force_power_role(struct cros_ec_extcon_info *info,
-					   unsigned int new_pr)
+static int extcon_cros_ec_vconn_set(const struct typec_capability *cap,
+				    enum typec_role role)
 {
-	struct device *dev = info->dev;
-	struct ec_params_charge_port_override p;
-	int ret;
-
-	dev_info(dev, "Force Power Role to %d (from %d)\n", new_pr, info->pr);
-
-	if (new_pr == info->pr)
-		return 0;
-
-	switch (new_pr) {
-	case DUAL_ROLE_PROP_PR_SRC:
-		p.override_port = OVERRIDE_DONT_CHARGE;
-		break;
-	case DUAL_ROLE_PROP_PR_SNK:
-		p.override_port = 0;
-		break;
-	case DUAL_ROLE_PROP_PR_NONE:
-	default:
-		return -EINVAL;
-	}
-
-	ret = cros_ec_pd_command(info, EC_CMD_PD_CHARGE_PORT_OVERRIDE, 0,
-				 &p, sizeof(p), NULL, 0);
-	dev_dbg(dev, "EC charge port override to %d = %d\n",
-		p.override_port, ret);
-	if (ret < 0)
-		return ret;
-
-	/* wait for the swap to happen or timeout */
-	ret = wait_event_timeout(info->role_wait, new_pr == info->pr,
-				 POWER_SWAP_TIMEOUT);
-	dev_dbg(dev, "power swap %s role %s\n",
-		ret == 0 ? "timed out" : "succeed", info->pr ? "SNK" : "SRC");
-
-	return ret == 0 ? -ETIMEDOUT : ret;
-}
-
-static int extcon_drp_get_prop(struct dual_role_phy_instance *inst,
-			enum dual_role_property prop,
-			unsigned int *val)
-{
-	struct cros_ec_extcon_info *info = dual_role_get_drvdata(inst);
+	struct cros_ec_extcon_info *info = typec_cap_to_info(cap);
 	int ret = 0;
 
-	if (!info)
-		return -EINVAL;
+	if (role != info->con.vconn_role) {
+		ret = extcon_cros_ec_swap_role(info, USB_PD_CTRL_SWAP_VCONN);
 
-	switch (prop) {
-	case DUAL_ROLE_PROP_MODE:
-		*val = info->pr == DUAL_ROLE_PROP_PR_SRC ?
-			DUAL_ROLE_PROP_MODE_DFP :
-			(info->pr == DUAL_ROLE_PROP_PR_SNK ?
-				DUAL_ROLE_PROP_MODE_UFP :
-				DUAL_ROLE_PROP_MODE_NONE);
-		break;
-	case DUAL_ROLE_PROP_PR:
-		*val = info->pr;
-		break;
-	case DUAL_ROLE_PROP_DR:
-		*val = info->dr;
-		break;
-	case DUAL_ROLE_PROP_VCONN_SUPPLY:
-		*val = extcon_cros_ec_has_vconn(info);
-		break;
-	default:
-		ret = -EINVAL;
+		/* wait for the swap to happen or timeout */
+		ret = wait_event_timeout(info->role_wait,
+					 role == info->con.vconn_role,
+					 POWER_SWAP_TIMEOUT);
+		if (ret == 0)
+			ret = -ETIMEDOUT;
 	}
 
 	return ret;
 }
 
-static int extcon_drp_is_writeable(struct dual_role_phy_instance *inst,
-				enum dual_role_property prop)
+static int extcon_cros_ec_dr_set(const struct typec_capability *cap,
+				 enum typec_data_role data)
 {
-	struct cros_ec_extcon_info *info = dual_role_get_drvdata(inst);
-
-	if (info)
-		return info->writeable & (1 << prop);
-	else /* Not initialized yet */
-		return (prop == DUAL_ROLE_PROP_PR) ||
-		       (prop == DUAL_ROLE_PROP_DR);
-}
-
-static int extcon_drp_set_prop(struct dual_role_phy_instance *inst,
-				enum dual_role_property prop,
-				const unsigned int *val)
-{
-	struct cros_ec_extcon_info *info = dual_role_get_drvdata(inst);
+	struct cros_ec_extcon_info *info = typec_cap_to_info(cap);
 	int ret = 0;
 
-	if (!info)
-		return -EINVAL;
+	if (data != info->con.data_role) {
+		ret = extcon_cros_ec_swap_role(info, USB_PD_CTRL_SWAP_DATA);
 
-	switch (prop) {
-	case DUAL_ROLE_PROP_PR:
-		ret = extcon_cros_ec_force_power_role(info, *val);
-		break;
-	case DUAL_ROLE_PROP_DR:
-		ret = extcon_cros_ec_force_data_role(info, *val);
-		break;
-	case DUAL_ROLE_PROP_MODE:
-	case DUAL_ROLE_PROP_VCONN_SUPPLY:
-	default:
-		ret = -EINVAL;
+		/* wait for the swap to happen or timeout */
+		ret = wait_event_timeout(info->role_wait,
+					 data == info->con.data_role,
+					 DATA_SWAP_TIMEOUT);
+		if (ret == 0)
+			ret = -ETIMEDOUT;
 	}
 
 	return ret;
 }
 
-static enum dual_role_property extcon_drp_properties[] = {
-	DUAL_ROLE_PROP_MODE,
-	DUAL_ROLE_PROP_PR,
-	DUAL_ROLE_PROP_DR,
-	DUAL_ROLE_PROP_VCONN_SUPPLY,
+static int extcon_cros_ec_pr_set(const struct typec_capability *cap,
+				 enum typec_role role)
+{
+	struct cros_ec_extcon_info *info = typec_cap_to_info(cap);
+	int ret = 0;
+
+	if (role != info->con.pwr_role) {
+		ret = extcon_cros_ec_swap_role(info, USB_PD_CTRL_SWAP_POWER);
+
+		/* wait for the swap to happen or timeout */
+		ret = wait_event_timeout(info->role_wait,
+					 role == info->con.pwr_role,
+					 POWER_SWAP_TIMEOUT);
+		if (ret == 0)
+			ret = -ETIMEDOUT;
+	}
+
+	return ret;
+}
+
+static struct extcon_cros_ec_config chell_board_config = {
+	.type = TYPEC_PORT_DRP,
 };
 
-static struct dual_role_phy_desc extcon_drp_desc = {
-		.name = "otg_default",
-		.supported_modes = DUAL_ROLE_SUPPORTED_MODES_DFP_AND_UFP,
-		.properties = extcon_drp_properties,
-		.num_properties = ARRAY_SIZE(extcon_drp_properties),
-		.get_property = extcon_drp_get_prop,
-		.set_property = extcon_drp_set_prop,
-		.property_is_writeable = extcon_drp_is_writeable,
+static const struct dmi_system_id extcon_cros_ec_dmi_table[] = {
+	{
+		.ident = "Chell",
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "Hewlett-Packard"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Chell"),
+		},
+		.driver_data = &chell_board_config,
+	},
+	{ }
 };
+
+static int extcon_cros_ec_parse_config(struct cros_ec_extcon_info *info)
+{
+	const struct dmi_system_id *id;
+
+	id = dmi_first_match(extcon_cros_ec_dmi_table);
+	if (!id || !id->driver_data)
+		return -ENODEV;
+
+	info->config = id->driver_data;
+
+	return 0;
+}
 
 static int extcon_cros_ec_probe(struct platform_device *pdev)
 {
-	struct cros_ec_extcon_info *info;
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
+	struct cros_ec_extcon_info *info;
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
 	int numports, ret;
@@ -565,8 +626,10 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 			return ret;
 		}
 		info->port_id = port;
+		info->config = &chell_board_config;	/* FIXME */
 	} else {
 		info->port_id = pdev->id;
+		extcon_cros_ec_parse_config(info);
 	}
 
 	numports = cros_ec_pd_get_num_ports(info);
@@ -576,8 +639,9 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		return numports;
 	}
 
-	if (numports < info->port_id) {
-		dev_err(dev, "This system only supports %d ports\n", numports);
+	if (numports <= info->port_id) {
+		dev_err(dev, "This system only supports %d ports (port ID = %d)\n",
+			numports, info->port_id);
 		return -ENODEV;
 	}
 
@@ -593,18 +657,24 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	info->dr = DUAL_ROLE_PROP_DR_NONE;
-	info->pr = DUAL_ROLE_PROP_PR_NONE;
+	info->connected = false;
 	init_waitqueue_head(&info->role_wait);
 
 	platform_set_drvdata(pdev, info);
 
-	if (IS_ENABLED(CONFIG_DUAL_ROLE_USB_INTF)) {
-		struct dual_role_phy_instance *inst;
+	if (info->config) {
+		info->caps.type = info->config->type;
+		info->caps.usb_pd = 1;
+		info->caps.dr_set = extcon_cros_ec_dr_set;
+		info->caps.pr_set = extcon_cros_ec_pr_set;
+		info->caps.vconn_set = extcon_cros_ec_vconn_set;
+		info->caps.alt_modes = NULL;	/* XXX get from EC */
 
-		inst = devm_dual_role_instance_register(dev, &extcon_drp_desc);
-		inst->drv_data = info;
-		info->drp_inst = inst;
+		info->con.partner = &info->partner;
+
+		info->port = typec_register_port(dev, &info->caps);
+		if (IS_ERR(info->port))
+			return PTR_ERR(info->port);
 	}
 
 	/* Initialize wakelock to hold off suspend when USB is attached */
@@ -621,25 +691,29 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 
 	/* Get PD events from the EC */
 	info->notifier.notifier_call = extcon_cros_ec_event;
+
+#ifdef CONFIG_ACPI
+	ret = blocking_notifier_chain_register(&cros_ec_pd_notifier,
+					       &info->notifier);
+#else
 	ret = blocking_notifier_chain_register(&info->ec->event_notifier,
 					       &info->notifier);
+#endif
 	if (ret < 0)
 		dev_warn(dev, "failed to register notifier\n");
 
 	return 0;
 }
 
-
 static int extcon_cros_ec_remove(struct platform_device *pdev)
 {
 	struct cros_ec_extcon_info *info = platform_get_drvdata(pdev);
-	struct device *dev = &pdev->dev;
-
-	if (IS_ENABLED(CONFIG_DUAL_ROLE_USB_INTF))
-		devm_dual_role_instance_unregister(dev, info->drp_inst);
 
 	blocking_notifier_chain_unregister(&info->ec->event_notifier,
 					   &info->notifier);
+
+	if (info->port)
+		typec_unregister_port(info->port);
 
 	if (info->wakelock_held)
 		wake_unlock(&info->wakelock);

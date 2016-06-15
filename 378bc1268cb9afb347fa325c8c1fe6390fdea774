@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_700a50c6",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T09:06:31Z",
+      "side": 1,
+      "message": "Yes, it works if putting the arch_setup_dma_ops() before dma_coerce_mask_and_coherent().",
+      "parentUuid": "54b8753d_d0a05c0e",
+      "range": {
+        "startLine": 813,
+        "startChar": 0,
+        "endLine": 814,
+        "endChar": 53
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_7061b0ec",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -312,6 +336,30 @@
       "side": 1,
       "message": "I\u0027ll try.",
       "parentUuid": "54b8753d_f0412046",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 842,
+        "endChar": 2
+      },
+      "revId": "378bc1268cb9afb347fa325c8c1fe6390fdea774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d0333ca1",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T09:06:31Z",
+      "side": 1,
+      "message": "Tried but failed.\nThe iommu_group_get_for_dev() calls iommu_ops-\u003edevice_group(), but rk iommu doesn\u0027t implement this callback.",
+      "parentUuid": "54b8753d_30a60828",
       "range": {
         "startLine": 831,
         "startChar": 0,

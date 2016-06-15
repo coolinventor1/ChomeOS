@@ -275,7 +275,7 @@ static unsigned int cros_ec_usb_role_is_writeable(unsigned int role)
 	return write_mask;
 }
 
-static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
+static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 {
 	struct device *dev = info->dev;
 	int role, power_type;
@@ -285,14 +285,14 @@ static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 	if (power_type < 0) {
 		dev_err(dev, "failed getting power type err = %d\n",
 			power_type);
-		return;
+		return power_type;
 	}
 
 	role = cros_ec_usb_get_role(info);
 	if (role < 0) {
 		if (role != -ENOTCONN) {
 			dev_err(dev, "failed getting role err = %d\n", role);
-			return;
+			return role;
 		}
 		dr = DUAL_ROLE_PROP_DR_NONE;
 		pr = DUAL_ROLE_PROP_PR_NONE;
@@ -344,6 +344,7 @@ static void extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info)
 		wake_up_all(&info->role_wait);
 		dual_role_instance_changed(info->drp_inst);
 	}
+	return 0;
 }
 
 static int extcon_cros_ec_event(struct notifier_block *nb,
@@ -607,20 +608,24 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		info->drp_inst = inst;
 	}
 
-	/* Get PD events from the EC */
-	info->notifier.notifier_call = extcon_cros_ec_event;
-	ret = blocking_notifier_chain_register(&info->ec->event_notifier,
-					       &info->notifier);
-	if (ret < 0)
-		dev_warn(dev, "failed to register notifier\n");
-
 	/* Initialize wakelock to hold off suspend when USB is attached */
 	wake_lock_init(&info->wakelock, WAKE_LOCK_SUSPEND,
 		       dev_name(&pdev->dev));
 	info->wakelock_held = false;
 
 	/* Perform initial detection */
-	extcon_cros_ec_detect_cable(info);
+	ret = extcon_cros_ec_detect_cable(info);
+	if (ret < 0) {
+		dev_err(dev, "failed to detect initial cable state\n");
+		return ret;
+	}
+
+	/* Get PD events from the EC */
+	info->notifier.notifier_call = extcon_cros_ec_event;
+	ret = blocking_notifier_chain_register(&info->ec->event_notifier,
+					       &info->notifier);
+	if (ret < 0)
+		dev_warn(dev, "failed to register notifier\n");
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_2b8df1ec",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-15T22:28:55Z",
+      "side": 1,
+      "message": "Needs \"EXPORT_SYMBOL(cros_ec_suspend);\"",
+      "revId": "c335e4517f355f65ae578c595fb0da9eb503b485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

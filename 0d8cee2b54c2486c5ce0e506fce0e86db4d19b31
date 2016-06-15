@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_f0476007",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T08:13:41Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "54b8753d_d0797c6a",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_b0df9873",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 20
@@ -47,6 +65,24 @@
       "writtenOn": "2016-06-15T07:14:17Z",
       "side": 1,
       "message": "Is there any reason to set the dev to virtual device in particular?",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_705c10da",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T08:13:41Z",
+      "side": 1,
+      "message": "I thought the VOP may be disabled when DRM still enable.\nBut, seems like either iommu should work, right?",
+      "parentUuid": "54b8753d_b0df9873",
       "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -81,6 +117,30 @@
       "writtenOn": "2016-06-15T07:14:17Z",
       "side": 1,
       "message": "Hmm, this is not quite valid, because there might be still other devices attached to this domain.",
+      "range": {
+        "startLine": 975,
+        "startChar": 0,
+        "endLine": 975,
+        "endChar": 24
+      },
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_50590ce8",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-15T08:13:41Z",
+      "side": 1,
+      "message": "Right, but when the rk_domain-\u003edev can be cleared?",
+      "parentUuid": "54b8753d_f0e92021",
       "range": {
         "startLine": 975,
         "startChar": 0,

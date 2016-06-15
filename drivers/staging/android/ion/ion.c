@@ -1335,7 +1335,8 @@ static void ion_dma_buf_release(struct dma_buf *dmabuf)
 	ion_buffer_put(buffer);
 }
 
-static int ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+static int ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf, size_t start,
+					size_t len,
 					enum dma_data_direction direction)
 {
 	struct ion_buffer *buffer = dmabuf->priv;
@@ -1353,7 +1354,8 @@ static int ion_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
 	return PTR_ERR_OR_ZERO(vaddr);
 }
 
-static void ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+static void ion_dma_buf_end_cpu_access(struct dma_buf *dmabuf, size_t start,
+				       size_t len,
 				       enum dma_data_direction direction)
 {
 	struct ion_buffer *buffer = dmabuf->priv;
@@ -1428,7 +1430,7 @@ static void *ion_dma_buf_kmap(struct dma_buf *dmabuf, unsigned long offset)
 	struct ion_buffer *buffer = dmabuf->priv;
 
 	/* FIXME: .begin_cpu_access was wrongly implemented */
-	if (ion_dma_buf_begin_cpu_access(dmabuf, DMA_NONE))
+	if (ion_dma_buf_begin_cpu_access(dmabuf, 0, 0, DMA_NONE))
 		return NULL;
 
 	return buffer->vaddr + offset * PAGE_SIZE;
@@ -1438,7 +1440,7 @@ static void ion_dma_buf_kunmap(struct dma_buf *dmabuf, unsigned long offset,
 			       void *ptr)
 {
 	/* FIXME: .end_cpu_access was wronlgy implemented */
-	ion_dma_buf_end_cpu_access(dmabuf, DMA_NONE);
+	ion_dma_buf_end_cpu_access(dmabuf, 0, 0, DMA_NONE);
 }
 
 static void *ion_dma_buf_vmap(struct dma_buf *dmabuf)

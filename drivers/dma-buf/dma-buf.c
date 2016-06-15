@@ -306,7 +306,6 @@ static long dma_buf_ioctl(struct file *file,
 	struct dma_buf *dmabuf;
 	struct dma_buf_sync sync;
 	enum dma_data_direction direction;
-	int ret;
 
 	dmabuf = file->private_data;
 
@@ -333,11 +332,11 @@ static long dma_buf_ioctl(struct file *file,
 		}
 
 		if (sync.flags & DMA_BUF_SYNC_END)
-			ret = dma_buf_end_cpu_access(dmabuf, direction);
+			dma_buf_end_cpu_access(dmabuf, direction);
 		else
-			ret = dma_buf_begin_cpu_access(dmabuf, direction);
+			dma_buf_begin_cpu_access(dmabuf, direction);
 
-		return ret;
+		return 0;
 	default:
 		return -ENOTTY;
 	}
@@ -657,17 +656,13 @@ EXPORT_SYMBOL_GPL(dma_buf_begin_cpu_access);
  *
  * This call must always succeed.
  */
-int dma_buf_end_cpu_access(struct dma_buf *dmabuf,
-			   enum dma_data_direction direction)
+void dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+			    enum dma_data_direction direction)
 {
-	int ret = 0;
-
 	WARN_ON(!dmabuf);
 
 	if (dmabuf->ops->end_cpu_access)
-		ret = dmabuf->ops->end_cpu_access(dmabuf, direction);
-
-	return ret;
+		dmabuf->ops->end_cpu_access(dmabuf, direction);
 }
 EXPORT_SYMBOL_GPL(dma_buf_end_cpu_access);
 

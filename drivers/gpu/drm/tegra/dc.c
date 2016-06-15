@@ -1444,8 +1444,21 @@ static void tegra_dc_finish_page_flip(struct tegra_dc *dc)
 
 	spin_lock_irqsave(&drm->event_lock, flags);
 
-	if (!fb || !crtc->state->event)
+	if (!crtc->state->event)
 		goto out;
+
+	/*
+	 * If we're supposed to be disabled, but have a pending event, issue the
+	 * event and exit.
+	 */
+	if (!fb) {
+		if (dc->event) {
+			drm_crtc_send_vblank_event(crtc, dc->event);
+			dc->event = NULL;
+		}
+		crtc->state->event = NULL;
+		goto out;
+	}
 
 	bo = tegra_fb_get_plane(fb, 0);
 

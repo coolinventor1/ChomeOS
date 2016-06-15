@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_d0c33cf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T06:12:41Z",
+      "side": 1,
+      "message": "s/fix coding style/address review comments/\n\nI believe some comments are not about style.",
+      "revId": "b660150771cbfe520de3a3d58233906166fea7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_30b9e890",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T06:12:41Z",
+      "side": 1,
+      "message": "s/Rearragne/Rearrange/",
+      "revId": "b660150771cbfe520de3a3d58233906166fea7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_9057f413",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T06:12:41Z",
+      "side": 1,
+      "message": "This line is not needed. In v4l2-mem2mem.c, v4l2_m2m_streamoff()-\u003ev4l2_m2m_cancel_job()-\u003emtk_mdp_m2m_job_abort(). When mtk_mdp_m2m_stop_streaming is called, job has been aborted.\n\nMerge mtk_mdp_ctx_abort() into mtk_mdp_m2m_job_abort().",
+      "revId": "b660150771cbfe520de3a3d58233906166fea7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_505e2c2a",
+        "filename": "drivers/media/platform/mtk-mdp/mtk_mdp_m2m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-06-15T06:12:41Z",
+      "side": 1,
+      "message": "I don\u0027t feel abort is very necessary. The odds of code running between line 557-568 is low. m2m will not schedule another work after abort. We can simply finish this work. The code can be much simplified. How about removing MTK_MDP_CTX_STOP_REQ, MTK_MDP_CTX_ABORT and all related code? mtk_mdp_m2m_job_abort can be removed, too.",
+      "revId": "b660150771cbfe520de3a3d58233906166fea7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_9096d4b6",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "nit: The error could be a bit more meaningful, for example:\n\n\"DMA mapping error while allocating page table\\n\"",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d0797c6a",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "I think this change should go to the patch adding this function. I guess squash error?",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_b0df9873",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "Is there any reason to set the dev to virtual device in particular?",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_108ca497",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "nit: A blank line here would be nice.",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_f0e92021",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "Hmm, this is not quite valid, because there might be still other devices attached to this domain.",
+      "range": {
+        "startLine": 975,
+        "startChar": 0,
+        "endLine": 975,
+        "endChar": 24
+      },
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_90e4144b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d0ee9c26",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "No need to set them explicitly, because kzalloc() is used.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 23
+      },
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_30d44854",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we can have a case when rk_domain-\u003edt is NULL, because rk_iommu_domain_alloc() always allocates it using get_zeroed_page().",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_70ded073",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "dma_unmap_single() should be called here for each page table.",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_10d14464",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-15T07:14:17Z",
+      "side": 1,
+      "message": "dma_unmap_single() should be called her for rk_domain-\u003edt_dma, if mapped.",
+      "revId": "0d8cee2b54c2486c5ce0e506fce0e86db4d19b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

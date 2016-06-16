@@ -22,6 +22,29 @@
       "revId": "55dd62f95a0f548bbaf026a9b1e69d0861d6328f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d37866af",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-16T02:16:48Z",
+      "side": 1,
+      "message": "Don\u0027t use white space",
+      "range": {
+        "startLine": 198,
+        "startChar": 14,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "55dd62f95a0f548bbaf026a9b1e69d0861d6328f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

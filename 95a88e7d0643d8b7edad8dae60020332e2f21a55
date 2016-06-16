@@ -70,6 +70,30 @@
       "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "346221c1_9a21c905",
+        "filename": "arch/arm64/configs/kasan.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000853
+      },
+      "writtenOn": "2016-06-16T18:06:32Z",
+      "side": 1,
+      "message": "Ah, I see.\nI took all these options verbatim from the description of USE\u003dpcserial flag in chromiumos-overlay/eclass/cros-kernel2.eclass\nI thought it will be cleaner to do so, because in the case that file changes the diff will be immediately applicable to kasan.config. If you think it\u0027s better to leave only the options that really matter for ARM64, I can do so.\n\nRegarding dragon_defconfig - only CONFIG_SERIAL_8250\u003dy and CONFIG_SERIAL_8250_CONSOLE\u003dy are present, CONFIG_SERIAL_8250_DW\u003dy and CONFIG_SERIAL_8250_PCI\u003dy are missing.\n\nI\u0027ll check once again whether I need any of these options.",
+      "parentUuid": "3406a1d0_03a1f10f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

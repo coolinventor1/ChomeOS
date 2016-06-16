@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09534428_869f8a64",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-16T21:06:39Z",
+      "side": 1,
+      "message": "Setting this in the suspend_noirq callback is a race condition. Specifically:\n\ndpm_suspend_noirq\nsuspend_device_irqs\n\u003cthis callback\u003e\n\nThis might work on x86 since the interrupt controller will replay the irq automatically, but that might not be the case on other devices.\n\nWhy were these changed to noirq callbacks in the first place? If it\u0027s required, we should at least call enable_irq_wake in an earlier callback.",
+      "revId": "fe685687fe19f57ba3364be22a3eaca74f3c5f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

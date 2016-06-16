@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_112c9cf6",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-16T00:47:10Z",
+      "side": 1,
+      "message": "The conflict here happens because this series does not currently include a backport of a4675fbc4a7a \"Replace timers with utilization update callbacks\" which replaced wrmsrl_on_cpu() by a mere wrmsrl() for Core (and not for Atom above)",
+      "revId": "c19e23f7a079812d340f5fa38c905ab8001f6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_d1f6a46c",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-16T00:47:10Z",
+      "side": 1,
+      "message": "Since we don\u0027t include \"a4675fbc4a7a Replace timers with utilization update callbacks\" (see above) shouldn\u0027t we have wrmsrl_on_cpu() here? Or more simply, just include a backport of a4675fbc4a7a. It removes the git conflict above and does not introduce any new one.",
+      "revId": "c19e23f7a079812d340f5fa38c905ab8001f6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

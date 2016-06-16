@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_266408fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-16T00:45:48Z",
+      "side": 1,
+      "message": "Not FROMLIST anymore but now a BACKPORT: of 41bad47f7648 in the maintainer\u0027s \"linux-next\" branch:\nhttp://git.kernel.org/cgit/linux/kernel/git/rafael/linux-pm.git/log/?h\u003df37ddd642031\n\nWhile at it you may want to add: 970442c599b Introduce macros for Intel family numbers and make it a conflict-free  UPSTREAM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b641e76480e22558e4687f58758172fa840141e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "143ad6e687e1438d3e0c627b6b88e9752c9aa703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_518f348e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-16T21:18:43Z",
+      "side": 1,
+      "message": "I meant cherry-pick -x of course.",
+      "parentUuid": "748739d2_6a6a2bd8",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "143ad6e687e1438d3e0c627b6b88e9752c9aa703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

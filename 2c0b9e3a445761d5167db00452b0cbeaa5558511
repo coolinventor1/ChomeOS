@@ -46,6 +46,30 @@
       "revId": "2c0b9e3a445761d5167db00452b0cbeaa5558511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_7116b89b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15274,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-16T00:19:24Z",
+      "side": 1,
+      "message": "oh, and below you are testing equality between \"connector-\u003ebase.encoder \u003d \u0026connector-\u003eencoder-\u003ebase;\" and \"encoder \u003d connector-\u003eencoder;\" I see!",
+      "parentUuid": "3406a1d0_5136144a",
+      "range": {
+        "startLine": 15274,
+        "startChar": 8,
+        "endLine": 15274,
+        "endChar": 12
+      },
+      "revId": "2c0b9e3a445761d5167db00452b0cbeaa5558511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

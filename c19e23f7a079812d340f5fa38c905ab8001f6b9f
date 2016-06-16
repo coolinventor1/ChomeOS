@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3406a1d0_7686a979",
+        "filename": "drivers/cpufreq/intel_pstate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2016-06-16T18:57:02Z",
+      "side": 1,
+      "message": "This change \"intel_pstate: Do not call wrmsrl_on_cpu() with disabled interrupts\" was picked up since there was a build error due to undeclared core_get_val and get_val from the next change in this series (https://chromium-review.googlesource.com/#/c/352306/4)\n\nHad a discussion with Srinivas and he suggested to use set and core_set_pstate instead and drop this change altogether. Will be doing that in the next revision.",
+      "parentUuid": "3406a1d0_112c9cf6",
+      "revId": "c19e23f7a079812d340f5fa38c905ab8001f6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3406a1d0_d1f6a46c",
         "filename": "drivers/cpufreq/intel_pstate.c",
         "patchSetId": 4

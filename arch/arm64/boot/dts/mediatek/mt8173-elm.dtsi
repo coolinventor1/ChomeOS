@@ -130,6 +130,10 @@
 	/delete-node/pins_wp;
 };
 
+&ps8640_fixed_1v2 {
+	regulator-enable-ramp-delay = <2000>;
+};
+
 &pio {
 	/delete-node/anx7814_pins;
 	/delete-node/rt5514_irq;

@@ -94,6 +94,30 @@
       "revId": "2c0b9e3a445761d5167db00452b0cbeaa5558511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_7144f887",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15274,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-06-16T00:21:54Z",
+      "side": 1,
+      "message": "yep, that\u0027s how you test that is *really* *really* equal, instead of those weak-ass \u003d\u003d checks!",
+      "parentUuid": "3406a1d0_7116b89b",
+      "range": {
+        "startLine": 15274,
+        "startChar": 8,
+        "endLine": 15274,
+        "endChar": 12
+      },
+      "revId": "2c0b9e3a445761d5167db00452b0cbeaa5558511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

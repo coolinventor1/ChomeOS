@@ -22,6 +22,30 @@
       "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b49451c2_5e61f1eb",
+        "filename": "arch/arm64/configs/kasan.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000853
+      },
+      "writtenOn": "2016-06-16T17:25:51Z",
+      "side": 1,
+      "message": "These config switches are needed to enable the serial console on Ryu. Without them I don\u0027t see any output in /dev/ttyUSB1.",
+      "parentUuid": "3406a1d0_43292994",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "54b8753d_b30b22ce",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T09:44:47Z",
+      "side": 1,
+      "message": "This should be named mtk_dsi_phy_timconfig()",
+      "range": {
+        "startLine": 161,
+        "startChar": 12,
+        "endLine": 161,
+        "endChar": 29
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_93109efd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T09:44:47Z",
+      "side": 1,
+      "message": "These should all be mtk_dsi_*()",
+      "range": {
+        "startLine": 256,
+        "startChar": 12,
+        "endLine": 256,
+        "endChar": 34
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_b334c28d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T09:44:47Z",
+      "side": 1,
+      "message": "Why bother if we are about to disable and power off dsi?\n\nAlso, these don\u0027t belong here.\n\nmtk_output_dsi_enable() does:\n\n  mtk_dsi_poweron(dsi);\n\n  dsi_rxtx_control(dsi);\n  dsi_clk_ulp_mode_leave(dsi);\n  dsi_lane0_ulp_mode_leave(dsi);\n  dsi_clk_hs_mode(dsi, 0);\n  dsi_set_mode(dsi);\n\n  dsi_ps_control_vact(dsi);\n  dsi_config_vdo_timing(dsi);\n  dsi_set_mode(dsi);\n  dsi_clk_hs_mode(dsi, 1);\n\n  mtk_dsi_start(dsi);\n\nSo, for our sanity, the dsi_clk_ulp_mode_leave() should be in mtk_output_dsi_disable():\n\n  // mtk_dsi_stop(dsi);\n  /* if there is a start, shouldn\u0027t there be a stop:\n     writel(0, dsi-\u003eregs + DSI_START); */\n  \n  dsi_lane0_ulp_mode_enter(dsi);\n  dsi_clk_ulp_mode_enter(dsi);\n\n  mtk_dsi_poweroff(dsi);",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 29
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_9339be85",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T09:44:47Z",
+      "side": 1,
+      "message": "mtk_dsi_poweron() does:\n\n  clk_prepare_enable(dsi-\u003ehs_clk);\n  clk_prepare_enable(dsi-\u003eengine_clk);\n  clk_prepare_enable(dsi-\u003edigital_clk);\n  mtk_dsi_enable(dsi);\n  mtk_dsi_reset(dsi);\n  mtk_dsi_phy_timconfig(dsi);\n  phy_power_on(dsi-\u003ephy);\n\nSo, for our sanity, mtk_dsi_poweroff() should do the inverse:\n\n  phy_power_off();\n  mtk_dsi_disable(dsi);\n\n  clk_disable_unprepare(dsi-\u003edigital_clk);\n  clk_disable_unprepare(dsi-\u003eengine_clk);\n  clk_disable_unprepare(dsi-\u003ehs_clk);",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 36
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_d31a2619",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T09:44:47Z",
+      "side": 1,
+      "message": "phy_power_off() is in mtk_dsi_poweroff()\nSo, phy_power_on() should be in mtk_dsi_poweron()\n\nAlso, you should probably check errors from phy_poewr_on().",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 487,
+        "endChar": 13
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54b8753d_f3600a8f",
         "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
         "patchSetId": 7

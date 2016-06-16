@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3406a1d0_6ccfff5b",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-16T01:32:36Z",
+      "side": 0,
+      "message": "you might still want to toggle the gpio, in case it starts high, for example on boot?",
+      "revId": "6f4e0572494a3b92049e200506d2777b90a4d4c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

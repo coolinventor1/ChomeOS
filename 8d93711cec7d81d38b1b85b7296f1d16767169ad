@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_f3600a8f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_mipi_tx.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-16T08:47:48Z",
+      "side": 1,
+      "message": "If this is really the right thing to do, then just rename mtk_mipi_tx_power_on_signal to mtk_mipi_tx_power_on(), and remove this extra useless layer.\n\nSame for \"power_off\".",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 1
+      },
+      "revId": "8d93711cec7d81d38b1b85b7296f1d16767169ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

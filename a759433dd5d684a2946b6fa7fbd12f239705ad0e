@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b8753d_739a5a28",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-16T01:55:30Z",
+      "side": 1,
+      "message": "Don\u0027t use white space.",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "a759433dd5d684a2946b6fa7fbd12f239705ad0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_539756fe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 150
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-16T01:55:30Z",
+      "side": 1,
+      "message": "Don\u0027t use white space.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 10
+      },
+      "revId": "a759433dd5d684a2946b6fa7fbd12f239705ad0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_138dceec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 150
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-16T01:55:30Z",
+      "side": 1,
+      "message": "Didn\u0027t modify it.",
+      "range": {
+        "startLine": 154,
+        "startChar": 34,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "a759433dd5d684a2946b6fa7fbd12f239705ad0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

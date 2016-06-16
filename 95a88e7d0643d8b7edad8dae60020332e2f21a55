@@ -46,6 +46,30 @@
       "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3406a1d0_03a1f10f",
+        "filename": "arch/arm64/configs/kasan.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-06-16T17:29:15Z",
+      "side": 1,
+      "message": "Err... sorry, the 8250 options are applicable, yes, but the PARPORT ones are not.  Also, aren\u0027t these already enabled in dragon_defconfig?",
+      "parentUuid": "b49451c2_5e61f1eb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "95a88e7d0643d8b7edad8dae60020332e2f21a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

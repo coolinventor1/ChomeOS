@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_5372b663",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-06-16T09:38:06Z",
+      "side": 1,
+      "message": "sorry to misspell, it should be \"Speaker\".",
+      "parentUuid": "3406a1d0_cccd6b3b",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "b3029c96fa9934b89f818a49c6ffed2425c49653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3406a1d0_6c441f88",
         "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "54b8753d_3300d2a6",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-06-16T09:38:06Z",
+      "side": 1,
+      "message": "Yes, to switch codec devices should be via UCM, but the audio user space is not already, I just use them to test switch devices.\n\nI will remove these enable/disable pin on next patch that will be sent to upstream.",
+      "parentUuid": "3406a1d0_6c441f88",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 25
+      },
+      "revId": "b3029c96fa9934b89f818a49c6ffed2425c49653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3406a1d0_8c47f38c",
         "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2016-06-16T01:56:48Z",
       "side": 1,
       "message": "Commented on this upstream, but I think this also needs SND_JACK_LINEOUT?",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 26
+      },
+      "revId": "b3029c96fa9934b89f818a49c6ffed2425c49653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54b8753d_13fdceba",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-06-16T09:38:06Z",
+      "side": 1,
+      "message": "Yes, needs SND_JACK_LINEOUT.",
+      "parentUuid": "3406a1d0_8c47f38c",
       "range": {
         "startLine": 204,
         "startChar": 7,

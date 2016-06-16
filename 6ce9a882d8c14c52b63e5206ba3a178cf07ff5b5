@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "09534428_a9d499f0",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-16T22:12:47Z",
+      "side": 1,
+      "message": "Ah I see now! Fixed, thanks for the example.",
+      "parentUuid": "4f0b7c18_5b76f7f4",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 2
+      },
+      "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83c4707e_d96853e5",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 1
@@ -102,6 +126,24 @@
       "side": 1,
       "message": "Yes, I think this should be \u0027\u003e\u0027 but may warrant a separate patch since this just affects performance.",
       "parentUuid": "83c4707e_d96853e5",
+      "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09534428_89d1dd00",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-16T22:12:47Z",
+      "side": 1,
+      "message": "Actually this if statement is now redundant anyway so I merged it into the for loop.",
+      "parentUuid": "038b20a4_4032f0df",
       "revId": "6ce9a882d8c14c52b63e5206ba3a178cf07ff5b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

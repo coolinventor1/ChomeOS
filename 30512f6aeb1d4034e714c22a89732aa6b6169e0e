@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09534428_358c7a4e",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-17T16:16:08Z",
+      "side": 1,
+      "message": "I\u0027m not seeing any reference to this compatible string in the source code. Is there another patch that depends on this one?",
+      "revId": "30512f6aeb1d4034e714c22a89732aa6b6169e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

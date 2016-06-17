@@ -914,6 +914,12 @@ ap_i2c_audio: &i2c8 {
 &spi5 {
 	status = "okay";
 
+	spi_test@10 {
+		compatible = "slt,spi_test_bus5_cs0";
+		reg = <0>;
+		spi-max-frequency = <25000000>;
+	};
+
 	cros_ec: ec@0 {
 		compatible = "google,cros-ec-spi";
 		reg = <0>;

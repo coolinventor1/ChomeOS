@@ -913,14 +913,14 @@ static void analogix_dp_commit(struct analogix_dp_device *dp)
 	if (ret)
 		dev_err(dp->dev, "unable to config video\n");
 
+	/* Enable video */
+	analogix_dp_start_video(dp);
+
 	/* Safe to enable the panel now */
 	if (dp->plat_data->panel) {
 		if (drm_panel_enable(dp->plat_data->panel))
 			DRM_ERROR("failed to enable the panel\n");
 	}
-
-	/* Enable video */
-	analogix_dp_start_video(dp);
 }
 
 int analogix_dp_get_modes(struct drm_connector *connector)

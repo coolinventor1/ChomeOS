@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09afc462_264c762d",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T14:16:55Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this anymore, since DRM will no longer be a virtual master.",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 778,
+        "endChar": 14
+      },
+      "revId": "a440fa82bb71cd9b62db0328480b2b79c6c2fe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_c65002c0",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T14:16:55Z",
+      "side": 1,
+      "message": "I believe we don\u0027t need this either now.",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 829,
+        "endChar": 24
+      },
+      "revId": "a440fa82bb71cd9b62db0328480b2b79c6c2fe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

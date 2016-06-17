@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09afc462_a66dc61b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:51Z",
+      "side": 1,
+      "message": "nit: If we make this function take a pointer to struct rk_iommu_domain instead, we can eliminate \"\u0026[...]-\u003epdev-\u003edev\" from all the calls to it.",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 52
+      },
+      "revId": "a9a5564f5345f52d4a7f60e3a33cb8923f6cf08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_465ad26c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:51Z",
+      "side": 1,
+      "message": "typo? iommu_dma_init_domain (Also the convention is to suffix function names with \"()\").",
+      "range": {
+        "startLine": 941,
+        "startChar": 43,
+        "endLine": 941,
+        "endChar": 64
+      },
+      "revId": "a9a5564f5345f52d4a7f60e3a33cb8923f6cf08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_665fce5b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:51Z",
+      "side": 1,
+      "message": "Hmm, this condition looks wrong, making it call dma_unmap_single() only if dt_dma is zero.\n\nActually we don\u0027t need to check any condition here, because domain_alloc always maps the dt.",
+      "revId": "a9a5564f5345f52d4a7f60e3a33cb8923f6cf08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

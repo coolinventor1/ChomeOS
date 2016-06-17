@@ -16,6 +16,24 @@
       "revId": "fe685687fe19f57ba3364be22a3eaca74f3c5f5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_c6bd621c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-06-17T11:17:30Z",
+      "side": 1,
+      "message": "suspend_noirq was used to send the host command late in the kernel sleep cycle since EC uses it for its transition. It was not really needed - changed the callbacks.",
+      "parentUuid": "09534428_869f8a64",
+      "revId": "fe685687fe19f57ba3364be22a3eaca74f3c5f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

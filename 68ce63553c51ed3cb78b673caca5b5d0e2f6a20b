@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09afc462_46cdf23b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:45:36Z",
+      "side": 1,
+      "message": "Yeah, I missed it this time.",
+      "parentUuid": "09afc462_4673b202",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 835,
+        "endChar": 24
+      },
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09afc462_4608927c",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 25
@@ -110,6 +134,30 @@
       "writtenOn": "2016-06-17T03:25:20Z",
       "side": 1,
       "message": "The origin \"sizeof(*iommu-\u003ebases) * iommu-\u003enum_mmu\" is wrong since iommu-\u003enum_mmu \u003d\u003d 0.\nWould be better to fix is in another patch.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 34,
+        "endLine": 1131,
+        "endChar": 65
+      },
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_a644e689",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:45:36Z",
+      "side": 1,
+      "message": "Ah, right, indeed. I wonder how this worked... (I\u0027m guessing that kmalloc always rounds up the allocation to the nearest bucket and we always had only one base.)\n\nFixing this in a separate patch is a good idea.",
+      "parentUuid": "09afc462_c61b22c2",
       "range": {
         "startLine": 1131,
         "startChar": 34,

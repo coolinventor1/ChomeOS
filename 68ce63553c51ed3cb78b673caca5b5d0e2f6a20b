@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09afc462_4673b202",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-17T03:25:20Z",
+      "side": 1,
+      "message": "Restore where it\u0027s.",
+      "range": {
+        "startLine": 834,
+        "startChar": 0,
+        "endLine": 835,
+        "endChar": 24
+      },
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_4608927c",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-17T03:25:20Z",
+      "side": 1,
+      "message": "Add docs for it.",
+      "range": {
+        "startLine": 914,
+        "startChar": 8,
+        "endLine": 914,
+        "endChar": 39
+      },
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_c61b22c2",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-17T03:25:20Z",
+      "side": 1,
+      "message": "The origin \"sizeof(*iommu-\u003ebases) * iommu-\u003enum_mmu\" is wrong since iommu-\u003enum_mmu \u003d\u003d 0.\nWould be better to fix is in another patch.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 34,
+        "endLine": 1131,
+        "endChar": 65
+      },
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

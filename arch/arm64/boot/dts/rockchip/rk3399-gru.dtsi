@@ -911,6 +911,16 @@ ap_i2c_audio: &i2c8 {
 	};
 };
 
+&spi3 {
+	status = "okay";
+
+	spi_test: spi_test@10 {
+		compatible = "slt,spi_test_bus3_cs0";
+		reg = <0>;
+		spi-max-frequency = <25000000>;
+	};
+};
+
 &spi5 {
 	status = "okay";
 

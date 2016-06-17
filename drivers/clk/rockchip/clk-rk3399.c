@@ -1496,6 +1496,8 @@ static const char *const rk3399_pmucru_critical_clocks[] __initconst = {
 	"clk_timer_src_pmu",
 };
 
+extern int clk_summary_print(void);
+
 static void __init rk3399_clk_init(struct device_node *np)
 {
 	struct rockchip_clk_provider *ctx;
@@ -1547,6 +1549,7 @@ static void __init rk3399_clk_init(struct device_node *np)
 	rockchip_register_restart_notifier(ctx, RK3399_GLB_SRST_FST, NULL);
 
 	rockchip_clk_of_add_provider(np, ctx);
+	clk_summary_print();
 }
 CLK_OF_DECLARE(rk3399_cru, "rockchip,rk3399-cru", rk3399_clk_init);
 
@@ -1580,5 +1583,6 @@ static void __init rk3399_pmu_clk_init(struct device_node *np)
 				  ROCKCHIP_SOFTRST_HIWORD_MASK);
 
 	rockchip_clk_of_add_provider(np, ctx);
+	clk_summary_print();
 }
 CLK_OF_DECLARE(rk3399_cru_pmu, "rockchip,rk3399-pmucru", rk3399_pmu_clk_init);

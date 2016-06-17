@@ -1992,6 +1992,50 @@ static struct hlist_head *orphan_list[] = {
 	NULL,
 };
 
+static void clk_summary_print_one(struct clk_core *c, int level)
+{
+	if (!c)
+		return;
+
+	pr_info("%*s%-*s %11d %12d %11lu %10lu %-3d\n",
+		   level * 3 + 1, "",
+		   30 - level * 3, c->name,
+		   c->enable_count, c->prepare_count, clk_core_get_rate(c),
+		   clk_core_get_accuracy(c), clk_core_get_phase(c));
+}
+
+static void clk_summary_print_subtree(struct clk_core *c, int level)
+{
+	struct clk_core *child;
+
+	if (!c)
+		return;
+
+	clk_summary_print_one(c, level);
+
+	hlist_for_each_entry(child, &c->children, child_node)
+		clk_summary_print_subtree(child, level + 1);
+}
+
+int clk_summary_print(void)
+{
+	struct clk_core *c;
+	struct hlist_head **lists = all_lists;
+
+	pr_info("   clock                         enable_cnt  prepare_cnt        rate   accuracy   phase\n");
+	pr_info("----------------------------------------------------------------------------------------\n");
+
+	clk_prepare_lock();
+
+	for (; *lists; lists++)
+		hlist_for_each_entry(c, *lists, child_node)
+			clk_summary_print_subtree(c, 0);
+
+	clk_prepare_unlock();
+
+	return 0;
+}
+
 static void clk_summary_show_one(struct seq_file *s, struct clk_core *c,
 				 int level)
 {

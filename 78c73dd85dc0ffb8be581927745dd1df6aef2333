@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a9bdd8cb_39404742",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-17T21:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09534428_69c0e15b",
+      "revId": "78c73dd85dc0ffb8be581927745dd1df6aef2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09534428_49de4548",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a9bdd8cb_193b8be4",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-17T21:26:55Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "09534428_49de4548",
+      "revId": "78c73dd85dc0ffb8be581927745dd1df6aef2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09534428_a923794d",
         "filename": "drivers/spi/spidev.c",
         "patchSetId": 2
@@ -47,6 +83,30 @@
       "writtenOn": "2016-06-16T23:28:11Z",
       "side": 1,
       "message": "You have still the same issue here with aligned value overflowing but still less than k_tmp-\u003elen. I guess we\u0027d only get here with alignment \u003d\u003d 1 because of the first loop so round up would never overflow...",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "78c73dd85dc0ffb8be581927745dd1df6aef2333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9bdd8cb_1922abb0",
+        "filename": "drivers/spi/spidev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-06-17T21:26:55Z",
+      "side": 1,
+      "message": "Yeah, if round_up overflows we\u0027ll catch it in the first block above. This will just catch secondary overflows with alignment \u003d\u003d 1.",
+      "parentUuid": "09534428_a923794d",
       "range": {
         "startLine": 269,
         "startChar": 0,

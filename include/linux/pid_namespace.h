@@ -44,6 +44,10 @@ struct pid_namespace {
 	int hide_pid;
 	int reboot;	/* group exit code if this pidns was rebooted */
 	unsigned int proc_inum;
+
+	/* HACK: Whether to enforce SELinux for processes coming from this PID
+	 * namespace*/
+	int selinux_enforcing;
 };
 
 extern struct pid_namespace init_pid_ns;

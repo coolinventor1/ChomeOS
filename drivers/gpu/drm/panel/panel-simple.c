@@ -148,10 +148,12 @@ static int panel_simple_disable(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 
+	printk("YKK ----- pre-%s %d\n", __func__, __LINE__);
 	if (!p->enabled)
 		return 0;
 
 	if (p->backlight) {
+		printk("YKK ----- %s %d\n", __func__, __LINE__);
 		p->backlight->props.power = FB_BLANK_POWERDOWN;
 		backlight_update_status(p->backlight);
 	}
@@ -168,8 +170,10 @@ static int panel_simple_unprepare(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 
+	printk("YKK ----- pre-%s %d\n", __func__, __LINE__);
 	if (!p->prepared)
 		return 0;
+	printk("YKK ----- %s %d\n", __func__, __LINE__);
 
 	if (p->enable_gpio)
 		gpiod_set_value_cansleep(p->enable_gpio, 0);
@@ -189,8 +193,11 @@ static int panel_simple_prepare(struct drm_panel *panel)
 	struct panel_simple *p = to_panel_simple(panel);
 	int err;
 
+	printk("YKK ----- pre-%s %d\n", __func__, __LINE__);
 	if (p->prepared)
 		return 0;
+
+	printk("YKK ----- %s %d\n", __func__, __LINE__);
 
 	err = regulator_enable(p->supply);
 	if (err < 0) {
@@ -213,6 +220,7 @@ static int panel_simple_enable(struct drm_panel *panel)
 {
 	struct panel_simple *p = to_panel_simple(panel);
 
+	printk("YKK ----- pre-%s %d\n", __func__, __LINE__);
 	if (p->enabled)
 		return 0;
 
@@ -220,6 +228,7 @@ static int panel_simple_enable(struct drm_panel *panel)
 		msleep(p->desc->delay.enable);
 
 	if (p->backlight) {
+		printk("YKK ----- %s %d\n", __func__, __LINE__);
 		p->backlight->props.power = FB_BLANK_UNBLANK;
 		backlight_update_status(p->backlight);
 	}

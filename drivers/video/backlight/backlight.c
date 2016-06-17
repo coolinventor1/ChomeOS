@@ -137,6 +137,8 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
 	struct backlight_device *bd = to_backlight_device(dev);
 	unsigned long power;
 
+	return count;
+
 	rc = kstrtoul(buf, 0, &power);
 	if (rc)
 		return rc;
@@ -144,7 +146,7 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
 	rc = -ENXIO;
 	mutex_lock(&bd->ops_lock);
 	if (bd->ops) {
-		pr_debug("set power to %lu\n", power);
+		pr_info("set power to %lu, PID %d\n", power, current->pid);
 		if (bd->props.power != power) {
 			bd->props.power = power;
 			backlight_update_status(bd);
@@ -172,6 +174,8 @@ static ssize_t brightness_store(struct device *dev,
 	struct backlight_device *bd = to_backlight_device(dev);
 	unsigned long brightness;
 
+	return count;
+
 	rc = kstrtoul(buf, 0, &brightness);
 	if (rc)
 		return rc;
@@ -183,7 +187,7 @@ static ssize_t brightness_store(struct device *dev,
 		if (brightness > bd->props.max_brightness)
 			rc = -EINVAL;
 		else {
-			pr_debug("set brightness to %lu\n", brightness);
+			pr_info("set brightness to %lu, PID %d\n", brightness, current->pid);
 			bd->props.brightness = brightness;
 			backlight_update_status(bd);
 			rc = count;
@@ -212,6 +216,8 @@ static ssize_t resume_brightness_store(struct device *dev,
 	struct backlight_device *bd = to_backlight_device(dev);
 	long resume_brightness;
 
+	return count;
+
 	rc = kstrtol(buf, 0, &resume_brightness);
 	if (rc)
 		return rc;
@@ -223,8 +229,8 @@ static ssize_t resume_brightness_store(struct device *dev,
 		if (resume_brightness > bd->props.max_brightness)
 			rc = -EINVAL;
 		else {
-			pr_debug("backlight: set resume_brightness to %ld\n",
-				 resume_brightness);
+			pr_info("backlight: set resume_brightness to %ld, PID %d\n",
+				 resume_brightness, current->pid);
 			bd->props.resume_brightness = resume_brightness;
 			rc = count;
 		}
@@ -277,6 +283,9 @@ static int backlight_suspend(struct device *dev)
 {
 	struct backlight_device *bd = to_backlight_device(dev);
 
+	return 0;
+
+	printk("YKK ----------- %s:%d\n", __func__, __LINE__);
 	mutex_lock(&bd->ops_lock);
 	if (bd->ops && bd->ops->options & BL_CORE_SUSPENDRESUME) {
 		bd->props.state |= BL_CORE_SUSPENDED;
@@ -291,6 +300,9 @@ static int backlight_resume(struct device *dev)
 {
 	struct backlight_device *bd = to_backlight_device(dev);
 
+	return 0;
+
+	printk("YKK ----------- %s:%d\n", __func__, __LINE__);
 	mutex_lock(&bd->ops_lock);
 	if ((bd->ops && bd->ops->options & BL_CORE_SUSPENDRESUME) ||
 		bd->props.resume_brightness != -1) {

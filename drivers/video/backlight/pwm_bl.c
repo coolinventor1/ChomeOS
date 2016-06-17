@@ -49,8 +49,11 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 {
 	int err;
 
+	//dump_stack();
+	printk("YKK ----- pre-%s %d, brightness %d, PID %d\n", __func__, __LINE__, brightness, current->pid);
 	if (pb->enabled)
 		return;
+	printk("YKK ----- %s %d\n", __func__, __LINE__);
 
 	err = regulator_enable(pb->power_supply);
 	if (err < 0)
@@ -69,8 +72,11 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 
 static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 {
+	//dump_stack();
+	printk("YKK ----- pre-%s %d\n", __func__, __LINE__);
 	if (!pb->enabled)
 		return;
+	printk("YKK ----- %s %d\n", __func__, __LINE__);
 
 	if (pb->enable_gpio)
 		gpiod_set_value(pb->enable_gpio, 0);
@@ -108,6 +114,8 @@ static int pwm_backlight_update_status(struct backlight_device *bl)
 	    bl->props.fb_blank != FB_BLANK_UNBLANK ||
 	    bl->props.state & BL_CORE_FBBLANK)
 		brightness = 0;
+
+	printk("YKK ------ %s:%d,  POWER = %d, brightness = %d\n", __func__, __LINE__, bl->props.power, brightness);
 
 	if (pb->notify)
 		brightness = pb->notify(pb->dev, brightness);
@@ -284,6 +292,7 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 		 * assume that another driver will enable the backlight at the
 		 * appropriate time. Therefore, if it is disabled, keep it so.
 		 */
+
 		if (phandle &&
 		    gpiod_get_direction(pb->enable_gpio) == GPIOF_DIR_OUT &&
 		    gpiod_get_value(pb->enable_gpio) == 0)

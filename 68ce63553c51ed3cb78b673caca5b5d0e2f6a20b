@@ -48,6 +48,57 @@
     },
     {
       "key": {
+        "uuid": "09afc462_c666c240",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:57Z",
+      "side": 1,
+      "message": "To simplify clean-up, you can change the allocation here to devm_kzalloc on behalf of the newly created device and remove manual kfree() of it from this function and domain_free.",
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_067dbacc",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:57Z",
+      "side": 1,
+      "message": "I believe remove is not mandatory.",
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09afc462_2607966b",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-17T03:39:57Z",
+      "side": 1,
+      "message": "I guess this change is not necessary anymore.",
+      "revId": "68ce63553c51ed3cb78b673caca5b5d0e2f6a20b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09afc462_c61b22c2",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 25

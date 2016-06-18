@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9b0780a_fbab0f8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-18T04:40:10Z",
+      "side": 1,
+      "message": "typo: frozen",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "33edfe0037ffa2412ef97c913f4b29bcd903572c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9b0780a_dbb053f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-18T04:40:10Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t see this possibility. The system suspend will not proceed further until all freezable tasks are frozen, so I suppose after task freezing, the only possible place for this thread to wait is inside wait_event_freezable(). Is this incorrect?",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "33edfe0037ffa2412ef97c913f4b29bcd903572c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

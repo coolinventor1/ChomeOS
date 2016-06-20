@@ -67,7 +67,7 @@ build_one() {
 		oldconfig)
 			# Weed out incorrect config parameters
 			echo "* Run silentoldconfig on ${arch}/${config} ..."
-			make -j O="${O}" ARCH=${kernarch} silentoldconfig
+			make -j O="${O}" ARCH=${kernarch} oldnoconfig
 			;;
 		editconfig)
 			# Interactively edit config parameters

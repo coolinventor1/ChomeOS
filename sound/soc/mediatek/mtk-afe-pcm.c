@@ -107,6 +107,9 @@
 #define AFE_CONN_24BIT_O04		(0x1 << 4)
 #define AFE_CONN_24BIT_O03		(0x1 << 3)
 
+/* AFE_HDMI_OUT_CON0 (0x0370) */
+#define AFE_HDMI_HDMI_OUT_CON0_EN	(0x1 << 0)
+
 /* AFE_HDMI_CONN0 (0x0390) */
 #define AFE_HDMI_CONN0_O37_I37		(0x7 << 21)
 #define AFE_HDMI_CONN0_O36_I36		(0x6 << 18)
@@ -287,13 +290,29 @@ static void mtk_afe_set_i2s_enable(struct mtk_afe *afe, bool enable)
 
 	regmap_read(afe->regmap, AFE_I2S_CON2, &val);
 	if (!!(val & AFE_I2S_CON2_EN) == enable)
-		return;
+		return; /* must skip soft reset */
 
-	/* input */
-	regmap_update_bits(afe->regmap, AFE_I2S_CON2, 0x1, enable);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CON0, &val);
+	if (!!(val & AFE_HDMI_HDMI_OUT_CON0_EN)) {
+		/* I2S soft reset begin */
+		regmap_update_bits(afe->regmap, AUDIO_TOP_CON1, 0x4, 0x4);
 
-	/* output */
-	regmap_update_bits(afe->regmap, AFE_I2S_CON1, 0x1, enable);
+		/* input */
+		regmap_update_bits(afe->regmap, AFE_I2S_CON2, 0x1, enable);
+
+		/* output */
+		regmap_update_bits(afe->regmap, AFE_I2S_CON1, 0x1, enable);
+
+		/* I2S soft reset end */
+		udelay(1);
+		regmap_update_bits(afe->regmap, AUDIO_TOP_CON1, 0x4, 0);
+	} else {
+		/* input */
+		regmap_update_bits(afe->regmap, AFE_I2S_CON2, 0x1, enable);
+
+		/* output */
+		regmap_update_bits(afe->regmap, AFE_I2S_CON1, 0x1, enable);
+	}
 }
 
 static int mtk_afe_dais_enable_clks(struct mtk_afe *afe,

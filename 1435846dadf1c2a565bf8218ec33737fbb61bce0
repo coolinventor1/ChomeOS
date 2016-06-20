@@ -16,6 +16,24 @@
       "revId": "1435846dadf1c2a565bf8218ec33737fbb61bce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9b0780a_9b552be1",
+        "filename": "sound/soc/mediatek/mtk-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1138905
+      },
+      "writtenOn": "2016-06-20T13:16:32Z",
+      "side": 1,
+      "message": "Yes, I think so, but this delay can give more time for setting registers(not only for codec).",
+      "parentUuid": "a9b0780a_1b27dbaa",
+      "revId": "1435846dadf1c2a565bf8218ec33737fbb61bce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

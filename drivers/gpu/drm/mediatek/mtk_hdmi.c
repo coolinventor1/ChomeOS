@@ -1261,33 +1261,33 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
 	int ret;
 
-	ret = drm_connector_init(bridge->encoder->dev, &hdmi->conn,
-				 &mtk_hdmi_connector_funcs,
-				 DRM_MODE_CONNECTOR_HDMIA);
-	if (ret) {
-		dev_err(hdmi->dev, "Failed to initialize connector: %d\n", ret);
-		return ret;
-	}
-	drm_connector_helper_add(&hdmi->conn, &mtk_hdmi_connector_helper_funcs);
-
-	hdmi->conn.polled = DRM_CONNECTOR_POLL_HPD;
-	hdmi->conn.interlace_allowed = true;
-	hdmi->conn.doublescan_allowed = false;
-
-	ret = drm_mode_connector_attach_encoder(&hdmi->conn,
-						bridge->encoder);
-	if (ret) {
-		dev_err(hdmi->dev,
-			"Failed to attach connector to encoder: %d\n", ret);
-		return ret;
-	}
-
 	if (bridge->next) {
 		bridge->next->encoder = bridge->encoder;
 		ret = drm_bridge_attach(bridge->encoder->dev, bridge->next);
 		if (ret) {
 			dev_err(hdmi->dev,
 				"Failed to attach external bridge: %d\n", ret);
+			return ret;
+		}
+	} else {
+		ret = drm_connector_init(bridge->encoder->dev, &hdmi->conn,
+				 &mtk_hdmi_connector_funcs,
+				 DRM_MODE_CONNECTOR_HDMIA);
+		if (ret) {
+			dev_err(hdmi->dev, "Failed to initialize connector: %d\n", ret);
+			return ret;
+		}
+		drm_connector_helper_add(&hdmi->conn, &mtk_hdmi_connector_helper_funcs);
+
+		hdmi->conn.polled = DRM_CONNECTOR_POLL_HPD;
+		hdmi->conn.interlace_allowed = true;
+		hdmi->conn.doublescan_allowed = false;
+
+		ret = drm_mode_connector_attach_encoder(&hdmi->conn,
+						bridge->encoder);
+		if (ret) {
+			dev_err(hdmi->dev,
+				"Failed to attach connector to encoder: %d\n", ret);
 			return ret;
 		}
 	}
@@ -1467,27 +1467,29 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
 	of_node_put(ep);
 
 	if (!of_device_is_compatible(remote, "hdmi-connector")) {
+		dev_err(dev, "Got next bridge\n");
 		hdmi->bridge.next = of_drm_find_bridge(remote);
 		if (!hdmi->bridge.next) {
 			dev_err(dev, "Waiting for external bridge\n");
 			of_node_put(remote);
 			return -EPROBE_DEFER;
 		}
-	}
-
-	i2c_np = of_parse_phandle(remote, "ddc-i2c-bus", 0);
-	if (!i2c_np) {
-		dev_err(dev, "Failed to find ddc-i2c-bus node in %s\n",
-			remote->full_name);
+	} else {
+		dev_err(dev, "Finding ddc...\n");
+		i2c_np = of_parse_phandle(remote, "ddc-i2c-bus", 0);
+		if (!i2c_np) {
+			dev_err(dev, "Failed to find ddc-i2c-bus node in %s\n",
+				remote->full_name);
+			of_node_put(remote);
+			return -EINVAL;
+		}
 		of_node_put(remote);
-		return -EINVAL;
-	}
-	of_node_put(remote);
 
-	hdmi->ddc_adpt = of_find_i2c_adapter_by_node(i2c_np);
-	if (!hdmi->ddc_adpt) {
-		dev_err(dev, "Failed to get ddc i2c adapter by node\n");
-		return -EINVAL;
+		hdmi->ddc_adpt = of_find_i2c_adapter_by_node(i2c_np);
+		if (!hdmi->ddc_adpt) {
+			dev_err(dev, "Failed to get ddc i2c adapter by node\n");
+			return -EINVAL;
+		}
 	}
 
 	return 0;

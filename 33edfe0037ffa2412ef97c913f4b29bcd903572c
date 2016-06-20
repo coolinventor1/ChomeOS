@@ -45,6 +45,30 @@
       "revId": "33edfe0037ffa2412ef97c913f4b29bcd903572c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9b0780a_5b38c3c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-06-20T13:28:18Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. I dumped the call stack of pushbuf kthread when the system entered suspend, and it showed the kthread was calling schedule, so I thought that\u0027s from pm_runtime_get_sync. But actually that should be from __refrigerator. \n\nI also checked if the kthread was frozen by calling frozen() in nouveau_do_suspend. I did see sometimes the flag PF_FROZEN was not set for pushbuf kthread.\n\nOther than the pushbuf kthread I can\u0027t think of what might hold the locks and cause issue 54332. Do you have any ideas?",
+      "parentUuid": "a9b0780a_dbb053f7",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "33edfe0037ffa2412ef97c913f4b29bcd903572c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

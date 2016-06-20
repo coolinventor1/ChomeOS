@@ -416,6 +416,7 @@ struct ath10k_sta {
 	bool aggr_mode;
 	u64 rx_duration;
 	struct ath10k_tx_stats tx_stats;
+	struct rate_info txrate;
 #endif
 	u8 tpc;
 };

@@ -41,6 +41,32 @@ static char ath10k_map_rate_code_number(u8 rate, u8 pream)
 	return i;
 }
 
+static void ath10k_fill_tx_bitrate(struct ath10k_sta *arsta,
+				   struct rate_info *txrate,
+				   u8 rate, u8 sgi)
+{
+	if ((txrate->flags == WMI_RATE_PREAMBLE_CCK) ||
+	    (txrate->flags == WMI_RATE_PREAMBLE_OFDM)) {
+		if (rate == TX_CCK_RATE_5_5_MBPS)
+			arsta->txrate.legacy = rate * 10 + 50;
+		else
+			arsta->txrate.legacy = rate * 10;
+	} else if (txrate->flags == WMI_RATE_PREAMBLE_HT) {
+		arsta->txrate.flags = RATE_INFO_FLAGS_MCS;
+		arsta->txrate.mcs = txrate->mcs;
+		if (sgi)
+			arsta->txrate.flags |= RATE_INFO_FLAGS_SHORT_GI;
+	} else {
+		arsta->txrate.flags = RATE_INFO_FLAGS_VHT_MCS;
+		arsta->txrate.mcs = txrate->mcs;
+		if (sgi)
+			arsta->txrate.flags |= RATE_INFO_FLAGS_SHORT_GI;
+	}
+
+	arsta->txrate.nss = txrate->nss;
+	arsta->txrate.bw = txrate->bw + RATE_INFO_BW_20;
+}
+
 void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				 struct ath10k_sta *arsta,
 				 struct ath10k_per_peer_tx_stats *peer_stats)
@@ -49,6 +75,7 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 	int i, idx;
 	struct ath10k_tx_stats *tx_stats;
 	bool legacy_rate;
+	struct rate_info txrate;
 
 	spin_lock_bh(&ar->data_lock);
 	tx_stats = &arsta->tx_stats;
@@ -236,6 +263,12 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 				peer_stats->failed_pkts[i] +
 				peer_stats->retry_pkts[i]);
 		}
+
+		txrate.flags = pream;
+		txrate.mcs = mcs;
+		txrate.nss = nss + 1;
+		txrate.bw = bw;
+		ath10k_fill_tx_bitrate(arsta, &txrate, rate, gi);
 	}
 	tx_stats->tx_duration += __le32_to_cpu(peer_stats->tx_duration);
 	spin_unlock_bh(&ar->data_lock);
@@ -257,6 +290,17 @@ void ath10k_sta_statistics(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	if (!test_bit(WMI_SERVICE_PEER_STATS, ar->wmi.svc_map))
 		goto out;
 
+	/* fill tx bitrate info */
+	if ((arsta->txrate.flags == WMI_RATE_PREAMBLE_CCK) ||
+            (arsta->txrate.flags == WMI_RATE_PREAMBLE_OFDM)) {
+		sinfo->txrate.legacy = arsta->txrate.legacy;
+	} else {
+		sinfo->txrate.flags = arsta->txrate.flags;
+		sinfo->txrate.mcs = arsta->txrate.mcs;
+		sinfo->txrate.nss = arsta->txrate.nss;
+		sinfo->txrate.bw = arsta->txrate.bw;
+	}
+	sinfo->filled |= 1ULL << NL80211_STA_INFO_TX_BITRATE;
 out:
 	mutex_unlock(&ar->conf_mutex);
 }

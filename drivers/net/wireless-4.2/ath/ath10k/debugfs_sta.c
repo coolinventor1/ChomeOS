@@ -241,6 +241,26 @@ void ath10k_update_peer_tx_stats(struct ath10k *ar,
 	spin_unlock_bh(&ar->data_lock);
 }
 
+void ath10k_sta_statistics(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+			   struct ieee80211_sta *sta,
+			   struct station_info *sinfo)
+{
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+	struct ath10k *ar = arsta->arvif->ar;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON &&
+	    ar->state != ATH10K_STATE_RESTARTED)
+		goto out;
+
+	if (!test_bit(WMI_SERVICE_PEER_STATS, ar->wmi.svc_map))
+		goto out;
+
+out:
+	mutex_unlock(&ar->conf_mutex);
+}
+
 static void ath10k_sta_update_extd_stats_rx_duration(struct ath10k *ar,
 						     struct list_head *head)
 {

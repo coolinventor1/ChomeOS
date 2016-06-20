@@ -695,6 +695,7 @@ static int mtk_afe_dais_trigger(struct snd_pcm_substream *substream, int cmd,
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
+		mdelay(50);
 		if (memif->data->enable_shift >= 0)
 			regmap_update_bits(afe->regmap, AFE_DAC_CON0,
 					   1 << memif->data->enable_shift,

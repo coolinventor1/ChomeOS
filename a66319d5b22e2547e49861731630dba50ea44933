@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97a3831_a553f253",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-20T20:51:20Z",
+      "side": 1,
+      "message": "Technically this should probably be moved to a separate patch.  I was suggesting moving the patches related to AG6XX up in the series so they could land right away.  In that case you\u0027d want to normalize the config after and you\u0027ll get these changes.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "a66319d5b22e2547e49861731630dba50ea44933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

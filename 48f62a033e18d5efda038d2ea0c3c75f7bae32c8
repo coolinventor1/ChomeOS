@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97a3831_20e13036",
+        "filename": "sound/soc/qca/ipq4019-cpu-dai.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-06-20T22:27:42Z",
+      "side": 1,
+      "message": "The second line of this comment isn\u0027t very useful. It\u0027s a tautology.",
+      "revId": "48f62a033e18d5efda038d2ea0c3c75f7bae32c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

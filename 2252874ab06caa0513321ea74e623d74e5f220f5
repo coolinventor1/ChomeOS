@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2962c8c0_204ed0ad",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-21T23:54:49Z",
+      "side": 1,
+      "message": "It seems like this dma mapping is never released until the whole domain is destroyed. Is this on purpose? I would probably release it from rk_iommu_unmap().",
+      "revId": "2252874ab06caa0513321ea74e623d74e5f220f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+MERGEBASE=84bcb18a8647b06e96eee0e1c4e31ff88cc14382
+ENDING=b192be35776f796716a014264e663c582d08bf49
+CHROMIUM: iwl7000: Merge Core18 update
+    
+    This is a squashed commit of all Intel patches for the Core18
+    update since commit 2918c2a57c1650728a128c5c533257bfb8e21fb8 and
+    ending at commit 996fbc13b16f2e9e732c35bf1a4027462139c6fe.
+Below is the complete shortlog of the merged patches:
+Signed-off-by: Kirtika Ruchandani <kirtika@chromium.org>
+
+CQ-DEPEND=CL:333715
+BUG=chrome-os-partner:51823
+TEST=wifi_matfunc and wifi_perf on trybot on 3 platforms
+
+Conflicts:
+	drivers/net/wireless/iwl7000/iwlwifi/mvm/mvm.h
+	drivers/net/wireless/iwl7000/iwlwifi/mvm/ops.c
+	drivers/net/wireless/iwl7000/iwlwifi/mvm/scan.c

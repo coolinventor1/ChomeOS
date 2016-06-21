@@ -860,6 +860,29 @@ unlock:
 	return num_modes;
 }
 
+static enum drm_mode_status anx78xx_mode_status(struct anx78xx *anx78xx,
+					const struct drm_display_mode *mode)
+{
+	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
+		return MODE_NO_INTERLACE;
+
+	/* Max 1200p at 5.4 Ghz, one lane */
+	if (mode->clock > 154000)
+		return MODE_CLOCK_HIGH;
+
+	return MODE_OK;
+
+}
+
+static enum drm_mode_status anx78xx_mode_valid(struct drm_connector *connector,
+					       struct drm_display_mode *mode)
+{
+	struct anx78xx *anx78xx = container_of(connector, struct anx78xx,
+					       connector);
+
+	return anx78xx_mode_status(anx78xx, mode);
+}
+
 static struct drm_encoder *anx78xx_best_encoder(struct drm_connector *connector)
 {
 	struct anx78xx *anx78xx = connector_to_anx78xx(connector);
@@ -870,6 +893,7 @@ static struct drm_encoder *anx78xx_best_encoder(struct drm_connector *connector)
 static const struct drm_connector_helper_funcs
 	anx78xx_connector_helper_funcs = {
 	.get_modes = anx78xx_get_modes,
+	.mode_valid = anx78xx_mode_valid,
 	.best_encoder = anx78xx_best_encoder,
 };
 
@@ -959,14 +983,9 @@ static bool anx78xx_bridge_mode_fixup(struct drm_bridge *bridge,
 				      const struct drm_display_mode *mode,
 				      struct drm_display_mode *adjusted_mode)
 {
-	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
-		return false;
+	struct anx78xx *anx78xx = bridge_to_anx78xx(bridge);
 
-	/* Max 1200p at 5.4 Ghz, one lane */
-	if (mode->clock > 154000)
-		return false;
-
-	return true;
+	return anx78xx_mode_status(anx78xx, mode) == MODE_OK;
 }
 
 static void anx78xx_bridge_disable(struct drm_bridge *bridge)

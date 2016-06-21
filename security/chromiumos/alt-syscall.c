@@ -421,6 +421,37 @@ long android_setpriority(int which, int who, int niceval)
 	return sys_setpriority(which, who, niceval);
 }
 
+#define ANDROID_ROOT_UID	  KUIDT_INIT(655360)
+#define ANDROID_SYSTEM_SERVER_UID KUIDT_INIT(655360 + 1000)
+
+int android_sched_setscheduler(pid_t pid, int policy,
+			       const struct sched_param *param)
+{
+	struct sched_param lparam;
+	struct task_struct *p;
+	int retval;
+
+	if (!param || pid < 0)
+		return -EINVAL;
+	if (copy_from_user(&lparam, param, sizeof(struct sched_param)))
+		return -EFAULT;
+
+	rcu_read_lock();
+	retval = -ESRCH;
+	p = pid ? find_task_by_vpid(pid) : current;
+	if (p != NULL) {
+		const struct cred *cred = current_cred();
+		if (uid_eq(cred->euid, ANDROID_ROOT_UID) ||
+		    uid_eq(cred->euid, ANDROID_SYSTEM_SERVER_UID))
+			retval = sched_setscheduler_nocheck(p, policy, &lparam);
+		else
+			retval = sched_setscheduler(p, policy, &lparam);
+	}
+	rcu_read_unlock();
+
+	return retval;
+}
+
 static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(brk),
 	SYSCALL_ENTRY(capget),
@@ -536,7 +567,7 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(sched_getparam),
 	SYSCALL_ENTRY(sched_getscheduler),
 	SYSCALL_ENTRY(sched_setaffinity),
-	SYSCALL_ENTRY(sched_setscheduler),
+	SYSCALL_ENTRY_ALT(sched_setscheduler, android_sched_setscheduler),
 	SYSCALL_ENTRY(sched_yield),
 	SYSCALL_ENTRY(seccomp),
 	SYSCALL_ENTRY(sendfile),
@@ -888,7 +919,7 @@ static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(sched_getparam),
 	COMPAT_SYSCALL_ENTRY(sched_getscheduler),
 	COMPAT_SYSCALL_ENTRY(sched_setaffinity),
-	COMPAT_SYSCALL_ENTRY(sched_setscheduler),
+	COMPAT_SYSCALL_ENTRY_ALT(sched_setscheduler, android_sched_setscheduler),
 	COMPAT_SYSCALL_ENTRY(sched_yield),
 	COMPAT_SYSCALL_ENTRY(seccomp),
 	COMPAT_SYSCALL_ENTRY(sendfile),

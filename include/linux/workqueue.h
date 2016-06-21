@@ -581,6 +581,7 @@ long work_on_cpu(int cpu, long (*fn)(void *), void *arg);
 #ifdef CONFIG_FREEZER
 extern void freeze_workqueues_begin(void);
 extern bool freeze_workqueues_busy(void);
+extern void print_last_busy_workqueue_name(void);
 extern void thaw_workqueues(void);
 #endif /* CONFIG_FREEZER */
 

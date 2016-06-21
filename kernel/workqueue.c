@@ -4696,6 +4696,13 @@ void freeze_workqueues_begin(void)
 	mutex_unlock(&wq_pool_mutex);
 }
 
+static char* last_busy_workqueue_name;
+
+void print_last_busy_workqueue_name(void)
+{
+	pr_warn("workqueue: last busy workqueue: %s\n", last_busy_workqueue_name);
+}
+
 /**
  * freeze_workqueues_busy - are freezable workqueues still busy?
  *
@@ -4731,6 +4738,7 @@ bool freeze_workqueues_busy(void)
 			WARN_ON_ONCE(pwq->nr_active < 0);
 			if (pwq->nr_active) {
 				busy = true;
+				last_busy_workqueue_name = pwq->wq->name;
 				rcu_read_unlock_sched();
 				goto out_unlock;
 			}

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6968409f_3961afef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:21:41Z",
+      "side": 1,
+      "message": "Not needed.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6968409f_392c4fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:21:41Z",
+      "side": 1,
+      "message": "A CQ-DEPEND is required on the EC side.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0990a4c9_1e9f6d78",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:21:41Z",
+      "side": 1,
+      "message": "We trigger an error message on each suspend when the EC does not support this feature (I guess it is kind of moot given only S0IX suspend is only on latest platforms).",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e98a709e_9daaa3a0",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:21:41Z",
+      "side": 1,
+      "message": "This is not correct: \nFor the transport point of view, the command succeeded.\nWhen ret \u003e 0, the user can trust that msg is correct and should can check the content.\nWe may need to copy the content for the caller to understand why it fails.\nSee cros_ec_i2c.c for comparison.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e98a709e_fd900761",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:21:41Z",
+      "side": 1,
+      "message": "As said earlier, need to link to EC code. Normally, cros_ec_commands.h is based on platform/ec/include/ec_commands.h not the opposite.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9f878fb_db4ed37d",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2016-06-21T09:15:16Z",
+      "side": 1,
+      "message": "I am seeing da7219 already expose \u0027Headphone\u0027 control and user space can just use that. This looks duplicated, do we really need this \u0027Headphones\u0027?",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "874635715ba1cb67ef911da95ba18afdf7ab7e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9f878fb_fb490f78",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2016-06-21T09:15:16Z",
+      "side": 1,
+      "message": "Suggest rename to \"Internal Speaker\" since this for only one speaker.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "874635715ba1cb67ef911da95ba18afdf7ab7e88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

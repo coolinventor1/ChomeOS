@@ -4697,6 +4697,34 @@ void freeze_workqueues_begin(void)
 }
 
 /**
+ * show_workqueues_busy - show freezable workqueues which are still busy.
+ */
+void show_workqueues_busy(void)
+{
+	struct workqueue_struct *wq;
+	struct pool_workqueue *pwq;
+
+	mutex_lock(&wq_pool_mutex);
+
+	WARN_ON_ONCE(!workqueue_freezing);
+
+	list_for_each_entry(wq, &workqueues, list) {
+		if (!(wq->flags & WQ_FREEZABLE))
+			continue;
+
+		rcu_read_lock_sched();
+		for_each_pwq(pwq, wq) {
+			WARN_ON_ONCE(pwq->nr_active < 0);
+			if (pwq->nr_active)
+				pr_warn("workqueue: busy workqueue: %s\n", pwq->wq->name);
+		}
+		rcu_read_unlock_sched();
+	}
+
+	mutex_unlock(&wq_pool_mutex);
+}
+
+/**
  * freeze_workqueues_busy - are freezable workqueues still busy?
  *
  * Check whether freezing is complete.  This function must be called

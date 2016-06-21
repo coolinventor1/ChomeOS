@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b12057_57b5842d",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-06-21T16:37:31Z",
+      "side": 1,
+      "message": "Can you get the base shift offset of the namespace you are running in somehow instead of hard-coding it?",
+      "revId": "8adeeacd7ab82cee3a245c1ebfe93fa70839c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b12057_f746380d",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-06-21T16:37:31Z",
+      "side": 1,
+      "message": "There are a bunch of things that run as the \"system\" user (1000) in android.  Why does it need permission to run real-time threads?",
+      "revId": "8adeeacd7ab82cee3a245c1ebfe93fa70839c7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

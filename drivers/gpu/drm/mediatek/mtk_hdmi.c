@@ -1180,6 +1180,7 @@ static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
 	if (!edid)
 		return -ENODEV;
 
+	/* FIXME: How can we set this properly if there is no connector? */
 	hdmi->dvi_mode = !drm_detect_monitor_audio(edid);
 
 	drm_mode_connector_update_edid_property(conn, edid);
@@ -1192,15 +1193,9 @@ static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
 	return ret;
 }
 
-static int mtk_hdmi_conn_mode_valid(struct drm_connector *conn,
-				    struct drm_display_mode *mode)
+static enum drm_mode_status mtk_hdmi_mode_valid(struct mtk_hdmi *hdmi,
+					const struct drm_display_mode *mode)
 {
-	struct mtk_hdmi *hdmi = hdmi_ctx_from_conn(conn);
-
-	dev_dbg(hdmi->dev, "xres=%d, yres=%d, refresh=%d, intl=%d clock=%d\n",
-		mode->hdisplay, mode->vdisplay, mode->vrefresh,
-		!!(mode->flags & DRM_MODE_FLAG_INTERLACE), mode->clock * 1000);
-
 	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return MODE_NO_INTERLACE;
 	if (mode->clock < 27000)
@@ -1209,6 +1204,18 @@ static int mtk_hdmi_conn_mode_valid(struct drm_connector *conn,
 		return MODE_CLOCK_HIGH;
 
 	return drm_mode_validate_size(mode, 0x1fff, 0x1fff);
+}
+
+static enum drm_mode_status mtk_hdmi_conn_mode_valid(struct drm_connector *conn,
+						struct drm_display_mode *mode)
+{
+	struct mtk_hdmi *hdmi = hdmi_ctx_from_conn(conn);
+
+	dev_dbg(hdmi->dev, "xres=%d, yres=%d, refresh=%d, intl=%d clock=%d\n",
+		mode->hdisplay, mode->vdisplay, mode->vrefresh,
+		!!(mode->flags & DRM_MODE_FLAG_INTERLACE), mode->clock * 1000);
+
+	return mtk_hdmi_mode_valid(hdmi, mode);
 }
 
 static struct drm_encoder *mtk_hdmi_conn_best_enc(struct drm_connector *conn)
@@ -1295,7 +1302,9 @@ static bool mtk_hdmi_bridge_mode_fixup(struct drm_bridge *bridge,
 				       const struct drm_display_mode *mode,
 				       struct drm_display_mode *adjusted_mode)
 {
-	return true;
+	struct mtk_hdmi *hdmi = hdmi_ctx_from_bridge(bridge);
+
+	return mtk_hdmi_mode_valid(hdmi, mode) == MODE_OK;
 }
 
 static void mtk_hdmi_bridge_disable(struct drm_bridge *bridge)

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b12057_570d8434",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-21T16:06:35Z",
+      "side": 1,
+      "message": "Is it really \u0027none\u0027? I thought you forwarded bug links for these.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "0c7f933dd3edf5256566d4eda6bc5570d900e19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

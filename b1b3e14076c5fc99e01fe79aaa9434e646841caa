@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9720c91_944fe47c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:28:53Z",
+      "side": 1,
+      "message": "nit: HROMIUM: mfd: cros_ec is better.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6968409f_3961afef",
         "filename": "/COMMIT_MSG",
         "patchSetId": 25
@@ -81,6 +98,23 @@
       "writtenOn": "2016-06-21T18:21:41Z",
       "side": 1,
       "message": "As said earlier, need to link to EC code. Normally, cros_ec_commands.h is based on platform/ec/include/ec_commands.h not the opposite.",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9720c91_b43f80cd",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-21T18:28:53Z",
+      "side": 1,
+      "message": "How is this event use? Shall we send it when pm_set_suspend_via_firmware is true?",
       "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

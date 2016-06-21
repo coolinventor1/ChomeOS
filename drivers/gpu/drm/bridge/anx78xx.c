@@ -1170,6 +1170,7 @@ static irqreturn_t anx78xx_intp_threaded_handler(int unused, void *data)
 	int err;
 	unsigned int irq;
 	bool event = false;
+	bool force_event = false;
 
 	mutex_lock(&anx78xx->lock);
 
@@ -1197,16 +1198,22 @@ static irqreturn_t anx78xx_intp_threaded_handler(int unused, void *data)
 
 	err = regmap_read(anx78xx->map[I2C_IDX_RX_P0], SP_INT_STATUS1_REG,
 			  &irq);
-	if (err)
+	if (err) {
 		DRM_ERROR("Failed to read hdmi int 1 status %d\n", err);
-	else if (irq)
+	} else if (irq) {
 		anx78xx_handle_hdmi_int_1(anx78xx, irq);
+		/* FIXME: This bit is set after the DP link is trained. */
+		force_event = irq & 0x80;
+	}
 
 unlock:
 	mutex_unlock(&anx78xx->lock);
 
+	DRM_DEBUG_KMS("event %d/%d\n", event, force_event);
 	if (event)
 		drm_helper_hpd_irq_event(anx78xx->connector.dev);
+	else if (force_event)
+		drm_kms_helper_hotplug_event(anx78xx->connector.dev);
 
 	return IRQ_HANDLED;
 }

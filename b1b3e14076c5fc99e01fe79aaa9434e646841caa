@@ -194,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_2fac49a0",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:52:44Z",
+      "side": 1,
+      "message": "EC changes were made for all skylake boards.",
+      "parentUuid": "6ed5a6ce_d4c9925c",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9720c91_b43f80cd",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 25

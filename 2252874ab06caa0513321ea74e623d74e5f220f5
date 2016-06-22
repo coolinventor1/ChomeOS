@@ -34,6 +34,24 @@
       "revId": "2252874ab06caa0513321ea74e623d74e5f220f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eac2ab4_9eabdd89",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-22T19:52:42Z",
+      "side": 1,
+      "message": "That seems like a waste of mapping space, especially if the mmu usage grows and then shrinks. IMO this should be fixed.",
+      "parentUuid": "2edf2ef4_4f20ad00",
+      "revId": "2252874ab06caa0513321ea74e623d74e5f220f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

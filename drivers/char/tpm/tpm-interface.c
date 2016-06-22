@@ -332,10 +332,10 @@ void tpm_resume_if_needed(struct tpm_chip *chip)
 {
 	mutex_lock(&chip->resume_mutex);
 	if (chip->needs_resume) {
-		dev_info(chip->pdev, "waiting for TPM self test\n");
+		dev_info(&chip->dev, "waiting for TPM self test\n");
 		tpm_continue_selftest_nocheck(chip);
 		chip->needs_resume = 0;
-		dev_info(chip->pdev, "TPM delayed resume completed\n");
+		dev_info(&chip->dev, "TPM delayed resume completed\n");
 	}
 	mutex_unlock(&chip->resume_mutex);
 }

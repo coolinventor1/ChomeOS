@@ -47,10 +47,14 @@ struct tegra_dpaux {
 	struct work_struct work;
 	struct list_head list;
 
+	bool enabled;
+
 	struct drm_minor *minor;
 	struct drm_info_list *debugfs_files;
 	struct dentry *debugfs;
 };
+
+int tegra_dpaux_enable(struct tegra_dpaux *dpaux);
 
 static inline struct tegra_dpaux *
 host1x_client_to_dpaux(struct host1x_client *client)
@@ -127,6 +131,9 @@ static ssize_t tegra_dpaux_transfer(struct drm_dp_aux *aux,
 	/* Tegra has 4x4 byte DP AUX transmit and receive FIFOs. */
 	if (msg->size > 16)
 		return -EINVAL;
+
+	if (!dpaux->enabled)
+		tegra_dpaux_enable(dpaux);
 
 	/*
 	 * Allow zero-sized messages only for I2C, in which case they specify
@@ -640,6 +647,9 @@ int tegra_dpaux_enable(struct tegra_dpaux *dpaux)
 {
 	unsigned long value;
 
+	if (dpaux->enabled)
+		return 0;
+
 	value = DPAUX_HYBRID_PADCTL_AUX_CMH(2) |
 		DPAUX_HYBRID_PADCTL_AUX_DRVZ(4) |
 		DPAUX_HYBRID_PADCTL_AUX_DRVI(0x18) |
@@ -651,6 +661,7 @@ int tegra_dpaux_enable(struct tegra_dpaux *dpaux)
 	value &= ~DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
 	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_SPARE);
 
+	dpaux->enabled = true;
 	return 0;
 }
 
@@ -658,10 +669,14 @@ int tegra_dpaux_disable(struct tegra_dpaux *dpaux)
 {
 	unsigned long value;
 
+	if (!dpaux->enabled)
+		return 0;
+
 	value = tegra_dpaux_readl(dpaux, DPAUX_HYBRID_SPARE);
 	value |= DPAUX_HYBRID_SPARE_PAD_POWER_DOWN;
 	tegra_dpaux_writel(dpaux, value, DPAUX_HYBRID_SPARE);
 
+	dpaux->enabled = false;
 	return 0;
 }
 

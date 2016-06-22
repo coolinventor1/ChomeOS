@@ -22,6 +22,30 @@
       "revId": "d7deb286aac3d7cfe658096abaefadfc0a768f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ceb5b2f9_3ca291b4",
+        "filename": "drivers/powercap/intel_rapl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-06-22T19:51:31Z",
+      "side": 1,
+      "message": "There it is. I missed it, obviously.",
+      "parentUuid": "0e8eea41_aebdd7ca",
+      "range": {
+        "startLine": 655,
+        "startChar": 14,
+        "endLine": 655,
+        "endChar": 15
+      },
+      "revId": "d7deb286aac3d7cfe658096abaefadfc0a768f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

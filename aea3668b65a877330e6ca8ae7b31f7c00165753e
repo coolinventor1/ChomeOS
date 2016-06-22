@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "2e41eed7_5f98cb7d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2016-06-22T20:15:24Z",
+      "side": 1,
+      "message": "I agree with Daniel, initializing return code to 0 seems like a better idea.",
+      "parentUuid": "2edf2ef4_2f49a96c",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_37f49a5f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "I wrote it this way intentionally, since if !rk_obj-\u003epages then the buffer was not allocated by the IOMMU code path and completely different (empty) code path is needed (as the comment states).\n\n(It\u0027s not a safety check for allocation check, because we\u0027re guaranteed to have this function called on a successfully allocated buffer only.)",
       "parentUuid": "0ec6ea30_37f49a5f",
+      "range": {
+        "startLine": 519,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e3e224b_e0d582f3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2016-06-22T20:15:24Z",
+      "side": 1,
+      "message": "In other places the iommu domain path always check rk_obj-\u003epages and does something different and returns. I what Daniel suggests is more consistent with how you do this everywhere else.",
+      "parentUuid": "2edf2ef4_ef2ac18a",
       "range": {
         "startLine": 519,
         "startChar": 1,

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2edf2ef4_ef4ba199",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-22T03:42:39Z",
+      "side": 1,
+      "message": "Is this a FROMLIST patch?\n\nIf so please add the \u0027FROMLIST: \u0027 tag, and add\n(am from /url/to/patch) notice after Signed-off-by",
+      "revId": "b7322327831e2c49f0e1809dfbf1998120e3bcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_2f5a0968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-22T03:42:39Z",
+      "side": 1,
+      "message": "drop the space",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "b7322327831e2c49f0e1809dfbf1998120e3bcca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

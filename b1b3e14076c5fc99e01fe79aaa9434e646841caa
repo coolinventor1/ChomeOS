@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aef6be9b_0b251d10",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-06-22T19:24:20Z",
+      "side": 0,
+      "message": "I\u0027m confused ... it appears at least from ec_commands.h that ec_host_response (v3)\u0027s result is,\n\n \t/* Result code (EC_RES_*) */\n\tuint16_t result;\n\nSo shouldn\u0027t anything !\u003d EC_RES_SUCCESS be deemed bad at least in some manner.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 2
+      },
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

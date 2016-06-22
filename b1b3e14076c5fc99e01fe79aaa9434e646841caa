@@ -176,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "6ed5a6ce_d4c9925c",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-06-22T00:50:52Z",
+      "side": 1,
+      "message": "The EC side changes are pushed in R53 on glados based systems, but I don\u0027t know the state of Kunimitsu based systems.",
+      "parentUuid": "2edf2ef4_8fa1b5b0",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9720c91_b43f80cd",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 25

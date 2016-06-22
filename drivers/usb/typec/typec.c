@@ -698,10 +698,12 @@ void typec_unregister_altmodes(struct device *dev)
 						       struct typec_partner,
 						       dev);
 		alt_modes = p->alt_modes;
+		p->alt_modes = NULL;
 	} else if (dev->type == &typec_plug_dev_type) {
 		struct typec_plug *p = container_of(dev, struct typec_plug,
 						    dev);
 		alt_modes = p->alt_modes;
+		p->alt_modes = NULL;
 	}
 
 	if (!alt_modes)

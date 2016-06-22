@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_0f8e253f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:46:51Z",
+      "side": 1,
+      "message": "A CQ_DEPEND used to be there in this/related EC patchset. It was removed by Google to merge the EC patches ahead of the R52 firmware merge cycle.",
+      "parentUuid": "6968409f_392c4fa7",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0990a4c9_1e9f6d78",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 25
@@ -64,6 +82,24 @@
       "writtenOn": "2016-06-21T18:21:41Z",
       "side": 1,
       "message": "We trigger an error message on each suspend when the EC does not support this feature (I guess it is kind of moot given only S0IX suspend is only on latest platforms).",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_2f93e965",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:46:51Z",
+      "side": 1,
+      "message": "This was added recently based on an earlier review comment. Should we take this out or should we use a get feature EC command to check for EC S0ix support ?",
+      "parentUuid": "0990a4c9_1e9f6d78",
       "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_cf97bd4e",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:46:51Z",
+      "side": 1,
+      "message": "This was added based on an earlier review comment. Will make the appropriate change based on cros_ec_i2c to propagate the result for the caller.",
+      "parentUuid": "e98a709e_9daaa3a0",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e98a709e_fd900761",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 25
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_8fa1b5b0",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:46:51Z",
+      "side": 1,
+      "message": "The CQ_DEPEND on EC code used to be there. The relevant EC side changes have been merged already in R52 branch.",
+      "parentUuid": "e98a709e_fd900761",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9720c91_b43f80cd",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 25
@@ -115,6 +187,24 @@
       "writtenOn": "2016-06-21T18:28:53Z",
       "side": 1,
       "message": "How is this event use? Shall we send it when pm_set_suspend_via_firmware is true?",
+      "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_ef94014c",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1123361
+      },
+      "writtenOn": "2016-06-22T00:46:51Z",
+      "side": 1,
+      "message": "The first versions of this patch used to do for both S3 and S0ix. Later this was sent for S0ix although the header definition is retained for future usecases.",
+      "parentUuid": "c9720c91_b43f80cd",
       "revId": "b1b3e14076c5fc99e01fe79aaa9434e646841caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

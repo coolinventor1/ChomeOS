@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed43639_cddac921",
+        "filename": "drivers/gpu/drm/tegra/dpaux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-22T20:19:36Z",
+      "side": 1,
+      "message": "here you probably want to save the enabled state and restore it later, otherwise it will stay on I think?",
+      "revId": "7ab7427fcd64dd6419eb51599d2b85adfffb4d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

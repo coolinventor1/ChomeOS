@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e7d42ec_e8d0b3fd",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2016-06-22T19:53:25Z",
+      "side": 1,
+      "message": "I think it would be better to use sizeof(u32) here instead of 4.",
+      "revId": "c7b4631e69b4580e7c4ae9d9b6afb10f1300ffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ebb82f2_f8ac31a5",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2016-06-22T19:53:25Z",
+      "side": 1,
+      "message": "I think it would be better to use sizeof(u32) here instead of 4.",
+      "revId": "c7b4631e69b4580e7c4ae9d9b6afb10f1300ffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

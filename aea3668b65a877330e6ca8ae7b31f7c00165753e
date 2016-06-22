@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_8f3775f1",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T08:10:43Z",
+      "side": 1,
+      "message": "It needs two levels of dereference, which obviously doesn\u0027t really matter, but is kind of ugly IMHO.",
+      "parentUuid": "2edf2ef4_2f7769be",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_4f518d1d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2016-06-22T07:54:42Z",
       "side": 1,
       "message": "how can this happen?  It seems strange that this \u0027already mapped\u0027 check needs to be handled down here in platform specific code.\n\nInstead, I think the drm_mm_node can just be embedded into struct rockchip_gem_object.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_ef6161f0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T08:10:43Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be necessary indeed.\n\nIt\u0027s a copy/paste from tegra. It has a bit more complexity in the GEM code, but after inspecting the code there, I don\u0027t see any reason for this check either. I guess just the author being paranoid.\n\nEmbedding the mm struct into the struct sounds like a reasonable idea.",
+      "parentUuid": "2edf2ef4_4f518d1d",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_4f3aeddf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T08:10:43Z",
+      "side": 1,
+      "message": "We need to clean the freshly allocated pages, because they might have some stale dirty lines in the cache. Any further mappings are writecombine, so no further sync is needed.",
+      "parentUuid": "0ec6ea30_77fa224f",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_6f6d71ee",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2edf2ef4_2f49a96c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T08:10:43Z",
+      "side": 1,
+      "message": "It\u0027s a desired behavior, at least other mmap implementations do the same (e.g. dma_common_mmap() in drivers/base/dma-mapping.c). The ret initialization is a copy/paste from there. :) I can change it, though.",
+      "parentUuid": "2edf2ef4_6f6d71ee",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ec6ea30_37f49a5f",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2016-06-22T07:54:42Z",
       "side": 1,
       "message": "nit: this would better much the other functions as:\n\n if (rk_obj-\u003epages)\n    vunmap(vaddr);",
+      "range": {
+        "startLine": 519,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_ef2ac18a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T08:10:43Z",
+      "side": 1,
+      "message": "I wrote it this way intentionally, since if !rk_obj-\u003epages then the buffer was not allocated by the IOMMU code path and completely different (empty) code path is needed (as the comment states).\n\n(It\u0027s not a safety check for allocation check, because we\u0027re guaranteed to have this function called on a successfully allocated buffer only.)",
+      "parentUuid": "0ec6ea30_37f49a5f",
       "range": {
         "startLine": 519,
         "startChar": 1,

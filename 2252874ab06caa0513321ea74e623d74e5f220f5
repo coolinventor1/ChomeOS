@@ -16,6 +16,24 @@
       "revId": "2252874ab06caa0513321ea74e623d74e5f220f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2edf2ef4_4f20ad00",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-22T02:15:20Z",
+      "side": 1,
+      "message": "Yeah. The driver is keeping the page tables for reuse. You can see that rk_iommu_unmap() doesn\u0027t free the page tables at all, not just the DMA mapping.",
+      "parentUuid": "2962c8c0_204ed0ad",
+      "revId": "2252874ab06caa0513321ea74e623d74e5f220f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

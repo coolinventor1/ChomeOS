@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_19506bbe",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-06-23T12:55:17Z",
+      "side": 1,
+      "message": "Since push_pending is moved to ath10k_txrx_tx_unref (which is called for every tx completion), a threshold is needed for limiting number of times tx frame push. Otherwise CPU will be overloaded",
+      "parentUuid": "8311d544_1a0d1d8c",
+      "revId": "0f6e91d1ad2e19dca820f0bc934dc2136c76dee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce47723d_12920c10",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_394d2f27",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4086,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-06-23T12:55:17Z",
+      "side": 1,
+      "message": "correct",
+      "parentUuid": "ce47723d_12920c10",
+      "revId": "0f6e91d1ad2e19dca820f0bc934dc2136c76dee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce47723d_52b5748f",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-23T04:32:24Z",
       "side": 1,
       "message": "is this call going to take care of unstopping queue if it was stopped ?",
+      "revId": "0f6e91d1ad2e19dca820f0bc934dc2136c76dee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_f94ad710",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001082
+      },
+      "writtenOn": "2016-06-23T12:55:17Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "ce47723d_52b5748f",
       "revId": "0f6e91d1ad2e19dca820f0bc934dc2136c76dee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

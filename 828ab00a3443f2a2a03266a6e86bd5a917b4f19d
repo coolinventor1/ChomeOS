@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03fc052a_9e6fdd0c",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2016-06-23T03:32:36Z",
+      "side": 1,
+      "message": "SND_SOC_HDAC_HDMI automatically selects SND_PCM_ELD. do we need to add it explicitly here?",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 19
+      },
+      "revId": "828ab00a3443f2a2a03266a6e86bd5a917b4f19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03fc052a_be4979a6",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1117430
+      },
+      "writtenOn": "2016-06-23T03:32:36Z",
+      "side": 1,
+      "message": "CONFIG_SND_SOC_INTEL_BXT_DA7219_MAX98357A_MACH selects this. You might not need to add this explicitly.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 26
+      },
+      "revId": "828ab00a3443f2a2a03266a6e86bd5a917b4f19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_39c7ef49",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T02:00:49Z",
+      "side": 1,
+      "message": "Well, I believe that arguments should be a convenience not a nuisance. I would obviously agree with your points if it was a public API, but these are just some static helpers to simplify the code that could be as well packed together into one huge function.\n\nI don\u0027t really see a point of dereferencing few structs in every function if the pointer of interest can be obtained only in the top level caller and passed further as an argument. And what would the symmetry give us here other than adding more lines of code?\n\nAnyway, I\u0027ll re-evaluate the arguments and check if I could make them a bit more consistent across all the functions.",
+      "parentUuid": "6e68469f_79b887d7",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_4f518d1d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -208,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_991f1bba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T02:00:49Z",
+      "side": 1,
+      "message": "Well, it\u0027s just like that, alloc_page() and friends don\u0027t guarantee coherency of allocated pages. dma_alloc_coherent() does exactly the same. This is not only to maintain coherency with the hardware, but also between the default kernel memory mapping of that memory, which is cached and further write combine mappings we create.\n\nIMHO it would only overcomplicate the code to do it on first  vmap (which would be allocation time for some buffers or DMA-buf vmap op for other) or hardware use. Considering that I copied this code from upstream Tegra DRM, it is most likely the right place to do it.",
+      "parentUuid": "6e68469f_f9abb787",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_6f6d71ee",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -267,6 +315,30 @@
       "side": 1,
       "message": "I agree with Daniel, initializing return code to 0 seems like a better idea.",
       "parentUuid": "2edf2ef4_2f49a96c",
+      "range": {
+        "startLine": 233,
+        "startChar": 11,
+        "endLine": 233,
+        "endChar": 17
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_b924df14",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T02:00:49Z",
+      "side": 1,
+      "message": "I tend to disagree, considering that error by default is a rather sane behavior, because it makes silent failures impossible. And it\u0027s a common practice in the kernel.\n\nNote that if you initialize the return code to 0 and miss some condition check, it will lead to the function supposedly succeeding, but in the end doing something it was not supposed to... In fact we had such problem recently in drm_gralloc (not kernel, though).",
+      "parentUuid": "2e41eed7_5f98cb7d",
       "range": {
         "startLine": 233,
         "startChar": 11,
@@ -362,6 +434,30 @@
       "side": 1,
       "message": "Yes, I understand how the code works, but checking \"!rk_obj-\u003epages\" is opposite of the check in other functions, that extra \"!\" is a bit hard to see, and somewhat surprising to someone reading the code.\n\nIMHO, it would follow the \"principle of least surprise\" more if you had the same flow in all functions, ie. check if \"rk_obj-\u003epages\", and then do the iommu path and return.",
       "parentUuid": "2edf2ef4_ef2ac18a",
+      "range": {
+        "startLine": 519,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_f92e57f0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T02:00:49Z",
+      "side": 1,
+      "message": "Okay, indeed a sudden negative condition might be rather surprising. Let\u0027s change this (and the comment respectively).",
+      "parentUuid": "6e68469f_59bbc3d4",
       "range": {
         "startLine": 519,
         "startChar": 1,

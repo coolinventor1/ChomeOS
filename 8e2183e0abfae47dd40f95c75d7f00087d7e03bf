@@ -16,6 +16,24 @@
       "revId": "8e2183e0abfae47dd40f95c75d7f00087d7e03bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03fc052a_9ed0fd29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-23T07:02:26Z",
+      "side": 1,
+      "message": "Most likely because it was added by a script.\n\nI wish git and Gerrit had some vague concept of \"a series\". Patchwork is currently trying.",
+      "parentUuid": "ee735692_b8cbf50e",
+      "revId": "8e2183e0abfae47dd40f95c75d7f00087d7e03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

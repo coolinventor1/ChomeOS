@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_79b887d7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T01:25:27Z",
+      "side": 1,
+      "message": "So the idea here is if I see a function with two arguments, I expect the arguments to both be important, and independent.  In this case, they are not independent, since one is derived from the other.\n\nIn fact, in order to pass in private here and drm in line 80, you already have to do the two levels of dereference - you just do them in lines 200-204.\n\nFurthermore, adding these extra arguments breaks the symmetry with the non-iommu functions, and with the iommu free function.",
+      "parentUuid": "2edf2ef4_8f3775f1",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_4f518d1d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -148,6 +172,30 @@
       "side": 1,
       "message": "We need to clean the freshly allocated pages, because they might have some stale dirty lines in the cache. Any further mappings are writecombine, so no further sync is needed.",
       "parentUuid": "0ec6ea30_77fa224f",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_f9abb787",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T01:25:27Z",
+      "side": 1,
+      "message": "why would newly allocated pages have stale dirty cache lines?  From the zero-allocation?  Or from a previous (non-dma / non-writecombined) allocation of the same memory?\n\nIt just seems a bit early, at allocation time you don\u0027t know yet if this buffer will actually be used by hardware or not... although I guess it is a good assumption for a \u0027gem\u0027 buffer that it will eventually be accessed by hardware with high probability.",
+      "parentUuid": "2edf2ef4_4f3aeddf",
       "range": {
         "startLine": 109,
         "startChar": 1,
@@ -289,6 +337,30 @@
       "writtenOn": "2016-06-22T20:15:24Z",
       "side": 1,
       "message": "In other places the iommu domain path always check rk_obj-\u003epages and does something different and returns. I what Daniel suggests is more consistent with how you do this everywhere else.",
+      "parentUuid": "2edf2ef4_ef2ac18a",
+      "range": {
+        "startLine": 519,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_59bbc3d4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T01:25:27Z",
+      "side": 1,
+      "message": "Yes, I understand how the code works, but checking \"!rk_obj-\u003epages\" is opposite of the check in other functions, that extra \"!\" is a bit hard to see, and somewhat surprising to someone reading the code.\n\nIMHO, it would follow the \"principle of least surprise\" more if you had the same flow in all functions, ie. check if \"rk_obj-\u003epages\", and then do the iommu path and return.",
       "parentUuid": "2edf2ef4_ef2ac18a",
       "range": {
         "startLine": 519,

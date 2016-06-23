@@ -52,6 +52,24 @@
       "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30fb977_43a9c68a",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-23T19:30:33Z",
+      "side": 1,
+      "message": "Oh, I see, it was added in the upstream patch.  Then you\u0027re right.",
+      "parentUuid": "a30fb977_23aaca83",
+      "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

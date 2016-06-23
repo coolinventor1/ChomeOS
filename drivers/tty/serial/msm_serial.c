@@ -704,6 +704,7 @@ static void msm_handle_tx(struct uart_port *port)
 	struct msm_dma *dma = &msm_port->tx_dma;
 	unsigned int pio_count, dma_count, dma_min;
 	void __iomem *tf;
+	char buf[4] = { 0 };
 	int err = 0;
 
 	if (port->x_char) {
@@ -715,7 +716,8 @@ static void msm_handle_tx(struct uart_port *port)
 		if (msm_port->is_uartdm)
 			msm_reset_dm_count(port, 1);
 
-		iowrite8_rep(tf, &port->x_char, 1);
+		buf[0] = port->x_char;
+		iowrite32_rep(tf, buf, 1);
 		port->icount.tx++;
 		port->x_char = 0;
 		return;

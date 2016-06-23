@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3058dff_3cd571c6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2746,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-23T04:32:24Z",
+      "side": 0,
+      "message": "If these calls are removed, how is the following case handled (especially step 3) ?\n1) one of the queue becomes full and the queue is stopped.\n2) A pending frame completes tranmission .\n3) the completion handler calls ath10k_mac_tx_push_pending() which pulls frames from queue and resumes the queue.",
+      "revId": "61e38d795912f54b76f563ae739cabb7ca97b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_990d5be6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T13:34:53Z",
+      "side": 1,
+      "message": "We can assume, which means that on line 214 we don\u0027t need to round up.",
+      "parentUuid": "6e68469f_b9693f7d",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_99647ba6",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 9
@@ -42,6 +66,47 @@
         "endLine": 134,
         "endChar": 42
       },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_b9121f01",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T13:34:53Z",
+      "side": 1,
+      "message": "Indeed. Copy/paste from tegra, which used this code only for framebuffers. Should be s/framebuffer/buffer/.",
+      "parentUuid": "6e68469f_99647ba6",
+      "range": {
+        "startLine": 134,
+        "startChar": 31,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_790967d0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T13:34:53Z",
+      "side": 1,
+      "message": "obj-\u003esize can be assumed to be page aligned, so we don\u0027t need to use PAGE_ALIGN() here.",
       "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_f91c9714",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T13:34:53Z",
+      "side": 1,
+      "message": "If you really insist...",
+      "parentUuid": "6e68469f_d95ef3cb",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_39760f57",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 9
@@ -82,6 +171,30 @@
       "writtenOn": "2016-06-23T13:22:58Z",
       "side": 1,
       "message": "\"return ret;\" here, and \"return 0;\" at the end?",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_39ffefb2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-23T13:34:53Z",
+      "side": 1,
+      "message": "If you insist. Then ret shouldn\u0027t be initialized at declaration time anymore.",
+      "parentUuid": "6e68469f_39760f57",
       "range": {
         "startLine": 225,
         "startChar": 3,

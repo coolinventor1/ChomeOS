@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3ec51d0_8dd5a155",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-23T18:16:46Z",
+      "side": 1,
+      "message": "Technically this blank line wasn\u0027t there before, but it\u0027s fine.  ;)",
+      "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

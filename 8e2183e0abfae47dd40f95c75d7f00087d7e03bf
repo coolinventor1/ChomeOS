@@ -34,6 +34,24 @@
       "revId": "8e2183e0abfae47dd40f95c75d7f00087d7e03bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43a43dba_50a40cb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-23T20:22:30Z",
+      "side": 1,
+      "message": "Well can you un-repeat it? :)",
+      "parentUuid": "03fc052a_9ed0fd29",
+      "revId": "8e2183e0abfae47dd40f95c75d7f00087d7e03bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

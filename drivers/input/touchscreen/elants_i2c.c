@@ -763,7 +763,7 @@ out_enable_irq:
 	msleep(100);
 
 	if (!error)
-		elants_i2c_calibrate(ts);
+		error = elants_i2c_calibrate(ts);
 out:
 	release_firmware(fw);
 	return error;

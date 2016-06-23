@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce47723d_0c2e77a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-23T00:45:55Z",
+      "side": 1,
+      "message": "please always keep the subject line on a single line, otherwise a lot of git tools get confused",
+      "revId": "10ab43c194c901a8c3a03cfde2af452ec613503a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a30fb977_23aaca83",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-23T19:29:02Z",
+      "side": 1,
+      "message": "Ah, but no blank line in the 4.4 version of it.\n\ngit diff d479a09355251cd66d318396a38c3d26bd893f3b~..d479a09355251cd66d318396a38c3d26bd893f3b",
+      "parentUuid": "c3666d36_b769e2d4",
+      "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

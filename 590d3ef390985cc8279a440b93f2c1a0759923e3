@@ -16,6 +16,24 @@
       "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3666d36_b769e2d4",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-06-23T18:33:17Z",
+      "side": 1,
+      "message": "Hmm, the blank line actually came from the original kernel patch. I actually was considering *removing* it, but decided to keep the things as pristine as possible ;)\n\n@@ -114,9 +123,10 @@ static void tpm_dev_release(struct device *dev)\n {\n        struct tpm_chip *chip \u003d container_of(dev, struct tpm_chip, dev);\n \n-       spin_lock(\u0026driver_lock);\n-       clear_bit(chip-\u003edev_num, dev_mask);\n-       spin_unlock(\u0026driver_lock);\n+       mutex_lock(\u0026idr_lock);\n+       idr_remove(\u0026dev_nums_idr, chip-\u003edev_num);\n+       mutex_unlock(\u0026idr_lock);\n+\n        kfree(chip);\n }",
+      "parentUuid": "e3ec51d0_8dd5a155",
+      "revId": "590d3ef390985cc8279a440b93f2c1a0759923e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

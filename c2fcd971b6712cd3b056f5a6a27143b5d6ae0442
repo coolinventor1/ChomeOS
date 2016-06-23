@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e68469f_b9693f7d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T13:22:58Z",
+      "side": 1,
+      "message": "Can we assume this is always page aligned?\nOr, shall we do like on line 214:\n\n rk_obj-\u003enum_pages \u003d PAGE_ALIGN(rk_obj-\u003ebase.size) \u003e\u003e PAGE_SHIFT",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 38
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_99647ba6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T13:22:58Z",
+      "side": 1,
+      "message": "Nit: this is not necessarily a \u0027framebuffer\u0027.",
+      "range": {
+        "startLine": 134,
+        "startChar": 31,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_d95ef3cb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T13:22:58Z",
+      "side": 1,
+      "message": "I still think this check should be explicit:\n\n\n  int ret;\n\n  if (user_count \u003d\u003d 0 || user_count \u003e count)\n     return -ENXIO;",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_39760f57",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-23T13:22:58Z",
+      "side": 1,
+      "message": "\"return ret;\" here, and \"return 0;\" at the end?",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

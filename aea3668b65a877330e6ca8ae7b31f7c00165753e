@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_d94fd350",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Remove the *private.",
+      "parentUuid": "6e68469f_796de717",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 71
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2edf2ef4_4f518d1d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -168,6 +192,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_f95497e5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Embedding the mm struct into the rockchip_gem_object",
+      "parentUuid": "2edf2ef4_ef6161f0",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_39636f32",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -179,6 +227,30 @@
       "writtenOn": "2016-06-23T02:22:15Z",
       "side": 1,
       "message": "(As per the discussion above, I don\u0027t want to insist on such details.) Let\u0027s remove this argument and just extract it from rk_obj.",
+      "range": {
+        "startLine": 68,
+        "startChar": 36,
+        "endLine": 68,
+        "endChar": 72
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_193a2bbb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_39636f32",
       "range": {
         "startLine": 68,
         "startChar": 36,
@@ -214,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_3937efd3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_597023f1",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 11
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_1966ab41",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -237,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_5944a332",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_1966ab41",
+      "range": {
+        "startLine": 81,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed73a7e_ad674910",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -248,6 +368,24 @@
       "writtenOn": "2016-06-22T23:34:50Z",
       "side": 1,
       "message": "\"drm_clflush_sg\"",
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_79416721",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed73a7e_ad674910",
       "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -372,6 +510,30 @@
     },
     {
       "key": {
+        "uuid": "6e68469f_996e3bb3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_d97b53d7",
+      "range": {
+        "startLine": 119,
+        "startChar": 35,
+        "endLine": 119,
+        "endChar": 57
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_9971dbfd",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 8
@@ -383,6 +545,30 @@
       "writtenOn": "2016-06-23T02:22:15Z",
       "side": 1,
       "message": "(As per the discussion above, I don\u0027t want to insist on such details.) Let\u0027s remove this argument and just extract it from rk_obj.",
+      "range": {
+        "startLine": 127,
+        "startChar": 37,
+        "endLine": 127,
+        "endChar": 59
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_b973ff99",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_9971dbfd",
       "range": {
         "startLine": 127,
         "startChar": 37,
@@ -621,6 +807,30 @@
       "side": 1,
       "message": "To be really consistent and not make the code misleading, I believe the following would make the most sense:\n\nif (rk_obj-\u003epages) {\n    vunmap(vaddr);\n    return;\n}\n\n/* Nothing to do if allocated by DMA mapping API. */",
       "parentUuid": "6e68469f_f92e57f0",
+      "range": {
+        "startLine": 519,
+        "startChar": 1,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "aea3668b65a877330e6ca8ae7b31f7c00165753e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e68469f_d968b3a8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-23T07:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_f959f773",
       "range": {
         "startLine": 519,
         "startChar": 1,

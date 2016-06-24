@@ -23,6 +23,7 @@
 #define PLL_C_DIRECT_FLOOR					333500000
 #define EMC_STATUS_UPDATE_TIMEOUT				1000
 #define TEGRA_EMC_TABLE_MAX_SIZE				16
+#define TEGRA21_PTFV_SIZE					12
 
 #define TEGRA_EMC_MODE_REG_17					0x00110000
 #define TEGRA_EMC_MRW_DEV_SHIFT					30
@@ -358,7 +359,7 @@
 #define EMC_R2R							0x144
 #define EMC_W2W							0x148
 #define EMC_EINPUT						0x14c
-#define EMC_EINPUT_DURATION 					0x150
+#define EMC_EINPUT_DURATION					0x150
 #define EMC_PUTERM_EXTRA					0x154
 #define EMC_TCKESR						0x158
 #define EMC_TPD							0x15c
@@ -526,8 +527,9 @@
 #define EMC_WDV_CHK						0x4e0
 #define EMC_ZCAL_INTERVAL					0x2e0
 #define EMC_ZCAL_WAIT_CNT					0x2e4
-#define EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK			0x7ff
 #define EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_SHIFT			0
+#define EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_MASK			\
+	(0x7ff << EMC_ZCAL_WAIT_CNT_ZCAL_WAIT_CNT_SHIFT)
 
 #define EMC_ZCAL_MRW_CMD					0x2e8
 #define EMC_ZQ_CAL						0x2ec
@@ -1294,10 +1296,25 @@
 #define HYST_SDMMCRAB						(0x1 << 3)
 #define HYST_SDMMCR						(0x1 << 2)
 #define HYST_SDMMCRAA						(0x1 << 1)
-#define HYST_SDMMCRA						(0x1 << 0)8
+#define HYST_SDMMCRA						(0x1 << 0)
+
+#define PTFV_DQSOSC_MOVAVG_C0D0U0_INDEX				0
+#define PTFV_DQSOSC_MOVAVG_C0D0U1_INDEX				1
+#define PTFV_DQSOSC_MOVAVG_C0D1U0_INDEX				2
+#define PTFV_DQSOSC_MOVAVG_C0D1U1_INDEX				3
+#define PTFV_DQSOSC_MOVAVG_C1D0U0_INDEX				4
+#define PTFV_DQSOSC_MOVAVG_C1D0U1_INDEX				5
+#define PTFV_DQSOSC_MOVAVG_C1D1U0_INDEX				6
+#define PTFV_DQSOSC_MOVAVG_C1D1U1_INDEX				7
+#define PTFV_DVFS_SAMPLES_INDEX					9
+#define PTFV_MOVAVG_WEIGHT_INDEX				10
+#define PTFV_CONFIG_CTRL_INDEX					11
+
+#define PTFV_CONFIG_CTRL_USE_PREVIOUS_EMA			(1 << 0)
 
 #define EMC_COPY_TABLE_PARAM_PERIODIC_FIELDS			BIT(0)
 #define EMC_COPY_TABLE_PARAM_TRIM_REGS				BIT(1)
+#define EMC_COPY_TABLE_PARAM_PTFV_FIELDS			BIT(2)
 
 enum {
 	REG_MC,
@@ -1785,6 +1802,93 @@ enum TRIM_REGS_PER_CH_LIST;
 enum VREF_REGS_PER_CH_LIST;
 #undef DEFINE_REG
 
+#define TEGRA21_EMC_TABLE_V6_SECTION1_LEN			236
+#define TEGRA21_EMC_TABLE_V6_SECTION2_LEN			4644
+
+struct emc_table_v6 {
+	u32 rev;
+	char dvfs_ver[60];
+	u32 rate;
+	u32 min_volt;
+	u32 gpu_min_volt;
+	char clock_src[32];
+	u32 clk_src_emc;
+	u32 needs_training;
+	u32 training_parttern;
+	u32 trained;
+
+	u32 periodic_training;
+	u32 trained_dram_clktree_c0d0u0;
+	u32 trained_dram_clktree_c0d0u1;
+	u32 trained_dram_clktree_c0d1u0;
+	u32 trained_dram_clktree_c0d1u1;
+	u32 trained_dram_clktree_c1d0u0;
+	u32 trained_dram_clktree_c1d0u1;
+	u32 trained_dram_clktree_c1d1u0;
+	u32 trained_dram_clktree_c1d1u1;
+	u32 current_dram_clktree_c0d0u0;
+	u32 current_dram_clktree_c0d0u1;
+	u32 current_dram_clktree_c0d1u0;
+	u32 current_dram_clktree_c0d1u1;
+	u32 current_dram_clktree_c1d0u0;
+	u32 current_dram_clktree_c1d0u1;
+	u32 current_dram_clktree_c1d1u0;
+	u32 current_dram_clktree_c1d1u1;
+	u32 run_clocks;
+	u32 tree_margin;
+
+	u32 num_burst;
+	u32 num_burst_per_ch;
+	u32 num_trim;
+	u32 num_trim_per_ch;
+	u32 num_mc_regs;
+	u32 num_up_down;
+	u32 vref_num;
+	u32 training_mod_num;
+	u32 dram_timing_num;
+
+	u32 burst_regs[221];
+	u32 burst_reg_per_ch[8];
+	u32 shadow_regs_ca_train[221];
+	u32 shadow_regs_quse_train[221];
+	u32 shadow_regs_rdwr_train[221];
+
+	u32 trim_regs[138];
+	u32 trim_perch_regs[10];
+
+	u32 vref_perch_regs[4];
+
+	u32 dram_timings[5];
+	u32 training_mod_regs[20];
+	u32 save_restore_mod_regs[12];
+	u32 burst_mc_regs[33];
+	u32 la_scale_regs[24];
+
+	u32 min_mrs_wait;
+	u32 emc_mrw;
+	u32 emc_mrw2;
+	u32 emc_mrw3;
+	u32 emc_mrw4;
+	u32 emc_mrw9;
+	u32 emc_mrs;
+	u32 emc_emrs;
+	u32 emc_emrs2;
+	u32 emc_auto_cal_config;
+	u32 emc_auto_cal_config2;
+	u32 emc_auto_cal_config3;
+	u32 emc_auto_cal_config4;
+	u32 emc_auto_cal_config5;
+	u32 emc_auto_cal_config6;
+	u32 emc_auto_cal_config7;
+	u32 emc_auto_cal_config8;
+	u32 emc_cfg_2;
+	u32 emc_sel_dpd_ctrl;
+	u32 emc_fdpd_ctrl_cmd_no_ramp;
+	u32 dll_clk_src;
+	u32 clk_out_enb_x_0_clk_enb_emc_dll;
+	u32 latency;
+};
+
 struct emc_table {
 	u32 rev;
 	char dvfs_ver[60];
@@ -1826,6 +1930,8 @@ struct emc_table {
 	u32 vref_num;
 	u32 training_mod_num;
 	u32 dram_timing_num;
+
+	u32 ptfv_list[TEGRA21_PTFV_SIZE];
 
 	u32 burst_regs[221];
 	u32 burst_reg_per_ch[8];
@@ -1947,6 +2053,17 @@ enum {
 	EMC_CFG5_QUSE_MODE_DIRECT_QUSE,
 };
 
+enum {
+	DVFS_SEQUENCE = 1,
+	WRITE_TRAINING_SEQUENCE = 2,
+	PERIODIC_TRAINING_SEQUENCE = 3,
+	DVFS_PT1 = 10,
+	DVFS_UPDATE = 11,
+	TRAINING_PT1 = 12,
+	TRAINING_UPDATE = 13,
+	PERIODIC_TRAINING_UPDATE = 14
+};
+
 extern void __iomem *clk_base;
 extern unsigned long dram_over_temp_state;
 
@@ -1993,6 +2110,28 @@ void set_over_temp_timing(struct emc_table *next_timing, unsigned long state);
 void emc_set_clock_r21015(struct emc_table *next_timing,
 			  struct emc_table *last_timing,
 			  int training, u32 clksrc);
+void emc_set_clock_r21021(struct emc_table *next_timing,
+			  struct emc_table *last_timing,
+			  int training, u32 clksrc);
 u32  __do_periodic_emc_compensation_r21015(struct emc_table *current_timing);
+u32  __do_periodic_emc_compensation_r21021(struct emc_table *current_timing);
+
+u32 actual_osc_clocks(u32 in);
+void __reset_dram_clktree_values(struct emc_table *table);
+u32 apply_periodic_compensation_trimmer(struct emc_table *next_timing,
+					u32 offset);
+void __update_emc_alt_timing(struct emc_table *current_timing);
+void start_periodic_compensation(void);
+u32 do_dvfs_power_ramp_down(u32 clk, int flip_backward,
+			    struct emc_table *last_timing,
+			    struct emc_table *next_timing);
+u32 do_dvfs_power_ramp_up(u32 clk, int flip_backward,
+			  struct emc_table *last_timing,
+			  struct emc_table *next_timing);
+void change_dll_src(struct emc_table *next_timing, u32 clksrc);
+u32 dll_prelock(struct emc_table *next_timing, int dvfs_with_training,
+		u32 clksrc);
+void dll_disable(int channel_mode);
+void dll_enable(int channel_mode);
 
 #endif

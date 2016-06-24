@@ -120,6 +120,12 @@ static struct supported_sequence supported_seqs[] = {
 		"21019"
 	},
 	{
+		0x7,
+		emc_set_clock_r21021,
+		__do_periodic_emc_compensation_r21021,
+		"21021"
+	},
+	{
 		0,
 		NULL,
 		NULL,
@@ -1209,6 +1215,11 @@ void __emc_copy_table_params(struct emc_table *src, struct emc_table *dst,
 
 		dst->trained = src->trained;
 	}
+
+	if (flags & EMC_COPY_TABLE_PARAM_PTFV_FIELDS) {
+		for (i = 0; i < TEGRA21_PTFV_SIZE; i++)
+			dst->ptfv_list[i] = src->ptfv_list[i];
+	}
 }
 
 static void emc_copy_table_params(struct emc_table *src, struct emc_table *dst,
@@ -1218,6 +1229,18 @@ static void emc_copy_table_params(struct emc_table *src, struct emc_table *dst,
 
 	for (i = 0; i < table_size; i++)
 		__emc_copy_table_params(&src[i], &dst[i], flags);
+}
+
+static void emc_copy_table_v6(struct emc_table_v6 *src, struct emc_table *dst,
+			      int table_size)
+{
+	int i;
+
+	for (i = 0; i < table_size; i++) {
+		memcpy(&dst[i], &src[i], TEGRA21_EMC_TABLE_V6_SECTION1_LEN);
+		memcpy(&(dst[i].burst_regs[0]), &(src[i].burst_regs[0]),
+		       TEGRA21_EMC_TABLE_V6_SECTION2_LEN);
+	}
 }
 
 static int find_matching_input(struct emc_table *table, struct emc_sel *sel)
@@ -1292,6 +1315,7 @@ static void parse_dt_data(struct platform_device *pdev)
 	bool has_derated_tables = false;
 	struct device_node *table_node = NULL;
 	struct resource r;
+	struct emc_table *table;
 	int i;
 
 	ret = of_property_read_u32(pdev->dev.of_node, "max-clock-frequency",
@@ -1313,8 +1337,28 @@ static void parse_dt_data(struct platform_device *pdev)
 		return;
 	}
 
-	tegra_emc_table_normal = devm_ioremap_resource(&pdev->dev, &r);
-	tegra_emc_table_size = resource_size(&r) / sizeof(struct emc_table);
+	table = devm_ioremap_resource(&pdev->dev, &r);
+	switch (table[0].rev) {
+	case 0x7:
+		tegra_emc_table_normal = table;
+		tegra_emc_table_size = resource_size(&r) /
+				       sizeof(struct emc_table);
+		break;
+	case 0x6:
+		tegra_emc_table_size = resource_size(&r) /
+				       sizeof(struct emc_table_v6);
+		tegra_emc_table_normal = devm_kzalloc(&pdev->dev,
+					sizeof(struct emc_table) *
+					tegra_emc_table_size,
+					GFP_KERNEL);
+
+		emc_copy_table_v6((struct emc_table_v6 *)table,
+				  tegra_emc_table_normal,
+				  tegra_emc_table_size);
+		break;
+	default:
+		return;
+	}
 
 	if (has_derated_tables) {
 		tegra_emc_table_size /= 2;

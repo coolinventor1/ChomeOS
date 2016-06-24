@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015, NVIDIA CORPORATION.  All rights reserved.
+ * Copyright (c) 2015-2016, NVIDIA CORPORATION.  All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms and conditions of the GNU General Public License,
@@ -24,7 +24,7 @@
 #define DVFS_CLOCK_CHANGE_VERSION	21019
 #define EMC_PRELOCK_VERSION		2101
 
-static void dll_disable(int channel_mode)
+void dll_disable(int channel_mode)
 {
 	u32 emc_cfg_dig_dll;
 
@@ -40,7 +40,7 @@ static void dll_disable(int channel_mode)
 				EMC_CFG_DIG_DLL_CFG_DLL_EN, 0, REG_EMC1);
 }
 
-static void dll_enable(int channel_mode)
+void dll_enable(int channel_mode)
 {
 	u32 emc_cfg_dig_dll;
 
@@ -56,7 +56,7 @@ static void dll_enable(int channel_mode)
 				EMC_CFG_DIG_DLL_CFG_DLL_EN, 1, REG_EMC1);
 }
 
-static void __update_emc_alt_timing(struct emc_table *current_timing)
+void __update_emc_alt_timing(struct emc_table *current_timing)
 {
 	struct emc_table *current_table, *alt_timing;
 	int i;
@@ -75,10 +75,11 @@ static void __update_emc_alt_timing(struct emc_table *current_timing)
 		alt_timing = &tegra_emc_table_derated[i];
 
 	__emc_copy_table_params(current_timing, alt_timing,
-				EMC_COPY_TABLE_PARAM_PERIODIC_FIELDS);
+				EMC_COPY_TABLE_PARAM_PERIODIC_FIELDS |
+				EMC_COPY_TABLE_PARAM_PTFV_FIELDS);
 }
 
-static void __reset_dram_clktree_values(struct emc_table *table)
+void __reset_dram_clktree_values(struct emc_table *table)
 {
 	#define __RESET_CLKTREE(TBL, C, D, U)				\
 	TBL->current_dram_clktree_c ## C ## d ## D ## u ## U =		\
@@ -86,13 +87,15 @@ static void __reset_dram_clktree_values(struct emc_table *table)
 
 	__RESET_CLKTREE(table, 0, 0, 0);
 	__RESET_CLKTREE(table, 0, 0, 1);
+	__RESET_CLKTREE(table, 0, 1, 0);
+	__RESET_CLKTREE(table, 0, 1, 1);
 	__RESET_CLKTREE(table, 1, 0, 0);
 	__RESET_CLKTREE(table, 1, 0, 1);
 	__RESET_CLKTREE(table, 1, 1, 0);
 	__RESET_CLKTREE(table, 1, 1, 1);
 }
 
-static inline u32 actual_osc_clocks(u32 in)
+u32 actual_osc_clocks(u32 in)
 {
 	if (in < 0x40)
 		return in * 16;
@@ -315,7 +318,7 @@ done:
 	return adel;
 }
 
-static void start_periodic_compensation(void)
+void start_periodic_compensation(void)
 {
 	u32 mpc_req = 0x4b;
 
@@ -361,7 +364,7 @@ static void start_periodic_compensation(void)
 	 EMC_PMACRO_OB_DDLL_LONG_DQ_RANK ## rank ## _ ## reg ##		\
 	 _OB_DDLL_LONG_DQ_RANK ## rank ## _BYTE ## byte2 ## _MASK)	\
 
-static u32 apply_periodic_compensation_trimmer(
+u32 apply_periodic_compensation_trimmer(
 		struct emc_table *next_timing, u32 offset)
 {
 	u32 i, temp = 0;
@@ -661,7 +664,7 @@ u32 __do_periodic_emc_compensation_r21015(struct emc_table *current_timing)
 	return 0;
 }
 
-static u32 do_dvfs_power_ramp_down(u32 clk, int flip_backward,
+u32 do_dvfs_power_ramp_down(u32 clk, int flip_backward,
 				   struct emc_table *last_timing,
 				   struct emc_table *next_timing)
 {
@@ -916,7 +919,7 @@ noinline u32 do_dvfs_power_ramp_up(u32 clk, int flip_backward,
 	return ramp_up_wait;
 }
 
-static void change_dll_src(struct emc_table *next_timing,
+void change_dll_src(struct emc_table *next_timing,
 			     u32 clksrc)
 {
 	u32 out_enb_x;
@@ -957,7 +960,7 @@ static void change_dll_src(struct emc_table *next_timing,
 	}
 }
 
-static u32 dll_prelock(struct emc_table *next_timing,
+u32 dll_prelock(struct emc_table *next_timing,
 			 int dvfs_with_training, u32 clksrc)
 {
 	u32 emc_dig_dll_status;

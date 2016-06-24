@@ -16,6 +16,24 @@
       "revId": "072d99e317209255d2bfa7f2e513c87c5a615c97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_f96797d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-06-24T09:41:17Z",
+      "side": 1,
+      "message": "Sure. We will correct this for other patches as well and submit updated version",
+      "parentUuid": "63c4e17d_393f4fa9",
+      "revId": "072d99e317209255d2bfa7f2e513c87c5a615c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

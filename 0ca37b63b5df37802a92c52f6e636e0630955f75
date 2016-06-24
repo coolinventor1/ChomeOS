@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637f814d_819eba6c",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-24T18:18:53Z",
+      "side": 1,
+      "message": "why isn\u0027t this one setting dc-\u003eenabled \u003d true?",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_0192aa65",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-24T18:18:53Z",
+      "side": 1,
+      "message": "there are 2 more cases for dpms other than on/off, can you handle these (they\u0027re aliases for dpms on). You probably want a switch() statement. Check out the other drivers, they do that already.",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_61a1b6a7",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-24T18:18:53Z",
+      "side": 1,
+      "message": "shouldn\u0027t this restore the video mode?",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

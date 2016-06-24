@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c4e17d_992e5b33",
+        "filename": "Documentation/devicetree/bindings/drm/bridge/gpio-mux.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T11:30:14Z",
+      "side": 1,
+      "message": "if you wanted to get really fancy, you could actually extend this to an N-mux, by allowing N detect gpios mapping to 2^N outputs ...",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "5ea32f0ea13fb06f6f061be54b7627e8db03f1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_b9291f2f",
+        "filename": "Documentation/devicetree/bindings/drm/bridge/gpio-mux.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T11:30:14Z",
+      "side": 1,
+      "message": "hmm. maybe make a note that the reg address here is significant and much match the polarity of the detect-gpio ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "5ea32f0ea13fb06f6f061be54b7627e8db03f1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

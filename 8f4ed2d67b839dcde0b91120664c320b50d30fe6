@@ -94,6 +94,30 @@
       "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c32aed13_94dac426",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-24T13:42:14Z",
+      "side": 1,
+      "message": "payload come from the .data field of a skb from the btmrvl tx_queue. In __alloc_skb() I see this:\n\n 219         /* We do our best to align skb_shared_info on a separate cache           \n 220          * line. It usually works because kmalloc(X \u003e SMP_CACHE_BYTES) gives     \n 221          * aligned memory blocks, unless SLUB/SLAB debug is enabled.             \n 222          * Both skb-\u003ehead and skb_shared_info are cache line aligned.            \n 223          */                                                                      \n 224         size \u003d SKB_DATA_ALIGN(size);                                             \n 225         size +\u003d SKB_DATA_ALIGN(sizeof(struct skb_shared_info));                  \n 226         data \u003d kmalloc_reserve(size, gfp_mask, node, \u0026pfmemalloc);\n\nWhen KASAN is enabled I think SLUB_DEBUG is also enabled. So maybe if we don\u0027t enable KASAN/SLUB_DEBUG then there won\u0027t be unaligned access. :/\n\nAnyway, the current logic here looks to me that it\u0027s possible for sdio_writesb() to write garbage to the card although I\u0027m not sure about the side-effect of this. We should fix the issue with either this patch (plus handling the case where nb is aligned and less than SDIO_BLOCK_SIZE), or use the solution you proposed to the left.",
+      "parentUuid": "63c4e17d_99c41b70",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 8
+      },
+      "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "22f7042b85df8af6ef2e3df1867de48c99cf37b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c32aed13_b4dfc015",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-24T13:42:14Z",
+      "side": 0,
+      "message": "I\u0027m not familiar with how sdio card and sdio_writesb() work. If what you said is true then your solution is cleaner.",
+      "parentUuid": "63c4e17d_59d7a323",
+      "range": {
+        "startLine": 1104,
+        "startChar": 7,
+        "endLine": 1104,
+        "endChar": 28
+      },
+      "revId": "22f7042b85df8af6ef2e3df1867de48c99cf37b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

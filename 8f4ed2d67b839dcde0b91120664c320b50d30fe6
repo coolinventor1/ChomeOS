@@ -22,6 +22,30 @@
       "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_b9135f52",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T09:10:07Z",
+      "side": 1,
+      "message": "Let\u0027s give an example:\n\n\n payload \u003d 0x12340000\n nb \u003d 4\n\n blksz \u003d DIV_ROUND_UP(4, 64) \u003d\u003e 64\n buf \u003d payload \u003d\u003d 0x12340000\n if (0x12340000 \u0026 0x7) \u003d\u003e false, so skip tmpbuf\n\n sdio_writesb(card-\u003efunc, card-\u003eioport, buf, blksz /* 64 */);\n\n \u003d\u003e BOOM, b/c buf is still the original 4-byte \u0027payload\u0027.",
+      "parentUuid": "63c4e17d_d9f7332a",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 8
+      },
+      "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

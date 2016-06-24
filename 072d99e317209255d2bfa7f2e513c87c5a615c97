@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c4e17d_393f4fa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-24T09:39:03Z",
+      "side": 1,
+      "message": "can you move this line to after \u0027Sign-off-by\u0027, and change it as:\n\n(cherry picked from commit 80279fb7ba5b71981a60988b0307afa43f78f6b1)",
+      "revId": "072d99e317209255d2bfa7f2e513c87c5a615c97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

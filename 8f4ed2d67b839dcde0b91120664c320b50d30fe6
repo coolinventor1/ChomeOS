@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c4e17d_d9f7332a",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T09:05:50Z",
+      "side": 1,
+      "message": "The bug is when nb \u003c SDIO_BLOCK_SIZE, right?\n\nExample:   nb \u003d 4;\n\n#define SDIO_BLOCK_SIZE                 64\n#define BTSDIO_DMA_ALIGN                8\n\n  BTSDIO_DMA_ALIGN \u003d 8;\n\n  tmpbufsz \u003d ALIGN(4, 8) \u003d\u003e (4 + 7) \u0026 ~7 \u003d\u003e 8\n  /* kzalloc returns pointer-aligned memory, so it will always be at least 8-byte aligned on arm64 */\n  tmpbuf \u003d kzalloc(8, GFP_KERNEL);  \u003d\u003e 0x12340008\n  /* on arm64 w/ ALIGN\u003d8, this align should be a no-op */\n  buf \u003d ALIGN(tmpbuf, 8); \u003d\u003e (0x12340008 + 7) \u0026 ~7 \u003d\u003e 0x12340008\n\n memcpy(0x12340008, payload, 4)\n\n\n  blksz \u003d SDIO_BLOCK_SIZE; \u003d\u003d 64\n  buf_block_len \u003d DIV_ROUND_UP(nb, blksz);\n             \u003d\u003e (4 + 63) / 64 \u003d 1\n\n  sdio_writesb(card-\u003efunc, card-\u003eioport, buf,\n               buf_block_len * blksz);\n\n  buf_block_len * blksz \u003d\u003d 64 * 1 \u003d 64 \u003e 4 \u003d\u003e BOOM!\n\n\nSo, I think the solution is to re-allocate if:\n (a) payload is not BTSDIO_DMA_ALIGN aligned, or\n (b) nb \u003c SDIO_BLOCK_SIZE\n\nThis patch fixes the ((a) \u0026\u0026 (b)) case, by allocating a SDIO_BLOCK_SIZE-aligned buffer when payload was not aligned to BTSDIO_DMA_ALIGN.\n\nHowever, it does not fix the original (b)-only case where nb \u003c SDIO_BLOCK_SIZE, but payload was already (accidentally) SDIO_DMA_ALIGN\u0027ed.\n\nI believe in this case, things will still go BOOM!",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 8
+      },
+      "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

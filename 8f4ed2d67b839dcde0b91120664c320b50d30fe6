@@ -46,6 +46,30 @@
       "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_d982936d",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-24T10:20:23Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s give an example:\n \u003e \n \u003e \n \u003e payload \u003d 0x12340000\n \u003e nb \u003d 4\n \u003e \n \u003e blksz \u003d DIV_ROUND_UP(4, 64) \u003d\u003e 64\n \u003e buf \u003d payload \u003d\u003d 0x12340000\n \u003e if (0x12340000 \u0026 0x7) \u003d\u003e false, so skip tmpbuf\n \u003e \n \u003e sdio_writesb(card-\u003efunc, card-\u003eioport, buf, blksz /* 64 */);\n \u003e \n \u003e \u003d\u003e BOOM, b/c buf is still the original 4-byte \u0027payload\u0027.\n\nYes, you\u0027re right. I should probably change it to handle the case you mentioned.\n\nThe patch works now because the minimum kmem allocation is aligned for DMA:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18/include/linux/slab.h#163\n\nSo the KASAN reports were all coming from the re-allocated case.\n\nOn chromeos-3.18 arm64 the DMA min-alignment happens to be 64 byte:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18/arch/arm64/include/asm/cache.h#31\n\nand on chromeos-4.4 arm64 it\u0027s changed to 128 bytes.",
+      "parentUuid": "63c4e17d_b9135f52",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 8
+      },
+      "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "63c4e17d_19b5abdc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-24T02:39:31Z",
+      "side": 1,
+      "message": "Done.\nReplace the framebuffer to buffer.",
+      "parentUuid": "6e68469f_b9121f01",
+      "range": {
+        "startLine": 134,
+        "startChar": 31,
+        "endLine": 134,
+        "endChar": 42
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_790967d0",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 9
@@ -160,6 +184,30 @@
     },
     {
       "key": {
+        "uuid": "63c4e17d_d9d5f3f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-24T02:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_d95ef3cb",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 24
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e68469f_39760f57",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
         "patchSetId": 9
@@ -194,6 +242,54 @@
       "writtenOn": "2016-06-23T13:34:53Z",
       "side": 1,
       "message": "If you insist. Then ret shouldn\u0027t be initialized at declaration time anymore.",
+      "parentUuid": "6e68469f_39760f57",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_99df7b16",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-24T02:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e68469f_39ffefb2",
+      "range": {
+        "startLine": 225,
+        "startChar": 3,
+        "endLine": 225,
+        "endChar": 8
+      },
+      "revId": "c2fcd971b6712cd3b056f5a6a27143b5d6ae0442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_b9da3f26",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_gem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-06-24T02:39:31Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "6e68469f_39760f57",
       "range": {
         "startLine": 225,

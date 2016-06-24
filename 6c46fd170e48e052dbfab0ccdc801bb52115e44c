@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3abcdee_cc91ef62",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T17:38:11Z",
+      "side": 1,
+      "message": "This may break on some architectures. sys_call_ptr_t is not defined the same everywhere (it is different on i386)",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e370d151_cd3c29db",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-24T17:38:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this works. Those two symbols are _not_ the same. This will probably break i386 builds.",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

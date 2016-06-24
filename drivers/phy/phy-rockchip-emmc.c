@@ -90,6 +90,7 @@ static int rockchip_emmc_phy_power(struct phy *phy, bool on_off)
 	unsigned int freqsel = PHYCTRL_FREQSEL_200M;
 	unsigned long rate;
 	unsigned long timeout;
+	ktime_t start, end;
 
 	/*
 	 * Keep phyctrl_pdb and phyctrl_endll low to allow
@@ -195,8 +196,10 @@ static int rockchip_emmc_phy_power(struct phy *phy, bool on_off)
 	 * Technically we should be checking the lock later when the clock
 	 * is turned on, but for now we won't.
 	 */
-	if (rate == 0)
+	if (rate == 0) {
+		pr_info("DOUG: clock 0\n");
 		return 0;
+	}
 
 	/*
 	 * After enabling analog DLL circuits docs say that we need 10.2 us if
@@ -217,6 +220,7 @@ static int rockchip_emmc_phy_power(struct phy *phy, bool on_off)
 	 *   only at boot / resume.  In both cases, eMMC is probably on the
 	 *   critical path so busy waiting a little extra time should be OK.
 	 */
+	start = ktime_get();
 	timeout = jiffies + msecs_to_jiffies(50);
 	do {
 		udelay(1);
@@ -228,6 +232,9 @@ static int rockchip_emmc_phy_power(struct phy *phy, bool on_off)
 		if (dllrdy == PHYCTRL_DLLRDY_DONE)
 			break;
 	} while (!time_after(jiffies, timeout));
+	end = ktime_get();
+
+	pr_info("DOUG: clock %lu took %lu us\n", rate, (unsigned long)ktime_to_us(ktime_sub(end, start)));
 
 	if (dllrdy != PHYCTRL_DLLRDY_DONE) {
 		pr_err("rockchip_emmc_phy_power: dllrdy timeout.\n");

@@ -70,6 +70,30 @@
       "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_99c41b70",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T12:26:01Z",
+      "side": 1,
+      "message": "Hmm. I don\u0027t get it.  If the minimum kmem allocation is 64-byte aligned, how do we ever trigger the \"if (payload \u0026 (BTSDIO_DMA_ALIGN - 1))\" path when BTSDIO_DMA_ALIGN \u003d\u003d 8?\n\nIs payload generated as an offset from a kmem allocation?",
+      "parentUuid": "63c4e17d_d982936d",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 8
+      },
+      "revId": "8f4ed2d67b839dcde0b91120664c320b50d30fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

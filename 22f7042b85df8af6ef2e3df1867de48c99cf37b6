@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63c4e17d_b9bfdfe2",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-24T12:26:01Z",
+      "side": 0,
+      "message": "I see, so the real problem is that this should never be longer than sizeof(buf).\n\nSince sdio_writesb() should be able to handle buffers whose length is an integer multiple of SDIO_BLOCK_SIZE bytes, I think forcing the write count to be aligned like this is just wrong.  Therefore the solution here would be to remove lines 1096 \u0026 1097, and change line 1104 to:\n\n  nb);\n\n\nHowever, we\u0027d need to clear that with the btmrvl folks.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 7,
+        "endLine": 1104,
+        "endChar": 28
+      },
+      "revId": "22f7042b85df8af6ef2e3df1867de48c99cf37b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -10,11 +10,13 @@
 
 #define ALT_SYS_CALL_NAME_MAX	32
 
+typedef void (*sys_call_ptr_t)(void);
+
 struct alt_sys_call_table {
 	char name[ALT_SYS_CALL_NAME_MAX + 1];
 	sys_call_ptr_t *table;
 	int size;
-#ifdef CONFIG_IA32_EMULATION
+#ifdef CONFIG_COMPAT
 	sys_call_ptr_t *compat_table;
 	int compat_size;
 #endif

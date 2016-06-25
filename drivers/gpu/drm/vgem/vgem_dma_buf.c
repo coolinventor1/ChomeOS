@@ -43,12 +43,6 @@ int vgem_gem_prime_pin(struct drm_gem_object *gobj)
 	return vgem_gem_get_pages(obj);
 }
 
-void vgem_gem_prime_unpin(struct drm_gem_object *gobj)
-{
-	struct drm_vgem_gem_object *obj = to_vgem_bo(gobj);
-	vgem_gem_put_pages(obj);
-}
-
 void *vgem_gem_prime_vmap(struct drm_gem_object *gobj)
 {
 	struct drm_vgem_gem_object *obj = to_vgem_bo(gobj);
@@ -60,6 +54,26 @@ void *vgem_gem_prime_vmap(struct drm_gem_object *gobj)
 void vgem_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr)
 {
 	vunmap(vaddr);
+}
+
+int vgem_gem_prime_mmap(struct drm_gem_object *gobj,
+			struct vm_area_struct *vma)
+{
+	struct drm_vgem_gem_object *obj = to_vgem_bo(gobj);
+	int ret;
+
+	ret = vgem_gem_get_pages(obj);
+	if (ret)
+		return ret;
+
+	ret = drm_gem_mmap_obj(gobj, gobj->size, vma);
+	if (ret < 0)
+		return ret;
+
+	vma->vm_flags |= VM_MIXEDMAP;
+	vma->vm_flags &= ~VM_PFNMAP;
+
+	return 0;
 }
 
 struct drm_gem_object *

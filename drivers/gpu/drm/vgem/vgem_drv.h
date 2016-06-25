@@ -56,6 +56,7 @@ extern void *vgem_gem_prime_vmap(struct drm_gem_object *gobj);
 extern void vgem_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr);
 extern struct drm_gem_object *vgem_gem_prime_import(struct drm_device *dev,
 						    struct dma_buf *dma_buf);
-
+extern int vgem_gem_prime_mmap(struct drm_gem_object *gobj,
+			       struct vm_area_struct *vma);
 
 #endif

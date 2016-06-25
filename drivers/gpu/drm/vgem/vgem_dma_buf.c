@@ -62,6 +62,19 @@ void vgem_gem_prime_vunmap(struct drm_gem_object *obj, void *vaddr)
 	vunmap(vaddr);
 }
 
+int vgem_gem_prime_mmap(struct drm_gem_object *gobj,
+			struct vm_area_struct *vma)
+{
+	struct drm_vgem_gem_object *obj = to_vgem_bo(gobj);
+	int ret;
+
+	ret = vgem_gem_get_pages(obj);
+	if (ret)
+		return ret;
+
+	return drm_gem_mmap_obj(gobj, gobj->size, vma);
+}
+
 struct drm_gem_object *
 vgem_gem_prime_import_sg_table(struct drm_device *dev,
 			       struct dma_buf_attachment *attach,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03796573_f654a012",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-27T04:35:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 42,
+        "endLine": 1086,
+        "endChar": 63
+      },
+      "revId": "bb9d6c8725d5ba18e6863e141112c193d65a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

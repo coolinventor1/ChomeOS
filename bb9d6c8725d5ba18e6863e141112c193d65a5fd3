@@ -46,6 +46,30 @@
       "revId": "bb9d6c8725d5ba18e6863e141112c193d65a5fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_96e44c47",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-27T08:28:18Z",
+      "side": 1,
+      "message": "Hmm. Then what is the point of the \"ALIGN_SZ()\" here?",
+      "parentUuid": "03796573_563f14a7",
+      "range": {
+        "startLine": 1086,
+        "startChar": 42,
+        "endLine": 1086,
+        "endChar": 63
+      },
+      "revId": "bb9d6c8725d5ba18e6863e141112c193d65a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

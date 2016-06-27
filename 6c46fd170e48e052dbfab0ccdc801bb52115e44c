@@ -69,6 +69,24 @@
       "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_d0d5eaf7",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-06-27T13:29:33Z",
+      "side": 1,
+      "message": "I\u0027ll have to look into it again; dropping X86_32 was not intentional. The syscall definitions had changed in 4.4 and the current code tried to make it work for both 32 and 64 bit.",
+      "parentUuid": "03796573_d6a0840a",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03796573_d644040a",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-27T09:13:30Z",
+      "side": 1,
+      "message": "Actually, sys_call_ptr_t is _only_ defined in on x86 (and um) arch...\n\nI guess we need to define it for ARM64 as well...",
+      "parentUuid": "c3abcdee_cc91ef62",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e370d151_cd3c29db",
         "filename": "include/linux/alt-syscall.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-24T17:38:11Z",
       "side": 1,
       "message": "I don\u0027t think this works. Those two symbols are _not_ the same. This will probably break i386 builds.",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_d6a0840a",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-27T09:13:30Z",
+      "side": 1,
+      "message": "Huh, interesting.\n\narch/x86/Kconfig:\nconfig COMPAT\n        def_bool y\n        depends on IA32_EMULATION || X86_X32\n\nBoth depend on X86_64. But my change may break X86_X32 (or at least make it weird), since the rest of the code was also changed from COMPAT to IA32_EMULATION.\n\nAny idea why we dropped support for X86_X32? Or maybe we never supported it correctly in the first place?\n\nMy problem here is that the option on arm64 is indeed COMPAT:\n\narch/arm64/Kconfig:\nconfig COMPAT\n        bool \"Kernel support for 32-bit EL0\"\n\nSo I guess I\u0027d have to do:\n\n #if defined(CONFIG_IA32_EMULATION) || (defined(CONFIG_ARM64) \u0026\u0026 defined(CONFIG_COMPAT))\n\nWhich... seems a little verbose in a generic header file...",
+      "parentUuid": "e370d151_cd3c29db",
       "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

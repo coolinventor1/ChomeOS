@@ -255,7 +255,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	struct cmdq_rec *cmdq_handle;
 	struct drm_connector *connector;
 	struct drm_encoder *encoder;
-	unsigned int width, height, vrefresh, bpc = MTK_MAX_BPC;
+	unsigned int width, height, vrefresh, bpc = 0;
 	int ret;
 	int i;
 
@@ -274,8 +274,8 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		drm_for_each_connector(connector, crtc->dev) {
 			if (connector->encoder != encoder)
 				continue;
-			if (connector->display_info.bpc != 0 &&
-			    bpc > connector->display_info.bpc)
+			if (connector->display_info.bpc >= 3 &&
+			    (bpc == 0 || bpc > connector->display_info.bpc))
 				bpc = connector->display_info.bpc;
 		}
 	}

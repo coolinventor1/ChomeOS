@@ -52,16 +52,37 @@ static phys_addr_t addr_va2pa(void __iomem *va)
 #define DISP_COLOR_WIDTH			0x0c50
 #define DISP_COLOR_HEIGHT			0x0c54
 
-#define	OD_RELAY_MODE		BIT(0)
+#define DISP_DITHER_5				0x0114
+#define DISP_DITHER_7				0x011c
+#define DISP_DITHER_15				0x013c
+#define DISP_DITHER_16				0x0140
+
+#define	OD_RELAYMODE		BIT(0)
+#define OD_DITHERING		BIT(2)
 
 #define	UFO_BYPASS		BIT(2)
 
 #define	COLOR_BYPASS_ALL	BIT(7)
 #define	COLOR_SEQ_SEL		BIT(13)
 
+#define DITHERING_ALGORITHM_EN	BIT(0)
+
+#define DITHERING_LSB_ERR_SHIFT_R(bits)		((bits) << 28)
+#define DITHERING_OVFLW_R(bits)			((bits) << 24)
+#define DITHERING_ADD_LSHIFT_R(bits)		((bits) << 20)
+#define DITHERING_INPUT_RSHIFT_R(bits)		((bits) << 16)
+#define DITHERING_LSB_ERR_SHIFT_B(bits)		((bits) << 28)
+#define DITHERING_OVFLW_B(bits)			((bits) << 24)
+#define DITHERING_ADD_LSHIFT_B(bits)		((bits) << 20)
+#define DITHERING_INPUT_RSHIFT_B(bits)		((bits) << 16)
+#define DITHERING_LSB_ERR_SHIFT_G(bits)		((bits) << 12)
+#define DITHERING_OVFLW_G(bits)			((bits) << 8)
+#define DITHERING_ADD_LSHIFT_G(bits)		((bits) << 4)
+#define DITHERING_INPUT_RSHIFT_G(bits)		(bits)
+
 static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     struct cmdq_rec *handle)
+			     unsigned int bpc, struct cmdq_rec *handle)
 {
 	cmdq_write(handle, w, comp->regs + DISP_COLOR_WIDTH);
 	cmdq_write(handle, h, comp->regs + DISP_COLOR_HEIGHT);
@@ -76,14 +97,31 @@ static void mtk_color_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 
 static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int h, unsigned int vrefresh,
-			  struct cmdq_rec *handle)
+			  unsigned int bpc, struct cmdq_rec *handle)
 {
 	cmdq_write(handle, w << 16 | h, comp->regs + DISP_OD_SIZE);
+	if (bpc < 10 && bpc > 0) {
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_5);
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_7);
+		cmdq_write(handle, DITHERING_LSB_ERR_SHIFT_R(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_R(10 - bpc) |
+			       DITHERING_ALGORITHM_EN,
+			       comp->regs + DISP_DITHER_15);
+		cmdq_write(handle, DITHERING_LSB_ERR_SHIFT_B(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_B(10 - bpc) |
+			       DITHERING_LSB_ERR_SHIFT_G(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_G(10 - bpc),
+			       comp->regs + DISP_DITHER_16);
+		cmdq_write(handle, OD_DITHERING,
+			       comp->regs + DISP_OD_CFG);
+	} else {
+		cmdq_write(handle, OD_RELAYMODE,
+			       comp->regs + DISP_OD_CFG);
+	}
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	cmdq_write(handle, OD_RELAY_MODE, comp->regs + DISP_OD_CFG);
 	cmdq_write(handle, 1, comp->regs + DISP_OD_EN);
 }
 

@@ -87,6 +87,24 @@
       "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_d9d437cc",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-27T14:33:39Z",
+      "side": 1,
+      "message": "To make it extra clear, I mean _x32_ (not i386/x86), that is x86_64 instructions with 32-bit pointers, which is pretty exotic anyway (https://lwn.net/Articles/456731/, https://en.wikipedia.org/wiki/X32_ABI).\n\nI\u0027m not too sure how the syscalls are wired up in that case, the lwn article talks about using compat mode (same as i386 would use).",
+      "parentUuid": "637f814d_d0d5eaf7",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

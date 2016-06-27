@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03796573_56e39438",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-27T08:33:49Z",
+      "side": 1,
+      "message": "missing (cherry picked from) line",
+      "revId": "65a2aea13e66fa3004d0ec10104313644c9e6579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

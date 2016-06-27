@@ -137,8 +137,22 @@ static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int bpc, struct cmdq_rec *handle)
 {
 	cmdq_write(handle, w << 16 | h, comp->regs + DISP_OD_SIZE);
-	cmdq_write(handle, OD_RELAYMODE, comp->regs + DISP_OD_CFG);
-	mtk_dither_set(comp, bpc, DISP_OD_CFG, handle);
+	if (bpc >= 3 && bpc < 10) {
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_5);
+		cmdq_write(handle, 0, comp->regs + DISP_DITHER_7);
+		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_R(10 - bpc) |
+			   DITHER_ADD_LSHIFT_R(10 - bpc) |
+			   DITHER_NEW_BIT_MODE,
+			   comp->regs + DISP_DITHER_15);
+		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_B(10 - bpc) |
+			   DITHER_ADD_LSHIFT_B(10 - bpc) |
+			   DITHER_LSB_ERR_SHIFT_G(10 - bpc) |
+			   DITHER_ADD_LSHIFT_G(10 - bpc),
+			   comp->regs + DISP_DITHER_16);
+		cmdq_write(handle, DISP_DITHERING, comp->regs + DISP_OD_CFG);
+	} else {
+		cmdq_write(handle, OD_RELAYMODE, comp->regs + DISP_OD_CFG);
+	}
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)

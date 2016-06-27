@@ -45,6 +45,30 @@
       "revId": "5ea32f0ea13fb06f6f061be54b7627e8db03f1cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_16183c7c",
+        "filename": "Documentation/devicetree/bindings/drm/bridge/gpio-mux.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-27T06:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c4e17d_b9291f2f",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "5ea32f0ea13fb06f6f061be54b7627e8db03f1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

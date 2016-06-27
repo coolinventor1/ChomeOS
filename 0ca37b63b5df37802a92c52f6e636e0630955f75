@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "03796573_16691c0b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-27T00:48:00Z",
+      "side": 1,
+      "message": "tegra_dc_unpowergate_locked is just turning on the power of dc power partition. While \"enable\" means we\u0027ve programmed all dc registers, i.e, dc is able to start scanning.",
+      "parentUuid": "637f814d_819eba6c",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637f814d_0192aa65",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "03796573_3666183a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-27T00:48:00Z",
+      "side": 1,
+      "message": "yeah, we have DRM_MODE_DPMS_SUSPEND and DRM_MODE_DPMS_STANDBY, but actually we don\u0027t use these 2 states for now. So I don\u0027t know what we can do for these 2 states.",
+      "parentUuid": "637f814d_0192aa65",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637f814d_61a1b6a7",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2016-06-24T18:18:53Z",
       "side": 1,
       "message": "shouldn\u0027t this restore the video mode?",
+      "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_567394fa",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-27T00:48:00Z",
+      "side": 1,
+      "message": "video mode restore is done by drm_helper_resume_force_mode in tegra_drm_platform_resume.\nSo to be honest, the DRM_MODE_DPMS_ON doesn\u0027t get called at all. For now only DRM_MODE_DPMS_OFF is used when suspend.",
+      "parentUuid": "637f814d_61a1b6a7",
       "revId": "0ca37b63b5df37802a92c52f6e636e0630955f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

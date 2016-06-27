@@ -70,6 +70,30 @@
       "revId": "bb9d6c8725d5ba18e6863e141112c193d65a5fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_b6d06860",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-06-27T08:38:12Z",
+      "side": 1,
+      "message": "Make sure the buf size is multiple of BTSDIO_DMA_ALIGN (8) bytes. Although I\u0027m not entirely sure why this is necessary.",
+      "parentUuid": "03796573_96e44c47",
+      "range": {
+        "startLine": 1086,
+        "startChar": 42,
+        "endLine": 1086,
+        "endChar": 63
+      },
+      "revId": "bb9d6c8725d5ba18e6863e141112c193d65a5fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

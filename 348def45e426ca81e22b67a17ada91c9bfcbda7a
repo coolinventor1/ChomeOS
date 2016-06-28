@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80846bcd_25121808",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-28T02:05:29Z",
+      "side": 1,
+      "message": "so I thought display_info.bpc was only set for connectors with a drm_panel, in which case if you share a crtc between internal and external monitors, weird things will happen since display_info.bpc would be 0 for that case...",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

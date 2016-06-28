@@ -256,6 +256,23 @@
     },
     {
       "key": {
+        "uuid": "80270bf4_0a36bb90",
+        "filename": "net/mac80211-4.2/packet_trace_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:50:02Z",
+      "side": 1,
+      "message": "looks like this file is private , why not just add this to paket_trace.c",
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_6b9a4189",
         "filename": "net/mac80211-4.2/packet_trace_i.h",
         "patchSetId": 4
@@ -272,6 +289,52 @@
         "startChar": 0,
         "endLine": 282,
         "endChar": 24
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80270bf4_aa9faf7b",
+        "filename": "net/mac80211-4.2/sta_info.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:50:02Z",
+      "side": 1,
+      "message": "why do you need this call and packet_trace_ste_free() calls from this file ?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 6
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80270bf4_caa663d0",
+        "filename": "net/mac80211-4.2/sta_info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:50:02Z",
+      "side": 1,
+      "message": "I guess you are trying to reduce the CPU utilization with these flags.\nHow much CPU imapct are we talking about ?\nCan we get rid off it and make the checks purely based on mac address comparision ?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 6
       },
       "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

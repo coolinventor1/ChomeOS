@@ -16,6 +16,41 @@
       "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_b9ca1b7d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-28T09:47:49Z",
+      "side": 1,
+      "message": "drm_edid.c functions would set it, if the monitor advertise it. But it\u0027s not guaranteed, and the value can be left to 0. (http://lxr.free-electrons.com/source/drivers/gpu/drm/drm_edid.c#L3806)\n\nFor example, my old Dell 2408WFP monitor reports 8 over HDMI, but 0 over VGA.\n\nYou should ignore display_info.bpc equal to 0.",
+      "parentUuid": "80846bcd_25121808",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_99c55f70",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-28T09:47:49Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure to understand what happens when this function is called with bpc \u003d 0 (you do that explicitly once, and this could also happen if the panel/display does not specify it).",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0ca4f37_cec3433e",
+        "filename": "net/mac80211-4.2/packet_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "From the bitmap it is not clear what frames are allowed.\ncould you add a comment on what frames are allowed  ?",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 34
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_6ec6cf0c",
+        "filename": "net/mac80211-4.2/packet_trace.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "can you move thus check to the macros and only call this function if the pt_enable is set ?\nsimilarly for all the functions below.",
+      "range": {
+        "startLine": 1063,
+        "startChar": 0,
+        "endLine": 1064,
+        "endChar": 9
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80846bcd_eb06414f",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -41,6 +87,191 @@
         "startChar": 2,
         "endLine": 45,
         "endChar": 69
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_ab54a9b6",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "I agree. can we live without the psta command ?",
+      "parentUuid": "80846bcd_eb50814e",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_ab6d897c",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "packet_trace_deinit is more clear. also fix the comment.\ncomment above says packet_trace_init.",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_0b129d07",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "packet_trace_sta_add. packet_trace_sta_remove are more clear and inline with actual commands.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_2b1759f8",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "skb received  ?",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_4bde654e",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "dont you need the implementation of the function here for it to be inline ?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_6be3210f",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "dont you need the implementation of the function here for it to be inline ?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 63
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_8b1e8d05",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "use PACKET_TRACE_XXXX to  be consistant.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 23
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_6b9a4189",
+        "filename": "net/mac80211-4.2/packet_trace_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-28T23:35:25Z",
+      "side": 1,
+      "message": "ieee80211  data frame ?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 24
       },
       "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

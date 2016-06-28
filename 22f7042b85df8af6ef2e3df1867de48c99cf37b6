@@ -70,6 +70,30 @@
       "revId": "22f7042b85df8af6ef2e3df1867de48c99cf37b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_b9d05b60",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-06-28T07:06:58Z",
+      "side": 0,
+      "message": "\"However, we\u0027d need to clear that with the btmrvl folks.\"\n\nI guess we skipped this step, and it bit us :-(",
+      "parentUuid": "63c4e17d_b9bfdfe2",
+      "range": {
+        "startLine": 1104,
+        "startChar": 7,
+        "endLine": 1104,
+        "endChar": 28
+      },
+      "revId": "22f7042b85df8af6ef2e3df1867de48c99cf37b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

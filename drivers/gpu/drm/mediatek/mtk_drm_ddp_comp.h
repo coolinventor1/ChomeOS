@@ -148,7 +148,7 @@ static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
 					     unsigned int idx,
-					    struct mtk_plane_state *state,
+					     struct mtk_plane_state *state,
 					     struct cmdq_rec *handle)
 {
 	if (comp->funcs && comp->funcs->layer_config)

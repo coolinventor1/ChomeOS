@@ -105,6 +105,24 @@
       "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03796573_dcda6527",
+        "filename": "include/linux/alt-syscall.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-28T13:41:39Z",
+      "side": 1,
+      "message": "Alright. x32 uses the same syscall table as x86-64 (see arch/x86/entry/syscalls/syscall_64.tbl), since it uses the new faster syscall instruction.\n\nAlso, I think we would do the right thing on x32, and blacklist the x32 syscalls (better being too conservative).\n\nBottomline, your change is correct, IA32_EMULATION is what we want. We might get a more specific config symbol on ARM64 once ILP32 is merged (equivalent of x32 in the ARM world).",
+      "parentUuid": "03796573_d9d437cc",
+      "revId": "6c46fd170e48e052dbfab0ccdc801bb52115e44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

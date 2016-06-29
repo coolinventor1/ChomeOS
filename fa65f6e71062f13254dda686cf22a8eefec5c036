@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "60b857d5_9c678937",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:26:36Z",
+      "side": 1,
+      "message": "I use pr_debug to only send DEBUG level, which right now will be direct to /tmp/debug-log.",
+      "parentUuid": "80846bcd_eb06414f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80846bcd_eb50814e",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -106,6 +130,30 @@
       "side": 1,
       "message": "I agree. can we live without the psta command ?",
       "parentUuid": "80846bcd_eb50814e",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_bc644d33",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:26:36Z",
+      "side": 1,
+      "message": "Agree this \"p\"sta is a hard-abbriviation. It was used when I tested this feature before user space log controller in place. I will remove it.",
+      "parentUuid": "a0ca4f37_ab54a9b6",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -164,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "60b857d5_dc7101f4",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:26:36Z",
+      "side": 1,
+      "message": "this two API is called (as a callback) from sta_info_alloc and sta_info_free. How about rename to packet_trace_sta_add_ind() and packet_trace_sta_free_ind()?",
+      "parentUuid": "a0ca4f37_0b129d07",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_2b1759f8",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -210,6 +282,30 @@
     },
     {
       "key": {
+        "uuid": "60b857d5_fc6ec50e",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:26:36Z",
+      "side": 1,
+      "message": "Yes. Just read this from coding style. inline function if defined in header file is required to put implementation in the same header file.",
+      "parentUuid": "a0ca4f37_4bde654e",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_6be3210f",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -221,6 +317,30 @@
       "writtenOn": "2016-06-28T23:35:25Z",
       "side": 1,
       "message": "dont you need the implementation of the function here for it to be inline ?",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 63
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_1c5d3968",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:26:36Z",
+      "side": 1,
+      "message": "yes, same as above.",
+      "parentUuid": "a0ca4f37_6be3210f",
       "range": {
         "startLine": 157,
         "startChar": 2,

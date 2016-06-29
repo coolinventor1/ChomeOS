@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0ca4f37_b10c1834",
+        "filename": "fs/ext4/xattr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-06-29T01:02:27Z",
+      "side": 1,
+      "message": "looks like the original patch is returning -EFSCORRUPTED -- though we are probably missing a commit somewhere that makes that available.  It would probably help to note the changes required in the backport somewhere in the commit message in brackets.",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "c2770fb9e8ef5971115d4067e9018608b9a3a76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_19f9cb87",
+        "filename": "fs/ext4/xattr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-06-29T01:02:27Z",
+      "side": 1,
+      "message": "looks like the original patch is returning -EFSCORRUPTED -- though we are probably missing a commit somewhere that makes that available.  It would probably help to note the changes required in the backport somewhere in the commit message in brackets.",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "c2770fb9e8ef5971115d4067e9018608b9a3a76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ca4f37_31010800",
+        "filename": "fs/ext4/xattr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-06-29T01:02:27Z",
+      "side": 1,
+      "message": "looks like the original patch is returning -EFSCORRUPTED -- though we are probably missing a commit somewhere that makes that available.  It would probably help to note the changes required in the backport somewhere in the commit message in brackets.",
+      "range": {
+        "startLine": 241,
+        "startChar": 13,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "c2770fb9e8ef5971115d4067e9018608b9a3a76d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

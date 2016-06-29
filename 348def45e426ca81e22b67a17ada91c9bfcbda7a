@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "20b81fa6_074a9644",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-06-29T12:26:41Z",
+      "side": 1,
+      "message": "Your mean is 2 connectors on one crtc and bpc \u003d\u003d 0 both????",
+      "parentUuid": "20b81fa6_47408e26",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_99c55f70",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1

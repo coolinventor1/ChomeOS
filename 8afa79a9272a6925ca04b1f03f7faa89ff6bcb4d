@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b857d5_9c9f897c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-29T16:09:19Z",
+      "side": 1,
+      "message": "Since 3cb7ec has not made it all the way to the top yet you need a Link:, for instance:\n\n  Link: http://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/\n  Tag: next-20160629\n\nSame for all next four commits.",
+      "revId": "8afa79a9272a6925ca04b1f03f7faa89ff6bcb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

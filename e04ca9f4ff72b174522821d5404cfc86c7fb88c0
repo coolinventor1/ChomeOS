@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0bfaf31_03374e41",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T23:56:06Z",
+      "side": 1,
+      "message": "I don\u0027t know TPM, but is this truly a valid thing to do on all TPMs, or do we need some type of quirk?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 35
+      },
+      "revId": "e04ca9f4ff72b174522821d5404cfc86c7fb88c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

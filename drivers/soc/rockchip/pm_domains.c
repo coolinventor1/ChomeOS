@@ -497,6 +497,7 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 			dev_err(dev, "failed to handle node %s: %d\n",
 				node->name, error);
 			of_node_put(node);
+<<<<<<< HEAD   (c032bb CHROMIUM: net: check ns_capable(CAP_NET_RAW) in android addi)
 			goto err_out;
 		}
 
@@ -505,6 +506,8 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 			dev_err(dev, "failed to handle subdomain node %s: %d\n",
 				node->name, error);
 			of_node_put(node);
+=======
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 			goto err_out;
 		}
 	}

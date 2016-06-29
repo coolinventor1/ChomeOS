@@ -236,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "60b857d5_bf035f3d",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-29T17:19:10Z",
+      "side": 1,
+      "message": "packet_trace_sta_add/pkt_trace_sta_remove is clear and good. but we shouldavoid this calls al together if you can.",
+      "parentUuid": "60b857d5_dc7101f4",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 49
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_2b1759f8",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -294,6 +318,30 @@
       "side": 1,
       "message": "Yes. Just read this from coding style. inline function if defined in header file is required to put implementation in the same header file.",
       "parentUuid": "a0ca4f37_4bde654e",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_3f9d8f27",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-06-29T17:19:10Z",
+      "side": 1,
+      "message": "where is it implemented ?",
+      "parentUuid": "60b857d5_fc6ec50e",
       "range": {
         "startLine": 138,
         "startChar": 0,

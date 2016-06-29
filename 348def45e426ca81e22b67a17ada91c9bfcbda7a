@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "20b81fa6_47408e26",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-29T12:23:16Z",
+      "side": 1,
+      "message": "This is still not fixed. Ignore connector-\u003edisplay_info.bpc \u003d\u003d 0, in case there are 2 connectors on your crtc.",
+      "parentUuid": "20b81fa6_87e686e0",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_99c55f70",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1

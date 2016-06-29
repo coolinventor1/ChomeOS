@@ -444,7 +444,11 @@ void intel_prepare_ddi_buffer(struct intel_encoder *encoder)
 		ddi_translations_fdi = bdw_ddi_translations_fdi;
 		ddi_translations_dp = bdw_ddi_translations_dp;
 
+<<<<<<< HEAD   (cc5ba7 CHROMIUM: alt-syscall: Allow Android to set RT scheduler.)
 		if (dev_priv->vbt.edp.low_vswing) {
+=======
+		if (dev_priv->edp_low_vswing) {
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 			ddi_translations_edp = bdw_ddi_translations_edp;
 			n_edp_entries = ARRAY_SIZE(bdw_ddi_translations_edp);
 		} else {

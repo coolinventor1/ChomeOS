@@ -31,6 +31,10 @@
 #include "tpm.h"
 #include "tpm_tis_core.h"
 
+#if defined(CONFIG_TCG_CR50)
+#include "tpm_cr50.h"
+#endif
+
 /* Before we attempt to access the TPM we must see that the valid bit is set.
  * The specification says that this bit is 0 at reset and remains 0 until the
  * 'TPM has gone through its self test and initialization and has established
@@ -714,9 +718,13 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
 	if (rc < 0)
 		goto out_err;
 
-	dev_info(dev, "%s TPM (device-id 0x%X, rev-id %d) [gentle shutdown]\n",
+	dev_info(dev, "%s TPM (vendor-id 0x%X device-id 0x%X, rev-id %d) [gentle shutdown]\n",
 		 (chip->flags & TPM_CHIP_FLAG_TPM2) ? "2.0" : "1.2",
-		 vendor >> 16, rid);
+		 vendor & 0xFFFF, vendor >> 16, rid);
+
+#if defined(CONFIG_TCG_CR50)
+	tpm_cr50_print_fw_version(dev, priv);
+#endif
 
 	if (!(priv->flags & TPM_TIS_ITPM_POSSIBLE)) {
 		probe = probe_itpm(chip);

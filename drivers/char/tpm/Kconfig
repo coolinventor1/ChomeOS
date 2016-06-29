@@ -151,6 +151,12 @@ config TCG_VTPM_PROXY
 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
 	  can receive commands.
 
+config TCG_CR50
+	tristate "Cr50 Specific Extensions for TCG TIS Core"
+	depends on TCG_TIS_CORE
+	---help---
+	  If you have a Cr50 chip say Yes and it will add Cr50-specific
+	  extensions to TCG TIS core driver.
 
 source "drivers/char/tpm/st33zp24/Kconfig"
 endif # TCG_TPM

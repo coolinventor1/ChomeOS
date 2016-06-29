@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c07f4320_2c9db370",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T22:18:45Z",
+      "side": 1,
+      "message": "Since this patch will actually break people, please add:\n\n CQ-DEPEND\u003d\u003cCL reference--see git log for examples\u003e\n\nYou should add a depend which will make a circular dependency chain (depend on the first CL that fixes everything again) so that gerrit will submit either all or none of your CLs.\n\n---\n\nNote: we\u0027ll probably _have_ to have a CL that breaks people because the VOP / GPU haven\u0027t yet landed upstream so couldn\u0027t be included in an upstream patch (which you already knew, since that\u0027s why you split this into several patches!).  ;)",
+      "revId": "5a9f2443f89468fecc5b192677425941cedb2d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

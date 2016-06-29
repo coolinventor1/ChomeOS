@@ -34,6 +34,24 @@
       "revId": "d4d05ee3164b2ee0c6a801a0ec98edcf355c10a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_bcd44d59",
+        "filename": "net/netfilter/xt_owner.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-06-29T14:59:27Z",
+      "side": 1,
+      "message": "Yeah, par-\u003enet was not available in 3.14 but should be available in 4.4.",
+      "parentUuid": "20b81fa6_a73aaab3",
+      "revId": "d4d05ee3164b2ee0c6a801a0ec98edcf355c10a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

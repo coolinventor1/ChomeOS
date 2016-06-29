@@ -34,6 +34,24 @@
       "revId": "122c02efc7a5693bbeb555b9550f9e4b809610f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c07f4320_ef2a3dd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-29T23:37:35Z",
+      "side": 1,
+      "message": "Well, local branch is not useful to anyone. Why are we not picking straight from upstream?",
+      "parentUuid": "c07f4320_efaf9d8f",
+      "revId": "122c02efc7a5693bbeb555b9550f9e4b809610f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

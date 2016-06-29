@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b857d5_59c7c3a5",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-06-29T02:51:32Z",
+      "side": 1,
+      "message": "nit. Might be better to keep the upstream version which has no line break, thought it\u0027s over 80 char. It helps avoid merge conflicts later when backporting future patches on top of this.",
+      "range": {
+        "startLine": 1393,
+        "startChar": 0,
+        "endLine": 1394,
+        "endChar": 33
+      },
+      "revId": "f29922346e8107a818343119809ef8aba7395677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_d9baf31d",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-06-29T02:51:32Z",
+      "side": 1,
+      "message": "nit. same as above",
+      "range": {
+        "startLine": 1500,
+        "startChar": 0,
+        "endLine": 1501,
+        "endChar": 33
+      },
+      "revId": "f29922346e8107a818343119809ef8aba7395677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

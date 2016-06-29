@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c07f4320_8cfb8716",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b857d5_bc644d33",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 69
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_ab6d897c",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -177,6 +201,30 @@
       "writtenOn": "2016-06-28T23:35:25Z",
       "side": 1,
       "message": "packet_trace_deinit is more clear. also fix the comment.\ncomment above says packet_trace_init.",
+      "range": {
+        "startLine": 93,
+        "startChar": 5,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c07f4320_ac4e8355",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ca4f37_ab6d897c",
       "range": {
         "startLine": 93,
         "startChar": 5,
@@ -283,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "c07f4320_4c34bfcc",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ca4f37_2b1759f8",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_4bde654e",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -354,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "c07f4320_6c5adb0d",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "It\u0027s in packet_trace.c, should be in .h if the function is inline. I will remove the \"inline\" as the implementation use internal data type and flags.",
+      "parentUuid": "60b857d5_3f9d8f27",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_6be3210f",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -401,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "c07f4320_0c5797e4",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b857d5_1c5d3968",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 63
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_8b1e8d05",
         "filename": "net/mac80211-4.2/packet_trace.h",
         "patchSetId": 4
@@ -412,6 +532,30 @@
       "writtenOn": "2016-06-28T23:35:25Z",
       "side": 1,
       "message": "use PACKET_TRACE_XXXX to  be consistant.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 23
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c07f4320_ac7d2352",
+        "filename": "net/mac80211-4.2/packet_trace.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T23:02:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ca4f37_8b1e8d05",
       "range": {
         "startLine": 211,
         "startChar": 0,

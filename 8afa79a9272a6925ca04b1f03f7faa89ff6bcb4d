@@ -16,6 +16,24 @@
       "revId": "8afa79a9272a6925ca04b1f03f7faa89ff6bcb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b583f9_5c031d07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-29T20:29:37Z",
+      "side": 1,
+      "message": "http://git.kernel.org/cgit/linux/kernel/git/next/linux-next.git/log/?h\u003dnext-20160629~66%5E2~12%5E2\n(the percent-encoding is for Gerrit, not sure about actually having it encoded in the commit message)",
+      "parentUuid": "60b857d5_9c9f897c",
+      "revId": "8afa79a9272a6925ca04b1f03f7faa89ff6bcb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

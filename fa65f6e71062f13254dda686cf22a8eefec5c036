@@ -459,6 +459,30 @@
       "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_5c57b147",
+        "filename": "net/mac80211-4.2/sta_info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-29T06:31:58Z",
+      "side": 1,
+      "message": "Yes this is the purpose, to set this flag once during sta_info alloced or debugfs sta add. I will test this impact in lab.",
+      "parentUuid": "80270bf4_caa663d0",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 6
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

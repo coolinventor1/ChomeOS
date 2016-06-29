@@ -410,6 +410,24 @@ static struct syscall_whitelist_entry read_write_test_whitelist[] = {
  * Syscall overrides for android.
  */
 
+/*
+ * Reflect the priority adjustment done by android_setpriority to a certain
+ * degree. Note that the prio returned by getpriority has been offset by 20.
+ * (returns 40..1 instead of -20..19)
+ */
+int android_getpriority(int which, int who)
+{
+	int prio;
+
+	prio = sys_getpriority(which, who);
+	if (prio > 20) {
+		prio = (prio - 20) * 2 + 20;
+		if (prio > 40)
+			prio = 40;
+	}
+	return prio;
+}
+
 /* Make sure nothing sets a nice value more favorable than -10. */
 long android_setpriority(int which, int who, int niceval)
 {
@@ -508,7 +526,7 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(getpgid),
 	SYSCALL_ENTRY(getpid),
 	SYSCALL_ENTRY(getppid),
-	SYSCALL_ENTRY(getpriority),
+	SYSCALL_ENTRY_ALT(getpriority, android_getpriority),
 	SYSCALL_ENTRY(getrlimit),
 	SYSCALL_ENTRY(getrusage),
 	SYSCALL_ENTRY(getsid),
@@ -850,7 +868,7 @@ static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(getpgrp),
 	COMPAT_SYSCALL_ENTRY(getpid),
 	COMPAT_SYSCALL_ENTRY(getppid),
-	COMPAT_SYSCALL_ENTRY(getpriority),
+	COMPAT_SYSCALL_ENTRY_ALT(getpriority, android_getpriority),
 	COMPAT_SYSCALL_ENTRY(getrusage),
 	COMPAT_SYSCALL_ENTRY(getsid),
 	COMPAT_SYSCALL_ENTRY(gettid),

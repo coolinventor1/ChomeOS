@@ -879,6 +879,10 @@ static int tegra_output_hdmi_enable(struct tegra_output *output)
 		 */
 	}
 
+	if (!hdmi->dvi)
+		tegra_hdmi_writel(hdmi, 3,
+				  HDMI_NV_PDISP_SOR_AUDIO_HDA_PRESENSE);
+
 	rekey = HDMI_REKEY_DEFAULT;
 	value = HDMI_CTRL_REKEY(rekey);
 	value |= HDMI_CTRL_MAX_AC_PACKET((h_sync_width + h_back_porch +
@@ -1046,6 +1050,7 @@ static int tegra_output_hdmi_disable(struct tegra_output *output)
 		tegra_dc_writel(dc, GENERAL_ACT_REQ, DC_CMD_STATE_CONTROL);
 	}
 
+	tegra_hdmi_writel(hdmi, 0, HDMI_NV_PDISP_SOR_AUDIO_HDA_PRESENSE);
 	clk_disable_unprepare(hdmi->clk);
 	reset_control_assert(hdmi->rst);
 	regulator_disable(hdmi->vdd);

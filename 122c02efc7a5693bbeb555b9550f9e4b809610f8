@@ -70,6 +70,24 @@
       "revId": "122c02efc7a5693bbeb555b9550f9e4b809610f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dca1638_cb5d7504",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-30T05:20:22Z",
+      "side": 1,
+      "message": "No, that is not how it works. We have clearly defined procedure on how we import upstream commits into our tree that helps us when we do kernel uprev and also if we need to  investigate the CL some time later. Said procedure states that commits that marked UPSTREAM should come from Linus\u0027 tree and have their commit ID in them. In exceptional cases we may take commits from other stable trees, but then origin should be clearly marked.",
+      "parentUuid": "a0bfaf31_83869e28",
+      "revId": "122c02efc7a5693bbeb555b9550f9e4b809610f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

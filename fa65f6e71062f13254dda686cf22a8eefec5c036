@@ -585,6 +585,24 @@
     },
     {
       "key": {
+        "uuid": "a0bfaf31_e356724a",
+        "filename": "net/mac80211-4.2/packet_trace_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T00:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80270bf4_0a36bb90",
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0ca4f37_6b9a4189",
         "filename": "net/mac80211-4.2/packet_trace_i.h",
         "patchSetId": 4
@@ -596,6 +614,30 @@
       "writtenOn": "2016-06-28T23:35:25Z",
       "side": 1,
       "message": "ieee80211  data frame ?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 24
+      },
+      "revId": "fa65f6e71062f13254dda686cf22a8eefec5c036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0bfaf31_436f860b",
+        "filename": "net/mac80211-4.2/packet_trace_i.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T00:01:42Z",
+      "side": 1,
+      "message": "not necessarily. although the three handlers (eapol, arp, dhcp) are all data frames, and these are checked inside handler.",
+      "parentUuid": "a0ca4f37_6b9a4189",
       "range": {
         "startLine": 282,
         "startChar": 0,

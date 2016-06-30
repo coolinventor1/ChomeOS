@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dca1638_4edd134e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-30T16:59:48Z",
+      "side": 1,
+      "message": "What this has to do with anything? This CL is for 3.18, why are we talking about 3.14?",
+      "revId": "f4bd70ec5027b73b8b148354028696d7634698c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dca1638_ae1cb70c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-30T16:59:48Z",
+      "side": 1,
+      "message": "This bug refers to Lars, not Elm. Because of that I can\u0027t really figure out what the issue is (the CL description offers opinions on behavior but does not describe the issue).\n\nIt also seems that the CL has several unrelated changes mixed together.",
+      "revId": "f4bd70ec5027b73b8b148354028696d7634698c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dca1638_0e2ceb3d",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-30T16:59:48Z",
+      "side": 1,
+      "message": "This is completely unnecessary (because we alreday configured the GPIO pin as output by specifying GPIOD_OUT_LOW).",
+      "range": {
+        "startLine": 1238,
+        "startChar": 0,
+        "endLine": 1246,
+        "endChar": 2
+      },
+      "revId": "f4bd70ec5027b73b8b148354028696d7634698c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

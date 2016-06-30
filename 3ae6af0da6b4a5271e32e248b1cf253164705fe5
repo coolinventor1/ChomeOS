@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dd672e30_95014401",
+        "filename": "chromeos/config/armel/chromiumos-ipq806x.flavour.config",
+        "patchSetId": 9
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dca1638_ee64fffc",
+      "revId": "3ae6af0da6b4a5271e32e248b1cf253164705fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dca1638_6e59ef48",
         "filename": "net/mac80211-4.2/rx.c",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2016-06-30T15:39:18Z",
       "side": 1,
       "message": "make this PACKET_TRACE_SET_RX_STATUS()?",
+      "range": {
+        "startLine": 3456,
+        "startChar": 0,
+        "endLine": 3457,
+        "endChar": 50
+      },
+      "revId": "3ae6af0da6b4a5271e32e248b1cf253164705fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd672e30_35f15036",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3457,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dca1638_6e59ef48",
       "range": {
         "startLine": 3456,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "dd672e30_55004cfc",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1708,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dca1638_8e8a1bca",
+      "range": {
+        "startLine": 1707,
+        "startChar": 0,
+        "endLine": 1708,
+        "endChar": 42
+      },
+      "revId": "3ae6af0da6b4a5271e32e248b1cf253164705fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9dca1638_ae87d7c0",
         "filename": "net/mac80211-4.2/tx.c",
         "patchSetId": 9
@@ -76,6 +142,30 @@
       "writtenOn": "2016-06-30T15:39:18Z",
       "side": 1,
       "message": "make this a macro called PACKET_TRACE_SET_TX_INFO() ?",
+      "range": {
+        "startLine": 2856,
+        "startChar": 0,
+        "endLine": 2857,
+        "endChar": 44
+      },
+      "revId": "3ae6af0da6b4a5271e32e248b1cf253164705fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd672e30_b5044011",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2857,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-06-30T18:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dca1638_ae87d7c0",
       "range": {
         "startLine": 2856,
         "startChar": 0,

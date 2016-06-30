@@ -115,6 +115,9 @@ void sdhci_get_of_property(struct platform_device *pdev)
 		if (of_find_property(np, "disable-ddr-pll-clock-quirk", NULL))
 			host->quirks2 |=
 				SDHCI_QUIRK2_MMC_DISABLE_DDR_PLL_CLK_SRC;
+
+		if (of_get_property(np, "sdhci,quirk2-broken-hs200", NULL))
+			host->quirks2 |= SDHCI_QUIRK2_BROKEN_HS200;
 	}
 }
 #else

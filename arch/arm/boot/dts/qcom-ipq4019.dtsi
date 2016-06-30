@@ -317,6 +317,7 @@
 			clock-names = "core", "iface";
 			clock-frequency = <167000000>;
 			disable-ddr-pll-clock-quirk;
+			sdhci,quirk2-broken-hs200;
 			status = "disabled";
 		};
 

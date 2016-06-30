@@ -113,6 +113,10 @@ static int map_vdso(const struct vdso_image *image, bool calculate_addr)
 		.name = "[vvar]",
 		.pages = no_pages,
 	};
+	static struct vm_special_mapping hpet_mapping = {
+		.name = "[hpet]",
+		.pages = no_pages,
+	};
 
 	if (calculate_addr) {
 		addr = vdso_addr(current->mm->start_stack,
@@ -150,7 +154,7 @@ static int map_vdso(const struct vdso_image *image, bool calculate_addr)
 
 	vma = _install_special_mapping(mm,
 				       addr,
-				       -image->sym_vvar_start,
+				       PAGE_SIZE,
 				       VM_READ|VM_MAYREAD,
 				       &vvar_mapping);
 
@@ -171,6 +175,18 @@ static int map_vdso(const struct vdso_image *image, bool calculate_addr)
 
 #ifdef CONFIG_HPET_TIMER
 	if (hpet_address && image->sym_hpet_page) {
+		vma = _install_special_mapping(mm,
+			text_start +
+			image->sym_hpet_page,
+			PAGE_SIZE,
+			VM_READ|VM_MAYREAD,
+			&hpet_mapping);
+
+		if (IS_ERR(vma)) {
+			ret = PTR_ERR(vma);
+			goto up_fail;
+		}
+
 		ret = io_remap_pfn_range(vma,
 			text_start + image->sym_hpet_page,
 			hpet_address >> PAGE_SHIFT,

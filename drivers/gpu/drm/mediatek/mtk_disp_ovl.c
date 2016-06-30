@@ -187,8 +187,10 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int con;
 
-	if (!pending->enable)
+	if (!pending->enable) {
 		mtk_ovl_layer_off(comp, idx, handle);
+		return;
+	}
 
 	con = ovl_fmt_convert(fmt);
 	if (idx != 0)
@@ -200,8 +202,7 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	cmdq_write(handle, offset, comp->regs + DISP_REG_OVL_OFFSET(idx));
 	cmdq_write(handle, addr, comp->regs + DISP_REG_OVL_ADDR(idx));
 
-	if (pending->enable)
-		mtk_ovl_layer_on(comp, idx, handle);
+	mtk_ovl_layer_on(comp, idx, handle);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_disp_ovl_funcs = {

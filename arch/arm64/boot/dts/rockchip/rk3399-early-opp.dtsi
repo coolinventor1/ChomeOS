@@ -128,3 +128,27 @@
 		};
 	};
 };
+
+&cpu_l0 {
+	/delete-property/ sched-energy-costs;
+};
+
+&cpu_l1 {
+	/delete-property/ sched-energy-costs;
+};
+
+&cpu_l2 {
+	/delete-property/ sched-energy-costs;
+};
+
+&cpu_l3 {
+	/delete-property/ sched-energy-costs;
+};
+
+&cpu_b0 {
+	/delete-property/ sched-energy-costs;
+};
+
+&cpu_b1 {
+	/delete-property/ sched-energy-costs;
+};

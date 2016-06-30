@@ -245,8 +245,8 @@ static const struct file_operations fops_sa_rx_ant_ops = {
 };
 
 static ssize_t ath10k_read_sa_periodic_intvl_ops(struct file *file,
-						char __user *ubuf,
-						size_t count, loff_t *ppos)
+						 char __user *ubuf,
+						 size_t count, loff_t *ppos)
 {
 	/* To read the retrain interval from                */
 	/* smart_ant_info.smart_ant_params.retrain_interval */
@@ -258,14 +258,14 @@ static ssize_t ath10k_read_sa_periodic_intvl_ops(struct file *file,
 	int len = 0;
 
 	len = scnprintf(buf, sizeof(buf) - len, "%d seconds\n",
-		(jiffies_to_msecs(sparams->retrain_interval))/1000);
+			(jiffies_to_msecs(sparams->retrain_interval)) / 1000);
 
 	return simple_read_from_buffer(ubuf, count, ppos, buf, len);
 }
 
 static ssize_t ath10k_write_sa_periodic_intvl_ops(struct file *file,
-						const char __user *user_buf,
-						size_t count, loff_t *ppos)
+						  const char __user *user_buf,
+						  size_t count, loff_t *ppos)
 {
 	/* To read retrain interval from user buffer,                     */
 	/* convert it from second to ms and to jiffies,                   */
@@ -295,8 +295,8 @@ static const struct file_operations fops_sa_periodic_intvl_ops = {
 };
 
 static ssize_t ath10k_read_sa_perf_intvl_ops(struct file *file,
-						char __user *ubuf,
-						size_t count, loff_t *ppos)
+					     char __user *ubuf,
+					     size_t count, loff_t *ppos)
 {
 	char buf[32];
 	struct ath10k *ar = file->private_data;
@@ -304,15 +304,16 @@ static ssize_t ath10k_read_sa_perf_intvl_ops(struct file *file,
 					&ar->smart_ant_info.smart_ant_params;
 	int len = 0;
 
-	len = scnprintf(buf, sizeof(buf) - len, "%d seconds\n",
-			(jiffies_to_msecs(sparams->perf_train_interval))/1000);
+	len = scnprintf(
+		buf, sizeof(buf) - len, "%d seconds\n",
+		(jiffies_to_msecs(sparams->perf_train_interval)) / 1000);
 
 	return simple_read_from_buffer(ubuf, count, ppos, buf, len);
 }
 
 static ssize_t ath10k_write_sa_perf_intvl_ops(struct file *file,
-						const char __user *user_buf,
-						size_t count, loff_t *ppos)
+					      const char __user *user_buf,
+					      size_t count, loff_t *ppos)
 {
 	struct ath10k *ar = file->private_data;
 	struct ath10k_smart_ant_params *sparams =
@@ -338,8 +339,8 @@ static const struct file_operations fops_sa_perf_intvl_ops = {
 	.llseek = default_llseek,
 };
 static ssize_t ath10k_read_sa_perf_tput_delta_ops(struct file *file,
-						char __user *ubuf,
-						size_t count, loff_t *ppos)
+						  char __user *ubuf,
+						  size_t count, loff_t *ppos)
 {
 	char buf[16];
 	struct ath10k *ar = file->private_data;
@@ -354,8 +355,8 @@ static ssize_t ath10k_read_sa_perf_tput_delta_ops(struct file *file,
 }
 
 static ssize_t ath10k_write_sa_perf_tput_delta_ops(struct file *file,
-						const char __user *user_buf,
-						size_t count, loff_t *ppos)
+						   const char __user *user_buf,
+						   size_t count, loff_t *ppos)
 {
 	struct ath10k *ar = file->private_data;
 	struct ath10k_smart_ant_params *sparams =
@@ -469,7 +470,7 @@ static ssize_t ath10k_write_sa_train_info_ops(struct file *file,
 	rcu_read_unlock();
 
 	ath10k_dbg(ar, ATH10K_DBG_SMART_ANT, "Training for peer %pM num_pkts:%d\n",
-			mac_addr, arg.num_pkts);
+		   mac_addr, arg.num_pkts);
 	for (i = 0; i < WMI_SMART_ANT_RATE_SERIES_MAX; i++) {
 		ath10k_dbg(ar, ATH10K_DBG_SMART_ANT, "rate[%d] 0x%x antenna[%d] %d\n",
 				i, arg.rates[i], i, arg.antennas[i]);
@@ -503,28 +504,35 @@ void ath10k_smart_ant_debugfs_init(struct ath10k *ar)
 		return;
 	}
 
-	debugfs_create_file("smart_ant_enable", S_IRUSR | S_IWUSR,
-			ar->debug.debugfs_smartant, ar, &fops_sa_enable_ops);
+	debugfs_create_file(
+		"smart_ant_enable", S_IRUSR | S_IWUSR,
+		ar->debug.debugfs_smartant, ar, &fops_sa_enable_ops);
 
-	debugfs_create_file("smart_ant_tx_ant", S_IWUSR,
-			ar->debug.debugfs_smartant, ar, &fops_sa_tx_ant_ops);
+	debugfs_create_file(
+		"smart_ant_tx_ant", S_IWUSR,
+		ar->debug.debugfs_smartant, ar, &fops_sa_tx_ant_ops);
 
-	debugfs_create_file("smart_ant_rx_ant", S_IRUSR | S_IWUSR,
-			ar->debug.debugfs_smartant, ar, &fops_sa_rx_ant_ops);
+	debugfs_create_file(
+		"smart_ant_rx_ant", S_IRUSR | S_IWUSR,
+		ar->debug.debugfs_smartant, ar, &fops_sa_rx_ant_ops);
 
-	debugfs_create_file("smart_ant_periodic_intvl", S_IRUSR | S_IWUSR,
-			ar->debug.debugfs_smartant, ar,
-			&fops_sa_periodic_intvl_ops);
+	debugfs_create_file(
+		"smart_ant_periodic_intvl", S_IRUSR | S_IWUSR,
+		ar->debug.debugfs_smartant, ar,
+		&fops_sa_periodic_intvl_ops);
 
-	debugfs_create_file("smart_ant_performance_intvl", S_IRUSR | S_IWUSR,
-			ar->debug.debugfs_smartant, ar,
-			&fops_sa_perf_intvl_ops);
+	debugfs_create_file(
+		"smart_ant_performance_intvl", S_IRUSR | S_IWUSR,
+		ar->debug.debugfs_smartant, ar,
+		&fops_sa_perf_intvl_ops);
 
-	debugfs_create_file("smart_ant_perf_train_threshold", S_IRUSR | S_IWUSR,
-			ar->debug.debugfs_smartant, ar,
-			&fops_sa_perf_tput_delta_ops);
+	debugfs_create_file(
+		"smart_ant_perf_train_threshold", S_IRUSR | S_IWUSR,
+		ar->debug.debugfs_smartant, ar,
+		&fops_sa_perf_tput_delta_ops);
 
-	debugfs_create_file("smart_ant_train_info", S_IWUSR,
+	debugfs_create_file(
+		"smart_ant_train_info", S_IWUSR,
 		ar->debug.debugfs_smartant, ar, &fops_sa_train_info_ops);
 }
 #endif

@@ -353,6 +353,8 @@ static int cdn_dp_get_sink_capability(struct cdn_dp_device *dp,
 	int ret;
 	unsigned long timeout = jiffies + msecs_to_jiffies(CDN_DPCD_TIMEOUT_MS);
 
+	*sink_count = 1;
+	return 0;
 	/*
 	 * Attempt to read sink count & sink capability, retry in case the sink
 	 * may not be ready.
@@ -934,12 +936,245 @@ out:
 	return ret;
 }
 
+#define D10_2		1
+#define PRBS7		3
+#define PLTPAT		4
+#define HBR2CPAT	5
+static void cdn_dp_afe_prepare(struct cdn_dp_device *dp, u8 training_type)
+{
+	u32 val;
+
+	/* TODO: CAR reset*/
+	val = F_LANE_VID_REF_CYC(1<<15) | F_NMVID_MEAS_TOLERANCE(5);
+	writel(val, dp->regs + CM_VID_CTRL);
+
+	/* than call the following part to generate the pattern */
+	writel(0xB6812E4C, dp->regs + DP_TX_PHY_TRAINING_01_04);
+
+	writel(1, dp->regs + DP_SW_RESET);
+	writel(0, dp->regs + DP_SW_RESET);
+
+	switch (training_type) {
+	case D10_2:
+		val = F_DP_TX_PHY_TRAINING_ENABLE(1) |
+		      F_DP_TX_PHY_TRAINING_TYPE(6) |
+		      F_DP_TX_PHY_SCRAMBLER_BYPASS(1) |
+		      F_DP_TX_PHY_ENCODER_BYPASS(0) |
+		      F_DP_TX_PHY_SKEW_BYPASS(0) |
+		      F_DP_TX_PHY_DISPARITY_RST(0) |
+		      F_DP_TX_PHY_LANE0_SKEW(0) |
+		      F_DP_TX_PHY_LANE1_SKEW(1) |
+		      F_DP_TX_PHY_LANE2_SKEW(2) |
+		      F_DP_TX_PHY_LANE3_SKEW(3) |
+		      F_DP_TX_PHY_10BIT_ENABLE(0);
+		break;
+	case PRBS7:
+		val = F_DP_TX_PHY_TRAINING_ENABLE(1) |
+		      F_DP_TX_PHY_TRAINING_TYPE(0) |
+		      F_DP_TX_PHY_SCRAMBLER_BYPASS(1) |
+		      F_DP_TX_PHY_ENCODER_BYPASS(0) |
+		      F_DP_TX_PHY_SKEW_BYPASS(0) |
+		      F_DP_TX_PHY_DISPARITY_RST(0) |
+		      F_DP_TX_PHY_LANE0_SKEW(0) |
+		      F_DP_TX_PHY_LANE1_SKEW(1) |
+		      F_DP_TX_PHY_LANE2_SKEW(2) |
+		      F_DP_TX_PHY_LANE3_SKEW(3) |
+		      F_DP_TX_PHY_10BIT_ENABLE(0);
+		break;
+	case PLTPAT:
+		writel(0xc1f07c1f, dp->regs + DP_TX_PHY_TRAINING_01_04);
+		writel(0xf07c1f07, dp->regs + DP_TX_PHY_TRAINING_05_08);
+		writel(0x7c1, dp->regs + DP_TX_PHY_TRAINING_09_10);
+		val = F_DP_TX_PHY_TRAINING_ENABLE(1) |
+		      F_DP_TX_PHY_TRAINING_TYPE(5) |
+		      F_DP_TX_PHY_SCRAMBLER_BYPASS(1) |
+		      F_DP_TX_PHY_ENCODER_BYPASS(1) |
+		      F_DP_TX_PHY_SKEW_BYPASS(0) |
+		      F_DP_TX_PHY_DISPARITY_RST(0) |
+		      F_DP_TX_PHY_LANE0_SKEW(0) |
+		      F_DP_TX_PHY_LANE1_SKEW(0) |
+		      F_DP_TX_PHY_LANE2_SKEW(0) |
+		      F_DP_TX_PHY_LANE3_SKEW(0) |
+		      F_DP_TX_PHY_10BIT_ENABLE(0);
+		break;
+	case HBR2CPAT:
+		writel(1, dp->regs + DPTX_ENHNCD);
+		val = F_DP_TX_PHY_TRAINING_ENABLE(1) |
+		      F_DP_TX_PHY_TRAINING_TYPE(8) |
+		      F_DP_TX_PHY_SCRAMBLER_BYPASS(0) |
+		      F_DP_TX_PHY_ENCODER_BYPASS(0) |
+		      F_DP_TX_PHY_SKEW_BYPASS(0) |
+		      F_DP_TX_PHY_DISPARITY_RST(0) |
+		      F_DP_TX_PHY_LANE0_SKEW(0) |
+		      F_DP_TX_PHY_LANE1_SKEW(1) |
+		      F_DP_TX_PHY_LANE2_SKEW(2) |
+		      F_DP_TX_PHY_LANE3_SKEW(3) |
+		      F_DP_TX_PHY_10BIT_ENABLE(0);
+		break;
+	}
+
+	writel(val, dp->regs + DP_TX_PHY_CONFIG_REG);
+
+	val = F_NUM_LANES(3) | F_MST_SST(0) |
+	      F_GLOBAL_EN(1) | F_RG_EN(0) |
+	      F_NO_VIDEO(1) |  F_ENC_RST_DIS(1) | F_WR_VHSYNC_FALL(1);
+	writel(val, dp->regs + DP_FRAMER_GLOBAL_CONFIG);
+
+	writel(BIT(4) - 1, dp->regs + DPTX_LANE_EN);
+}
+
+extern void tcphy_afe_init(u8 val);
+extern void tcphy_afe_config(struct phy *phy, u8 voltageSwing,
+			     u8 preEmphasis, bool ssc);
+static u8 cdn_dp_autotest_phy(struct cdn_dp_device *dp)
+{
+	struct cdn_dp_port *port;
+	u8 link_rate, pattern, swing, pre_emphasis, rxdata;
+	int ret;
+	bool ssc;
+
+retry:
+	port = cdn_dp_connected_port(dp);
+	if (!port) {
+		DRM_DEV_ERROR(dp->dev,
+			      "Can't enable without connection\n");
+		return DP_TEST_NAK;
+	}
+
+	ret = cdn_dp_dpcd_read(dp, DP_TEST_LINK_RATE, &link_rate, 1);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not read link_rate from sink\n");
+		goto retry;
+	}
+
+	DRM_DEV_INFO(dp->dev, "rate=%d\n", link_rate);
+	/* DP_PHY_TEST_PATTERN */
+	ret = cdn_dp_dpcd_read(dp, 0x248, &pattern, 1);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not read pattern from sink\n");
+		goto retry;
+	}
+
+	DRM_DEV_INFO(dp->dev, "pattern=%d\n",
+		     pattern);
+
+	ret = cdn_dp_dpcd_read(dp, DP_MAX_DOWNSPREAD, &rxdata, 1);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not read ssc from sink\n");
+		goto retry;
+	}
+	ssc = rxdata & BIT(0);
+
+	DRM_DEV_INFO(dp->dev, "ssc=%d\n", ssc);
+	ret = cdn_dp_dpcd_read(dp, DP_ADJUST_REQUEST_LANE0_1, &rxdata, 1);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not read swing/pre-emphasis\n");
+		goto retry;
+	}
+
+	swing = rxdata & 0x3;
+	pre_emphasis = (rxdata & 0xc) >> 2;
+
+	DRM_DEV_INFO(dp->dev, "swing=%d, pre emphasis=%d\n",
+		     swing, pre_emphasis);
+	ret = cdn_dp_dpcd_write(dp, DP_TEST_RESPONSE, DP_TEST_ACK);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not write response to sink\n");
+		return DP_TEST_NAK;
+	}
+
+	dp->connected = false;
+	DRM_DEV_INFO(dp->dev, "rate=%d, swing=%d, pre emphasis=%d, ssc=%d\n",
+		     link_rate, swing, pre_emphasis, ssc);
+	cdn_dp_disable(dp);
+
+	cdn_dp_clk_enable(dp);
+	tcphy_afe_init(link_rate);
+	phy_power_on(port->phy);
+	cdn_dp_afe_prepare(dp, pattern);
+	tcphy_afe_config(port->phy, swing, pre_emphasis, ssc);
+
+	return 0;
+}
+
+static u8 cdn_dp_autotest_edid(struct cdn_dp_device *dp)
+{
+	struct drm_connector *connector = &dp->connector;
+	uint8_t response = DP_TEST_NAK;
+	struct edid *block;
+	struct edid *edid = dp->edid;
+	int ret = 0;
+
+	if (edid && !connector->edid_corrupt) {
+		/* We have to write the checksum
+		 * of the last block read
+		 */
+		block = edid + edid->extensions;
+
+		ret = cdn_dp_dpcd_write(dp,
+					DP_TEST_EDID_CHECKSUM,
+					block->checksum);
+
+		response = DP_TEST_ACK | DP_TEST_EDID_CHECKSUM_WRITE;
+	}
+
+	return response;
+}
+
+static void cdn_dp_auto_test(struct cdn_dp_device *dp)
+{
+	uint8_t rxdata = 0;
+	uint8_t response = DP_TEST_NAK;
+	int ret = 0;
+
+	ret = cdn_dp_dpcd_read(dp, DP_TEST_REQUEST, &rxdata, 1);
+	if (ret) {
+		DRM_DEV_INFO(dp->dev, "Could not read test request\n");
+		goto update_status;
+	}
+
+	DRM_DEV_INFO(dp->dev, "%s DP_TEST_REQUEST: %x\n", __func__, rxdata);
+	switch (rxdata) {
+	case DP_TEST_LINK_TRAINING:
+		DRM_DEV_INFO(dp->dev, "LINK_TRAINING test requested\n");
+	/*	ret = cdn_dp_dpcd_read(dp, DP_TEST_LINK_RATE, &link_rate, 1);
+	 *	ret = cdn_dp_dpcd_read(dp, DP_TEST_LANE_COUNT, &lane_count, 1);
+	 *	ret = cdn_dp_set_host_cap(dp, link_rate, lane_count, dp->flip);
+	 */
+		response = DP_TEST_ACK;
+		break;
+	case DP_TEST_LINK_VIDEO_PATTERN:
+		DRM_DEV_INFO(dp->dev, "TEST_PATTERN test requested\n");
+		response = DP_TEST_NAK;
+		break;
+	case DP_TEST_LINK_EDID_READ:
+		DRM_DEV_INFO(dp->dev, "EDID test requested\n");
+		response = cdn_dp_autotest_edid(dp);
+		break;
+	case DP_TEST_LINK_PHY_TEST_PATTERN:
+		DRM_DEV_INFO(dp->dev, "PHY_PATTERN test requested\n");
+		response = cdn_dp_autotest_phy(dp);
+		break;
+	default:
+		DRM_DEV_INFO(dp->dev, "Invalid test request '%02x'\n", rxdata);
+		break;
+	}
+
+update_status:
+	if (response) {
+		ret = cdn_dp_dpcd_write(dp, DP_TEST_RESPONSE, response);
+		if (ret)
+			DRM_DEV_INFO(dp->dev, "Can not write test response\n");
+	}
+}
+
 static void cdn_dp_pd_event_work(struct work_struct *work)
 {
 	struct cdn_dp_device *dp = container_of(work, struct cdn_dp_device,
 						event_work);
 	int ret;
-	u8 sink_count;
+	u8 irq;
+//	u8 sink_count;
 
 	mutex_lock(&dp->lock);
 
@@ -950,7 +1185,9 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 	if (ret)
 		goto out;
 
-	dp->connected = true;
+//	dp->connected = true;
+
+	tcphy_afe_init(0);
 
 	/* Not connected, notify userspace to disable the block */
 	if (!cdn_dp_connected_port(dp)) {
@@ -967,7 +1204,9 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 		}
 
 	/* Enabled and connected to a dongle without a sink, notify userspace */
-	} else if (cdn_dp_get_sink_count(dp, &sink_count) || !sink_count) {
+	}
+#if 0
+	else if (cdn_dp_get_sink_count(dp, &sink_count) || !sink_count) {
 		DRM_DEV_INFO(dp->dev, "Connected without sink. Assert hpd\n");
 		dp->connected = false;
 
@@ -995,6 +1234,15 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 					      "Failed to config video %d\n",
 					      ret);
 			}
+		}
+	}
+#endif
+	if (dp->active) {
+		cdn_dp_dpcd_read(dp, DP_DEVICE_SERVICE_IRQ_VECTOR, &irq, 1);
+		if (irq & DP_AUTOMATED_TEST_REQUEST) {
+			cdn_dp_auto_test(dp);
+			mutex_unlock(&dp->lock);
+			return;
 		}
 	}
 

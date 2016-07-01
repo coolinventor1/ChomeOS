@@ -67,6 +67,108 @@ struct imx219_info {
 	bool afdat_read;
 };
 
+static int
+imx219_power_on(struct imx219_info *info)
+{
+	int err;
+	struct imx219_power_rail *pw = &info->power;
+	struct device *dev =  &info->i2c_client->dev;
+
+	if (info->powered_on) {
+		dev_err(&info->i2c_client->dev, "%s:Already on\n", __func__);
+		return 0;
+	}
+
+	gpio_set_value(pw->reset_gpio, 0);
+
+	err = regulator_enable(pw->avdd);
+	if (err) {
+		dev_err(dev, "%s: fail to enable avdd", __func__);
+		return err;
+	}
+
+	err = regulator_enable(pw->iovdd);
+	if (err) {
+		dev_err(dev, "%s: fail to enable iovdd", __func__);
+		goto imx219_iovdd_fail;
+	}
+
+	err = regulator_enable(pw->dvdd);
+	if (err) {
+		dev_err(dev, "%s: fail to enable dvdd", __func__);
+		goto imx219_dvdd_fail;
+	}
+
+	/* Wait for voltages to stabilize. */
+	usleep_range(100, 200);
+
+	err = clk_prepare_enable(pw->mclk);
+	if (err < 0) {
+		dev_err(&info->i2c_client->dev, "%s: Fail to enable MCLK\n",
+			__func__);
+		goto imx219_mclk_fail;
+	}
+
+	/* Wait several clocks before deasserting the reset (min. 0.5 uS). */
+	usleep_range(1, 2);
+
+	gpio_set_value(pw->reset_gpio, 1);
+
+	/* Wait for internal XCLR low-to-high (max. 200 uS). */
+	usleep_range(300, 310);
+
+	info->powered_on = true;
+	return 0;
+
+imx219_mclk_fail:
+	regulator_disable(pw->dvdd);
+
+imx219_dvdd_fail:
+	regulator_disable(pw->iovdd);
+
+imx219_iovdd_fail:
+	regulator_disable(pw->avdd);
+
+	dev_err(&info->i2c_client->dev, "%s failed.\n", __func__);
+	return err;
+}
+
+static int
+imx219_power_off(struct imx219_info *info)
+{
+	struct imx219_power_rail *pw = &info->power;
+
+	if (!info->powered_on) {
+		dev_err(&info->i2c_client->dev, "Already off\n");
+		return 0;
+	}
+
+	gpio_set_value(pw->reset_gpio, 0);
+
+	/* Wait for software standby to activate (max. 10 uS). */
+	usleep_range(20, 30);
+
+	regulator_disable(pw->dvdd);
+	regulator_disable(pw->iovdd);
+	regulator_disable(pw->avdd);
+
+	/* Wait for regulators to discharge. */
+	usleep_range(30, 40);
+
+	clk_disable_unprepare(pw->mclk);
+
+	info->powered_on = false;
+	return 0;
+}
+
+static void
+imx219_reset(struct imx219_info *info)
+{
+	imx219_power_off(info);
+	msleep(1);
+	imx219_power_on(info);
+}
+
 /* Return number of registers */
 static inline u8
 imx219_get_frame_length_regs(struct imx219_reg *regs, u32 frame_length)
@@ -141,9 +243,12 @@ imx219_read_reg(struct i2c_client *client, u16 addr, u8 *val)
 static int
 imx219_write_reg(struct i2c_client *client, u16 addr, u8 val)
 {
-	int err;
+	int err, retry = 3;
 	struct i2c_msg msg;
+	struct imx219_info *info;
 	unsigned char data[3];
+
+	info = (struct imx219_info *) i2c_get_clientdata(client);
 
 	data[0] = addr >> 8;
 	data[1] = addr & 0xff;
@@ -154,9 +259,18 @@ imx219_write_reg(struct i2c_client *client, u16 addr, u8 val)
 	msg.len = ARRAY_SIZE(data);
 	msg.buf = data;
 
-	err = i2c_transfer(client->adapter, &msg, 1);
-	if (err == 1)
-		return 0;
+	while (retry) {
+		err = i2c_transfer(client->adapter, &msg, 1);
+		if (err == 1)
+			return 0;
+
+		dev_warn(&client->dev,
+			 "%s:i2c write failed, imx219 will be reset.\n",
+			 __func__);
+
+		imx219_reset(info);
+		retry--;
+	}
 
 	dev_err(&client->dev, "%s:i2c write failed, addr %x, val %x, err %d\n",
 			__func__, addr, val, err);
@@ -347,100 +461,6 @@ imx219_get_af_data(struct imx219_info *info)
 					&info->afdat[3-i]);
 	info->afdat_read = true;
 	return ret;
-}
-
-static int
-imx219_power_on(struct imx219_info *info)
-{
-	int err;
-	struct imx219_power_rail *pw = &info->power;
-	struct device *dev =  &info->i2c_client->dev;
-
-	if (info->powered_on) {
-		dev_err(&info->i2c_client->dev, "%s:Already on\n", __func__);
-		return 0;
-	}
-
-	gpio_set_value(pw->reset_gpio, 0);
-
-	err = regulator_enable(pw->avdd);
-	if (err) {
-		dev_err(dev, "%s: fail to enable avdd", __func__);
-		return err;
-	}
-
-	err = regulator_enable(pw->iovdd);
-	if (err) {
-		dev_err(dev, "%s: fail to enable iovdd", __func__);
-		goto imx219_iovdd_fail;
-	}
-
-	err = regulator_enable(pw->dvdd);
-	if (err) {
-		dev_err(dev, "%s: fail to enable dvdd", __func__);
-		goto imx219_dvdd_fail;
-	}
-
-	/* Wait for voltages to stabilize. */
-	usleep_range(100, 200);
-
-	err = clk_prepare_enable(pw->mclk);
-	if (err < 0) {
-		dev_err(&info->i2c_client->dev, "%s: Fail to enable MCLK\n",
-			__func__);
-		goto imx219_mclk_fail;
-	}
-
-	/* Wait several clocks before deasserting the reset (min. 0.5 uS). */
-	usleep_range(1, 2);
-
-	gpio_set_value(pw->reset_gpio, 1);
-
-	/* Wait for internal XCLR low-to-high (max. 200 uS). */
-	usleep_range(300, 310);
-
-	info->powered_on = true;
-	return 0;
-
-imx219_mclk_fail:
-	regulator_disable(pw->dvdd);
-
-imx219_dvdd_fail:
-	regulator_disable(pw->iovdd);
-
-imx219_iovdd_fail:
-	regulator_disable(pw->avdd);
-
-	dev_err(&info->i2c_client->dev, "%s failed.\n", __func__);
-	return err;
-}
-
-static int
-imx219_power_off(struct imx219_info *info)
-{
-	struct imx219_power_rail *pw = &info->power;
-
-	if (!info->powered_on) {
-		dev_err(&info->i2c_client->dev, "Already off\n");
-		return 0;
-	}
-
-	gpio_set_value(pw->reset_gpio, 0);
-
-	/* Wait for software standby to activate (max. 10 uS). */
-	usleep_range(20, 30);
-
-	regulator_disable(pw->dvdd);
-	regulator_disable(pw->iovdd);
-	regulator_disable(pw->avdd);
-
-	/* Wait for regulators to discharge. */
-	usleep_range(30, 40);
-
-	clk_disable_unprepare(pw->mclk);
-
-	info->powered_on = false;
-	return 0;
 }
 
 static int

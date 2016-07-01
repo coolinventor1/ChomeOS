@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "dd156e84_a5bb5ed2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-01T07:51:26Z",
+      "side": 1,
+      "message": "2 displays, one with display_info.bpc \u003d 6, one with display_info.bpc \u003d 0. In that case we want dithering with bpc \u003d 6.\n\nLet\u0027s trace through the code:\n\nbpc \u003d 0\n\nFirst monitor (display_info.bpc \u003d 6)\nif (0 \u003d\u003d 0 || 0 \u003e 6)\n    bcp \u003d 6;\n\nSecond monitor (display_info.bpc \u003d 0)\nif (6 \u003d\u003d 0 || 6 \u003e 0)\n    bcp \u003d 0;\n\nThat\u0027s not what we want.\n\nInverting the monitors:\n\nbpc \u003d 0\n\nFirst monitor (display_info.bpc \u003d 0)\nif (0 \u003d\u003d 0 || 0 \u003e 0)\n    bcp \u003d 0;\n\nSecond monitor (display_info.bpc \u003d 6)\nif (0 \u003d\u003d 0 || 0 \u003e 6)\n    bcp \u003d 6;\n\nThat\u0027s what we want.",
+      "parentUuid": "dd156e84_4590aa5a",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_99c55f70",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1

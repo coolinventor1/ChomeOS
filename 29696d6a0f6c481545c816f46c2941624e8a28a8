@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600cd7ee_6ee413d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-01T19:58:17Z",
+      "side": 1,
+      "message": "Hrm, he might get yelled at for this by gregkh\u0027s scripts.  As the committer in his tree he should have a Signed-off-by for this.\n\nOh well.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "29696d6a0f6c481545c816f46c2941624e8a28a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

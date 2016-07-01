@@ -231,7 +231,7 @@
  * clock 0: PLL 0 div 1
  * clock 1: PLL 1 div 2
  */
-#define CLK_PLL_CONFIG			0X30
+#define CLK_PLL_CONFIG			0x30
 #define CLK_PLL_MASK			0x33
 
 #define CMN_READY			BIT(0)
@@ -334,6 +334,51 @@ struct phy_reg dp_pll_cfg[] = {
 	{ 0x4,		CMN_DIAG_PLL1_INCLK_CTRL },
 };
 
+struct phy_reg dp_pll_cfg_27[] = {
+	{ 0xf0,		CMN_PLL1_VCOCAL_INIT },
+	{ 0x18,		CMN_PLL1_VCOCAL_ITER },
+	{ 0x30b4,	CMN_PLL1_VCOCAL_START }, //2.7
+	{ 0xe1,		CMN_PLL1_INTDIV }, //2.7
+	{ 0,		CMN_PLL1_FRACDIV },
+	{ 0x5,		CMN_PLL1_HIGH_THR },
+	{ 0x35,		CMN_PLL1_SS_CTRL1 },
+	{ 0x7f1e,	CMN_PLL1_SS_CTRL2 },
+	{ 0x20,		CMN_PLL1_DSM_DIAG },
+	{ 0x1000,	CMN_PLLSM1_USER_DEF_CTRL },  //2.7
+	{ 0,		CMN_DIAG_PLL1_OVRD },
+	{ 0,		CMN_DIAG_PLL1_FBH_OVRD },
+	{ 0,		CMN_DIAG_PLL1_FBL_OVRD },
+	{ 0x7,		CMN_DIAG_PLL1_V2I_TUNE }, //2.7
+	{ 0x45,		CMN_DIAG_PLL1_CP_TUNE },
+	{ 0x8,		CMN_DIAG_PLL1_LF_PROG },
+	{ 0x1,		CMN_DIAG_PLL1_PTATIS_TUNE1 }, //2.7
+	{ 0x1,		CMN_DIAG_PLL1_PTATIS_TUNE2 }, //2.7
+};
+
+struct phy_reg dp_pll_cfg_54[] = {
+	{ 0xf0,		CMN_PLL1_VCOCAL_INIT },
+	{ 0x18,		CMN_PLL1_VCOCAL_ITER },
+	{ 0x30b4,	CMN_PLL1_VCOCAL_START }, // 5.4
+	{ 0xe1,		CMN_PLL1_INTDIV }, //5.4
+	{ 0,		CMN_PLL1_FRACDIV },
+	{ 0x5,		CMN_PLL1_HIGH_THR },
+	{ 0x35,		CMN_PLL1_SS_CTRL1 },
+	{ 0x7f1e,	CMN_PLL1_SS_CTRL2 },
+	{ 0x20,		CMN_PLL1_DSM_DIAG },
+	{ 0x1000,	CMN_PLLSM1_USER_DEF_CTRL }, //5.4
+	{ 0,		CMN_DIAG_PLL1_OVRD },
+	{ 0,		CMN_DIAG_PLL1_FBH_OVRD },
+	{ 0,		CMN_DIAG_PLL1_FBL_OVRD },
+	{ 0x7,		CMN_DIAG_PLL1_V2I_TUNE },  //5.4
+	{ 0x45,		CMN_DIAG_PLL1_CP_TUNE },
+	{ 0x8,		CMN_DIAG_PLL1_LF_PROG },
+	{ 0x1,		CMN_DIAG_PLL1_PTATIS_TUNE1 }, //5.4
+	{ 0x1,		CMN_DIAG_PLL1_PTATIS_TUNE2 }, //5.4
+};
+
+#include "cdn-dp-afe.c"
+static u8 afe_test_rate = 0;
+
 static void tcphy_cfg_24m(struct rockchip_typec_phy *tcphy)
 {
 	u32 i, rdata;
@@ -380,6 +425,38 @@ static void tcphy_cfg_dp_pll(struct rockchip_typec_phy *tcphy)
 	/* load the configuration of PLL1 */
 	for (i = 0; i < ARRAY_SIZE(dp_pll_cfg); i++)
 		writel(dp_pll_cfg[i].value, tcphy->base + dp_pll_cfg[i].addr);
+}
+
+static void tcphy_cfg_dp_pll_27(struct rockchip_typec_phy *tcphy)
+{
+	u32 i;
+
+	/* set the default mode to HBR */
+	writel(DP_PLL_CLOCK_ENABLE | DP_PLL_ENABLE | DP_PLL_DATA_RATE_HBR,
+	       tcphy->base + DP_CLK_CTL);
+
+	/* load the configuration of PLL1 */
+	for (i = 0; i < ARRAY_SIZE(dp_pll_cfg_27); i++)
+		writel(dp_pll_cfg_27[i].value, tcphy->base + dp_pll_cfg_27[i].addr);
+}
+
+static void tcphy_cfg_dp_pll_54(struct rockchip_typec_phy *tcphy)
+{
+	u32 i;
+	u32 rdata;
+
+	rdata = readl(tcphy->base + CMN_DIAG_HSCLK_SEL);
+	rdata &= ~CLK_PLL_MASK;
+	rdata |= 0x20;
+	writel(rdata, tcphy->base + CMN_DIAG_HSCLK_SEL);
+
+	/* set the default mode to HBR2 */
+	writel(DP_PLL_CLOCK_ENABLE | DP_PLL_ENABLE | DP_PLL_DATA_RATE_HBR2,
+	       tcphy->base + DP_CLK_CTL);
+
+	/* load the configuration of PLL1 */
+	for (i = 0; i < ARRAY_SIZE(dp_pll_cfg_54); i++)
+		writel(dp_pll_cfg_54[i].value, tcphy->base + dp_pll_cfg_54[i].addr);
 }
 
 static void tcphy_tx_usb3_cfg_lane(struct rockchip_typec_phy *tcphy, u32 lane)
@@ -570,9 +647,25 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 	tcphy_cfg_24m(tcphy);
 
 	if (mode == MODE_DFP_DP) {
-		tcphy_cfg_dp_pll(tcphy);
+		if (afe_test_rate == AFE_LINK_RATE_2_7)
+			tcphy_cfg_dp_pll_27(tcphy);
+		else if (afe_test_rate == AFE_LINK_RATE_5_4)
+			tcphy_cfg_dp_pll_54(tcphy);
+		else
+			tcphy_cfg_dp_pll(tcphy);
+
 		for (i = 0; i < 4; i++)
 			tcphy_dp_cfg_lane(tcphy, i);
+
+		if (afe_test_rate == AFE_LINK_RATE_5_4) {
+			for (i = 0; i < 4; i++) {
+				val = readl(tcphy->base +
+					    XCVR_DIAG_PLLDRC_CTRL(i));
+				val = (val & 0x8fff) | 0x4000;
+				writel(val, tcphy->base +
+				       XCVR_DIAG_PLLDRC_CTRL(i));
+			}
+		}
 
 		writel(PIN_ASSIGN_C_E, tcphy->base + PMA_LANE_CFG);
 	} else {
@@ -818,6 +911,9 @@ static int rockchip_dp_phy_power_on(struct phy *phy)
 
 	tcphy->mode |= MODE_DFP_DP;
 
+	if (afe_test_rate)
+		afe_init(tcphy->base);
+
 power_on_finish:
 	if (tcphy->mode == MODE_DISCONNECT)
 		tcphy_phy_deinit(tcphy);
@@ -825,6 +921,27 @@ unlock_ret:
 	mutex_unlock(&tcphy->lock);
 	return ret;
 }
+
+/*
+ * set dp link rate:
+ * 0: disabled afe test
+ * 0x6: RBR;
+ * 0x0a: HBR;
+ * 0x14: HBR2;
+ */
+void tcphy_afe_init(u8 val)
+{
+	afe_test_rate = val;
+}
+EXPORT_SYMBOL_GPL(tcphy_afe_init);
+
+void tcphy_afe_config(struct phy *phy, u8 voltageSwing, u8 preEmphasis, bool ssc)
+{
+	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
+
+	afe_config(tcphy->base, afe_test_rate, voltageSwing, preEmphasis, ssc);
+}
+EXPORT_SYMBOL_GPL(tcphy_afe_config);
 
 static int rockchip_dp_phy_power_off(struct phy *phy)
 {

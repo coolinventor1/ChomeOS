@@ -425,6 +425,51 @@
 /* Refernce cycles when using lane clock as refernce */
 #define LANE_REF_CYC				0xf000
 
+
+/* register CM_VID_CTRL */
+#define F_LANE_VID_REF_CYC(x) (((x) & ((1 << 24) - 1 )) << 0 )
+#define F_NMVID_MEAS_TOLERANCE(x) (((x) & ((1 << 4) - 1 )) << 24 )
+
+/* register DP_TX_PHY_CONFIG_REG */
+#define F_DP_TX_PHY_TRAINING_ENABLE(x) (((x) & ((1 << 1) - 1 )) << 0 )
+#define F_DP_TX_PHY_TRAINING_ENABLE_RD(x) (((x) & (((1 << 1) -1 ) << 0 )) >> 0 )
+#define F_DP_TX_PHY_TRAINING_TYPE(x) (((x) & ((1 << 4) - 1 )) << 1 )
+#define F_DP_TX_PHY_TRAINING_TYPE_RD(x) (((x) & (((1 << 4) -1 ) << 1 )) >> 1 )
+#define F_DP_TX_PHY_SCRAMBLER_BYPASS(x) (((x) & ((1 << 1) - 1 )) << 5 )
+#define F_DP_TX_PHY_SCRAMBLER_BYPASS_RD(x) (((x) & (((1 << 1) -1 ) << 5 )) >> 5 )
+#define F_DP_TX_PHY_ENCODER_BYPASS(x) (((x) & ((1 << 1) - 1 )) << 6 )
+#define F_DP_TX_PHY_ENCODER_BYPASS_RD(x) (((x) & (((1 << 1) -1 ) << 6 )) >> 6 )
+#define F_DP_TX_PHY_SKEW_BYPASS(x) (((x) & ((1 << 1) - 1 )) << 7 )
+#define F_DP_TX_PHY_SKEW_BYPASS_RD(x) (((x) & (((1 << 1) -1 ) << 7 )) >> 7 )
+#define F_DP_TX_PHY_DISPARITY_RST(x) (((x) & ((1 << 1) - 1 )) << 8 )
+#define F_DP_TX_PHY_DISPARITY_RST_RD(x) (((x) & (((1 << 1) -1 ) << 8 )) >> 8 )
+#define F_DP_TX_PHY_LANE0_SKEW(x) (((x) & ((1 << 3) - 1 )) << 9 )
+#define F_DP_TX_PHY_LANE0_SKEW_RD(x) (((x) & (((1 << 3) -1 ) << 9 )) >> 9 )
+#define F_DP_TX_PHY_LANE1_SKEW(x) (((x) & ((1 << 3) - 1 )) << 12 )
+#define F_DP_TX_PHY_LANE1_SKEW_RD(x) (((x) & (((1 << 3) -1 ) << 12 )) >> 12 )
+#define F_DP_TX_PHY_LANE2_SKEW(x) (((x) & ((1 << 3) - 1 )) << 15 )
+#define F_DP_TX_PHY_LANE2_SKEW_RD(x) (((x) & (((1 << 3) -1 ) << 15 )) >> 15 )
+#define F_DP_TX_PHY_LANE3_SKEW(x) (((x) & ((1 << 3) - 1 )) << 18 )
+#define F_DP_TX_PHY_LANE3_SKEW_RD(x) (((x) & (((1 << 3) -1 ) << 18 )) >> 18 )
+#define F_DP_TX_PHY_10BIT_ENABLE(x) (((x) & ((1 << 1) - 1 )) << 21 )
+#define F_DP_TX_PHY_10BIT_ENABLE_RD(x) (((x) & (((1 << 1) -1 ) << 21 )) >> 21 )
+
+/* register DP_FRAMER_GLOBAL_CONFIG */
+#define F_NUM_LANES(x) (((x) & ((1 << 2) - 1 )) << 0 )
+#define F_NUM_LANES_RD(x) (((x) & (((1 << 2) -1 ) << 0 )) >> 0 )
+#define F_MST_SST(x) (((x) & ((1 << 1) - 1 )) << 2 )
+#define F_MST_SST_RD(x) (((x) & (((1 << 1) -1 ) << 2 )) >> 2 )
+#define F_GLOBAL_EN(x) (((x) & ((1 << 1) - 1 )) << 3 )
+#define F_GLOBAL_EN_RD(x) (((x) & (((1 << 1) -1 ) << 3 )) >> 3 )
+#define F_RG_EN(x) (((x) & ((1 << 1) - 1 )) << 4 )
+#define F_RG_EN_RD(x) (((x) & (((1 << 1) -1 ) << 4 )) >> 4 )
+#define F_NO_VIDEO(x) (((x) & ((1 << 1) - 1 )) << 5 )
+#define F_NO_VIDEO_RD(x) (((x) & (((1 << 1) -1 ) << 5 )) >> 5 )
+#define F_ENC_RST_DIS(x) (((x) & ((1 << 1) - 1 )) << 6 )
+#define F_ENC_RST_DIS_RD(x) (((x) & (((1 << 1) -1 ) << 6 )) >> 6 )
+#define F_WR_VHSYNC_FALL(x) (((x) & ((1 << 1) - 1 )) << 7 )
+#define F_WR_VHSYNC_FALL_RD(x) (((x) & (((1 << 1) -1 ) << 7 )) >> 7 )
+
 enum voltage_swing_level {
 	VOLTAGE_LEVEL_0,
 	VOLTAGE_LEVEL_1,

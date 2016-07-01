@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "dd156e84_0586b22b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "nit: add a blank line above here...",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 43
+      },
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd156e84_658b2634",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "and above this",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 48
+      },
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80846bcd_25121808",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -127,6 +173,75 @@
     },
     {
       "key": {
+        "uuid": "dd156e84_e59ef66c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "I assume these are OD registers. Move them under OD_SIZE, and add _OD:\n\n#define DISP_OD_DITHER_5  0x0114",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd156e84_8591025f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "nit, space not tab",
+      "range": {
+        "startLine": 60,
+        "startChar": 7,
+        "endLine": 60,
+        "endChar": 8
+      },
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd156e84_c59bfa7a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "These defines should match the register field names in the MT8173 datasheet.\n\nAlso, please align them with their corresponding register to which they apply:\n\n#define DISP_OD_DITHER_5           0x0114\n#define DISP_OD_DITHER_7           0x011c\n\n#define DISP_OD_DITHER_15          0x13c\n#define DITHER_LSB_ERR_SHIFT_R(x)  (((x) \u0026 0x7) \u003c\u003c 28)\n#define DITHER_OVFLW_BIT_R(x)      (((x) \u0026 0x7) \u003c\u003c 24)\n#define DITHER_ADD_LSHIFT_R(x)     (((x) \u0026 0x7) \u003c\u003c 20)\n#define DITHER_ADD_RSHIFT_R(x)     (((x) \u0026 0x7) \u003c\u003c 16)\n#define DITHER_NEW_BIT_MODE        BIT(0)\n\n#define DISP_OD_DITHER_16          0x140\n#define DITHER_LSB_ERR_SHIFT_B(x)  (((x) \u0026 0x7) \u003c\u003c 28)\n#define DITHER_OVFLW_BIT_B(x)      (((x) \u0026 0x7) \u003c\u003c 24)\n#define DITHER_ADD_LSHIFT_B(x)     (((x) \u0026 0x7) \u003c\u003c 20)\n#define DITHER_ADD_RSHIFT_B(x)     (((x) \u0026 0x7) \u003c\u003c 16)\n#define DITHER_LSB_ERR_SHIFT_G(x)  (((x) \u0026 0x7) \u003c\u003c 12)\n#define DITHER_OVFLW_BIT_G(x)      (((x) \u0026 0x7) \u003c\u003c 8)\n#define DITHER_ADD_LSHIFT_G(x)     (((x) \u0026 0x7) \u003c\u003c 4)\n#define DITHER_ADD_RSHIFT_G(x)     (((x) \u0026 0x7) \u003c\u003c 0)",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03796573_99c55f70",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 1
@@ -174,6 +289,29 @@
       "side": 1,
       "message": "I guess so, you tell me ,-) But yeah, not doing dithering if bpc \u003d\u003d 0 seems sane.",
       "parentUuid": "20b81fa6_c7055e0c",
+      "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd156e84_05ad129c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-01T07:54:56Z",
+      "side": 1,
+      "message": "Each of these fields are only 3 bits long.\n (10-0) \u003d\u003d 10 \u003d\u003e b1010 \u003d\u003d 4 bits.\n\nBut, the helper macros like DITHERING_LSB_ERR_SHIFT_R() are not doing any masking.  So we end up writing a 1 to an unused bit, and \u00272\u0027 to the actual LSB_ERR_SHIFT_R() value.\n\nWriting 1 to the unused bit is wrong, bu probably has no effect.  However, I doubt we want to write 2 in this case.\n\nThe same overflow will happen if bpc \u003d\u003d 1 or 2 - although those bpc values should never happen.\n\nSo, I think the check you want is:\n\nif (bpc \u003e\u003d 3 \u0026\u0026 bpc \u003c 10)",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 56
+      },
       "revId": "348def45e426ca81e22b67a17ada91c9bfcbda7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

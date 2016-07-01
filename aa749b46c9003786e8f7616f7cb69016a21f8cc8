@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "600cd7ee_fff297a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-07-01T00:41:35Z",
+      "side": 1,
+      "message": "Add more description like\nIt creates 2 debugfs controls \nthe 2 debugfs controls allow users to add/remove mac addresses to\nbe traced and types of frames to be traced. Once configuredit identifies and traces these frames and when ever these frames are dropped in various functions in mac8011 while they are being processed both in transmit and receive direction.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "aa749b46c9003786e8f7616f7cb69016a21f8cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "600cd7ee_df907360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-07-01T00:41:35Z",
+      "side": 1,
+      "message": "Can you add more details on what you have tested ?",
+      "revId": "aa749b46c9003786e8f7616f7cb69016a21f8cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

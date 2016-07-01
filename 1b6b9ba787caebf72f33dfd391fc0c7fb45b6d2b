@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_23a8148c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:14:44Z",
+      "side": 1,
+      "message": "same here, it\u0027s missing a header",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_039cf072",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:14:44Z",
+      "side": 1,
+      "message": "this needs a header with license etc.",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_c3ea08a8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:14:44Z",
+      "side": 1,
+      "message": "why does this need to be delayed?",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_e3e70cdd",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-01T22:14:44Z",
+      "side": 1,
+      "message": "same question, why is it delayed and why 10ms?",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 10
+      },
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

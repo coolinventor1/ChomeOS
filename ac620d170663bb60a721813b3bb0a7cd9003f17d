@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_380f492d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-04T06:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_f8f0b133",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "ac620d170663bb60a721813b3bb0a7cd9003f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_d8f5ed21",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-04T05:58:59Z",
       "side": 1,
       "message": "move these all up under DISP_OD_SIZE",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "ac620d170663bb60a721813b3bb0a7cd9003f17d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_180c8534",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-04T06:04:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_d8f5ed21",
       "range": {
         "startLine": 57,
         "startChar": 0,

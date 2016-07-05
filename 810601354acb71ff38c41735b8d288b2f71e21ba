@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_2fa8f58b",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "Your multi-line alignments are inconsistent. I prefer the Linux-style alignment with \u0027(\u0027. Whatever it is should be consistent; sometimes the code uses tabs like here, sometimes it is aligned with \u0027(\u0027.",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_af94054f",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "return value of 0 is an error ? How do you distinguish reading 0 from an error in that case ? is_battery_range() accepts 0 as valid, but the code here suggests that it isn\u0027t.\n\nDoesn\u0027t the return value reflect the read length ? If so, maybe check if ret !\u003d sizeof(val) and return -EPROTO if that is the case ?\n\nAlso, return value is u8, not int. Maybe it should be int to let you return an error.",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_cf91495e",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "return value is u32, and this doesn\u0027t distinguish a returned value of 0 from an error return of 0, nor real errors from unsigned values larger than MAXINT. It also doesn\u0027t detect if the returned value is !\u003d sizeof(val).\n\nAlso, the return value is assigned to an int, declaring large values to be an error. While the code bails out in that situation anyway for other reasons, it should still be consistent and report errors separately from out-of-range values.",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_8fa741b9",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "If read_mem_mapped8() returns u8, errors are not detected. If it returns an int, errors are reported as negative version numbers.",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_ef9e0d6d",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "Error check ?",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_0f9c1173",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T14:31:18Z",
+      "side": 1,
+      "message": "Isn\u0027t this true for other commands as well ? Might be better to display the message exactly once.",
+      "revId": "810601354acb71ff38c41735b8d288b2f71e21ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

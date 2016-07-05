@@ -66,6 +66,12 @@ static inline void tegra_dc_unpowergate_locked(struct tegra_dc *dc)
 		dev_err(dc->dev, "could not unpowergate %d\n", ret);
 }
 
+void tegra_dc_unpowergate_with_check(struct tegra_dc *dc)
+{
+	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
+		tegra_dc_unpowergate_locked(dc);
+}
+
 static inline struct tegra_plane *to_tegra_plane(struct drm_plane *plane)
 {
 	return container_of(plane, struct tegra_plane, base);
@@ -943,9 +949,6 @@ static int tegra_crtc_mode_set(struct drm_crtc *crtc,
 	u32 value;
 	int err;
 
-	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
-		tegra_dc_unpowergate_locked(dc);
-
 	drm_vblank_pre_modeset(crtc->dev, dc->pipe);
 
 	err = tegra_crtc_setup_clk(crtc, mode);
@@ -996,8 +999,6 @@ static int tegra_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 
-	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
-		tegra_dc_unpowergate_locked(dc);
 	return tegra_dc_set_base(dc, x, y, crtc->fb);
 }
 
@@ -1007,8 +1008,7 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	unsigned int syncpt;
 	unsigned long value;
 
-	if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
-		tegra_dc_unpowergate_locked(dc);
+	tegra_dc_unpowergate_with_check(dc);
 
 	/* hardware initialization */
 	reset_control_deassert(dc->rst);
@@ -1093,10 +1093,8 @@ void tegra_crtc_dpms(struct drm_crtc *crtc, int mode)
 		tegra_dc_powergate_locked(dc);
 	}
 
-	if (mode == DRM_MODE_DPMS_ON) {
-		if (!tegra_powergate_is_powered(tegra_dc_get_powergate_id(dc)))
-			tegra_dc_unpowergate_locked(dc);
-	}
+	if (mode == DRM_MODE_DPMS_ON)
+		tegra_dc_unpowergate_with_check(dc);
 }
 
 static const struct drm_crtc_helper_funcs tegra_crtc_helper_funcs = {

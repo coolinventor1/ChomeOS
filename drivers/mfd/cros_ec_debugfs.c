@@ -17,6 +17,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <linux/ctype.h>
 #include <linux/debugfs.h>
 #include <linux/delay.h>
 #include <linux/fs.h>
@@ -25,6 +26,7 @@
 #include <linux/mfd/cros_ec_dev.h>
 #include <linux/poll.h>
 #include <linux/sched.h>
+#include <linux/seq_file.h>
 #include <linux/slab.h>
 
 #include "cros_ec_debugfs.h"
@@ -290,6 +292,164 @@ static void cros_ec_cleanup_console_log(struct cros_ec_debugfs *debug_info)
 	}
 }
 
+static bool is_string_printable(const char *buf)
+{
+	while (*buf) {
+		if (!isprint(*buf))
+			return false;
+		buf++;
+	}
+
+	return true;
+}
+
+/* Check SBS numerical value range */
+static bool is_battery_range(int val)
+{
+	return (val >= 0 && val <= 65535);
+}
+
+static int cros_ec_battery_show(struct seq_file *m, void *data)
+{
+	struct cros_ec_debugfs *debug_info = m->private;
+	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
+	char batt_text[EC_MEMMAP_TEXT_MAX];
+	u8 val8;
+	u32 val;
+	int ret;
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATTERY_VERSION,
+				  sizeof(val8), &val8);
+	if (ret <= 0)
+		goto cmd_error;
+	if (val8 < 1) {
+		seq_printf(m, "Battery version %d is not supported\n", val8);
+		return 0;
+	}
+
+	seq_puts(m, "Battery info:\n");
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_MFGR, 0, batt_text);
+	if (ret <= 0 || !is_string_printable(batt_text))
+		goto cmd_error;
+	seq_printf(m, "  OEM name:               %s\n", batt_text);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_MODEL, 0, batt_text);
+	if (ret <= 0 || !is_string_printable(batt_text))
+		goto cmd_error;
+	seq_printf(m, "  Model number:           %s\n", batt_text);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_TYPE, 0, batt_text);
+	if (ret <= 0 || !is_string_printable(batt_text))
+		goto cmd_error;
+	seq_printf(m, "  Chemistry   :           %s\n", batt_text);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_SERIAL, 0, batt_text);
+	if (ret <= 0 || !is_string_printable(batt_text))
+		goto cmd_error;
+	seq_printf(m, "  Serial number:          %s\n", batt_text);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_DCAP,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Design capacity:        %u mAh\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_LFCC,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Last full charge:       %u mAh\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_DVLT,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Design output voltage   %u mV\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_CCNT,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Cycle count             %u\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_VOLT,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Present voltage         %u mV\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_RATE,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Present current         %u mA\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_CAP,
+				  sizeof(val), &val);
+	if (ret <= 0 || !is_battery_range(val))
+		goto cmd_error;
+	seq_printf(m, "  Remaining capacity      %u mAh\n", val);
+
+	ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_BATT_FLAG,
+				  sizeof(val8), &val8);
+	if (ret <= 0)
+		goto cmd_error;
+	seq_printf(m, "  Flags                   0x%02x", val8);
+	if (val8 & EC_BATT_FLAG_AC_PRESENT)
+		seq_puts(m, " AC_PRESENT");
+	if (val8 & EC_BATT_FLAG_BATT_PRESENT)
+		seq_puts(m, " BATT_PRESENT");
+	if (val8 & EC_BATT_FLAG_DISCHARGING)
+		seq_puts(m, " DISCHARGING");
+	if (val8 & EC_BATT_FLAG_CHARGING)
+		seq_puts(m, " CHARGING");
+	if (val8 & EC_BATT_FLAG_LEVEL_CRITICAL)
+		seq_puts(m, " LEVEL_CRITICAL");
+	seq_puts(m, "\n");
+
+	return 0;
+
+cmd_error:
+	seq_puts(m, "Bad battery info value. Check protocol version.\n");
+	return 0;
+}
+
+static int cros_ec_battery_open(struct inode *inode, struct file *file)
+{
+	struct cros_ec_debugfs *debug_info = inode->i_private;
+
+	return single_open(file, cros_ec_battery_show, debug_info);
+}
+
+const struct file_operations cros_ec_battery_fops = {
+	.owner = THIS_MODULE,
+	.open = cros_ec_battery_open,
+	.read = seq_read,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
+static int cros_ec_create_battery(struct cros_ec_debugfs *debug_info)
+{
+	struct cros_ec_dev *ec = debug_info->ec;
+
+	if (!ec->ec_dev->cmd_readmem) {
+		dev_warn(ec->dev,
+		   "Device does not support readmem: no battery information\n");
+		return 0;
+	}
+
+	if (!debugfs_create_file("battery",
+				 S_IFREG | S_IRUGO,
+				 debug_info->dir,
+				 debug_info,
+				 &cros_ec_battery_fops))
+		return -ENOMEM;
+
+	return 0;
+}
+
 static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
 {
 	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
@@ -355,6 +515,10 @@ int cros_ec_debugfs_init(struct cros_ec_dev *ec)
 		return -ENOMEM;
 
 	ret = cros_ec_create_panicinfo(debug_info);
+	if (ret)
+		goto remove_debugfs;
+
+	ret = cros_ec_create_battery(debug_info);
 	if (ret)
 		goto remove_debugfs;
 

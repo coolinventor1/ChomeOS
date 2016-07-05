@@ -402,6 +402,50 @@ int cros_ec_prepare_tx(struct cros_ec_device *ec_dev,
 }
 EXPORT_SYMBOL(cros_ec_prepare_tx);
 
+static int cros_ec_generic_readmem(struct cros_ec_device *ec_dev,
+				unsigned int offset, unsigned int bytes,
+				void *dest)
+{
+	int ret;
+	int c;
+	char *buf;
+	struct ec_params_read_memmap p;
+	struct cros_ec_command msg = {
+		.version = 0,
+		.command = EC_CMD_READ_MEMMAP,
+		.outdata = (u8 *)&p,
+		.outsize = sizeof(p),
+		.indata = (u8 *)dest,
+	};
+
+	if (offset >= EC_MEMMAP_SIZE - bytes)
+		return -EINVAL;
+
+	p.offset = offset;
+
+	/* fixed length */
+	if (bytes) {
+		p.size = bytes;
+		msg.insize = bytes;
+		return cros_ec_cmd_xfer(ec_dev, &msg);
+	}
+
+	p.size = EC_MEMMAP_TEXT_MAX;
+	msg.insize = p.size;
+	ret = cros_ec_cmd_xfer(ec_dev, &msg);
+	if (ret < 0)
+		return ret;
+
+	buf = dest;
+	for (c = 0; c < EC_MEMMAP_TEXT_MAX; c++) {
+		if (buf[c] == 0)
+			return c;
+	}
+
+	buf[EC_MEMMAP_TEXT_MAX - 1] = 0;
+	return EC_MEMMAP_TEXT_MAX - 1;
+}
+
 int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 {
 	struct cros_ec_command msg = {
@@ -594,6 +638,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		return -ENOMEM;
 	}
 	mutex_init(&ec_dev->lock);
+
+	if (!ec_dev->cmd_readmem)
+		ec_dev->cmd_readmem = cros_ec_generic_readmem;
 
 	cros_ec_probe_all(ec_dev);
 

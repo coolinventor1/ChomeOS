@@ -458,6 +458,7 @@ int cdn_dp_config_video(struct cdn_dp_device *dp)
 	struct drm_display_mode *mode = &dp->mode;
 	u32 val, link_rate;
 	u8 bit_per_pix;
+	int TU_SIZE_reg = 32;
 	int ret;
 
 	bit_per_pix = (video->color_fmt == YCBCR_4_2_2) ?
@@ -475,9 +476,19 @@ int cdn_dp_config_video(struct cdn_dp_device *dp)
 
 	link_rate = drm_dp_bw_code_to_link_rate(dp->link.rate) / 1000;
 
-	val = TU_SIZE * mode->clock * bit_per_pix;
+	val = TU_SIZE_reg * mode->clock * bit_per_pix;
 	val /= dp->link.num_lanes * link_rate * 8 * 1000;
-	val += TU_SIZE << 8;
+
+	while ((val ==1) || (TU_SIZE_reg - val <4))
+	{
+		TU_SIZE_reg+=2;
+		val = TU_SIZE_reg * mode->clock * bit_per_pix;
+		val /= dp->link.num_lanes * link_rate * 8 * 1000;
+	}
+
+	printk ("clock is %d symbol is %d\n",mode->clock , val);
+
+	val += TU_SIZE_reg << 8;
 
 	ret = cdn_dp_reg_write(dp, DP_FRAMER_TU, val);
 	if (ret)

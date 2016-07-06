@@ -16,6 +16,24 @@
       "revId": "121a575f28e9e9da18b9f9c00c999bf7bba6fae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_7d2f10ec",
+        "filename": "drivers/gpu/drm/tegra/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-07-06T22:09:49Z",
+      "side": 0,
+      "message": "yeah sure",
+      "parentUuid": "3dd68a0d_cafe94b3",
+      "revId": "121a575f28e9e9da18b9f9c00c999bf7bba6fae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

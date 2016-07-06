@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_db6e07b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-07-06T09:44:00Z",
+      "side": 1,
+      "message": "It is fine to copy the test steps from 346870.",
+      "revId": "c95841b97bce4e6b21c2764ed311cfa5c122cf66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

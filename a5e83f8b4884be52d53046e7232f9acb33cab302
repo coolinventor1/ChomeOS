@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_1b559fd6",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2016-07-06T11:05:21Z",
+      "side": 1,
+      "message": "Can we rename \"Speakers\" to \"Internal Speaker\"? \nAlso, userspace can use the \"Headphone\" control exposed by da7219, so the above \"Headphones\" might be unnecessary.",
+      "revId": "a5e83f8b4884be52d53046e7232f9acb33cab302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

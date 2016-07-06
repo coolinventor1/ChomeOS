@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_f5741ae2",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-07-06T16:39:25Z",
+      "side": 1,
+      "message": "for this type of information, we should create one attribute per data, like it is done in drivers/power/power_supply_sysfs.c.\n\nWith the use of macro (like POWER_SUPPLY_ATTR()) it is not that much more painful than a global _show function.",
+      "revId": "2787da1b398096ecfb395c4af9b537d751d9d0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_15e41eb0",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-07-06T16:39:25Z",
+      "side": 1,
+      "message": "I now see why you need cmd_readmem in the kernel.\nIt looks convoluted to me, to access battery info via memory mapped registers when we access every other EC resources via its command interface.",
+      "revId": "2787da1b398096ecfb395c4af9b537d751d9d0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

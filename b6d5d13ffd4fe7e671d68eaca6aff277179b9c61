@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_a72509b3",
+        "filename": "drivers/mfd/cros_ec_pd_eth_link.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-06T18:58:03Z",
+      "side": 1,
+      "message": "use tab for indentation. Consider putting all three status vars on one line.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 47
+      },
+      "revId": "b6d5d13ffd4fe7e671d68eaca6aff277179b9c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_87fba514",
+        "filename": "drivers/mfd/cros_ec_pd_eth_link.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-06T18:58:03Z",
+      "side": 1,
+      "message": "use tab for indentation.  More of those below - I\u0027ll stop calling them out.\n\nchanged_link_status is computed but not used. Meant to save this in drv_data?\n\nI\u0027m also wondering if we should zero (or set to ~0U) the drv_data-\u003eprev_link_status on failure case.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "b6d5d13ffd4fe7e671d68eaca6aff277179b9c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_679a21e0",
+        "filename": "drivers/mfd/cros_ec_pd_eth_link.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-06T18:58:03Z",
+      "side": 1,
+      "message": "Need \"drv_data-\u003eis_suspending \u003d 0;\" here?",
+      "revId": "b6d5d13ffd4fe7e671d68eaca6aff277179b9c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_47e7dd4c",
+        "filename": "drivers/mfd/cros_ec_pd_eth_link.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-06T18:58:03Z",
+      "side": 1,
+      "message": "Where is \"is_suspending\" checked? If nowhere, just remove it entirely.\n\nNormally this is to communicate to the drv_data-\u003ework \"thread\" to abort processing new events _immediately_. If the event processing is quick, no need to abort.",
+      "revId": "b6d5d13ffd4fe7e671d68eaca6aff277179b9c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_e7a55118",
+        "filename": "drivers/mfd/cros_ec_pd_eth_link.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-06T18:58:03Z",
+      "side": 1,
+      "message": "fits on one line?",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 40
+      },
+      "revId": "b6d5d13ffd4fe7e671d68eaca6aff277179b9c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

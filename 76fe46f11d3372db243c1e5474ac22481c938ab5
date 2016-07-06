@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_87dd651f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2016-07-06T17:51:37Z",
+      "side": 1,
+      "message": "Before we look at this any closer we would like to understand:\n1. git hash of where at in the 4.4 upstream kernel was this code picked up from?\n2. what are deltas on top of that?\n3. what will be update strategy for this directory going forward?",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "76fe46f11d3372db243c1e5474ac22481c938ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

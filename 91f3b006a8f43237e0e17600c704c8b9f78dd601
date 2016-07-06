@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_1bad9f45",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-07-06T02:37:49Z",
+      "side": 1,
+      "message": "Usually there is a blank line below the if condition.",
+      "revId": "91f3b006a8f43237e0e17600c704c8b9f78dd601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_fb6c2bf2",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-07-06T02:37:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "91f3b006a8f43237e0e17600c704c8b9f78dd601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

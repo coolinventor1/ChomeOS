@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd7fda20_aca683bb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-06T23:18:50Z",
+      "side": 1,
+      "message": "this should also restore the last video mode; that\u0027s how dpms works (you can call dpms off then dpms on and it should give you a picture). So this should also set enabled \u003d true either directly or as a side effect.\n\nYou also need to handle the other two dpms states (you can treat them as dpms_on like most other drivers).",
+      "revId": "b7ecf53489788803ae71e40d7b1489a9229209de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

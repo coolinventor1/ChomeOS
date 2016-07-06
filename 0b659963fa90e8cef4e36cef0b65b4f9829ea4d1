@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_5b7e7793",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-07-06T02:47:10Z",
+      "side": 1,
+      "message": "nit: component",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "0b659963fa90e8cef4e36cef0b65b4f9829ea4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

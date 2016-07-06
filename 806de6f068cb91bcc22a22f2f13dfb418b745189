@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_3b62a3ef",
+        "filename": "drivers/gpu/drm/tegra/camera/imx219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-06T03:31:46Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also retry on read failures?",
+      "revId": "806de6f068cb91bcc22a22f2f13dfb418b745189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_1b5fdf29",
+        "filename": "drivers/gpu/drm/tegra/camera/imx219.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-06T03:31:46Z",
+      "side": 1,
+      "message": "No need for casting of void pointers and this could be merged together with the declaration.",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 31
+      },
+      "revId": "806de6f068cb91bcc22a22f2f13dfb418b745189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

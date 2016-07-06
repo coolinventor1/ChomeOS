@@ -47,7 +47,7 @@
 #define DP_VOP_SEL		0x6224
 #define DP_SEL_VOP_LIT		BIT(12)
 #define DP_CLK_RATE		100000000
-#define WAIT_HPD_STABLE		200
+#define WAIT_HPD_STABLE		500
 
 static int cdn_dp_clk_enable(struct cdn_dp_device *dp)
 {
@@ -556,13 +556,17 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	dp->phy_status[dp->port_id] = 1;
 
 	ret = cdn_dp_firmware_init(dp);
-	if (ret)
+	if (ret) {
+		dev_err(dp->dev, "firmware init failed\n");
 		return;
+	}
 
 	/* read hpd status failed, or the hpd does not exist. */
 	ret = cdn_dp_get_hpd_status(dp);
-	if (ret <= 0)
+	if (ret <= 0) {
+		dev_err(dp->dev, "no hpd %d\n", ret);
 		return;
+	}
 
 	/*
 	 * Set the capability and start the training process once

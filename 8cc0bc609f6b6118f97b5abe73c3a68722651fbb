@@ -16,6 +16,23 @@
       "revId": "8cc0bc609f6b6118f97b5abe73c3a68722651fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_359be234",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-06T16:44:19Z",
+      "side": 1,
+      "message": "I would suggest\n\nbuf[EC_MEMMAP_TEXT_MAX - 1] \u003d 0;\nreturn strlen(buf);\n\nor\n\nc \u003d strnlen(buf, EC_MEMMAP_TEXT_MAX);\nif (c \u003c EC_MEMMAP_TEXT_MAX)\n    return c;\n\nbuf[EC_MEMMAP_TEXT_MAX - 1] \u003d 0;\nreturn EC_MEMMAP_TEXT_MAX - 1;",
+      "revId": "8cc0bc609f6b6118f97b5abe73c3a68722651fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

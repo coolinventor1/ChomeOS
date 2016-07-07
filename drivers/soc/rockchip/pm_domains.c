@@ -596,6 +596,7 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 			dev_err(dev, "failed to handle node %s: %d\n",
 				node->name, error);
 			of_node_put(node);
+<<<<<<< HEAD   (b1944a CHROMIUM: ARM64: dts: add support multi audio codec devices)
 			goto err_out;
 		}
 
@@ -604,6 +605,8 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 			dev_err(dev, "failed to handle subdomain node %s: %d\n",
 				node->name, error);
 			of_node_put(node);
+=======
+>>>>>>> BRANCH (9ca1d5 Linux 4.4.14)
 			goto err_out;
 		}
 	}

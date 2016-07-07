@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_ccbbef84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-07T11:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_3ee851ae",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_1ee58dd4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -132,6 +156,24 @@
       "side": 1,
       "message": "Ah, no, I forgot about that one.\n\nLet\u0027s use the line irq one instead, since it is more relevant.\nBUG\u003dchrome-os-partner:54665",
       "parentUuid": "3dbbeaf3_6c018336",
+      "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_acc0bbed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-07T11:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dbbeaf3_1ee58dd4",
       "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

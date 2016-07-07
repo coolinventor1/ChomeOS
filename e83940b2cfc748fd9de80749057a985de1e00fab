@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd8f92ab_8154fcb3",
+        "filename": "drivers/phy/phy-rockchip-pcie.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-07T18:03:25Z",
+      "side": 1,
+      "message": "OK, so we need to land this driver soon but...\n\nthis part is still unused, and when I tried testing it, it failed miserably. Also, I have no documentation for it. I\u0027m going to remove this function and relabel the patch as \u0027WIP / CHROMIUM\u0027 like most of the rest of the series. Let\u0027s straighten things out upstream, and fix this driver up later.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 45
+      },
+      "revId": "e83940b2cfc748fd9de80749057a985de1e00fab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

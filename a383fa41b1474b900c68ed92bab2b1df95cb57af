@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3dbbeaf3_3b0983d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-07-07T01:56:22Z",
+      "side": 1,
+      "message": "Please make subject shorter (\u003c70 chars) because it will be used as git log title. The rest of the description should go below.\n\nCHROMIUM: mtk-vcodec: do not print error if the first NALU does not have SPS.",
+      "revId": "a383fa41b1474b900c68ed92bab2b1df95cb57af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_fb0aebd0",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 2
@@ -13,6 +30,24 @@
       "writtenOn": "2016-07-07T01:51:37Z",
       "side": 1,
       "message": "We also need to check |ret|. Is the following table correct?\n\nret 0, res_chg 1: start decode\nret 0, res_chg 0: print error log and return\nret 1, res_chg 0: print debug log and return\nret 1, res_chg 1: print error log and return",
+      "revId": "a383fa41b1474b900c68ed92bab2b1df95cb57af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_9b19af2a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-07-07T01:56:22Z",
+      "side": 1,
+      "message": "I checked with Pc. 1.0.2 firmware doesn\u0027t return error if the first NALU is not SPS. The table should be:\nret 0, res_chg 1: start decode\nret 0, res_chg 0: print debug log\nret 1, res_chg 0: print error log\nret 1, res_chg 1: print error log\n\nif (ret || !res_chg) {\n  src_buf \u003d v4l2_m2m_src_buf_remove(ctx-\u003em2m_ctx);\n  v4l2_m2m_buf_done\n  if (ret)\n    mtk_v4l2_err();\n  else\n    mtk_v4l2_debug();\n  return;\n}",
+      "parentUuid": "3dbbeaf3_fb0aebd0",
       "revId": "a383fa41b1474b900c68ed92bab2b1df95cb57af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -34,6 +34,23 @@
       "revId": "87a4dc5fba7c7855a402c120de7fdb69be4e761c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_f926f75c",
+        "filename": "net/ipv4/sysctl_net_ipv4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-07-07T22:34:28Z",
+      "side": 1,
+      "message": "I think this needs to be changed from a global variable to a per-struct-net variable.  Down in ipv4_sysctl_init_net() it adjusts each of the data pointers so that they all operate on the correct netns.\n\nPart of this change will likely involve adding args to e.g. tcp_select_initial_window() so that it has access to the correct struct net.",
+      "revId": "87a4dc5fba7c7855a402c120de7fdb69be4e761c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

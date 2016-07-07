@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_bb8fd346",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T05:22:12Z",
+      "side": 1,
+      "message": "Just make these \"CHROMIUM: \" patches for now, but give a real commit message with a real summary.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "c7907726cf65a612a02ebc9199a5bda8979327b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_7b8a5b37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T05:22:12Z",
+      "side": 1,
+      "message": "Need to explain why in your commit messages.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "c7907726cf65a612a02ebc9199a5bda8979327b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_9b940f58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T05:22:12Z",
+      "side": 1,
+      "message": "Also need BUG\u003d/TEST\u003d",
+      "revId": "c7907726cf65a612a02ebc9199a5bda8979327b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_3b84e324",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T05:22:12Z",
+      "side": 1,
+      "message": "This check is not necessary.  If this was NULL, we would hit the WARN_ON @ line 152, and already returned on line 153.",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "revId": "c7907726cf65a612a02ebc9199a5bda8979327b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_5b87972b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T05:22:12Z",
+      "side": 1,
+      "message": "Nit: this is not correct.  This should depend on format.  DRM_FORMAT_RGBA565, for example would only be 2 here, right?",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 15
+      },
+      "revId": "c7907726cf65a612a02ebc9199a5bda8979327b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

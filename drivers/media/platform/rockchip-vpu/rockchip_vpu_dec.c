@@ -163,7 +163,13 @@ static int vidioc_querycap(struct file *file, void *priv,
 
 	vpu_debug_enter();
 
-	strlcpy(cap->driver, ROCKCHIP_VPU_DEC_NAME, sizeof(cap->driver));
+	if (dev->variant->codecs == RK3399_VDEC_CODECS) {
+		snprintf(cap->driver, sizeof(cap->driver), "%s",
+			 ROCKCHIP_VDEC_NAME);
+	} else {
+		snprintf(cap->driver, sizeof(cap->driver), "%s",
+			 ROCKCHIP_VPU_DEC_NAME);
+	}
 	strlcpy(cap->card, dev->pdev->name, sizeof(cap->card));
 	strlcpy(cap->bus_info, "platform:" ROCKCHIP_VPU_NAME,
 		sizeof(cap->bus_info));

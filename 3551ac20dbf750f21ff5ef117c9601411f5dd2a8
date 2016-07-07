@@ -16,6 +16,24 @@
       "revId": "3551ac20dbf750f21ff5ef117c9601411f5dd2a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_fdb5e0dc",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-07-07T00:00:46Z",
+      "side": 1,
+      "message": "Fixed. BTW, we are not calling cros_ec_lpc_reg_destroy() when the driver fail to register. It is not a big deal, we are just doing mutex setup/tear down.",
+      "parentUuid": "3dd68a0d_2643c235",
+      "revId": "3551ac20dbf750f21ff5ef117c9601411f5dd2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

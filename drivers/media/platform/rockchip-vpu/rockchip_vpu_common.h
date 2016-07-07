@@ -37,6 +37,7 @@
 #include "rockchip_vpu_hw.h"
 
 #define ROCKCHIP_VPU_NAME		"rockchip-vpu"
+#define ROCKCHIP_VDEC_NAME		"rockchip-vpu-vdec"
 #define ROCKCHIP_VPU_DEC_NAME		"rockchip-vpu-dec"
 #define ROCKCHIP_VPU_ENC_NAME		"rockchip-vpu-enc"
 
@@ -79,18 +80,30 @@ struct rockchip_vpu_variant {
  * @RK3288_VPU_CODEC_H264D:	Rk3288 H264 decoder.
  * @RK3288_VPU_CODEC_VP8D:	Rk3288 VP8 decoder.
  * @RK3288_VPU_CODEC_VP8E:	Rk3288 VP8 encoder.
+ * @RK3399_VPU_CODEC_H264E:	Rk3399 H264 encoder.
+ * @RK3399_VPU_CODEC_VP8D:	Rk3399 VP8 decoder.
+ * @RK3399_VPU_CODEC_VP8E:	Rk3399 VP8 encoder.
+ * @RK3399_VDEC_CODEC_H264D:	Rk3399 VDEC H264 decoder.
+ * @RK3399_VDEC_CODEC_VP9D:	Rk3399 VDEC VP9 decoder.
  */
 enum rockchip_vpu_codec_mode {
 	RK_VPU_CODEC_NONE	= (1 << 0),
 	RK3288_VPU_CODEC_H264D	= (1 << 1),
 	RK3288_VPU_CODEC_VP8D	= (1 << 2),
 	RK3288_VPU_CODEC_VP8E	= (1 << 3),
+	RK3399_VPU_CODEC_H264E	= (1 << 4),
+	RK3399_VPU_CODEC_VP8D	= (1 << 5),
+	RK3399_VPU_CODEC_VP8E	= (1 << 6),
+	RK3399_VDEC_CODEC_H264D	= (1 << 7),
+	RK3399_VDEC_CODEC_VP9D	= (1 << 8),
 };
 
-#define ROCKCHIP_VPU_DECODERS	(RK3288_VPU_CODEC_H264D | RK3288_VPU_CODEC_VP8D)
-#define ROCKCHIP_VPU_ENCODERS	(RK3288_VPU_CODEC_VP8E)
+#define ROCKCHIP_VPU_DECODERS	(RK3288_VPU_CODEC_H264D | RK3288_VPU_CODEC_VP8D | RK3399_VPU_CODEC_VP8D | RK3399_VDEC_CODEC_H264D | RK3399_VDEC_CODEC_VP9D)
+#define ROCKCHIP_VPU_ENCODERS	(RK3288_VPU_CODEC_VP8E | RK3399_VPU_CODEC_H264E | RK3399_VPU_CODEC_VP8E)
 
 #define RK3288_VPU_CODECS	(RK_VPU_CODEC_NONE | RK3288_VPU_CODEC_H264D | RK3288_VPU_CODEC_VP8D | RK3288_VPU_CODEC_VP8E)
+#define RK3399_VPU_CODECS	(RK_VPU_CODEC_NONE | RK3399_VPU_CODEC_H264E | RK3399_VPU_CODEC_VP8D | RK3399_VPU_CODEC_VP8E)
+#define RK3399_VDEC_CODECS	(RK3399_VDEC_CODEC_H264D | RK3399_VDEC_CODEC_VP9D)
 
 /**
  * enum rockchip_vpu_plane - indices of planes inside a VB2 buffer.
@@ -164,6 +177,8 @@ enum rockchip_vpu_state {
  *			(for allocations with kernel mapping).
  * @aclk:		Handle of ACLK clock.
  * @hclk:		Handle of HCLK clock.
+ * @sclk_cabac:		Handle of SCLK CA clock.
+ * @sclk_core:		Handle of SCLK CORE clock.
  * @base:		Mapped address of VPU registers.
  * @enc_base:		Mapped address of VPU encoder register for convenience.
  * @dec_base:		Mapped address of VPU decoder register for convenience.
@@ -192,6 +207,8 @@ struct rockchip_vpu_dev {
 	void *alloc_ctx_vm;
 	struct clk *aclk;
 	struct clk *hclk;
+	struct clk *sclk_cabac;
+	struct clk *sclk_core;
 	void __iomem *base;
 	void __iomem *enc_base;
 	void __iomem *dec_base;

@@ -163,6 +163,20 @@ int rockchip_vpu_hw_probe(struct rockchip_vpu_dev *vpu)
 		return PTR_ERR(vpu->hclk);
 	}
 
+	if (vpu->variant->codecs == RK3399_VDEC_CODECS) {
+		vpu->sclk_cabac = devm_clk_get(vpu->dev, "sclk_cabac");
+		if (IS_ERR(vpu->sclk_cabac)) {
+			dev_err(vpu->dev, "failed to get sclk_cabac\n");
+			return PTR_ERR(vpu->sclk_cabac);
+		}
+
+		vpu->sclk_core = devm_clk_get(vpu->dev, "sclk_core");
+		if (IS_ERR(vpu->sclk_core)) {
+			dev_err(vpu->dev, "failed to get sclk_core\n");
+			return PTR_ERR(vpu->sclk_core);
+		}
+	}
+
 	/*
 	 * Bump ACLK to max. possible freq. (400 MHz) to improve performance.
 	 *
@@ -177,6 +191,10 @@ int rockchip_vpu_hw_probe(struct rockchip_vpu_dev *vpu)
 
 	clk_prepare_enable(vpu->aclk);
 	clk_prepare_enable(vpu->hclk);
+	if (IS_ERR(vpu->sclk_cabac))
+		clk_prepare_enable(vpu->sclk_cabac);
+	if (IS_ERR(vpu->sclk_core))
+		clk_prepare_enable(vpu->sclk_core);
 
 	vpu->enc_base = vpu->base + vpu->variant->enc_offset;
 	vpu->dec_base = vpu->base + vpu->variant->dec_offset;
@@ -234,7 +252,10 @@ no_decoder:
 err_power:
 	clk_disable_unprepare(vpu->hclk);
 	clk_disable_unprepare(vpu->aclk);
-
+	if (IS_ERR(vpu->sclk_cabac))
+		clk_disable_unprepare(vpu->sclk_cabac);
+	if (IS_ERR(vpu->sclk_core))
+		clk_disable_unprepare(vpu->sclk_core);
 	return ret;
 }
 
@@ -244,6 +265,10 @@ void rockchip_vpu_hw_remove(struct rockchip_vpu_dev *vpu)
 
 	clk_disable_unprepare(vpu->hclk);
 	clk_disable_unprepare(vpu->aclk);
+	if (IS_ERR(vpu->sclk_cabac))
+		clk_disable_unprepare(vpu->sclk_cabac);
+	if (IS_ERR(vpu->sclk_core))
+		clk_disable_unprepare(vpu->sclk_core);
 }
 
 static const struct rockchip_vpu_codec_ops mode_ops[] = {

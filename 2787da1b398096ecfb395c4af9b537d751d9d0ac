@@ -33,6 +33,23 @@
       "revId": "2787da1b398096ecfb395c4af9b537d751d9d0ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_99949bfd",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-07T21:34:52Z",
+      "side": 1,
+      "message": "nit: a lot of these have colons, a lot don\u0027t, and the one for \"Chemistry\" has some spaces before the colon. If you don\u0027t follow Gwendal\u0027s recommendation for splitting this out into a bunch of separate files, can we clean this output up a bit?",
+      "revId": "2787da1b398096ecfb395c4af9b537d751d9d0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

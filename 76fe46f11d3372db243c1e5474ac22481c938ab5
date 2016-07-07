@@ -39,6 +39,30 @@
       "revId": "76fe46f11d3372db243c1e5474ac22481c938ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d4dfe58_31b9d0da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1125159
+      },
+      "writtenOn": "2016-07-07T07:58:42Z",
+      "side": 1,
+      "message": "ad 1) \ncommit afd2ff9b7e1b367172f18ba7f693dfb62bdcb2dc\nAuthor: Linus Torvalds \u003ctorvalds@linux-foundation.org\u003e\nDate:   Sun Jan 10 15:01:32 2016 -0800\n\n    Linux 4.4\n\nad 2)\nWe used a iwl7000 - backports + a semantic patches (coccinel) apprach on top to fix all the cfg80211 incompatibilities.\n\nIn a nutshell, what we did:\na) generated a backports package* from a stable kernel release where we have a proven support for QCA6174 v3.2 (it\u0027s not yet in 3.18 upstream)\n\nb) made a header files with a missing defs, structures, enums etc. (missing in v3.18 which are required for v4.4-based driver)\n[ath-chrome.h  ath-exp.h  config.h  mac80211-bp.h  mac80211-exp.h]. This is exatyly the same way as iwl7000 does.\n\nc) we post process the generated ar10k tree sources using a *.cocci patches we made to automate the process of code adjusting.\n\n*) http://drvbp1.linux-foundation.org/~mcgrof/rel-html/backports/\n\nad 3) I see 2 roads here\n\nA) For a 3.18 chromium kernel\nwe apply critical patches on top of ar10k (simply patching the sources) - at the same time we push corresponding changes to ath10k upstream (if not there yet).\nIf needed for some reason, we regenerate the ar10k srouces by redoing the backports creation from newer upstream kernel, e.g. v4.7\n\nB) For a 4.4. chromium kernel\nThere we have an ath10k driver with full QCA6174 support already, so ar10k seem to be an overkill. ath10k/QCA6174 will be there\u0027re w/o any effort.",
+      "parentUuid": "3dd68a0d_87dd651f",
+      "range": {
+        "startLine": 14,
+        "startChar": 27,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "76fe46f11d3372db243c1e5474ac22481c938ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

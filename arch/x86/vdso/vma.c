@@ -159,12 +159,23 @@ static int map_vdso(const struct vdso_image *image, bool calculate_addr)
 		goto up_fail;
 	}
 
-	if (image->sym_vvar_page)
+	if (image->sym_vvar_page) {
+		extern enum page_cache_mode lookup_memtype(u64 paddr);
+		resource_size_t paddr = (resource_size_t)__pa_symbol(&__vvar_page);
+		enum page_cache_mode pcm = lookup_memtype(paddr);
+		static int first = 1;
+		if (first) {
+			printk("HP: vvar 0x%p 0x%llx pcm=%i\n",
+				&__vvar_page, paddr, pcm);
+			first = 0;
+		}
 		ret = remap_pfn_range(vma,
 				      text_start + image->sym_vvar_page,
 				      __pa_symbol(&__vvar_page) >> PAGE_SHIFT,
 				      PAGE_SIZE,
 				      PAGE_READONLY);
+	}
+
 
 	if (ret)
 		goto up_fail;

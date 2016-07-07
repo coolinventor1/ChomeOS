@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3dbbeaf3_6cdaa3f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-07T10:01:55Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "3dbbeaf3_3ee851ae",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_1ee58dd4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2016-07-07T05:52:42Z",
       "side": 1,
       "message": "all patches need BUG\u003d/TEST\u003d",
+      "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_8cddf7ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-07T10:01:55Z",
+      "side": 1,
+      "message": "May I know which suitable issue number is?",
+      "parentUuid": "3dbbeaf3_1ee58dd4",
       "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

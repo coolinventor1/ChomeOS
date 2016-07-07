@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_fb0aebd0",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-07-07T01:51:37Z",
+      "side": 1,
+      "message": "We also need to check |ret|. Is the following table correct?\n\nret 0, res_chg 1: start decode\nret 0, res_chg 0: print error log and return\nret 1, res_chg 0: print debug log and return\nret 1, res_chg 1: print error log and return",
+      "revId": "a383fa41b1474b900c68ed92bab2b1df95cb57af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

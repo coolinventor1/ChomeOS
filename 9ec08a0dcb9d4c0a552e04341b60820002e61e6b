@@ -81,6 +81,24 @@
       "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_cce9af88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-07T10:10:53Z",
+      "side": 1,
+      "message": "let\u0027s use chrome-os-partner:54664 for all patches in this series (CMDQ \u0026 DRM).",
+      "parentUuid": "3dbbeaf3_8cddf7ec",
+      "revId": "9ec08a0dcb9d4c0a552e04341b60820002e61e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

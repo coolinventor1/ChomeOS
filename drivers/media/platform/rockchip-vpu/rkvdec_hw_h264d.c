@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vdec codec driver
  *
  * Copyright (c) 2015 Rockchip Electronics Co., Ltd.
  *	Jung Zhao <jung.zhao@rock-chips.com>
@@ -24,7 +24,7 @@
 #include <linux/sort.h>
 
 #include "rockchip_vpu_hw.h"
-#include "rk3399_vdec_regs.h"
+#include "rkvdec_regs.h"
 
 /* Size with u32 units. */
 #define RKV_CABAC_INIT_BUFFER_SIZE	(3680 + 128)
@@ -34,7 +34,7 @@
 #define RKV_ERROR_INFO_SIZE		(256 * 144 * 4)
 
 /* Data structure describing auxiliary buffer format. */
-struct rk3399_vdec_h264d_priv_tbl {
+struct rkvdec_h264d_priv_tbl {
 	u8 cabac_table[RKV_CABAC_INIT_BUFFER_SIZE];
 	u8 scaling_list[RKV_SCALING_LIST_SIZE];
 	u8 rps[RKV_RPS_SIZE];
@@ -201,13 +201,13 @@ static const u32 h264_cabac_table[] = {
 	0x1423091d, 0x430e241d
 };
 
-static void rk3399_vdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
 {
 	struct fifo_s stream;
 	const struct v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	const struct v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
 	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
-	struct rk3399_vdec_h264d_priv_tbl *priv_tbl = ctx->hw.h264d.priv_tbl.cpu;
+	struct rkvdec_h264d_priv_tbl *priv_tbl = ctx->hw.h264d.priv_tbl.cpu;
 	u32 scaling_distance;
 	dma_addr_t scaling_list_address;
 	u8 *hw_pps = priv_tbl->pps;
@@ -318,7 +318,7 @@ static void rk3399_vdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
 			1, "scaling_list_enable_flag");
 
 	scaling_distance =
-		offsetof(struct rk3399_vdec_h264d_priv_tbl, scaling_list);
+		offsetof(struct rkvdec_h264d_priv_tbl, scaling_list);
 
 	scaling_list_address =
 		ctx->hw.h264d.priv_tbl.dma + scaling_distance;
@@ -337,13 +337,13 @@ static void rk3399_vdec_h264d_assemble_hw_pps(struct rockchip_vpu_ctx *ctx)
 	fifo_align_bits(&stream, 64);
 }
 
-static void rk3399_vdec_h264d_assemble_hw_rps(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_h264d_assemble_hw_rps(struct rockchip_vpu_ctx *ctx)
 {
 	struct fifo_s stream;
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 		ctx->run.h264d.decode_param;
 	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
-	struct rk3399_vdec_h264d_priv_tbl *priv_tbl =
+	struct rkvdec_h264d_priv_tbl *priv_tbl =
 		ctx->hw.h264d.priv_tbl.cpu;
 	const u8 *dpb_map = ctx->run.h264d.dpb_map;
 
@@ -395,13 +395,13 @@ static void rk3399_vdec_h264d_assemble_hw_rps(struct rockchip_vpu_ctx *ctx)
 	fifo_align_bits(&stream, 128);
 }
 
-static void rk3399_vdec_h264d_assemble_scaling_list(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_h264d_assemble_scaling_list(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_scaling_matrix *scaling =
 		ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
 	struct fifo_s stream;
-	struct rk3399_vdec_h264d_priv_tbl *priv_tbl = ctx->hw.h264d.priv_tbl.cpu;
+	struct rkvdec_h264d_priv_tbl *priv_tbl = ctx->hw.h264d.priv_tbl.cpu;
 	u8 *hw_scaling = priv_tbl->scaling_list;
 	u32 i;
 
@@ -421,14 +421,14 @@ static void rk3399_vdec_h264d_assemble_scaling_list(struct rockchip_vpu_ctx *ctx
 	}
 }
 
-int rk3399_vdec_h264d_init(struct rockchip_vpu_ctx *ctx)
+int rkvdec_h264d_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	int ret;
 
 	ret = rockchip_vpu_aux_buf_alloc(vpu, &ctx->hw.h264d.priv_tbl,
 					 sizeof(struct
-						rk3399_vdec_h264d_priv_tbl));
+						rkvdec_h264d_priv_tbl));
 	if (ret) {
 		vpu_err("allocate h264 priv_tbl failed\n");
 		return ret;
@@ -437,14 +437,14 @@ int rk3399_vdec_h264d_init(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-void rk3399_vdec_h264d_exit(struct rockchip_vpu_ctx *ctx)
+void rkvdec_h264d_exit(struct rockchip_vpu_ctx *ctx)
 {
 	rockchip_vpu_aux_buf_free(ctx->dev, &ctx->hw.h264d.priv_tbl);
 }
 
-static void rk3399_vdec_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
 {
-	struct rk3399_vdec_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
+	struct rkvdec_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
 
 	/*
 	 * Prepare auxiliary buffer.
@@ -454,9 +454,9 @@ static void rk3399_vdec_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
 	 */
 	memcpy(tbl->cabac_table, h264_cabac_table, sizeof(h264_cabac_table));
 
-	rk3399_vdec_h264d_assemble_scaling_list(ctx);
-	rk3399_vdec_h264d_assemble_hw_pps(ctx);
-	rk3399_vdec_h264d_assemble_hw_rps(ctx);
+	rkvdec_h264d_assemble_scaling_list(ctx);
+	rkvdec_h264d_assemble_hw_pps(ctx);
+	rkvdec_h264d_assemble_hw_rps(ctx);
 }
 
 /*
@@ -483,7 +483,7 @@ static u32 poc_reg_tbl[16][2] = {
 	{ RKVDEC_REG_H264_POC_REFER2(0), RKVDEC_REG_H264_POC_REFER2(1) },
 };
 
-static void rk3399_vdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 		ctx->run.h264d.decode_param;
@@ -533,7 +533,7 @@ static void rk3399_vdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
 	reg = RKVDEC_STRM_LEN(rlc_len);
 	vdpu_write_relaxed(vpu, reg, RKVDEC_REG_STRM_LEN);
 
-	offset = offsetof(struct rk3399_vdec_h264d_priv_tbl, cabac_table);
+	offset = offsetof(struct rkvdec_h264d_priv_tbl, cabac_table);
 
 	/* config cabac table */
 	vdpu_write_relaxed(vpu, priv_start_addr + offset,
@@ -591,11 +591,11 @@ static void rk3399_vdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
 	vdpu_write_relaxed(vpu, reg, RKVDEC_REG_CUR_POC1);
 
 	/* config hw pps address */
-	offset = offsetof(struct rk3399_vdec_h264d_priv_tbl, pps);
+	offset = offsetof(struct rkvdec_h264d_priv_tbl, pps);
 	vdpu_write_relaxed(vpu, priv_start_addr + offset, RKVDEC_REG_PPS_BASE);
 
 	/* config hw rps address */
-	offset = offsetof(struct rk3399_vdec_h264d_priv_tbl, rps);
+	offset = offsetof(struct rkvdec_h264d_priv_tbl, rps);
 	vdpu_write_relaxed(vpu, priv_start_addr + offset, RKVDEC_REG_RPS_BASE);
 
 	reg = RKVDEC_AXI_DDR_RDATA(0);
@@ -604,22 +604,22 @@ static void rk3399_vdec_h264d_config_registers(struct rockchip_vpu_ctx *ctx)
 	reg = RKVDEC_AXI_DDR_WDATA(0);
 	vdpu_write_relaxed(vpu, reg, RKVDEC_REG_AXI_DDR_WDATA);
 
-	offset = offsetof(struct rk3399_vdec_h264d_priv_tbl, err_info);
+	offset = offsetof(struct rkvdec_h264d_priv_tbl, err_info);
 	vdpu_write_relaxed(vpu, priv_start_addr + offset,
 			   RKVDEC_REG_H264_ERRINFO_BASE);
 }
 
-void rk3399_vdec_h264d_run(struct rockchip_vpu_ctx *ctx)
+void rkvdec_h264d_run(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
 	/* Prepare data in memory. */
-	rk3399_vdec_h264d_prepare_table(ctx);
+	rkvdec_h264d_prepare_table(ctx);
 
 	rockchip_vpu_power_on(vpu);
 
 	/* Configure hardware registers. */
-	rk3399_vdec_h264d_config_registers(ctx);
+	rkvdec_h264d_config_registers(ctx);
 
 	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 

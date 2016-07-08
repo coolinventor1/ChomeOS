@@ -10,10 +10,10 @@ rockchip-vpu-y += rockchip_vpu.o \
 		rkvpu1_hw_h264e.o \
 		rkvpu1_hw_vp8d.o \
 		rkvpu1_hw_vp8e.o \
-		rk3399_vpu_hw.o \
-		rk3399_vpu_hw_vp8d.o \
-		rk3399_vpu_hw_h264e.o \
-		rk3399_vpu_hw_vp8e.o \
+		rkvpu2_hw.o \
+		rkvpu2_hw_vp8d.o \
+		rkvpu2_hw_h264e.o \
+		rkvpu2_hw_vp8e.o \
 		rkvdec_hw.o \
 		rkvdec_hw_h264d.o \
 		rkvdec_hw_vp9d.o \

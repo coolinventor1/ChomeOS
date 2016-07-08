@@ -937,6 +937,10 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 		return PTR_ERR(phy_provider);
 	}
 
+	tcphy->mode = MODE_DFP_USB;
+	ret = tcphy_phy_init(tcphy);
+	tcphy_usb3_init(tcphy);
+
 	return 0;
 }
 

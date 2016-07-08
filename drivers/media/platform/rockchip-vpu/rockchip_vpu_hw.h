@@ -277,6 +277,17 @@ void rk3288_vpu_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 void rk3288_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
 
+/* Ops for rk3399 vpu */
+int rk3399_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu);
+int rk3399_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
+void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
+
+/* Run ops for rk3399 VP8 decoder */
+int rk3399_vpu_vp8d_init(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_vp8d_exit(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx);
+
 /* Ops for rk3399 vdec */
 int rk3399_vdec_irq(int irq, struct rockchip_vpu_dev *vpu);
 void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx);

@@ -90,15 +90,15 @@ static struct rockchip_vpu_fmt formats[] = {
 	},
 	/* Destination formats. */
 	{
-		.name = "VP8 Encoded Stream(RK3288)",
+		.name = "VP8 Encoded Stream(RKVPU1)",
 		.fourcc = V4L2_PIX_FMT_VP8,
-		.codec_mode = RK3288_VPU_CODEC_VP8E,
+		.codec_mode = RKVPU1_CODEC_VP8E,
 		.num_planes = 1,
 	},
 	{
-		.name = "H264 Encoded Stream(RK3288)",
+		.name = "H264 Encoded Stream(RKVPU1)",
 		.fourcc = V4L2_PIX_FMT_H264,
-		.codec_mode = RK3288_VPU_CODEC_H264E,
+		.codec_mode = RKVPU1_CODEC_H264E,
 		.num_planes = 1,
 	},
 	{
@@ -1188,14 +1188,14 @@ static void rockchip_vpu_buf_finish(struct vb2_buffer *vb)
 		struct rockchip_vpu_buf *buf;
 
 		buf = vb_to_buf(vb);
-		rk3288_vpu_vp8e_assemble_bitstream(ctx, buf);
+		rkvpu1_vp8e_assemble_bitstream(ctx, buf);
 	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE
 	    && vb->state == VB2_BUF_STATE_DONE
 	    && ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_H264) {
 		struct rockchip_vpu_buf *buf;
 
 		buf = vb_to_buf(vb);
-		rk3288_vpu_h264e_assemble_bitstream(ctx, buf);
+		rkvpu1_h264e_assemble_bitstream(ctx, buf);
 	}
 
 	vpu_debug_leave();
@@ -1472,7 +1472,7 @@ int rockchip_vpu_enc_init_dummy_ctx(struct rockchip_vpu_dev *dev)
 	INIT_LIST_HEAD(&ctx->list);
 
 	ctx->run.vp8e.reg_params =
-		rk3288_vpu_vp8e_get_dummy_params();
+		rkvpu1_vp8e_get_dummy_params();
 	ctx->run_ops = &dummy_encode_run_ops;
 
 	ctx->run.dst = devm_kzalloc(dev->dev, sizeof(*ctx->run.dst),

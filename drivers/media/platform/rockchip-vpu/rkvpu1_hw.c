@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vpu1 codec driver
  *
  * Copyright (C) 2016 Rockchip Electronics Co., Ltd.
  *	Jeffy Chen <jeffy.chen@rock-chips.com>
@@ -16,13 +16,13 @@
 
 #include "rockchip_vpu_common.h"
 
-#include "rk3288_vpu_regs.h"
+#include "rkvpu1_regs.h"
 
 /*
  * Interrupt handlers.
  */
 
-int rk3288_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
+int rkvpu1_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
 {
 	u32 status = vepu_read(vpu, VEPU_REG_INTERRUPT);
 
@@ -36,7 +36,7 @@ int rk3288_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
 	return -1;
 }
 
-int rk3288_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
+int rkvpu1_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
 {
 	u32 status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
 
@@ -56,7 +56,7 @@ int rk3288_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
  * Initialization/clean-up.
  */
 
-void rk3288_vpu_enc_reset(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_enc_reset(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
@@ -65,7 +65,7 @@ void rk3288_vpu_enc_reset(struct rockchip_vpu_ctx *ctx)
 	vepu_write(vpu, 0, VEPU_REG_AXI_CTRL);
 }
 
-void rk3288_vpu_dec_reset(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_dec_reset(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 

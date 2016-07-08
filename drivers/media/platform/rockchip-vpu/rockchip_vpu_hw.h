@@ -350,6 +350,11 @@ irqreturn_t rk3399_vdpu_irq(int irq, void *dev_id);
 void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
 void rk3399_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
 
+/* Run ops for rk3399 VP8 decoder */
+int rk3399_vpu_vp8d_init(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_vp8d_exit(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx);
+
 /* Ops for rk3399 vdec */
 int rk3399_vdec_hw_probe(struct rockchip_vpu_dev *vpu);
 void rk3399_vdec_clk_enable(struct rockchip_vpu_dev *vpu);

@@ -312,6 +312,11 @@ void rk3288_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 int rk3399_vdec_irq(int irq, struct rockchip_vpu_dev *vpu);
 void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx);
 
+/* Run ops for rk3399 vdec H264 decoder */
+int rk3399_vdec_h264d_init(struct rockchip_vpu_ctx *ctx);
+void rk3399_vdec_h264d_exit(struct rockchip_vpu_ctx *ctx);
+void rk3399_vdec_h264d_run(struct rockchip_vpu_ctx *ctx);
+
 /* Run ops for rk3399 vdec VP9 decoder */
 int rk3399_vdec_vp9d_init(struct rockchip_vpu_ctx *ctx);
 void rk3399_vdec_vp9d_exit(struct rockchip_vpu_ctx *ctx);

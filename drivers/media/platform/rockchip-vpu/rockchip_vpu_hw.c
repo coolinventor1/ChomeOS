@@ -274,6 +274,15 @@ static const struct rockchip_vpu_codec_ops mode_ops[] = {
 		.reset = rk3288_vpu_dec_reset,
 	},
 	{
+		.codec_mode = RK3399_VDEC_CODEC_H264D,
+		.init = rk3399_vdec_h264d_init,
+		.exit = rk3399_vdec_h264d_exit,
+		.irq = rk3399_vdec_irq,
+		.run = rk3399_vdec_h264d_run,
+		.done = rockchip_vpu_run_done,
+		.reset = rk3399_vdec_reset,
+	},
+	{
 		.codec_mode = RK3399_VDEC_CODEC_VP9D,
 		.init = rk3399_vdec_vp9d_init,
 		.exit = rk3399_vdec_vp9d_exit,

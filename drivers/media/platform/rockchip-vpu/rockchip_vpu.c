@@ -871,7 +871,7 @@ no_encoder:
 	vfd->lock = &vpu->vpu_mutex;
 	vfd->v4l2_dev = &vpu->v4l2_dev;
 	vfd->vfl_dir = VFL_DIR_M2M;
-	if (vpu->variant->codecs == RK3399_VDEC_CODECS) {
+	if (vpu->variant->codecs == RKVDEC_CODECS) {
 		snprintf(vfd->name, sizeof(vfd->name), "%s",
 			 ROCKCHIP_VDEC_NAME);
 	} else {
@@ -967,9 +967,9 @@ static const struct rockchip_vpu_variant rk3399_vpu_variant = {
 	.dec_reg_num = 159,
 };
 
-static const struct rockchip_vpu_variant rk3399_vdec_variant = {
-	.name = "Rk3399 vdec",
-	.codecs = RK3399_VDEC_CODECS,
+static const struct rockchip_vpu_variant rkvdec_variant = {
+	.name = "Rockchip vdec",
+	.codecs = RKVDEC_CODECS,
 	.enc_offset = 0x0,
 	.enc_reg_num = 0,
 	.dec_offset = 0x0,
@@ -986,8 +986,8 @@ static struct platform_device_id vpu_driver_ids[] = {
 		.driver_data = (unsigned long)&rk3399_vpu_variant,
 	},
 	{
-		.name = "rk3399-vdec",
-		.driver_data = (unsigned long)&rk3399_vdec_variant,
+		.name = "rkvdec",
+		.driver_data = (unsigned long)&rkvdec_variant,
 	},
 	{ /* sentinel */ }
 };
@@ -998,7 +998,7 @@ MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 static const struct of_device_id of_rockchip_vpu_match[] = {
 	{ .compatible = "rockchip,rk3288-vpu", .data = &rkvpu1_variant, },
 	{ .compatible = "rockchip,rk3399-vpu", .data = &rk3399_vpu_variant, },
-	{ .compatible = "rockchip,rk3399-vdec", .data = &rk3399_vdec_variant, },
+	{ .compatible = "rockchip,rk3399-vdec", .data = &rkvdec_variant, },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, of_rockchip_vpu_match);

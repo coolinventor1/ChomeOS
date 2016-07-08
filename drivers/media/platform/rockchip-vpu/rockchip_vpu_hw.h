@@ -119,11 +119,11 @@ struct rkvpu1_h264e_reg_params {
 };
 
 /**
- * struct rk3399_vp8e_reg_params - low level encoding parameters
+ * struct rkvpu2_vp8e_reg_params - low level encoding parameters
  * TODO: Create abstract structures for more generic controls or just
  *       remove unused fields.
  */
-struct rk3399_vp8e_reg_params {
+struct rkvpu2_vp8e_reg_params {
 	u32 is_intra;
 	u32 frm_hdr_size;
 
@@ -159,7 +159,7 @@ struct rockchip_reg_params {
 	union {
 		const struct rkvpu1_h264e_reg_params rkvpu1_h264e;
 		const struct rkvpu1_vp8e_reg_params rkvpu1_vp8e;
-		const struct rk3399_vp8e_reg_params rk3399_vp8e;
+		const struct rkvpu2_vp8e_reg_params rkvpu2_vp8e;
 	};
 };
 
@@ -342,30 +342,30 @@ void rkvpu1_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 void rkvpu1_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
 
-/* Ops for rk3399 vpu */
-int rk3399_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu);
-int rk3399_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
-void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
+/* Ops for rkvpu2 vpu */
+int rkvpu2_enc_irq(int irq, struct rockchip_vpu_dev *vpu);
+int rkvpu2_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
+void rkvpu2_enc_reset(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_dec_reset(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3399 H264 encoder */
-int rk3399_vpu_h264e_init(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_h264e_done(struct rockchip_vpu_ctx *ctx,
+/* Run ops for rkvpu2 H264 encoder */
+int rkvpu2_h264e_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_h264e_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_h264e_run(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_h264e_done(struct rockchip_vpu_ctx *ctx,
 			   enum vb2_buffer_state result);
 
-/* Run ops for rk3399 VP8 encoder */
-int rk3399_vpu_vp8e_init(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_vp8e_exit(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_vp8e_done(struct rockchip_vpu_ctx *ctx,
+/* Run ops for rkvpu2 VP8 encoder */
+int rkvpu2_vp8e_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_vp8e_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_vp8e_run(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_vp8e_done(struct rockchip_vpu_ctx *ctx,
 			  enum vb2_buffer_state result);
 
-/* Run ops for rk3399 VP8 decoder */
-int rk3399_vpu_vp8d_init(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_vp8d_exit(struct rockchip_vpu_ctx *ctx);
-void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx);
+/* Run ops for rkvpu2 VP8 decoder */
+int rkvpu2_vp8d_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_vp8d_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu2_vp8d_run(struct rockchip_vpu_ctx *ctx);
 
 /* Ops for rkvdec */
 int rkvdec_irq(int irq, struct rockchip_vpu_dev *vpu);

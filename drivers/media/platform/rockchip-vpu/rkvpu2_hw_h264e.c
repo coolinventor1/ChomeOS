@@ -1,5 +1,5 @@
 /*
- * Rockchip rk3399 VPU codec driver
+ * Rockchip vpu2 codec driver
  *
  * Copyright (C) 2016 Rockchip Electronics Co., Ltd.
  *	Alpha Lin <Alpha.Lin@rock-chips.com>
@@ -20,7 +20,7 @@
 #include <linux/types.h>
 #include <linux/sort.h>
 
-#include "rk3399_vpu_regs.h"
+#include "rkvpu2_regs.h"
 #include "rockchip_vpu_hw.h"
 
 /* H.264 motion estimation parameters */
@@ -712,7 +712,7 @@ static const s32 h264_context_init[H264E_CABAC_IDC_NUM][460][2] = {
 	}
 };
 
-void rk3399_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
+void rkvpu2_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf)
 {
 	size_t sps_size = dst_buf->h264e.sps_size;
@@ -742,7 +742,7 @@ void rk3399_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 
 #define CLIP3(v, min, max)  ((v) < (min) ? (min) : ((v) > (max) ? (max) : (v)))
 
-static void rk3399_vpu_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
+static void rkvpu2_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
 {
 	u8 *table;
 
@@ -828,7 +828,7 @@ static void write_se(struct stream_s *fifo, s32 val, const char *name)
 	write_ue(fifo, tmp, name);
 }
 
-static int rk3399_vpu_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
+static int rkvpu2_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
 {
 	struct stream_s *sps = &ctx->run.h264e.sps;
 
@@ -885,7 +885,7 @@ static int rk3399_vpu_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-static int rk3399_vpu_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
+static int rkvpu2_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
 {
 	const struct rkvpu1_h264e_reg_params *params =
 		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
@@ -942,7 +942,7 @@ static int rk3399_vpu_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-int rk3399_vpu_h264e_init(struct rockchip_vpu_ctx *ctx)
+int rkvpu2_h264e_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	size_t ref_buf_size;
@@ -976,7 +976,7 @@ int rk3399_vpu_h264e_init(struct rockchip_vpu_ctx *ctx)
 	if (0 > stream_buffer_init(&ctx->run.h264e.pps, NULL, 128))
 		goto err_init_pps_buffer;
 
-	rk3399_vpu_h264e_init_cabac_table(ctx);
+	rkvpu2_h264e_init_cabac_table(ctx);
 
 	return ret;
 
@@ -996,7 +996,7 @@ err_cabac_tbl_alloc:
 	return ret;
 }
 
-void rk3399_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx)
+void rkvpu2_h264e_exit(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	int i;
@@ -1013,7 +1013,7 @@ void rk3399_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_leave();
 }
 
-static void rk3399_vpu_h264e_set_buffers(struct rockchip_vpu_dev *vpu,
+static void rkvpu2_h264e_set_buffers(struct rockchip_vpu_dev *vpu,
 		struct rockchip_vpu_ctx *ctx)
 {
 	const struct rkvpu1_h264e_reg_params *params =
@@ -1077,7 +1077,7 @@ static s32 exp_golomb_signed(s32 val)
 	return tmp * 2 - 1;
 }
 
-static void rk3399_vpu_h264e_set_params(struct rockchip_vpu_dev *vpu,
+static void rkvpu2_h264e_set_params(struct rockchip_vpu_dev *vpu,
 		struct rockchip_vpu_ctx *ctx)
 {
 	const struct rkvpu1_h264e_reg_params *params =
@@ -1302,7 +1302,7 @@ static void rk3399_vpu_h264e_set_params(struct rockchip_vpu_dev *vpu,
 	}
 }
 
-void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
+void rkvpu2_h264e_run(struct rockchip_vpu_ctx *ctx)
 {
 	const struct rkvpu1_h264e_reg_params *params =
 		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
@@ -1314,8 +1314,8 @@ void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_enter();
 
 	if (params->frame_coding_type == 1) {
-		rk3399_vpu_h264e_assumble_sps(ctx);
-		rk3399_vpu_h264e_assumble_pps(ctx);
+		rkvpu2_h264e_assumble_sps(ctx);
+		rkvpu2_h264e_assumble_pps(ctx);
 	}
 
 	/*
@@ -1327,8 +1327,8 @@ void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	reg = VEPU_REG_ENCODE_FORMAT(3);
 	vepu_write_relaxed(vpu, reg, VEPU_REG_ENCODE_START);
 
-	rk3399_vpu_h264e_set_params(vpu, ctx);
-	rk3399_vpu_h264e_set_buffers(vpu, ctx);
+	rkvpu2_h264e_set_params(vpu, ctx);
+	rkvpu2_h264e_set_buffers(vpu, ctx);
 
 	/* Make sure that all registers are written at this point. */
 	wmb();
@@ -1347,7 +1347,7 @@ void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_leave();
 }
 
-void rk3399_vpu_h264e_done(struct rockchip_vpu_ctx *ctx,
+void rkvpu2_h264e_done(struct rockchip_vpu_ctx *ctx,
 		enum vb2_buffer_state result)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;

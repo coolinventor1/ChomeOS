@@ -16,13 +16,13 @@
 
 #include "rockchip_vpu_common.h"
 
-#include "rk3399_vdec_regs.h"
+#include "rkvdec_regs.h"
 
 /*
  * Interrupt handlers.
  */
 
-int rk3399_vdec_irq(int irq, struct rockchip_vpu_dev *vpu)
+int rkvdec_irq(int irq, struct rockchip_vpu_dev *vpu)
 {
 	u32 status = vdpu_read(vpu, RKVDEC_REG_INTERRUPT);
 
@@ -40,7 +40,7 @@ int rk3399_vdec_irq(int irq, struct rockchip_vpu_dev *vpu)
  * Initialization/clean-up.
  */
 
-void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx)
+void rkvdec_reset(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 

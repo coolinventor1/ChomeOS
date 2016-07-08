@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vdec codec driver
  *
  * Copyright (C) 2015 Rockchip Electronics Co., Ltd.
  *	Jung Zhao <jung.zhao@rock-chips.com>
@@ -15,8 +15,8 @@
  * GNU General Public License for more details.
  */
 
-#ifndef RK3399_VDEC_REGS_H_
-#define RK3399_VDEC_REGS_H_
+#ifndef RKVDEC_REGS_H_
+#define RKVDEC_REGS_H_
 
 /* rkvcodec registers */
 #define RKVDEC_REG_INTERRUPT			0x004
@@ -189,4 +189,4 @@
 #define RKVDEC_REG_H264_ERR_E			0x134
 #define     RKVDEC_H264_ERR_EN_HIGHBITS(x)		((x) & 0x3fffffff)
 
-#endif /* RK3399_VDEC_REGS_H_ */
+#endif /* RKVDEC_REGS_H_ */

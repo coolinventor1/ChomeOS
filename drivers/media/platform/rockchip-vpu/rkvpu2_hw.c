@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vpu2 codec driver
  *
  * Copyright (C) 2014 Google, Inc.
  *	Tomasz Figa <tfiga@chromium.org>
@@ -16,13 +16,13 @@
 
 #include "rockchip_vpu_common.h"
 
-#include "rk3399_vpu_regs.h"
+#include "rkvpu2_regs.h"
 
 /*
  * Interrupt handlers.
  */
 
-int rk3399_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
+int rkvpu2_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
 {
 	u32 status = vepu_read(vpu, VEPU_REG_INTERRUPT);
 
@@ -41,7 +41,7 @@ int rk3399_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu)
 	return -1;
 }
 
-int rk3399_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
+int rkvpu2_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
 {
 	u32 status = vdpu_read(vpu, VDPU_REG_INTERRUPT);
 
@@ -61,7 +61,7 @@ int rk3399_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu)
  * Initialization/clean-up.
  */
 
-void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx)
+void rkvpu2_enc_reset(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
@@ -70,7 +70,7 @@ void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx)
 	vepu_write(vpu, 0, VEPU_REG_AXI_CTRL);
 }
 
-void rk3399_vpu_dec_reset(struct rockchip_vpu_ctx *ctx)
+void rkvpu2_dec_reset(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 

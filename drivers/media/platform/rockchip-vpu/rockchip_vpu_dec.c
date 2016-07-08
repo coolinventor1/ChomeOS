@@ -74,13 +74,13 @@ static struct rockchip_vpu_fmt formats[] = {
 	{
 		.name = "Slices of H264 Encoded Stream(RK3399)",
 		.fourcc = V4L2_PIX_FMT_H264_SLICE,
-		.codec_mode = RK3399_VDEC_CODEC_H264D,
+		.codec_mode = RKVDEC_CODEC_H264D,
 		.num_planes = 1,
 	},
 	{
 		.name = "Frames of VP9 Encoded Stream(RK3399)",
 		.fourcc = V4L2_PIX_FMT_VP9,
-		.codec_mode = RK3399_VDEC_CODEC_VP9D,
+		.codec_mode = RKVDEC_CODEC_VP9D,
 		.num_planes = 1,
 	},
 };
@@ -205,7 +205,7 @@ static int vidioc_querycap(struct file *file, void *priv,
 
 	vpu_debug_enter();
 
-	if (dev->variant->codecs == RK3399_VDEC_CODECS) {
+	if (dev->variant->codecs == RKVDEC_CODECS) {
 		snprintf(cap->driver, sizeof(cap->driver), "%s",
 			 ROCKCHIP_VDEC_NAME);
 	} else {
@@ -945,8 +945,8 @@ static int rockchip_vpu_queue_setup(struct vb2_queue *vq,
 		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE ||
 		    ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_VP9) {
 			/* Add space for appended motion vectors. */
-			if (ctx->vpu_src_fmt->codec_mode == RK3399_VDEC_CODEC_H264D ||
-				ctx->vpu_src_fmt->codec_mode == RK3399_VDEC_CODEC_VP9D)
+			if (ctx->vpu_src_fmt->codec_mode == RKVDEC_CODEC_H264D ||
+				ctx->vpu_src_fmt->codec_mode == RKVDEC_CODEC_VP9D)
 				psize[0] += 128 *
 					MB_WIDTH(ctx->dst_fmt.width) *
 					MB_HEIGHT(ctx->dst_fmt.height);

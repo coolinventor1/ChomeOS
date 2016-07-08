@@ -292,6 +292,16 @@ struct rockchip_vpu_h264d_run {
 	u8 dpb_map[16];
 };
 
+/**
+ * struct rockchip_vpu_vp9d_run - per-run data specific to vp9
+ * decoding.
+ * @dec_param: Pointer to a buffer containing per-run frame data
+ *      		which is needed by setting vpu register.
+ */
+struct rockchip_vpu_vp9d_run {
+	const struct v4l2_ctrl_vp9_decode_param *dec_param;
+};
+
 /* struct for assemble bitstream */
 struct stream_s {
 	u8 *buffer; /* point to first byte of stream */
@@ -308,6 +318,24 @@ void stream_put_bits(struct stream_s *buffer, s32 value, s32 number,
 		     const char *name);
 void stream_buffer_reset(struct stream_s *buffer);
 int stream_buffer_init(struct stream_s *buffer, u8 *stream, s32 size);
+
+/* struct for fifo write */
+struct fifo_s {
+	u32 header;
+	u32 buflen; /* max buf length, 64bit uint */
+	u32	index; /* current uint position */
+	u64	*pbuf; /* outpacket data */
+	u64	bvalue; /* buffer value, 64 bit */
+	u8 bitpos; /* bit pos in 64bit */
+	u32	size; /* data size,except header */
+};
+
+void fifo_packet_reset(struct fifo_s *pkt);
+void fifo_write_bits(struct fifo_s *pkt, u64 invalue,
+		     u8 lbits, const char *name);
+void fifo_align_bits(struct fifo_s *pkt, u8 align_bits);
+void fifo_write_bytes(struct fifo_s *pkt, void *psrc, u32 size);
+void fifo_packet_init(struct fifo_s *pkt, void *p_start, s32 size);
 
 /**
  * struct rockchip_vpu_h264e_run - per-run data specific to H264 encoding.
@@ -340,6 +368,7 @@ struct rockchip_vpu_run {
 		struct rockchip_vpu_vp8d_run vp8d;
 		struct rockchip_vpu_h264d_run h264d;
 		struct rockchip_vpu_h264e_run h264e;
+		struct rockchip_vpu_vp9d_run vp9d;
 		/* Other modes will need different data. */
 	};
 };

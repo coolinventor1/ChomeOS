@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a142433_ad6b9568",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-08T17:53:32Z",
+      "side": 1,
+      "message": "I don\u0027t know much about the TPM protocol, but is it really OK to shorten things like this?\n\nIf you\u0027re just looking for a hack, why not increase MAX_SPI_FRAMESIZE ?\n\nWhat does the protocol say is that maximum?  What does Cr50 ever use as a maximum?",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 4
+      },
+      "revId": "c79f3858d3a068e0c98e0a2c2a54812d523c7aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

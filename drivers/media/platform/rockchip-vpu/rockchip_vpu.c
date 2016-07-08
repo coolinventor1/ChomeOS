@@ -958,9 +958,9 @@ static const struct rockchip_vpu_variant rkvpu1_variant = {
 	.dec_reg_num = 60 + 41,
 };
 
-static const struct rockchip_vpu_variant rk3399_vpu_variant = {
-	.name = "Rk3399 vpu",
-	.codecs = RK3399_VPU_CODECS,
+static const struct rockchip_vpu_variant rkvpu2_variant = {
+	.name = "Rockchip vpu2",
+	.codecs = RKVPU2_CODECS,
 	.enc_offset = 0x0,
 	.enc_reg_num = 184,
 	.dec_offset = 0x400,
@@ -982,8 +982,8 @@ static struct platform_device_id vpu_driver_ids[] = {
 		.driver_data = (unsigned long)&rkvpu1_variant,
 	},
 	{
-		.name = "rk3399-vpu",
-		.driver_data = (unsigned long)&rk3399_vpu_variant,
+		.name = "rkvpu2",
+		.driver_data = (unsigned long)&rkvpu2_variant,
 	},
 	{
 		.name = "rkvdec",
@@ -997,7 +997,7 @@ MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 #ifdef CONFIG_OF
 static const struct of_device_id of_rockchip_vpu_match[] = {
 	{ .compatible = "rockchip,rk3288-vpu", .data = &rkvpu1_variant, },
-	{ .compatible = "rockchip,rk3399-vpu", .data = &rk3399_vpu_variant, },
+	{ .compatible = "rockchip,rk3399-vpu", .data = &rkvpu2_variant, },
 	{ .compatible = "rockchip,rk3399-vdec", .data = &rkvdec_variant, },
 	{ /* sentinel */ }
 };

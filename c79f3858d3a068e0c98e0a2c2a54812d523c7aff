@@ -46,6 +46,30 @@
       "revId": "c79f3858d3a068e0c98e0a2c2a54812d523c7aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_48bd0777",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-08T18:56:00Z",
+      "side": 1,
+      "message": "Yes, it is ok. The driver is supposed to ask tpm how much it can receive and send up to that amount. Sending less is ok. Cr50 always sets this burstcnt to 64 in its code. If it\u0027s \u003e 64, something went wrong. (And actually, there is a way to cache burstcnt if it\u0027s static, as in our case - there is a bit in one of the registers that tells that much - just it\u0027s a bigger change that I don\u0027t want to drop on this branch). The PTP spec says: \"it is legal to transmit any number of bytes of data from 1 byte to 64 bytes\"",
+      "parentUuid": "5a142433_ad6b9568",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 4
+      },
+      "revId": "c79f3858d3a068e0c98e0a2c2a54812d523c7aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

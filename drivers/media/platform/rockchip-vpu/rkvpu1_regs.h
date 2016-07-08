@@ -1,5 +1,5 @@
 /*
- * Rockchip RK3288 VPU codec driver
+ * Rockchip vpu1 codec driver
  *
  * Copyright (C) 2014 Google, Inc.
  *	Tomasz Figa <tfiga@chromium.org>
@@ -14,8 +14,8 @@
  * GNU General Public License for more details.
  */
 
-#ifndef RK3288_VPU_REGS_H_
-#define RK3288_VPU_REGS_H_
+#ifndef RKVPU1_REGS_H_
+#define RKVPU1_REGS_H_
 
 /* Encoder registers. */
 #define VEPU_REG_INTERRUPT			0x004
@@ -442,4 +442,4 @@
 #define     VDPU_REG_REF_BUF_CTRL2_REFBU2_PICID(x)	(((x) & 0x1f) << 14)
 #define     VDPU_REG_REF_BUF_CTRL2_APF_THRESHOLD(x)	(((x) & 0x3fff) << 0)
 
-#endif /* RK3288_VPU_REGS_H_ */
+#endif /* RKVPU1_REGS_H_ */

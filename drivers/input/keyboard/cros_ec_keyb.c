@@ -34,6 +34,8 @@
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 
+#include <asm/unaligned.h>
+
 /*
  * @rows: Number of rows in the keypad
  * @cols: Number of columns in the keypad
@@ -170,27 +172,79 @@ static void cros_ec_keyb_close(struct input_dev *dev)
 					   &ckdev->notifier);
 }
 
+static void cros_ec_keyb_buttons(struct cros_ec_keyb *ckdev, u32 buttons)
+
+{
+	struct input_dev *idev = ckdev->idev;
+
+	pr_info("DOUG: buttons: %#010x\n", buttons);
+
+	input_report_key(idev, KEY_POWER,
+			 !!(buttons & BIT(EC_MKBP_POWER_BUTTON)));
+	input_report_key(idev, KEY_VOLUMEUP,
+			 !!(buttons & BIT(EC_MKBP_VOL_UP)));
+	input_report_key(idev, KEY_VOLUMEDOWN,
+			 !!(buttons & BIT(EC_MKBP_VOL_DOWN)));
+
+	input_sync(ckdev->idev);
+}
+
+static void cros_ec_keyb_switches(struct cros_ec_keyb *ckdev, u32 switches)
+{
+	struct input_dev *idev = ckdev->idev;
+
+	pr_info("DOUG: switches: %#010x\n", switches);
+	input_report_switch(idev, SW_LID, !(switches & BIT(EC_MKBP_LID_OPEN)));
+
+	input_sync(ckdev->idev);
+}
+
 static int cros_ec_keyb_work(struct notifier_block *nb,
 			     unsigned long queued_during_suspend, void *_notify)
 {
 	struct cros_ec_keyb *ckdev = container_of(nb, struct cros_ec_keyb,
 						  notifier);
+	u32 val;
 
-	if (ckdev->ec->event_data.event_type != EC_MKBP_EVENT_KEY_MATRIX)
+	pr_info("DOUG: cros_ec_keyb_work: type %d\n", ckdev->ec->event_data.event_type);
+
+	switch(ckdev->ec->event_data.event_type) {
+	case EC_MKBP_EVENT_KEY_MATRIX:
+		/*
+		 * If EC is not the wake source, discard key state
+		 * changes during suspend.
+		 */
+		if (queued_during_suspend)
+			return NOTIFY_OK;
+
+		if (ckdev->ec->event_size != ckdev->cols) {
+			dev_err(ckdev->dev,
+				"Discarded incomplete key matrix event.\n");
+			return NOTIFY_OK;
+		}
+		cros_ec_keyb_process(ckdev,
+				     ckdev->ec->event_data.data.key_matrix,
+				     ckdev->ec->event_size);
+		break;
+	case EC_MKBP_EVENT_BUTTON:
+		/*
+		 * If EC is not the wake source, discard key state
+		 * changes during suspend.
+		 */
+		if (queued_during_suspend)
+			return NOTIFY_OK;
+
+		val = get_unaligned_le32(&ckdev->ec->event_data.data.buttons);
+		cros_ec_keyb_buttons(ckdev, val);
+		break;
+	case EC_MKBP_EVENT_SWITCH:
+		val = get_unaligned_le32(&ckdev->ec->event_data.data.switches);
+		cros_ec_keyb_switches(ckdev, val);
+		break;
+	default:
 		return NOTIFY_DONE;
-	/*
-	 * If EC is not the wake source, discard key state changes during
-	 * suspend.
-	 */
-	if (queued_during_suspend)
-		return NOTIFY_OK;
-	if (ckdev->ec->event_size != ckdev->cols) {
-		dev_err(ckdev->dev,
-			"Discarded incomplete key matrix event.\n");
-		return NOTIFY_OK;
 	}
-	cros_ec_keyb_process(ckdev, ckdev->ec->event_data.data.key_matrix,
-			     ckdev->ec->event_size);
+
 	return NOTIFY_OK;
 }
 
@@ -280,6 +334,15 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 	ckdev->row_shift = get_count_order(ckdev->cols);
 
 	input_set_capability(idev, EV_MSC, MSC_SCAN);
+
+	// TODO: Query EC for what this hardware supports
+	// Could do device tree too unless we need this to "just work" on x86
+	// somehow
+	input_set_capability(idev, EV_SW, SW_LID);
+	input_set_capability(idev, EV_KEY, KEY_POWER);
+	input_set_capability(idev, EV_KEY, KEY_VOLUMEUP);
+	input_set_capability(idev, EV_KEY, KEY_VOLUMEDOWN);
+
 	input_set_drvdata(idev, ckdev);
 	ckdev->idev = idev;
 	cros_ec_keyb_compute_valid_keys(ckdev);
@@ -289,6 +352,10 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 		dev_err(dev, "cannot register input device\n");
 		return err;
 	}
+
+	// TODO: Query and call cros_ec_keyb_switches
+
+	// TODO: need to register for suspend/resume and query switches at resume?
 
 	return 0;
 }

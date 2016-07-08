@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vpu2 codec driver
  *
  * Copyright (C) 2015 Rockchip Electronics Co., Ltd.
  *	Alpha Lin <alpha.lin@rock-chips.com>
@@ -14,8 +14,8 @@
  * GNU General Public License for more details.
  */
 
-#ifndef RK3399_VPU_REGS_H_
-#define RK3399_VPU_REGS_H_
+#ifndef RKVPU2_REGS_H_
+#define RKVPU2_REGS_H_
 
 /* Encoder registers. */
 #define VEPU_REG_VP8_QUT_1ST(i)			(0x000 + ((i) * 0x24))
@@ -601,4 +601,4 @@
 #define     VDPU_REG_PRED_FLT_PRED_BC_TAP_4_3(x)	(((x) & 0x3ff) << 12)
 #define     VDPU_REG_PRED_FLT_PRED_BC_TAP_5_0(x)	(((x) & 0x3ff) << 2)
 
-#endif /* RK3399_VPU_REGS_H_ */
+#endif /* RKVPU2_REGS_H_ */

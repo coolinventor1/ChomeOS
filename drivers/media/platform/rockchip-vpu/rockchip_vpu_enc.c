@@ -107,6 +107,12 @@ static struct rockchip_vpu_fmt formats[] = {
 		.codec_mode = RK3399_VPU_CODEC_VP8E,
 		.num_planes = 1,
 	},
+	{
+		.name = "H264 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_H264,
+		.codec_mode = RK3399_VPU_CODEC_H264E,
+		.num_planes = 1,
+	},
 };
 
 static struct rockchip_vpu_fmt *find_format(struct rockchip_vpu_dev *dev, u32 fourcc, bool bitstream)

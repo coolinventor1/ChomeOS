@@ -65,6 +65,12 @@ static struct rockchip_vpu_fmt formats[] = {
 		.codec_mode = RK3288_VPU_CODEC_VP8D,
 		.num_planes = 1,
 	},
+	{
+		.name = "Frames of VP9 Encoded Stream(RK3399)",
+		.fourcc = V4L2_PIX_FMT_VP9,
+		.codec_mode = RK3399_VDEC_CODEC_VP9D,
+		.num_planes = 1,
+	},
 };
 
 static struct rockchip_vpu_fmt *find_format(struct rockchip_vpu_dev *dev,
@@ -93,6 +99,9 @@ enum {
 	ROCKCHIP_VPU_DEC_CTRL_H264_SLICE_PARAM,
 	ROCKCHIP_VPU_DEC_CTRL_H264_DECODE_PARAM,
 	ROCKCHIP_VPU_DEC_CTRL_VP8_FRAME_HDR,
+	ROCKCHIP_VPU_DEC_CTRL_VP9_FRAME_HDR,
+	ROCKCHIP_VPU_DEC_CTRL_VP9_DECODE_PARAM,
+	ROCKCHIP_VPU_DEC_CTRL_VP9_ENTROPY_HDR,
 };
 
 static struct rockchip_vpu_control controls[] = {
@@ -144,6 +153,30 @@ static struct rockchip_vpu_control controls[] = {
 		.name = "VP8 Frame Header Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = sizeof(struct v4l2_ctrl_vp8_frame_hdr),
+		.can_store = true,
+	},
+	[ROCKCHIP_VPU_DEC_CTRL_VP9_DECODE_PARAM] = {
+		.id = V4L2_CID_MPEG_VIDEO_VP9_DECODE_PARAM,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "VP9 Decode Parameters",
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct v4l2_ctrl_vp9_decode_param),
+		.can_store = true,
+	},
+	[ROCKCHIP_VPU_DEC_CTRL_VP9_FRAME_HDR] = {
+		.id = V4L2_CID_MPEG_VIDEO_VP9_FRAME_HDR,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "VP9 Decoder Output Counts",
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct v4l2_ctrl_vp9_frame_hdr),
+		.can_store = true,
+	},
+	[ROCKCHIP_VPU_DEC_CTRL_VP9_ENTROPY_HDR] = {
+		.id = V4L2_CID_MPEG_VIDEO_VP9_ENTROPY_HDR,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "VP9 Decoder Output Counts",
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct v4l2_ctrl_vp9_entropy_hdr),
 		.can_store = true,
 	},
 };
@@ -787,6 +820,9 @@ static int rockchip_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
 	case V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR:
+	case V4L2_CID_MPEG_VIDEO_VP9_DECODE_PARAM:
+	case V4L2_CID_MPEG_VIDEO_VP9_FRAME_HDR:
+	case V4L2_CID_MPEG_VIDEO_VP9_ENTROPY_HDR:
 		/* These controls are used directly. */
 		break;
 
@@ -807,8 +843,35 @@ static int rockchip_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+static int rockchip_vpu_dec_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct rockchip_vpu_ctx *ctx = ctrl_to_ctx(ctrl);
+	struct rockchip_vpu_dev *dev = ctx->dev;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	switch (ctrl->id) {
+	case V4L2_CID_MPEG_VIDEO_VP9_ENTROPY_HDR:
+		memcpy(ctrl->p_new.p, &ctx->hw.vp9d.entropy,
+		       sizeof(struct v4l2_ctrl_vp9_entropy_hdr));
+		break;
+	default:
+		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
+			 ctrl->id, ctrl->val);
+		ret = -EINVAL;
+	}
+
+	vpu_debug_leave();
+
+	return ret;
+}
+
 static const struct v4l2_ctrl_ops rockchip_vpu_dec_ctrl_ops = {
 	.s_ctrl = rockchip_vpu_dec_s_ctrl,
+	.g_volatile_ctrl = rockchip_vpu_dec_g_volatile_ctrl,
 };
 
 static const struct v4l2_ioctl_ops rockchip_vpu_dec_ioctl_ops = {
@@ -869,10 +932,19 @@ static int rockchip_vpu_queue_setup(struct vb2_queue *vq,
 		psize[0] = round_up(ctx->dst_fmt.plane_fmt[0].sizeimage, 8);
 		allocators[0] = ctx->dev->alloc_ctx;
 
-		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE)
+		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE ||
+		    ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_VP9) {
 			/* Add space for appended motion vectors. */
-			psize[0] += 64 * MB_WIDTH(ctx->dst_fmt.width)
-					* MB_HEIGHT(ctx->dst_fmt.height);
+			if (ctx->vpu_src_fmt->codec_mode == RK3399_VDEC_CODEC_H264D ||
+				ctx->vpu_src_fmt->codec_mode == RK3399_VDEC_CODEC_VP9D)
+				psize[0] += 128 *
+					MB_WIDTH(ctx->dst_fmt.width) *
+					MB_HEIGHT(ctx->dst_fmt.height);
+			else
+				psize[0] += 64 *
+					MB_WIDTH(ctx->dst_fmt.width) *
+					MB_HEIGHT(ctx->dst_fmt.height);
+		}
 
 		vpu_debug(0, "capture psize[%d]: %d\n", 0, psize[0]);
 		break;
@@ -1124,6 +1196,16 @@ static void rockchip_vpu_dec_prepare_run(struct rockchip_vpu_ctx *ctx)
 	} else if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_VP8_FRAME) {
 		ctx->run.vp8d.frame_hdr = get_ctrl_ptr(ctx,
 											   ROCKCHIP_VPU_DEC_CTRL_VP8_FRAME_HDR);
+	} else if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_VP9) {
+		ctx->run.vp9d.dec_param =
+			get_ctrl_ptr(ctx,
+				     ROCKCHIP_VPU_DEC_CTRL_VP9_DECODE_PARAM);
+		ctx->run.vp9d.frame_hdr =
+			get_ctrl_ptr(ctx,
+				     ROCKCHIP_VPU_DEC_CTRL_VP9_FRAME_HDR);
+		ctx->run.vp9d.entropy_hdr =
+			get_ctrl_ptr(ctx,
+				     ROCKCHIP_VPU_DEC_CTRL_VP9_ENTROPY_HDR);
 	}
 }
 

@@ -22,6 +22,30 @@
       "revId": "c79f3858d3a068e0c98e0a2c2a54812d523c7aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a142433_cd200941",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-07-08T18:00:56Z",
+      "side": 1,
+      "message": "the maximum should never exceed 64 by protocol definition.\n\nThere is a theory that cr50 sets this to a larger value once in a while. If it does that it is wrong, we want to see a confirmation.\n\nIn any case this value just determines the max fragment size, it is always safe to reduce it from what TPM reports, it should never exceed it.",
+      "parentUuid": "5a142433_ad6b9568",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 4
+      },
+      "revId": "c79f3858d3a068e0c98e0a2c2a54812d523c7aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

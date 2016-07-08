@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a142433_8d9451b4",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-07-08T17:25:27Z",
+      "side": 1,
+      "message": "whould be good to report when the value exceeds 64, we\u0027d have some stats on this.",
+      "revId": "655c33a40c7a16ea6d05d1470d58fac6620a03a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

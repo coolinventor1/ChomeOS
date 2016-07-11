@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_83f00069",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-11T22:45:07Z",
+      "side": 1,
+      "message": "If the functions to enable the clock are called from power_on, ie after a device has been inserted, the connection to the device is unstable. Most of the time it does not connect in usb3 mode, and often not even that.\nMoving the code to enable the clocks into a separate function and only calling it during probe improved the situation significantly.",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_439fd81d",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-11T22:45:07Z",
+      "side": 1,
+      "message": "I also added msleep(100) here and in other locations in this function. I don\u0027t know, though, if and how that helped improve connectivity.",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_03e310ab",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-11T22:45:07Z",
+      "side": 1,
+      "message": "I don\u0027t see how this function is supposed to be called. At least it isn\u0027t called for me after integrating the code.\nI added the extcon notifications back in and call the code from there, but then I hit other problems; see other comments.",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

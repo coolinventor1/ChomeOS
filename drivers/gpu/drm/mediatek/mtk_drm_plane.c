@@ -146,7 +146,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	unsigned int pitch, format, addr;
 	int x, y;
 
-	if (!crtc || WARN_ON(!plane->state->fb))
+	if (!crtc)
 		return;
 
 	clip.x2 = state->base.crtc->state->mode.hdisplay;

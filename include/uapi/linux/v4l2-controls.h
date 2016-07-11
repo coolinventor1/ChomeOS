@@ -586,7 +586,10 @@ enum v4l2_vp8_golden_frame_sel {
 #define V4L2_CID_MPEG_VIDEO_VPX_PROFILE			(V4L2_CID_MPEG_BASE+511)
 
 #define V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR		(V4L2_CID_MPEG_BASE+512)
-#define V4L2_CID_MPEG_VIDEO_VP9_DECODE_PARAM		(V4L2_CID_MPEG_BASE+513)
+
+#define V4L2_CID_MPEG_VIDEO_VP9_FRAME_HDR		(V4L2_CID_MPEG_BASE+513)
+#define V4L2_CID_MPEG_VIDEO_VP9_DECODE_PARAM		(V4L2_CID_MPEG_BASE+514)
+#define V4L2_CID_MPEG_VIDEO_VP9_ENTROPY_HDR		(V4L2_CID_MPEG_BASE+515)
 
 /*  MPEG-class control IDs specific to the CX2341x driver as defined by V4L2 */
 #define V4L2_CID_MPEG_CX2341X_BASE 				(V4L2_CTRL_CLASS_MPEG | 0x1000)
@@ -1214,188 +1217,133 @@ struct v4l2_ctrl_vp8_frame_hdr {
 	__u8 flags;
 };
 
-#define V4L2_VP9_SEGMENTATION_FLAG_ENABLED		0x01
-#define V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP		0x02
-#define V4L2_VP9_SEGMENTATION_FLAG_ABS_DELTA		0x04
-
-struct v4l2_vp9_sgmnt_hdr {
-	__u16 tree_probs[7];
-	__u16 pred_probs[3];
+#define V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED		0x01
+#define V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP		0x02
+#define V4L2_VP9_SGMNT_PARAM_FLAG_TEMPORAL_UPDATE	0x04
+#define V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_DATA		0x08
+#define V4L2_VP9_SGMNT_PARAM_FLAG_ABS_OR_DELTA_UPDATE	0x10
+struct v4l2_vp9_segmentation_params {
+	__u8 tree_probs[7];
+	__u8 pred_probs[3];
+	__u8 feature_enabled[8][4];
 	__s16 feature_data[8][4];
-	__u16 feature_mask[8];
+
 	__u8 flags;
 };
 
-struct v4l2_vp9_entropy_hdr {
-	__u8 y_mode[4][9];
-	__u8 uv_mode[10][9];
-	__u8 filter[4][2];
-	__u8 mv_mode[7][3];
-	__u8 intra[4];
-	__u8 comp[5];
-	__u8 single_ref[5][2];
-	__u8 comp_ref[5];
-	__u8 tx32p[2][3];
-	__u8 tx16p[2][2];
-	__u8 tx8p[2];
-	__u8 skip[3];
-	__u8 mv_joint[3];
-	struct {
-		__u8 sign;
-		__u8 classes[10];
-		__u8 class0;
-		__u8 bits[10];
-		__u8 class0_fp[2][3];
-		__u8 fp[3];
-		__u8 class0_hp;
-		__u8 hp;
-	} mv_comp[2];
-	__u8 partition[4][4][3];
-	__u8 coef[4][2][2][6][6][11];
+#define V4L2_VP9_LOOP_FLTR_FLAG_DELTA_ENABLED		0x01
+#define V4L2_VP9_LOOP_FLTR_FLAG_DELTA_UPDATE		0x02
+struct v4l2_vp9_loop_filter_params {
+	__u8 level;
+	__u8 sharpness;
+	__s8 deltas[4];
+	__s8 mode_deltas[2];
+	__u8 lvl_lookup[8][4][2];
+
+	__u8 flags;
 };
 
-#define V4L2_VP9_FRAME_HDR_FLAG_SHOW_FRAME		0x01
-#define V4L2_VP9_FRAME_HDR_FLAG_INTRA_MB_ONLY		0x02
-#define V4L2_VP9_FRAME_HDR_FLAG_ERROR_RESILIENT_MODE	0x04
+#define V4L2_VP9_QUANT_PARAMS_FLAG_LOSSLESS		0x01
+struct v4l2_vp9_quantization_params {
+	__u8 base_q_idx;
+	__s8 delta_q_y_dc;
+	__s8 delta_q_uv_dc;
+	__s8 delta_q_uv_ac;
+
+	__u8 flags;
+};
+
+#define V4L2_VP9_FRAME_HDR_FLAG_SHOW_FRAME	0x01
+/* Error resilient mode enabled flag */
+#define V4L2_VP9_FRAME_HDR_FLAG_ERR_RES		0x02
+#define V4L2_VP9_FRAME_HDR_FLAG_FRAME_INTRA	0x04
+#define V4L2_VP9_FRAME_HDR_ALLOW_HIGH_PREC_MV	0x08
+#define V4L2_VP9_FRAME_HDR_REFRESH_FRAME_CTX	0x10
+#define V4L2_VP9_FRAME_HDR_PARALLEL_DEC_MODE	0x20
+struct v4l2_ctrl_vp9_frame_hdr {
+	__u8 profile;
+	/* 0: keyframe, 1: non-keyframe */
+	__u8 frame_type;
+
+	__u8 bit_depth;
+	__u8 color_space;
+	__u8 color_range;
+	__u8 subsampling_x;
+	__u8 subsampling_y;
+
+	__u32 frame_width;
+	__u32 frame_height;
+	__u32 render_width;
+	__u32 render_height;
+
+	__u8 reset_frame_context;
+
+	__u8 interpolation_filter;
+	__u8 frame_context_idx;
+
+	struct v4l2_vp9_loop_filter_params lf_params;
+	struct v4l2_vp9_quantization_params quant_params;
+	struct v4l2_vp9_segmentation_params sgmnt_params;
+
+	__u8 tile_cols_log2;
+	__u8 tile_rows_log2;
+
+	__u16 header_size_in_bytes;
+
+	__u8 flags;
+};
+
+struct v4l2_vp9_reference_frame {
+	 /* v4l2_buffer index */
+	__u32 buf_index;
+
+	__u32 frame_width;
+	__u32 frame_height;
+	__u8 bit_depth;
+	__u8 subsampling_x;
+	__u8 subsampling_y;
+};
 
 struct v4l2_ctrl_vp9_decode_param {
-	/* 0: keyframe, 1: not a keyframe */
-	__u8 key_frame;
+	/* v4l2_buffer index for all reference frames (frame slots). */
+	__u32 ref_frames[8];
 
-	__u8 bit_depth_luma_minus8;
-	__u8 bit_depth_chroma_minus8;
-	__u32 ref_frame_coded_width[8];
-	__u32 ref_frame_coded_height[8];
-	__s8 ref_deltas[4];
-	__s8 mode_deltas[2];
-	__u16 first_partition_size;
-
-	__u16 mvscale[3][2];
-	__s8 txmode;
-	__s8 refmode;
-
-	struct v4l2_vp9_sgmnt_hdr sgmnt_hdr;
-	struct v4l2_vp9_entropy_hdr entropy_hdr;
-
-	/* v4l2_buffer indices of reference frames */
-	__u32 last_frame;
-	__u32 golden_frame;
-	__u32 alt_frame;
-
-	__u8 flags;
+	/* Active reference frames, [0]: last, [1]: alt, [2]: golden */
+	struct v4l2_vp9_reference_frame active_ref_frames[3];
 };
 
-#define REF_TYPES	2	/* intra=0, inter=1 */
-#define TX_SIZES	4	/*
-				4x4 transform
-				8x8 transform
-				16x16 transform
-				32x32 transform*/
-#define PLANE_TYPES	2	/* Y UV */
-/* Middle dimension reflects the coefficient position within the transform. */
-#define COEF_BANDS	6
-#define COEFF_CONTEXTS	6
+/* Optional */
+struct v4l2_ctrl_vp9_entropy_hdr {
+	__u8 tx_mode;
+	__u8 tx_probs_8x8[2][1];
+	__u8 tx_probs_16x16[2][2];
+	__u8 tx_probs_32x32[2][3];
 
-/*PARTITION_NONE,
-  PARTITION_HORZ,
-  PARTITION_VERT,
-  PARTITION_SPLIT*/
-#define PARTITION_TYPES		4
-#define SKIP_CONTEXTS		3
-#define INTRA_INTER_CONTEXTS	4
-#define TX_SIZE_CONTEXTS	2
-#define BLOCK_SIZE_GROUPS	4
-/*
-DC_PRED
-V_PRED
-H_PRED
-D45_PRED,        // Directional 45  deg = round(arctan(1/1) * 180/pi)
-D135_PRED,       // Directional 135 deg = 180 - 45
-D117_PRED,       // Directional 117 deg = 180 - 63
-D153_PRED,       // Directional 153 deg = 180 - 27
-D207_PRED,       // Directional 207 deg = 180 + 27
-D63_PRED,        // Directional 63  deg = round(arctan(2/1) * 180/pi)
-TM_PRED,         // True-motion
-*/
-#define INTRA_MODES		10
-#define COMP_INTER_CONTEXTS	5
-#define REF_CONTEXTS		5
-#define INTER_MODE_CONTEXTS	7
+	__u8 coef_probs[4][2][2][6][6][3];
+	__u8 skip_prob[3];
+	__u8 inter_mode_probs[7][3];
+	__u8 interp_filter_probs[4][2];
+	__u8 is_inter_prob[4];
 
-/*
-NEARESTMV,
-NEARMV,
-ZEROMV,
-NEWMV,
-*/
-#define INTER_MODES			4
-#define SWITCHABLE_FILTER_CONTEXTS	4
-#define SWITCHABLE_FILTERS		3
-/* Symbols for coding which components are zero jointly */
-#define MV_JOINTS			4
-#define MV_CLASSES			11
-#define CLASS0_SIZE			2
-#define MV_OFFSET_BITS			10
-#define MV_FP_SIZE			4
+	__u8 reference_mode;
+	__u8 comp_mode_prob[5];
+	__u8 single_ref_prob[5][2];
+	__u8 comp_ref_prob[5];
 
-/* count output if inter frame being decoded */
-struct v4l2_ctrl_vp9_decode_counts_inter {
-	/* partitioning count
-	[block type index][split type index][PARTITION_TYPES index]
+	__u8 y_mode_probs[4][9];
+	__u8 uv_mode_probs[10][9];
 
-	block type index 0: 8x8 -> 4x4,
-	block type index 1: 16x16 -> 8x8,
-	block type index 2: 32x32 -> 16x16,
-	block type index 3: 64x64 -> 32x32,
+	__u8 partition_probs[16][3];
 
-	split type index 0: a/l both not split,
-	split type index 1: a split, l not split,
-	split type index 2: l split, a not split,
-	split type index 3: a/l both split*/
-	__u32 partition[4][4][PARTITION_TYPES];
-	__u32 skip[SKIP_CONTEXTS][2];
-	__u32 inter[4][2];
-	__u32 tx32p[TX_SIZE_CONTEXTS][TX_SIZES];
-	/* tx16p counts contain 2x3 elements, only 3 TX_SIZES
-	tx16p[0][3] and tx16p[1][3] no meaning, only use for memory align */
-	__u32 tx16p[TX_SIZE_CONTEXTS][TX_SIZES - 1 + 1];
-	__u32 tx8p[TX_SIZE_CONTEXTS][TX_SIZES - 2];
-	__u32 y_mode[BLOCK_SIZE_GROUPS][INTRA_MODES];
-	__u32 uv_mode[INTRA_MODES][INTRA_MODES];
-	__u32 comp[COMP_INTER_CONTEXTS][2];
-	__u32 comp_ref[REF_CONTEXTS][2];
-	__u32 single_ref[REF_CONTEXTS][2][2];
-	__u32 mv_mode[INTER_MODE_CONTEXTS][INTER_MODES];
-	__u32 filter[SWITCHABLE_FILTER_CONTEXTS][SWITCHABLE_FILTERS];
-	__u32 mv_joint[MV_JOINTS];
-	__u32 sign[2][2];
-	/* add 1 element for align */
-	__u32 classes[2][MV_CLASSES + 1];
-	__u32 class0[2][CLASS0_SIZE];
-	__u32 bits[2][MV_OFFSET_BITS][2];
-	__u32 class0_fp[2][CLASS0_SIZE][MV_FP_SIZE];
-	__u32 fp[2][4];
-	__u32 class0_hp[2][2];
-	__u32 hp[2][2];
-
-	struct {
-		__u32 eob[2];
-		__u32 coeff[3];
-	} refs_counts[REF_TYPES][TX_SIZES][PLANE_TYPES][COEF_BANDS][COEFF_CONTEXTS];
-};
-
-/* counts output if intra frame being decoded */
-struct v4l2_ctrl_vp9_decode_counts_intra {
-	__u32 partition[4][4][PARTITION_TYPES];
-	__u32 skip[SKIP_CONTEXTS][2];
-	__u32 intra[4][2];
-	__u32 tx32p[TX_SIZE_CONTEXTS][TX_SIZES];
-	__u32 tx16p[TX_SIZE_CONTEXTS][TX_SIZES - 1 + 1];
-	__u32 tx8p[TX_SIZE_CONTEXTS][TX_SIZES - 2];
-	struct {
-		__u32 eob[2];
-		__u32 coeff[3];
-	} refs_counts[REF_TYPES][TX_SIZES][PLANE_TYPES][COEF_BANDS][COEFF_CONTEXTS];
+	__u8 mv_joint_probs[3];
+	__u8 mv_sign_prob[2];
+	__u8 mv_class_probs[2][10];
+	__u8 mv_class0_bit_prob[2];
+	__u8 mv_bits_prob[2][10];
+	__u8 mv_class0_fr_probs[2][2][3];
+	__u8 mv_fr_probs[2][3];
+	__u8 mv_class0_hp_prob[2];
+	__u8 mv_hp_prob[2];
 };
 
 #endif

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a5f2828_eaa167bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-11T01:50:03Z",
+      "side": 1,
+      "message": "nit: be consistent with tabs \u0026 spaces.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "cca1b47e429bc695eb0f76a87e85814e74e7afeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5f2828_0abddbde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-11T01:50:03Z",
+      "side": 1,
+      "message": "The TEST\u003d here is missing the expected result:\nWhat are the expected power measurements before and after this patch lands?",
+      "revId": "cca1b47e429bc695eb0f76a87e85814e74e7afeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

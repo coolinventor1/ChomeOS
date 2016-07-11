@@ -39,6 +39,24 @@
       "revId": "cca1b47e429bc695eb0f76a87e85814e74e7afeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a5f2828_aaab6f99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-07-11T02:17:07Z",
+      "side": 1,
+      "message": "The battery_mw value should be reduced after this patch.\nAlso, the 5v_out_mw value becomes 0.",
+      "parentUuid": "7a5f2828_0abddbde",
+      "revId": "cca1b47e429bc695eb0f76a87e85814e74e7afeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -280,6 +280,22 @@ struct pagerange_state {
 	int			not_ram;
 };
 
+#if 1
+static int
+page_is_ram_callback(resource_size_t start, resource_size_t end, void *arg)
+{
+	struct pagerange_state *state = arg;
+	unsigned long initial_pfn = start >> PAGE_SHIFT;
+	//unsigned long total_nr_pages = (end >> PAGE_SHIFT) - initial_pfn;
+	unsigned long total_nr_pages = (end + PAGE_SIZE - 1) >> PAGE_SHIFT;
+
+	state->not_ram	|= initial_pfn > state->cur_pfn;
+	state->ram	|= total_nr_pages > 0;
+	state->cur_pfn	 = initial_pfn + total_nr_pages;
+
+	return state->ram && state->not_ram;
+}
+#else
 static int
 pagerange_is_ram_callback(unsigned long initial_pfn, unsigned long total_nr_pages, void *arg)
 {
@@ -291,6 +307,7 @@ pagerange_is_ram_callback(unsigned long initial_pfn, unsigned long total_nr_page
 
 	return state->ram && state->not_ram;
 }
+#endif
 
 static int pat_pagerange_is_ram(resource_size_t start, resource_size_t end)
 {
@@ -310,8 +327,14 @@ static int pat_pagerange_is_ram(resource_size_t start, resource_size_t end)
 		start_pfn = ISA_END_ADDRESS >> PAGE_SHIFT;
 
 	if (start_pfn < end_pfn) {
+#if 1
+		ret = walk_iomem_res("System RAM",
+			IORESOURCE_MEM | IORESOURCE_BUSY,
+			start, end, &state, page_is_ram_callback);
+#else
 		ret = walk_system_ram_range(start_pfn, end_pfn - start_pfn,
 				&state, pagerange_is_ram_callback);
+#endif
 	}
 
 	return (ret > 0) ? -1 : (state.ram ? 1 : 0);

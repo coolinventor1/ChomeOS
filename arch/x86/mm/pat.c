@@ -281,9 +281,11 @@ struct pagerange_state {
 };
 
 static int
-pagerange_is_ram_callback(unsigned long initial_pfn, unsigned long total_nr_pages, void *arg)
+pagerange_is_ram_callback(resource_size_t start, resource_size_t end, void *arg)
 {
 	struct pagerange_state *state = arg;
+	unsigned long initial_pfn = start >> PAGE_SHIFT;
+	unsigned long total_nr_pages = (end + PAGE_SIZE - 1) >> PAGE_SHIFT;
 
 	state->not_ram	|= initial_pfn > state->cur_pfn;
 	state->ram	|= total_nr_pages > 0;
@@ -296,7 +298,6 @@ static int pat_pagerange_is_ram(resource_size_t start, resource_size_t end)
 {
 	int ret = 0;
 	unsigned long start_pfn = start >> PAGE_SHIFT;
-	unsigned long end_pfn = (end + PAGE_SIZE - 1) >> PAGE_SHIFT;
 	struct pagerange_state state = {start_pfn, 0, 0};
 
 	/*
@@ -306,12 +307,13 @@ static int pat_pagerange_is_ram(resource_size_t start, resource_size_t end)
 	 * some of those portions are listed(or not even listed) with
 	 * different e820 types(RAM/reserved/..)
 	 */
-	if (start_pfn < ISA_END_ADDRESS >> PAGE_SHIFT)
-		start_pfn = ISA_END_ADDRESS >> PAGE_SHIFT;
+	if (start < ISA_END_ADDRESS)
+		start = ISA_END_ADDRESS;
 
-	if (start_pfn < end_pfn) {
-		ret = walk_system_ram_range(start_pfn, end_pfn - start_pfn,
-				&state, pagerange_is_ram_callback);
+	if (start < end) {
+		ret = walk_iomem_res("System RAM",
+			IORESOURCE_MEM | IORESOURCE_BUSY,
+			start, end, &state, pagerange_is_ram_callback);
 	}
 
 	return (ret > 0) ? -1 : (state.ram ? 1 : 0);

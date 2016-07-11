@@ -70,8 +70,11 @@ static void mtk_plane_enable(struct mtk_drm_plane *mtk_plane, bool enable,
 	state->pending.y = y;
 	state->pending.width = dest->x2 - dest->x1;
 	state->pending.height = dest->y2 - dest->y1;
+	state->pending.fb = plane->state->fb; 
 	wmb(); /* Make sure the above parameters are set before update */
-	state->pending.dirty = true;
+        mtk_crtc_apply_plane_state(plane->crtc ? plane->crtc : state->base.crtc,
+				   mtk_plane->idx, &pending);
+
 }
 
 static void mtk_plane_reset(struct drm_plane *plane)
@@ -92,12 +95,10 @@ static void mtk_plane_reset(struct drm_plane *plane)
 	}
 
 	state->base.plane = plane;
-	state->pending.format = DRM_FORMAT_RGB565;
 }
 
 static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane)
 {
-	struct mtk_plane_state *old_state = to_mtk_plane_state(plane->state);
 	struct mtk_plane_state *state;
 
 	state = kzalloc(sizeof(*state), GFP_KERNEL);
@@ -107,8 +108,6 @@ static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane
 	__drm_atomic_helper_plane_duplicate_state(plane, &state->base);
 
 	WARN_ON(state->base.plane != plane);
-
-	state->pending = old_state->pending;
 
 	return &state->base;
 }
@@ -183,6 +182,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	struct drm_gem_object *gem;
 	struct mtk_drm_gem_obj *mtk_gem;
 	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
+	struct mtk_plane_pending_state pending;
 	struct drm_rect dest = {
 		.x1 = state->base.crtc_x,
 		.y1 = state->base.crtc_y,
@@ -200,6 +200,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	gem = mtk_fb_get_gem_obj(state->base.fb);
 	mtk_gem = to_mtk_gem_obj(gem);
+
+	if (plane->state->fb)
+		drm_framebuffer_reference(plane->state->fb);
+
 	mtk_plane_enable(mtk_plane, true, mtk_gem->dma_addr, &dest);
 }
 
@@ -207,10 +211,15 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_plane_state *old_state)
 {
 	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
+	struct mtk_drm_plane *mtk_plane = to_mtk_plane(plane);
+	struct mtk_plane_pending_state pending = { .enable = false };
 
-	state->pending.enable = false;
+	if (plane->state->fb)
+		drm_framebuffer_reference(plane->state->fb);
+	pending.fb = plane->state->fb;
 	wmb(); /* Make sure the above parameter is set before update */
-	state->pending.dirty = true;
+	mtk_crtc_apply_plane_state(plane->crtc ? plane->crtc : state->base.crtc,
+				   mtk_plane->idx, &pending);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {

@@ -24,7 +24,6 @@ struct mtk_drm_plane {
 };
 
 struct mtk_plane_pending_state {
-	bool				config;
 	bool				enable;
 	dma_addr_t			addr;
 	unsigned int			pitch;
@@ -33,12 +32,11 @@ struct mtk_plane_pending_state {
 	unsigned int			y;
 	unsigned int			width;
 	unsigned int			height;
-	bool				dirty;
+	struct drm_framebuffer		*fb;
 };
 
 struct mtk_plane_state {
 	struct drm_plane_state		base;
-	struct mtk_plane_pending_state	pending;
 };
 
 static inline struct mtk_drm_plane *to_mtk_plane(struct drm_plane *plane)

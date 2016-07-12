@@ -34,6 +34,24 @@
       "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_69fafd11",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-12T02:52:03Z",
+      "side": 1,
+      "message": "Should just change this to capacity_margin - SCHED_CAPACITY_SCALE? It actually seems that SCHED_LOAD_SCALE is 1 \u003c\u003c 10. The code that sets it to 1 \u003c\u003c 20 is ifdef\u0027d out. Everything that uses this value seems to use SCHED_CAPACITY_SCALE though.",
+      "parentUuid": "3ad6900d_86ce4ec0",
+      "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

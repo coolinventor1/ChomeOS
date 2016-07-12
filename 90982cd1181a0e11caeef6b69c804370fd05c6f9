@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_a974054c",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-12T03:33:57Z",
+      "side": 1,
+      "message": "You probably should turn this on for this flavor too. I think we\u0027re aiming to have -arm64.flavour.config be a superset of all the specific arm64 configs, like a multiplatform kernel.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "90982cd1181a0e11caeef6b69c804370fd05c6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

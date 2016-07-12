@@ -1,5 +1,5 @@
 /*
- * Rockchip RK3288 VPU codec driver
+ * Rockchip vpu1 codec driver
  *
  * Copyright (c) 2014 Rockchip Electronics Co., Ltd.
  *	Hertz Wong <hertz.wong@rock-chips.com>
@@ -24,10 +24,10 @@
 #include <linux/sort.h>
 
 #include "rockchip_vpu_hw.h"
-#include "rk3288_vpu_regs.h"
+#include "rkvpu1_regs.h"
 
 /* Max. number of DPB pictures supported by hardware. */
-#define RK3288_VPU_H264_NUM_DPB		16
+#define RKVPU1_H264_NUM_DPB		16
 
 /* Size with u32 units. */
 #define CABAC_INIT_BUFFER_SIZE		(460 * 2)
@@ -35,7 +35,7 @@
 #define SCALING_LIST_SIZE		((6 * 16 + 6 * 64) / 4)
 
 /* Data structure describing auxilliary buffer format. */
-struct rk3288_vpu_h264d_priv_tbl {
+struct rkvpu1_h264d_priv_tbl {
 	u32 cabac_table[CABAC_INIT_BUFFER_SIZE];
 	u32 poc[POC_BUFFER_SIZE];
 	u32 scaling_list[SCALING_LIST_SIZE];
@@ -199,13 +199,13 @@ static const u32 h264_cabac_table[] = {
 	0x1f0c2517, 0x1f261440
 };
 
-int rk3288_vpu_h264d_init(struct rockchip_vpu_ctx *ctx)
+int rkvpu1_h264d_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	int ret;
 
 	ret = rockchip_vpu_aux_buf_alloc(vpu, &ctx->hw.h264d.priv_tbl,
-				sizeof(struct rk3288_vpu_h264d_priv_tbl));
+				sizeof(struct rkvpu1_h264d_priv_tbl));
 	if (ret) {
 		vpu_err("allocate h264 priv_tbl failed\n");
 		return ret;
@@ -214,14 +214,14 @@ int rk3288_vpu_h264d_init(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-void rk3288_vpu_h264d_exit(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_h264d_exit(struct rockchip_vpu_ctx *ctx)
 {
 	rockchip_vpu_aux_buf_free(ctx->dev, &ctx->hw.h264d.priv_tbl);
 }
 
-static void rk3288_vpu_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
+static void rkvpu1_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
 {
-	struct rk3288_vpu_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
+	struct rkvpu1_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
 	const struct v4l2_ctrl_h264_scaling_matrix *scaling =
 						ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
@@ -237,7 +237,7 @@ static void rk3288_vpu_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
 	 */
 	memcpy(tbl->cabac_table, h264_cabac_table, sizeof(tbl->cabac_table));
 
-	for (i = 0; i < RK3288_VPU_H264_NUM_DPB; ++i) {
+	for (i = 0; i < RKVPU1_H264_NUM_DPB; ++i) {
 		tbl->poc[i * 2 + 0] = dpb[i].top_field_order_cnt;
 		tbl->poc[i * 2 + 1] = dpb[i].bottom_field_order_cnt;
 
@@ -253,7 +253,7 @@ static void rk3288_vpu_h264d_prepare_table(struct rockchip_vpu_ctx *ctx)
 	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
 }
 
-static void rk3288_vpu_h264d_set_params(struct rockchip_vpu_ctx *ctx)
+static void rkvpu1_h264d_set_params(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
@@ -363,7 +363,7 @@ static void rk3288_vpu_h264d_set_params(struct rockchip_vpu_ctx *ctx)
 }
 
 
-static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
+static void rkvpu1_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
@@ -380,12 +380,12 @@ static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 	 * Set up bit maps of valid and long term DPBs.
 	 * NOTE: The bits are reversed, i.e. MSb is DPB 0.
 	 */
-	for (i = 0; i < RK3288_VPU_H264_NUM_DPB; ++i) {
+	for (i = 0; i < RKVPU1_H264_NUM_DPB; ++i) {
 		if (dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE)
-			dpb_valid |= BIT(RK3288_VPU_H264_NUM_DPB - 1 - i);
+			dpb_valid |= BIT(RKVPU1_H264_NUM_DPB - 1 - i);
 
 		if (dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)
-			dpb_longterm |= BIT(RK3288_VPU_H264_NUM_DPB - 1 - i);
+			dpb_longterm |= BIT(RKVPU1_H264_NUM_DPB - 1 - i);
 	}
 	vdpu_write_relaxed(vpu, dpb_valid << 16, VDPU_REG_VALID_REF);
 	vdpu_write_relaxed(vpu, dpb_longterm << 16, VDPU_REG_LT_REF);
@@ -396,7 +396,7 @@ static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 	 * Each VDPU_REG_REF_PIC(x) register contains numbers of two
 	 * subsequential reference pictures.
 	 */
-	for (i = 0; i < RK3288_VPU_H264_NUM_DPB; i += 2) {
+	for (i = 0; i < RKVPU1_H264_NUM_DPB; i += 2) {
 		reg = 0;
 
 		if (dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_LONG_TERM)
@@ -458,7 +458,7 @@ static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 	 * entries of P forward picture list, starting from index 4.
 	 */
 	reg_num = 0;
-	for (i = 4; i < RK3288_VPU_H264_NUM_DPB; i += 6) {
+	for (i = 4; i < RKVPU1_H264_NUM_DPB; i += 6) {
 		reg = VDPU_REG_FWD_PIC_PINIT_RLIST_F0(
 				dpb_map[dec_param->ref_pic_list_p0[i + 0]])
 			| VDPU_REG_FWD_PIC_PINIT_RLIST_F1(
@@ -480,7 +480,7 @@ static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 	 * If a DPB entry is unused, address of current destination buffer
 	 * is used.
 	 */
-	for (i = 0; i < RK3288_VPU_H264_NUM_DPB; ++i) {
+	for (i = 0; i < RKVPU1_H264_NUM_DPB; ++i) {
 		struct vb2_buffer *buf;
 
 		if (dpb[i].flags & V4L2_H264_DPB_ENTRY_FLAG_ACTIVE
@@ -494,7 +494,7 @@ static void rk3288_vpu_h264d_set_ref(struct rockchip_vpu_ctx *ctx)
 	}
 }
 
-static void rk3288_vpu_h264d_set_buffers(struct rockchip_vpu_ctx *ctx)
+static void rkvpu1_h264d_set_buffers(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	const struct v4l2_ctrl_h264_slice_param *slice =
@@ -522,24 +522,24 @@ static void rk3288_vpu_h264d_set_buffers(struct rockchip_vpu_ctx *ctx)
 					VDPU_REG_ADDR_DIR_MV);
 	}
 
-	/* Auxiliary buffer prepared in rk3288_vpu_h264d_prepare_table(). */
+	/* Auxiliary buffer prepared in rkvpu1_h264d_prepare_table(). */
 	vdpu_write_relaxed(vpu, ctx->hw.h264d.priv_tbl.dma,
 				VDPU_REG_ADDR_QTABLE);
 }
 
-void rk3288_vpu_h264d_run(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_h264d_run(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
 	/* Prepare data in memory. */
-	rk3288_vpu_h264d_prepare_table(ctx);
+	rkvpu1_h264d_prepare_table(ctx);
 
 	rockchip_vpu_power_on(vpu);
 
 	/* Configure hardware registers. */
-	rk3288_vpu_h264d_set_params(ctx);
-	rk3288_vpu_h264d_set_ref(ctx);
-	rk3288_vpu_h264d_set_buffers(ctx);
+	rkvpu1_h264d_set_params(ctx);
+	rkvpu1_h264d_set_ref(ctx);
+	rkvpu1_h264d_set_buffers(ctx);
 
 	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 

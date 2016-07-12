@@ -1,5 +1,5 @@
 /*
- * Rockchip rk3288 VPU codec driver
+ * Rockchip vpu1 codec driver
  *
  * Copyright (C) 2014 Rockchip Electronics Co., Ltd.
  *	Alpha Lin <Alpha.Lin@rock-chips.com>
@@ -23,7 +23,7 @@
 #include <linux/types.h>
 #include <linux/sort.h>
 
-#include "rk3288_vpu_regs.h"
+#include "rkvpu1_regs.h"
 #include "rockchip_vpu_hw.h"
 
 /* H.264 motion estimation parameters */
@@ -715,7 +715,7 @@ static const s32 h264_context_init[H264E_CABAC_IDC_NUM][460][2] = {
 	}
 };
 
-void rk3288_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf)
 {
 	size_t sps_size = dst_buf->h264e.sps_size;
@@ -745,7 +745,7 @@ void rk3288_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 
 #define CLIP3(v, min, max)  ((v) < (min) ? (min) : ((v) > (max) ? (max) : (v)))
 
-static void rk3288_vpu_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
+static void rkvpu1_h264e_init_cabac_table(struct rockchip_vpu_ctx *ctx)
 {
 	u8 *table;
 
@@ -831,7 +831,7 @@ static void write_se(struct stream_s *fifo, s32 val, const char *name)
 	write_ue(fifo, tmp, name);
 }
 
-static int rk3288_vpu_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
+static int rkvpu1_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
 {
 	struct stream_s *sps = &ctx->run.h264e.sps;
 
@@ -888,10 +888,10 @@ static int rk3288_vpu_h264e_assumble_sps(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-static int rk3288_vpu_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
+static int rkvpu1_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
 {
-	const struct rk3288_h264e_reg_params *params =
-		(struct rk3288_h264e_reg_params *)ctx->run.h264e.reg_params;
+	const struct rkvpu1_h264e_reg_params *params =
+		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
 	struct stream_s *pps = &ctx->run.h264e.pps;
 
 	stream_buffer_reset(pps);
@@ -945,7 +945,7 @@ static int rk3288_vpu_h264e_assumble_pps(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-int rk3288_vpu_h264e_init(struct rockchip_vpu_ctx *ctx)
+int rkvpu1_h264e_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	size_t ref_buf_size;
@@ -979,7 +979,7 @@ int rk3288_vpu_h264e_init(struct rockchip_vpu_ctx *ctx)
 	if (0 > stream_buffer_init(&ctx->run.h264e.pps, NULL, 128))
 		goto err_init_pps_buffer;
 
-	rk3288_vpu_h264e_init_cabac_table(ctx);
+	rkvpu1_h264e_init_cabac_table(ctx);
 
 	return ret;
 
@@ -999,7 +999,7 @@ err_cabac_tbl_alloc:
 	return ret;
 }
 
-void rk3288_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_h264e_exit(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	int i;
@@ -1016,11 +1016,11 @@ void rk3288_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_leave();
 }
 
-static void rk3288_vpu_h264e_set_buffers(struct rockchip_vpu_dev *vpu,
+static void rkvpu1_h264e_set_buffers(struct rockchip_vpu_dev *vpu,
 		struct rockchip_vpu_ctx *ctx)
 {
-	const struct rk3288_h264e_reg_params *params =
-		(struct rk3288_h264e_reg_params *)ctx->run.h264e.reg_params;
+	const struct rkvpu1_h264e_reg_params *params =
+		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
 	dma_addr_t ref_buf_dma, rec_buf_dma;
 	size_t rounded_size;
 	dma_addr_t dst_dma;
@@ -1080,11 +1080,11 @@ static s32 exp_golomb_signed(s32 val)
 	return tmp * 2 - 1;
 }
 
-static void rk3288_vpu_h264e_set_params(struct rockchip_vpu_dev *vpu,
+static void rkvpu1_h264e_set_params(struct rockchip_vpu_dev *vpu,
 		struct rockchip_vpu_ctx *ctx)
 {
-	const struct rk3288_h264e_reg_params *params =
-		(struct rk3288_h264e_reg_params *)ctx->run.h264e.reg_params;
+	const struct rkvpu1_h264e_reg_params *params =
+		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
 	struct v4l2_pix_format_mplane *pix_fmt = &ctx->src_fmt;
 	s32 scaler, i;
 	u32 reg;
@@ -1287,10 +1287,10 @@ static void rk3288_vpu_h264e_set_params(struct rockchip_vpu_dev *vpu,
 	}
 }
 
-void rk3288_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_h264e_run(struct rockchip_vpu_ctx *ctx)
 {
-	const struct rk3288_h264e_reg_params *params =
-		(struct rk3288_h264e_reg_params *)ctx->run.h264e.reg_params;
+	const struct rkvpu1_h264e_reg_params *params =
+		(struct rkvpu1_h264e_reg_params *)ctx->run.h264e.reg_params;
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	u32 reg;
 	u32 mbs_in_row = (ctx->dst_fmt.width + 15) / 16;
@@ -1299,8 +1299,8 @@ void rk3288_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_enter();
 
 	if (params->frame_coding_type == 1) {
-		rk3288_vpu_h264e_assumble_sps(ctx);
-		rk3288_vpu_h264e_assumble_pps(ctx);
+		rkvpu1_h264e_assumble_sps(ctx);
+		rkvpu1_h264e_assumble_pps(ctx);
 	}
 
 	/*
@@ -1312,8 +1312,8 @@ void rk3288_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	vepu_write_relaxed(vpu, VEPU_REG_ENC_CTRL_ENC_MODE_H264,
 			VEPU_REG_ENC_CTRL);
 
-	rk3288_vpu_h264e_set_params(vpu, ctx);
-	rk3288_vpu_h264e_set_buffers(vpu, ctx);
+	rkvpu1_h264e_set_params(vpu, ctx);
+	rkvpu1_h264e_set_buffers(vpu, ctx);
 
 	/* Make sure that all registers are written at this point. */
 	wmb();
@@ -1348,7 +1348,7 @@ void rk3288_vpu_h264e_run(struct rockchip_vpu_ctx *ctx)
 	vpu_debug_leave();
 }
 
-void rk3288_vpu_h264e_done(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_h264e_done(struct rockchip_vpu_ctx *ctx,
 		enum vb2_buffer_state result)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;

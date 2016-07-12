@@ -39,11 +39,11 @@ enum rockchip_vpu_enc_fmt {
 };
 
 /**
- * struct rk3288_vp8e_reg_params - low level encoding parameters
+ * struct rkvpu1_vp8e_reg_params - low level encoding parameters
  * TODO: Create abstract structures for more generic controls or just
  *       remove unused fields.
  */
-struct rk3288_vp8e_reg_params {
+struct rkvpu1_vp8e_reg_params {
 	u32 unused_00[5];
 	u32 hdr_len;
 	u32 unused_18[8];
@@ -86,11 +86,11 @@ struct rk3288_vp8e_reg_params {
 };
 
 /**
- * struct rk3288_h264e_reg_params - low level encoding parameters
+ * struct rkvpu1_h264e_reg_params - low level encoding parameters
  * TODO: Create abstract structures for more generic controls or just
  *       remove unused fields.
  */
-struct rk3288_h264e_reg_params {
+struct rkvpu1_h264e_reg_params {
 	u32 frame_coding_type;
 	s32 pic_init_qp;
 	s32 slice_alpha_offset;
@@ -157,8 +157,8 @@ struct rk3399_vp8e_reg_params {
 struct rockchip_reg_params {
 	/* Mode-specific data. */
 	union {
-		const struct rk3288_h264e_reg_params rk3288_h264e;
-		const struct rk3288_vp8e_reg_params rk3288_vp8e;
+		const struct rkvpu1_h264e_reg_params rkvpu1_h264e;
+		const struct rkvpu1_vp8e_reg_params rkvpu1_vp8e;
 		const struct rk3399_vp8e_reg_params rk3399_vp8e;
 	};
 };
@@ -305,41 +305,41 @@ void rockchip_vpu_deinit(struct rockchip_vpu_ctx *ctx);
 
 void rockchip_vpu_run(struct rockchip_vpu_ctx *ctx);
 
-/* Ops for rk3288 vpu */
-int rk3288_vpu_enc_irq(int irq, struct rockchip_vpu_dev *vpu);
-int rk3288_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
-void rk3288_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
+/* Ops for rkvpu1 vpu */
+int rkvpu1_enc_irq(int irq, struct rockchip_vpu_dev *vpu);
+int rkvpu1_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
+void rkvpu1_enc_reset(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_dec_reset(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3288 H264 decoder */
-int rk3288_vpu_h264d_init(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_h264d_exit(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_h264d_run(struct rockchip_vpu_ctx *ctx);
+/* Run ops for rkvpu1 H264 decoder */
+int rkvpu1_h264d_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_h264d_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_h264d_run(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3288 h264 encoder */
-int rk3288_vpu_h264e_init(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_h264e_run(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_h264e_done(struct rockchip_vpu_ctx *ctx,
+/* Run ops for rkvpu1 h264 encoder */
+int rkvpu1_h264e_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_h264e_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_h264e_run(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_h264e_done(struct rockchip_vpu_ctx *ctx,
 			   enum vb2_buffer_state result);
 
-/* Run ops for rk3288 VP8 decoder */
-int rk3288_vpu_vp8d_init(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_vp8d_exit(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx);
+/* Run ops for rkvpu1 VP8 decoder */
+int rkvpu1_vp8d_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_vp8d_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_vp8d_run(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3288 VP8 encoder */
-int rk3288_vpu_vp8e_init(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_vp8e_exit(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx);
-void rk3288_vpu_vp8e_done(struct rockchip_vpu_ctx *ctx,
+/* Run ops for rkvpu1 VP8 encoder */
+int rkvpu1_vp8e_init(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_vp8e_exit(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_vp8e_run(struct rockchip_vpu_ctx *ctx);
+void rkvpu1_vp8e_done(struct rockchip_vpu_ctx *ctx,
 			  enum vb2_buffer_state result);
 
-const struct rockchip_reg_params *rk3288_vpu_vp8e_get_dummy_params(void);
+const struct rockchip_reg_params *rkvpu1_vp8e_get_dummy_params(void);
 
-void rk3288_vpu_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
-void rk3288_vpu_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_h264e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
 
 /* Ops for rk3399 vpu */

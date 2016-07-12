@@ -225,6 +225,7 @@ static void cdn_dp_encoder_mode_set(struct drm_encoder *encoder,
 		dev_err(dp->dev, "Could not get vop id, %d", ret);
 		return;
 	}
+	dev_info(dp->dev, "vop %s output to cdn-dp\n", (ret) ? "LIT" : "BIG");
 
 	state = to_rockchip_crtc_state(encoder->crtc->state);
 	if (ret) {

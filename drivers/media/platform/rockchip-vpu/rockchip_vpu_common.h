@@ -100,11 +100,25 @@ enum rockchip_vpu_codec_mode {
 	RKVDEC_CODEC_VP9D	= (1 << 9),
 };
 
-#define ROCKCHIP_VPU_DECODERS	(RKVPU1_CODEC_H264D | RKVPU1_CODEC_VP8D | RKVPU2_CODEC_VP8D | RKVDEC_CODEC_H264D | RKVDEC_CODEC_VP9D)
-#define ROCKCHIP_VPU_ENCODERS	(RKVPU1_CODEC_H264E | RKVPU1_CODEC_VP8E | RKVPU2_CODEC_H264E | RKVPU2_CODEC_VP8E)
+#define ROCKCHIP_VPU_DECODERS	(RKVPU1_CODEC_H264D \
+				 | RKVPU1_CODEC_VP8D \
+				 | RKVPU2_CODEC_VP8D \
+				 | RKVDEC_CODEC_H264D \
+				 | RKVDEC_CODEC_VP9D)
+#define ROCKCHIP_VPU_ENCODERS	(RKVPU1_CODEC_H264E \
+				 | RKVPU1_CODEC_VP8E \
+				 | RKVPU2_CODEC_H264E \
+				 | RKVPU2_CODEC_VP8E)
 
-#define RKVPU1_CODECS	(RK_VPU_CODEC_NONE | RKVPU1_CODEC_H264E | RKVPU1_CODEC_H264D | RKVPU1_CODEC_VP8D | RKVPU1_CODEC_VP8E)
-#define RKVPU2_CODECS	(RK_VPU_CODEC_NONE | RKVPU2_CODEC_H264E | RKVPU2_CODEC_VP8D | RKVPU2_CODEC_VP8E)
+#define RKVPU1_CODECS	(RK_VPU_CODEC_NONE \
+			 | RKVPU1_CODEC_H264E \
+			 | RKVPU1_CODEC_H264D \
+			 | RKVPU1_CODEC_VP8D \
+			 | RKVPU1_CODEC_VP8E)
+#define RKVPU2_CODECS	(RK_VPU_CODEC_NONE \
+			 | RKVPU2_CODEC_H264E \
+			 | RKVPU2_CODEC_VP8D \
+			 | RKVPU2_CODEC_VP8E)
 #define RKVDEC_CODECS	(RKVDEC_CODEC_H264D | RKVDEC_CODEC_VP9D)
 
 /**
@@ -296,10 +310,12 @@ struct rockchip_vpu_h264d_run {
  * struct rockchip_vpu_vp9d_run - per-run data specific to vp9
  * decoding.
  * @dec_param: Pointer to a buffer containing per-run frame data
- *      		which is needed by setting vpu register.
+ * which is needed by setting vpu register.
  */
 struct rockchip_vpu_vp9d_run {
+	const struct v4l2_ctrl_vp9_frame_hdr *frame_hdr;
 	const struct v4l2_ctrl_vp9_decode_param *dec_param;
+	const struct v4l2_ctrl_vp9_entropy_hdr *entropy_hdr;
 };
 
 /* struct for assemble bitstream */

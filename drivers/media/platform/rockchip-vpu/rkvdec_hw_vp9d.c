@@ -51,14 +51,14 @@ struct rkvdec_vp9d_priv_tbl {
 #define REF_CONTEXTS			5
 #define INTER_MODE_CONTEXTS		7
 #define SWITCHABLE_FILTERS		3 /* number of switchable filters */
-/*#define SWITCHABLE_FILTER_CONTEXTS	(SWITCHABLE_FILTERS + 1)*/
+#define SWITCHABLE_FILTER_CONTEXTS	(SWITCHABLE_FILTERS + 1)
 #define INTER_MODES			4
 #define MV_JOINTS			4
 #define MV_CLASSES			11
 /* bits at integer precision for class 0 */
 #define CLASS0_BITS			1
-/*#define CLASS0_SIZE			(1 << CLASS0_BITS)*/
-/*#define MV_OFFSET_BITS		(MV_CLASSES + CLASS0_BITS - 2)*/
+#define CLASS0_SIZE			(1 << CLASS0_BITS)
+#define MV_OFFSET_BITS		(MV_CLASSES + CLASS0_BITS - 2)
 #define MV_FP_SIZE			4
 
 static u8 vp9_kf_y_mode_prob[INTRA_MODES][INTRA_MODES][INTRA_MODES - 1] = {
@@ -244,7 +244,7 @@ void rkvdec_vp9d_exit(struct rockchip_vpu_ctx *ctx)
 }
 
 static void vp9d_write_coeff_plane(
-	const u8 coef[COEF_BANDS][COEFF_CONTEXTS][11],
+	const u8 coef[COEF_BANDS][COEFF_CONTEXTS][3],
 	struct fifo_s *prob)
 {
 	s32 k, m, n;
@@ -269,9 +269,9 @@ static void vp9d_write_coeff_plane(
 
 static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 {
-	const struct v4l2_ctrl_vp9_decode_param *param =
-		ctx->run.vp9d.dec_param;
-	const struct v4l2_vp9_entropy_hdr *entro = &param->entropy_hdr;
+	const struct v4l2_ctrl_vp9_entropy_hdr *entro =
+		ctx->run.vp9d.entropy_hdr;
+	const struct v4l2_ctrl_vp9_frame_hdr *frmhdr = ctx->run.vp9d.frame_hdr;
 	struct rkvdec_vp9d_priv_tbl *tbl =
 		(struct rkvdec_vp9d_priv_tbl *)ctx->hw.vp9d.priv_tbl.cpu;
 	u8 p;
@@ -279,8 +279,8 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 	struct fifo_s prob;
 
 	s32 i, j, k, m;
-	bool intra_only = (param->key_frame == 0) ||
-		(param->flags & V4L2_VP9_FRAME_HDR_FLAG_INTRA_MB_ONLY);
+	bool intra_only = (frmhdr->frame_type == 0) ||
+		(frmhdr->flags & V4L2_VP9_FRAME_HDR_FLAG_FRAME_INTRA);
 	u8 partition_probs[PARTITION_CONTEXTS][PARTITION_TYPES - 1];
 	u8 uv_mode_prob[INTRA_MODES][INTRA_MODES - 1];
 
@@ -295,9 +295,9 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 			sizeof(uv_mode_prob));
 	} else {
 		vpu_debug(0, "inter frame, using prob from userspace\n");
-		memcpy(partition_probs, entro->partition,
+		memcpy(partition_probs, entro->partition_probs,
 			sizeof(partition_probs));
-		memcpy(uv_mode_prob, entro->uv_mode,
+		memcpy(uv_mode_prob, entro->uv_mode_probs,
 			sizeof(uv_mode_prob));
 	}
 
@@ -306,38 +306,38 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 	for (i = 0; i < PARTITION_CONTEXTS; i++)
 		for (j = 0; j < PARTITION_TYPES - 1; j++)
 			fifo_write_bits(&prob, partition_probs[i][j], 8,
-					"partition probs");
+					" probs");
 
 	for (i = 0; i < PREDICTION_PROBS; i++)
-		fifo_write_bits(&prob, param->sgmnt_hdr.pred_probs[i], 8,
+		fifo_write_bits(&prob, frmhdr->sgmnt_params.pred_probs[i], 8,
 				"segment id pred probs");
 
 	for (i = 0; i < SEG_TREE_PROBS; i++)
-		fifo_write_bits(&prob, param->sgmnt_hdr.tree_probs[i], 8,
+		fifo_write_bits(&prob, frmhdr->sgmnt_params.tree_probs[i], 8,
 				"segment id probs");
 
 	for (i = 0; i < SKIP_CONTEXTS; i++)
-		fifo_write_bits(&prob, entro->skip[i], 8,
+		fifo_write_bits(&prob, entro->skip_prob[i], 8,
 				"skip flag probs");
 
 	for (i = 0; i < TX_SIZE_CONTEXTS; i++)
 		for (j = 0; j < TX_SIZES - 1; j++)
 			fifo_write_bits(&prob,
-					entro->tx32p[i][j],
+					entro->tx_probs_32x32[i][j],
 					8, "tx_size probs");
 
 	for (i = 0; i < TX_SIZE_CONTEXTS; i++)
 		for (j = 0; j < TX_SIZES - 2; j++)
 			fifo_write_bits(&prob,
-					entro->tx16p[i][j],
+					entro->tx_probs_16x16[i][j],
 					8, "tx_size probs");
 
 	for (i = 0; i < TX_SIZE_CONTEXTS; i++)
-		fifo_write_bits(&prob, entro->tx8p[i],
+		fifo_write_bits(&prob, entro->tx_probs_8x8[i][0],
 				8, "tx_size probs");
 
 	for (i = 0; i < INTRA_INTER_CONTEXTS; i++)
-		fifo_write_bits(&prob, entro->intra[i], 8,
+		fifo_write_bits(&prob, entro->is_inter_prob[i], 8,
 				"intra probs");
 
 	fifo_align_bits(&prob, 128);
@@ -348,7 +348,7 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 		 */
 		for (i = 0; i < TX_SIZES; i++)
 			for (j = 0; j < PLANE_TYPES; j++)
-				vp9d_write_coeff_plane(entro->coef[i][j][0],
+				vp9d_write_coeff_plane(entro->coef_probs[i][j][0],
 						       &prob);
 
 		/* intra mode prob  80 x 128 bits */
@@ -402,32 +402,36 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 		for (i = 0; i < BLOCK_SIZE_GROUPS; i++)
 			/* intra_y_mode */
 			for (j = 0; j < INTRA_MODES - 1; j++)
-				fifo_write_bits(&prob, entro->y_mode[i][j],
+				fifo_write_bits(&prob,
+						entro->y_mode_probs[i][j],
 						8, "intra y mode probs");
 
 		for (i = 0; i < COMP_INTER_CONTEXTS; i++)
 			/* reference_mode prob */
-			fifo_write_bits(&prob, entro->comp[i],
+			fifo_write_bits(&prob, entro->comp_mode_prob[i],
 					8, "ref mode probs");
 
 		for (i = 0; i < REF_CONTEXTS; i++) /* comp ref bit */
-			fifo_write_bits(&prob, entro->comp_ref[i],
+			fifo_write_bits(&prob, entro->comp_ref_prob[i],
 					8, "comp ref bit");
 
 		for (i = 0; i < REF_CONTEXTS; i++) /* single ref bit */
 			for (j = 0; j < 2; j++)
-				fifo_write_bits(&prob, entro->single_ref[i][j],
+				fifo_write_bits(&prob,
+						entro->single_ref_prob[i][j],
 						8, "single ref bit");
 
 		for (i = 0; i < INTER_MODE_CONTEXTS; i++) /* mv mode bit */
 			for (j = 0; j < INTER_MODES - 1; j++)
-				fifo_write_bits(&prob, entro->mv_mode[i][j],
+				fifo_write_bits(&prob,
+						entro->inter_mode_probs[i][j],
 						8, "mv mode bit");
 
 		for (i = 0; i < SWITCHABLE_FILTER_CONTEXTS; i++)
 			/* comp ref bit */
 			for (j = 0; j < SWITCHABLE_FILTERS - 1; j++)
-				fifo_write_bits(&prob, entro->filter[i][j],
+				fifo_write_bits(&prob,
+						entro->interp_filter_probs[i][j],
 						8, "comp ref bit");
 
 		fifo_align_bits(&prob, 128);
@@ -435,12 +439,12 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 		/* 128 x 128 bits coeff related */
 		for (i = 0; i < TX_SIZES; i++)
 			for (j = 0; j < PLANE_TYPES; j++)
-				vp9d_write_coeff_plane(entro->coef[i][j][0],
+				vp9d_write_coeff_plane(entro->coef_probs[i][j][0],
 						       &prob);
 
 		for (i = 0; i < TX_SIZES; i++)
 			for (j = 0; j < PLANE_TYPES; j++)
-				vp9d_write_coeff_plane(entro->coef[i][j][1],
+				vp9d_write_coeff_plane(entro->coef_probs[i][j][1],
 						       &prob);
 
 		/* intra uv mode 6 x 128 */
@@ -473,29 +477,29 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 
 		/* mv related 6 x 128 */
 		for (i = 0; i < MV_JOINTS - 1; i++) /* mv_joint_type */
-			fifo_write_bits(&prob, entro->mv_joint[i],
+			fifo_write_bits(&prob, entro->mv_joint_probs[i],
 					8, "mv join type");
 
 		for (i = 0; i < 2; i++) /* sign bit */
-			fifo_write_bits(&prob, entro->mv_comp[i].sign,
+			fifo_write_bits(&prob, entro->mv_sign_prob[i],
 					8, "sign bit");
 
 		for (i = 0; i < 2; i++) { /* classes bit */
 			for (j = 0; j < MV_CLASSES - 1; j++) {
-				p = entro->mv_comp[i].classes[j];
+				p = entro->mv_class_probs[i][j];
 				fifo_write_bits(&prob, p, 8, "classes bit");
 			}
 		}
 
 		for (i = 0; i < 2; i++) {
 			/* classe0 bit */
-			p = entro->mv_comp[i].class0;
+			p = entro->mv_class0_bit_prob[i];
 			fifo_write_bits(&prob, p, 8, "class0 bit");
 		}
 
 		for (i = 0; i < 2; i++) { /* bits */
 			for (j = 0; j < MV_OFFSET_BITS; j++) {
-				p = entro->mv_comp[i].bits[j];
+				p = entro->mv_bits_prob[i][j];
 				fifo_write_bits(&prob, p, 8, "mv comp bit");
 			}
 		}
@@ -503,7 +507,7 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 		for (i = 0; i < 2; i++) { /* class0_fp bit */
 			for (j = 0; j < CLASS0_SIZE; j++) {
 				for (k = 0; k < MV_FP_SIZE - 1; k++) {
-					p = entro->mv_comp[i].class0_fp[j][k];
+					p = entro->mv_class0_fr_probs[i][j][k];
 					fifo_write_bits(&prob, p,
 							8, "class0 fp bit");
 				}
@@ -512,20 +516,20 @@ static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 
 		for (i = 0; i < 2; i++) { /* comp ref bit */
 			for (j = 0; j < MV_FP_SIZE - 1; j++) {
-				p = entro->mv_comp[i].fp[j];
+				p = entro->mv_fr_probs[i][j];
 				fifo_write_bits(&prob, p, 8, "comp ref bit");
 			}
 		}
 
 		for (i = 0; i < 2; i++) {
 			/* class0_hp bit */
-			p = entro->mv_comp[i].class0_hp;
+			p = entro->mv_class0_hp_prob[i];
 			fifo_write_bits(&prob, p, 8, "class0 hp bit");
 		}
 
 		for (i = 0; i < 2; i++) {
 			/* hp bit */
-			p = entro->mv_comp[i].hp;
+			p = entro->mv_hp_prob[i];
 			fifo_write_bits(&prob, p, 8, "hp bit");
 		}
 
@@ -551,8 +555,8 @@ struct vp9d_ref_config {
 
 enum FRAME_REF_INDEX {
 	REF_INDEX_LAST_FRAME,
-	REF_INDEX_GOLDEN_FRAME,
 	REF_INDEX_ALTREF_FRAME,
+	REF_INDEX_GOLDEN_FRAME,
 	REF_INDEX_NUM
 };
 
@@ -584,6 +588,9 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_vp9_decode_param *dec_param =
 		ctx->run.vp9d.dec_param;
+	const struct v4l2_ctrl_vp9_entropy_hdr *entro =
+		ctx->run.vp9d.entropy_hdr;
+	const struct v4l2_ctrl_vp9_frame_hdr *frmhdr = ctx->run.vp9d.frame_hdr;
 	struct rockchip_vpu_vp9d_last_info *last_info =
 		&ctx->hw.vp9d.last_info;
 	struct rockchip_vpu_dev *vpu = ctx->dev;
@@ -598,13 +605,15 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 	u32 align_h_y;
 	u32 align_h_uv;
 	s32 i;
-	bool intra_only = (dec_param->key_frame == 0) ||
-		(dec_param->flags & V4L2_VP9_FRAME_HDR_FLAG_INTRA_MB_ONLY);
+	u16 mvscale[3][2];
+
+	bool intra_only = (frmhdr->frame_type == 0) ||
+		(frmhdr->flags & V4L2_VP9_FRAME_HDR_FLAG_FRAME_INTRA);
 
 	reg = RKVDEC_MODE(2);
 	vdpu_write_relaxed(vpu, reg, RKVDEC_REG_SYSCTRL);
 
-	bit_depth = dec_param->bit_depth_luma_minus8 + 8;
+	bit_depth = frmhdr->bit_depth;
 	align_h_y = round_up(ctx->dst_fmt.height, 64);
 	align_h_uv = round_up(ctx->dst_fmt.height, 64) / 2;
 
@@ -631,8 +640,8 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 	reg = RKVDEC_STRM_LEN(stream_len);
 	vdpu_write_relaxed(vpu, reg, RKVDEC_REG_STRM_LEN);
 
-	if (!intra_only && !(dec_param->flags &
-			     V4L2_VP9_FRAME_HDR_FLAG_ERROR_RESILIENT_MODE))
+	if (!intra_only && !(frmhdr->flags &
+			     V4L2_VP9_FRAME_HDR_FLAG_ERR_RES))
 		last_info->mv_base_addr = ctx->hw.vp9d.mv_base_addr;
 
 	/* store mv base address, before yuv_virstride change */
@@ -646,17 +655,7 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 		u32 height;
 		struct vb2_buffer *buf;
 
-		switch (i) {
-		case REF_INDEX_LAST_FRAME:
-			ref_idx = dec_param->last_frame;
-			break;
-		case REF_INDEX_GOLDEN_FRAME:
-			ref_idx = dec_param->golden_frame;
-			break;
-		case REF_INDEX_ALTREF_FRAME:
-			ref_idx = dec_param->alt_frame;
-			break;
-		};
+		ref_idx = dec_param->active_ref_frames[i].buf_index;
 
 		if (ref_idx >= ctx->vq_dst.num_buffers) {
 			buf = &ctx->run.dst->vb.vb2_buf;
@@ -675,8 +674,8 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 			continue;
 		}
 
-		width = dec_param->ref_frame_coded_width[i];
-		height = dec_param->ref_frame_coded_height[i];
+		width = dec_param->active_ref_frames[i].frame_width;
+		height = dec_param->active_ref_frames[i].frame_height;
 		buf = ctx->dst_bufs[ref_idx];
 
 		reg = RKVDEC_VP9_FRAMEWIDTH(width)
@@ -727,8 +726,8 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 		vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_SEGID_GRP(i));
 	}
 
-	reg = RKVDEC_VP9_TX_MODE(dec_param->txmode)
-		| RKVDEC_VP9_FRAME_REF_MODE(dec_param->refmode);
+	reg = RKVDEC_VP9_TX_MODE(entro->tx_mode)
+		| RKVDEC_VP9_FRAME_REF_MODE(entro->reference_mode);
 	vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_CPRHEADER_CONFIG);
 
 	if (intra_only) {
@@ -758,31 +757,39 @@ static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 		reg |= RKVDEC_LAST_WIDHHEIGHT_EQCUR;
 	vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_INFO_LASTFRAME);
 
-	reg = stream_len - dec_param->first_partition_size;
+	reg = stream_len - frmhdr->header_size_in_bytes;
 	vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_LASTTILE_SIZE);
+
+	for (i = 0; i < 3; i++) {
+		u32 refw = dec_param->active_ref_frames[i].frame_width;
+		u32 refh = dec_param->active_ref_frames[i].frame_height;
+
+		mvscale[i][0] = (refw << 14) / ctx->dst_fmt.width;
+		mvscale[i][1] = (refh << 14) / ctx->dst_fmt.height;
+	}
 
 	if (!intra_only) {
 		/* last frame */
-		reg = RKVDEC_VP9_REF_HOR_SCALE(dec_param->mvscale[0][0])
-			| RKVDEC_VP9_REF_VER_SCALE(dec_param->mvscale[0][1]);
+		reg = RKVDEC_VP9_REF_HOR_SCALE(mvscale[0][0])
+			| RKVDEC_VP9_REF_VER_SCALE(mvscale[0][1]);
 		vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_REF_SCALE(0));
 		/* golden frame */
-		reg = RKVDEC_VP9_REF_HOR_SCALE(dec_param->mvscale[1][0])
-			| RKVDEC_VP9_REF_VER_SCALE(dec_param->mvscale[1][1]);
+		reg = RKVDEC_VP9_REF_HOR_SCALE(mvscale[2][0])
+			| RKVDEC_VP9_REF_VER_SCALE(mvscale[2][1]);
 		vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_REF_SCALE(1));
 		/* altref frame */
-		reg = RKVDEC_VP9_REF_HOR_SCALE(dec_param->mvscale[2][0])
-			| RKVDEC_VP9_REF_VER_SCALE(dec_param->mvscale[2][1]);
+		reg = RKVDEC_VP9_REF_HOR_SCALE(mvscale[1][0])
+			| RKVDEC_VP9_REF_VER_SCALE(mvscale[1][1]);
 		vdpu_write_relaxed(vpu, reg, RKVDEC_VP9_REF_SCALE(2));
 	}
 
-	if (!((dec_param->sgmnt_hdr.flags &
-	       V4L2_VP9_SEGMENTATION_FLAG_ENABLED) &&
-	      !(dec_param->sgmnt_hdr.flags &
-		V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP))) {
+	if (!((frmhdr->sgmnt_params.flags &
+	       V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED) &&
+	      !(frmhdr->sgmnt_params.flags &
+		V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP))) {
 		if (!intra_only &&
-		    !(dec_param->flags &
-		      V4L2_VP9_FRAME_HDR_FLAG_ERROR_RESILIENT_MODE)) {
+		    !(frmhdr->flags &
+		      V4L2_VP9_FRAME_HDR_FLAG_ERR_RES)) {
 			struct rkvdec_vp9d_priv_tbl *tbl =
 				ctx->hw.vp9d.priv_tbl.cpu;
 
@@ -858,51 +865,42 @@ void rkvdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 {
 	struct rockchip_vpu_vp9d_last_info *last_info =
 			&ctx->hw.vp9d.last_info;
-	const struct v4l2_ctrl_vp9_decode_param *dec_param =
-		ctx->run.vp9d.dec_param;
+	const struct v4l2_ctrl_vp9_frame_hdr *frmhdr = ctx->run.vp9d.frame_hdr;
 	u32 i;
 
-	last_info->abs_delta = dec_param->sgmnt_hdr.flags &
-		V4L2_VP9_SEGMENTATION_FLAG_ABS_DELTA;
+	last_info->abs_delta = frmhdr->sgmnt_params.flags &
+		V4L2_VP9_SGMNT_PARAM_FLAG_ABS_OR_DELTA_UPDATE;
 
 	for (i = 0 ; i < 4; i++)
-		last_info->ref_deltas[i] = dec_param->ref_deltas[i];
+		last_info->ref_deltas[i] = frmhdr->lf_params.deltas[i];
 
 	for (i = 0 ; i < 2; i++)
-		last_info->mode_deltas[i] = dec_param->mode_deltas[i];
+		last_info->mode_deltas[i] = frmhdr->lf_params.mode_deltas[i];
 
 	for (i = 0; i < 8; i++) {
 		last_info->feature_data[i][0] =
-			dec_param->sgmnt_hdr.feature_data[i][0];
+			frmhdr->sgmnt_params.feature_data[i][0];
 		last_info->feature_data[i][1] =
-			dec_param->sgmnt_hdr.feature_data[i][1];
+			frmhdr->sgmnt_params.feature_data[i][1];
 		last_info->feature_data[i][2] =
-			dec_param->sgmnt_hdr.feature_data[i][2];
+			frmhdr->sgmnt_params.feature_data[i][2];
 		last_info->feature_data[i][3] =
-			dec_param->sgmnt_hdr.feature_data[i][3];
+			frmhdr->sgmnt_params.feature_data[i][3];
 		last_info->feature_mask[i] =
-			dec_param->sgmnt_hdr.feature_mask[i];
+			frmhdr->sgmnt_params.feature_enabled[i][0] |
+			(frmhdr->sgmnt_params.feature_enabled[i][1] << 1) |
+			(frmhdr->sgmnt_params.feature_enabled[i][2] << 2) |
+			(frmhdr->sgmnt_params.feature_enabled[i][3] << 3);
 	}
 
-	last_info->segmentation_enable = dec_param->sgmnt_hdr.flags &
-		V4L2_VP9_SEGMENTATION_FLAG_ENABLED;
-	last_info->show_frame = dec_param->flags &
+	last_info->segmentation_enable = frmhdr->sgmnt_params.flags &
+		V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED;
+	last_info->show_frame = frmhdr->flags &
 		V4L2_VP9_FRAME_HDR_FLAG_SHOW_FRAME;
 	last_info->width = ctx->dst_fmt.width;
 	last_info->height = ctx->dst_fmt.height;
-	last_info->intra_only = (dec_param->key_frame == 0) ||
-				(dec_param->flags &
-				 V4L2_VP9_FRAME_HDR_FLAG_INTRA_MB_ONLY);
+	last_info->intra_only = (frmhdr->frame_type == 0) ||
+		(frmhdr->flags & V4L2_VP9_FRAME_HDR_FLAG_FRAME_INTRA);
 
-	{
-		u32 *p = (u32 *)ctx->hw.vp9d.priv_dst.cpu;
-		u32 x = 0;
-
-		for (i = 0;
-		     i < sizeof(struct v4l2_ctrl_vp9_decode_counts_inter) / 4;
-		     i++)
-			x ^= p[i];
-		vpu_debug(0, "xor result %08x\n", x);
-	}
 	rockchip_vpu_run_done(ctx, result);
 }

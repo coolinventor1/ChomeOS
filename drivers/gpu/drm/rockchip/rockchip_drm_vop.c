@@ -977,26 +977,32 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 
 	switch (s->output_type) {
 	case DRM_MODE_CONNECTOR_LVDS:
+		dev_info(vop->dev, "output type configure to LVDS\n");
 		VOP_CTRL_SET(vop, rgb_en, 1);
 		VOP_CTRL_SET(vop, rgb_pin_pol, pin_pol);
 		break;
 	case DRM_MODE_CONNECTOR_eDP:
+		dev_info(vop->dev, "output type configure to eDP\n");
 		VOP_CTRL_SET(vop, edp_pin_pol, pin_pol);
 		VOP_CTRL_SET(vop, edp_en, 1);
 		break;
 	case DRM_MODE_CONNECTOR_HDMIA:
+		dev_info(vop->dev, "output type configure to HDMIA\n");
 		VOP_CTRL_SET(vop, hdmi_pin_pol, pin_pol);
 		VOP_CTRL_SET(vop, hdmi_en, 1);
 		break;
 	case DRM_MODE_CONNECTOR_DSI:
+		dev_info(vop->dev, "output type configure to DSI\n");
 		VOP_CTRL_SET(vop, mipi_pin_pol, pin_pol);
 		VOP_CTRL_SET(vop, mipi_en, 1);
 		break;
 	case DRM_MODE_CONNECTOR_DisplayPort:
+		dev_info(vop->dev, "output type configure to DisplayPort\n");
 		VOP_CTRL_SET(vop, dp_pin_pol, pin_pol);
 		VOP_CTRL_SET(vop, dp_en, 1);
 		break;
 	default:
+		dev_info(vop->dev, "output type configure to UNKNOW\n");
 		DRM_ERROR("unsupport connector_type[%d]\n", s->output_type);
 	}
 

@@ -16,6 +16,24 @@
       "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_86ce4ec0",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-12T00:42:33Z",
+      "side": 1,
+      "message": "This coupled with the fact that the variable is an unsigned long, so this number is just really big?",
+      "parentUuid": "3ad6900d_a6d9928f",
+      "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

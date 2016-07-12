@@ -367,20 +367,20 @@ int rk3399_vpu_vp8d_init(struct rockchip_vpu_ctx *ctx);
 void rk3399_vpu_vp8d_exit(struct rockchip_vpu_ctx *ctx);
 void rk3399_vpu_vp8d_run(struct rockchip_vpu_ctx *ctx);
 
-/* Ops for rk3399 vdec */
-int rk3399_vdec_irq(int irq, struct rockchip_vpu_dev *vpu);
-void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx);
+/* Ops for rkvdec */
+int rkvdec_irq(int irq, struct rockchip_vpu_dev *vpu);
+void rkvdec_reset(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3399 vdec H264 decoder */
-int rk3399_vdec_h264d_init(struct rockchip_vpu_ctx *ctx);
-void rk3399_vdec_h264d_exit(struct rockchip_vpu_ctx *ctx);
-void rk3399_vdec_h264d_run(struct rockchip_vpu_ctx *ctx);
+/* Run ops for rkvdec H264 decoder */
+int rkvdec_h264d_init(struct rockchip_vpu_ctx *ctx);
+void rkvdec_h264d_exit(struct rockchip_vpu_ctx *ctx);
+void rkvdec_h264d_run(struct rockchip_vpu_ctx *ctx);
 
-/* Run ops for rk3399 vdec VP9 decoder */
-int rk3399_vdec_vp9d_init(struct rockchip_vpu_ctx *ctx);
-void rk3399_vdec_vp9d_exit(struct rockchip_vpu_ctx *ctx);
-void rk3399_vdec_vp9d_run(struct rockchip_vpu_ctx *ctx);
-void rk3399_vdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
+/* Run ops for rkvdec VP9 decoder */
+int rkvdec_vp9d_init(struct rockchip_vpu_ctx *ctx);
+void rkvdec_vp9d_exit(struct rockchip_vpu_ctx *ctx);
+void rkvdec_vp9d_run(struct rockchip_vpu_ctx *ctx);
+void rkvdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 			   enum vb2_buffer_state result);
 
 #endif /* ROCKCHIP_VPU_HW_H_ */

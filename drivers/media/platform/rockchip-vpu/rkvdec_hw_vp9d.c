@@ -1,5 +1,5 @@
 /*
- * Rockchip VPU codec driver
+ * Rockchip vdec codec driver
  *
  * Copyright (C) 2016 Rockchip Electronics Co., Ltd.
  *	Alpha Lin <Alpha.Lin@rock-chips.com>
@@ -16,14 +16,14 @@
 
 #include "rockchip_vpu_common.h"
 
-#include "rk3399_vdec_regs.h"
+#include "rkvdec_regs.h"
 #include "rockchip_vpu_hw.h"
 
 #define RKV_VP9D_PROBE_SIZE		4864
 #define RKV_VP9D_COUNT_SIZE		13208
 #define RKV_VP9D_MAX_SEGMAP_SIZE	73728
 /* Data structure describing auxiliary buffer format. */
-struct rk3399_vdec_vp9d_priv_tbl {
+struct rkvdec_vp9d_priv_tbl {
 	u8 prob_table[RKV_VP9D_PROBE_SIZE];
 	u8 segmap[RKV_VP9D_MAX_SEGMAP_SIZE];
 	u8 segmap_last[RKV_VP9D_MAX_SEGMAP_SIZE];
@@ -315,13 +315,13 @@ static const u8 vp9_kf_uv_mode_prob[INTRA_MODES][INTRA_MODES - 1] = {
 	{ 102,  19,  66, 162, 182, 122,  35,  59, 128 }   /* y = tm   */
 };
 
-int rk3399_vdec_vp9d_init(struct rockchip_vpu_ctx *ctx)
+int rkvdec_vp9d_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	int ret;
 
 	ret = rockchip_vpu_aux_buf_alloc(vpu, &ctx->hw.vp9d.priv_tbl,
-					 sizeof(struct rk3399_vdec_vp9d_priv_tbl));
+					 sizeof(struct rkvdec_vp9d_priv_tbl));
 	if (ret) {
 		vpu_err("allocate vp9d priv_tbl failed\n");
 		return ret;
@@ -344,7 +344,7 @@ int rk3399_vdec_vp9d_init(struct rockchip_vpu_ctx *ctx)
 	return 0;
 }
 
-void rk3399_vdec_vp9d_exit(struct rockchip_vpu_ctx *ctx)
+void rkvdec_vp9d_exit(struct rockchip_vpu_ctx *ctx)
 {
 	rockchip_vpu_aux_buf_free(ctx->dev, &ctx->hw.vp9d.priv_tbl);
 	rockchip_vpu_aux_buf_free(ctx->dev, &ctx->hw.vp9d.priv_dst);
@@ -374,13 +374,13 @@ static void vp9d_write_coeff_plane(
 	fifo_align_bits(prob, 128);
 }
 
-static void rk3399_vdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_vp9_entropy_hdr *entropy =
 		ctx->run.vp9d.entropy_hdr;
 	const struct v4l2_ctrl_vp9_frame_hdr *frmhdr = ctx->run.vp9d.frame_hdr;
-	struct rk3399_vdec_vp9d_priv_tbl *tbl =
-		(struct rk3399_vdec_vp9d_priv_tbl *)ctx->hw.vp9d.priv_tbl.cpu;
+	struct rkvdec_vp9d_priv_tbl *tbl =
+		(struct rkvdec_vp9d_priv_tbl *)ctx->hw.vp9d.priv_tbl.cpu;
 	u8 p;
 
 	struct fifo_s prob;
@@ -644,12 +644,12 @@ static void rk3399_vdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 	}
 }
 
-static void rk3399_vdec_vp9d_prepare_table(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_vp9d_prepare_table(struct rockchip_vpu_ctx *ctx)
 {
 	/*
 	 * Prepare auxiliary buffer.
 	 */
-	rk3399_vdec_vp9d_output_prob(ctx);
+	rkvdec_vp9d_output_prob(ctx);
 }
 
 struct vp9d_ref_config {
@@ -691,7 +691,7 @@ static struct vp9d_ref_config ref_config[REF_INDEX_NUM] = {
 	}
 };
 
-static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
+static void rkvdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 {
 	const struct v4l2_ctrl_vp9_decode_param *dec_param =
 		ctx->run.vp9d.dec_param;
@@ -897,7 +897,7 @@ static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 		if (!intra_only &&
 		    !(frmhdr->flags &
 		      V4L2_VP9_FRAME_HDR_FLAG_ERR_RES)) {
-			struct rk3399_vdec_vp9d_priv_tbl *tbl =
+			struct rkvdec_vp9d_priv_tbl *tbl =
 				ctx->hw.vp9d.priv_tbl.cpu;
 
 			memcpy(tbl->segmap_last, tbl->segmap,
@@ -912,18 +912,18 @@ static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 	vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_STRM_RLC_BASE);
 
 	hw_base = ctx->hw.vp9d.priv_tbl.dma +
-		offsetof(struct rk3399_vdec_vp9d_priv_tbl, prob_table);
+		offsetof(struct rkvdec_vp9d_priv_tbl, prob_table);
 	vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_CABACTBL_PROB_BASE);
 
 	hw_base = ctx->hw.vp9d.priv_dst.dma;
 	vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9COUNT_BASE);
 
 	hw_base = ctx->hw.vp9d.priv_tbl.dma +
-		offsetof(struct rk3399_vdec_vp9d_priv_tbl, segmap);
+		offsetof(struct rkvdec_vp9d_priv_tbl, segmap);
 	vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9_SEGIDCUR_BASE);
 
 	hw_base = ctx->hw.vp9d.priv_tbl.dma +
-		offsetof(struct rk3399_vdec_vp9d_priv_tbl, segmap_last);
+		offsetof(struct rkvdec_vp9d_priv_tbl, segmap_last);
 	vdpu_write_relaxed(vpu, hw_base, RKVDEC_REG_VP9_SEGIDLAST_BASE);
 
 	if (!last_info->mv_base_addr)
@@ -937,17 +937,17 @@ static void rk3399_vdec_vp9d_config_registers(struct rockchip_vpu_ctx *ctx)
 			   RKVDEC_REG_PERFORMANCE_CYCLE);
 }
 
-void rk3399_vdec_vp9d_run(struct rockchip_vpu_ctx *ctx)
+void rkvdec_vp9d_run(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
 	/* Prepare data in memory. */
-	rk3399_vdec_vp9d_prepare_table(ctx);
+	rkvdec_vp9d_prepare_table(ctx);
 
 	rockchip_vpu_power_on(vpu);
 
 	/* Configure hardware registers. */
-	rk3399_vdec_vp9d_config_registers(ctx);
+	rkvdec_vp9d_config_registers(ctx);
 
 	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 
@@ -1311,7 +1311,7 @@ static void vp9d_probs_update(struct rockchip_vpu_ctx *ctx,
 	}
 }
 
-void rk3399_vdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
+void rkvdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 		      enum vb2_buffer_state result)
 {
 	struct rockchip_vpu_vp9d_last_info *last_info =

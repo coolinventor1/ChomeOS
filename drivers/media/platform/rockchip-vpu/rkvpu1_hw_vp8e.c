@@ -1,5 +1,5 @@
 /*
- * Rockchip RK3288 VPU codec driver
+ * Rockchip vpu1 codec driver
  *
  * Copyright (C) 2014 Rockchip Electronics Co., Ltd.
  *	Alpha Lin <Alpha.Lin@rock-chips.com>
@@ -23,7 +23,7 @@
 #include <linux/types.h>
 #include <linux/sort.h>
 
-#include "rk3288_vpu_regs.h"
+#include "rkvpu1_regs.h"
 #include "rockchip_vpu_hw.h"
 
 /* Various parameters specific to VP8 encoder. */
@@ -38,12 +38,12 @@
 #define VP8_FRAME_TAG_LENGTH_MASK		(0x7ffff << 5)
 
 /**
- * struct rk3288_vpu_vp8e_ctrl_buf - hardware control buffer layout
+ * struct rkvpu1_vp8e_ctrl_buf - hardware control buffer layout
  * @ext_hdr_size:	Ext header size in bytes (written by hardware).
  * @dct_size:		DCT partition size (written by hardware).
  * @rsvd:		Reserved for hardware.
  */
-struct rk3288_vpu_vp8e_ctrl_buf {
+struct rkvpu1_vp8e_ctrl_buf {
 	u32 ext_hdr_size;
 	u32 dct_size;
 	u8 rsvd[1016];
@@ -60,7 +60,7 @@ struct rk3288_vpu_vp8e_ctrl_buf {
  * Required buffer layout:
  *   |<--hdr-->|<--ext hdr-->|<---dct part---
  */
-void rk3288_vpu_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf)
 {
 	struct vb2_v4l2_buffer *vb2_dst = &dst_buf->b;
@@ -110,7 +110,7 @@ static inline unsigned int ref_luma_size(unsigned int w, unsigned int h)
 	return round_up(w, MB_DIM) * round_up(h, MB_DIM);
 }
 
-int rk3288_vpu_vp8e_init(struct rockchip_vpu_ctx *ctx)
+int rkvpu1_vp8e_init(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 	size_t height = ctx->src_fmt.height;
@@ -120,7 +120,7 @@ int rk3288_vpu_vp8e_init(struct rockchip_vpu_ctx *ctx)
 	int ret;
 
 	ret = rockchip_vpu_aux_buf_alloc(vpu, &ctx->hw.vp8e.ctrl_buf,
-				sizeof(struct rk3288_vpu_vp8e_ctrl_buf));
+				sizeof(struct rkvpu1_vp8e_ctrl_buf));
 	if (ret) {
 		vpu_err("failed to allocate ctrl buffer\n");
 		return ret;
@@ -151,7 +151,7 @@ err_ctrl_buf:
 	return ret;
 }
 
-void rk3288_vpu_vp8e_exit(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_vp8e_exit(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *vpu = ctx->dev;
 
@@ -181,13 +181,13 @@ static inline u32 enc_in_img_ctrl(struct rockchip_vpu_ctx *ctx)
 			| VEPU_REG_IN_IMG_CTRL_FMT(ctx->vpu_src_fmt->enc_fmt);
 }
 
-static void rk3288_vpu_vp8e_set_buffers(struct rockchip_vpu_dev *vpu,
+static void rkvpu1_vp8e_set_buffers(struct rockchip_vpu_dev *vpu,
 					struct rockchip_vpu_ctx *ctx)
 {
 	struct vb2_v4l2_buffer *vb2_dst = &ctx->run.dst->b;
 	struct vb2_v4l2_buffer *vb2_src = &ctx->run.src->b;
-	const struct rk3288_vp8e_reg_params *params =
-		(struct rk3288_vp8e_reg_params *)ctx->run.vp8e.reg_params;
+	const struct rkvpu1_vp8e_reg_params *params =
+		(struct rkvpu1_vp8e_reg_params *)ctx->run.vp8e.reg_params;
 	dma_addr_t ref_buf_dma, rec_buf_dma;
 	dma_addr_t stream_dma;
 	size_t rounded_size;
@@ -298,11 +298,11 @@ static void rk3288_vpu_vp8e_set_buffers(struct rockchip_vpu_dev *vpu,
 	vepu_write_relaxed(vpu, enc_in_img_ctrl(ctx), VEPU_REG_IN_IMG_CTRL);
 }
 
-static void rk3288_vpu_vp8e_set_params(struct rockchip_vpu_dev *vpu,
+static void rkvpu1_vp8e_set_params(struct rockchip_vpu_dev *vpu,
 				       struct rockchip_vpu_ctx *ctx)
 {
-	const struct rk3288_vp8e_reg_params *params =
-		(struct rk3288_vp8e_reg_params *)ctx->run.vp8e.reg_params;
+	const struct rkvpu1_vp8e_reg_params *params =
+		(struct rkvpu1_vp8e_reg_params *)ctx->run.vp8e.reg_params;
 	int i;
 
 	vepu_write_relaxed(vpu, params->enc_ctrl0, VEPU_REG_ENC_CTRL0);
@@ -368,7 +368,7 @@ static void rk3288_vpu_vp8e_set_params(struct rockchip_vpu_dev *vpu,
 					VEPU_REG_VP8_LOOP_FLT_DELTA(i));
 }
 
-void rk3288_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx)
+void rkvpu1_vp8e_run(struct rockchip_vpu_ctx *ctx)
 {
 	struct vb2_v4l2_buffer *vb2_dst = &ctx->run.dst->b;
 	struct rockchip_vpu_dev *vpu = ctx->dev;
@@ -376,7 +376,7 @@ void rk3288_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx)
 
 	/* The hardware expects the control buffer to be zeroed. */
 	memset(ctx->hw.vp8e.ctrl_buf.cpu, 0,
-		sizeof(struct rk3288_vpu_vp8e_ctrl_buf));
+		sizeof(struct rkvpu1_vp8e_ctrl_buf));
 
 	/*
 	 * Program the hardware.
@@ -386,8 +386,8 @@ void rk3288_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx)
 	vepu_write_relaxed(vpu, VEPU_REG_ENC_CTRL_ENC_MODE_VP8,
 				VEPU_REG_ENC_CTRL);
 
-	rk3288_vpu_vp8e_set_params(vpu, ctx);
-	rk3288_vpu_vp8e_set_buffers(vpu, ctx);
+	rkvpu1_vp8e_set_params(vpu, ctx);
+	rkvpu1_vp8e_set_buffers(vpu, ctx);
 
 	/* Make sure that all registers are written at this point. */
 	wmb();
@@ -420,10 +420,10 @@ void rk3288_vpu_vp8e_run(struct rockchip_vpu_ctx *ctx)
 	vepu_write(vpu, reg, VEPU_REG_ENC_CTRL);
 }
 
-void rk3288_vpu_vp8e_done(struct rockchip_vpu_ctx *ctx,
+void rkvpu1_vp8e_done(struct rockchip_vpu_ctx *ctx,
 			  enum vb2_buffer_state result)
 {
-	struct rk3288_vpu_vp8e_ctrl_buf *ctrl_buf = ctx->hw.vp8e.ctrl_buf.cpu;
+	struct rkvpu1_vp8e_ctrl_buf *ctrl_buf = ctx->hw.vp8e.ctrl_buf.cpu;
 
 	/* Read length information of this run from utility buffer. */
 	ctx->run.dst->vp8e.ext_hdr_size = ctrl_buf->ext_hdr_size;
@@ -437,7 +437,7 @@ void rk3288_vpu_vp8e_done(struct rockchip_vpu_ctx *ctx,
  */
 
 static const struct rockchip_reg_params dummy_encode_reg_params = {
-	.rk3288_vp8e = {
+	.rkvpu1_vp8e = {
 		/* 00000014 */ .hdr_len = 0x00000000,
 		/* 00000038 */ .enc_ctrl = VEPU_REG_ENC_CTRL_KEYFRAME_BIT,
 		/* 00000040 */ .enc_ctrl0 = 0x00000000,
@@ -536,7 +536,7 @@ static const struct rockchip_reg_params dummy_encode_reg_params = {
 	},
 };
 
-const struct rockchip_reg_params *rk3288_vpu_vp8e_get_dummy_params(void)
+const struct rockchip_reg_params *rkvpu1_vp8e_get_dummy_params(void)
 {
 	return &dummy_encode_reg_params;
 }

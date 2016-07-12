@@ -98,6 +98,9 @@ rockchip_vpu_encode_after_decode_war(struct rockchip_vpu_ctx *ctx)
 {
 	struct rockchip_vpu_dev *dev = ctx->dev;
 
+	if (!dev->dummy_encode_ctx)
+	       return ctx;
+
 	if (dev->was_decoding && rockchip_vpu_ctx_is_encoder(ctx))
 		return dev->dummy_encode_ctx;
 
@@ -585,12 +588,186 @@ static const struct v4l2_file_operations rockchip_vpu_fops = {
  * Platform driver.
  */
 
+static struct rockchip_vpu_fmt rk3288_vpu_enc_fmts[] = {
+	{
+		.name = "VP8 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_VP8,
+		.codec_mode = RK_VPU_CODEC_VP8E,
+		.num_planes = 1,
+	},
+	{},
+};
+
+static struct rockchip_vpu_fmt rk3288_vpu_dec_fmts[] = {
+	{
+		.name = "Slices of H264 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_H264_SLICE,
+		.codec_mode = RK_VPU_CODEC_H264D,
+		.num_planes = 1,
+	},
+	{
+		.name = "Frames of VP8 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
+		.codec_mode = RK_VPU_CODEC_VP8D,
+		.num_planes = 1,
+	},
+	{},
+};
+
+static const struct rockchip_vpu_codec_ops rk3288_vpu_mode_ops[] = {
+	[RK_VPU_CODEC_VP8E] = {
+		.init = rk3288_vpu_vp8e_init,
+		.exit = rk3288_vpu_vp8e_exit,
+		.run = rk3288_vpu_vp8e_run,
+		.done = rk3288_vpu_vp8e_done,
+		.reset = rk3288_vpu_enc_reset,
+	},
+	[RK_VPU_CODEC_VP8D] = {
+		.init = rk3288_vpu_vp8d_init,
+		.exit = rk3288_vpu_vp8d_exit,
+		.run = rk3288_vpu_vp8d_run,
+		.done = rockchip_vpu_run_done,
+		.reset = rk3288_vpu_dec_reset,
+	},
+	[RK_VPU_CODEC_H264D] = {
+		.init = rk3288_vpu_h264d_init,
+		.exit = rk3288_vpu_h264d_exit,
+		.run = rk3288_vpu_h264d_run,
+		.done = rockchip_vpu_run_done,
+		.reset = rk3288_vpu_dec_reset,
+	},
+};
+
+/* Supported VPU variants. */
+static const struct rockchip_vpu_variant rk3288_vpu_variant = {
+	.name = ROCKCHIP_VPU_NAME,
+	.enc_offset = 0x0,
+	.enc_reg_num = 164,
+	.dec_offset = 0x400,
+	.dec_reg_num = 60 + 41,
+	.has_encoder = 1,
+	.has_decoder = 1,
+	.needs_enc_after_dec_war = 1,
+	.enc_fmts = rk3288_vpu_enc_fmts,
+	.dec_fmts = rk3288_vpu_dec_fmts,
+	.mode_ops = rk3288_vpu_mode_ops,
+	.of_init = rockchip_vpu_of_init,
+	.clk_enable = rockchip_vpu_clk_enable,
+};
+
+static const struct of_device_id of_rockchip_vpu_match[] = {
+	{ .compatible = "rockchip,rk3288-vpu", .data = &rk3288_vpu_variant, },
+	{ /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(of, of_rockchip_vpu_match);
+
+static const struct rockchip_vpu_variant *rockchip_get_drv_data(struct platform_device *pdev)
+{
+	const struct of_device_id *match;
+	match = of_match_node(of_rockchip_vpu_match, pdev->dev.of_node);
+	return match->data;
+}
+
+static int rockchip_vpu_register_encoder(struct rockchip_vpu_dev *vpu)
+{
+	struct video_device *vfd;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vfd = video_device_alloc();
+	if (!vfd) {
+		v4l2_err(&vpu->v4l2_dev, "Failed to allocate video device\n");
+		ret = -ENOMEM;
+		goto err_enc_alloc;
+	}
+
+	vfd->fops = &rockchip_vpu_fops;
+	vfd->ioctl_ops = get_enc_v4l2_ioctl_ops();
+	vfd->release = video_device_release;
+	vfd->lock = &vpu->vpu_mutex;
+	vfd->v4l2_dev = &vpu->v4l2_dev;
+	vfd->vfl_dir = VFL_DIR_M2M;
+	snprintf(vfd->name, sizeof(vfd->name), "%s-enc", vpu->variant->name);
+	vpu->vfd_enc = vfd;
+
+	video_set_drvdata(vfd, vpu);
+
+	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
+	if (ret) {
+		v4l2_err(&vpu->v4l2_dev, "Failed to register video device\n");
+		goto err_enc_reg;
+	}
+
+	v4l2_info(&vpu->v4l2_dev,
+		"Rockchip VPU encoder registered as /vpu/video%d\n",
+		vfd->num);
+
+	vpu_debug_leave();
+
+	return 0;
+
+err_enc_reg:
+	video_device_release(vpu->vfd_enc);
+err_enc_alloc:
+	rockchip_vpu_enc_free_dummy_ctx(vpu);
+
+	return ret;
+}
+
+static int rockchip_vpu_register_decoder(struct rockchip_vpu_dev *vpu)
+{
+	struct video_device *vfd;
+	int ret = 0;
+
+	vpu_debug_enter();
+
+	vfd = video_device_alloc();
+	if (!vfd) {
+		v4l2_err(&vpu->v4l2_dev, "Failed to allocate video device\n");
+		ret = -ENOMEM;
+		goto err_dec_alloc;
+	}
+
+	vfd->fops = &rockchip_vpu_fops;
+	vfd->ioctl_ops = get_dec_v4l2_ioctl_ops();
+	vfd->release = video_device_release;
+	vfd->lock = &vpu->vpu_mutex;
+	vfd->v4l2_dev = &vpu->v4l2_dev;
+	vfd->vfl_dir = VFL_DIR_M2M;
+	snprintf(vfd->name, sizeof(vfd->name), "%s-dec", vpu->variant->name);
+	vpu->vfd_dec = vfd;
+
+	video_set_drvdata(vfd, vpu);
+
+	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
+	if (ret) {
+		v4l2_err(&vpu->v4l2_dev, "Failed to register video device\n");
+		video_device_release(vfd);
+		goto err_dec_reg;
+	}
+
+	v4l2_info(&vpu->v4l2_dev,
+		"Rockchip VPU decoder registered as /vpu/video%d\n",
+		vfd->num);
+
+	vpu_debug_leave();
+
+	return 0;
+
+err_dec_reg:
+	video_device_release(vpu->vfd_dec);
+err_dec_alloc:
+	video_unregister_device(vpu->vfd_enc);
+
+	return ret;
+}
+
 static int rockchip_vpu_probe(struct platform_device *pdev)
 {
 	struct rockchip_vpu_dev *vpu = NULL;
 	DEFINE_DMA_ATTRS(attrs_novm);
 	DEFINE_DMA_ATTRS(attrs_nohugepage);
-	struct video_device *vfd;
 	int ret = 0;
 
 	vpu_debug_enter();
@@ -606,9 +783,11 @@ static int rockchip_vpu_probe(struct platform_device *pdev)
 	INIT_LIST_HEAD(&vpu->ready_ctxs);
 	init_waitqueue_head(&vpu->run_wq);
 
+	vpu->variant = rockchip_get_drv_data(pdev);
+
 	ret = rockchip_vpu_hw_probe(vpu);
 	if (ret) {
-		dev_err(&pdev->dev, "vcodec_hw_probe failed\n");
+		dev_err(&pdev->dev, "%s failed\n", __func__);
 		goto err_hw_probe;
 	}
 
@@ -642,84 +821,38 @@ static int rockchip_vpu_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, vpu);
 
-	ret = rockchip_vpu_enc_init_dummy_ctx(vpu);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to create dummy encode context\n");
-		goto err_dummy_enc;
+	if (vpu->variant->needs_enc_after_dec_war) {
+		ret = rockchip_vpu_enc_init_dummy_ctx(vpu);
+		if (ret) {
+			dev_err(&pdev->dev,
+				"Failed to create dummy encode context\n");
+			goto err_register;
+		}
 	}
 
-	/* encoder */
-	vfd = video_device_alloc();
-	if (!vfd) {
-		v4l2_err(&vpu->v4l2_dev, "Failed to allocate video device\n");
-		ret = -ENOMEM;
-		goto err_enc_alloc;
+	if (vpu->variant->has_encoder) {
+		ret = rockchip_vpu_register_encoder(vpu);
+		if (ret) {
+			dev_err(&pdev->dev,
+				"Failed to register encoder\n");
+			goto err_register;
+		}
 	}
 
-	vfd->fops = &rockchip_vpu_fops;
-	vfd->ioctl_ops = get_enc_v4l2_ioctl_ops();
-	vfd->release = video_device_release;
-	vfd->lock = &vpu->vpu_mutex;
-	vfd->v4l2_dev = &vpu->v4l2_dev;
-	vfd->vfl_dir = VFL_DIR_M2M;
-	snprintf(vfd->name, sizeof(vfd->name), "%s", ROCKCHIP_VPU_ENC_NAME);
-	vpu->vfd_enc = vfd;
-
-	video_set_drvdata(vfd, vpu);
-
-	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
-	if (ret) {
-		v4l2_err(&vpu->v4l2_dev, "Failed to register video device\n");
-		goto err_enc_reg;
+	if (vpu->variant->has_decoder) {
+		ret = rockchip_vpu_register_decoder(vpu);
+		if (ret) {
+			dev_err(&pdev->dev,
+				"Failed to register decoder\n");
+			goto err_register;
+		}
 	}
-
-	v4l2_info(&vpu->v4l2_dev,
-		"Rockchip VPU encoder registered as /vpu/video%d\n",
-		vfd->num);
-
-	/* decoder */
-	vfd = video_device_alloc();
-	if (!vfd) {
-		v4l2_err(&vpu->v4l2_dev, "Failed to allocate video device\n");
-		ret = -ENOMEM;
-		goto err_dec_alloc;
-	}
-
-	vfd->fops = &rockchip_vpu_fops;
-	vfd->ioctl_ops = get_dec_v4l2_ioctl_ops();
-	vfd->release = video_device_release;
-	vfd->lock = &vpu->vpu_mutex;
-	vfd->v4l2_dev = &vpu->v4l2_dev;
-	vfd->vfl_dir = VFL_DIR_M2M;
-	snprintf(vfd->name, sizeof(vfd->name), "%s", ROCKCHIP_VPU_DEC_NAME);
-	vpu->vfd_dec = vfd;
-
-	video_set_drvdata(vfd, vpu);
-
-	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
-	if (ret) {
-		v4l2_err(&vpu->v4l2_dev, "Failed to register video device\n");
-		video_device_release(vfd);
-		goto err_dec_reg;
-	}
-
-	v4l2_info(&vpu->v4l2_dev,
-		"Rockchip VPU decoder registered as /vpu/video%d\n",
-		vfd->num);
 
 	vpu_debug_leave();
 
 	return 0;
 
-err_dec_reg:
-	video_device_release(vpu->vfd_dec);
-err_dec_alloc:
-	video_unregister_device(vpu->vfd_enc);
-err_enc_reg:
-	video_device_release(vpu->vfd_enc);
-err_enc_alloc:
-	rockchip_vpu_enc_free_dummy_ctx(vpu);
-err_dummy_enc:
+err_register:
 	v4l2_device_unregister(&vpu->v4l2_dev);
 err_v4l2_dev_reg:
 	vb2_dma_contig_cleanup_ctx(vpu->alloc_ctx_vm);
@@ -761,21 +894,6 @@ static int rockchip_vpu_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static struct platform_device_id vpu_driver_ids[] = {
-	{ .name = "rk3288-vpu", },
-	{ /* sentinel */ }
-};
-
-MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
-
-#ifdef CONFIG_OF
-static const struct of_device_id of_rockchip_vpu_match[] = {
-	{ .compatible = "rockchip,rk3288-vpu", },
-	{ /* sentinel */ }
-};
-MODULE_DEVICE_TABLE(of, of_rockchip_vpu_match);
-#endif
-
 #ifdef CONFIG_PM_SLEEP
 static int rockchip_vpu_suspend(struct device *dev)
 {
@@ -805,7 +923,6 @@ static const struct dev_pm_ops rockchip_vpu_pm_ops = {
 static struct platform_driver rockchip_vpu_driver = {
 	.probe = rockchip_vpu_probe,
 	.remove = rockchip_vpu_remove,
-	.id_table = vpu_driver_ids,
 	.driver = {
 		   .name = ROCKCHIP_VPU_NAME,
 		   .owner = THIS_MODULE,

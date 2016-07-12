@@ -16,6 +16,24 @@
       "revId": "05e54e1c36e67e22e5316996640cd723525118de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_27475a42",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-07-12T12:02:44Z",
+      "side": 1,
+      "message": "All the cpus in the same sched domain must have the same energy model in that level, e.g. all the little cores must have the same cluster-level energy model.\n\nThese BUG_ONs cannot happen otherwise the scheduling algorithm depending on the energy model will be wrong.",
+      "parentUuid": "3ad6900d_a99085b3",
+      "revId": "05e54e1c36e67e22e5316996640cd723525118de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

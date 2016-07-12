@@ -52,6 +52,24 @@
       "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_2712faae",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-07-12T03:06:09Z",
+      "side": 1,
+      "message": "Yeah, but IMO it should be SCHED_LOAD_SCALE here. This needs to be updated if the ifdef\u0027d out part is added back though.\n\nSCHED_LOAD_SCALE is used by CFS and SCHED_CAPACITY_SCALE is used by EAS. They chose SCHED_CAPACTIY_SCALE to be the same as SCHED_LOAD_SCALE to simplify things, but they could be different values.",
+      "parentUuid": "3ad6900d_69fafd11",
+      "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

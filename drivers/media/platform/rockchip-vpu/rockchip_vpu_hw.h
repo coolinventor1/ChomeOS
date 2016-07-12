@@ -17,6 +17,7 @@
 #ifndef ROCKCHIP_VPU_HW_H_
 #define ROCKCHIP_VPU_HW_H_
 
+#include <linux/interrupt.h>
 #include <media/videobuf2-core.h>
 
 #define ROCKCHIP_HEADER_SIZE		1280
@@ -26,6 +27,29 @@
 struct rockchip_vpu_dev;
 struct rockchip_vpu_ctx;
 struct rockchip_vpu_buf;
+
+/**
+ * struct rockchip_vpu_codec_ops - codec mode specific operations
+ *
+ * @init:	Prepare for streaming. Called from VB2 .start_streaming()
+ *		when streaming from both queues is being enabled.
+ * @exit:	Clean-up after streaming. Called from VB2 .stop_streaming()
+ *		when streaming from first of both enabled queues is being
+ *		disabled.
+ * @run:	Start single {en,de)coding run. Called from non-atomic context
+ *		to indicate that a pair of buffers is ready and the hardware
+ *		should be programmed and started.
+ * @done:	Read back processing results and additional data from hardware.
+ * @reset:	Reset the hardware in case of a timeout.
+ */
+struct rockchip_vpu_codec_ops {
+	int (*init)(struct rockchip_vpu_ctx *);
+	void (*exit)(struct rockchip_vpu_ctx *);
+
+	void (*run)(struct rockchip_vpu_ctx *);
+	void (*done)(struct rockchip_vpu_ctx *, enum vb2_buffer_state);
+	void (*reset)(struct rockchip_vpu_ctx *);
+};
 
 /**
  * enum rockchip_vpu_enc_fmt - source format ID for hardware registers.
@@ -163,6 +187,17 @@ int rockchip_vpu_init(struct rockchip_vpu_ctx *ctx);
 void rockchip_vpu_deinit(struct rockchip_vpu_ctx *ctx);
 
 void rockchip_vpu_run(struct rockchip_vpu_ctx *ctx);
+
+void rockchip_vpu_irq_done(struct rockchip_vpu_dev *vpu);
+
+int rockchip_vpu_of_init(struct rockchip_vpu_dev *vpu);
+void rockchip_vpu_clk_enable(struct rockchip_vpu_dev *vpu, int enable);
+
+/* Ops for rk3288 vpu */
+irqreturn_t rk3288_vepu_irq(int irq, void *dev_id);
+irqreturn_t rk3288_vdpu_irq(int irq, void *dev_id);
+void rk3288_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
+void rk3288_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
 
 /* Run ops for rk3288 H264 decoder */
 int rk3288_vpu_h264d_init(struct rockchip_vpu_ctx *ctx);

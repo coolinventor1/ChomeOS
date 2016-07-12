@@ -53,30 +53,27 @@ static struct rockchip_vpu_fmt formats[] = {
 		.num_planes = 1,
 		.depth = { 12 },
 	},
-	{
-		.name = "Slices of H264 Encoded Stream",
-		.fourcc = V4L2_PIX_FMT_H264_SLICE,
-		.codec_mode = RK_VPU_CODEC_H264D,
-		.num_planes = 1,
-	},
-	{
-		.name = "Frames of VP8 Encoded Stream",
-		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
-		.codec_mode = RK_VPU_CODEC_VP8D,
-		.num_planes = 1,
-	},
+	{},
 };
 
-static struct rockchip_vpu_fmt *find_format(u32 fourcc, bool bitstream)
+static struct rockchip_vpu_fmt *find_format(struct rockchip_vpu_dev *dev,
+					    u32 fourcc, bool bitstream)
 {
+	struct rockchip_vpu_fmt *fmts;
 	unsigned int i;
 
 	vpu_debug_enter();
 
-	for (i = 0; i < ARRAY_SIZE(formats); i++) {
-		if (formats[i].fourcc == fourcc &&
-		    !!bitstream == (formats[i].codec_mode != RK_VPU_CODEC_NONE))
-			return &formats[i];
+	if (bitstream)
+		fmts = dev->variant->dec_fmts;
+	else
+		fmts = formats;
+
+	for (i = 0; fmts && fmts[i].fourcc != 0; i++) {
+		if (fmts[i].fourcc != fourcc)
+			continue;
+
+		return &fmts[i];
 	}
 
 	return NULL;
@@ -160,7 +157,7 @@ static int vidioc_querycap(struct file *file, void *priv,
 
 	vpu_debug_enter();
 
-	strlcpy(cap->driver, ROCKCHIP_VPU_DEC_NAME, sizeof(cap->driver));
+	strlcpy(cap->driver, dev->vfd_dec->name, sizeof(cap->driver));
 	strlcpy(cap->card, dev->pdev->name, sizeof(cap->card));
 	strlcpy(cap->bus_info, "platform:" ROCKCHIP_VPU_NAME,
 		sizeof(cap->bus_info));
@@ -181,6 +178,7 @@ static int vidioc_querycap(struct file *file, void *priv,
 static int vidioc_enum_framesizes(struct file *file, void *prov,
 				  struct v4l2_frmsizeenum *fsize)
 {
+	struct rockchip_vpu_dev *dev = video_drvdata(file);
 	struct v4l2_frmsize_stepwise *s = &fsize->stepwise;
 	struct rockchip_vpu_fmt *fmt;
 
@@ -190,7 +188,7 @@ static int vidioc_enum_framesizes(struct file *file, void *prov,
 		return -EINVAL;
 	}
 
-	fmt = find_format(fsize->pixel_format, true);
+	fmt = find_format(dev, fsize->pixel_format, true);
 	if (!fmt) {
 		vpu_debug(0, "unsupported bitstream format (%08x)\n",
 				fsize->pixel_format);
@@ -209,27 +207,28 @@ static int vidioc_enum_framesizes(struct file *file, void *prov,
 	return 0;
 }
 
-static int vidioc_enum_fmt(struct v4l2_fmtdesc *f, bool out)
+static int vidioc_enum_fmt(struct file *file, struct v4l2_fmtdesc *f, bool out)
 {
-	struct rockchip_vpu_fmt *fmt;
+	struct rockchip_vpu_dev *dev = video_drvdata(file);
+	struct rockchip_vpu_fmt *fmt, *fmts;
 	int i, j = 0;
 
 	vpu_debug_enter();
 
-	for (i = 0; i < ARRAY_SIZE(formats); ++i) {
-		if (out && formats[i].codec_mode == RK_VPU_CODEC_NONE)
-			continue;
-		else if (!out && (formats[i].codec_mode != RK_VPU_CODEC_NONE))
-			continue;
+	if (out)
+		fmts = dev->variant->dec_fmts;
+	else
+		fmts = formats;
 
+	for (i = 0; fmts && fmts[i].fourcc != 0; ++i) {
 		if (j == f->index) {
-			fmt = &formats[i];
+			fmt = &fmts[i];
 			strlcpy(f->description, fmt->name,
 				sizeof(f->description));
 			f->pixelformat = fmt->fourcc;
 
 			f->flags = 0;
-			if (formats[i].codec_mode != RK_VPU_CODEC_NONE)
+			if (fmts[i].codec_mode != RK_VPU_CODEC_NONE)
 				f->flags |= V4L2_FMT_FLAG_COMPRESSED;
 
 			vpu_debug_leave();
@@ -248,13 +247,13 @@ static int vidioc_enum_fmt(struct v4l2_fmtdesc *f, bool out)
 static int vidioc_enum_fmt_vid_cap_mplane(struct file *file, void *priv,
 					  struct v4l2_fmtdesc *f)
 {
-	return vidioc_enum_fmt(f, false);
+	return vidioc_enum_fmt(file, f, false);
 }
 
 static int vidioc_enum_fmt_vid_out_mplane(struct file *file, void *priv,
 					  struct v4l2_fmtdesc *f)
 {
-	return vidioc_enum_fmt(f, true);
+	return vidioc_enum_fmt(file, f, true);
 }
 
 static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
@@ -286,6 +285,7 @@ static int vidioc_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 
 static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 {
+	struct rockchip_vpu_dev *dev = video_drvdata(file);
 	struct rockchip_vpu_fmt *fmt;
 	struct v4l2_pix_format_mplane *pix_fmt_mp = &f->fmt.pix_mp;
 	char str[5];
@@ -296,7 +296,7 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		vpu_debug(4, "%s\n", fmt2str(f->fmt.pix_mp.pixelformat, str));
 
-		fmt = find_format(pix_fmt_mp->pixelformat, true);
+		fmt = find_format(dev, pix_fmt_mp->pixelformat, true);
 		if (!fmt) {
 			vpu_err("failed to try output format\n");
 			return -EINVAL;
@@ -313,7 +313,7 @@ static int vidioc_try_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
 		vpu_debug(4, "%s\n", fmt2str(f->fmt.pix_mp.pixelformat, str));
 
-		fmt = find_format(pix_fmt_mp->pixelformat, false);
+		fmt = find_format(dev, pix_fmt_mp->pixelformat, false);
 		if (!fmt) {
 			vpu_err("failed to try capture format\n");
 			return -EINVAL;
@@ -349,6 +349,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 {
 	struct v4l2_pix_format_mplane *pix_fmt_mp = &f->fmt.pix_mp;
 	struct rockchip_vpu_ctx *ctx = fh_to_ctx(priv);
+	struct rockchip_vpu_dev *dev = ctx->dev;
 	unsigned int mb_width, mb_height;
 	struct rockchip_vpu_fmt *fmt;
 	int ret = 0;
@@ -378,7 +379,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		if (ret)
 			goto out;
 
-		ctx->vpu_src_fmt = find_format(pix_fmt_mp->pixelformat, true);
+		ctx->vpu_src_fmt = find_format(dev, pix_fmt_mp->pixelformat, true);
 		ctx->src_fmt = *pix_fmt_mp;
 		break;
 
@@ -407,7 +408,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 		if (ret)
 			goto out;
 
-		fmt = find_format(pix_fmt_mp->pixelformat, false);
+		fmt = find_format(dev, pix_fmt_mp->pixelformat, false);
 		ctx->vpu_dst_fmt = fmt;
 
 		mb_width = MB_WIDTH(pix_fmt_mp->width);
@@ -1137,8 +1138,10 @@ static const struct rockchip_vpu_run_ops rockchip_vpu_dec_run_ops = {
 
 int rockchip_vpu_dec_init(struct rockchip_vpu_ctx *ctx)
 {
-	ctx->vpu_src_fmt = find_format(DEF_SRC_FMT_DEC, false);
-	ctx->vpu_dst_fmt = find_format(DEF_DST_FMT_DEC, true);
+	struct rockchip_vpu_dev *vpu = ctx->dev;
+
+	ctx->vpu_src_fmt = find_format(vpu, DEF_SRC_FMT_DEC, false);
+	ctx->vpu_dst_fmt = find_format(vpu, DEF_DST_FMT_DEC, true);
 
 	ctx->run_ops = &rockchip_vpu_dec_run_ops;
 

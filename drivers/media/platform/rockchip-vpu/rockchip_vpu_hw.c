@@ -163,7 +163,7 @@ int rockchip_vpu_hw_probe(struct rockchip_vpu_dev *vpu)
 		return PTR_ERR(vpu->hclk);
 	}
 
-	if (vpu->variant->codecs == RK3399_VDEC_CODECS) {
+	if (vpu->variant->codecs == RKVDEC_CODECS) {
 		vpu->sclk_cabac = devm_clk_get(vpu->dev, "sclk_cabac");
 		if (IS_ERR(vpu->sclk_cabac)) {
 			dev_err(vpu->dev, "failed to get sclk_cabac\n");
@@ -336,22 +336,22 @@ static const struct rockchip_vpu_codec_ops mode_ops[] = {
 		.reset = rk3399_vpu_enc_reset,
 	},
 	{
-		.codec_mode = RK3399_VDEC_CODEC_H264D,
-		.init = rk3399_vdec_h264d_init,
-		.exit = rk3399_vdec_h264d_exit,
-		.irq = rk3399_vdec_irq,
-		.run = rk3399_vdec_h264d_run,
+		.codec_mode = RKVDEC_CODEC_H264D,
+		.init = rkvdec_h264d_init,
+		.exit = rkvdec_h264d_exit,
+		.irq = rkvdec_irq,
+		.run = rkvdec_h264d_run,
 		.done = rockchip_vpu_run_done,
-		.reset = rk3399_vdec_reset,
+		.reset = rkvdec_reset,
 	},
 	{
-		.codec_mode = RK3399_VDEC_CODEC_VP9D,
-		.init = rk3399_vdec_vp9d_init,
-		.exit = rk3399_vdec_vp9d_exit,
-		.irq = rk3399_vdec_irq,
-		.run = rk3399_vdec_vp9d_run,
-		.done = rk3399_vdec_vp9d_done,
-		.reset = rk3399_vdec_reset,
+		.codec_mode = RKVDEC_CODEC_VP9D,
+		.init = rkvdec_vp9d_init,
+		.exit = rkvdec_vp9d_exit,
+		.irq = rkvdec_irq,
+		.run = rkvdec_vp9d_run,
+		.done = rkvdec_vp9d_done,
+		.reset = rkvdec_reset,
 	},
 };
 

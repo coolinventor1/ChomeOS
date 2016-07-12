@@ -39,6 +39,7 @@
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <drm/drm_crtc_helper.h>
+#include <linux/jiffies.h>
 
 static struct drm_driver driver;
 
@@ -1300,10 +1301,16 @@ int vlv_force_gfx_clock(struct drm_i915_private *dev_priv, bool force_on)
 	if (!force_on)
 		return 0;
 
-	if (IS_VALLEYVIEW(dev_priv->dev))
-		err = wait_for(COND, 40);
-	else
-		err = wait_for(COND, 20);
+	do {
+		u64 old = get_jiffies_64();
+
+		if (IS_VALLEYVIEW(dev_priv->dev))
+			err = wait_for(COND, 40);
+		else
+			err = wait_for(COND, 20);
+
+		printk("HP: force_on: %u ms", jiffies_to_msecs(get_jiffies_64()-old));
+	} while (0);
 
 	if (err)
 		DRM_ERROR("timeout waiting for GFX clock force-on (%08x)\n",

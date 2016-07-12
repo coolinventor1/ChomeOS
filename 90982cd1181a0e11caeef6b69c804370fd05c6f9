@@ -22,6 +22,30 @@
       "revId": "90982cd1181a0e11caeef6b69c804370fd05c6f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_948f543d",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2016-07-12T04:27:51Z",
+      "side": 1,
+      "message": "Ah okay! Done.",
+      "parentUuid": "3ad6900d_a974054c",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "90982cd1181a0e11caeef6b69c804370fd05c6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

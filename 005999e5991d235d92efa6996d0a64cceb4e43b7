@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_67e152d5",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-12T01:17:47Z",
+      "side": 1,
+      "message": "actually, My plan is add a extcon_register_notifier and phy_power_on into USB3 controller driver, and the driver get event from extcon_cros_ec, then call phy_power_on. just like DP controller.",
+      "parentUuid": "3ad6900d_83f00069",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_439fd81d",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 11

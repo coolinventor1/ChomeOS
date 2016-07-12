@@ -54,15 +54,15 @@ static struct rockchip_vpu_fmt formats[] = {
 		.depth = { 12 },
 	},
 	{
-		.name = "Slices of H264 Encoded Stream(RK3288)",
+		.name = "Slices of H264 Encoded Stream(RKVPU1)",
 		.fourcc = V4L2_PIX_FMT_H264_SLICE,
-		.codec_mode = RK3288_VPU_CODEC_H264D,
+		.codec_mode = RKVPU1_CODEC_H264D,
 		.num_planes = 1,
 	},
 	{
-		.name = "Frames of VP8 Encoded Stream(RK3288)",
+		.name = "Frames of VP8 Encoded Stream(RKVPU1)",
 		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
-		.codec_mode = RK3288_VPU_CODEC_VP8D,
+		.codec_mode = RKVPU1_CODEC_VP8D,
 		.num_planes = 1,
 	},
 	{

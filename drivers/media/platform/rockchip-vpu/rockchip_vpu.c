@@ -810,8 +810,8 @@ static int rockchip_vpu_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, vpu);
 
-	/* workaround for rk3288 codecs */
-	if (vpu->variant->codecs == RK3288_VPU_CODECS) {
+	/* workaround for rkvpu1 codecs */
+	if (vpu->variant->codecs == RKVPU1_CODECS) {
 		ret = rockchip_vpu_enc_init_dummy_ctx(vpu);
 		if (ret) {
 			dev_err(&pdev->dev,
@@ -949,9 +949,9 @@ static int rockchip_vpu_remove(struct platform_device *pdev)
 }
 
 /* Supported VPU variants. */
-static const struct rockchip_vpu_variant rk3288_vpu_variant = {
-	.name = "Rk3288 vpu",
-	.codecs = RK3288_VPU_CODECS,
+static const struct rockchip_vpu_variant rkvpu1_variant = {
+	.name = "Rockchip vpu1",
+	.codecs = RKVPU1_CODECS,
 	.enc_offset = 0x0,
 	.enc_reg_num = 164,
 	.dec_offset = 0x400,
@@ -978,8 +978,8 @@ static const struct rockchip_vpu_variant rk3399_vdec_variant = {
 
 static struct platform_device_id vpu_driver_ids[] = {
 	{
-		.name = "rk3288-vpu",
-		.driver_data = (unsigned long)&rk3288_vpu_variant,
+		.name = "rkvpu1",
+		.driver_data = (unsigned long)&rkvpu1_variant,
 	},
 	{
 		.name = "rk3399-vpu",
@@ -996,7 +996,7 @@ MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 
 #ifdef CONFIG_OF
 static const struct of_device_id of_rockchip_vpu_match[] = {
-	{ .compatible = "rockchip,rk3288-vpu", .data = &rk3288_vpu_variant, },
+	{ .compatible = "rockchip,rk3288-vpu", .data = &rkvpu1_variant, },
 	{ .compatible = "rockchip,rk3399-vpu", .data = &rk3399_vpu_variant, },
 	{ .compatible = "rockchip,rk3399-vdec", .data = &rk3399_vdec_variant, },
 	{ /* sentinel */ }

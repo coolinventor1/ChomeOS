@@ -1080,6 +1080,11 @@ void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 	if (dp->dpms_mode == DRM_MODE_DPMS_ON)
 		return;
 
+	drm_panel_unprepare(dp->plat_data->panel);
+	mdelay(500);
+	drm_panel_prepare(dp->plat_data->panel);
+	mdelay(500);
+
 	pm_runtime_get_sync(dp->dev);
 
 	if (dp->plat_data->power_on)

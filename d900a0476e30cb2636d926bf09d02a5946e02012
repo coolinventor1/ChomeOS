@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_dbb6649b",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4743,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-13T04:23:34Z",
+      "side": 1,
+      "message": "nit: __cpu_norm_util is a bad name. This doesn\u0027t normalize the utilization, it clamps it and scales it to the range of 0-SCHED_CAPACITY_SCALE (not SCHED_LOAD_SCALE).",
+      "revId": "d900a0476e30cb2636d926bf09d02a5946e02012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_3b9590f8",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4750,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-13T04:23:34Z",
+      "side": 1,
+      "message": "nit: spaces around \u0027/\u0027",
+      "revId": "d900a0476e30cb2636d926bf09d02a5946e02012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_fbb328a8",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-13T04:23:34Z",
+      "side": 1,
+      "message": "nit: SCHED_CAPACITY_SCALE",
+      "revId": "d900a0476e30cb2636d926bf09d02a5946e02012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_7b71d8c4",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4973,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-13T04:23:34Z",
+      "side": 1,
+      "message": "nit: space before and after \u0027-\u0027",
+      "revId": "d900a0476e30cb2636d926bf09d02a5946e02012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

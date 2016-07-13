@@ -1079,6 +1079,9 @@
 		dma-names = "tx", "rx";
 		clock-names = "i2s_clk", "i2s_hclk";
 		clocks = <&cru SCLK_I2S0_8CH>, <&cru HCLK_I2S0_8CH>;
+		assigned-clocks = <&cru SCLK_I2S_8CH_OUT>;
+		assigned-clock-parents = <&cru SCLK_I2S_OUT_SRC>;
+		assigned-clock-rates = <12288000>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&i2s0_8ch_bus>;
 		status = "disabled";

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ac1e86b_fd32e39a",
+        "filename": "drivers/gpu/drm/drm_atomic_helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-07-13T14:16:12Z",
+      "side": 1,
+      "message": "sizeof(*resvs)",
+      "range": {
+        "startLine": 1156,
+        "startChar": 31,
+        "endLine": 1156,
+        "endChar": 66
+      },
+      "revId": "397e571cea00a43f6250fc4268a021875078d3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ac1e86b_dd371f89",
+        "filename": "drivers/gpu/drm/drm_atomic_helper.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2016-07-13T14:16:12Z",
+      "side": 1,
+      "message": "s/has//",
+      "range": {
+        "startLine": 1163,
+        "startChar": 11,
+        "endLine": 1163,
+        "endChar": 14
+      },
+      "revId": "397e571cea00a43f6250fc4268a021875078d3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

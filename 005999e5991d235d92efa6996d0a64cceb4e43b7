@@ -55,6 +55,42 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_079416b2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-13T00:16:40Z",
+      "side": 1,
+      "message": "the phy should be power_off and then power_on, when role change.",
+      "parentUuid": "3ad6900d_9aa3fd15",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_27991ae9",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-13T00:16:40Z",
+      "side": 1,
+      "message": "the phy should be power_off and then power_on, when role change.",
+      "parentUuid": "3ad6900d_9aa3fd15",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_439fd81d",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 11
@@ -66,6 +102,24 @@
       "writtenOn": "2016-07-11T22:45:07Z",
       "side": 1,
       "message": "I also added msleep(100) here and in other locations in this function. I don\u0027t know, though, if and how that helped improve connectivity.",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_479e0ed2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-13T00:16:40Z",
+      "side": 1,
+      "message": "is it for Display Port? or for USB?",
+      "parentUuid": "3ad6900d_439fd81d",
       "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

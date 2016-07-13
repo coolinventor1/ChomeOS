@@ -22,6 +22,30 @@
       "revId": "00557d77113a805a3b6dd7ae02b33a9f01ad32af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_6747920f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128927
+      },
+      "writtenOn": "2016-07-13T03:30:06Z",
+      "side": 1,
+      "message": "Yes, I will resend again.",
+      "parentUuid": "3ad6900d_9b077c6f",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "00557d77113a805a3b6dd7ae02b33a9f01ad32af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

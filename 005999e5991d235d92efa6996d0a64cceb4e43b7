@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_60ca0781",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-13T01:56:46Z",
+      "side": 1,
+      "message": "For USB3. The most critical timing seems to be after the clocks have been enabled. I don\u0027t even know if 100ms is sufficient; I ended up enabling the clocks in the probe function (and not disabling the clocks when powering off the phy) to get reliable operation.",
+      "parentUuid": "1a80ec12_479e0ed2",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_03e310ab",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 11

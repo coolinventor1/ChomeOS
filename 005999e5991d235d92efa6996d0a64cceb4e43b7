@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_e7b9c227",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-13T03:06:10Z",
+      "side": 1,
+      "message": "How you make USB3 work, we still need a notifier to power on the phy for USB3 only mode.",
+      "parentUuid": "3ad6900d_60ca0781",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_03e310ab",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 11

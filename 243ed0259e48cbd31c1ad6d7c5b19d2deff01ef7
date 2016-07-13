@@ -16,6 +16,24 @@
       "revId": "243ed0259e48cbd31c1ad6d7c5b19d2deff01ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_60ae8799",
+        "filename": "drivers/gpu/drm/i915/intel_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2016-07-13T00:13:02Z",
+      "side": 1,
+      "message": "Done.\nMy bad missed it during the backport.",
+      "parentUuid": "5a142433_b39418fd",
+      "revId": "243ed0259e48cbd31c1ad6d7c5b19d2deff01ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

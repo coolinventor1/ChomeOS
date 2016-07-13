@@ -446,6 +446,11 @@
 		vin-supply = <&pp3300>;
 	};
 
+	/* pp5000 aliases; these are always on for AP so just use alias */
+
+	/* EC turns on w/ usb_a_en */
+	pp5000_usb_a_vbus: pp5000 {
+	};
 
 	/* END REGULATORS */
 
@@ -789,6 +794,14 @@ ap_i2c_audio: &i2c8 {
 
 	rockchip,hw-tshut-mode = <1>; /* tshut mode 0:CRU 1:GPIO */
 	rockchip,hw-tshut-polarity = <1>; /* tshut polarity 0:LOW 1:HIGH */
+};
+
+&u2phy0 {
+	status = "okay";
+};
+
+&u2phy1 {
+	status = "okay";
 };
 
 &uart2 {

@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_1b428c9b",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-13T03:16:49Z",
+      "side": 1,
+      "message": "Since I could not wait for the missing code, I re-implemented the notifiers from earlier versions of the code.",
+      "parentUuid": "1a80ec12_e7b9c227",
+      "revId": "005999e5991d235d92efa6996d0a64cceb4e43b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_03e310ab",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 11

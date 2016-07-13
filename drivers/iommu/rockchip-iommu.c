@@ -970,13 +970,18 @@ static struct rk_iommu *rk_iommu_from_dev(struct device *dev)
 {
 	struct iommu_group *group;
 	struct device *iommu_dev;
-	struct rk_iommu *rk_iommu;
+	struct rk_iommu *rk_iommu = NULL;
 
 	group = iommu_group_get(dev);
 	if (!group)
 		return NULL;
 	iommu_dev = iommu_group_get_iommudata(group);
+	if (!iommu_dev)
+		goto err_put_group;
+
 	rk_iommu = dev_get_drvdata(iommu_dev);
+
+err_put_group:
 	iommu_group_put(group);
 
 	return rk_iommu;
@@ -990,13 +995,9 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 	unsigned long flags;
 	int ret = 0;
 
-	/*
-	 * Allow 'virtual devices' (e.g., drm) to attach to domain.
-	 * Such a device does not belong to an iommu group.
-	 */
 	iommu = rk_iommu_from_dev(dev);
 	if (!iommu)
-		return 0;
+		return -ENODEV;
 
 	spin_lock_irqsave(&iommu->hw_lock, flags);
 	iommu->domain = domain;
@@ -1040,7 +1041,6 @@ static void rk_iommu_detach_device(struct iommu_domain *domain,
 	struct rk_iommu_domain *rk_domain = to_rk_domain(domain);
 	unsigned long flags;
 
-	/* Allow 'virtual devices' (eg drm) to detach from domain */
 	iommu = rk_iommu_from_dev(dev);
 	if (!iommu)
 		return;

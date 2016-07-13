@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_7b1e385b",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-13T04:42:51Z",
+      "side": 1,
+      "message": "policy-\u003emax is an unsigned int. It won\u0027t overflow now, unless you get a 5GHz CPU, but that\u0027s not impossible. Cast to an unsigned long long or u64 to prevent overflow. This is basically done above since cur is an unsigned long long.",
+      "revId": "c053194f8462fecb5833f98b78250eb913d481f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

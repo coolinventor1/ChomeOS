@@ -18,6 +18,7 @@
 #include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_iommu.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
@@ -1250,6 +1251,13 @@ static void rk_iommu_remove_device(struct device *dev)
 	iommu_group_remove_device(dev);
 }
 
+static int rk_iommu_of_xlate(struct device *dev,
+			     struct of_phandle_args *spec)
+{
+	/* We don't have any phandle args, so just return 0. */
+	return 0;
+}
+
 static const struct iommu_ops rk_iommu_ops = {
 	.domain_alloc = rk_iommu_domain_alloc,
 	.domain_free = rk_iommu_domain_free,
@@ -1262,6 +1270,7 @@ static const struct iommu_ops rk_iommu_ops = {
 	.remove_device = rk_iommu_remove_device,
 	.iova_to_phys = rk_iommu_iova_to_phys,
 	.pgsize_bitmap = RK_IOMMU_PGSIZE_BITMAP,
+	.of_xlate = rk_iommu_of_xlate,
 };
 
 static int rk_iommu_domain_probe(struct platform_device *pdev)
@@ -1424,6 +1433,8 @@ static struct platform_driver rk_iommu_driver = {
 static int __init rk_iommu_init(void)
 {
 	struct device_node *np;
+	const struct of_device_id *match;
+	struct platform_device *pdev;
 	int ret;
 
 	np = of_find_matching_node(NULL, rk_iommu_dt_ids);
@@ -1443,15 +1454,35 @@ static int __init rk_iommu_init(void)
 	ret = platform_driver_register(&rk_iommu_driver);
 	if (ret)
 		platform_driver_unregister(&rk_iommu_domain_driver);
+
+
+	for_each_matching_node_and_match(np, rk_iommu_dt_ids, &match) {
+		pdev = of_platform_device_create(np, NULL,
+						 platform_bus_type.dev_root);
+		if (IS_ERR(pdev))
+			pr_err("Failed to initialise IOMMU %s\n",
+					of_node_full_name(np));
+	}
+
 	return ret;
 }
+
 static void __exit rk_iommu_exit(void)
 {
 	platform_driver_unregister(&rk_iommu_driver);
 	platform_driver_unregister(&rk_iommu_domain_driver);
 }
 
-subsys_initcall(rk_iommu_init);
+static int __init rk_iommu_of_setup(struct device_node *np)
+{
+	of_iommu_set_ops(np, &rk_iommu_ops);
+
+	return 0;
+}
+
+IOMMU_OF_DECLARE(rk_iommu_of, "rockchip,iommu", rk_iommu_of_setup);
+
+arch_initcall_sync(rk_iommu_init);
 module_exit(rk_iommu_exit);
 
 MODULE_DESCRIPTION("IOMMU API for Rockchip");

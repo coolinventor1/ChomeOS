@@ -990,13 +990,9 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 	unsigned long flags;
 	int ret = 0;
 
-	/*
-	 * Allow 'virtual devices' (e.g., drm) to attach to domain.
-	 * Such a device does not belong to an iommu group.
-	 */
 	iommu = rk_iommu_from_dev(dev);
 	if (!iommu)
-		return 0;
+		return -ENODEV;
 
 	spin_lock_irqsave(&iommu->hw_lock, flags);
 	iommu->domain = domain;

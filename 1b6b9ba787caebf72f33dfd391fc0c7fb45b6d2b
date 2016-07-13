@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_6a8f573e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-07-13T07:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_23a8148c",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_039cf072",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-01T22:14:44Z",
       "side": 1,
       "message": "this needs a header with license etc.",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_4a8a932f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-07-13T07:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd68a0d_039cf072",
       "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_8a93ab66",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-07-13T07:15:47Z",
+      "side": 1,
+      "message": "vop_crtc_enable_vblank is a kind of atomic function, not allowed to mutex operation here, otherwhise kernel would warning about it.\n\nBut rockchip_drm_psr_enable/rockchip_drm_psr_disable would have mutex protect, so i have to swap those into a delay work.",
+      "parentUuid": "3dd68a0d_c3ea08a8",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_e3e70cdd",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2016-07-01T22:14:44Z",
       "side": 1,
       "message": "same question, why is it delayed and why 10ms?",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 10
+      },
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_aa906f5a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-07-13T07:15:47Z",
+      "side": 1,
+      "message": "10ms is arbitrary, and it is far less then vblank disable time, so wouldn\u0027t have too bad influence.",
+      "parentUuid": "3dd68a0d_e3e70cdd",
       "range": {
         "startLine": 944,
         "startChar": 9,

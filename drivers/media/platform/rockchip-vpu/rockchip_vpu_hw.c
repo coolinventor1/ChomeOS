@@ -124,7 +124,6 @@ int rockchip_vpu_of_init(struct rockchip_vpu_dev *vpu)
 		return ret;
 	}
 
-	/* encoder */
 	irq_enc = platform_get_irq_byname(vpu->pdev, "vepu");
 	if (irq_enc <= 0) {
 		dev_err(vpu->dev, "could not get vepu IRQ\n");
@@ -138,7 +137,6 @@ int rockchip_vpu_of_init(struct rockchip_vpu_dev *vpu)
 		return ret;
 	}
 
-	/* decoder */
 	irq_dec = platform_get_irq_byname(vpu->pdev, "vdpu");
 	if (irq_dec <= 0) {
 		dev_err(vpu->dev, "could not get vdpu IRQ\n");
@@ -146,6 +144,65 @@ int rockchip_vpu_of_init(struct rockchip_vpu_dev *vpu)
 	}
 
 	ret = devm_request_threaded_irq(vpu->dev, irq_dec, NULL, rk3288_vdpu_irq,
+					IRQF_ONESHOT, dev_name(vpu->dev), vpu);
+	if (ret) {
+		dev_err(vpu->dev, "could not request vdpu IRQ\n");
+		return ret;
+	}
+
+	return 0;
+}
+
+int rockchip_vdec_of_init(struct rockchip_vpu_dev *vpu)
+{
+	struct resource *res;
+	int irq_dec;
+	int ret = 0;
+
+	vpu->aclk = devm_clk_get(vpu->dev, "aclk_vdu");
+	if (IS_ERR(vpu->aclk)) {
+		dev_err(vpu->dev, "failed to get aclk\n");
+		return PTR_ERR(vpu->aclk);
+	}
+
+	vpu->hclk = devm_clk_get(vpu->dev, "hclk_vdu");
+	if (IS_ERR(vpu->hclk)) {
+		dev_err(vpu->dev, "failed to get hclk\n");
+		return PTR_ERR(vpu->hclk);
+	}
+
+	vpu->sclk_cabac = devm_clk_get(vpu->dev, "sclk_cabac");
+	if (IS_ERR(vpu->sclk_cabac)) {
+		dev_err(vpu->dev, "failed to get sclk_cabac\n");
+		return PTR_ERR(vpu->sclk_cabac);
+	}
+
+	vpu->sclk_core = devm_clk_get(vpu->dev, "sclk_core");
+	if (IS_ERR(vpu->sclk_core)) {
+		dev_err(vpu->dev, "failed to get sclk_core\n");
+		return PTR_ERR(vpu->sclk_core);
+	}
+
+	res = platform_get_resource(vpu->pdev, IORESOURCE_MEM, 0);
+	vpu->base = devm_ioremap_resource(vpu->dev, res);
+	if (IS_ERR(vpu->base))
+		return PTR_ERR(vpu->base);
+
+	vpu->dec_base = vpu->base + vpu->variant->dec_offset;
+
+	ret = dma_set_coherent_mask(vpu->dev, DMA_BIT_MASK(32));
+	if (ret) {
+		dev_err(vpu->dev, "could not set DMA coherent mask\n");
+		return ret;
+	}
+
+	irq_dec = platform_get_irq_byname(vpu->pdev, "vdpu");
+	if (irq_dec <= 0) {
+		dev_err(vpu->dev, "could not get vdpu IRQ\n");
+		return -ENXIO;
+	}
+
+	ret = devm_request_threaded_irq(vpu->dev, irq_dec, NULL, rk3399_vdec_irq,
 					IRQF_ONESHOT, dev_name(vpu->dev), vpu);
 	if (ret) {
 		dev_err(vpu->dev, "could not request vdpu IRQ\n");
@@ -168,6 +225,24 @@ void rockchip_vpu_clk_enable(struct rockchip_vpu_dev *vpu, int enable)
 		 */
 		clk_set_rate(vpu->aclk, 400*1000*1000);
 	} else  {
+		clk_disable_unprepare(vpu->hclk);
+		clk_disable_unprepare(vpu->aclk);
+	}
+
+}
+
+void rockchip_vdec_clk_enable(struct rockchip_vpu_dev *vpu, int enable)
+{
+	if (enable) {
+		clk_prepare_enable(vpu->aclk);
+		clk_prepare_enable(vpu->hclk);
+		clk_prepare_enable(vpu->sclk_cabac);
+		clk_prepare_enable(vpu->sclk_core);
+
+		clk_set_rate(vpu->aclk, 300*1000*1000);
+	} else  {
+		clk_disable_unprepare(vpu->sclk_core);
+		clk_disable_unprepare(vpu->sclk_cabac);
 		clk_disable_unprepare(vpu->hclk);
 		clk_disable_unprepare(vpu->aclk);
 	}

@@ -303,7 +303,7 @@ static const struct file_operations sPVRFileOps =
 
 struct drm_driver sPVRDRMDriver =
 {
-	.driver_features	= DRIVER_MODESET | DRIVER_RENDER,
+	.driver_features	= DRIVER_RENDER,
 
 	.dev_priv_size		= 0,
 	.load			= PVRSRVDRMLoad,

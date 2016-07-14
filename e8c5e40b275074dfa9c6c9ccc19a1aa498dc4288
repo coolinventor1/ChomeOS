@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a80ec12_4ae61321",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-14T07:56:11Z",
+      "side": 1,
+      "message": "This isn\u0027t exactly the patch that landed upstream.\nThe upstream version does not have the ().\n\nNext time, please follow dtor\u0027s instructions, and actually do the \"git cherry-pick -x -s \u003cupstream-sha\u003e\".",
+      "range": {
+        "startLine": 861,
+        "startChar": 15,
+        "endLine": 861,
+        "endChar": 35
+      },
+      "revId": "e8c5e40b275074dfa9c6c9ccc19a1aa498dc4288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

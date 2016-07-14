@@ -655,8 +655,25 @@ static const struct rockchip_vpu_variant rk3288_vpu_variant = {
 	.clk_enable = rockchip_vpu_clk_enable,
 };
 
+static const struct rockchip_vpu_variant rk3399_vdec_variant = {
+	.name = ROCKCHIP_VDEC_NAME,
+	.enc_offset = 0x0,
+	.enc_reg_num = 0,
+	.dec_offset = 0x0,
+	.dec_reg_num = 77,
+	.has_encoder = 0,
+	.has_decoder = 1,
+	.needs_enc_after_dec_war = 0,
+	.enc_fmts = NULL,
+	.dec_fmts = NULL,
+	.mode_ops = NULL,
+	.of_init = rockchip_vdec_of_init,
+	.clk_enable = rockchip_vdec_clk_enable,
+};
+
 static const struct of_device_id of_rockchip_vpu_match[] = {
 	{ .compatible = "rockchip,rk3288-vpu", .data = &rk3288_vpu_variant, },
+	{ .compatible = "rockchip,rk3399-vdec", .data = &rk3399_vdec_variant, },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, of_rockchip_vpu_match);

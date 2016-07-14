@@ -22,6 +22,30 @@
       "revId": "5c49fe65efb34ef8d926f3989c212fab85d42602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a83a81d_5907cf6f",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-14T21:03:31Z",
+      "side": 1,
+      "message": "Yes, because it makes sure that the code compiles. The compiler will then take it out anyway because it is not used.\n\nOf course, that is one of those philosophical discussions which never ends, so I am sure that some maintainers prefer #ifdef. I am in the __maybe_unused camp ...",
+      "parentUuid": "faab189c_328758c4",
+      "range": {
+        "startLine": 522,
+        "startChar": 11,
+        "endLine": 522,
+        "endChar": 25
+      },
+      "revId": "5c49fe65efb34ef8d926f3989c212fab85d42602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

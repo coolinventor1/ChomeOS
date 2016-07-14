@@ -103,9 +103,8 @@ struct rk3288_vpu_vp8e_buf_data {
 
 /**
  * struct rk3288_vpu_buf - Private data related to each VB2 buffer.
- * @list:		List head for queuing in buffer queue.
  * @b:			Pointer to related VB2 buffer.
- * @flags:		Buffer state. See enum rk3288_vpu_buf_flags.
+ * @list:		List head for queuing in buffer queue.
  */
 struct rk3288_vpu_buf {
 	struct vb2_v4l2_buffer b;

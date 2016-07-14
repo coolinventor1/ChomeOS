@@ -182,6 +182,7 @@ struct rockchip_vpu_hw_ctx {
 };
 
 extern const struct rockchip_vpu_variant rk3288_vpu_variant;
+extern const struct rockchip_vpu_variant rk3399_vdec_variant;
 
 void rockchip_vpu_watchdog(struct work_struct *work);
 void rockchip_vpu_power_on(struct rockchip_vpu_dev *vpu);

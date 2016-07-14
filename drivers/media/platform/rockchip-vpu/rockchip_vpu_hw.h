@@ -182,6 +182,7 @@ struct rockchip_vpu_hw_ctx {
 };
 
 extern const struct rockchip_vpu_variant rk3288_vpu_variant;
+extern const struct rockchip_vpu_variant rk3399_vdec_variant;
 
 void rockchip_vpu_watchdog(struct work_struct *work);
 void rockchip_vpu_power_on(struct rockchip_vpu_dev *vpu);
@@ -223,5 +224,13 @@ const struct rk3288_vp8e_reg_params *rk3288_vpu_vp8e_get_dummy_params(void);
 
 void rk3288_vpu_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
+
+/* Ops for rk3399 vdec */
+int rk3399_vdec_hw_probe(struct rockchip_vpu_dev *vpu);
+void rk3399_vdec_clk_enable(struct rockchip_vpu_dev *vpu);
+void rk3399_vdec_clk_disable(struct rockchip_vpu_dev *vpu);
+
+irqreturn_t rk3399_vdec_irq(int irq, void *dev_id);
+void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx);
 
 #endif /* ROCKCHIP_VPU_HW_H_ */

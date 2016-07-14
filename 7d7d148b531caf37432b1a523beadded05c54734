@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_ea3c27b1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-14T05:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_2a00ff66",
+      "revId": "7d7d148b531caf37432b1a523beadded05c54734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ec12_aaeb0faa",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 10
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-13T08:03:49Z",
       "side": 1,
       "message": "Missing power-domains.\n\nAlso we need to make the iommu driver handles clocks properly, so clocks should be listed here as well.",
+      "revId": "7d7d148b531caf37432b1a523beadded05c54734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_0a6b3ba1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-14T05:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_aaeb0faa",
       "revId": "7d7d148b531caf37432b1a523beadded05c54734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1a80ec12_2a70ff88",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-14T05:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_cae843b0",
+      "revId": "7d7d148b531caf37432b1a523beadded05c54734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ec12_eae507d7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 10
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-13T08:03:49Z",
       "side": 1,
       "message": "Same comments as for the first iommu.",
+      "revId": "7d7d148b531caf37432b1a523beadded05c54734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_4a6533ca",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-14T05:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_eae507d7",
       "revId": "7d7d148b531caf37432b1a523beadded05c54734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

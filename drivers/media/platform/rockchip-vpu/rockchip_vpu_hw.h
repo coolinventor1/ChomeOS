@@ -193,6 +193,9 @@ void rockchip_vpu_irq_done(struct rockchip_vpu_dev *vpu);
 int rockchip_vpu_of_init(struct rockchip_vpu_dev *vpu);
 void rockchip_vpu_clk_enable(struct rockchip_vpu_dev *vpu, int enable);
 
+int rockchip_vdec_of_init(struct rockchip_vpu_dev *vpu);
+void rockchip_vdec_clk_enable(struct rockchip_vpu_dev *vpu, int enable);
+
 /* Ops for rk3288 vpu */
 irqreturn_t rk3288_vepu_irq(int irq, void *dev_id);
 irqreturn_t rk3288_vdpu_irq(int irq, void *dev_id);
@@ -219,5 +222,9 @@ const struct rockchip_reg_params *rk3288_vpu_vp8e_get_dummy_params(void);
 
 void rk3288_vpu_vp8e_assemble_bitstream(struct rockchip_vpu_ctx *ctx,
 					struct rockchip_vpu_buf *dst_buf);
+
+/* Ops for rk3399 vdec */
+irqreturn_t rk3399_vdec_irq(int irq, void *dev_id);
+void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx);
 
 #endif /* ROCKCHIP_VPU_HW_H_ */

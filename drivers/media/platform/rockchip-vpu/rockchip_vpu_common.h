@@ -37,6 +37,7 @@
 #include "rockchip_vpu_hw.h"
 
 #define ROCKCHIP_VPU_NAME		"rockchip-vpu"
+#define ROCKCHIP_VDEC_NAME		"rockchip-vdec"
 
 #define V4L2_CID_CUSTOM_BASE		(V4L2_CID_USER_BASE | 0x1000)
 
@@ -86,14 +87,18 @@ struct rockchip_vpu_variant {
  * enum rockchip_vpu_codec_mode - codec operating mode.
  * @RK_VPU_CODEC_NONE:	No operating mode. Used for RAW video formats.
  * @RK_VPU_CODEC_H264D:	H264 decoder.
+ * @RK_VPU_CODEC_H264E:	H264 encoder.
  * @RK_VPU_CODEC_VP8D:	VP8 decoder.
  * @RK_VPU_CODEC_VP8E:	VP8 encoder.
+ * @RK_VPU_CODEC_VP9D:	VP9 decoder.
  */
 enum rockchip_vpu_codec_mode {
 	RK_VPU_CODEC_NONE = -1,
 	RK_VPU_CODEC_H264D,
+	RK_VPU_CODEC_H264E,
 	RK_VPU_CODEC_VP8D,
-	RK_VPU_CODEC_VP8E
+	RK_VPU_CODEC_VP8E,
+	RK_VPU_CODEC_VP9D,
 };
 
 /**
@@ -168,6 +173,8 @@ enum rockchip_vpu_state {
  *			(for allocations with kernel mapping).
  * @aclk:		Handle of ACLK clock.
  * @hclk:		Handle of HCLK clock.
+ * @sclk_cabac:		Handle of SCLK CA clock.
+ * @sclk_core:		Handle of SCLK CORE clock.
  * @base:		Mapped address of VPU registers.
  * @enc_base:		Mapped address of VPU encoder register for convenience.
  * @dec_base:		Mapped address of VPU decoder register for convenience.
@@ -196,6 +203,8 @@ struct rockchip_vpu_dev {
 	void *alloc_ctx_vm;
 	struct clk *aclk;
 	struct clk *hclk;
+	struct clk *sclk_cabac;
+	struct clk *sclk_core;
 	void __iomem *base;
 	void __iomem *enc_base;
 	void __iomem *dec_base;

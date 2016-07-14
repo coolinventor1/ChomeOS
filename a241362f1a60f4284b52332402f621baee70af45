@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a80ec12_67c4f272",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-14T16:28:52Z",
+      "side": 1,
+      "message": "vpu_debug_leave(), please prepare another CL to fix it.",
+      "revId": "a241362f1a60f4284b52332402f621baee70af45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_4ad293de",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-14T16:28:52Z",
+      "side": 1,
+      "message": "Double release? Remove this line? Please fix it in another CL.",
+      "revId": "a241362f1a60f4284b52332402f621baee70af45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_aa5b0f0c",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-14T16:28:52Z",
+      "side": 1,
+      "message": "ret \u003d -EINVAL;",
+      "revId": "a241362f1a60f4284b52332402f621baee70af45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a80ec12_2a2c7f9e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8e.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-14T16:28:52Z",
+      "side": 1,
+      "message": "So the first gap is of the same size of |hdr|?",
+      "revId": "a241362f1a60f4284b52332402f621baee70af45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

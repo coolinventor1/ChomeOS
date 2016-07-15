@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "da3814b3_adc9dd8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-15T08:28:13Z",
+      "side": 1,
+      "message": "Please rename the subject, e.g. FROMLIST: drm/mediatek: fix the frequency error for 4K support.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "6d28d8ccd47dcf12cef08a74026429f4ac113985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_2dededf6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

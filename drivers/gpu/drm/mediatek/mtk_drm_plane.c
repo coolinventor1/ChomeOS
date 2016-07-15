@@ -145,8 +145,8 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		.y2 = state->base.crtc_y + state->base.crtc_h,
 	};
 	struct drm_rect clip = { 0, };
-	unsigned int pitch, format, addr;
-	int x, y;
+	unsigned int pitch, format, addr, depth;
+	int x, y, bpp;
 
 	if (!crtc || WARN_ON(!plane->state->fb))
 		return;
@@ -160,12 +160,13 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	addr = mtk_gem->dma_addr;
 	pitch = plane->state->fb->pitches[0];
 	format = plane->state->fb->pixel_format;
+	drm_fb_get_bpp_depth(format, &depth, &bpp);
 
 	x = plane->state->crtc_x;
 	y = plane->state->crtc_y;
 
 	if (x < 0) {
-		addr -= x * 4;
+		addr -= x * bpp / 8;
 		x = 0;
 	}
 

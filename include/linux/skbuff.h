@@ -586,18 +586,19 @@ struct sk_buff {
 	__u8			no_fcs:1;
 	/* Indicates the inner headers are valid in the skbuff. */
 	__u8			encapsulation:1;
+	__u8			fast_forwarded:1;
 	__u8			encap_hdr_csum:1;
 	__u8			csum_valid:1;
 	__u8			csum_complete_sw:1;
 	__u8			csum_level:2;
-	__u8			csum_bad:1;
 
+	__u8			csum_bad:1;
 #ifdef CONFIG_IPV6_NDISC_NODETYPE
 	__u8			ndisc_nodetype:2;
 #endif
 	__u8			ipvs_property:1;
 	__u8			inner_protocol_type:1;
-	/* 4 or 6 bit hole */
+	/* 3 or 5 bit hole */
 
 #ifdef CONFIG_NET_SCHED
 	__u16			tc_index;	/* traffic control index */
@@ -616,6 +617,9 @@ struct sk_buff {
 	__u32			priority;
 	int			skb_iif;
 	__u32			hash;
+#ifdef CONFIG_NF_FLOW_COOKIE
+	__u32			flow_cookie;
+#endif
 	__be16			vlan_proto;
 	__u16			vlan_tci;
 #ifdef CONFIG_NET_RX_BUSY_POLL

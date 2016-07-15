@@ -16,6 +16,24 @@
       "revId": "dee3d16eb715c6d7c2189ecaf1c681c4bbdac20d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faca38dd_6d3f0614",
+        "filename": "include/uapi/linux/Kbuild",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-07-15T22:04:08Z",
+      "side": 1,
+      "message": "poor merging, thanks!",
+      "parentUuid": "faca38dd_2deceec1",
+      "revId": "dee3d16eb715c6d7c2189ecaf1c681c4bbdac20d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -165,7 +165,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	y = plane->state->crtc_y;
 
 	if (x < 0) {
-		addr -= x * 4;
+		addr -= x * drm_format_plane_cpp(format, 0);
 		x = 0;
 	}
 

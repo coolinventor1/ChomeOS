@@ -34,6 +34,24 @@
       "revId": "c053194f8462fecb5833f98b78250eb913d481f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "faca38dd_f0ef4d87",
+        "filename": "drivers/cpufreq/cpufreq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-07-15T23:52:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad6900d_7b1e385b",
+      "revId": "c053194f8462fecb5833f98b78250eb913d481f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

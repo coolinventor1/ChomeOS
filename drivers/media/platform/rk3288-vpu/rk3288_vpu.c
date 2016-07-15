@@ -599,7 +599,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
 	if (ret) {
 		v4l2_err(&vpu->v4l2_dev, "Failed to register video device\n");
-		video_device_release(vfd);
 		goto err_enc_reg;
 	}
 

@@ -34,6 +34,24 @@
       "revId": "05e54e1c36e67e22e5316996640cd723525118de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba20c083_e4693aa6",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 6384,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-07-15T17:10:33Z",
+      "side": 1,
+      "message": "I think you should leave them as BUG_ON().  I\u0027m not sure if the tests in the commit queue fail if a board spits a WARN on dmesg, but I\u0027d rather have these fail as soon and loud as possible.",
+      "parentUuid": "1a80ec12_27475a42",
+      "revId": "05e54e1c36e67e22e5316996640cd723525118de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

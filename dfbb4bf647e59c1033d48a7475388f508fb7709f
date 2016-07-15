@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faca38dd_35f0bace",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-15T17:56:48Z",
+      "side": 1,
+      "message": "You\u0027re using the \u0026spi2 phandle, but saying it\u0027s bus1? That\u0027s not right... Also, this is a really old kernel. When you rebase to ToT, this collides with the TPM node. Choose a different node for testing. (Like something that\u0027s not wired up...) Anyway, I fixed this up locally.",
+      "range": {
+        "startLine": 630,
+        "startChar": 32,
+        "endLine": 630,
+        "endChar": 33
+      },
+      "revId": "dfbb4bf647e59c1033d48a7475388f508fb7709f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

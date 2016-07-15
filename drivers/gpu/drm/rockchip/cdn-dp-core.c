@@ -533,6 +533,29 @@ static int cdn_dp_get_cap_lanes(struct cdn_dp_device *dp,
 	return lanes;
 }
 
+static int cdn_dp_phy_power_ctrl(struct cdn_dp_device *dp, u8 id, bool enable)
+{
+	struct phy *phy = dp->phy[id];
+	int power_count = phy->power_count;
+	int new_count = enable ? power_count + 1 : power_count - 1;
+	int ret;
+
+	while (phy->power_count > 0) {
+		ret = phy_power_off(phy);
+		if (ret)
+			return ret;
+	}
+
+	while (phy->power_count < new_count) {
+		ret = phy_power_on(phy);
+		if (ret)
+			return ret;
+	}
+
+	dp->phy_status[id] = enable;
+	return 0;
+}
+
 static int cdn_dp_pd_event(struct notifier_block *nb,
 			   unsigned long event, void *priv)
 {
@@ -563,31 +586,28 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	int ret;
 
 	dp->cap_lanes[id] = cdn_dp_get_cap_lanes(dp, dp->extcon[id]);
+
 	if (dp->cap_lanes[id] == old_cap_lanes)
 		return;
 
-	/* if phy is on, need reset it when dp lanes count is changed */
-	if (dp->phy_status[id]) {
-		ret = phy_power_off(dp->phy[id]);
-		if (ret) {
-			dev_err(dp->dev, "phy power off failed: %d", ret);
-			goto err_phy_power_off;
+	if (!dp->cap_lanes[id]) {
+		cdn_dp_phy_power_ctrl(dp, id, 0);
+		for (i = 0; i < dp->max_phy; i++) {
+			if (dp->phy_status[i] == 1)
+				return;
 		}
-		dp->phy_status[id] = 0;
+
+		dp->hpd_status = connector_status_disconnected;
+		drm_helper_hpd_irq_event(dp->drm_dev);
+		return;
 	}
 
 	/* if other phy is running, do not touch the hpd_status, and return */
 	for (i = 0; i < dp->max_phy; i++) {
 		if (dp->phy_status[i] == 1) {
 			dev_warn(dp->dev, "busy, phy[%d] is running", i);
-			goto err_phy_power_off;
+			goto err_phy_power_ctrl;
 		}
-	}
-
-	if (!dp->cap_lanes[id]) {
-		dp->hpd_status = connector_status_disconnected;
-		drm_helper_hpd_irq_event(dp->drm_dev);
-		return;
 	}
 
 	if (!dp->fw_loaded) {
@@ -603,23 +623,19 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 			dev_warn(dp->dev, "retry to request firmware in %d\n",
 				 dp->fw_wait);
 			dp->fw_wait *= 2;
-			goto err_phy_power_off;
+			goto err_phy_power_ctrl;
 		} else if (ret) {
 			dev_err(dp->dev, "failed to request firmware: %d\n",
 				ret);
-			goto err_phy_power_off;
+			goto err_phy_power_ctrl;
 		}
 	}
 
-	ret = phy_power_on(dp->phy[id]);
+	ret = cdn_dp_phy_power_ctrl(dp, id, 1);
 	if (ret) {
-		dev_err(dp->dev, "phy power on failed: %d", ret);
-		if (!dp->fw_loaded)
-			release_firmware(dp->fw);
-		goto err_phy_power_off;
+		dev_err(dp->dev, "phy power on failed: %d\n", ret);
+		goto err_phy_power_ctrl;
 	}
-
-	dp->phy_status[id] = 1;
 
 	if (!dp->fw_loaded) {
 		ret = cdn_dp_firmware_init(dp);
@@ -662,13 +678,10 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	}
 
 err_firmware:
-	ret = phy_power_off(dp->phy[id]);
+	ret = cdn_dp_phy_power_ctrl(dp, id, 0);
 	if (ret)
 		dev_err(dp->dev, "phy power off failed: %d", ret);
-	else
-		dp->phy_status[id] = 0;
-
-err_phy_power_off:
+err_phy_power_ctrl:
 	dp->cap_lanes[id] = 0;
 }
 
@@ -740,8 +753,10 @@ static int cdn_dp_bind(struct device *dev, struct device *master,
 			return ret;
 		}
 
-		dp->port_id = i;
-		schedule_delayed_work(&dp->event_wq, 0);
+		if (extcon_get_cable_state_(dp->extcon[i], EXTCON_DISP_DP)) {
+			dp->port_id = i;
+			schedule_delayed_work(&dp->event_wq, 0);
+		}
 	}
 
 	return 0;

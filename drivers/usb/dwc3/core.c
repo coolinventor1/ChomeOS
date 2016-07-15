@@ -47,6 +47,7 @@
 #include "io.h"
 
 #include "debug.h"
+#include <linux/extcon.h>
 
 /* -------------------------------------------------------------------------- */
 
@@ -812,6 +813,200 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
 	}
 }
 
+/* Returns true if the controller is capable of DRD. */
+bool dwc3_hw_is_drd(struct dwc3 *dwc)
+{
+	u32 op_mode = DWC3_GHWPARAMS0_USB3_MODE(dwc->hwparams.hwparams0);
+
+	return (op_mode == DWC3_GHWPARAMS0_USB3_DRD);
+}
+
+bool dwc3_force_mode(struct dwc3 *dwc, u32 mode)
+{
+	u32			reg;
+	unsigned long		flags;
+	struct usb_hcd          *hcd;
+
+	/*
+	 * Force mode has no effect if the hardware is not drd mode.
+	 */
+	if (!dwc3_hw_is_drd(dwc))
+		return false;
+	/*
+	 * If dr_mode is either peripheral or host only, there is no
+	 * need to ever force the mode to the opposite mode.
+	 */
+	if (WARN_ON(mode == DWC3_GCTL_PRTCAP_DEVICE &&
+		    dwc->dr_mode == USB_DR_MODE_HOST))
+		return false;
+
+	if (WARN_ON(mode == DWC3_GCTL_PRTCAP_HOST &&
+		    dwc->dr_mode == USB_DR_MODE_PERIPHERAL))
+		return false;
+
+	reg = dwc3_readl(dwc->regs, DWC3_GCTL);
+	if (DWC3_GCTL_PRTCAP(reg) == mode)
+		return false;
+
+	hcd = dev_get_drvdata(&dwc->xhci->dev);
+
+	switch (mode) {
+	case DWC3_GCTL_PRTCAP_DEVICE:
+		if (hcd->state != HC_STATE_HALT) {
+			usb_remove_hcd(hcd->shared_hcd);
+			usb_remove_hcd(hcd);
+		}
+
+		spin_lock_irqsave(&dwc->lock, flags);
+		dwc3_set_mode(dwc, mode);
+		dwc3_gadget_restart(dwc, true);
+		spin_unlock_irqrestore(&dwc->lock, flags);
+
+		break;
+	case DWC3_GCTL_PRTCAP_HOST:
+		spin_lock_irqsave(&dwc->lock, flags);
+		dwc3_gadget_restart(dwc, false);
+		dwc3_set_mode(dwc, mode);
+		spin_unlock_irqrestore(&dwc->lock, flags);
+
+		if (hcd->state == HC_STATE_HALT) {
+			usb_add_hcd(hcd, hcd->irq, IRQF_SHARED);
+			usb_add_hcd(hcd->shared_hcd, hcd->irq, IRQF_SHARED);
+		}
+
+		break;
+	default:
+		/* do nothing  */
+		break;
+	}
+
+	return true;
+}
+
+static void rockchip_otg_extcon_evt_worker(struct work_struct *work)
+{
+	struct dwc3 *dwc =
+		container_of(work, struct dwc3, cable.work);
+	struct extcon_dev *edev = dwc->cable.edev;
+	struct usb_hcd	*hcd;
+	unsigned long	flags;
+	int		ret;
+	u32		reg;
+
+	if (extcon_get_cable_state_(edev, EXTCON_USB) > 0) {
+		dev_info(dwc->dev, "USB peripheral connected\n");
+
+		if  (dwc->cable.connected)
+			return;
+
+		/*
+		 * If dr_mode is host only, never to set
+		 * the mode to the peripheral mode.
+		 */
+		if (WARN_ON(dwc->dr_mode == USB_DR_MODE_HOST))
+			return;
+
+		ret = phy_power_on(dwc->usb2_generic_phy);
+		if (ret < 0)
+			return;
+
+		ret = phy_power_on(dwc->usb3_generic_phy);
+		if (ret < 0)
+			return;
+
+		spin_lock_irqsave(&dwc->lock, flags);
+		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
+		dwc3_gadget_restart(dwc, true);
+		spin_unlock_irqrestore(&dwc->lock, flags);
+
+		dwc->cable.connected = true;
+	} else if (extcon_get_cable_state_(edev, EXTCON_USB_HOST) > 0) {
+		dev_info(dwc->dev, "USB HOST connected\n");
+
+		if (dwc->cable.connected)
+			return;
+
+		/*
+		 * If dr_mode is device only, never to
+		 * set the mode to the host mode.
+		 */
+		if (WARN_ON(dwc->dr_mode == USB_DR_MODE_PERIPHERAL))
+			return;
+
+		ret = phy_power_on(dwc->usb2_generic_phy);
+		if (ret < 0)
+			return;
+
+		ret = phy_power_on(dwc->usb3_generic_phy);
+		if (ret < 0)
+			return;
+
+		hcd = dev_get_drvdata(&dwc->xhci->dev);
+
+		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
+
+		if (hcd->state == HC_STATE_HALT) {
+			usb_add_hcd(hcd, hcd->irq, IRQF_SHARED);
+			usb_add_hcd(hcd->shared_hcd, hcd->irq, IRQF_SHARED);
+		}
+
+		dwc->cable.connected = true;
+	} else {
+		dev_info(dwc->dev, "USB unconnected\n");
+
+		if (!dwc->cable.connected)
+			return;
+
+		reg = dwc3_readl(dwc->regs, DWC3_GCTL);
+
+		if (DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_DEVICE ||
+		    DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_OTG) {
+			spin_lock_irqsave(&dwc->lock, flags);
+			dwc3_gadget_restart(dwc, false);
+			spin_unlock_irqrestore(&dwc->lock, flags);
+		}
+
+		if (DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_HOST ||
+		    DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_OTG) {
+			hcd = dev_get_drvdata(&dwc->xhci->dev);
+
+			if (hcd->state != HC_STATE_HALT) {
+				usb_remove_hcd(hcd->shared_hcd);
+				usb_remove_hcd(hcd);
+			}
+		}
+
+		switch (dwc->dr_mode) {
+		case USB_DR_MODE_PERIPHERAL:
+			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
+			break;
+		case USB_DR_MODE_HOST:
+			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
+			break;
+		case USB_DR_MODE_OTG:
+			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_OTG);
+			break;
+		default:
+			return;
+		}
+
+		phy_power_off(dwc->usb2_generic_phy);
+		phy_power_off(dwc->usb3_generic_phy);
+
+		dwc->cable.connected = false;
+	}
+}
+
+static int dwc3_rockchip_otg_notifier(struct notifier_block *nb,
+				      unsigned long event, void *ptr)
+{
+	struct  dwc3 *dwc =
+		container_of(nb, struct dwc3, cable.nb);
+	schedule_work(&dwc->cable.work);
+
+	return NOTIFY_DONE;
+}
+
 #define DWC3_ALIGN_MASK		(16 - 1)
 
 static int dwc3_probe(struct platform_device *pdev)
@@ -824,6 +1019,7 @@ static int dwc3_probe(struct platform_device *pdev)
 	u8			tx_de_emphasis;
 	u8			hird_threshold;
 	u32			fladj = 0;
+	struct extcon_dev	*edev;
 
 	int			ret;
 
@@ -837,6 +1033,46 @@ static int dwc3_probe(struct platform_device *pdev)
 	dwc = PTR_ALIGN(mem, DWC3_ALIGN_MASK + 1);
 	dwc->mem = mem;
 	dwc->dev = dev;
+
+	if (device_property_read_bool(dev, "extcon")) {
+		edev = extcon_get_edev_by_phandle(dev, 0);
+		if (IS_ERR(edev)) {
+			if (PTR_ERR(edev) != -EPROBE_DEFER)
+				dev_err(dev, "couldn't get extcon device\n");
+			return PTR_ERR(edev);
+		}
+
+		/* Register for extcon notification */
+		INIT_WORK(&dwc->cable.work, rockchip_otg_extcon_evt_worker);
+		dwc->cable.nb.notifier_call = dwc3_rockchip_otg_notifier;
+
+		ret = extcon_register_notifier(edev, EXTCON_USB,
+					       &dwc->cable.nb);
+		if (ret < 0) {
+			dev_err(dev, "failed to register notifier for USB\n");
+			return ret;
+		}
+
+		ret = extcon_register_notifier(edev, EXTCON_USB_HOST,
+					       &dwc->cable.nb);
+		if (ret < 0) {
+			dev_err(dev, "failed to register notifier for USB HOST\n");
+			extcon_unregister_notifier(edev, EXTCON_USB,
+						   &dwc->cable.nb);
+			return ret;
+		}
+
+		dwc->cable.edev = edev;
+		/*
+		 * cable.connected flag is used for otg device/host
+		 * connect status, true means connection and false
+		 * means disconnection. However, we initialize the
+		 * cable.connected with true, though nothing connect
+		 * with the usb port. It aims to do phy power off
+		 * and disable controller in cable.work.
+		 */
+		dwc->cable.connected = true;
+	}
 
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
 	if (!res) {
@@ -1061,6 +1297,7 @@ static int dwc3_probe(struct platform_device *pdev)
 
 	usb_phy_set_suspend(dwc->usb2_phy, 0);
 	usb_phy_set_suspend(dwc->usb3_phy, 0);
+
 	ret = phy_power_on(dwc->usb2_generic_phy);
 	if (ret < 0)
 		goto err2;
@@ -1084,6 +1321,9 @@ static int dwc3_probe(struct platform_device *pdev)
 		dev_err(dev, "failed to initialize debugfs\n");
 		goto err6;
 	}
+
+	if (dwc->cable.edev)
+		schedule_work(&dwc->cable.work);
 
 	pm_runtime_allow(dev);
 

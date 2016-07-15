@@ -630,7 +630,7 @@ static int tcphy_dp_init(struct rockchip_typec_phy *tcphy)
 				 val, val & BIT(4), 1000, PHY_MODE_SET_TIMEOUT);
 	if (ret < 0) {
 		dev_err(tcphy->dev, "failed to wait TCPHY enter A0\n");
-		return ret;
+		return -EPROBE_DEFER;
 	}
 
 	return 0;
@@ -671,6 +671,7 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
 	reset_control_deassert(tcphy->tcphy_rst);
 
 	tcphy_lanes_config(tcphy);
+	msleep(100);
 
 	tcphy_cfg_pin_assign(tcphy);
 
@@ -715,7 +716,7 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(_phy);
 	struct extcon_dev *edev = tcphy->extcon;
-	bool plugged, pin_assign, dfp, ufp, dp;
+	bool pin_assign, dfp, ufp, dp;
 	u8 mode;
 	int ret;
 
@@ -723,24 +724,17 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 	dfp = extcon_get_cable_state_(edev, EXTCON_USB_HOST);
 	dp = extcon_get_cable_state_(edev, EXTCON_DISP_DP);
 
-	plugged = ufp | dfp | dp;
-
-	if (!plugged) {
-		dev_err(tcphy->dev, "Nothing plugged in\n");
-		return -EINVAL;
-	}
+	mode = MODE_DFP_USB;
 
 	pin_assign = extcon_get_cable_state_(edev, EXTCON_TYPEC_PIN_ASSIGN);
 	tcphy->flip = extcon_get_cable_state_(edev, EXTCON_TYPEC_POLARITY);
 
 	if (ufp) {
 		mode = MODE_UFP_USB;
-	} else if (dfp && !dp) {
-		mode = MODE_DFP_USB;
 	} else if (dfp && dp) {
 		mode = MODE_DFP_USB | MODE_DFP_DP;
 		tcphy->pin_assign = pin_assign ? PIN_ASSIGN_D : PIN_ASSIGN_B;
-	} else {
+	} else if (dp) {
 		mode = MODE_DFP_DP;
 		tcphy->pin_assign = pin_assign ? PIN_ASSIGN_C : PIN_ASSIGN_A;
 	}
@@ -754,16 +748,20 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 		     DPTX_HPD_SEL_MASK | DPTX_HPD_DEL);
 
 	ret = tcphy_phy_init(tcphy);
-	if (ret)
+	if (ret) {
+		tcphy->mode = MODE_DISCONNECT;
 		return ret;
+	}
 
 	if (mode & (MODE_UFP_USB | MODE_DFP_USB))
 		tcphy_usb3_init(tcphy);
 
 	if (mode & MODE_DFP_DP) {
 		ret = tcphy_dp_init(tcphy);
-		if (ret)
+		if (ret) {
+			tcphy->mode = MODE_DISCONNECT;
 			return ret;
+		}
 
 		regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
 			     DPTX_HPD_SEL_MASK | DPTX_HPD_SEL);

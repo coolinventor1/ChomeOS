@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_ad6f1daa",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-15T05:51:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_4ad293de",
+      "revId": "a241362f1a60f4284b52332402f621baee70af45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ec12_aa5b0f0c",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_enc.c",
         "patchSetId": 4

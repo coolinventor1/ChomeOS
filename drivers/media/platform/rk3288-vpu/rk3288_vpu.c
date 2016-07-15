@@ -188,7 +188,7 @@ void rk3288_vpu_try_context(struct rk3288_vpu_dev *dev,
 
 	rk3288_vpu_try_run(dev);
 
-	vpu_debug_enter();
+	vpu_debug_leave();
 }
 
 /*

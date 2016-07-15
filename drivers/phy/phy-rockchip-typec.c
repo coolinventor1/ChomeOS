@@ -191,10 +191,13 @@
 #define TX_BIST_CTRL(n)			((0x4140 | ((n) << 9)) << 2)
 #define TX_BIST_UDDWR(n)		((0x4141 | ((n) << 9)) << 2)
 
-#define CLK0_PLL_MASK			0x3
-#define PLL0_DIV1			0
-#define CLK1_PLL_MASK			0x30
-#define PLL1_DIV2			0x30
+/*
+ * Selects which PLL clock will be driven on the analog high speed
+ * clock 0: PLL 0 div 1
+ * clock 1: PLL 1 div 2
+ */
+#define CLK_PLL_CONFIG			0X30
+#define CLK_PLL_MASK			0x33
 
 #define CMN_READY			BIT(0)
 
@@ -304,7 +307,7 @@ struct phy_reg dp_pll_cfg[] = {
 static void tcphy_cfg_24m(struct rockchip_typec_phy *tcphy,
 			  u32 num_lanes)
 {
-	u32 i;
+	u32 i, rdata;
 
 	/*
 	 * cmn_ref_clk_sel = 3, select the 24Mhz for clk parent
@@ -320,21 +323,17 @@ static void tcphy_cfg_24m(struct rockchip_typec_phy *tcphy,
 		writel(0x960, tcphy->base + TX_RCVDET_EN_TMR(i));
 		writel(0x30, tcphy->base + TX_RCVDET_ST_TMR(i));
 	}
+
+	rdata = readl(tcphy->base + CMN_DIAG_HSCLK_SEL);
+	rdata &= ~CLK_PLL_MASK;
+	rdata |= CLK_PLL_CONFIG;
+	writel(rdata, tcphy->base + CMN_DIAG_HSCLK_SEL);
+
 }
 
 static void tcphy_cfg_usb_pll(struct rockchip_typec_phy *tcphy)
 {
-	u16 rdata;
 	u32 i;
-
-	/*
-	 * Selects which PLL clock will be driven on the analog high speed
-	 * clock 0: PLL 0 div 1.
-	 */
-	rdata = readl(tcphy->base + CMN_DIAG_HSCLK_SEL);
-	rdata &= ~CLK0_PLL_MASK;
-	rdata |= PLL0_DIV1;
-	writel(rdata, tcphy->base + CMN_DIAG_HSCLK_SEL);
 
 	/* load the configuration of PLL0 */
 	for (i = 0; i < ARRAY_SIZE(usb_pll_cfg); i++)
@@ -343,21 +342,11 @@ static void tcphy_cfg_usb_pll(struct rockchip_typec_phy *tcphy)
 
 static void tcphy_cfg_dp_pll(struct rockchip_typec_phy *tcphy)
 {
-	u16 rdata;
 	u32 i;
 
 	/* set the default mode to RBR */
 	writel(DP_PLL_CLOCK_ENABLE | DP_PLL_ENABLE | DP_PLL_DATA_RATE_RBR,
 	       tcphy->base + DP_CLK_CTL);
-
-	/*
-	 * Selects which PLL clock will be driven on the analog high speed
-	 * clock 1: PLL 1 div 2.
-	 */
-	rdata = readl(tcphy->base + CMN_DIAG_HSCLK_SEL);
-	rdata &= ~CLK1_PLL_MASK;
-	rdata |= PLL1_DIV2;
-	writel(rdata, tcphy->base + CMN_DIAG_HSCLK_SEL);
 
 	/* load the configuration of PLL1 */
 	for (i = 0; i < ARRAY_SIZE(dp_pll_cfg); i++)
@@ -463,7 +452,6 @@ static void tcphy_lanes_config(struct rockchip_typec_phy *tcphy)
 	case MODE_UFP_USB:
 	case MODE_DFP_USB:
 		tcphy_cfg_usb_pll(tcphy);
-		tcphy_cfg_dp_pll(tcphy);
 		if (tcphy->flip) {
 			tcphy_tx_usb_cfg_lane(tcphy, 3);
 			tcphy_rx_usb_cfg_lane(tcphy, 2);
@@ -630,7 +618,7 @@ static int tcphy_dp_init(struct rockchip_typec_phy *tcphy)
 				 val, val & BIT(4), 1000, PHY_MODE_SET_TIMEOUT);
 	if (ret < 0) {
 		dev_err(tcphy->dev, "failed to wait TCPHY enter A0\n");
-		return ret;
+		return -EPROBE_DEFER;
 	}
 
 	return 0;
@@ -659,10 +647,6 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
 		dev_err(tcphy->dev, "Failed to prepare_enable ref clock\n");
 		goto err_clk_core;
 	}
-
-	reset_control_assert(tcphy->tcphy_rst);
-	reset_control_assert(tcphy->uphy_rst);
-	reset_control_assert(tcphy->pipe_rst);
 
 	/* select external psm clock */
 	property_enable(tcphy, &cfg->external_psm, 1);
@@ -696,6 +680,8 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
 	return 0;
 
 timeout_pma_ready:
+	reset_control_assert(tcphy->tcphy_rst);
+	reset_control_assert(tcphy->uphy_rst);
 	clk_disable_unprepare(tcphy->clk_ref);
 err_clk_core:
 	clk_disable_unprepare(tcphy->clk_core);
@@ -704,18 +690,18 @@ err_clk_core:
 
 static void tcphy_phy_deinit(struct rockchip_typec_phy *tcphy)
 {
-	clk_disable_unprepare(tcphy->clk_core);
-	clk_disable_unprepare(tcphy->clk_ref);
 	reset_control_assert(tcphy->tcphy_rst);
 	reset_control_assert(tcphy->uphy_rst);
 	reset_control_assert(tcphy->pipe_rst);
+	clk_disable_unprepare(tcphy->clk_core);
+	clk_disable_unprepare(tcphy->clk_ref);
 }
 
 static int rockchip_typec_phy_power_on(struct phy *_phy)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(_phy);
 	struct extcon_dev *edev = tcphy->extcon;
-	bool plugged, pin_assign, dfp, ufp, dp;
+	bool dfp, ufp, dp;
 	u8 mode;
 	int ret;
 
@@ -723,26 +709,19 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 	dfp = extcon_get_cable_state_(edev, EXTCON_USB_HOST);
 	dp = extcon_get_cable_state_(edev, EXTCON_DISP_DP);
 
-	plugged = ufp | dfp | dp;
+	mode = MODE_DFP_USB;
+	tcphy->pin_assign = 0;
 
-	if (!plugged) {
-		dev_err(tcphy->dev, "Nothing plugged in\n");
-		return -EINVAL;
-	}
-
-	pin_assign = extcon_get_cable_state_(edev, EXTCON_TYPEC_PIN_ASSIGN);
 	tcphy->flip = extcon_get_cable_state_(edev, EXTCON_TYPEC_POLARITY);
 
 	if (ufp) {
 		mode = MODE_UFP_USB;
-	} else if (dfp && !dp) {
-		mode = MODE_DFP_USB;
 	} else if (dfp && dp) {
 		mode = MODE_DFP_USB | MODE_DFP_DP;
-		tcphy->pin_assign = pin_assign ? PIN_ASSIGN_D : PIN_ASSIGN_B;
-	} else {
+		tcphy->pin_assign = PIN_ASSIGN_D;
+	} else if (dp) {
 		mode = MODE_DFP_DP;
-		tcphy->pin_assign = pin_assign ? PIN_ASSIGN_C : PIN_ASSIGN_A;
+		tcphy->pin_assign = PIN_ASSIGN_C;
 	}
 
 	if (tcphy->mode == mode)
@@ -754,16 +733,21 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 		     DPTX_HPD_SEL_MASK | DPTX_HPD_DEL);
 
 	ret = tcphy_phy_init(tcphy);
-	if (ret)
+	if (ret) {
+		tcphy->mode = MODE_DISCONNECT;
 		return ret;
+	}
 
 	if (mode & (MODE_UFP_USB | MODE_DFP_USB))
 		tcphy_usb3_init(tcphy);
 
 	if (mode & MODE_DFP_DP) {
 		ret = tcphy_dp_init(tcphy);
-		if (ret)
+		if (ret) {
+			tcphy_phy_deinit(tcphy);
+			tcphy->mode = MODE_DISCONNECT;
 			return ret;
+		}
 
 		regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
 			     DPTX_HPD_SEL_MASK | DPTX_HPD_SEL);
@@ -775,6 +759,9 @@ static int rockchip_typec_phy_power_on(struct phy *_phy)
 static int rockchip_typec_phy_power_off(struct phy *_phy)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(_phy);
+
+	if (tcphy->mode == MODE_DISCONNECT)
+		return 0;
 
 	tcphy_phy_deinit(tcphy);
 	tcphy->mode = MODE_DISCONNECT;
@@ -884,6 +871,10 @@ static int tcphy_parse_dt(struct rockchip_typec_phy *tcphy,
 		dev_err(dev, "no tcphy_rst reset control found\n");
 		return PTR_ERR(tcphy->tcphy_rst);
 	}
+
+	reset_control_assert(tcphy->tcphy_rst);
+	reset_control_assert(tcphy->uphy_rst);
+	reset_control_assert(tcphy->pipe_rst);
 
 	return 0;
 }

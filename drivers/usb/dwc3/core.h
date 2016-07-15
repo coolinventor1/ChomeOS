@@ -852,7 +852,12 @@ struct dwc3 {
 	struct dwc3_hwparams	hwparams;
 	struct dentry		*root;
 	struct debugfs_regset32	*regset;
-
+	struct {
+		struct extcon_dev	*edev;
+		bool			connected;
+		struct notifier_block	nb;
+		struct delayed_work	work;
+	} cable;
 	u8			test_mode;
 	u8			test_mode_nr;
 	u8			lpm_nyet_threshold;

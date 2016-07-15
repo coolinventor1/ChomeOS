@@ -58,6 +58,7 @@ struct cros_ec_extcon_info {
 	struct wake_lock wakelock;
 	bool wakelock_held;
 
+	unsigned int dp; /* DisplayPort */
 	unsigned int dr; /* data role */
 	unsigned int pr; /* power role */
 	unsigned int vconn; /* vconn enabled */
@@ -369,7 +370,7 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 
 	info->vconn = vconn;
 
-	if (info->dr != dr || info->pr != pr ||
+	if (info->dr != dr || info->pr != pr || info->dp != dp ||
 	    info->power_type != power_type) {
 		bool host_connected = false, device_connected = false;
 
@@ -378,12 +379,13 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 			cros_ec_usb_role_string(dr));
 		info->dr = dr;
 		info->pr = pr;
+		info->dp = dp;
 		info->power_type = power_type;
 		info->writeable = cros_ec_usb_role_is_writeable(role);
 
 		if (dr == DUAL_ROLE_PROP_DR_DEVICE)
 			device_connected = true;
-		else if (dr == DUAL_ROLE_PROP_DR_HOST)
+		else if (dr == DUAL_ROLE_PROP_DR_HOST && mux)
 			host_connected = true;
 
 		/* Set a wakelock if device is connected, otherwise release */

@@ -144,7 +144,6 @@ static int cdn_dp_mailbox_validate_receive(struct cdn_dp_device *dp,
 
 	if (opcode != header[0] || module_id != header[1] ||
 	    req_size != mbox_size) {
-		dump_stack();
 		dev_err(dp->dev, "mailbox validate failed");
 
 		/*
@@ -623,6 +622,13 @@ int cdn_dp_config_video(struct cdn_dp_device *dp)
 	ret = cdn_dp_reg_write(dp, DP_FRAMER_TU, val);
 	if (ret)
 		return ret;
+
+	/* set the FIFO Buffer size */
+	val = ((mode->clock * (symbol + 1) / 1000) + link_rate);
+	val /= (dp->link.num_lanes * link_rate);
+	val = 8 * (symbol + 1) / bit_per_pix - val;
+	val += 2;
+	ret = cdn_dp_reg_write(dp, DP_VC_TABLE(15), val);
 
 	switch (video->color_depth) {
 	case 6:

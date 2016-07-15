@@ -59,6 +59,17 @@ struct cdn_firmware_header {
 	u32 dram_size; /* size of dram */
 };
 
+struct cdn_dp_port {
+	struct cdn_dp_device *dp;
+	struct notifier_block event_nb;
+	struct delayed_work event_wq;
+	struct extcon_dev *extcon;
+	struct phy *phy;
+	u8 cap_lanes;
+	bool phy_status;
+	u8 id;
+};
+
 struct cdn_dp_device {
 	struct device *dev;
 	struct drm_device *drm_dev;
@@ -73,26 +84,18 @@ struct cdn_dp_device {
 	bool fw_loaded;
 	void __iomem *regs;
 	struct regmap *grf;
-	unsigned int irq;
 	struct clk *core_clk;
 	struct clk *pclk;
 	struct clk *spdif_clk;
 	struct reset_control *spdif_rst;
 	struct audio_info audio_info;
 	struct video_info video_info;
-	struct extcon_dev *extcon[MAX_PHY];
-	struct phy *phy[MAX_PHY];
-	struct notifier_block event_nb;
-	struct delayed_work event_wq;
 	struct drm_dp_link link;
+	struct cdn_dp_port *port[MAX_PHY];
+	u8 ports;
 
-	u8 cap_lanes[MAX_PHY];
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
-	u8 port_id;
-	u8 max_phy;
-	bool phy_status[MAX_PHY];
 	enum drm_connector_status hpd_status;
-
 	int dpms_mode;
 	bool sink_has_audio;
 };

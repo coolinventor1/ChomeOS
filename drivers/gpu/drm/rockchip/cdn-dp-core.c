@@ -162,22 +162,23 @@ static int cdn_dp_connector_mode_valid(struct drm_connector *connector,
 	struct drm_display_info *display_info = &dp->connector.display_info;
 	u32 requested = mode->clock * display_info->bpc * 3 / 1000;
 	u32 sink_max, source_max, rate;
-	u8 lanes, id;
+	u8 lanes, i;
 	u32 actual;
 
-	/* find the running port id */
-	for (id = 0; id < dp->max_phy; id++) {
-		if (dp->phy_status[id] == 1)
+	/* find the running port */
+	for (i = 0; i < dp->ports; i++) {
+		if (dp->port[i]->phy_status == 1) {
+			source_max = dp->port[i]->cap_lanes;
 			break;
+		}
 	}
 
 	sink_max = drm_dp_max_lane_count(dp->dpcd);
-	source_max = dp->cap_lanes[id];
-	lanes = min(sink_max, source_max);
+	lanes = min(source_max, sink_max);
 
-	sink_max = drm_dp_max_link_rate(dp->dpcd);
 	source_max = drm_dp_bw_code_to_link_rate(CDN_DP_MAX_LINK_RATE);
-	rate = min(sink_max, source_max);
+	sink_max = drm_dp_max_link_rate(dp->dpcd);
+	rate = min(source_max, sink_max);
 
 	actual = rate * lanes / 100;
 
@@ -372,12 +373,6 @@ static int cdn_dp_init(struct cdn_dp_device *dp)
 		return PTR_ERR(dp->grf);
 	}
 
-	dp->irq = platform_get_irq(pdev, 0);
-	if (dp->irq < 0) {
-		dev_err(dev, "cdn-dp can not get irq\n");
-		return dp->irq;
-	}
-
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dp->regs = devm_ioremap_resource(dev, res);
 	if (IS_ERR(dp->regs)) {
@@ -533,61 +528,75 @@ static int cdn_dp_get_cap_lanes(struct cdn_dp_device *dp,
 	return lanes;
 }
 
+static int cdn_dp_phy_power_ctrl(struct cdn_dp_device *dp, struct cdn_dp_port *port, bool enable)
+{
+	struct phy *phy = port->phy;
+	int count = 0;
+	int ret;
+
+	while (phy->power_count > 0) {
+		ret = phy_power_off(phy);
+		if (ret)
+			return ret;
+		count++;
+	}
+
+	count = enable ? count + 1 : count - 1;
+	while (count-- > 0) {
+		ret = phy_power_on(phy);
+		if (ret)
+			return ret;
+	}
+
+	port->phy_status = enable;
+	return 0;
+}
+
 static int cdn_dp_pd_event(struct notifier_block *nb,
 			   unsigned long event, void *priv)
 {
-	struct cdn_dp_device *dp;
-	struct extcon_dev *edev = priv;
-	u8 i;
+	struct cdn_dp_port *port;
 
-	dp = container_of(nb, struct cdn_dp_device, event_nb);
+	port = container_of(nb, struct cdn_dp_port, event_nb);
 
-	for (i = 0; i < dp->max_phy; i++) {
-		if (edev == dp->extcon[i]) {
-			dp->port_id = i;
-			break;
-		}
-	}
-
-	schedule_delayed_work(&dp->event_wq, 0);
+	schedule_delayed_work(&port->event_wq, 0);
 
 	return 0;
 }
 
 static void cdn_dp_pd_event_wq(struct work_struct *work)
 {
-	struct cdn_dp_device *dp = container_of(work, struct cdn_dp_device,
+	struct cdn_dp_port *port = container_of(work, struct cdn_dp_port,
 						event_wq.work);
-	u8 id = dp->port_id, i;
-	u8 old_cap_lanes = dp->cap_lanes[id];
+	struct cdn_dp_device *dp = port->dp;
+	u8 old_cap_lanes = port->cap_lanes;
 	int ret;
+	u8 i;
 
-	dp->cap_lanes[id] = cdn_dp_get_cap_lanes(dp, dp->extcon[id]);
-	if (dp->cap_lanes[id] == old_cap_lanes)
+	port->cap_lanes = cdn_dp_get_cap_lanes(dp, port->extcon);
+
+	if (port->cap_lanes == old_cap_lanes)
 		return;
 
-	/* if phy is on, need reset it when dp lanes count is changed */
-	if (dp->phy_status[id]) {
-		ret = phy_power_off(dp->phy[id]);
-		if (ret) {
-			dev_err(dp->dev, "phy power off failed: %d", ret);
-			goto err_phy_power_off;
+	if (!port->cap_lanes) {
+		cdn_dp_phy_power_ctrl(dp, port, 0);
+		for (i = 0; i < dp->ports; i++) {
+			if (dp->port[i]->phy_status == 1)
+				return;
 		}
-		dp->phy_status[id] = 0;
-	}
 
-	/* if other phy is running, do not touch the hpd_status, and return */
-	for (i = 0; i < dp->max_phy; i++) {
-		if (dp->phy_status[i] == 1) {
-			dev_warn(dp->dev, "busy, phy[%d] is running", i);
-			goto err_phy_power_off;
-		}
-	}
-
-	if (!dp->cap_lanes[id]) {
 		dp->hpd_status = connector_status_disconnected;
 		drm_helper_hpd_irq_event(dp->drm_dev);
 		return;
+	}
+
+	/* if other phy is running, do not touch the hpd_status, and return */
+	for (i = 0; i < dp->ports; i++) {
+		if (dp->port[i]->phy_status == 1) {
+			dev_warn(dp->dev, "busy, phy[%d] is running",
+				 dp->port[i]->id);
+			goto err_phy_power_ctrl;
+		}
 	}
 
 	if (!dp->fw_loaded) {
@@ -599,27 +608,23 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 			 * If can not find the file, retry to load the firmware
 			 * in 1 second, if still failed after 1 minute, give up.
 			 */
-			schedule_delayed_work(&dp->event_wq, time);
-			dev_warn(dp->dev, "retry to request firmware in %d\n",
+			schedule_delayed_work(&port->event_wq, time);
+			dev_warn(dp->dev, "retry to request firmware in %dS\n",
 				 dp->fw_wait);
 			dp->fw_wait *= 2;
-			goto err_phy_power_off;
+			goto err_phy_power_ctrl;
 		} else if (ret) {
 			dev_err(dp->dev, "failed to request firmware: %d\n",
 				ret);
-			goto err_phy_power_off;
+			goto err_phy_power_ctrl;
 		}
 	}
 
-	ret = phy_power_on(dp->phy[id]);
+	ret = cdn_dp_phy_power_ctrl(dp, port, 1);
 	if (ret) {
-		dev_err(dp->dev, "phy power on failed: %d", ret);
-		if (!dp->fw_loaded)
-			release_firmware(dp->fw);
-		goto err_phy_power_off;
+		dev_err(dp->dev, "phy power on failed: %d\n", ret);
+		goto err_phy_power_ctrl;
 	}
-
-	dp->phy_status[id] = 1;
 
 	if (!dp->fw_loaded) {
 		ret = cdn_dp_firmware_init(dp);
@@ -637,7 +642,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 		goto err_firmware;
 	}
 
-	ret = cdn_dp_set_host_cap(dp, dp->cap_lanes[id]);
+	ret = cdn_dp_set_host_cap(dp, port->cap_lanes);
 	if (ret) {
 		dev_err(dp->dev, "set host capabilities failed: %d\n", ret);
 		goto err_firmware;
@@ -662,14 +667,11 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	}
 
 err_firmware:
-	ret = phy_power_off(dp->phy[id]);
+	ret = cdn_dp_phy_power_ctrl(dp, port, 0);
 	if (ret)
 		dev_err(dp->dev, "phy power off failed: %d", ret);
-	else
-		dp->phy_status[id] = 0;
-
-err_phy_power_off:
-	dp->cap_lanes[id] = 0;
+err_phy_power_ctrl:
+	port->cap_lanes = 0;
 }
 
 static int cdn_dp_bind(struct device *dev, struct device *master,
@@ -678,6 +680,7 @@ static int cdn_dp_bind(struct device *dev, struct device *master,
 	struct cdn_dp_device *dp = dev_get_drvdata(dev);
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
+	struct cdn_dp_port *port;
 	struct drm_device *drm_dev = data;
 	int ret, i;
 
@@ -726,22 +729,21 @@ static int cdn_dp_bind(struct device *dev, struct device *master,
 
 	cdn_dp_audio_codec_init(dp, dev);
 
-	dp->event_nb.notifier_call = cdn_dp_pd_event;
-	INIT_DELAYED_WORK(&dp->event_wq, cdn_dp_pd_event_wq);
 
-	for (i = 0; i < dp->max_phy; i++) {
-		if (IS_ERR(dp->extcon[i]))
-			continue;
+	for (i = 0; i < dp->ports; i++) {
+		port = dp->port[i];
 
-		ret = extcon_register_notifier(dp->extcon[i], EXTCON_DISP_DP,
-					       &dp->event_nb);
+		port->event_nb.notifier_call = cdn_dp_pd_event;
+		INIT_DELAYED_WORK(&port->event_wq, cdn_dp_pd_event_wq);
+		ret = extcon_register_notifier(port->extcon, EXTCON_DISP_DP,
+					       &port->event_nb);
 		if (ret) {
 			dev_err(dev, "regitster EXTCON_DISP_DP notifier err\n");
 			return ret;
 		}
 
-		dp->port_id = i;
-		schedule_delayed_work(&dp->event_wq, 0);
+		if (extcon_get_cable_state_(port->extcon, EXTCON_DISP_DP))
+			schedule_delayed_work(&port->event_wq, 0);
 	}
 
 	return 0;
@@ -758,6 +760,7 @@ static void cdn_dp_unbind(struct device *dev, struct device *master, void *data)
 	struct cdn_dp_device *dp = dev_get_drvdata(dev);
 	struct drm_encoder *encoder = &dp->encoder;
 	struct drm_connector *connector = &dp->connector;
+	struct cdn_dp_port *port;
 	int i;
 
 	platform_device_unregister(dp->audio_pdev);
@@ -765,10 +768,10 @@ static void cdn_dp_unbind(struct device *dev, struct device *master, void *data)
 	encoder->funcs->destroy(encoder);
 	connector->funcs->destroy(connector);
 
-	for (i = 0; i < dp->max_phy; i++) {
-		if (!IS_ERR(dp->extcon[i]))
-			extcon_unregister_notifier(dp->extcon[i], EXTCON_USB,
-						   &dp->event_nb);
+	for (i = 0; i < dp->ports; i++) {
+		port = dp->port[i];
+		extcon_unregister_notifier(port->extcon, EXTCON_DISP_DP,
+					   &port->event_nb);
 	}
 }
 
@@ -782,8 +785,10 @@ static int cdn_dp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	const struct of_device_id *match;
 	struct cdn_dp_data *dp_data;
+	struct cdn_dp_port *port;
 	struct cdn_dp_device *dp;
-	u8 count = 0;
+	struct extcon_dev *extcon;
+	struct phy *phy;
 	int i;
 
 	dp = devm_kzalloc(dev, sizeof(*dp), GFP_KERNEL);
@@ -794,21 +799,29 @@ static int cdn_dp_probe(struct platform_device *pdev)
 	match = of_match_node(cdn_dp_dt_ids, pdev->dev.of_node);
 	dp_data = (struct cdn_dp_data *)match->data;
 
-	dp->max_phy = dp_data->max_phy;
+	for (i = 0; i < dp_data->max_phy; i++) {
+		extcon = extcon_get_edev_by_phandle(dev, i);
+		phy = devm_of_phy_get_by_index(dev, dev->of_node, i);
 
-	for (i = 0; i < dp->max_phy; i++) {
-		dp->extcon[i] = extcon_get_edev_by_phandle(dev, i);
-		dp->phy[i] = devm_of_phy_get_by_index(dev, dev->of_node, i);
-
-		if (!IS_ERR(dp->extcon[i]) && !IS_ERR(dp->phy[i]))
-			count++;
-
-		if (PTR_ERR(dp->extcon[i]) == -EPROBE_DEFER ||
-		    PTR_ERR(dp->phy[i]) == -EPROBE_DEFER)
+		if (PTR_ERR(extcon) == -EPROBE_DEFER ||
+		    PTR_ERR(phy) == -EPROBE_DEFER)
 			return -EPROBE_DEFER;
+
+		if (IS_ERR(extcon) || IS_ERR(phy))
+			continue;
+
+		port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
+		if (!dp)
+			return -ENOMEM;
+
+		port->extcon = extcon;
+		port->phy = phy;
+		port->dp = dp;
+		port->id = i;
+		dp->port[dp->ports++] = port;
 	}
 
-	if (!count) {
+	if (!dp->ports) {
 		dev_err(dev, "missing extcon or phy\n");
 		return -EINVAL;
 	}

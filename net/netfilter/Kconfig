@@ -116,6 +116,14 @@ config NF_CONNTRACK_TIMEOUT
 
 	  If unsure, say `N'.
 
+config NF_CONNTRACK_CHAIN_EVENTS
+	bool "Register multiple callbacks to ct events"
+	depends on NF_CONNTRACK_EVENTS
+	help
+	  Support multiple registrations.
+
+	  If unsure, say `N'.
+
 config NF_CONNTRACK_TIMESTAMP
 	bool  'Connection tracking timestamping'
 	depends on NETFILTER_ADVANCED
@@ -413,6 +421,14 @@ config NF_NAT_TFTP
 
 config NETFILTER_SYNPROXY
 	tristate
+
+config NF_FLOW_COOKIE
+        bool "carry flow cookie in packet to accelerate lookup process for connection"
+        default n
+        depends on NF_CONNTRACK
+	help
+	  If this option is enabled, a flow cookie can be carried in packet to accelerate
+	  finding of connection.
 
 endif # NF_CONNTRACK
 

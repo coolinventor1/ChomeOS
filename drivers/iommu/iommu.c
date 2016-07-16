@@ -1022,7 +1022,13 @@ EXPORT_SYMBOL_GPL(bus_set_iommu);
 
 bool iommu_present(struct bus_type *bus)
 {
-	return bus->iommu_ops != NULL;
+	bool ret;
+
+	ret = !!bus->iommu_ops;
+
+	if (ret && bus->iommu_ops->present)
+		ret = bus->iommu_ops->present();
+	return ret;
 }
 EXPORT_SYMBOL_GPL(iommu_present);
 

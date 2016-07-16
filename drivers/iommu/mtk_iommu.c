@@ -131,6 +131,12 @@ struct mtk_iommu_data {
 
 static struct iommu_ops mtk_iommu_ops;
 
+/*
+ * MTK-IOMMU depend on SMI which depend on the power domain.
+ * The IOMMU will be ready until all the SMI larb-es probe done.
+ */
+static bool iommu_ready;
+
 static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 {
 	return container_of(dom, struct mtk_iommu_domain, domain);
@@ -487,6 +493,11 @@ err_free_mem:
 	return -ENOMEM;
 }
 
+static bool mtk_iommu_present(void)
+{
+	return iommu_ready;
+}
+
 static struct iommu_ops mtk_iommu_ops = {
 	.domain_alloc	= mtk_iommu_domain_alloc,
 	.domain_free	= mtk_iommu_domain_free,
@@ -500,6 +511,7 @@ static struct iommu_ops mtk_iommu_ops = {
 	.remove_device	= mtk_iommu_remove_device,
 	.device_group	= mtk_iommu_device_group,
 	.of_xlate	= mtk_iommu_of_xlate,
+	.present	= mtk_iommu_present;
 	.pgsize_bitmap	= SZ_4K | SZ_64K | SZ_1M | SZ_16M,
 };
 
@@ -559,9 +571,13 @@ static int compare_of(struct device *dev, void *data)
 
 static int mtk_iommu_bind(struct device *dev)
 {
+	int ret;
 	struct mtk_iommu_data *data = dev_get_drvdata(dev);
 
-	return component_bind_all(dev, &data->smi_imu);
+	ret = component_bind_all(dev, &data->smi_imu);
+	if (!ret)
+		iommu_ready = true;
+	return ret;
 }
 
 static void mtk_iommu_unbind(struct device *dev)

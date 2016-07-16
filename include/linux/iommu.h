@@ -195,6 +195,7 @@ struct iommu_ops {
 #ifdef CONFIG_OF_IOMMU
 	int (*of_xlate)(struct device *dev, struct of_phandle_args *args);
 #endif
+	bool (*present)(void);
 
 	unsigned long pgsize_bitmap;
 	void *priv;

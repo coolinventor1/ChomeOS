@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3814b3_703fce13",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2016-07-16T11:16:46Z",
+      "side": 1,
+      "message": "this function transfer the iommu-info to SMI, it may wait for a long time here. because smi probe may be delayed by power-domain.",
+      "revId": "464289694d756a8eafd64eb46d6768aa547b20c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3814b3_900c3a95",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2016-07-16T11:16:46Z",
+      "side": 1,
+      "message": "1. The iommu consumer always call this iommu_present to check whether iommu is ready. If our iommu probe have called it here, the iommu_present always return true in the probe of disp. (our iommu probe is arch_initcall_sync(arm64_device_init) in the ARM64.)\n\n2. bus_set_iommu here will enter xxx_add_device and xxx_attach_device to parse the iommu-info.\n\n3. The next line below(L671) is component function, it may last for a long time. see the binder func: mtk_iommu_bind",
+      "revId": "464289694d756a8eafd64eb46d6768aa547b20c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

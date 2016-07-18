@@ -70,6 +70,24 @@
       "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0af41b40_c2d464bc",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4795,
+      "author": {
+        "id": 1147680
+      },
+      "writtenOn": "2016-07-18T14:24:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the best way of expressing the minimum spare capacity that we are willing to go for. We have two scales: SCHED_CAPACITY_SCALE and SCHED_LOAD_SCALE, which happens to be equal at the moment, but they can changes. If they are the same, we have to convert between the two so we compare units on the same scale.\n\nmax_spare_capacity sort of implies that it should be SCHED_CAPACITY_SCALE. Assuming that capacity_margin is not a good idea I think, so I would rather re-express the minimum capacity we think is worth going for, to something based on SCHED_CAPACITY_SCALE. For example:\n\nmax_capacity_spare \u003d SCHED_CAPACITY_SCALE / 4;\n\nWhich should be the same as the current value (with the current scales): 1280 - 1024 \u003d 256 \u003d quarter of max capacity.",
+      "parentUuid": "1a80ec12_2712faae",
+      "revId": "ba347d5277776ed793ae19b733d6f727a656059a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a371f0e_a659b295",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-19T18:57:55Z",
+      "side": 1,
+      "message": "The lack of delay here (and possibly elsewhere) still causes failures for me on both kevin and gru. Connecing a USB3 flash drive is marginal in USB3 mode with this code; most of the time, the drive either connects in USB2 mode or not at all. After adding msleep(1000) here plus msleep(100) after each reset control deassert, USB3 connectivity is much more stable.",
+      "revId": "effc582cb3244aa94d1875471c3dda0b0e1db062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

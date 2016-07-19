@@ -714,6 +714,15 @@ static int mtdchar_ioctl(struct file *file, u_int cmd, u_long arg)
 				erase->addr = einfo32.start;
 				erase->len = einfo32.length;
 			}
+
+			printk(KERN_ERR "%s: MEMERASE start: 0x%06llx, len: 0x%06llx",
+					__func__, erase->addr, erase->len);
+			if (erase->addr == 0) {
+				printk("%s: OMFG the start address of this "
+					"erase command is 0! Returning fault...\n", __func__);
+				return -EFAULT;
+			}
+
 			erase->mtd = mtd;
 			erase->callback = mtdchar_erase_callback;
 			erase->priv = (unsigned long)&waitq;

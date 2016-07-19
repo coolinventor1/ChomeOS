@@ -327,6 +327,7 @@ static int spi_nor_erase_sector(struct spi_nor *nor, u32 addr)
 	u8 buf[SPI_NOR_MAX_ADDR_WIDTH];
 	int i;
 
+	printk(KERN_ERR "%s: addr: 0x%06x\n", __func__, addr);
 	if (nor->erase)
 		return nor->erase(nor, addr);
 
@@ -1160,7 +1161,7 @@ static int spi_nor_write(struct mtd_info *mtd, loff_t to, size_t len,
 	u32 page_offset, page_size, i;
 	int ret;
 
-	dev_dbg(nor->dev, "to 0x%08x, len %zd\n", (u32)to, len);
+	printk(KERN_ERR "%s: to 0x%08x, len %zd\n", __func__, (u32)to, len);
 
 	ret = spi_nor_lock_and_prep(nor, SPI_NOR_OPS_WRITE);
 	if (ret)

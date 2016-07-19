@@ -303,6 +303,7 @@ static void mt8173_nor_write(struct spi_nor *nor, loff_t to, size_t len,
 	int ret;
 	struct mt8173_nor *mt8173_nor = nor->priv;
 
+	printk(KERN_ERR "%s: to: 0x%06llx, len: 0x%06zx\n", __func__, to, len);
 	ret = mt8173_nor_write_buffer_enable(mt8173_nor);
 	if (ret < 0)
 		dev_warn(mt8173_nor->dev, "write buffer enable failed!\n");

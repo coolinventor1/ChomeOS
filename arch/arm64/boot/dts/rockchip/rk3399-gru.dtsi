@@ -482,6 +482,14 @@
 		rockchip,cpu = <&i2s0>;
 		rockchip,codec = <&max98357a &headsetcodec &codec>;
 	};
+
+	firmware {
+		chromeos {
+			pinctrl-names = "default";
+			pinctrl-0 = <&ap_fw_pw>;
+			write-protect-gpio = <&gpio1 18 GPIO_ACTIVE_LOW>;
+		};
+	};
 };
 
 &cpu_l0 {
@@ -1005,6 +1013,12 @@ ap_i2c_audio: &i2c8 {
 	backlight-enable {
 		bl_en: bl-en {
 			rockchip,pins = <1 17 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	write-protect {
+		ap_fw_pw: ap-fw-pw {
+			rockchip,pins = <1 18 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
 };

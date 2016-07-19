@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2a371f0e_8f7e417a",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale-v2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-07-19T23:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea534725_a97139a7",
+      "revId": "9983e4dff9ec4cfcbeeb33d08d6b19b262291602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea534725_896e7dc3",
         "filename": "arch/arm/boot/dts/qcom-ipq4019-gale-v2.dts",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-19T03:21:53Z",
       "side": 1,
       "message": "Gale v-2 is supposed to have only one LED controller.",
+      "revId": "9983e4dff9ec4cfcbeeb33d08d6b19b262291602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a371f0e_6f83fd63",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale-v2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-07-19T23:29:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea534725_896e7dc3",
       "revId": "9983e4dff9ec4cfcbeeb33d08d6b19b262291602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

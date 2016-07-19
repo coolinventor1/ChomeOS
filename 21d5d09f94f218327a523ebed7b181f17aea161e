@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa2cb7a_e3bdf2ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1138669
+      },
+      "writtenOn": "2016-07-19T08:47:37Z",
+      "side": 1,
+      "message": "I think this commit body could be improved better. I will suggest put more context to explain what\u0027s skin spec you are trying to meet, what\u0027s default value, and what will happen without this change?",
+      "revId": "21d5d09f94f218327a523ebed7b181f17aea161e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

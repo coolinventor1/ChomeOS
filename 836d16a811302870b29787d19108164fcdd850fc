@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa2cb7a_23f30aa3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_hdmi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-19T11:02:59Z",
+      "side": 1,
+      "message": "Why do you change that in this patch?? Is this relative to enable 4K????",
+      "range": {
+        "startLine": 1360,
+        "startChar": 0,
+        "endLine": 1380,
+        "endChar": 1
+      },
+      "revId": "836d16a811302870b29787d19108164fcdd850fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

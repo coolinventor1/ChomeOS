@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa2cb7a_83b3dee5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-19T08:10:51Z",
+      "side": 1,
+      "message": "Only one tab.",
+      "range": {
+        "startLine": 692,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 3
+      },
+      "revId": "7bd215d2c6c99a938d26382dcc4042d6caee6ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_a3b05ad9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-19T08:10:51Z",
+      "side": 1,
+      "message": "if mode-\u003eclock \u003d 297001, the factor and parent will be a unknown value. Please assign the initialed value for there two variable.",
+      "range": {
+        "startLine": 691,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 3
+      },
+      "revId": "7bd215d2c6c99a938d26382dcc4042d6caee6ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8aa2cb7a_23ba2a27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_2dfb2dc3",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_4d0879d2",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-07-15T08:46:15Z",
       "side": 1,
       "message": "6",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_c3beb619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_4d0879d2",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8aa2cb7a_6397c294",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_8d32619a",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 14
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_ad371d89",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2016-07-15T08:46:15Z",
       "side": 1,
       "message": "Do this change in a separate patch.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 2
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_03036edd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "do error check in another patch????",
+      "parentUuid": "da3814b3_ad371d89",
       "range": {
         "startLine": 133,
         "startChar": 0,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "8aa2cb7a_038cce83",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_6d0535b9",
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_ade0fd04",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 3
@@ -122,6 +236,30 @@
       "writtenOn": "2016-07-15T08:46:15Z",
       "side": 1,
       "message": "this should not be necessary.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 30
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_e3e97216",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "I think we need this initial.\nAt the moment of iommu is staring, if we don\u0027t disable and initial four planes, the iommu message will occur.\n\nCRTC init disable and initial all four planes is ok, updated plane will be turned on  by mtk_crtc_apply_plane_state-\u003emtk_ddp_comp_layer_config().",
+      "parentUuid": "da3814b3_ade0fd04",
       "range": {
         "startLine": 306,
         "startChar": 0,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "8aa2cb7a_83f67ef5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_cde54914",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 9
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_0d27515a",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 3
@@ -168,6 +330,30 @@
       "writtenOn": "2016-07-15T08:46:15Z",
       "side": 1,
       "message": "let mtk_crtc_apply_plane_state do this, since it is also responsible for the unreference.\n\nActually, this should be old_state-\u003efb.\nWhat we want to do here is take an additional reference to the *OLD* FB (ie, the one that should already be on screen), so that it is not destroyed until after this flip is complete.\n\nSo, what you really want here is:\n\n pending.old_fb \u003d old_state-\u003efb\n\nAnd then take the reference in mtk_crtc_apply_plane_state(), if  pending.old_fb !\u003d NULL",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 45
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_e3a2d2f0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_0d27515a",
       "range": {
         "startLine": 161,
         "startChar": 0,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "8aa2cb7a_c3a556fb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_cd2c6940",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 36
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3814b3_2d240d53",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 3
@@ -214,6 +424,30 @@
       "writtenOn": "2016-07-15T08:46:15Z",
       "side": 1,
       "message": "This should be:\n old_state-\u003ecrtc\n\nie we are disabling the plane on the *old CRTC* where the plane used to be enabled.",
+      "range": {
+        "startLine": 200,
+        "startChar": 28,
+        "endLine": 200,
+        "endChar": 72
+      },
+      "revId": "8ae8ce179557d80875eaf674f7934abfa7532146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_2391ca9c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-20T07:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da3814b3_2d240d53",
       "range": {
         "startLine": 200,
         "startChar": 28,

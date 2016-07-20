@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_c782fea3",
+        "filename": "net/ipv4/tcp_output.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2016-07-20T23:49:00Z",
+      "side": 1,
+      "message": "Lets get rid of braces now that we are back to a single LOC.",
+      "range": {
+        "startLine": 254,
+        "startChar": 21,
+        "endLine": 254,
+        "endChar": 22
+      },
+      "revId": "01585cee8d5e35a62d3a6bc13a2f0d3aea790647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

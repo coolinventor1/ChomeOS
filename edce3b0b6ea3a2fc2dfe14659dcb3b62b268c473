@@ -16,6 +16,24 @@
       "revId": "edce3b0b6ea3a2fc2dfe14659dcb3b62b268c473",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a371f0e_4a20a404",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 13377,
+      "author": {
+        "id": 1113034
+      },
+      "writtenOn": "2016-07-20T17:29:47Z",
+      "side": 1,
+      "message": "I am sorry for the mixup fixed in the latest version",
+      "parentUuid": "2a371f0e_55ab26db",
+      "revId": "edce3b0b6ea3a2fc2dfe14659dcb3b62b268c473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

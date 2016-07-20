@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a2d33d5_aca50bfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-07-20T19:58:31Z",
+      "side": 1,
+      "message": "This should probably be: BUG\u003db:27932956",
+      "revId": "5c6853891585171021732ad09273b257747ec7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2d33d5_8ca2c7ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-07-20T19:58:31Z",
+      "side": 1,
+      "message": "nit: no space after TEST\u003d",
+      "revId": "5c6853891585171021732ad09273b257747ec7f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

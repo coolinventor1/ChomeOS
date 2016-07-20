@@ -374,7 +374,7 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 	    info->power_type != power_type) {
 		bool host_connected = false, device_connected = false;
 
-		dev_dbg(dev, "Type/Role switch! type = %s role = %s\n",
+		dev_info(dev, "Type/Role switch! type = %s role = %s\n",
 			cros_ec_usb_power_type_string(power_type),
 			cros_ec_usb_role_string(dr));
 		info->dr = dr;
@@ -397,6 +397,7 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 			info->wakelock_held = false;
 		}
 
+		dev_info(dev, "ectcon %d %d %d \n", device_connected, host_connected, dp);
 		/*
 		 * Note:
 		 * EC currently only supports pin assignments C and D.

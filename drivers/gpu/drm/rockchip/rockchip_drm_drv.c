@@ -38,7 +38,7 @@
 #define DRIVER_MAJOR	1
 #define DRIVER_MINOR	0
 
-static bool is_support_iommu = true;
+static bool is_support_iommu = false;
 
 /*
  * Attach a (component) device to the shared drm dma mapping from master drm

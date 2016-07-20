@@ -80,6 +80,7 @@
 struct rk_iommu_domain {
 	struct list_head iommus;
 	struct platform_device *pdev;
+	struct device *attached_dev;
 	u32 *dt; /* page directory table */
 	dma_addr_t dt_dma;
 	spinlock_t iommus_lock; /* lock for iommus list */
@@ -867,20 +868,38 @@ static size_t rk_iommu_unmap(struct iommu_domain *domain, unsigned long _iova,
 	return unmap_size;
 }
 
-static struct rk_iommu *rk_iommu_from_dev(struct device *dev)
+static struct device *rk_iommu_getdev(struct device *dev)
 {
-	struct iommu_group *group;
-	struct device *iommu_dev;
-	struct rk_iommu *rk_iommu;
+	struct device_node *np = dev->of_node;
+	struct platform_device *pdev;
+	int ret;
+	struct of_phandle_args args;
 
-	group = iommu_group_get(dev);
-	if (!group)
+	/*
+	 * An iommu master has an iommus property containing a list of phandles
+	 * to iommu nodes, each with an #iommu-cells property with value 0.
+	 */
+	ret = of_parse_phandle_with_args(np, "iommus", "#iommu-cells", 0,
+					 &args);
+	if (ret) {
+		dev_err(dev, "of_parse_phandle_with_args(%s) => %d\n",
+			np->full_name, ret);
 		return NULL;
-	iommu_dev = iommu_group_get_iommudata(group);
-	rk_iommu = dev_get_drvdata(iommu_dev);
-	iommu_group_put(group);
+	}
+	if (args.args_count != 0) {
+		dev_err(dev, "incorrect number of iommu params found for %s (found %d, expected 0)\n",
+			args.np->full_name, args.args_count);
+		return NULL;
+	}
 
-	return rk_iommu;
+	pdev = of_find_device_by_node(args.np);
+	of_node_put(args.np);
+	if (!pdev) {
+		dev_err(dev, "iommu %s not found\n", args.np->full_name);
+		return NULL;
+	}
+
+	return &pdev->dev;
 }
 
 static int rk_iommu_attach_device(struct iommu_domain *domain,
@@ -888,14 +907,16 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 {
 	struct rk_iommu *iommu;
 	struct rk_iommu_domain *rk_domain = to_rk_domain(domain);
+	struct device *iommu_dev;
 	unsigned long flags;
 	int ret = 0;
 
-	/*
-	 * Allow 'virtual devices' (e.g., drm) to attach to domain.
-	 * Such a device does not belong to an iommu group.
-	 */
-	iommu = rk_iommu_from_dev(dev);
+	rk_domain->attached_dev = dev;
+
+	iommu_dev = rk_iommu_getdev(dev);
+	if (iommu_dev)
+		iommu_dev->archdata.iommu = domain;
+	iommu = dev->archdata.iommu;
 	if (!iommu)
 		return 0;
 
@@ -941,8 +962,7 @@ static void rk_iommu_detach_device(struct iommu_domain *domain,
 	struct rk_iommu_domain *rk_domain = to_rk_domain(domain);
 	unsigned long flags;
 
-	/* Allow 'virtual devices' (eg drm) to detach from domain */
-	iommu = rk_iommu_from_dev(dev);
+	iommu = dev->archdata.iommu;
 	if (!iommu)
 		return;
 
@@ -1069,44 +1089,6 @@ static bool rk_iommu_is_dev_iommu_master(struct device *dev)
 	return (ret > 0);
 }
 
-static int rk_iommu_group_set_iommudata(struct iommu_group *group,
-					struct device *dev)
-{
-	struct device_node *np = dev->of_node;
-	struct platform_device *pd;
-	int ret;
-	struct of_phandle_args args;
-
-	/*
-	 * An iommu master has an iommus property containing a list of phandles
-	 * to iommu nodes, each with an #iommu-cells property with value 0.
-	 */
-	ret = of_parse_phandle_with_args(np, "iommus", "#iommu-cells", 0,
-					 &args);
-	if (ret) {
-		dev_err(dev, "of_parse_phandle_with_args(%s) => %d\n",
-			np->full_name, ret);
-		return ret;
-	}
-	if (args.args_count != 0) {
-		dev_err(dev, "incorrect number of iommu params found for %s (found %d, expected 0)\n",
-			args.np->full_name, args.args_count);
-		return -EINVAL;
-	}
-
-	pd = of_find_device_by_node(args.np);
-	of_node_put(args.np);
-	if (!pd) {
-		dev_err(dev, "iommu %s not found\n", args.np->full_name);
-		return -EPROBE_DEFER;
-	}
-
-	/* TODO(djkurtz): handle multiple slave iommus for a single master */
-	iommu_group_set_iommudata(group, &pd->dev, NULL);
-
-	return 0;
-}
-
 static int rk_iommu_add_device(struct device *dev)
 {
 	struct iommu_group *group;
@@ -1128,16 +1110,10 @@ static int rk_iommu_add_device(struct device *dev)
 	if (ret)
 		goto err_put_group;
 
-	ret = rk_iommu_group_set_iommudata(group, dev);
-	if (ret)
-		goto err_remove_device;
-
 	iommu_group_put(group);
 
 	return 0;
 
-err_remove_device:
-	iommu_group_remove_device(dev);
 err_put_group:
 	iommu_group_put(group);
 	return ret;
@@ -1251,7 +1227,9 @@ static int rk_iommu_genpd_notify(struct notifier_block *nb,
 static int rk_iommu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct iommu_domain *domain;
 	struct rk_iommu *iommu;
+	struct rk_iommu_domain *rk_domain;
 	struct resource *res;
 	int num_res = pdev->num_resources;
 	int i;
@@ -1295,6 +1273,15 @@ static int rk_iommu_probe(struct platform_device *pdev)
 
 	iommu->genpd_nb.notifier_call = rk_iommu_genpd_notify;
 	pm_genpd_register_notifier(dev, &iommu->genpd_nb);
+
+	domain = pdev->dev.archdata.iommu;
+	if (domain) {
+		rk_domain = to_rk_domain(domain);
+		if (rk_domain->attached_dev) {
+			rk_domain->attached_dev->archdata.iommu = iommu;
+			rk_iommu_attach_device(domain, rk_domain->attached_dev);
+		}
+	}
 
 	return 0;
 }

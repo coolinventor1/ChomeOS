@@ -70,6 +70,35 @@
 					output-high;
 				};
 			};
+
+			mdio_pins: mdio_pinmux {
+				mux_1 {
+					pins = "gpio52";
+					function = "mdio0";
+					bias-disable;
+				};
+				mux_2 {
+					pins = "gpio53";
+					function = "mdc";
+					bias-disable;
+				};
+				mux_3 {
+					pins = "gpio59";
+					function = "gpio";
+					bias-disable;
+					output-high;
+				};
+			};
+		};
+
+		ess-switch@c000000 {
+			switch_mac_mode = <0x0>;
+		};
+
+		mdio@90000 {
+			status = "ok";
+			pinctrl-0 = <&mdio_pins>;
+			pinctrl-names = "default";
 		};
 
 		blsp_dma: dma@7884000 {

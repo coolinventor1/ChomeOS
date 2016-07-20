@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a2d33d5_acbeab17",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-20T20:02:26Z",
+      "side": 1,
+      "message": "Please name \"ap_fw_pw\" to match gru schematics, which is the official source of truth.  AKA, should be:\n\n ap_fw_pw: ap-fw-pw {",
+      "range": {
+        "startLine": 239,
+        "startChar": 2,
+        "endLine": 239,
+        "endChar": 10
+      },
+      "revId": "f122d9cea2f3eace5e48326865c210d3778416ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2d33d5_4c91ef9b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-20T20:02:26Z",
+      "side": 1,
+      "message": "This is wrong.  Needs a pullup according to Catherine and David\u0027s \"RK3399 pinmux and settings\" spreadsheet.  I believe this is because we\u0027re looking at the the output of a transistor and that can only drive low.",
+      "range": {
+        "startLine": 240,
+        "startChar": 39,
+        "endLine": 240,
+        "endChar": 53
+      },
+      "revId": "f122d9cea2f3eace5e48326865c210d3778416ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

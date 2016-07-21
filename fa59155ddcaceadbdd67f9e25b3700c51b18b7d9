@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_bb2c3f47",
+        "filename": "net/mac80211-4.2/rx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-07-21T18:17:42Z",
+      "side": 1,
+      "message": "Suggest to use:\n\n#ifdef WAR30087845\n/* \n * b/30087845:  allow receiver side to accept both encrypted     * and unencrypted frames to allow compatibility for limited    * time so we can safely upgrade units. Intended to be\n* reverted once upgrade fully deployed.\n */\n[...code here...]\n\n#endif",
+      "revId": "fa59155ddcaceadbdd67f9e25b3700c51b18b7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

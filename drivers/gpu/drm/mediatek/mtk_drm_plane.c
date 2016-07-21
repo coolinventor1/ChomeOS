@@ -133,7 +133,6 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 static void mtk_plane_atomic_update(struct drm_plane *plane,
 				    struct drm_plane_state *old_state)
 {
-	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
 	struct drm_crtc *crtc = plane->state->crtc;
 	struct drm_framebuffer *fb = plane->state->fb;
 	struct drm_gem_object *gem;
@@ -148,6 +147,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	unsigned int pitch, format;
 	dma_addr_t addr;
 	int x, y;
+	struct mtk_plane_pending_state pending;
 
 	if (!crtc || WARN_ON(!fb))
 		return;
@@ -175,26 +175,27 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		y = 0;
 	}
 
-	state->pending.enable = true;
-	state->pending.pitch = pitch;
-	state->pending.format = format;
-	state->pending.addr = addr;
-	state->pending.x = x;
-	state->pending.y = y;
-	state->pending.width = dest.x2 - dest.x1;
-	state->pending.height = dest.y2 - dest.y1;
-	wmb(); /* Make sure the above parameters are set before update */
-	state->pending.dirty = true;
+	pending.enable = true;
+	pending.pitch = pitch;
+	pending.format = format;
+	pending.addr = addr;
+	pending.x = x;
+	pending.y = y;
+	pending.width = dest.x2 - dest.x1;
+	pending.height = dest.y2 - dest.y1;
+
+	mtk_drm_crtc_plane_update(crtc, plane, &pending);
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_plane_state *old_state)
 {
-	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
+	struct mtk_plane_pending_state pending;
 
-	state->pending.enable = false;
-	wmb(); /* Make sure the above parameter is set before update */
-	state->pending.dirty = true;
+	pending.enable = false;
+
+	/* Fetch CRTC from old plane state when disabling. */
+	mtk_drm_crtc_plane_update(old_state->crtc, plane, &pending);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {

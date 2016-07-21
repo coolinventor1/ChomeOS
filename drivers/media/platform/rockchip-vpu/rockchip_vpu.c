@@ -782,7 +782,7 @@ static int rockchip_vpu_register_encoder(struct rockchip_vpu_dev *vpu)
 	vfd->lock = &vpu->vpu_mutex;
 	vfd->v4l2_dev = &vpu->v4l2_dev;
 	vfd->vfl_dir = VFL_DIR_M2M;
-	snprintf(vfd->name, sizeof(vfd->name), "%s-enc", dev_name(vpu->dev));
+	snprintf(vfd->name, sizeof(vfd->name), "rk3288-vpu-enc");
 	vpu->vfd_enc = vfd;
 
 	video_set_drvdata(vfd, vpu);
@@ -826,7 +826,7 @@ static int rockchip_vpu_register_decoder(struct rockchip_vpu_dev *vpu)
 	vfd->lock = &vpu->vpu_mutex;
 	vfd->v4l2_dev = &vpu->v4l2_dev;
 	vfd->vfl_dir = VFL_DIR_M2M;
-	snprintf(vfd->name, sizeof(vfd->name), "%s-dec", dev_name(vpu->dev));
+	snprintf(vfd->name, sizeof(vfd->name), "rk3288-vpu-dec");
 	vpu->vfd_dec = vfd;
 
 	video_set_drvdata(vfd, vpu);

@@ -298,7 +298,7 @@ static int vidioc_querycap(struct file *file, void *priv,
 
 	vpu_debug_enter();
 
-	strlcpy(cap->driver, dev->vfd_enc->name, sizeof(cap->driver));
+	strlcpy(cap->driver, "rk3288-vpu-enc", sizeof(cap->driver));
 	strlcpy(cap->card, dev->pdev->name, sizeof(cap->card));
 	strlcpy(cap->bus_info, "platform: rockchip-vpu",
 		sizeof(cap->bus_info));

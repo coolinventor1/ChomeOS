@@ -850,11 +850,11 @@ ap_i2c_audio: &i2c8 {
 };
 
 &vpu {
-	status = "okay";
+	//status = "okay";
 };
 
 &vpu_mmu {
-	status = "okay";
+	//status = "okay";
 };
 
 &vdec {

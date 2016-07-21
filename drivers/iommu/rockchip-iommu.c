@@ -4,6 +4,7 @@
  * published by the Free Software Foundation.
  */
 
+#include <linux/clk.h>
 #include <linux/compiler.h>
 #include <linux/delay.h>
 #include <linux/device.h>
@@ -90,6 +91,8 @@ struct rk_iommu {
 	struct device *dev;
 	void __iomem **bases;
 	int num_mmu;
+	struct clk **clocks;
+	int num_clocks;
 	int irq;
 	struct list_head node; /* entry in rk_iommu_domain.iommus */
 	struct iommu_domain *domain; /* domain to which iommu is attached */
@@ -457,6 +460,81 @@ static int rk_iommu_force_reset(struct rk_iommu *iommu)
 	return 0;
 }
 
+static void rk_iommu_put_clocks(struct rk_iommu *iommu)
+{
+	int i;
+
+	for (i = 0; i < iommu->num_clocks; ++i) {
+		if (IS_ERR(iommu->clocks[i]))
+			continue;
+
+		clk_unprepare(iommu->clocks[i]);
+		clk_put(iommu->clocks[i]);
+	}
+
+	kfree(iommu->clocks);
+	iommu->clocks = NULL;
+	iommu->num_clocks = 9;
+}
+
+static int rk_iommu_get_clocks(struct rk_iommu *iommu)
+{
+	struct device_node *np = iommu->dev->of_node;
+	int ret;
+	int i;
+
+	ret = of_count_phandle_with_args(np, "clocks", "#clock-cells");
+	if (ret == -ENOENT)
+		return 0;
+	else if (ret < 0)
+		return ret;
+
+	iommu->num_clocks = ret;
+	iommu->clocks = devm_kcalloc(iommu->dev, iommu->num_clocks,
+				     sizeof(*iommu->clocks), GFP_KERNEL);
+	if (!iommu->clocks)
+		return -ENOMEM;
+
+	for (i = 0; i < iommu->num_clocks; ++i) {
+		iommu->clocks[i] = of_clk_get(np, i);
+		if (IS_ERR(iommu->clocks[i]))
+			goto err_clk_put;
+		ret = clk_prepare(iommu->clocks[i]);
+		if (ret) {
+			clk_put(iommu->clocks[i]);
+			iommu->clocks[i] = NULL;
+			goto err_clk_put;
+		}
+	}
+
+	return 0;
+
+err_clk_put:
+	rk_iommu_put_clocks(iommu);
+
+	return ret;
+}
+
+static void rk_iommu_enable_clocks(struct rk_iommu *iommu)
+{
+	int i;
+
+	assert_spin_locked(&iommu->hw_lock);
+
+	for (i = 0; i < iommu->num_clocks; ++i)
+		WARN_ON(clk_enable(iommu->clocks[i]));
+}
+
+static void rk_iommu_disable_clocks(struct rk_iommu *iommu)
+{
+	int i;
+
+	assert_spin_locked(&iommu->hw_lock);
+
+	for (i = 0; i < iommu->num_clocks; ++i)
+		clk_disable(iommu->clocks[i]);
+}
+
 static int rk_iommu_startup(struct rk_iommu *iommu)
 {
 	struct iommu_domain *domain = iommu->domain;
@@ -465,13 +543,15 @@ static int rk_iommu_startup(struct rk_iommu *iommu)
 
 	assert_spin_locked(&iommu->hw_lock);
 
+	rk_iommu_enable_clocks(iommu);
+
 	ret = rk_iommu_enable_stall(iommu);
 	if (ret)
-		return ret;
+		goto disable_clk;
 
 	ret = rk_iommu_force_reset(iommu);
 	if (ret)
-		return ret;
+		goto disable_clk;
 
 	for (i = 0; i < iommu->num_mmu; i++) {
 		rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR,
@@ -483,9 +563,12 @@ static int rk_iommu_startup(struct rk_iommu *iommu)
 
 	ret = rk_iommu_enable_paging(iommu);
 	if (ret)
-		return ret;
+		goto disable_clk;
 
 	rk_iommu_disable_stall(iommu);
+
+disable_clk:
+	rk_iommu_disable_clocks(iommu);
 
 	return ret;
 }
@@ -496,6 +579,8 @@ static void rk_iommu_shutdown(struct rk_iommu *iommu)
 
 	assert_spin_locked(&iommu->hw_lock);
 
+	rk_iommu_enable_clocks(iommu);
+
 	/* Ignore error while disabling, just keep going */
 	rk_iommu_enable_stall(iommu);
 	rk_iommu_disable_paging(iommu);
@@ -504,6 +589,8 @@ static void rk_iommu_shutdown(struct rk_iommu *iommu)
 		rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
 	}
 	rk_iommu_disable_stall(iommu);
+
+	rk_iommu_disable_clocks(iommu);
 }
 
 static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
@@ -570,6 +657,8 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
 	if (!iommu->is_powered)
 		goto done;
 
+	rk_iommu_enable_clocks(iommu);
+
 	for (i = 0; i < iommu->num_mmu; i++) {
 		int_status = rk_iommu_read(iommu->bases[i], RK_MMU_INT_STATUS);
 		if (int_status == 0)
@@ -617,6 +706,8 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
 	}
 
 done:
+	rk_iommu_disable_clocks(iommu);
+
 	spin_unlock_irqrestore(&iommu->hw_lock, flags);
 
 	return ret;
@@ -664,8 +755,11 @@ static void rk_iommu_zap_iova(struct rk_iommu_domain *rk_domain,
 		spin_lock(&iommu->hw_lock);
 
 		/* Only zap TLBs of IOMMUs that are powered on. */
-		if (iommu->is_powered)
+		if (iommu->is_powered) {
+			rk_iommu_enable_clocks(iommu);
 			rk_iommu_zap_lines(iommu, iova, size);
+			rk_iommu_disable_clocks(iommu);
+		}
 
 		spin_unlock(&iommu->hw_lock);
 	}
@@ -1246,6 +1340,7 @@ static int rk_iommu_probe(struct platform_device *pdev)
 	struct rk_iommu *iommu;
 	struct resource *res;
 	int num_res = pdev->num_resources;
+	int ret;
 	int i;
 
 	iommu = devm_kzalloc(dev, sizeof(*iommu), GFP_KERNEL);
@@ -1281,6 +1376,10 @@ static int rk_iommu_probe(struct platform_device *pdev)
 		return -ENXIO;
 	}
 
+	ret = rk_iommu_get_clocks(iommu);
+	if (ret)
+		return ret;
+
 	pm_runtime_no_callbacks(dev);
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
@@ -1297,6 +1396,7 @@ static int rk_iommu_remove(struct platform_device *pdev)
 
 	pm_genpd_unregister_notifier(iommu->dev, &iommu->genpd_nb);
 	pm_runtime_disable(&pdev->dev);
+	rk_iommu_put_clocks(iommu);
 
 	return 0;
 }

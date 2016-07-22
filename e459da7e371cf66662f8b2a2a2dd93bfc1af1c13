@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacb0f93_9482a45e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-22T03:01:18Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_f4aaf8d6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-22T03:01:18Z",
+      "side": 1,
+      "message": "hmm.. we forget that DSI and DPI disable didn\u0027t be handled by CMDQ, after this line, the engine_clk \u0026 digital_clk of DPI or DSI will be disabled, that means #346 cmdq_rec_flush could be failed because time out.",
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_3472b0ab",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-22T03:01:18Z",
+      "side": 1,
+      "message": "The wait_for_completion didn\u0027t have usefulness, if the disable  request appear after several times of cmdq_rec_flush, i.e. cmdq_rec_flush three times, but display just receive first cmdq_cb and the disable request is coming, at the moment of second cmdq_cb be called, this disable request can be run. The will cause some problem here. CMDQ will timeout.\n\n[  180.535217] mtk_cmdq 10212000.gce: task(0xffffffc0a0653100) state is not TASK_STATE_DONE, but 1.\n[  180.543947] mtk_cmdq 10212000.gce: SW timeout of task 0xffffffc0a0653100 on tid 1\n[  180.551461] mtk_cmdq 10212000.gce: task(0xffffffc0a0653d00) state is not TASK_STATE_DONE, but 1.\n[  180.560179] mtk_cmdq 10212000.gce: SW timeout of task 0xffffffc0a0653d00 on tid 1\n[  180.570238] mtk_cmdq 10212000.gce: DISP in CMDQ IRQ:0x00, INST:(0x20000036, 0x80008001), OP:WAIT EVENT:CMDQ_EVENT_MUTEX1_STREAM_EOF\n[  180.582799] mtk_cmdq 10212000.gce: MMSYS in CMDQ IRQ:0x00, INST:(0x0401d00c, 0x00000000), OP:WRIT\n[  180.591664] mtk_cmdq 10212000.gce: task(0xffffffc0a0653d00) wait fail",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 44
+      },
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_146fb4c1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-22T03:01:18Z",
+      "side": 1,
+      "message": "This should be moved after mtk_crtc_ddp_hw_fini-\u003ecmdq_rec_destroy.",
+      "range": {
+        "startLine": 439,
+        "startChar": 1,
+        "endLine": 439,
+        "endChar": 27
+      },
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

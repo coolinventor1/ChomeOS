@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacb0f93_142a1481",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-22T01:19:36Z",
+      "side": 1,
+      "message": "Maybe the kevin\u0026gru maybe better.:)\nThen from EVB refer: 950000?",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "a3308b073f1ecacd3618d9c482a506e9d072d803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_f43558e0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-22T01:19:36Z",
+      "side": 1,
+      "message": "1050000？",
+      "range": {
+        "startLine": 71,
+        "startChar": 27,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "a3308b073f1ecacd3618d9c482a506e9d072d803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

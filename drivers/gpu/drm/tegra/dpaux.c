@@ -44,7 +44,9 @@ struct tegra_dpaux {
 	struct regulator *vdd;
 
 	struct completion complete;
-	struct work_struct work;
+	struct completion plugged_complete;
+	struct work_struct plugged_work;
+	struct work_struct unplugged_work;
 	struct list_head list;
 
 	bool enabled;
@@ -63,11 +65,6 @@ host1x_client_to_dpaux(struct host1x_client *client)
 static inline struct tegra_dpaux *to_dpaux(struct drm_dp_aux *aux)
 {
 	return container_of(aux, struct tegra_dpaux, aux);
-}
-
-static inline struct tegra_dpaux *work_to_dpaux(struct work_struct *work)
-{
-	return container_of(work, struct tegra_dpaux, work);
 }
 
 static inline unsigned long tegra_dpaux_readl(struct tegra_dpaux *dpaux,
@@ -268,9 +265,21 @@ out:
 	return ret;
 }
 
-static void tegra_dpaux_hotplug(struct work_struct *work)
+static void tegra_dpaux_plugged_work(struct work_struct *work)
 {
-	struct tegra_dpaux *dpaux = work_to_dpaux(work);
+	struct tegra_dpaux *dpaux = container_of(work,
+					struct tegra_dpaux, plugged_work);
+
+	if (dpaux->output)
+		drm_helper_hpd_irq_event(dpaux->output->connector.dev);
+
+	complete(&dpaux->plugged_complete);
+}
+
+static void tegra_dpaux_unplugged_work(struct work_struct *work)
+{
+	struct tegra_dpaux *dpaux = container_of(work,
+					struct tegra_dpaux, unplugged_work);
 
 	if (dpaux->output)
 		drm_helper_hpd_irq_event(dpaux->output->connector.dev);
@@ -286,8 +295,10 @@ static irqreturn_t tegra_dpaux_irq(int irq, void *data)
 	value = tegra_dpaux_readl(dpaux, DPAUX_INTR_AUX);
 	tegra_dpaux_writel(dpaux, value, DPAUX_INTR_AUX);
 
-	if (value & (DPAUX_INTR_PLUG_EVENT | DPAUX_INTR_UNPLUG_EVENT))
-		schedule_work(&dpaux->work);
+	if (value & (DPAUX_INTR_PLUG_EVENT))
+		schedule_work(&dpaux->plugged_work);
+	if (value & (DPAUX_INTR_UNPLUG_EVENT))
+		schedule_work(&dpaux->unplugged_work);
 
 	if (value & DPAUX_INTR_IRQ_EVENT) {
 		/* TODO: handle this */
@@ -454,8 +465,10 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 		return err;
 	}
 
-	INIT_WORK(&dpaux->work, tegra_dpaux_hotplug);
+	INIT_WORK(&dpaux->plugged_work, tegra_dpaux_plugged_work);
+	INIT_WORK(&dpaux->unplugged_work, tegra_dpaux_unplugged_work);
 	init_completion(&dpaux->complete);
+	init_completion(&dpaux->plugged_complete);
 	INIT_LIST_HEAD(&dpaux->list);
 	dpaux->dev = &pdev->dev;
 
@@ -547,7 +560,8 @@ static int tegra_dpaux_remove(struct platform_device *pdev)
 	list_del(&dpaux->list);
 	mutex_unlock(&dpaux_lock);
 
-	cancel_work_sync(&dpaux->work);
+	cancel_work_sync(&dpaux->plugged_work);
+	cancel_work_sync(&dpaux->unplugged_work);
 
 	clk_disable_unprepare(dpaux->clk_parent);
 	reset_control_assert(dpaux->rst);
@@ -645,13 +659,32 @@ int tegra_dpaux_detach(struct tegra_dpaux *dpaux)
 enum drm_connector_status tegra_dpaux_detect(struct tegra_dpaux *dpaux)
 {
 	unsigned long value;
+	// Typical plugged latency is 250us, so 1ms is enough
+	unsigned long timeout = msecs_to_jiffies(1);
+	unsigned long status;
+	bool restore_dpaux_state = false;
 
 	value = tegra_dpaux_readl(dpaux, DPAUX_DP_AUXSTAT);
 
-	if (value & DPAUX_DP_AUXSTAT_HPD_STATUS)
+	if (likely(value & DPAUX_DP_AUXSTAT_HPD_STATUS))
 		return connector_status_connected;
 
-	return connector_status_disconnected;
+	if (!dpaux->enabled) {
+		restore_dpaux_state = true;
+		tegra_dpaux_enable(dpaux);
+	}
+
+	status = wait_for_completion_timeout(&dpaux->plugged_complete, timeout);
+	if (!status) {
+		if (restore_dpaux_state)
+			tegra_dpaux_disable(dpaux);
+		dev_err(dpaux->dev, "dpaux detected panel timeout.\n");
+		return connector_status_disconnected;
+	}
+
+	if (restore_dpaux_state)
+		tegra_dpaux_disable(dpaux);
+	return connector_status_connected;
 }
 
 int tegra_dpaux_enable(struct tegra_dpaux *dpaux)

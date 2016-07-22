@@ -14,6 +14,7 @@
 #include <linux/tegra-powergate.h>
 
 #include <drm/drm_dp_helper.h>
+#include <drm/drm_panel.h>
 
 #include "dc.h"
 #include "drm.h"
@@ -1166,6 +1167,9 @@ tegra_output_sor_detect(struct tegra_output *output)
 
 	if (sor->dc)
 		tegra_dc_unpowergate_with_check(sor->dc);
+
+	if (output->panel)
+		drm_panel_enable(output->panel);
 
 	if (sor->dpaux)
 		return tegra_dpaux_detect(sor->dpaux);

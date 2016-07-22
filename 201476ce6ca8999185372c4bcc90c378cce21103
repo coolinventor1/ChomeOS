@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a147fd3_be9321fd",
+        "filename": "net/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-22T20:18:14Z",
+      "side": 1,
+      "message": "I don\u0027t see where this new configuration option is used.\nIt also seems unrelated to the rest of the patch.",
+      "revId": "201476ce6ca8999185372c4bcc90c378cce21103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

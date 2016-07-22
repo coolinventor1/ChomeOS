@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacb0f93_74f708c5",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-22T07:51:07Z",
+      "side": 1,
+      "message": "Should be V4L2_PIX_FMT_VP9_FRAME.",
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

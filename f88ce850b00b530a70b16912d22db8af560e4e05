@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8aa2cb7a_c3147656",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-22T01:19:36Z",
+      "side": 1,
+      "message": "950000?",
+      "range": {
+        "startLine": 79,
+        "startChar": 25,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "f88ce850b00b530a70b16912d22db8af560e4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_e3117263",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-22T01:19:36Z",
+      "side": 1,
+      "message": "1050000?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 28
+      },
+      "revId": "f88ce850b00b530a70b16912d22db8af560e4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_831e7e72",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-07-22T01:19:36Z",
+      "side": 1,
+      "message": "1150000?",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "f88ce850b00b530a70b16912d22db8af560e4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

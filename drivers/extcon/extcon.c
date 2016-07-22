@@ -557,7 +557,7 @@ int extcon_get_property(struct extcon_dev *edev, unsigned int id,
 {
 	struct extcon_cable *cable;
 	unsigned long flags;
-	int index, ret, state;
+	int index, ret;
 
 	if (!edev)
 		return -EINVAL;

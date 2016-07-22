@@ -68,6 +68,30 @@
       "revId": "f88ce850b00b530a70b16912d22db8af560e4e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_345bd02d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-07-22T13:12:08Z",
+      "side": 1,
+      "message": "1150000 makes stressapptest failed like:\nCPU 0(0x1) at 0xa8030a68(0x114e33:DIMM Unknown): read:0xffffffff00ffffff, reread:0xffffffff0\n0ffffff expected:0xffffffffffffffff",
+      "parentUuid": "8aa2cb7a_831e7e72",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "f88ce850b00b530a70b16912d22db8af560e4e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

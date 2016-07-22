@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aacb0f93_34863011",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-22T09:38:00Z",
+      "side": 1,
+      "message": "Hmm... Why is this needed only here? I can see many other macros like this used without the U suffix.",
+      "revId": "66720332c7792594e16e8a0bda48e0812bd310fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

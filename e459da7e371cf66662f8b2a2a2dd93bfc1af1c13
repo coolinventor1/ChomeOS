@@ -113,6 +113,30 @@
     },
     {
       "key": {
+        "uuid": "aacb0f93_94bf44c6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-22T09:33:17Z",
+      "side": 1,
+      "message": "Method 1 should be equivalent to:\n\ntail -F /var/log/messages | grep --colour\u003dauto gce \u0026\n\nwhile true ; do\n  backlight_dbus_tool --set --percent\u003d0\n  sleep 5\n  backlight_dbus_tool --set --percent\u003d50\n  sleep 5\ndone\n\nI ran for 50 iterations, and I did not see any timeouts.  Are you sure you saw this on *this* version of the patch?\n\n\nThe timeouts used to be a problem, because we used to rely on the cmdq worker to actually disable all planes asynchronously.  The plane disable cmdq included a WFE.\nThe mtk_ddp_comp_stop() in _fini would then often get appended to the end of the WFE \u0026 \u0027overlay off\u0027, so the cmdq needed vblanks enabled during mtk_crtc_ddp_hw_fini(), or else it would time out.\n\nThis should no longer be the case now that we are not disabling overlays (and therefore there is no WFE) during crtc-\u003edisable().",
+      "parentUuid": "aacb0f93_d4e49c3a",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 44
+      },
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aacb0f93_146fb4c1",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1

@@ -22,6 +22,30 @@
       "revId": "8a56a677bc358e3bfa054ff88a79dd567769410a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_946bc4c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-22T01:50:00Z",
+      "side": 1,
+      "message": "Indeed!  Thanks.",
+      "parentUuid": "aacb0f93_f45c382a",
+      "range": {
+        "startLine": 12,
+        "startChar": 50,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "8a56a677bc358e3bfa054ff88a79dd567769410a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

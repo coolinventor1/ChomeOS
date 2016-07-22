@@ -52,3 +52,5 @@ config HWZRAM_DEBUG
        bool "enable debugging for hwzram"
        depends on HWZRAM_IMPL
        default n
+
+source "drivers/block/zram/vendor/Kconfig"

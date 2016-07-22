@@ -1,0 +1,6 @@
+config HWZRAM_MTKIP
+	bool "Enable Mediatek IP for HWZRAM Impl"
+	depends on HWZRAM_IMPL
+	default n
+	help
+	  Mediatek IP for HWZRAM implementation.

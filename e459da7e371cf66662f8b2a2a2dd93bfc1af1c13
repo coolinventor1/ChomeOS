@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "aacb0f93_d4e49c3a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-22T04:49:35Z",
+      "side": 1,
+      "message": "1. Browse as guest.\n2. Plug HDMI.\n3. Fast repeatedly close and open the lid (switch between dock-mode and extension-mode.\n\nor\n\n1. Browse as guest.\n2. Plug HDMI.\n3. Close the lid enter to dock-mode.\n4. Unplug HDMI (Suspend).\n5. Open the lid (Resume).\n\nI make some changes on my local server, I try to reproduce this situation, but has not met yet. After the lunch time, I will keep trying.",
+      "parentUuid": "aacb0f93_34f750f4",
+      "range": {
+        "startLine": 435,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 44
+      },
+      "revId": "e459da7e371cf66662f8b2a2a2dd93bfc1af1c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aacb0f93_146fb4c1",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1

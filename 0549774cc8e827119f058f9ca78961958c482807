@@ -16,6 +16,24 @@
       "revId": "0549774cc8e827119f058f9ca78961958c482807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_e5d1f6ff",
+        "filename": "drivers/gpu/drm/tegra/sor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-07-23T02:31:17Z",
+      "side": 1,
+      "message": "Oh, sorry I forgot that. Will do, thanks.",
+      "parentUuid": "2a147fd3_a7ed54be",
+      "revId": "0549774cc8e827119f058f9ca78961958c482807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -675,6 +675,22 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
+&dfi {
+	status = "okay";
+};
+
+&dmc {
+	status = "okay";
+	center-supply = <&ppvar_centerlogic>;
+	upthreshold = <15>;
+	downdifferential = <10>;
+	operating-points = <
+	    /* KHz    uV */
+	    200000 900000
+	    666000 900000
+	>;
+};
+
 &sdhci {
 	/*
 	 * Signal integrity isn't great at 200 MHz and 150 MHz (DDR) gives the

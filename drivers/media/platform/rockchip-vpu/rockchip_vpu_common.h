@@ -45,6 +45,9 @@
 #define MB_DIM				16
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
+#define SB_DIM				64
+#define SB_WIDTH(x_size)		DIV_ROUND_UP(x_size, SB_DIM)
+#define SB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, SB_DIM)
 
 struct rockchip_vpu_ctx;
 struct rockchip_vpu_codec_ops;
@@ -275,6 +278,36 @@ struct rockchip_vpu_h264d_run {
 };
 
 /**
+ * struct rockchip_vpu_vp9d_run - per-run data specific to vp9
+ * decoding.
+ * @dec_param: Pointer to a buffer containing per-run frame data
+ *      		which is needed by setting vpu register.
+ */
+struct rockchip_vpu_vp9d_run {
+	const struct v4l2_ctrl_vp9_frame_hdr *frame_hdr;
+	const struct v4l2_ctrl_vp9_decode_param *dec_param;
+	struct v4l2_ctrl_vp9_entropy *entropy;
+};
+
+/* struct for fifo write */
+struct fifo_s {
+	u32 header;
+	u32 buflen; /* max buf length, 64bit uint */
+	u32	index; /* current uint position */
+	u64	*pbuf; /* outpacket data */
+	u64	bvalue; /* buffer value, 64 bit */
+	u8 bitpos; /* bit pos in 64bit */
+	u32	size; /* data size,except header */
+};
+
+void fifo_packet_reset(struct fifo_s *pkt);
+void fifo_write_bits(struct fifo_s *pkt, u64 invalue,
+		     u8 lbits, const char *name);
+void fifo_align_bits(struct fifo_s *pkt, u8 align_bits);
+void fifo_write_bytes(struct fifo_s *pkt, void *psrc, u32 size);
+void fifo_packet_init(struct fifo_s *pkt, void *p_start, s32 size);
+
+/**
  * struct rockchip_vpu_run - per-run data for hardware code.
  * @src:		Source buffer to be processed.
  * @dst:		Destination buffer to be processed.
@@ -294,6 +327,7 @@ struct rockchip_vpu_run {
 		struct rockchip_vpu_vp8e_run vp8e;
 		struct rockchip_vpu_vp8d_run vp8d;
 		struct rockchip_vpu_h264d_run h264d;
+		struct rockchip_vpu_vp9d_run vp9d;
 		/* Other modes will need different data. */
 	};
 };
@@ -413,6 +447,97 @@ struct rockchip_vpu_control {
 	bool is_volatile:1;
 	bool is_read_only:1;
 	bool can_store:1;
+};
+
+struct refs_counts {
+	u32 eob[2];
+	u32 coeff[3];
+};
+
+#define REF_TYPES	2	/* intra=0, inter=1 */
+#define TX_SIZES	4	/*
+				4x4 transform
+				8x8 transform
+				16x16 transform
+				32x32 transform*/
+#define PLANE_TYPES	2	/* Y UV */
+/* Middle dimension reflects the coefficient position within the transform. */
+#define COEF_BANDS	6
+#define COEFF_CONTEXTS	6
+
+#define PARTITION_CONTEXTS		16
+#define PARTITION_TYPES			4
+
+#define MAX_SEGMENTS			8
+#define SEG_TREE_PROBS			(MAX_SEGMENTS-1)
+#define PREDICTION_PROBS		3
+#define SKIP_CONTEXTS			3
+#define TX_SIZE_CONTEXTS		2
+#define TX_SIZES			4
+#define INTRA_INTER_CONTEXTS		4
+#define PLANE_TYPES			2
+#define COEF_BANDS			6
+#define COEFF_CONTEXTS			6
+#define UNCONSTRAINED_NODES		3
+#define INTRA_MODES			10
+#define INTER_PROB_SIZE_ALIGN_TO_128	151
+#define INTRA_PROB_SIZE_ALIGN_TO_128	149
+#define BLOCK_SIZE_GROUPS		4
+#define COMP_INTER_CONTEXTS		5
+#define REF_CONTEXTS			5
+#define INTER_MODE_CONTEXTS		7
+#define SWITCHABLE_FILTERS		3 /* number of switchable filters */
+#define SWITCHABLE_FILTER_CONTEXTS	(SWITCHABLE_FILTERS + 1)
+#define INTER_MODES			4
+#define MV_JOINTS			4
+#define MV_CLASSES			11
+/* bits at integer precision for class 0 */
+#define CLASS0_BITS			1
+#define CLASS0_SIZE			(1 << CLASS0_BITS)
+#define MV_OFFSET_BITS		(MV_CLASSES + CLASS0_BITS - 2)
+#define MV_FP_SIZE			4
+
+/* count output if inter frame being decoded */
+struct symbol_counts_for_inter_frame {
+	u32 partition[PARTITION_CONTEXTS][PARTITION_TYPES];
+	u32 skip[SKIP_CONTEXTS][2];
+	u32 inter[4][2];
+	u32 tx32p[TX_SIZE_CONTEXTS][TX_SIZES];
+	/* tx16p counts contain 2x3 elements, only 3 TX_SIZES
+	tx16p[0][3] and tx16p[1][3] no meaning, only use for memory align */
+	u32 tx16p[TX_SIZE_CONTEXTS][TX_SIZES - 1 + 1];
+	u32 tx8p[TX_SIZE_CONTEXTS][TX_SIZES - 2];
+	u32 y_mode[BLOCK_SIZE_GROUPS][INTRA_MODES];
+	u32 uv_mode[INTRA_MODES][INTRA_MODES];
+	u32 comp[COMP_INTER_CONTEXTS][2];
+	u32 comp_ref[REF_CONTEXTS][2];
+	u32 single_ref[REF_CONTEXTS][2][2];
+	u32 mv_mode[INTER_MODE_CONTEXTS][INTER_MODES];
+	u32 filter[SWITCHABLE_FILTER_CONTEXTS][SWITCHABLE_FILTERS];
+	u32 mv_joint[MV_JOINTS];
+	u32 sign[2][2];
+	/* add 1 element for align */
+	u32 classes[2][MV_CLASSES + 1];
+	u32 class0[2][CLASS0_SIZE];
+	u32 bits[2][MV_OFFSET_BITS][2];
+	u32 class0_fp[2][CLASS0_SIZE][MV_FP_SIZE];
+	u32 fp[2][4];
+	u32 class0_hp[2][2];
+	u32 hp[2][2];
+	struct refs_counts ref_cnt[REF_TYPES][TX_SIZES][PLANE_TYPES]
+				  [COEF_BANDS][COEFF_CONTEXTS];
+};
+
+/* counts output if intra frame being decoded */
+struct symbol_counts_for_intra_frame {
+	u32 partition[4][4][PARTITION_TYPES];
+	u32 skip[SKIP_CONTEXTS][2];
+	u32 intra[4][2];
+	u32 tx32p[TX_SIZE_CONTEXTS][TX_SIZES];
+	u32 tx16p[TX_SIZE_CONTEXTS][TX_SIZES - 1 + 1];
+	u32 tx8p[TX_SIZE_CONTEXTS][TX_SIZES - 2];
+	struct refs_counts ref_cnt[REF_TYPES][TX_SIZES][PLANE_TYPES]
+				  [COEF_BANDS][COEFF_CONTEXTS];
 };
 
 /* Logging helpers */

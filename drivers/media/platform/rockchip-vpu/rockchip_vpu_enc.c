@@ -53,6 +53,10 @@
 #define V4L2_CID_PRIVATE_ROCKCHIP_REG_PARAMS	(V4L2_CID_CUSTOM_BASE + 1)
 #define V4L2_CID_PRIVATE_ROCKCHIP_HW_PARAMS	(V4L2_CID_CUSTOM_BASE + 2)
 #define V4L2_CID_PRIVATE_ROCKCHIP_RET_PARAMS	(V4L2_CID_CUSTOM_BASE + 3)
+#define V4L2_CID_PRIVATE_ROCKCHIP_H264_REG_PARAMS	\
+						(V4L2_CID_CUSTOM_BASE + 4)
+#define V4L2_CID_PRIVATE_ROCKCHIP_H264_RET_PARAMS	\
+						(V4L2_CID_CUSTOM_BASE + 5)
 
 static struct rockchip_vpu_fmt *find_format(struct rockchip_vpu_dev *dev,
 					    u32 fourcc, bool bitstream)
@@ -83,6 +87,8 @@ enum {
 	ROCKCHIP_VPU_ENC_CTRL_REG_PARAMS,
 	ROCKCHIP_VPU_ENC_CTRL_HW_PARAMS,
 	ROCKCHIP_VPU_ENC_CTRL_RET_PARAMS,
+	ROCKCHIP_VPU_ENC_CTRL_H264_PARAMS,
+	ROCKCHIP_VPU_ENC_CTRL_H264_RET_PARAMS,
 };
 
 static struct rockchip_vpu_control controls[] = {
@@ -119,6 +125,23 @@ static struct rockchip_vpu_control controls[] = {
 		.is_read_only = true,
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = ROCKCHIP_RET_PARAMS_SIZE,
+	},
+	[ROCKCHIP_VPU_ENC_CTRL_H264_PARAMS] = {
+		.id = V4L2_CID_PRIVATE_ROCKCHIP_H264_REG_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 H264e Private Params",
+		.elem_size = sizeof(struct rk3288_h264e_reg_params),
+		.max_stores = VIDEO_MAX_FRAME,
+		.can_store = true,
+	},
+	[ROCKCHIP_VPU_ENC_CTRL_H264_RET_PARAMS] = {
+		.id = V4L2_CID_PRIVATE_ROCKCHIP_H264_RET_PARAMS,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "Rk3288 H264e Private Ret Params",
+		.is_volatile = true,
+		.is_read_only = true,
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct rockchip_vpu_h264e_feedback),
 	},
 	/* Generic controls. (currently ignored) */
 	{
@@ -843,6 +866,7 @@ static int rockchip_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_PRIVATE_ROCKCHIP_HEADER:
 	case V4L2_CID_PRIVATE_ROCKCHIP_REG_PARAMS:
 	case V4L2_CID_PRIVATE_ROCKCHIP_HW_PARAMS:
+	case V4L2_CID_PRIVATE_ROCKCHIP_H264_REG_PARAMS:
 		/* Nothing to do here. The control is used directly. */
 		break;
 
@@ -869,6 +893,11 @@ static int rockchip_vpu_enc_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_PRIVATE_ROCKCHIP_RET_PARAMS:
+		memcpy(ctrl->p_new.p, ctx->run.priv_dst.cpu,
+			ROCKCHIP_RET_PARAMS_SIZE);
+		break;
+
+	case V4L2_CID_PRIVATE_ROCKCHIP_H264_RET_PARAMS:
 		memcpy(ctrl->p_new.p, ctx->run.priv_dst.cpu,
 			ROCKCHIP_RET_PARAMS_SIZE);
 		break;
@@ -1130,6 +1159,13 @@ static void rockchip_vpu_buf_finish(struct vb2_buffer *vb)
 
 		buf = vb_to_buf(vb);
 		rk3288_vpu_vp8e_assemble_bitstream(ctx, buf);
+	} else if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE
+	    && vb->state == VB2_BUF_STATE_DONE
+	    && ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_H264) {
+		struct rockchip_vpu_buf *buf;
+
+		buf = vb_to_buf(vb);
+		rk3288_vpu_h264e_assemble_bitstream(ctx, buf);
 	}
 
 	vpu_debug_leave();
@@ -1289,6 +1325,9 @@ static void rockchip_vpu_enc_prepare_run(struct rockchip_vpu_ctx *ctx)
 		memcpy(ctx->run.priv_src.cpu,
 			get_ctrl_ptr(ctx, ROCKCHIP_VPU_ENC_CTRL_HW_PARAMS),
 			ROCKCHIP_HW_PARAMS_SIZE);
+	} else if (ctx->vpu_dst_fmt->fourcc == V4L2_PIX_FMT_H264) {
+		ctx->run.h264e.reg_params =
+			get_ctrl_ptr(ctx, ROCKCHIP_VPU_ENC_CTRL_H264_PARAMS);
 	}
 }
 

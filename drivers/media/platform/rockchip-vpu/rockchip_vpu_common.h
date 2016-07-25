@@ -289,6 +289,12 @@ struct rockchip_vpu_vp9d_run {
 	struct v4l2_ctrl_vp9_entropy *entropy;
 };
 
+#define FIELD(word, bit)	(32 * (word) + (bit))
+
+#define WRITE_HEADER(value, buffer, field)	\
+	write_header(value, buffer, field ## _OFF, field ## _LEN)
+
+void write_header(u32 value, u32 *buffer, u32 offset, u32 len);
 /**
  * struct rockchip_vpu_run - per-run data for hardware code.
  * @src:		Source buffer to be processed.
@@ -550,7 +556,7 @@ struct inter_frm_spec {
 	u8 res0[5];
 	u8 uv_mode_prob_3_5[3][9];
 	u8 res1[5];
-	u8 uv_mode_prob_6_8[3][9]; 
+	u8 uv_mode_prob_6_8[3][9];
 	u8 res2[5];
 	u8 uv_mode_prob_9[9];
 	u8 res3[7];

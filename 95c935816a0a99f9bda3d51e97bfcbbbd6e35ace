@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a50d3ef_519d7455",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-25T19:06:07Z",
+      "side": 1,
+      "message": "This is wrong.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "95c935816a0a99f9bda3d51e97bfcbbbd6e35ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_91a51ca0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-25T19:06:07Z",
+      "side": 1,
+      "message": "Deleting with the wrong name.  Doh.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "95c935816a0a99f9bda3d51e97bfcbbbd6e35ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

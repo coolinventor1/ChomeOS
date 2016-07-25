@@ -852,7 +852,7 @@ out_put_domain:
 	if (domain->type & __IOMMU_DOMAIN_FAKE_DEFAULT)
 		iommu_domain_free(domain);
 out_no_domain:
-	pr_warn("Failed to set up IOMMU for device %s; retaining platform DMA ops\n",
+	pr_debug("Failed to set up IOMMU for device %s; retaining platform DMA ops\n",
 		dev_name(dev));
 	return false;
 }

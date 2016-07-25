@@ -226,6 +226,90 @@ void rockchip_vpu_try_context(struct rockchip_vpu_dev *dev,
 	vpu_debug_leave();
 }
 
+/* fifo write assembler */
+
+void fifo_packet_reset(struct fifo_s *pkt)
+{
+	pkt->index  = 0;
+	pkt->bitpos = 0;
+	pkt->bvalue = 0;
+	pkt->size   = 0;
+}
+
+void fifo_write_bits(struct fifo_s *pkt, u64 invalue, u8 lbits,
+		     const char *name)
+{
+	u8 hbits = 0;
+
+	if (!lbits)
+		return;
+
+	hbits = 64 - lbits;
+	invalue = (invalue << hbits) >> hbits;
+
+	/* high bits value */
+	pkt->bvalue |= invalue << pkt->bitpos;
+	if ((pkt->bitpos + lbits) >= 64) {
+		pkt->pbuf[pkt->index] = pkt->bvalue;
+		/* low bits value */
+		pkt->bvalue = invalue >> (64 - pkt->bitpos);
+		pkt->index++;
+	}
+	pkt->pbuf[pkt->index] = pkt->bvalue;
+	pkt->bitpos = (pkt->bitpos + lbits) & 63;
+}
+
+void fifo_align_bits(struct fifo_s *pkt, u8 align_bits)
+{
+	u32 word_offset = 0, bits_offset = 0, bitlen = 0;
+
+	word_offset = (align_bits >= 64)
+		      ? ((pkt->index & (((align_bits & 0xfe0) >> 6) - 1)) << 6)
+		      : 0;
+	bits_offset = (align_bits - (word_offset + (pkt->bitpos % align_bits)))
+		      % align_bits;
+	while (bits_offset > 0) {
+		bitlen = (bits_offset >= 8) ? 8 : bits_offset;
+		fifo_write_bits(pkt, 0, bitlen, "align");
+		bits_offset -= bitlen;
+	}
+}
+
+void fifo_write_bytes(struct fifo_s *pkt, void *psrc, u32 size)
+{
+	u8   hbits   = 0;
+	u32  bitslen = 0;
+	u8  *pdst    = NULL;
+
+	hbits = 64 - pkt->bitpos;
+	pkt->pbuf[pkt->index] = pkt->bitpos ? ((pkt->bvalue << hbits) >> hbits)
+				: 0;
+	if (size) {
+		pdst = (u8 *)&pkt->pbuf[pkt->index];
+		pdst += pkt->bitpos / 8;
+
+		memcpy(pdst, psrc, size);
+		bitslen = size * 8 + pkt->bitpos;
+
+		pkt->index += bitslen / 64;
+		pkt->bitpos = bitslen & 63;
+
+		hbits = 64 - pkt->bitpos;
+		pkt->bvalue = pkt->bitpos
+			      ? ((pkt->pbuf[pkt->index] << hbits) >> hbits) : 0;
+	}
+}
+
+void fifo_packet_init(struct fifo_s *pkt, void *p_start, s32 size)
+{
+	pkt->index  = 0;
+	pkt->bitpos = 0;
+	pkt->bvalue = 0;
+	pkt->size   = size;
+	pkt->buflen = (pkt->size + 7) / 8;
+	pkt->pbuf   = (u64 *)p_start;
+}
+
 /*
  * Control registration.
  */

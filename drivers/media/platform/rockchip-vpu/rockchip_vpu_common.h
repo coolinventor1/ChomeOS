@@ -132,6 +132,18 @@ struct rockchip_vpu_vp8e_buf_data {
 };
 
 /**
+ * struct rockchip_vpu_h264e_buf_data - mode-specific per-buffer data
+ * @sps_size:		Size of sps data in the buffer.
+ * @pps_size:		Size of pps data in the buffer.
+ * @slices_size:	Size of slices data in the buffer.
+ */
+struct rockchip_vpu_h264e_buf_data {
+	size_t sps_size;
+	size_t pps_size;
+	size_t slices_size;
+};
+
+/**
  * struct rockchip_vpu_buf - Private data related to each VB2 buffer.
  * @b:			Pointer to related VB2 buffer.
  * @list:		List head for queuing in buffer queue.
@@ -142,6 +154,7 @@ struct rockchip_vpu_buf {
 
 	/* Mode-specific data. */
 	union {
+		struct rockchip_vpu_h264e_buf_data h264e;
 		struct rockchip_vpu_vp8e_buf_data vp8e;
 	};
 };
@@ -274,6 +287,33 @@ struct rockchip_vpu_h264d_run {
 	u8 dpb_map[16];
 };
 
+/* struct for assemble bitstream */
+struct stream_s {
+	u8 *buffer; /* point to first byte of stream */
+	u8 *stream; /* Pointer to next byte of stream */
+	u32 size;   /* Byte size of stream buffer */
+	u32 byte_cnt;    /* Byte counter */
+	u32 bit_cnt; /* Bit counter */
+	u32 byte_buffer; /* Byte buffer */
+	u32 buffered_bits;   /* Amount of bits in byte buffer, [0-7] */
+	s32 overflow;    /* This will signal a buffer overflow */
+};
+
+void stream_put_bits(struct stream_s *buffer, s32 value, s32 number,
+		     const char *name);
+void stream_buffer_reset(struct stream_s *buffer);
+int stream_buffer_init(struct stream_s *buffer, u8 *stream, s32 size);
+
+/**
+ * struct rockchip_vpu_h264e_run - per-run data specific to H264 encoding.
+ */
+struct rockchip_vpu_h264e_run {
+	const struct rockchip_reg_params *reg_params;
+	struct stream_s sps;
+	struct stream_s pps;
+	u32 hw_write_offset;
+};
+
 /**
  * struct rockchip_vpu_vp9d_run - per-run data specific to vp9
  * decoding.
@@ -324,6 +364,7 @@ struct rockchip_vpu_run {
 		struct rockchip_vpu_vp8e_run vp8e;
 		struct rockchip_vpu_vp8d_run vp8d;
 		struct rockchip_vpu_h264d_run h264d;
+		struct rockchip_vpu_h264e_run h264e;
 		struct rockchip_vpu_vp9d_run vp9d;
 		/* Other modes will need different data. */
 	};

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ca5cc3da_e8bb0b8b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-07-25T12:34:21Z",
+      "side": 1,
+      "message": "Yes, you mention one point we want to modify, thanks for your good advice. The way you provide is a good method to revise these codes.",
+      "parentUuid": "ca5cc3da_a8a4339f",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_48ba5fbf",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ca5cc3da_888e17d4",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-07-25T12:34:21Z",
+      "side": 1,
+      "message": "Consider the mvc, we support only 2 views mvc decoding, so 1 bit for view id. 1 bit for the field order. and 5 bits (0~31) for dpb index. I had looked up our hw manual, it is 7 bits to represent the dpb index indeed, i don\u0027t know why 8 bits align isn\u0027t used here.",
+      "parentUuid": "ca5cc3da_48ba5fbf",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68b71bd4",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -47,6 +83,30 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "Looks like we don\u0027t need any FIFO here and could just define a struct, because everything is aligned well to a multiple of byte (even u16 actually).",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_4879ffd7",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-07-25T12:34:21Z",
+      "side": 1,
+      "message": "Yes, we will revise these code.",
+      "parentUuid": "ca5cc3da_68b71bd4",
       "range": {
         "startLine": 410,
         "startChar": 0,
@@ -104,6 +164,24 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "Why don\u0027t we just have two arrays? It looks like the second index is always a constant 0 or 1 in the code, so there is no benefit of having two-dimensional array and it just makes the code harder to read.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68763be9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-07-25T12:34:21Z",
+      "side": 1,
+      "message": "Yes, you are right, in exactly, the second index prepare for interlace video stream. we don\u0027t support interlace on chromeos, so we can remove the second index.",
+      "parentUuid": "ca5cc3da_28b123dd",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

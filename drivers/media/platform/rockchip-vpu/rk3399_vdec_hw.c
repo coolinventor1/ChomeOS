@@ -25,6 +25,19 @@
  */
 
 static const struct rockchip_vpu_fmt rk3399_vdec_fmts[] = {
+	{
+		.name = "4:2:0 1 plane Y/CbCr",
+		.fourcc = V4L2_PIX_FMT_NV12,
+		.codec_mode = RK_VPU_CODEC_NONE,
+		.num_planes = 1,
+		.depth = { 12 },
+	},
+	{
+		.name = "Frames of VP9 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_VP9_FRAME,
+		.codec_mode = RK_VPU_CODEC_VP9D,
+		.num_planes = 1,
+	},
 };
 
 /*
@@ -141,6 +154,13 @@ static void rk3399_vdec_reset(struct rockchip_vpu_ctx *ctx)
  */
 
 static const struct rockchip_vpu_codec_ops rk3399_vdec_mode_ops[] = {
+	[RK_VPU_CODEC_VP9D] = {
+		.init = rk3399_vdec_vp9d_init,
+		.exit = rk3399_vdec_vp9d_exit,
+		.run = rk3399_vdec_vp9d_run,
+		.done = rk3399_vdec_vp9d_done,
+		.reset = rk3399_vdec_reset,
+	},
 };
 
 /*

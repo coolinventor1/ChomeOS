@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5cc3da_a8a4339f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "I wonder if this fifo abstraction is best suited for this purpose. If we have to pass field lengths and names to it anyway then we would get more safety if we just defined field position and length using some macros and just set the right bits instead of making a FIFO out of it.\n\nSomething like:\n\n    #define PROFILE_IDC_OFF 4 // In bits from the start of the buffer\n    #define PROFILE_IDC_LEN 8\n\n    #define WRITE_HEADER(value, buffer, field) \\\n        write_header(value, buffer, field ## _OFF, field ## _LEN);\n\nCould even add some macro to get the bit offset from word offset and first bit within word, like this:\n\n    #define FIELD(word, bit) (32 * (word) + (bit))\n\n    #define PROFILE_IDC_OFF FIELD(0, 4)\n\nThen it could be called like this:\n\n    WRITE_HEADER(-1, stream, PROFILE_IDC);\n\nThis would have the following benefits:\n - wouldn\u0027t depend of the sequence of setting the particular fields,\n - wouldn\u0027t require passing the name just to have something to print, because you could just convert the \"field\" argument to WRITE_HEADER() macro using preprocessor stringification,\n - would have all the fields explicitly defined for better safety,\n - wouldn\u0027t require any special alignment function, because of absolute addressing,\n - wouldn\u0027t require setting fields that are constant 0, if the whole buffer is initialized to 0 by default.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_48ba5fbf",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Is the size of entry for each DPB really 7 (5 + 1 + 1) bits? Sounds a bit odd, especially considering all these alignments done before and at the end of the function.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68b71bd4",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Looks like we don\u0027t need any FIFO here and could just define a struct, because everything is aligned well to a multiple of byte (even u16 actually).",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68be3baa",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "If it never changes then I guess it should rather be prepared once in init, not every run.\n\nIf we decide to move it to a control, then I guess it could be prepared only if the control changes, to save on CPU processing time.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_08cb074b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "How often do all the three change? Every frame or more rarely? If not every frame then we could later consider to prepare them only if changed, for example by having some dirty flag set when the control changes. I guess it\u0027s an optimization for later, though.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_28b123dd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Why don\u0027t we just have two arrays? It looks like the second index is always a constant 0 or 1 in the code, so there is no benefit of having two-dimensional array and it just makes the code harder to read.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8cc0f69",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Can we have the 1 defined as a macro?",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_e8f8eb81",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t bit depth be rather validated with the format set by S_FMT?",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8f3afa3",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Why couldn\u0027t just round_up(ctx-\u003edst_fmt.height, 16) directly?",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_28c8434b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this rather be validated with the destination format set by S_FMT?\n\nAlso nit: Switch could be used instead of a series of else ifs.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_e8d1cbff",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "nit: I guess it could be moved below, to stay together to respective register write.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_88d617f5",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "nit: Let\u0027s move the comment above the offset \u003d line, and remove the blank line, to keep all the offset-related code in one group.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_a8dbd31d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T10:59:07Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add blank lines only to separate different registers.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

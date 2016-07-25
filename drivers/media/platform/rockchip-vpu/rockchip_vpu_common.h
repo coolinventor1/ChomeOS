@@ -307,6 +307,13 @@ void fifo_align_bits(struct fifo_s *pkt, u8 align_bits);
 void fifo_write_bytes(struct fifo_s *pkt, void *psrc, u32 size);
 void fifo_packet_init(struct fifo_s *pkt, void *p_start, s32 size);
 
+
+#define FIELD(word, bit)	(32 * (word) + (bit))
+
+#define WRITE_HEADER(value, buffer, field)	\
+	write_header(value, buffer, field ## _OFF, field ## _LEN)
+
+void write_header(u32 value, u32 *buffer, u32 offset, u32 len);
 /**
  * struct rockchip_vpu_run - per-run data for hardware code.
  * @src:		Source buffer to be processed.

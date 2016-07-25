@@ -1,0 +1,608 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8abaf22",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Just FYI, we don\u0027t need to fill in neither description nor flags in v4l2_fmtdesc struct in enum_fmt. The generic ioctl handler does it anyway after our handler returns, see http://lxr.free-electrons.com/source/drivers/media/v4l2-core/v4l2-ioctl.c#L1350. I guess it would be a good idea to remove this unnecessary code in a separate patch.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_48449fa1",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "There is already (lowercase) min(a, b) defined in the kernel.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68415b90",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "I think we should drop this explicit array size and instead make sure that there are enough initializers by adding some assert, if necessary.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_083ea70f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Hmm, what exactly are the values here? Maybe they could be just generated at preprocessing time using some macro?\n\nAlso nit: Some of the values are separated by tabs and some by spaces. Some are also misaligned. Please improve consistency here.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8b64fa4",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "In general I\u0027m a bit worried seeing this kind of tables in this file. It looks like there is some complex processing going on here, which is quite improper for a kernel driver. Let\u0027s discuss this later on chat.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_a8c51308",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "No need to cast void pointers.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_88c057f9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "How big are these arrays? Generally allocating big things on the stack is something strongly discouraged in kernel world.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_48cb3f1c",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Is this int cast needed?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_884937bf",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Looks like all the writes below are aligned to at least 8 bits. This means that we can just define a struct for all these fields and get rid of this fifo thing.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68c87b1e",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t it just copying the whole two dimensional array in byte order?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_08d547b5",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Isn\u0027t this just copying the whole array in byte order?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_28d283ce",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Ditto.\n\nIf I\u0027m not overlooking something, it seems like all of the loops below (until line 431) are just a more sophisticated way of doing memcpy().",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8ddefdd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Why is this cast needed?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_e8e22b9d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Would be good to have 2 defined as a macro, next to corresponding register definition.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_88d7f7b9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Shouldn\u0027t CAPTURE S_FMT decide this?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_e889cbce",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "These variable names are ugly. Also stride means bytes per line in graphics terminology, so this is not what you seem to store in this variable. I\u0027d suggest following changes:\n\n- s/align_h_y/aligned_height/,\n- no need for align_h_uv, because it\u0027s always just align_h_y / 2,\n- s/hor_virstride/aligned_pitch/ (pitch is another typical name for bytes per line and is shorter than bytes_per_line),\n- s/y_virstride/y_len/,\n- s/uv_virstride/uv_len/,\n- s/yuv_virstride/yuv_len/.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_68ef1b83",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Why round up and + 0x80? Shouldn\u0027t we check buffer bounds here?",
+      "range": {
+        "startLine": 709,
+        "startChar": 2,
+        "endLine": 710,
+        "endChar": 15
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_88a5b74d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Couldn\u0027t we just add the following\n\n    ref_idx \u003d max(ref_idx, ctx-\u003evq_dst.num_buffers);\n\nand then just use the normal path without this special case After all this is just handling for invalid values so shouldn\u0027t matter which buffer we use, as long as its a valid buffer.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_a8aaf31a",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "I suppose this should be checked against the buffer width and height.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_48a01f3a",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Please apply same changes for variable names as I suggested above.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_689ddbfe",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Could you group ifs together and direct ORs together to improve readability? Actually, the direct ORs could be just merged into the reg \u003d 0 at the beginning of the loop.",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 63
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_089a2708",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Could this be defined as some macro?",
+      "range": {
+        "startLine": 811,
+        "startChar": 47,
+        "endLine": 811,
+        "endChar": 54
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_2897e3de",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "I think this is getting complicated. I\u0027d suggest creating a simple static inline bool function, called needs_xxx_yyy (I\u0027m not sure what is the purpose if the memcpy() below), which would take frmhdr and return true or false to determine if the code below has to be executed.\n\nstatic inline bool needs_xxx_yyy(frmhdr, intra_only)\n{\n\tif (frmhdr-\u003esgmnt_params.flags \u0026 V4L2_VP9_SGMNT_PARAM_FLAG_ENABLED)\n\t\treturn false;\n\n\tif (frmhdr-\u003esgmnt_params.flags \u0026 V4L2_VP9_SGMNT_PARAM_FLAG_UPDATE_MAP)\n\t\treturn false;\n\n\tif (frmhdr-\u003eflags \u0026 V4L2_VP9_FRAME_HDR_FLAG_ERR_RES)\n\t\treturn false;\n\n\treturn true;\n}\n\n...\n\n\tif (!intra_only \u0026\u0026 needs_xxx_yyy(frmhdr)) {\n\t\t// Do the memcpy stuff\n\t}",
+      "range": {
+        "startLine": 858,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 43
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_885cd757",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "The logic behind this mv_base_addr seems to be overly complicated. Could you give me an explanation what the hardware expects this address to be?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_a8619310",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Leftover debugging code? :)\n\nI guess you can still keep it on a TESTONLY patch on top of the series, if it\u0027s useful in any way.",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 925,
+        "endChar": 2
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_4867bf22",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Looks like a reimplementation of clamp(val, lo, hi) already available in the kernel. (See http://lxr.free-electrons.com/source/include/linux/kernel.h?v\u003d4.4#L755)",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 1
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_6864fb1c",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "s/MIN/min/ I guess.",
+      "range": {
+        "startLine": 956,
+        "startChar": 6,
+        "endLine": 956,
+        "endChar": 9
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_0871c7dd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "This cast is suspicious...",
+      "range": {
+        "startLine": 956,
+        "startChar": 14,
+        "endLine": 956,
+        "endChar": 19
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_286e03fd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Can\u0027t we just return this?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_088307aa",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "I believe we don\u0027t need this. See my comments on particular use cases of this.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 1
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_28e9237c",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Why do we need this g_volatile stuff? Especially since it isn\u0027t really doing anything other than printing an error and returning -EINVAL.",
+      "range": {
+        "startLine": 812,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 2
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca5cc3da_c8840fb8",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-25T14:38:04Z",
+      "side": 1,
+      "message": "Why is this always 128 now? It should allocate only as much as needed, so I\u0027d suggest handling formats and/or hardware variant, which have different requirements, separately.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

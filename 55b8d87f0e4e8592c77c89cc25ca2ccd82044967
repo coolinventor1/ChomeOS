@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf7e959c_f58e1821",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-26T02:47:58Z",
+      "side": 1,
+      "message": "Remove space after :\n\nAnd it should probably be chrome-os-partner:54576 as chrome-os-partner:52483 has been marked as duplicate.",
+      "revId": "55b8d87f0e4e8592c77c89cc25ca2ccd82044967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_959b2462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-26T02:47:58Z",
+      "side": 1,
+      "message": "infoframes",
+      "revId": "55b8d87f0e4e8592c77c89cc25ca2ccd82044967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

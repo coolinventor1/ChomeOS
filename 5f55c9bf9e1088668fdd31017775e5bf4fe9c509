@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_74376098",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T21:29:06Z",
+      "side": 1,
+      "message": "You asked for a +1, but I\u0027m a little late...\n\nI\u0027m surprised this even works. Looks like you\u0027re doing:\n\nrk3399-opp.dtsi:\n(a) create /opp-table0 node\n(b) add phandle to \u0026opp-table0\n\nrk3399-early-opp.dtsi:\n(c) delete /opp-table0\n(d) create new /opp-table0\n(e) assume (b) now points to (d)\n(f) profit!\n\nI honestly don\u0027t know if there are even real rules for DTS syntax, or if it\u0027s just a guessing game. But apparently current DTC handles this reasonably.\n\nSo I guess my review is \"I have no idea why this works, but it works.\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "5f55c9bf9e1088668fdd31017775e5bf4fe9c509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

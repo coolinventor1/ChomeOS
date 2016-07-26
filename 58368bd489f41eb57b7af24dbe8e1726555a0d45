@@ -34,6 +34,24 @@
       "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef98b935_1e72cd17",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-26T03:47:33Z",
+      "side": 1,
+      "message": "I wrote a little test program; it works at least for x86_64. So let\u0027s just assume it works.",
+      "parentUuid": "ef98b935_de91c545",
+      "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

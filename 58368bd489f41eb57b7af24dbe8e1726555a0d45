@@ -52,6 +52,24 @@
       "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_6ea14f90",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T17:08:55Z",
+      "side": 1,
+      "message": "No, let\u0027s add __packed. If we extend command (bump version, make bigger) tracking the failure will be quite hard.\n\nDo we care that moving stuff on stack will prevent us from doing DMA (if we ever get I2C drivers use DMA)?",
+      "parentUuid": "ef98b935_1e72cd17",
+      "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

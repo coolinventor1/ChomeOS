@@ -16,6 +16,24 @@
       "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef98b935_de91c545",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T02:01:36Z",
+      "side": 1,
+      "message": "cros_ec_command has 5 32-bit words and a 0-length array. I think we\u0027re reasonably guaranteed about that part... I could add __packed if it helps.\n\nFWIW, we\u0027ve done the same in pwm-cros-ec.c and possibly other drivers. So we should be consistent, whatever we determine.",
+      "parentUuid": "4a50d3ef_85f4f2ed",
+      "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

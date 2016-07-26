@@ -88,6 +88,24 @@
       "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_2ee1072b",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-07-26T18:14:37Z",
+      "side": 1,
+      "message": "\u003e You also brought up a good point about following the cros_ec_command with a \u0027u64\u0027. I suspect that might not get aligned nicely.\n\nI\u0027ve confirmed that such a layout (following with u64) is indeed a problem, at least on my x86_64.",
+      "parentUuid": "eff279a6_eed37fd1",
+      "revId": "58368bd489f41eb57b7af24dbe8e1726555a0d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

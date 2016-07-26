@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_17fd3ed7",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "Kernel comment style is:\n\n/*\n * Multi\n * line\n * comment\n */\n\nHere and throughout.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_373dda78",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "Do you need a separate mutex? Can you just do your updates/calculations while SPI bus is locked?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_d760d6a9",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "I\u0027d rather we used device property so it would work everywhere, instead of forcing device tree.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 45
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_b759ca05",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "Nit: space after { and another one before }.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_7769228f",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "Guard with #ifdef CONFIG_OF",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 43
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_17741e6b",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-26T23:18:22Z",
+      "side": 1,
+      "message": "You do not need to set owner anymore.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

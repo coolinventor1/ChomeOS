@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "aacb0f93_54dbec44",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "It seems we already assume pkt-\u003ebitpos is aligned to 8.",
+      "range": {
+        "startLine": 277,
+        "startChar": 17,
+        "endLine": 277,
+        "endChar": 18
+      },
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_34d87046",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "is it necessary? I mean it seems we always keep bvalue same as the last pbuf?",
+      "range": {
+        "startLine": 282,
+        "startChar": 37,
+        "endLine": 282,
+        "endChar": 38
+      },
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_94c86479",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "why size is not u32?",
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aacb0f93_74f708c5",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
         "patchSetId": 19
@@ -31,6 +94,57 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "aacb0f93_74f708c5",
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_14d5740c",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "document that the unit of size.",
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_d4b5bce7",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_common.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "Both TX_SIZES and PLANE_TYPES are redefined.\nShould we sort these defines?",
+      "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f08111b_98c6d53f",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_dec.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-26T03:36:43Z",
+      "side": 1,
+      "message": "Change to V4L2_PIX_FMT_VP9_FRAME?\nHere and other places",
       "revId": "90bc6000177c2176935076856bd47efe2f3f39d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

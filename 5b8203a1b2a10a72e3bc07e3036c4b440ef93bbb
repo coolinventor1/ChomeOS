@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_1d3c3fca",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T01:56:26Z",
+      "side": 1,
+      "message": "Yes, I see the race is possible, though not necessarily for the waking up case. Several concurrent transactions can pass cr50_ensure_access_delay() even if waking up is not needed yet.\nLooks like a better solution is to keep the mutex held for the entire function. I probably could introduce smth like \"wake initiated\" flag to release spi_bus while waiting for the fw to wake up, but that seems to be an over-complication.",
+      "parentUuid": "eff279a6_7d4bc3b4",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d760d6a9",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_8203aa14",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "yep, will fix",
+      "parentUuid": "eff279a6_17fd3ed7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_373dda78",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2016-07-26T23:18:22Z",
       "side": 1,
       "message": "Do you need a separate mutex? Can you just do your updates/calculations while SPI bus is locked?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_029cda58",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "Thought about that - moving all the waiting code after spi_bus_lock instead. But we are actually sleeping there, e.g. waiting for fw to startup and be ready for our commands. Don\u0027t want to keep the bus locked for microseconds in case there other devices on it. Thus a separate mutex.",
+      "parentUuid": "eff279a6_373dda78",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_a21ea661",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "ok, will switch to device_property_*",
+      "parentUuid": "eff279a6_d760d6a9",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 45
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_b759ca05",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2016-07-26T23:18:22Z",
       "side": 1,
       "message": "Nit: space after { and another one before }.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_022cda9a",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "eff279a6_b759ca05",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_e228ae88",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "eff279a6_7769228f",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 43
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_17741e6b",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -116,6 +224,24 @@
       "writtenOn": "2016-07-26T23:18:22Z",
       "side": 1,
       "message": "You do not need to set owner anymore.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_423702ea",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T00:39:06Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "eff279a6_17741e6b",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

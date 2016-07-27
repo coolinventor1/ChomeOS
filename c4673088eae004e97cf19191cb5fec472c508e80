@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_582092b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-27T19:19:25Z",
+      "side": 1,
+      "message": "CHROMIUM: net: essedma: Add Kconfig/Makefile support",
+      "revId": "c4673088eae004e97cf19191cb5fec472c508e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

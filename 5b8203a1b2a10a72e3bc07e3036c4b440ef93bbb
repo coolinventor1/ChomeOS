@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_7d4bc3b4",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T01:39:42Z",
+      "side": 1,
+      "message": "OK, I see. Could we possibly update last_access_jiffies at the beginning of transaction, so that we do not need to take the mutex twice? Actually, I think it would be more correct, because if you have 2 accessors racing, one would wake up chip, release the mutex, and the second one would mistakenly think that enough time has passed since last transaction while in fact new transaction is in the progress at this very moment.\n\nOr you need to keep mutex held for entire duration of cr50_spi_xfer_bytes().",
+      "parentUuid": "eff279a6_029cda58",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d760d6a9",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

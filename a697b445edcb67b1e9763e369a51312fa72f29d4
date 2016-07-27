@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_286d7735",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Match the hack we did in the rk3288 source and include the name of the PLL you\u0027re dummying out:\n\n PNAME(mux_pll_src_dmyvpll_cpll_gpll_p) \u003d { \"dummy_vpll\", \"cpll\", \"gpll\" };\n\nYou probably also want the opposite:\n\n PNAME(mux_pll_src_vpll_dmpcpll_dmygpll_p) \u003d { \"vpll\", \"dummy_cpll\", \"dummy_gpll\" };\n\nHaving the opposite will allow you to assign that as the parent for big big VOP and eventually use clk_set_rate_parent.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_28561761",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Same thing here.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 70
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_884bcbb3",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Should dummy vpll here, too.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_68501f62",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Dummy this?",
+      "range": {
+        "startLine": 715,
+        "startChar": 1,
+        "endLine": 716,
+        "endChar": 37
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_c85b138b",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Don\u0027t allow vpll here.",
+      "range": {
+        "startLine": 1166,
+        "startChar": 43,
+        "endLine": 1166,
+        "endChar": 76
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_a858478f",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Only want vpll, so should be:\n\n mux_pll_src_vpll_dmycpll_dmygpll_dmynpll_p",
+      "range": {
+        "startLine": 1183,
+        "startChar": 43,
+        "endLine": 1183,
+        "endChar": 71
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_e8624f3f",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "You want to add flags so we can set our parent rate.",
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_0866bb55",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "I don\u0027t think you want to allow vpll here, right?",
+      "range": {
+        "startLine": 1191,
+        "startChar": 42,
+        "endLine": 1191,
+        "endChar": 74
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_4851e367",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T03:56:36Z",
+      "side": 1,
+      "message": "Don\u0027t allow vpll here.",
+      "range": {
+        "startLine": 1221,
+        "startChar": 54,
+        "endLine": 1221,
+        "endChar": 58
+      },
+      "revId": "a697b445edcb67b1e9763e369a51312fa72f29d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

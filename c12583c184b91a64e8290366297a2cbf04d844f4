@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eff279a6_e38390fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-27T17:07:17Z",
+      "side": 1,
+      "message": "s/manager/manage/",
+      "revId": "c12583c184b91a64e8290366297a2cbf04d844f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_557e9b15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-07-27T17:07:17Z",
+      "side": 1,
+      "message": "s/manager/manage/",
+      "revId": "c12583c184b91a64e8290366297a2cbf04d844f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

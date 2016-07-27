@@ -119,6 +119,10 @@
 			};
 		};
 	};
+
+	thermal-zones {
+		#include "rk3399-thermal.dtsi"
+	};
 };
 
 &edp {

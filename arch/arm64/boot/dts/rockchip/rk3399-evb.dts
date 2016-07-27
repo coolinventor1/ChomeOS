@@ -115,6 +115,10 @@
 		default-brightness-level = <200>;
 		enable-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;
 	};
+
+	thermal-zones {
+		#include "rk3399-thermal.dtsi"
+	};
 };
 
 &emmc_phy {

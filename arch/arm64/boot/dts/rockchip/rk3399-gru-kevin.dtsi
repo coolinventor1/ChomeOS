@@ -142,6 +142,10 @@
 		pulldown-ohm = <0>;
 		io-channels = <&saradc 3>;
 	};
+
+	thermal-zones {
+		#include "rk3399-thermal.dtsi"
+	};
 };
 
 ap_i2c_dig: &i2c2 {

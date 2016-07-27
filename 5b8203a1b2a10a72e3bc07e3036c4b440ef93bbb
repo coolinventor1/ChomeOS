@@ -325,6 +325,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_0364dcbb",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-27T16:45:19Z",
+      "side": 1,
+      "message": "fw_ver is TPM_CR50_MAX_FW_VER_LEN+1 long",
+      "parentUuid": "eff279a6_a84cc771",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d760d6a9",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

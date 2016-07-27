@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf7e959c_1502b4d9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-27T03:54:05Z",
+      "side": 1,
+      "message": "How about combine with next if?\nif ((last_frame \u003e\u003d num_buffers) || ~hdr-\u003ekey_frame)\n  buf \u003d \u0026ctx-\u003erun.dst-\u003eb;\nelse\n  buf \u003d cts-\u003edst_bufs[hdr-\u003elast_frame];\n\nvdpu_write_relatedx(....);",
+      "revId": "49eda3d5419f8d311926a48206b300c1a22b7804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf7e959c_75fd28d6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-07-27T03:54:05Z",
+      "side": 1,
+      "message": "redundant?",
+      "range": {
+        "startLine": 629,
+        "startChar": 1,
+        "endLine": 629,
+        "endChar": 8
+      },
+      "revId": "49eda3d5419f8d311926a48206b300c1a22b7804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

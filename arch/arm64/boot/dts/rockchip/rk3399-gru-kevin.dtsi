@@ -133,6 +133,7 @@
 		pullup-ohm = <25500>;
 		pulldown-ohm = <0>;
 		io-channels = <&saradc 2>;
+		#thermal-sensor-cells = <1>;
 	};
 
 	thermistor_ppvar_litcpu: thermistor-ppvar-litcpu {
@@ -141,10 +142,23 @@
 		pullup-ohm = <25500>;
 		pulldown-ohm = <0>;
 		io-channels = <&saradc 3>;
+		#thermal-sensor-cells = <1>;
 	};
 
 	thermal-zones {
 		#include "rk3399-thermal.dtsi"
+
+		ppvar-bigcpu {
+			polling-delay-passive = <100>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+			thermal-sensors = <&thermistor_ppvar_bigcpu 0>;
+		};
+
+		ppvar-litcpu {
+			polling-delay-passive = <100>; /* milliseconds */
+			polling-delay = <1000>; /* milliseconds */
+			thermal-sensors = <&thermistor_ppvar_litcpu 0>;
+		};
 	};
 };
 

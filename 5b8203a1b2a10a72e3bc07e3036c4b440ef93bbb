@@ -2,6 +2,91 @@
   "comments": [
     {
       "key": {
+        "uuid": "eff279a6_68849f6c",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_e856cf01",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_887f4b76",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_4885636a",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_288a9779",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Needed?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_17fd3ed7",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -114,6 +199,126 @@
       "side": 1,
       "message": "Yes, I see the race is possible, though not necessarily for the waking up case. Several concurrent transactions can pass cr50_ensure_access_delay() even if waking up is not needed yet.\nLooks like a better solution is to keep the mutex held for the entire function. I probably could introduce smth like \"wake initiated\" flag to release spi_bus while waiting for the fw to wake up, but that seems to be an over-complication.",
       "parentUuid": "eff279a6_7d4bc3b4",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_68365fec",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s keep it simple. I doubt there are too many users accessing TPM concurrently.",
+      "parentUuid": "eff279a6_1d3c3fca",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_c84af35d",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Forgot to mention: do not use inline in .c modules - let compiler figure out what should be inlined and what not. The decision could be different on different arches anyway.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_88662bf8",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "I am fairly certain if you run sparse over it with endianness checks enabled it will complain. Just use __le16 temporary.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_686bffbf",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "__le32 data \u003d cpu_to_le32(value);",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_c84f9365",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "What is \"beg\"?",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_085a3b26",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "Preference: increment counter in for() statement, not in body.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_a84cc771",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T06:33:59Z",
+      "side": 1,
+      "message": "You just wrote past your buffer.",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

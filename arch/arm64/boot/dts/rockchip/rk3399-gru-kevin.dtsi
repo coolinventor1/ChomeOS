@@ -133,6 +133,7 @@
 		pullup-ohm = <25500>;
 		pulldown-ohm = <0>;
 		io-channels = <&saradc 2>;
+		#thermal-sensor-cells = <1>;
 	};
 
 	thermistor_ppvar_litcpu: thermistor-ppvar-litcpu {
@@ -141,6 +142,49 @@
 		pullup-ohm = <25500>;
 		pulldown-ohm = <0>;
 		io-channels = <&saradc 3>;
+		#thermal-sensor-cells = <1>;
+	};
+};
+
+&thermal_zones {
+	keyboard-thermal {
+		polling-delay-passive = <100>; /* milliseconds */
+		polling-delay = <1000>; /* milliseconds */
+		thermal-sensors = <&thermistor_ppvar_bigcpu 0>;
+
+		keyboard_trips: trips {
+			keyboard_alert: keyboard-alert {
+				temperature = <42000>;	/* millicelsius */
+				hysteresis = <2000>;	/* millicelsius */
+				type = "passive";
+			};
+
+			keyboard_crit: keyboard-crit {
+				temperature = <47000>;	/* millicelsius */
+				hysteresis = <0>;	/* millicelsius */
+				type = "critical";
+			};
+		};
+	};
+
+	rear-thermal {
+		polling-delay-passive = <100>; /* milliseconds */
+		polling-delay = <1000>; /* milliseconds */
+		thermal-sensors = <&thermistor_ppvar_litcpu 0>;
+
+		rear_trips: trips {
+			rear_alert: rear-alert {
+				temperature = <45000>;	/* millicelsius */
+				hysteresis = <2000>;	/* millicelsius */
+				type = "passive";
+			};
+
+			rear_crit: rear-crit {
+				temperature = <50000>;	/* millicelsius */
+				hysteresis = <0>;	/* millicelsius */
+				type = "critical";
+			};
+		};
 	};
 };
 

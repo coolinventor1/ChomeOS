@@ -343,6 +343,24 @@
     },
     {
       "key": {
+        "uuid": "eff279a6_15d413ba",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-27T17:36:40Z",
+      "side": 1,
+      "message": "Ah, missed that, sorry.",
+      "parentUuid": "eff279a6_0364dcbb",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_d760d6a9",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2

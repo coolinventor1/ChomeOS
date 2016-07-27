@@ -22,6 +22,30 @@
       "revId": "5f55c9bf9e1088668fdd31017775e5bf4fe9c509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eff279a6_827f2a76",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-27T00:40:31Z",
+      "side": 1,
+      "message": "We\u0027ve done these games before.  Yeah, it\u0027s weird that it works but apparently it does.\n\nIn general, at least, this follows the rule that things are pretty clean for newer revs and ugly / nasty stuff is resigned to older revs of hardware.  That means that when we delete support for ES1 silicon all the ugliness will melt away.",
+      "parentUuid": "eff279a6_74376098",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "5f55c9bf9e1088668fdd31017775e5bf4fe9c509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

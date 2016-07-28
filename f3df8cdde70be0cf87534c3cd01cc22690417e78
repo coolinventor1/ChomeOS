@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fdd7d60_a06d409c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-28T16:26:12Z",
+      "side": 1,
+      "message": "id is already pre-assigned above.",
+      "revId": "f3df8cdde70be0cf87534c3cd01cc22690417e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdd7d60_006f7497",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-28T16:26:12Z",
+      "side": 1,
+      "message": "id assignment (id \u003d EXTCON_USB_HOST;) missing here.",
+      "revId": "f3df8cdde70be0cf87534c3cd01cc22690417e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

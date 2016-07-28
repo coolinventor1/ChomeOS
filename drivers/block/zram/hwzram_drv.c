@@ -637,6 +637,37 @@ out:
 	return ret;
 }
 
+static void handle_pending_slot_free(struct hwzram_drv *hwzram)
+{
+	struct hwzram_meta *meta;
+	unsigned long flags;
+	struct hwzram_slot_free *free_rq = NULL;
+
+	meta = hwzram->meta;
+next:
+	spin_lock_irqsave(&hwzram->slot_free_lock, flags);
+	if (hwzram->slot_free_rq) {
+		free_rq = hwzram->slot_free_rq;
+		hwzram->slot_free_rq = free_rq->next;
+	} else {
+		/* all free requests were finished */
+		spin_unlock_irqrestore(&hwzram->slot_free_lock, flags);
+		return;
+	}
+	spin_unlock_irqrestore(&hwzram->slot_free_lock, flags);
+
+	/* free this slot */
+	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[free_rq->index].value);
+	hwzram_free_page(hwzram, free_rq->index);
+	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[free_rq->index].value);
+
+	/* release this free_rq */
+	kfree(free_rq);
+	free_rq = NULL;
+
+	goto next;
+}
+
 static int hwzram_bvec_rw(struct hwzram_drv *hwzram, struct bio_vec *bvec, u32 index,
 			  int offset, struct bio *bio, bool last)
 {
@@ -650,6 +681,9 @@ static int hwzram_bvec_rw(struct hwzram_drv *hwzram, struct bio_vec *bvec, u32 i
 		atomic64_inc(&hwzram->stats.num_writes);
 		ret = hwzram_bvec_write(hwzram, bvec, index, offset, bio, last);
 	}
+
+	/* handle free requests */
+	handle_pending_slot_free(hwzram);
 
 	if (unlikely(ret)) {
 		if (rw == READ)
@@ -713,6 +747,8 @@ static void hwzram_reset_device(struct hwzram_drv *hwzram, bool reset_capacity)
 		up_write(&hwzram->init_lock);
 		return;
 	}
+
+	flush_work(&hwzram->free_work);
 
 	meta = hwzram->meta;
 	/* Free all pages that are still in this hwzram device */
@@ -941,18 +977,42 @@ error:
 	bio_io_error(bio);
 }
 
+static void hwzram_slot_free(struct work_struct *work)
+{
+	struct hwzram_drv *hwzram;
+
+	hwzram = container_of(work, struct hwzram_drv, free_work);
+	handle_pending_slot_free(hwzram);
+}
+
+/* This may be called from interrupt context */
+static void add_slot_free(struct hwzram_drv *hwzram,
+			  struct hwzram_slot_free *free_rq)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&hwzram->slot_free_lock, flags);
+	free_rq->next = hwzram->slot_free_rq;
+	hwzram->slot_free_rq = free_rq;
+	spin_unlock_irqrestore(&hwzram->slot_free_lock, flags);
+}
+
+/* This may be called from interrupt context */
 static void hwzram_slot_free_notify(struct block_device *bdev,
 				unsigned long index)
 {
 	struct hwzram_drv *hwzram;
-	struct hwzram_meta *meta;
+	struct hwzram_slot_free *free_rq;
 
 	hwzram = bdev->bd_disk->private_data;
-	meta = hwzram->meta;
+	free_rq = kmalloc(sizeof(struct hwzram_slot_free), GFP_ATOMIC);
+	if (!free_rq)
+		return;
 
-	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
-	hwzram_free_page(hwzram, index);
-	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
+	free_rq->index = index;
+	add_slot_free(hwzram, free_rq);
+	schedule_work(&hwzram->free_work);
+
 	atomic64_inc(&hwzram->stats.notify_free);
 }
 
@@ -1050,6 +1110,11 @@ static int create_device(struct hwzram_drv *hwzram, int device_id,
 
 	hwzram->hwz = hwz;
 	init_rwsem(&hwzram->init_lock);
+
+	/* for the handling of free requests */
+	INIT_WORK(&hwzram->free_work, hwzram_slot_free);
+	spin_lock_init(&hwzram->slot_free_lock);
+	hwzram->slot_free_rq = NULL;
 
 	hwzram->queue = blk_alloc_queue(GFP_KERNEL);
 	if (!hwzram->queue) {

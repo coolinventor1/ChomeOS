@@ -101,12 +101,22 @@ struct hwzram_meta {
 	struct hwzram_table_entry *table;
 };
 
+struct hwzram_slot_free {
+	unsigned long index;
+	struct hwzram_slot_free *next;
+};
+
 struct hwzram_drv {
 	bool used;
 	struct hwzram_meta *meta;
 	struct request_queue *queue;
 	struct gendisk *disk;
 	struct hwzram *hwz;
+
+	/* Handle asynchronous free requests */
+	struct work_struct free_work;
+	struct hwzram_slot_free *slot_free_rq;
+	spinlock_t slot_free_lock;
 
 	/* Prevent concurrent execution of device init, reset and R/W request */
 	struct rw_semaphore init_lock;

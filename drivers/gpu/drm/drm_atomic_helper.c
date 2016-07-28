@@ -1607,6 +1607,7 @@ int drm_atomic_helper_set_config(struct drm_mode_set *set)
 	struct drm_crtc *crtc = set->crtc;
 	struct drm_crtc_state *crtc_state;
 	struct drm_plane_state *primary_state;
+	int hdisplay, vdisplay;
 	int ret = 0;
 
 	state = drm_atomic_state_alloc(crtc->dev);
@@ -1654,6 +1655,7 @@ retry:
 		goto fail;
 
 	crtc_state->active = true;
+	drm_crtc_get_hv_timing(set->mode, &hdisplay, &vdisplay);
 
 	ret = drm_atomic_set_crtc_for_plane(primary_state, crtc);
 	if (ret != 0)
@@ -1661,8 +1663,8 @@ retry:
 	drm_atomic_set_fb_for_plane(primary_state, set->fb);
 	primary_state->crtc_x = 0;
 	primary_state->crtc_y = 0;
-	primary_state->crtc_h = set->mode->vdisplay;
-	primary_state->crtc_w = set->mode->hdisplay;
+	primary_state->crtc_h = vdisplay;
+	primary_state->crtc_w = hdisplay;
 	primary_state->src_x = set->x << 16;
 	primary_state->src_y = set->y << 16;
 	primary_state->src_h = set->mode->vdisplay << 16;

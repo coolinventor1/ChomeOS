@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fdd7d60_5fe67bdf",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-07-28T01:08:20Z",
+      "side": 1,
+      "message": "why didn\u0027t this end up in the base config?",
+      "revId": "017c79514d9f3ed5de5dec1b5444e13765cbadb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

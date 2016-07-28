@@ -34,6 +34,24 @@
       "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdd7d60_54453d4b",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-07-28T17:45:36Z",
+      "side": 1,
+      "message": "How can client make sure that the probe is done? It is better to have everything ready before registering an object.\n\nMoving to 889 sounds good. Thanks!",
+      "parentUuid": "6fc20973_baa0f18d",
+      "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

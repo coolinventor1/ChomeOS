@@ -513,10 +513,12 @@ static int hwzram_bvec_read(struct hwzram_drv *hwzram, struct bio_vec *bvec,
 		bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
 		ret = hwzram_decompress_page_atomic(hwzram->hwz, page, &cmpl->impl);
-		/* !!! TODO(sonnyrao) handle errors here */
 		if (ret) {
-			pr_err("Error %d from hwzram_decompress_page "
-			       "not handled!!!\n", ret);
+			pr_err("%s: ret %d from hwzram_decompress_page\n",
+			       __func__, ret);
+			/* simulate an error to free up resources */
+			cmpl->impl.decompr_status = DCMD_STATUS_ERROR;
+			cmpl->impl.callback(&cmpl->impl);
 		}
 
 	}
@@ -558,7 +560,7 @@ static void hwzram_impl_compr_cb(struct hwzram_impl_completion *impl)
 	u32 index = cmpl->index;
 	unsigned int compr_size = impl->compr_size;
 
-	pr_devel("%s: index %u size %u cmpl->bufers[0] 0x%pap\n", __func__,
+	pr_devel("%s: index %u size %u cmpl->buffers[0] 0x%pap\n", __func__,
 		 index, compr_size, &impl->buffers[0]);
 
 	bit_spin_lock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
@@ -567,10 +569,11 @@ static void hwzram_impl_compr_cb(struct hwzram_impl_completion *impl)
 	if (impl->compr_status == HWZRAM_ZERO) {
 		hwzram_set_flag(meta, index, HWZRAM_DRV_ZERO);
 		atomic64_inc(&hwzram->stats.zero_pages);
+	} else if (impl->compr_status == HWZRAM_COPIED ||
+		   impl->compr_status == HWZRAM_COMPRESSED) {
+		memcpy(meta->table[index].compressed_buffers, impl->buffers,
+		       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 	}
-
-	memcpy(meta->table[index].compressed_buffers, impl->buffers,
-	       sizeof(phys_addr_t) * HWZRAM_MAX_BUFFERS_USED);
 
 	if (impl->compr_status == HWZRAM_COMPRESSED)
 		hwzram_set_obj_size(meta, index, compr_size);
@@ -580,14 +583,14 @@ static void hwzram_impl_compr_cb(struct hwzram_impl_completion *impl)
 
 	bit_spin_unlock(HWZRAM_DRV_ACCESS, &meta->table[index].value);
 
-	/* Update stats */
-	atomic64_add(compr_size, &hwzram->stats.compr_data_size);
-	atomic64_inc(&hwzram->stats.pages_stored);
-	/* update_used_max(hwzram, cmpl->used_size); */
-
 	if ((impl->compr_status == HWZRAM_COPIED) ||
 	    (impl->compr_status == HWZRAM_COMPRESSED) ||
 	    (impl->compr_status == HWZRAM_ZERO)) {
+		/* Update stats */
+		atomic64_add(compr_size, &hwzram->stats.compr_data_size);
+		atomic64_inc(&hwzram->stats.pages_stored);
+		/* update_used_max(hwzram, cmpl->used_size); */
+
 		if (cmpl->endio) {
 			set_bit(BIO_UPTODATE, &bio->bi_flags);
 			bio_endio(bio, 0);
@@ -623,6 +626,13 @@ static int hwzram_bvec_write(struct hwzram_drv *hwzram, struct bio_vec *bvec, u3
 	cmpl->bio = bio;
 	cmpl->impl.callback = hwzram_impl_compr_cb;
 	ret = hwzram_compress_page(hwzram->hwz, bvec->bv_page, &cmpl->impl);
+	if (ret) {
+		pr_err("%s: error %d compressing page\n", __func__, ret);
+		/* simulate an error in the hardware to clean things up */
+		cmpl->impl.compr_status = HWZRAM_ERROR_CONTINUE;
+		cmpl->impl.callback(&cmpl->impl);
+
+	}
 out:
 	return ret;
 }

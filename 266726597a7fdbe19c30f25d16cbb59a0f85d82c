@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f71c556_e93f95dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114649
+      },
+      "writtenOn": "2016-07-28T18:47:24Z",
+      "side": 1,
+      "message": "+ chromium:629911",
+      "revId": "266726597a7fdbe19c30f25d16cbb59a0f85d82c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

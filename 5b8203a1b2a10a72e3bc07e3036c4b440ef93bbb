@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_8c714b15",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "Unneeded headers removed.",
+      "parentUuid": "eff279a6_68849f6c",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_e856cf01",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -134,6 +152,30 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_6c596f92",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "eff279a6_8203aa14",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_373dda78",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -223,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_0c66bb55",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff279a6_68365fec",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_c84af35d",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -240,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_2c637746",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "ok, done",
+      "parentUuid": "eff279a6_c84af35d",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_88662bf8",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -251,6 +329,24 @@
       "writtenOn": "2016-07-27T06:33:59Z",
       "side": 1,
       "message": "I am fairly certain if you run sparse over it with endianness checks enabled it will complain. Just use __le16 temporary.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_8c4aabaf",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "fixed here and in similar situations",
+      "parentUuid": "eff279a6_88662bf8",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +387,24 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_ac4f67be",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "eff279a6_c84f9365",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_085a3b26",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -302,6 +416,24 @@
       "writtenOn": "2016-07-27T06:33:59Z",
       "side": 1,
       "message": "Preference: increment counter in for() statement, not in body.",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_4c45939d",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "ok, done",
+      "parentUuid": "eff279a6_085a3b26",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -408,6 +540,30 @@
     },
     {
       "key": {
+        "uuid": "ef5fd9c9_ecba3f87",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "not needed anymore, using hard-coded values instead.",
+      "parentUuid": "eff279a6_a21ea661",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 45
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff279a6_b759ca05",
         "filename": "drivers/char/tpm/cr50_spi.c",
         "patchSetId": 2
@@ -437,6 +593,24 @@
       "side": 1,
       "message": "will fix",
       "parentUuid": "eff279a6_b759ca05",
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_8cbf0b76",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "eff279a6_022cda9a",
       "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -478,6 +652,30 @@
       "side": 1,
       "message": "will fix",
       "parentUuid": "eff279a6_7769228f",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 43
+      },
+      "revId": "5b8203a1b2a10a72e3bc07e3036c4b440ef93bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef5fd9c9_4cca7318",
+        "filename": "drivers/char/tpm/cr50_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2016-07-28T22:16:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "eff279a6_e228ae88",
       "range": {
         "startLine": 368,
         "startChar": 0,

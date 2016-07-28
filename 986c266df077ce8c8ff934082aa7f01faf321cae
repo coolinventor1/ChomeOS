@@ -16,6 +16,24 @@
       "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6fc20973_baa0f18d",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-07-28T01:41:04Z",
+      "side": 1,
+      "message": "CMDQ client should ensure CMDQ probe is done, so it is safe to put mutex_init here.\nDo your think mutex should be initialized before mbox is registered? I think it is safer to change the order of mbox_controlller_register and mutex_init. If you agree with that, I can put this code at line 889 in CMDQ v12. Thanks.",
+      "parentUuid": "eff279a6_9824ba1a",
+      "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

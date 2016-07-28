@@ -27,6 +27,7 @@
 
 /* useful constant for converting sizes to indices */
 #define ZRAM_MIN_SIZE_SHIFT 6
+#define ZRAM_MIN_BLOCK_SIZE	(1 << ZRAM_MIN_SIZE_SHIFT)
 
 /* 6 blocks are supplied in the command */
 #define ZRAM_NUM_OF_FREE_BLOCKS 6
@@ -121,13 +122,13 @@ struct compr_desc_0 {
 };
 
 union compr_desc_1_u1 {
-  uint32_t raw;
+	uint32_t raw;
 	uint32_t hash;
 	uint32_t error_bits;
 };
 
 union compr_desc_1_u2 {
-  uint32_t raw;
+	uint32_t raw;
 	uint32_t src_addr:23;
 	struct {
 		unsigned int buf_sel:6;           /* [5:0] */
@@ -137,6 +138,7 @@ union compr_desc_1_u2 {
 		unsigned int zero:1;              /* [26] */
 		unsigned int interrupt_request:1; /* [27] */
 		unsigned int status:3;            /* [30:28] */
+		unsigned int copy_enable:1;       /* [31] */
 	} status;
 };
 
@@ -156,6 +158,11 @@ struct compr_desc_1 {
 
 #define COMPR_DESC_0_SIZE sizeof(struct compr_desc_0)
 #define COMPR_DESC_1_SIZE sizeof(struct compr_desc_1)
+
+/* Type1 descriptor bit fields for 0x4 */
+#define COMPR_DESC_1_COPY_ENABLE       0x80000000
+#define COMPR_DESC_1_STATUS_SHIFT      28ULL
+#define COMPR_DESC_1_INTR_SHIFT        27ULL
 
 /*
  * We're using a scheme for encoding the size of an aligned buffer
@@ -286,8 +293,8 @@ struct compr_desc_1 {
 #define ZRAM_FEATURES2_DESC_TYPE(val)   SHIFT_AND_MASK(val,  5, 0x7)
 #define ZRAM_FEATURES2_FIFOS(val)       SHIFT_AND_MASK(val,  0, 0x1F)
 
-#define ZRAM_VENDOR_ID_GOOGLE   0
-#define ZRAM_VENDOR_ID_MEDIATEK 1
+#define ZRAM_VENDOR_ID_GOOGLE   1
+#define ZRAM_VENDOR_ID_MEDIATEK 0
 
 /* compression related */
 #define ZRAM_CDESC_LOC     0x400
@@ -300,6 +307,7 @@ struct compr_desc_1 {
 
 /* meanings of some of the bits for compression */
 #define ZRAM_CDESC_LOC_BASE_MASK                0xFFFFFFFFC0ULL
+#define ZRAM_CDESC_LOC_NUM_DESC_MASK            0xFULL
 #define ZRAM_CDESC_WRIDX_WRITE_IDX_MASK         0xFFFFULL
 #define ZRAM_CDESC_CTRL_COMPRESS_BUSY_SHIFT     17ULL
 #define ZRAM_CDESC_CTRL_COMPRESS_ENABLE_SHIFT   18ULL

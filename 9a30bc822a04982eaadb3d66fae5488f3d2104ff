@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef5fd9c9_c91975e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-07-28T21:36:59Z",
+      "side": 1,
+      "message": "Can the areas that changed be described in an overview here?",
+      "revId": "9a30bc822a04982eaadb3d66fae5488f3d2104ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

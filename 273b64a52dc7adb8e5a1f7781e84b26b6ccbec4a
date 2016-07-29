@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_c041fe42",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_6028f29f",
+      "revId": "273b64a52dc7adb8e5a1f7781e84b26b6ccbec4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ef8a71_402deead",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
         "patchSetId": 23
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-29T07:52:08Z",
       "side": 1,
       "message": "nit: No braces for single line blocks.",
+      "revId": "273b64a52dc7adb8e5a1f7781e84b26b6ccbec4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e0440255",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_402deead",
       "revId": "273b64a52dc7adb8e5a1f7781e84b26b6ccbec4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_805f761b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_0017e657",
+      "revId": "273b64a52dc7adb8e5a1f7781e84b26b6ccbec4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34ef8a71_e013e267",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
         "patchSetId": 23
@@ -64,6 +118,30 @@
       "writtenOn": "2016-07-29T07:52:08Z",
       "side": 1,
       "message": "Duplicate?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "273b64a52dc7adb8e5a1f7781e84b26b6ccbec4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_a03efaba",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-07-29T08:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_e013e267",
       "range": {
         "startLine": 126,
         "startChar": 0,

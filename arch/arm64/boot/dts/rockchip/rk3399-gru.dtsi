@@ -653,6 +653,9 @@ ap_i2c_audio: &i2c8 {
 	vpcie3v3-supply = <&pp3300_wifi_bt>;
 	vpcie1v8-supply = <&pp1800_pcie>;
 	vpcie0v9-supply = <&pp900_pcie>;
+
+	reset-gpios = <&gpio1 11 GPIO_ACTIVE_LOW>;
+	reset-duration-us = <8000>;
 };
 
 &pcie_phy {

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_00912641",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-29T00:10:36Z",
+      "side": 1,
+      "message": "Ah, the default id should be EXTCON_CON_HOST",
+      "parentUuid": "8fdd7d60_a06d409c",
+      "revId": "f3df8cdde70be0cf87534c3cd01cc22690417e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fdd7d60_006f7497",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 14
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-28T16:26:12Z",
       "side": 1,
       "message": "id assignment (id \u003d EXTCON_USB_HOST;) missing here.",
+      "revId": "f3df8cdde70be0cf87534c3cd01cc22690417e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e08d2229",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-07-29T00:10:36Z",
+      "side": 1,
+      "message": "yes, it should be EXTCON_CON_HOST here, as default",
+      "parentUuid": "8fdd7d60_006f7497",
       "revId": "f3df8cdde70be0cf87534c3cd01cc22690417e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

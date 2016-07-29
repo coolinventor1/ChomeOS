@@ -106,12 +106,22 @@ static int single_compress_test(struct hwzram *hwz)
 	if (!page)
 		return -ENOMEM;
 
+	memset(&cmpl, 0, sizeof(cmpl));
 	page_addr = phys_to_virt(page_to_phys(page));
+	if (page_addr)
+		memset(page_addr, 0xff, PAGE_SIZE/4);
 	ret = __single_compress_test(hwz, page, &cmpl);
 	if (ret)
 		goto out;
 
-	hwzram_free_buffers(hwz, cmpl.hwz_cmpl.buffers);
+	if (cmpl.hwz_cmpl.compr_status == HWZRAM_COMPRESSED) {
+		hwzram_free_buffers(hwz, cmpl.hwz_cmpl.buffers);
+	} else {
+		pr_err("%s: got unexpected status %d\n", __func__,
+		       cmpl.hwz_cmpl.compr_status);
+
+		ret = -EINVAL;
+	}
 out:
 	free_page((unsigned long)page_addr);
 
@@ -131,6 +141,8 @@ static int combined_decompress_atomic_test(struct hwzram *hwz)
 
 	pr_devel("%s: running\n", __func__);
 
+	memset(&test_cmpl, 0, sizeof(test_cmpl));
+
 	dest_page = alloc_page(GFP_KERNEL);
 	if (!dest_page)
 		return -ENOMEM;
@@ -142,7 +154,8 @@ static int combined_decompress_atomic_test(struct hwzram *hwz)
 		goto free_dest;
 
 	src_map = phys_to_virt(page_to_phys(src_page));
-
+	if (src_map)
+		memset(src_map, 0xff, PAGE_SIZE/4);
 	ret = __single_compress_test(hwz, src_page, &test_cmpl);
 	if (ret)
 		goto free_src;
@@ -186,7 +199,9 @@ static int combined_decompress_atomic_test(struct hwzram *hwz)
 	}
 
 free_buffers:
-	hwzram_free_buffers(hwz, cmpl->buffers);
+	if (cmpl->compr_status == HWZRAM_COMPRESSED ||
+	    cmpl->compr_status == HWZRAM_COPIED)
+		hwzram_free_buffers(hwz, cmpl->buffers);
 
 free_src:
 	free_page((unsigned long)src_map);

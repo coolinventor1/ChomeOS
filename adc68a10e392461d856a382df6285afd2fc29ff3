@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_c0457e6f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-29T07:46:05Z",
+      "side": 1,
+      "message": "Yeah, I was just wondering if this is not some mistake, like forgotten one bit. Thanks for confirmation.",
+      "parentUuid": "ca5cc3da_888e17d4",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68b71bd4",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -182,6 +200,24 @@
       "side": 1,
       "message": "Yes, you are right, in exactly, the second index prepare for interlace video stream. we don\u0027t support interlace on chromeos, so we can remove the second index.",
       "parentUuid": "ca5cc3da_28b123dd",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_a0427a63",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-07-29T07:46:05Z",
+      "side": 1,
+      "message": "I think we can support interlace easily even with the method I suggested. Just refer to poc_reg_tbl_even[] and poc_reg_tbl_odd[] in the code instead of [0] or [1] as second index.",
+      "parentUuid": "ca5cc3da_68763be9",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

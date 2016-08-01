@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2ad160_7128aa2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-01T16:29:53Z",
+      "side": 1,
+      "message": "Please tag with UPSTREAM:.",
+      "revId": "fb11bc2a8be52748a03c4a3bddf696ee96a6de83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f2ad160_b1e6a218",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-01T16:29:53Z",
+      "side": 1,
+      "message": "Please add TEST\u003d",
+      "revId": "fb11bc2a8be52748a03c4a3bddf696ee96a6de83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

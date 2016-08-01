@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ef8a71_83dc20e0",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-01T09:16:30Z",
+      "side": 1,
+      "message": "I found a large part of rk3399_vpu_hw_h264e.c and rk3288_vpu_hw_h264e.c are the same.\nCan we extract the common part to antoher file? say, rockchip_vpu_h264e_common?",
+      "revId": "c19b798a8d2931fa5069e8a7217f5ac60b4a0c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "1355382cb2db4b08c65365d4e9e327bbe2aae977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_c3d228cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-08-01T09:11:28Z",
+      "side": 1,
+      "message": "I didn\u0027t dig that. I just observed that from kernel side. It\u0027s also possible that kernel doesn\u0027t act well which makes userspace tries to disable dc twice.",
+      "parentUuid": "34ef8a71_a33cc414",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "1355382cb2db4b08c65365d4e9e327bbe2aae977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

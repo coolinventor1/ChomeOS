@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ef8a71_a33cc414",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-08-01T09:01:53Z",
+      "side": 1,
+      "message": "I always had the question in mind if this is bug or normal behavior. Why does the user space disables dc.0 twice successively?",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "1355382cb2db4b08c65365d4e9e327bbe2aae977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

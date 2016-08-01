@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ef8a71_e02e4240",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-01T05:32:51Z",
+      "side": 1,
+      "message": "Why the endians in rk3288 and rk3399 are different?",
+      "revId": "97e94f8ee20ed9b873663ed38bcae5b748de8d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

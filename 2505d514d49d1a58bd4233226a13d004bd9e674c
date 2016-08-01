@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2ad160_bd891387",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-01T21:28:35Z",
+      "side": 1,
+      "message": "If unregister_switch() happens between you grab dev-\u003esw_mutex you\u0027ll crash.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 29
+      },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2ad160_6f2c429c",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-08-01T22:27:34Z",
+      "side": 1,
+      "message": "This line comes from commit be77b38a3668 (\"ASoC: rt5645: Add the HWEQ for the speaker output\") which is unrelated to the patch being cherry-picked. Can we remove this line?",
+      "range": {
+        "startLine": 1560,
+        "startChar": 2,
+        "endLine": 1560,
+        "endChar": 43
+      },
+      "revId": "ed6b04f52fd49f693bf1013c039d38b545070763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2ad160_e5bf7174",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-01T23:40:40Z",
+      "side": 1,
+      "message": "why only 3 bytes, why not sizeof(u32) ?",
+      "range": {
+        "startLine": 458,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 36
+      },
+      "revId": "976a85bc796e9695fac8f5b9945e155d3db0a569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

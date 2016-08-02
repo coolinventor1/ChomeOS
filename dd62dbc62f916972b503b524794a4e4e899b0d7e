@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f39c5b7_48c7720e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-02T01:37:41Z",
+      "side": 1,
+      "message": "can we avoid checking the WMI version and just\ncheck the WMI_SERVICE_RESET_CHIP service bitmap ?",
+      "range": {
+        "startLine": 1186,
+        "startChar": 5,
+        "endLine": 1187,
+        "endChar": 37
+      },
+      "revId": "dd62dbc62f916972b503b524794a4e4e899b0d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

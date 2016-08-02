@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f39c5b7_7500939d",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2016-08-02T01:06:50Z",
+      "side": 0,
+      "message": "Are we sure we don\u0027t need this if we are booting in normal mode?  (ie, coreboot didn\u0027t turn on the display already)",
+      "range": {
+        "startLine": 1642,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 33
+      },
+      "revId": "99fa6bb293237e0cdce532cb36f64dd621d7b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

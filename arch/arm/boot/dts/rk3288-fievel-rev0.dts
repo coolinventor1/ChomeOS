@@ -156,7 +156,7 @@
 
 		/* Wake only */
 		&bt_dev_wake_awake
-		&pwr_led1_on
+		&pwr_led1_off
 	>;
 	pinctrl-1 = <
 		/* Common for sleep and wake, but no owners */
@@ -166,7 +166,7 @@
 
 		/* Sleep only */
 		&bt_dev_wake_sleep
-		&pwr_led1_off
+		&pwr_led1_on
 	>;
 
 	buck-5v {

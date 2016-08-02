@@ -22,6 +22,30 @@
       "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_436978c9",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1119434
+      },
+      "writtenOn": "2016-08-02T01:42:34Z",
+      "side": 1,
+      "message": "I know this change has this issue, from coding rule I should accept your comments, but I have some different opinion here:\nIn one real system, below case should normal: \ncase 1\nThread1 operate switch_dev1(get/set/unregister), while thread2 operate switch_dev2(get/set/unregister)\nCase 2\nThread1 operate switch_dev1 for get/set, while thread2 also operate switch_dev1 for get/set\n\nI can\u0027t image there is the case for: thread1 get/set switch_dev1 while thread2 unregister the same switch_dev, this case is your concern which can lead abnormal.\nIf the code can fix the gap between spinlock and mutex in swconfig_get_dev, for example:\n\nThread1:\n Call get/set:\n    Swonfig_get_dev:\n        Only_one_lock\n        ....\n        ....\n        Only_one_unlock\n\nThread2:\n  Call unregister:\n          Only_one_lock\n          ....\n          ...\n          Only_one_unlock\n   Return from unregister, it will free switch_dev and other resource.\n\nHow to avoid thread1 crash even in swconfig it use correct lock/unlock, so  I think this case should be avoided by applications If one application do get/set while the other want to unregister, there should be one lock in application.\n\nThis is my reason to do the simple change here.\nPlease correct me if I\u0027m wrong, thanks.",
+      "parentUuid": "2f2ad160_bd891387",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 29
+      },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

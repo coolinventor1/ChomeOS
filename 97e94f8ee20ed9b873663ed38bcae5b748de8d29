@@ -16,6 +16,24 @@
       "revId": "97e94f8ee20ed9b873663ed38bcae5b748de8d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_e32e4c40",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T08:25:23Z",
+      "side": 1,
+      "message": "We used vdec to decode h.264 in rk3399, and vpu in rk3288, they different ip, and i don\u0027t know why don\u0027t they design to use the same data endian type.",
+      "parentUuid": "34ef8a71_e02e4240",
+      "revId": "97e94f8ee20ed9b873663ed38bcae5b748de8d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

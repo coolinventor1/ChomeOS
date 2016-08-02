@@ -357,10 +357,14 @@ static void rk3399_vdec_vp9d_output_prob(struct rockchip_vpu_ctx *ctx)
 	u8 uv_mode_prob[INTRA_MODES][INTRA_MODES - 1];
 
 	const struct v4l2_vp9_entropy_ctx *fc;
+	char name[128];
 
 	vpu_debug_enter();
 
 	fc = &entropy->current_entropy_ctx;
+
+	sprintf(name, "/tmp/current.%03d.bin", ctx->frmidx);
+	rockchip_vpu_write(name, &entropy->current_entropy_ctx, sizeof(entropy->current_entropy_ctx));
 
 	memset(tbl->prob_table, 0, sizeof(tbl->prob_table));
 
@@ -1339,6 +1343,10 @@ static void vp9d_probs_update(struct rockchip_vpu_ctx *ctx,
 		struct v4l2_ctrl_vp9_entropy *entropy =
 			ctx->run.vp9d.entropy;
 		struct v4l2_ext_controls cs;
+		char name[128];
+
+		sprintf(name, "/tmp/updated.%03d.bin", ctx->frmidx - 1);
+		rockchip_vpu_write(name, &entropy->current_entropy_ctx, sizeof(entropy->current_entropy_ctx));
 
 		memset(&cs, 0, sizeof(cs));
 
@@ -1366,10 +1374,16 @@ void rk3399_vdec_vp9d_done(struct rockchip_vpu_ctx *ctx,
 {
 	struct rockchip_vpu_vp9d_last_info *last_info =
 			&ctx->hw.vp9d.last_info;
+	struct v4l2_ctrl_vp9_entropy *entropy =
+		ctx->run.vp9d.entropy;
 	const struct v4l2_ctrl_vp9_frame_hdr *frmhdr = ctx->run.vp9d.frame_hdr;
 	u32 i;
+	char name[128];
 
 	vpu_debug_enter();
+
+	sprintf(name, "/tmp/initial.%03d.bin", ctx->frmidx - 1);
+	rockchip_vpu_write(name, &entropy->initial_entropy_ctx, sizeof(entropy->initial_entropy_ctx));
 
 	vp9d_probs_update(ctx,
 			  ctx->hw.vp9d.priv_dst.cpu,

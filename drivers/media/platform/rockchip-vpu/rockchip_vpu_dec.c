@@ -1125,6 +1125,23 @@ static void rockchip_vpu_buf_queue(struct vb2_buffer *vb)
 	vpu_debug_leave();
 }
 
+static void rockchip_vpu_buf_finish(struct vb2_buffer *vb)
+{
+	struct vb2_queue *vq = vb->vb2_queue;
+
+	vpu_debug_enter();
+
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
+	    !IS_ERR_OR_NULL(vb2_plane_vaddr(vb, 0)) &&
+	    vb2_get_plane_payload(vb, 0) > 0) {
+		vpu_debug(0, "%lu\n", vb2_get_plane_payload(vb, 0));
+		rockchip_vpu_write(NULL, vb2_plane_vaddr(vb, 0),
+				   vb2_get_plane_payload(vb, 0));
+	}
+
+	vpu_debug_leave();
+}
+
 static struct vb2_ops rockchip_vpu_dec_qops = {
 	.queue_setup = rockchip_vpu_queue_setup,
 	.wait_prepare = vb2_ops_wait_prepare,
@@ -1135,6 +1152,7 @@ static struct vb2_ops rockchip_vpu_dec_qops = {
 	.start_streaming = rockchip_vpu_start_streaming,
 	.stop_streaming = rockchip_vpu_stop_streaming,
 	.buf_queue = rockchip_vpu_buf_queue,
+	.buf_finish = rockchip_vpu_buf_finish,
 };
 
 struct vb2_ops *get_dec_queue_ops(void)

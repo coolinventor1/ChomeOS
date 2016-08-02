@@ -22,6 +22,30 @@
       "revId": "99fa6bb293237e0cdce532cb36f64dd621d7b633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_a33e04bb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-08-02T01:17:12Z",
+      "side": 0,
+      "message": "Actually we will powergate DCA/DCB/SOR/VENC when system boots(see \"tegra124_powergate_clean\"). So whether coreboot initializes display doesn\u0027t matter.\nNow we will turn on DC in tegra_crtc_prepare, i.e, when there is a real mode setting happens.",
+      "parentUuid": "4f39c5b7_7500939d",
+      "range": {
+        "startLine": 1642,
+        "startChar": 0,
+        "endLine": 1642,
+        "endChar": 33
+      },
+      "revId": "99fa6bb293237e0cdce532cb36f64dd621d7b633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

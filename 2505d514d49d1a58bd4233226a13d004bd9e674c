@@ -46,6 +46,30 @@
       "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_dc2404cc",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-02T18:18:18Z",
+      "side": 1,
+      "message": "I am not even going to discuss this. This is utter rubbish.",
+      "parentUuid": "34ef8a71_436978c9",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 29
+      },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

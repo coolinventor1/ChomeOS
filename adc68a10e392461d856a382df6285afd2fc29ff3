@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_83e1c005",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_e8bb0b8b",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_48ba5fbf",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -90,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_63e6bc1d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_c0457e6f",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68b71bd4",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -137,6 +173,30 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_43ebb8e3",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_4879ffd7",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68be3baa",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -154,6 +214,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_0b5574c9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_68be3baa",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_08cb074b",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -165,6 +243,24 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "How often do all the three change? Every frame or more rarely? If not every frame then we could later consider to prepare them only if changed, for example by having some dirty flag set when the control changes. I guess it\u0027s an optimization for later, though.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ef8a71_23f0b4c9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "You are right, but driver doesn\u0027t know if they change or not, so packed the stream everything for save.",
+      "parentUuid": "ca5cc3da_08cb074b",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -224,6 +320,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_eb4f4036",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ef8a71_a0427a63",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_c8cc0f69",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -241,6 +355,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_2b5a38f9",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_c8cc0f69",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_e8f8eb81",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -252,6 +384,24 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "Shouldn\u0027t bit depth be rather validated with the format set by S_FMT?",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_eb68208e",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "How to do the validation, compare the bit-depth in sps to the S_FMT bit-depth?",
+      "parentUuid": "ca5cc3da_e8f8eb81",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -292,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_cb735c83",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "How to validated this to the destination format.\nDo you have any advice, like \"WARN_ON(yuv_virstride !\u003d image_size) or directly using the image_size here?",
+      "parentUuid": "ca5cc3da_28c8434b",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_e8d1cbff",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -303,6 +471,24 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "nit: I guess it could be moved below, to stay together to respective register write.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_8b6164ae",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_e8d1cbff",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -326,6 +512,24 @@
     },
     {
       "key": {
+        "uuid": "4f39c5b7_4b576cd0",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_88d617f5",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_a8dbd31d",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21
@@ -337,6 +541,24 @@
       "writtenOn": "2016-07-25T10:59:07Z",
       "side": 1,
       "message": "nit: Let\u0027s add blank lines only to separate different registers.",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f39c5b7_6b6430bd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-02T09:03:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_a8dbd31d",
       "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

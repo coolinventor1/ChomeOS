@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14d8c639_3f82e7fb",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "Function name prefix -\u003e dwc3_\n\nOverall, to get the code accepted upstream, it might be necessary to move this code into a separate file, similar to the omap3 code (which also uses USB notifiers).",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61afd_5c9edd4e",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "disconnected. Wonder though if those messages should be dropped.",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61afd_7ca39999",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "This makes me wonder if there should also be a notifier for device mode (EXTCON_USB).",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f41b32b6_c6978232",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "Stray whitespace change",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54d23e19_619e964f",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "The otg reset is only used if \"extcon\" is specified in the properties. Maybe move the code inside the \"extcon\" conditional block ?",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61afd_dcb10ddd",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "The worker is never scheduled with a delay, at least not in this patch. Does it have to be a delayed worker ?",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61afd_bcb441ce",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "What if the cable is already connected at startup ? Doesn\u0027t that mean that the worker will do nothing even though it should ? The omap3 code checks the cable state at probe time.",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4e61afd_3c82f1fb",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-03T14:46:24Z",
+      "side": 1,
+      "message": "This is missing cleanup code for the extcon case (release the notifier, cancel the worker).",
+      "revId": "7c8fe1db7715bad2716cb60a80099b1df31d8bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

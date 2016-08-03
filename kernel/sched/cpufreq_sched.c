@@ -321,6 +321,9 @@ static int cpufreq_sched_stop(struct cpufreq_policy *policy)
 static int cpufreq_sched_setup(struct cpufreq_policy *policy,
 			       unsigned int event)
 {
+	unsigned int clip_freq;
+	struct gov_data *gd = policy->governor_data;
+
 	switch (event) {
 	case CPUFREQ_GOV_POLICY_INIT:
 		return cpufreq_sched_policy_init(policy);
@@ -331,6 +334,12 @@ static int cpufreq_sched_setup(struct cpufreq_policy *policy,
 	case CPUFREQ_GOV_STOP:
 		return cpufreq_sched_stop(policy);
 	case CPUFREQ_GOV_LIMITS:
+		clip_freq = clamp(gd->requested_freq, policy->min, policy->max);
+
+		if (policy->cur != clip_freq)
+			__cpufreq_driver_target(policy, clip_freq,
+						CPUFREQ_RELATION_L);
+
 		break;
 	}
 	return 0;

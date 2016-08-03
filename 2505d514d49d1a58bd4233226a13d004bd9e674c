@@ -2,6 +2,74 @@
   "comments": [
     {
       "key": {
+        "uuid": "148e0681_729f16f7",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "static LIST_HEAD(swdevs_list);",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_f2554629",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_524c529c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "BIT(SWITCH_PORT_FLAG_TAGGED)",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_7249568b",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "return \"unknown\";",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f2ad160_bd891387",
         "filename": "drivers/net/phy/swconfig.c",
         "patchSetId": 1
@@ -67,6 +135,171 @@
         "endLine": 347,
         "endChar": 29
       },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_32caee47",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Why don\u0027t we do err \u003d PTR_ERR(hdr) here? And below for various nla_put*() as well?",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_728e3626",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "I would be much happier if attr-\u003eget() would give ownership of the value.s buffer to the caller. This way you would not have to rely on a static buffer (with murky locking expectations) shared by all attributes in your phy driver. The attr-\u003eget() would be allocating buffer, as necessary, and here we\u0027d be freeing it.\n\nAlso, looking at the phy driver, it returns MIB as large formatted string. Why don\u0027t you handle it as a set of attributes instead and transfer it here as nested nla structure? Probably make it generic so the same could handle your SWITCH_TYPE_PORTS implementation as well?",
+      "range": {
+        "startLine": 799,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 24
+      },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_9222ba0d",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "return PTR_ERR(hdr);",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_320bce7c",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Can we propagate errors here instead of reporting -EMSGSIZE?",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_1269ea26",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Why we \"continue\" here but abort in all other places?",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_92687ac8",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Where is it freed?",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_72fb9617",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Why do we need all of this? Simply have monotonically increasing switch number and call it a day.",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1069,
+        "endChar": 2
+      },
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_52f0d261",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "Drop it (use static LIST_HEAD() declaration instead).",
+      "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_d2ada239",
+        "filename": "drivers/net/phy/swconfig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-03T23:47:33Z",
+      "side": 1,
+      "message": "return genl_register...();",
       "revId": "2505d514d49d1a58bd4233226a13d004bd9e674c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

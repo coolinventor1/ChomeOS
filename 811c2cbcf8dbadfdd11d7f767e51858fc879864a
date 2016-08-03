@@ -22,6 +22,30 @@
       "revId": "811c2cbcf8dbadfdd11d7f767e51858fc879864a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4dd4e2d_c013e067",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-03T17:48:07Z",
+      "side": 1,
+      "message": "This patch is based on pktlog event only. HTT peer stats changes are not uploaded.",
+      "parentUuid": "4f39c5b7_88988a0e",
+      "range": {
+        "startLine": 2264,
+        "startChar": 12,
+        "endLine": 2264,
+        "endChar": 35
+      },
+      "revId": "811c2cbcf8dbadfdd11d7f767e51858fc879864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

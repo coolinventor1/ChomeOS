@@ -1164,8 +1164,6 @@ tegra_output_sor_detect(struct tegra_output *output)
 	struct tegra_sor *sor = to_sor(output);
 	enum drm_connector_status ret;
 
-	tegra_unpowergate_partition(TEGRA_POWERGATE_SOR);
-
 	tegra_output_panel_enable(output);
 
 	if (sor->dpaux)
@@ -1174,8 +1172,6 @@ tegra_output_sor_detect(struct tegra_output *output)
 		ret = connector_status_unknown;
 
 	tegra_output_panel_disable(output);
-
-	tegra_powergate_partition(TEGRA_POWERGATE_SOR);
 
 	return ret;
 }

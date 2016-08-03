@@ -22,6 +22,30 @@
       "revId": "83b5baf7e82475130c96f505ee445d6863c47ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b411ba9a_73f00a94",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2016-08-03T19:10:45Z",
+      "side": 1,
+      "message": "Hi Srini,\n\nYes you are right here! Probe response is not expected on this path.\n\nDo you think we need to hard code the parameter here to \u0027false\u0027 always?",
+      "parentUuid": "b4e61afd_9c4b0585",
+      "range": {
+        "startLine": 3794,
+        "startChar": 0,
+        "endLine": 3794,
+        "endChar": 57
+      },
+      "revId": "83b5baf7e82475130c96f505ee445d6863c47ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

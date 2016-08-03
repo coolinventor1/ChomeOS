@@ -34,6 +34,7 @@
 #include <linux/pci_ids.h>
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
+#include <linux/power/pwrseq.h>
 #include <linux/reset.h>
 #include <linux/regmap.h>
 
@@ -202,6 +203,7 @@ struct rockchip_pcie_port {
 	u8	root_bus_nr;
 	struct	device *dev;
 	struct	irq_domain *irq_domain;
+	struct pwrseq *pwrseq;
 };
 
 static irqreturn_t rockchip_pcie_subsys_irq_handler(int irq, void *arg);
@@ -1018,6 +1020,38 @@ static int rockchip_pcie_prog_ib_atu(struct rockchip_pcie_port *pp,
 	return 0;
 }
 
+static int rockchip_pcie_pwrseq_on(struct rockchip_pcie_port *port)
+{
+	struct device_node *np = port->dev->of_node;
+	struct pwrseq *pwrseq;
+	int ret;
+
+	if (!np)
+		return 0;
+
+	pwrseq = pwrseq_alloc_generic();
+	if (IS_ERR(pwrseq))
+		return PTR_ERR(pwrseq);
+
+	ret = pwrseq_get(np, pwrseq);
+	if (ret)
+		goto pwr_free;
+
+	ret = pwrseq_on(np, pwrseq);
+	if (ret)
+		goto pwr_put;
+
+	port->pwrseq = pwrseq;
+
+	return 0;
+
+pwr_put:
+	pwrseq_put(pwrseq);
+pwr_free:
+	pwrseq_free(pwrseq);
+	return ret;
+}
+
 static int rockchip_pcie_probe(struct platform_device *pdev)
 {
 	struct rockchip_pcie_port *port;
@@ -1079,6 +1113,12 @@ static int rockchip_pcie_probe(struct platform_device *pdev)
 	if (err) {
 		dev_err(port->dev, "Fail to set vpcie regulator.\n");
 		goto err_set_vpcie;
+	}
+
+	err = rockchip_pcie_pwrseq_on(port);
+	if (err) {
+		dev_err(port->dev, "Power sequence failed.\n");
+		goto err_vpcie;
 	}
 
 	err = rockchip_pcie_init_port(port);

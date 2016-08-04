@@ -46,6 +46,30 @@
       "revId": "83b5baf7e82475130c96f505ee445d6863c47ffd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_55eafca6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3794,
+      "author": {
+        "id": 1153574
+      },
+      "writtenOn": "2016-08-04T00:27:37Z",
+      "side": 1,
+      "message": "Hi Ashok, Better to pass false directly",
+      "parentUuid": "b411ba9a_73f00a94",
+      "range": {
+        "startLine": 3794,
+        "startChar": 0,
+        "endLine": 3794,
+        "endChar": 57
+      },
+      "revId": "83b5baf7e82475130c96f505ee445d6863c47ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

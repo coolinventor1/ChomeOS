@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "746662d2_fdf48388",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2016-08-04T19:50:20Z",
+      "side": 1,
+      "message": "Additionally, please add a meaningful patch description.",
+      "parentUuid": "746662d2_7a6079a9",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "746662d2_7a779967",
         "filename": "include/linux/skbuff.h",
         "patchSetId": 2

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "148e0681_f8b765eb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-04T06:23:04Z",
+      "side": 1,
+      "message": "nit: this blank line isn\u0027t needed",
+      "revId": "a83984c957f5c830bf7d1b288203a9d3644138d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "148e0681_98bc19d2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-04T06:23:04Z",
+      "side": 1,
+      "message": "\"it finishes\"",
+      "revId": "a83984c957f5c830bf7d1b288203a9d3644138d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

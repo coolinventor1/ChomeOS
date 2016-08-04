@@ -44,6 +44,7 @@
  * @name: format description
  * @pixelformat: the fourcc code for this format, 0 if not applicable
  * @num_planes: number of physically non-contiguous data planes
+ * @num_comp: number of logical data planes
  * @depth: per plane driver's private 'number of bits per pixel'
  * @flags: flags indicating which operation mode format applies to
 	   MTK_MDP_FMT_FLAG_OUTPUT is used in OUTPUT stream
@@ -53,6 +54,7 @@ struct mtk_mdp_fmt {
 	char	*name;
 	u32	pixelformat;
 	u16	num_planes;
+	u16	num_comp;
 	u8	depth[VIDEO_MAX_PLANES];
 	u32	flags;
 };

@@ -64,12 +64,14 @@ static const struct mtk_mdp_fmt mtk_mdp_formats[] = {
 		.pixelformat	= V4L2_PIX_FMT_MT21,
 		.depth		= { 8, 4 },
 		.num_planes	= 2,
+		.num_comp	= 2,
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT,
 	}, {
 		.name		= "YUV420 non-contig. 2p, Y/CbCr",
 		.pixelformat	= V4L2_PIX_FMT_NV12M,
 		.depth		= { 8, 4 },
 		.num_planes	= 2,
+		.num_comp	= 2,
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT |
 				  MTK_MDP_FMT_FLAG_CAPTURE,
 	}, {
@@ -77,6 +79,15 @@ static const struct mtk_mdp_fmt mtk_mdp_formats[] = {
 		.pixelformat	= V4L2_PIX_FMT_YUV420M,
 		.depth		= { 8, 2, 2 },
 		.num_planes	= 3,
+		.num_comp	= 3,
+		.flags		= MTK_MDP_FMT_FLAG_OUTPUT |
+				  MTK_MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.name		= "YVU420 contig, YCrCb",
+		.pixelformat	= V4L2_PIX_FMT_YVU420,
+		.depth		= { 12 },
+		.num_planes	= 1,
+		.num_comp	= 3,
 		.flags		= MTK_MDP_FMT_FLAG_OUTPUT |
 				  MTK_MDP_FMT_FLAG_CAPTURE,
 	}
@@ -444,6 +455,16 @@ static void mtk_mdp_prepare_addr(struct mtk_mdp_ctx *ctx,
 	for (i = 0; i < planes; i++)
 		addr->addr[i] = vb2_dma_contig_plane_dma_addr(vb, i);
 
+	if (planes == 1) {
+		if (frame->fmt->num_comp == 3) {
+			addr->addr[1] = (dma_addr_t)(addr->addr[0] + pix_size);
+			addr->addr[2] = (dma_addr_t)(addr->addr[1] +
+					(pix_size >> 2));
+		} else {
+			dev_err(&ctx->mdp_dev->pdev->dev,
+				"Invalid num_comp\n");
+		}
+	}
 	mtk_mdp_dbg(3, "[%d] planes:%d, size:%d, addr:%p,%p,%p",
 		    ctx->id, planes, pix_size, (void *)addr->addr[0],
 		    (void *)addr->addr[1], (void *)addr->addr[2]);

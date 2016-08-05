@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7912db48_fa2b89e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-05T03:52:28Z",
+      "side": 1,
+      "message": "Are you sure these are the correct choices? Piecing together my conversations with Shawn and the kernel documentation (I\u0027ll paste below, for Shawn\u0027s reference), these seem reverse.\n\nFrom Documentation/i2c/fault-codes:\n\nEIO\n        This rather vague error means something went wrong when\n        performing an I/O operation.  Use a more specific fault\n        code when you can.\n\n\nENXIO\n        Returned by I2C adapters to indicate that the address phase\n        of a transfer didn\u0027t get an ACK.  While it might just mean\n        an I2C device was temporarily not responding, usually it\n        means there\u0027s nothing listening at that address.\n\n        Returned by driver probe() methods to indicate that they\n        found no device to bind to.  (ENODEV may also be used.)\n\n\nAnd the EC I2C handling looks like this:\n\n                if (rv)\n                        rv \u003d i2c_xfer(params-\u003eport, addr, out, write_len,\n                                      \u0026resp-\u003edata[in_len], read_len, xferflags);\n\n                if (rv) {\n                        /* Driver will have sent a stop bit here */\n                        if (rv \u003d\u003d EC_ERROR_TIMEOUT)\n                                resp-\u003ei2c_status \u003d EC_I2C_STATUS_TIMEOUT;\n                        else\n                                resp-\u003ei2c_status \u003d EC_I2C_STATUS_NAK;\n                        break;\n                }\n\n\nwhich seems like \u0027anything but timeout\u0027 becomes STATUS_NAK (i.e., should be treated as a catch-all -EIO in the kernel).",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

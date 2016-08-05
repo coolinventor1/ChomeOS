@@ -96,6 +96,7 @@ struct cdn_dp_device {
 	u8 ports;
 
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+	unsigned int irq;
 	enum drm_connector_status hpd_status;
 	int dpms_mode;
 	bool sink_has_audio;

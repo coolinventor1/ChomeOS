@@ -102,6 +102,25 @@ static enum drm_connector_status
 cdn_dp_connector_detect(struct drm_connector *connector, bool force)
 {
 	struct cdn_dp_device *dp = connector_to_dp(connector);
+	u8 sink_count;
+	int ret;
+
+	/*
+	 * If the interrupt exists, and the PHY is working, we can update
+	 * the connector status by reading the sink count.
+	 */
+	if (dp->irq >= 0 && dp->hpd_status == connector_status_connected) {
+		ret = cdn_dp_dpcd_read(dp, DP_SINK_COUNT,
+				       &sink_count, 1);
+		if (ret) {
+			dev_err(dp->dev, "get sink count failed: %d\n", ret);
+			return connector_status_disconnected;
+		}
+
+		sink_count = DP_GET_SINK_COUNT(sink_count);
+		if (sink_count == 0)
+			return connector_status_disconnected;
+	}
 
 	return dp->hpd_status;
 }
@@ -544,7 +563,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 						event_wq.work);
 	union extcon_property_value property;
 	struct cdn_dp_device *dp = port->dp;
-	u8 new_cap_lanes, i;
+	u8 new_cap_lanes, sink_count, i;
 	int ret;
 
 	new_cap_lanes = cdn_dp_get_cap_lanes(dp, port->extcon);
@@ -653,11 +672,27 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	 * some DOCKs need about 5 seconds to power up, so read the dpcd every
 	 * 100ms, if can not get a good dpcd in 10 seconds, give up.
 	 */
-	for (i = 1; i < 100; i++) {
+	for (i = 0; i < 100; i++) {
 		ret = cdn_dp_dpcd_read(dp, 0x000, dp->dpcd,
 				       DP_RECEIVER_CAP_SIZE);
 		if (!ret) {
-			dev_dbg(dp->dev, "get dpcd success!\n");
+			dev_dbg(dp->dev, "get dpcd success\n");
+
+			/*
+			 * If we don't have hpd irq, we have to check sink count
+			 * here. Then goto power off phy, if sink count is 0.
+			 */
+			if (dp->irq < 0) {
+				ret = cdn_dp_dpcd_read(dp, DP_SINK_COUNT,
+						       &sink_count, 1);
+				if (ret)
+					continue;
+
+				sink_count = DP_GET_SINK_COUNT(sink_count);
+				if (sink_count == 0)
+					goto err_firmware;
+			}
+
 			port->cap_lanes = new_cap_lanes;
 			dp->hpd_status = connector_status_connected;
 			drm_helper_hpd_irq_event(dp->drm_dev);
@@ -681,8 +716,29 @@ err_firmware:
 		cdn_dp_set_firmware_active(dp, false);
 }
 
+
+static irqreturn_t cdn_dp_hardirq(int irq, void *arg)
+{
+	struct cdn_dp_device *dp = arg;
+
+	if (dp->hpd_status == connector_status_connected)
+		return IRQ_WAKE_THREAD;
+
+	return IRQ_NONE;
+}
+
+static irqreturn_t cdn_dp_irq_thread(int irq, void *arg)
+{
+	struct cdn_dp_device *dp = arg;
+
+	drm_helper_hpd_irq_event(dp->drm_dev);
+
+	return IRQ_HANDLED;
+}
+
 static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 {
+	struct platform_device *pdev = to_platform_device(dev);
 	struct cdn_dp_device *dp = dev_get_drvdata(dev);
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
@@ -749,6 +805,18 @@ static int cdn_dp_bind(struct device *dev, struct device *master, void *data)
 
 		if (extcon_get_state(port->extcon, EXTCON_DISP_DP))
 			schedule_delayed_work(&port->event_wq, 0);
+	}
+
+	dp->irq = platform_get_irq(pdev, 0);
+	if (dp->irq >= 0) {
+		ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
+						cdn_dp_hardirq,
+						cdn_dp_irq_thread,
+						IRQF_SHARED, "cdn-dp", dp);
+		if (ret) {
+			dev_err(&pdev->dev, "failed to request irq\n");
+			goto err_free_connector;
+		}
 	}
 
 	return 0;

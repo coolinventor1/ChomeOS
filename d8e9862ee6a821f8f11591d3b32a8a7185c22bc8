@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_f9d92f49",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-08-05T19:43:06Z",
+      "side": 1,
+      "message": "When rk_iommu_get_clocks() encounters an error it skips the remaining clocks. Continuing would result in accessing uninitialized memory.",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 12
+      },
+      "revId": "d8e9862ee6a821f8f11591d3b32a8a7185c22bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_39c1e74d",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-08-05T19:43:06Z",
+      "side": 1,
+      "message": "0?",
+      "range": {
+        "startLine": 457,
+        "startChar": 21,
+        "endLine": 457,
+        "endChar": 22
+      },
+      "revId": "d8e9862ee6a821f8f11591d3b32a8a7185c22bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

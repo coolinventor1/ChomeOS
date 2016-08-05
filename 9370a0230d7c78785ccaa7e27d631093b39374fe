@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "34514af5_59c757ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-05T05:06:27Z",
+      "side": 1,
+      "message": "The error codes are not backward. It most definitely does not make sense to convert \"NAK\" as reported by the EC to the kernel to \"some vague error\", and to treat an unknown (and currently non-existing) error as NAK. Also, the NAK response can be observed easily by running i2cdetect on the adapter. The EC reports NAK (not TIMEOUT) if a request for a non-existing address is sent.",
+      "parentUuid": "34514af5_d9b2674c",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34514af5_b9ada3f1",
         "filename": "drivers/i2c/busses/i2c-cros-ec-tunnel.c",
         "patchSetId": 1

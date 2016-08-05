@@ -578,7 +578,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 						event_wq.work);
 	union extcon_property_value property;
 	struct cdn_dp_device *dp = port->dp;
-	u8 new_cap_lanes, i;
+	u8 new_cap_lanes, sink_count, i;
 	int ret;
 
 	new_cap_lanes = cdn_dp_get_cap_lanes(dp, port->extcon);
@@ -586,7 +586,20 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	if (new_cap_lanes == port->cap_lanes) {
 		dev_dbg(dp->dev, "lanes count does not change: %d\n",
 			new_cap_lanes);
-		return;
+
+		if (!new_cap_lanes)
+			return;
+
+		/*
+		 * Read the sink count from DPCD, if sink count become 0, this
+		 * phy could be power off.
+		 */
+		ret = cdn_dp_dpcd_read(dp, DP_SINK_COUNT,
+				       &sink_count, 1);
+		if (ret || sink_count)
+			return;
+
+		new_cap_lanes = 0;
 	}
 
 	if (!new_cap_lanes) {
@@ -596,7 +609,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 			return;
 		}
 		port->phy_status = false;
-		port->cap_lanes = new_cap_lanes;
+		port->cap_lanes = 0;
 		for (i = 0; i < dp->ports; i++) {
 			if (dp->port[i]->phy_status)
 				return;
@@ -704,7 +717,21 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 		ret = cdn_dp_dpcd_read(dp, 0x000, dp->dpcd,
 				       DP_RECEIVER_CAP_SIZE);
 		if (!ret) {
-			dev_dbg(dp->dev, "get dpcd success!\n");
+			dev_dbg(dp->dev, "get dpcd success\n");
+
+			/*
+			 * Check sink count here. Then goto power off phy,
+			 * if sink count is 0.
+			 */
+			ret = cdn_dp_dpcd_read(dp, DP_SINK_COUNT,
+					       &sink_count, 1);
+			if (ret)
+				continue;
+
+			sink_count = DP_GET_SINK_COUNT(sink_count);
+			if (!sink_count)
+				goto err_firmware;
+
 			port->cap_lanes = new_cap_lanes;
 			dp->hpd_status = connector_status_connected;
 			drm_helper_hpd_irq_event(dp->drm_dev);

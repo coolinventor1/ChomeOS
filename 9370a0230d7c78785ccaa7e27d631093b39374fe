@@ -73,6 +73,54 @@
     },
     {
       "key": {
+        "uuid": "7912db48_3aa9012a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-05T05:44:00Z",
+      "side": 1,
+      "message": "\u003e The error codes are not backward.\n\nThough I said that, that\u0027s not really what I meant. I think I didn\u0027t read your patch quite right. (I was confused partly by the dead code Doug pointed out.)\n\n \u003e It most definitely does not make\n \u003e sense to convert \"NAK\" as reported by the EC to the kernel to \"some\n \u003e vague error\",\n\nThis is what I meant; I just wasn\u0027t sure NAK meant NAK.\n\n \u003e and to treat an unknown (and currently non-existing)\n \u003e error as NAK.\n\nI wasn\u0027t proposing handling as-yet-undefined errors.\n\n \u003e Also, the NAK response can be observed easily by\n \u003e running i2cdetect on the adapter. The EC reports NAK (not TIMEOUT)\n \u003e if a request for a non-existing address is sent.\n\nIndeed. (I\u0027m definitely seeing NAK for the missing battery case.)",
+      "parentUuid": "34514af5_59c757ae",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_9a800d9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-05T05:44:00Z",
+      "side": 1,
+      "message": "\u003e \u003e if (rv) {\n \u003e \u003e /* Driver will have sent a stop bit here */\n \u003e \u003e if (rv \u003d\u003d EC_ERROR_TIMEOUT)\n \u003e \u003e resp-\u003ei2c_status \u003d EC_I2C_STATUS_TIMEOUT;\n \u003e \n \u003e So timeout definitely means timeout.  The lack of a device on the\n \u003e bus WON\u0027T cause a timeout.  It will cause a quick NAK based on how\n \u003e i2c works.\n\nRight, I was a bit mixed up in my statements. The existing handling of TIMEOUT seems fine here.\n\n \u003e \u003e else\n \u003e \u003e resp-\u003ei2c_status \u003d EC_I2C_STATUS_NAK;\n \u003e \n \u003e I don\u0027t think we have any other errors expected besides NAK, do we?\n \u003e  So NAK means NAK.\n\nWe don\u0027t have anything else reported at the host command level. But I2C bus drivers in the EC are able to return various error codes. For instance, I see stm32 drivers that return EC_ERROR_UNKNOWN, which gets translated to NAK. I don\u0027t know enough to say that this is definitively a NAK. I agree the host command interface really looks like it\u0027s saying \"NAK means NAK.\"\n\nSo maybe the handling of EC_I2C_STATUS_NAK is fine too. I guess I don\u0027t know. (It would seem to make sense to add additional bit(s) if we really do want an \"unknown\" or miscellaneous error.)",
+      "parentUuid": "34514af5_d9b2674c",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34514af5_b9ada3f1",
         "filename": "drivers/i2c/busses/i2c-cros-ec-tunnel.c",
         "patchSetId": 1
@@ -84,6 +132,30 @@
       "writtenOn": "2016-08-05T04:49:40Z",
       "side": 1,
       "message": "Note: the only currently defined status bits are \"timeout\" and \"nak\".\n\n  #define EC_I2C_STATUS_ERROR        (EC_I2C_STATUS_NAK | EC_I2C_STATUS_TIMEOUT)\n\nSo until include/linux/mfd/cros_ec_commands.h is updated this is dead code.  ...but still probably sane to include IMHO.  Presumably if the EC knows about other errors it will add them to that list.",
+      "range": {
+        "startLine": 237,
+        "startChar": 29,
+        "endLine": 237,
+        "endChar": 48
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_da9fa5f4",
+        "filename": "drivers/i2c/busses/i2c-cros-ec-tunnel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-05T05:44:00Z",
+      "side": 1,
+      "message": "(I don\u0027t think I read this right the first time.)\n\nProbably sane to do. Though I have a feeling that someone with a static analyzer and an itch to send patches is going to hone in on this sooner or later.",
+      "parentUuid": "34514af5_b9ada3f1",
       "range": {
         "startLine": 237,
         "startChar": 29,

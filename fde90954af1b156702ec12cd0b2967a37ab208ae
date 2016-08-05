@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_5644b220",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-08-05T18:16:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t stall be disabled again in this case? The original code in rk_iommu_attach_device() neither does it, just wondering.",
+      "revId": "fde90954af1b156702ec12cd0b2967a37ab208ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_36901697",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-08-05T18:16:10Z",
+      "side": 1,
+      "message": "Is the change from dbg to info intended or was this just useful for debugging/verification?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 1,
+        "endLine": 1054,
+        "endChar": 9
+      },
+      "revId": "fde90954af1b156702ec12cd0b2967a37ab208ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

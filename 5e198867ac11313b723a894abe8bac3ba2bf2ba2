@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_fa1f095d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_48449fa1",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68415b90",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -47,6 +65,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "I think we should drop this explicit array size and instead make sure that there are enough initializers by adding some assert, if necessary.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_da1c456b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_68415b90",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_9a5ecde6",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "This struct is copied from vp9 standard spec.",
+      "parentUuid": "ca5cc3da_c8b64fa4",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_a8c51308",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -98,6 +152,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "No need to cast void pointers.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_ba29918f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_a8c51308",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_9a26cdbd",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "remove from new CL.",
+      "parentUuid": "ca5cc3da_88c057f9",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_48cb3f1c",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -132,6 +222,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Is this int cast needed?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_7a3539de",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_48cb3f1c",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_5a3a75ce",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_884937bf",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_68c87b1e",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -166,6 +292,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Hmm, isn\u0027t it just copying the whole two dimensional array in byte order?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_3a2fc190",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_68c87b1e",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_1a34fdde",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_08d547b5",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_28d283ce",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -200,6 +362,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Ditto.\n\nIf I\u0027m not overlooking something, it seems like all of the loops below (until line 431) are just a more sophisticated way of doing memcpy().",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_fa482969",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_28d283ce",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_5a6395ec",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "because vp9_kf_uv_mode_prob is a two dimension array, but we need to copy the data both in two dimension.",
+      "parentUuid": "ca5cc3da_c8ddefdd",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_e8e22b9d",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -234,6 +432,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Would be good to have 2 defined as a macro, next to corresponding register definition.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_3a68e1c4",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_e8e22b9d",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +473,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_3a67c1c1",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Yes, but we maybe need to modify the CAPTURE S_FMT, because rkvdec support 10bits depth, but our format table fix the depth value in 12 (8bits).",
+      "parentUuid": "ca5cc3da_88d7f7b9",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_e889cbce",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -268,6 +502,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "These variable names are ugly. Also stride means bytes per line in graphics terminology, so this is not what you seem to store in this variable. I\u0027d suggest following changes:\n\n- s/align_h_y/aligned_height/,\n- no need for align_h_uv, because it\u0027s always just align_h_y / 2,\n- s/hor_virstride/aligned_pitch/ (pitch is another typical name for bytes per line and is shorter than bytes_per_line),\n- s/y_virstride/y_len/,\n- s/uv_virstride/uv_len/,\n- s/yuv_virstride/yuv_len/.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_1a6cfd9f",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_e889cbce",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -457,6 +709,30 @@
     },
     {
       "key": {
+        "uuid": "7912db48_1a6d1dd5",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_a8619310",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 925,
+        "endChar": 2
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_4867bf22",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -468,6 +744,30 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Looks like a reimplementation of clamp(val, lo, hi) already available in the kernel. (See http://lxr.free-electrons.com/source/include/linux/kernel.h?v\u003d4.4#L755)",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 1
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_1a1bdd74",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-05T09:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_4867bf22",
       "range": {
         "startLine": 935,
         "startChar": 0,

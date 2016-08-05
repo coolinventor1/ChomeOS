@@ -16,6 +16,23 @@
       "revId": "0282dd2c2d2775bacc889a702f433a0986f27361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34514af5_79989b64",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-05T01:38:09Z",
+      "side": 1,
+      "message": "gmac1 also need \"poll_required\", otherwise can not detect link status change.",
+      "revId": "0282dd2c2d2775bacc889a702f433a0986f27361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

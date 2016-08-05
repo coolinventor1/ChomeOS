@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9988b35_3e5f8949",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-08-05T11:00:51Z",
+      "side": 1,
+      "message": "those names are now confusing,\nplease fix them below in the leds {} definition, e.g.\npwr_led1_off --\u003e pwr_led1_on\npwr_led1_on  --\u003e pwr_led1_blink",
+      "range": {
+        "startLine": 159,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "d0c4ec7c6d39ac785d6316d9c2495664499ed750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

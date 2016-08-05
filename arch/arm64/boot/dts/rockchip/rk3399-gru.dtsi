@@ -514,6 +514,10 @@
 &cdn_dp {
 	status = "okay";
 	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
+	interrupt-parent = <&gpio4>;
+	interrupts = <25 IRQ_TYPE_EDGE_FALLING>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&cpu3_dp_hpd>;
 };
 
 &cpu_l0 {
@@ -962,6 +966,12 @@ ap_i2c_audio: &i2c8 {
 		wlan_module_pd_l: wlan-module-pd-l {
 			rockchip,pins = <RK_GPIO0 4 RK_FUNC_GPIO
 					 &pcfg_pull_down>;
+		};
+	};
+
+	cdn-dp {
+		cpu3_dp_hpd: cpu3-dp-hpd {
+			rockchip,pins = <4 25 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 

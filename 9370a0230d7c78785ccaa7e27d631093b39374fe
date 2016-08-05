@@ -22,6 +22,53 @@
       "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34514af5_d9b2674c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-05T04:49:40Z",
+      "side": 1,
+      "message": "\u003e Are you sure these are the correct choices? Piecing together my\n \u003e conversations with Shawn and the kernel documentation (I\u0027ll paste\n \u003e below, for Shawn\u0027s reference), these seem reverse.\n \u003e \n \u003e From Documentation/i2c/fault-codes:\n \u003e \n \u003e EIO\n \u003e This rather vague error means something went wrong when\n \u003e performing an I/O operation.  Use a more specific fault\n \u003e code when you can.\n \u003e \n \u003e \n \u003e ENXIO\n \u003e Returned by I2C adapters to indicate that the address phase\n \u003e of a transfer didn\u0027t get an ACK.  While it might just mean\n \u003e an I2C device was temporarily not responding, usually it\n \u003e means there\u0027s nothing listening at that address.\n \u003e \n \u003e Returned by driver probe() methods to indicate that they\n \u003e found no device to bind to.  (ENODEV may also be used.)\n \u003e \n \u003e \n \u003e And the EC I2C handling looks like this:\n \u003e \n \u003e if (rv)\n \u003e rv \u003d i2c_xfer(params-\u003eport, addr, out, write_len,\n \u003e \u0026resp-\u003edata[in_len], read_len, xferflags);\n \u003e \n \u003e if (rv) {\n \u003e /* Driver will have sent a stop bit here */\n \u003e if (rv \u003d\u003d EC_ERROR_TIMEOUT)\n \u003e resp-\u003ei2c_status \u003d EC_I2C_STATUS_TIMEOUT;\n\nSo timeout definitely means timeout.  The lack of a device on the bus WON\u0027T cause a timeout.  It will cause a quick NAK based on how i2c works.\n\n \u003e else\n \u003e resp-\u003ei2c_status \u003d EC_I2C_STATUS_NAK;\n\nI don\u0027t think we have any other errors expected besides NAK, do we?  So NAK means NAK.",
+      "parentUuid": "7912db48_fa2b89e6",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34514af5_b9ada3f1",
+        "filename": "drivers/i2c/busses/i2c-cros-ec-tunnel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-05T04:49:40Z",
+      "side": 1,
+      "message": "Note: the only currently defined status bits are \"timeout\" and \"nak\".\n\n  #define EC_I2C_STATUS_ERROR        (EC_I2C_STATUS_NAK | EC_I2C_STATUS_TIMEOUT)\n\nSo until include/linux/mfd/cros_ec_commands.h is updated this is dead code.  ...but still probably sane to include IMHO.  Presumably if the EC knows about other errors it will add them to that list.",
+      "range": {
+        "startLine": 237,
+        "startChar": 29,
+        "endLine": 237,
+        "endChar": 48
+      },
+      "revId": "9370a0230d7c78785ccaa7e27d631093b39374fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_f3edd08b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-05T15:53:24Z",
+      "side": 1,
+      "message": "Need TEST\u003d section.\nNeed BUG\u003d section.",
+      "revId": "8ea330ef82b5b9514e83edbe9f0367a4f1b646d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

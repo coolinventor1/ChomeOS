@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_a2d62018",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-06T00:42:15Z",
+      "side": 1,
+      "message": "WAN and LAN port need be swapped, \nqcom,phy_mdio_addr \u003d \u003c4\u003e;",
+      "revId": "14838e18075070800d6f30979969bc37362f4e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_c2d31c27",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-06T00:42:15Z",
+      "side": 1,
+      "message": "swap LAN and WAN:\nvlan_tag \u003d \u003c2 0x20\u003e;",
+      "revId": "14838e18075070800d6f30979969bc37362f4e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_62b24801",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-06T00:42:15Z",
+      "side": 1,
+      "message": "qcom,phy_mdio_addr \u003d \u003c3\u003e;",
+      "revId": "14838e18075070800d6f30979969bc37362f4e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_22bc50cf",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-06T00:42:15Z",
+      "side": 1,
+      "message": "vlan_tag \u003d \u003c1 0x10\u003e",
+      "revId": "14838e18075070800d6f30979969bc37362f4e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

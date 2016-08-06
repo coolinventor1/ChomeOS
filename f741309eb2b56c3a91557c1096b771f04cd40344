@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9974efbe_423e2c71",
+        "filename": "include/dt-bindings/clock/rk3399-cru.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-06T00:32:39Z",
+      "side": 1,
+      "message": "There\u0027s a nit upstream about removing the CLK at the end of this name. Please address to make this patch consistent with what will land upstream.",
+      "revId": "f741309eb2b56c3a91557c1096b771f04cd40344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

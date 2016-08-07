@@ -719,6 +719,30 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_8f0e9589",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_689ddbfe",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 63
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_089a2708",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -730,6 +754,30 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Could this be defined as some macro?",
+      "range": {
+        "startLine": 811,
+        "startChar": 47,
+        "endLine": 811,
+        "endChar": 54
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_ef1161aa",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_089a2708",
       "range": {
         "startLine": 811,
         "startChar": 47,
@@ -765,6 +813,30 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_cf149d9d",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_2897e3de",
+      "range": {
+        "startLine": 858,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 43
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_885cd757",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -776,6 +848,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "The logic behind this mv_base_addr seems to be overly complicated. Could you give me an explanation what the hardware expects this address to be?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_6f6fb130",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "this code is modified in latest video tree, in vp9 spec, the video decoding may use the last frame output mv data.",
+      "parentUuid": "ca5cc3da_885cd757",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -922,6 +1012,30 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_2f79a9f6",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_6864fb1c",
+      "range": {
+        "startLine": 956,
+        "startChar": 6,
+        "endLine": 956,
+        "endChar": 9
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_286e03fd",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -933,6 +1047,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Can\u0027t we just return this?",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_0f74e5ff",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T05:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_286e03fd",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

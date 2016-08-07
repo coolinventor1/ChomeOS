@@ -16,6 +16,24 @@
       "revId": "c19b798a8d2931fa5069e8a7217f5ac60b4a0c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_2f520969",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T06:11:32Z",
+      "side": 1,
+      "message": "right, but could we do this revision after feature freeze.",
+      "parentUuid": "34ef8a71_83dc20e0",
+      "revId": "c19b798a8d2931fa5069e8a7217f5ac60b4a0c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

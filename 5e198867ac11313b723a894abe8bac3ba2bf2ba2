@@ -211,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_3a20e155",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T04:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7912db48_9a26cdbd",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_48cb3f1c",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -549,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "7912db48_fa0949dc",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T04:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_68ef1b83",
+      "range": {
+        "startLine": 709,
+        "startChar": 2,
+        "endLine": 710,
+        "endChar": 15
+      },
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_88a5b74d",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -560,6 +602,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Couldn\u0027t we just add the following\n\n    ref_idx \u003d max(ref_idx, ctx-\u003evq_dst.num_buffers);\n\nand then just use the normal path without this special case After all this is just handling for invalid values so shouldn\u0027t matter which buffer we use, as long as its a valid buffer.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_1a3e3d70",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T04:07:00Z",
+      "side": 1,
+      "message": "But we want to use the current destination address to configure the reference address if the reference not set.",
+      "parentUuid": "ca5cc3da_88a5b74d",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -583,6 +643,24 @@
     },
     {
       "key": {
+        "uuid": "7912db48_fa3269a2",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T04:07:00Z",
+      "side": 1,
+      "message": "Yes, but i vp9 support width and height change during the video playback.",
+      "parentUuid": "ca5cc3da_a8aaf31a",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_48a01f3a",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
         "patchSetId": 22
@@ -594,6 +672,24 @@
       "writtenOn": "2016-07-25T14:38:04Z",
       "side": 1,
       "message": "Please apply same changes for variable names as I suggested above.",
+      "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7912db48_da2fa53a",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_vp9d.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-07T04:07:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_48a01f3a",
       "revId": "5e198867ac11313b723a894abe8bac3ba2bf2ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

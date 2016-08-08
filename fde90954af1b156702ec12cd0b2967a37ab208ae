@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_4f9bcd6e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-08T10:27:58Z",
+      "side": 1,
+      "message": "I think at this point the IOMMU is in a broken state anyway and the whole system is screwed. ;)\n\nGenerally this shouldn\u0027t happen, though...",
+      "parentUuid": "9974efbe_5644b220",
+      "revId": "fde90954af1b156702ec12cd0b2967a37ab208ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_36901697",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 13
@@ -30,6 +48,30 @@
       "writtenOn": "2016-08-05T18:16:10Z",
       "side": 1,
       "message": "Is the change from dbg to info intended or was this just useful for debugging/verification?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 1,
+        "endLine": 1054,
+        "endChar": 9
+      },
+      "revId": "fde90954af1b156702ec12cd0b2967a37ab208ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_6fa011a0",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-08T10:27:58Z",
+      "side": 1,
+      "message": "Nope. Removed it in later version. Supposedly just some leftover from debugging.",
+      "parentUuid": "9974efbe_36901697",
       "range": {
         "startLine": 1054,
         "startChar": 1,

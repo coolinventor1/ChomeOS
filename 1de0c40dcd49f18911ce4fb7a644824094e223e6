@@ -51,6 +51,143 @@
       "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_68e0e700",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "Why is it not necessary to validate the nf_conntrack_event_cb for SFE?",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_88e54312",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "This function, by using atomic_notifier_call_chain(), will not have the same return values as the original code.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 10
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_48ef2bee",
+        "filename": "net/core/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "Put func ptr check and deref on same line:\nif (fast_recv \u0026\u0026 fast_recv(skb)) {\n    ret \u003d NET_RX_SUCCESS;\n    goto unlock;\n}",
+      "range": {
+        "startLine": 3666,
+        "startChar": 0,
+        "endLine": 3667,
+        "endChar": 17
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_08f133cd",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "Less terseness.  Please match the whitespace as I cannot do so in this Gerrit interface. \n\nhelp\n  This option allows more than a single callback to be registered to conntrack events.  It is required for the software flow engine feature.",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_a8fd9fa1",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "bool \u0027Enable use of flow cookie in skb for use by SFE acceleration connection lookup\u0027",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_c8fa5ba7",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "help \n  If this option is enabled, a flow cookie will be carried in the skb for acceleration of connections.",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9974efbe_88cea386",
+        "filename": "net/netfilter/nf_conntrack_netlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-08T23:37:00Z",
+      "side": 1,
+      "message": "Won\u0027t this still be of type nf_ct_event *?",
+      "range": {
+        "startLine": 614,
+        "startChar": 31,
+        "endLine": 614,
+        "endChar": 40
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

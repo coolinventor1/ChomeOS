@@ -425,6 +425,24 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_6f8b31c8",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-08-08T00:44:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca5cc3da_c8f3afa3",
+      "revId": "adc68a10e392461d856a382df6285afd2fc29ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca5cc3da_28c8434b",
         "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
         "patchSetId": 21

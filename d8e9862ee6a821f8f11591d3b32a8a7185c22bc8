@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9974efbe_b2e429d8",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-08-08T16:35:22Z",
+      "side": 1,
+      "message": "You are right, I didn\u0027t realize that kcalloc does zero-initialization. Adjusting num_clocks SGTM.",
+      "parentUuid": "19de3ff7_efa2c1ab",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 12
+      },
+      "revId": "d8e9862ee6a821f8f11591d3b32a8a7185c22bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_39c1e74d",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 10

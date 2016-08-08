@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19de3ff7_efa2c1ab",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-08T10:25:19Z",
+      "side": 1,
+      "message": "Actually the code behaves properly (the memory is zero-initialized and clk_ API calls are no-op for NULL clocks), but indeed it\u0027s not the most reasonable way to clean up. ;)\n\nI think the best way is to just remove this if completely and simply set num_clocks to the number of successfully acquired clocks in get_clocks().",
+      "parentUuid": "9974efbe_f9d92f49",
+      "range": {
+        "startLine": 448,
+        "startChar": 2,
+        "endLine": 449,
+        "endChar": 12
+      },
+      "revId": "d8e9862ee6a821f8f11591d3b32a8a7185c22bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_39c1e74d",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-05T19:43:06Z",
       "side": 1,
       "message": "0?",
+      "range": {
+        "startLine": 457,
+        "startChar": 21,
+        "endLine": 457,
+        "endChar": 22
+      },
+      "revId": "d8e9862ee6a821f8f11591d3b32a8a7185c22bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_8faf7592",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-08T10:25:19Z",
+      "side": 1,
+      "message": "Hehe, nice typo. Good catch.",
+      "parentUuid": "9974efbe_39c1e74d",
       "range": {
         "startLine": 457,
         "startChar": 21,

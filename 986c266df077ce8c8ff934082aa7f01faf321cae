@@ -52,6 +52,24 @@
       "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_affa79a5",
+        "filename": "drivers/soc/mediatek/mtk-cmdq.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-08-08T09:24:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdd7d60_54453d4b",
+      "revId": "986c266df077ce8c8ff934082aa7f01faf321cae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

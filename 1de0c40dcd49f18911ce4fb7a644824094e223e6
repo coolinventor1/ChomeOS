@@ -94,6 +94,23 @@
     },
     {
       "key": {
+        "uuid": "19a47fca_82a5bcfe",
+        "filename": "net/core/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-09T17:54:51Z",
+      "side": 1,
+      "message": "Why in the world is this \"unlikely\"? Do you want *every ChromeOS device except Gale* to pay price here? If anything, it should be \"if (likely(!skb-\u003efast_forwarded))\".",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_48ef2bee",
         "filename": "net/core/dev.c",
         "patchSetId": 2

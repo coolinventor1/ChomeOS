@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_76ee0e89",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2016-08-09T22:49:22Z",
+      "side": 1,
+      "message": "It does not seem to allow this one to not be set...",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "3cc2375f3e9d6e6a1077c6a8e2d78a819235bee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

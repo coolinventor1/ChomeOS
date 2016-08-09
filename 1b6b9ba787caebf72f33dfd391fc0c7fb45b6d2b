@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "9974efbe_e1ac0d9f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-09T00:45:40Z",
+      "side": 1,
+      "message": "Why delay this by 10ms as opposed to doing it right away? There are code paths that are going to be slowed down if the vblank interrupt doesn\u0027t happen within the frame (for example overlays). This shouldn\u0027t have landed and needs to be fixed.",
+      "parentUuid": "1a80ec12_8a93ab66",
+      "revId": "1b6b9ba787caebf72f33dfd391fc0c7fb45b6d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_e3e70cdd",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1

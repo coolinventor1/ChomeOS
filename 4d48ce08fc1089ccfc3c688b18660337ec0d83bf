@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_1341ec92",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-09T22:04:09Z",
+      "side": 1,
+      "message": "Would we need failure-path code for undoing the sequence? Otherwise, we leave all the clocks enabled when we fail to init the port.\n\n(But then, I\u0027m still not sure we should be putting this code here at all.)",
+      "range": {
+        "startLine": 1118,
+        "startChar": 1,
+        "endLine": 1118,
+        "endChar": 37
+      },
+      "revId": "4d48ce08fc1089ccfc3c688b18660337ec0d83bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

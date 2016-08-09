@@ -22,6 +22,24 @@
       "revId": "3cc2375f3e9d6e6a1077c6a8e2d78a819235bee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_b6ad8636",
+        "filename": "chromeos/config/armel/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-08-09T22:53:27Z",
+      "side": 1,
+      "message": "Probably OK.  If BINDER_IPC isn\u0027t set this won\u0027t do anything.",
+      "parentUuid": "9924ef48_76ee0e89",
+      "revId": "3cc2375f3e9d6e6a1077c6a8e2d78a819235bee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

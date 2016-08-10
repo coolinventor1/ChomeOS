@@ -501,16 +501,6 @@ static struct ctl_table edma_table[] = {
 	{}
 };
 
-/* edma_axi_netdev_ops
- *	Describe the operations supported by registered netdevices
- *
- * static const struct net_device_ops edma_axi_netdev_ops = {
- *	.ndo_open               = edma_open,
- *	.ndo_stop               = edma_close,
- *	.ndo_start_xmit         = edma_xmit_frame,
- *	.ndo_set_mac_address    = edma_set_mac_addr,
- * }
- */
 static const struct net_device_ops edma_axi_netdev_ops = {
 	.ndo_open               = edma_open,
 	.ndo_stop               = edma_close,
@@ -526,6 +516,39 @@ static const struct net_device_ops edma_axi_netdev_ops = {
 	.ndo_change_mtu		= edma_change_mtu,
 };
 
+static struct mii_bus * edma_find_miibus(struct platform_device *pdev)
+{
+	struct device_node *np = pdev->dev.of_node;
+	struct device_node *mdio_node;
+	struct platform_device *mdio_plat;
+	struct edma_mdio_data *mdio_data;
+
+	if (!of_property_read_bool(np, "qcom,mdio_supported"))
+		return NULL;
+
+	mdio_node = of_find_compatible_node(NULL, NULL, "qcom,ipq40xx-mdio");
+	if (!mdio_node) {
+		dev_err(&pdev->dev, "cannot find mdio node by phandle");
+		return NULL;
+	}
+
+	mdio_plat = of_find_device_by_node(mdio_node);
+	if (!mdio_plat) {
+		dev_err(&pdev->dev, "platform device not found for mdio node");
+		of_node_put(mdio_node);
+		return NULL;
+	}
+
+	mdio_data = dev_get_drvdata(&mdio_plat->dev);
+	if (!mdio_data) {
+		dev_err(&pdev->dev,
+				"cannot get mii bus reference from device data");
+		of_node_put(mdio_node);
+	}
+
+	return mdio_data->mii_bus;
+}
+
 /* edma_axi_probe()
  *	Initialise an adapter identified by a platform_device structure.
  *
@@ -540,10 +563,6 @@ static int edma_axi_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct device_node *np = pdev->dev.of_node;
 	struct device_node *pnp;
-	struct device_node *mdio_node = NULL;
-	struct platform_device *mdio_plat = NULL;
-	struct mii_bus *miibus = NULL;
-	struct edma_mdio_data *mdio_data = NULL;
 	int i, j, k, err = 0;
 	int portid_bmp;
 	int idx = 0, idx_mac = 0;
@@ -708,36 +727,6 @@ static int edma_axi_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (of_property_read_bool(np, "qcom,mdio_supported")) {
-		mdio_node = of_find_compatible_node(NULL, NULL,
-						    "qcom,ipq40xx-mdio");
-		if (!mdio_node) {
-			dev_err(&pdev->dev, "cannot find mdio node by phandle");
-			err = -EIO;
-			goto err_mdiobus_init_fail;
-		}
-
-		mdio_plat = of_find_device_by_node(mdio_node);
-		if (!mdio_plat) {
-			dev_err(&pdev->dev,
-				"cannot find platform device from mdio node");
-			of_node_put(mdio_node);
-			err = -EIO;
-			goto err_mdiobus_init_fail;
-		}
-
-		mdio_data = dev_get_drvdata(&mdio_plat->dev);
-		if (!mdio_data) {
-			dev_err(&pdev->dev,
-				"cannot get mii bus reference from device data");
-			of_node_put(mdio_node);
-			err = -EIO;
-			goto err_mdiobus_init_fail;
-		}
-
-		miibus = mdio_data->mii_bus;
-	}
-
 	for_each_available_child_of_node(np, pnp) {
 		const char *mac_addr;
 
@@ -881,12 +870,20 @@ static int edma_axi_probe(struct platform_device *pdev)
 		if (!of_property_read_u32(pnp, "qcom,poll_required",
 					  &adapter[idx]->poll_required)) {
 			if (adapter[idx]->poll_required) {
+				struct mii_bus *miibus;
+
 				of_property_read_u32(pnp, "qcom,phy_mdio_addr",
 						     &adapter[idx]->phy_mdio_addr);
 				of_property_read_u32(pnp, "qcom,forced_speed",
 						     &adapter[idx]->forced_speed);
 				of_property_read_u32(pnp, "qcom,forced_duplex",
 						     &adapter[idx]->forced_duplex);
+
+				miibus = edma_find_miibus(pdev);
+				if (!miibus) {
+					err = -EIO;
+					goto err_rmap_alloc_fail;
+				}
 
 				/* create a phyid using MDIO bus id
 				 * and MDIO bus address
@@ -1058,7 +1055,6 @@ static int edma_axi_probe(struct platform_device *pdev)
 	return 0;
 
 edma_phy_attach_fail:
-	miibus = NULL;
 err_configure:
 #ifdef CONFIG_RFS_ACCEL
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
@@ -1076,7 +1072,6 @@ err_rmap_alloc_fail:
 	for (i = 0; i < edma_cinfo->num_gmac; i++)
 		unregister_netdev(edma_netdev[i]);
 err_register:
-err_mdiobus_init_fail:
 	edma_free_rx_rings(edma_cinfo);
 err_rx_rinit:
 	edma_free_tx_rings(edma_cinfo);

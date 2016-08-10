@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "596b579b_3c299def",
+        "filename": "fs/proc/proc_net.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1149599
+      },
+      "writtenOn": "2016-08-10T22:37:48Z",
+      "side": 1,
+      "message": "Would this be cleaner with:\n\nuid \u003d make_kuid(net-\u003euser_ns, 0);\nif (uid_valid(uid)) \n    netd-\u003euid \u003d uid;\n\ngid \u003d make_kgid(net-\u003euser_ns, 0);\nif (gid_valid(gid))\n    netd-\u003egid \u003d gid;\n\nI don\u0027t see why we do \nA \u003d foo\nif (!valid(A)\n   A \u003d B\n\nfollowed by redundant\n   B \u003d A \ninside proc_set_user.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "4807c4b209cee0adab627ff4bdbd59fdf47a27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

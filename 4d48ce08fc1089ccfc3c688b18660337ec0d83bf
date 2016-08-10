@@ -111,6 +111,30 @@
       "revId": "4d48ce08fc1089ccfc3c688b18660337ec0d83bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_1c2059a4",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-10T22:59:52Z",
+      "side": 1,
+      "message": "\u003e We raised this with Rockchip [...]\n\nThat would be Shawn ;)\n\nShawn, please take a look at https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d56069 and the related bug, where Matthias explained some of his problems.",
+      "parentUuid": "596b579b_dc8fc1d0",
+      "range": {
+        "startLine": 1118,
+        "startChar": 1,
+        "endLine": 1118,
+        "endChar": 37
+      },
+      "revId": "4d48ce08fc1089ccfc3c688b18660337ec0d83bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

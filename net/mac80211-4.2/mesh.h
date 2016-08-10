@@ -231,9 +231,6 @@ struct path_debugfs_work {
 /* Number of frames buffered per destination for unresolved destinations */
 #define MESH_FRAME_QUEUE_LEN	10
 
-/* Moving average weight of mesh peer link bitrate (in percent) */
-#define MESH_BITRATE_AVG_WEIGHT 5
-
 /* Threshold of link metric difference (in percent) to switch path selection */
 #define MESH_PATH_SWITCH_TH		15
 

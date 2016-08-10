@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "596b579b_3961af10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "1, agree.\n2, This code is from QCA git repo. They are all QCA authored. I will provide a list of branch/sha1 in a mail.\n3, These patches are not posted upstream.",
+      "parentUuid": "746662d2_7a6079a9",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_d9327315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Agree. i will list what are changed in commit message.",
+      "parentUuid": "746662d2_fdf48388",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "746662d2_7a779967",
         "filename": "include/linux/skbuff.h",
         "patchSetId": 2
@@ -54,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "596b579b_39136f6c",
+        "filename": "include/linux/skbuff.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "field \"csum_bad\" will be moved to another byte once field \"fast_forwarded\" is added.",
+      "parentUuid": "746662d2_7a779967",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_68e0e700",
         "filename": "include/net/netfilter/nf_conntrack_ecache.h",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2016-08-08T23:37:00Z",
       "side": 1,
       "message": "Why is it not necessary to validate the nf_conntrack_event_cb for SFE?",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_5943c34b",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "\"net-\u003ect.nf_conntrack_event_cb\" will not be used once CONFIG_NF_CONNTRACK_CHAIN_EVENTS is defined. We will replace \"net-\u003ect.nf_conntrack_event_cb\" with a notifier chain.\n\nMultiple modules need to listen on connection events. \"net-\u003ect.nf_conntrack_event_cb\" can support only one listener, so we replace it with a notifier chain to support multiple listeners.",
+      "parentUuid": "9974efbe_68e0e700",
       "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "596b579b_9990fb9c",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Since we have multiple listeners, we assume event notification will always succeed.",
+      "parentUuid": "9974efbe_88e54312",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 10
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19a47fca_82a5bcfe",
         "filename": "net/core/dev.c",
         "patchSetId": 2
@@ -105,6 +201,24 @@
       "writtenOn": "2016-08-09T17:54:51Z",
       "side": 1,
       "message": "Why in the world is this \"unlikely\"? Do you want *every ChromeOS device except Gale* to pay price here? If anything, it should be \"if (likely(!skb-\u003efast_forwarded))\".",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_d91fd30e",
+        "filename": "net/core/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "If device is not Gale, it has to go through function \"dev_queue_xmit()\", and pay much higher price than a condition check. Do you care about one more dollar if you had paid one thousand dollars?",
+      "parentUuid": "19a47fca_82a5bcfe",
       "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "596b579b_19330ba9",
+        "filename": "net/core/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "9974efbe_48ef2bee",
+      "range": {
+        "startLine": 3666,
+        "startChar": 0,
+        "endLine": 3667,
+        "endChar": 17
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_08f133cd",
         "filename": "net/netfilter/Kconfig",
         "patchSetId": 2
@@ -145,6 +283,24 @@
       "writtenOn": "2016-08-08T23:37:00Z",
       "side": 1,
       "message": "Less terseness.  Please match the whitespace as I cannot do so in this Gerrit interface. \n\nhelp\n  This option allows more than a single callback to be registered to conntrack events.  It is required for the software flow engine feature.",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_99df1b3a",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "9974efbe_08f133cd",
       "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -168,6 +324,24 @@
     },
     {
       "key": {
+        "uuid": "596b579b_b9e4df14",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "9974efbe_a8fd9fa1",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_c8fa5ba7",
         "filename": "net/netfilter/Kconfig",
         "patchSetId": 2
@@ -185,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "596b579b_39f1afce",
+        "filename": "net/netfilter/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "9974efbe_c8fa5ba7",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_88cea386",
         "filename": "net/netfilter/nf_conntrack_netlink.c",
         "patchSetId": 2
@@ -196,6 +388,30 @@
       "writtenOn": "2016-08-08T23:37:00Z",
       "side": 1,
       "message": "Won\u0027t this still be of type nf_ct_event *?",
+      "range": {
+        "startLine": 614,
+        "startChar": 31,
+        "endLine": 614,
+        "endChar": 40
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_3cbfdda2",
+        "filename": "net/netfilter/nf_conntrack_netlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-10T22:33:12Z",
+      "side": 1,
+      "message": "Actually it is. But this function is defined as a callback of notifier block.  It requires the third argument as \"void *\", otherwise compiler will complain. See below definition:\n\n\ntypedef\tint (*notifier_fn_t)(struct notifier_block *nb,\n\t\t\tunsigned long action, void *data);\n\nstruct notifier_block {\n\tnotifier_fn_t notifier_call;\n\tstruct notifier_block __rcu *next;\n\tint priority;\n};",
+      "parentUuid": "9974efbe_88cea386",
       "range": {
         "startLine": 614,
         "startChar": 31,

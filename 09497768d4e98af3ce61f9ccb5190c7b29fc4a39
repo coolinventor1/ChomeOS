@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_590a23d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-10T01:01:14Z",
+      "side": 1,
+      "message": "Typically we have both a BUG\u003d and a TEST\u003d line on CLs, even if there\u0027s little/nothing to do. If it\u0027s nothing, just say:\n\nTEST\u003dnone\n\nI think the repo presubmit hooks should complain about this, no? I know it\u0027s sometimes hard/impossible/stupid to fix all reported issues (e.g., checkpatch issues), but it\u0027s usually good to run at least once first before using --no-verify.\n\nSame comment applies to many of the other CLs, even if there\u0027s nothing much to test. (Or you can repeat the same TEST\u003d line, even if it\u0027s only applicable to the last CL in the series. It\u0027s kinda up to you.)\n\nReading the git history for others\u0027 CL descriptions can help. You\u0027ll get both good and bad examples that way ;)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "09497768d4e98af3ce61f9ccb5190c7b29fc4a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "596b579b_b9cdbf8c",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-10T22:20:05Z",
+      "side": 1,
+      "message": "This is the same function with just the \"entry\" type changed. Could you make one common function and pass an enum for the \"type of tree \" you want to cleanup ?",
+      "revId": "a58908052c79493a5838fae306eb605ecdad463a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

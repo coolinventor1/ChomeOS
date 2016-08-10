@@ -124,6 +124,8 @@ TLStreamCreate(IMG_HANDLE *phStream,
 			   IMG_CHAR *szStreamName,
 			   IMG_UINT32 ui32Size,
 			   IMG_UINT32 ui32StreamFlags,
+               TL_STREAM_ONREADEROPENCB pfOnReaderOpenCB,
+               void *pvOnRederOpenUD,
                TL_STREAM_SOURCECB pfProducerCB,
                void *pvProducerUD)
 {
@@ -207,6 +209,8 @@ TLStreamCreate(IMG_HANDLE *phStream,
 		goto e2;
 	}
 
+	psTmp->pfOnReaderOpenCallback = pfOnReaderOpenCB;
+	psTmp->pvOnReaderOpenUserData = pvOnRederOpenUD;
 	/* Remember producer supplied CB and data for later */
 	psTmp->pfProducerCallback = (void(*)(void))pfProducerCB;
 	psTmp->pvProducerUserData = pvProducerUD;

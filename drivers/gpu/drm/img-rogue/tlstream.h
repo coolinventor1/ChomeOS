@@ -126,6 +126,8 @@ typedef struct _TL_STREAM_INFO_
 typedef PVRSRV_ERROR (*TL_STREAM_SOURCECB)(IMG_HANDLE hStream,
 		IMG_UINT32 ui32ReqOp, IMG_UINT32* ui32Resp, void* pvUser);
 
+typedef void (*TL_STREAM_ONREADEROPENCB)(void *pvArg);
+
 /*************************************************************************/ /*!
  @Function      TLStreamCreate
  @Description   Request the creation of a new stream and open a handle.
@@ -158,6 +160,8 @@ TLStreamCreate(IMG_HANDLE *phStream,
                IMG_CHAR	  *szStreamName,
                IMG_UINT32 ui32Size,
                IMG_UINT32 ui32StreamFlags,
+               TL_STREAM_ONREADEROPENCB pfOnReaderOpenCB,
+               void *pvOnReaderOpenUD,
                TL_STREAM_SOURCECB pfProducerCB,
                void *pvProducerUD);
 

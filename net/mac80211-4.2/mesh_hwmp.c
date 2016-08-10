@@ -297,14 +297,18 @@ int mesh_path_error_tx(struct ieee80211_sub_if_data *sdata,
 	return 0;
 }
 
+#define T (64 << ARITH_SHIFT) /* time constant T = 640ms */
+#define Te 6 /* log2(T) */
+#define E_1 3 / 5 /* approximation of 1- e^-1 (0.6322) */
+
 void ieee80211s_update_metric(struct ieee80211_local *local,
 		struct sta_info *sta, struct sk_buff *skb, int retry_count)
 {
 	struct ieee80211_tx_info *txinfo = IEEE80211_SKB_CB(skb);
 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *) skb->data;
-	int failed, rate;
+	int failed;
 	struct rate_info rinfo;
-	u8 weight = sta->sdata->u.mesh.bitrate_avg_weight;
+	u32 delta;
 
 	if (!ieee80211_is_data(hdr->frame_control))
 		return;
@@ -318,11 +322,25 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	if (sta->mesh->fail_avg > 95)
 		mesh_plink_broken(sta);
 
-	/* bitrate moving average, scaled to 100x, in units of 1Kbps */
+	/* bitrate moving average, in units of 100 Kbps */
 	sta_set_rate_info_tx(sta, &sta->last_tx_rate, &rinfo);
-	rate = cfg80211_calculate_bitrate(&rinfo);
-	sta->mesh->bitrate_avg = (((100 - weight) * sta->mesh->bitrate_avg + 5)
-			/ 100 + weight * rate);
+	sta->tx_bitrate += cfg80211_calculate_bitrate(&rinfo);
+	sta->sample_cnt++;
+
+	if (jiffies - sta->last_tx == 0)
+		return;
+
+	delta = (jiffies - sta->last_tx) << ARITH_SHIFT;
+	if (delta > T)
+		delta = T;
+	delta = delta * E_1;
+
+	sta->mesh->bitrate_avg = (sta->tx_bitrate / sta->sample_cnt * delta +
+				 sta->mesh->bitrate_avg * (T - delta)) >>
+				 (Te + ARITH_SHIFT);
+	sta->sample_cnt = 0;
+	sta->tx_bitrate = 0;
+	sta->last_tx = jiffies;
 }
 
 u32 airtime_link_metric_get(struct ieee80211_local *local,
@@ -354,7 +372,7 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 #ifdef CONFIG_MAC80211_DEBUGFS
 /* signal strength in db below witch the rate remains at 6Mbps */
 #define MIN_SIGNAL_STRENGTH -99
-#define MIN_BIT_RATE  6000 /* Lowest rate in Kbps */
+#define MIN_BIT_RATE  60 /* Lowest rate in 100Kbps */
 /* signal strength below which rates start dropping exponentially */
 #define RATE_DROP_DB_THRESHOLD  -40
 /*
@@ -394,10 +412,10 @@ u32 airtime_link_metric_get(struct ieee80211_local *local,
 		}
 	}
 #endif
-	/* bitrate is in units of 1 Kbps, while we need rate in units of
+	/* bitrate is in units of 100 Kbps, while we need rate in units of
 	 * 1Mbps. This will be corrected on tx_time computation.
 	 */
-	tx_time = (device_constant + 1000 * test_frame_len / bitrate_avg);
+	tx_time = (device_constant + 10 * test_frame_len / bitrate_avg);
 	estimated_retx = ((1 << (2 * ARITH_SHIFT)) / (s_unit - err));
 	result = (tx_time * estimated_retx) >> (2 * ARITH_SHIFT) ;
 	return (u32)result;

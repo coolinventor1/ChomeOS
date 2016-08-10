@@ -445,6 +445,9 @@ struct sta_info {
 
 #ifdef CONFIG_MAC80211_MESH
 	struct mesh_sta *mesh;
+	unsigned long last_tx;
+	u32 tx_bitrate;
+	u16 sample_cnt;
 #endif
 
 	struct work_struct drv_deliver_wk;

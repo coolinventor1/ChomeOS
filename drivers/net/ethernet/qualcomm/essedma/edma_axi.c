@@ -1119,15 +1119,14 @@ static int edma_axi_remove(struct platform_device *pdev)
 	edma_irq_disable(edma_cinfo);
 	edma_write_reg(EDMA_REG_RX_ISR, 0xff);
 	edma_write_reg(EDMA_REG_TX_ISR, 0xffff);
-#ifdef CONFIG_RFS_ACCEL
-	for (i = 0; i < edma_cinfo->num_gmac; i++) {
-		free_irq_cpu_rmap(edma_netdev[0]->rx_cpu_rmap);
-		edma_netdev[0]->rx_cpu_rmap = NULL;
-	}
-#endif
 
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
 		struct edma_adapter *adapter = netdev_priv(edma_netdev[i]);
+
+#ifdef CONFIG_RFS_ACCEL
+		free_irq_cpu_rmap(edma_netdev[i]->rx_cpu_rmap);
+		edma_netdev[i]->rx_cpu_rmap = NULL;
+#endif
 
 		if (adapter->phydev)
 			phy_disconnect(adapter->phydev);

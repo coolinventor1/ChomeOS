@@ -63,6 +63,30 @@
       "revId": "4d48ce08fc1089ccfc3c688b18660337ec0d83bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_5c4d3196",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-10T02:46:10Z",
+      "side": 1,
+      "message": "From my experience with pcie, a common power-up sequence for all pcie devices would be pretty much futile. This is very device and platform specific.",
+      "parentUuid": "b9137310_f4f0f896",
+      "range": {
+        "startLine": 1118,
+        "startChar": 1,
+        "endLine": 1118,
+        "endChar": 37
+      },
+      "revId": "4d48ce08fc1089ccfc3c688b18660337ec0d83bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

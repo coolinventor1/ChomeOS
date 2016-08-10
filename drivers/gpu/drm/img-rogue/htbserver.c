@@ -217,6 +217,25 @@ HTBConfigureKM(
 }
 
 
+static void
+_OnTLReaderOpenCallback( void *pvArg )
+{
+	if ( g_hTLStream )
+	{
+		PVRSRV_ERROR eError;
+		IMG_UINT32 ui32Time = OSClockus();
+		eError = HTBLog(0, 0, ui32Time, HTB_SF_CTRL_FWSYNC_SCALE,
+		                ((IMG_UINT32)((g_sCtrl.ui64SyncOSTS>>32)&0xffffffff)),
+		                ((IMG_UINT32)(g_sCtrl.ui64SyncOSTS&0xffffffff)),
+		                ((IMG_UINT32)((g_sCtrl.ui64SyncCRTS>>32)&0xffffffff)),
+		                ((IMG_UINT32)(g_sCtrl.ui64SyncCRTS&0xffffffff)),
+		                g_sCtrl.ui32SyncCalcClkSpd);
+	}
+
+	PVR_UNREFERENCED_PARAMETER(pvArg);
+}
+
+
 /*************************************************************************/ /*!
  @Function      HTBControlKM
  @Description   Update the configuration of the Host Trace Buffer
@@ -258,7 +277,7 @@ HTBControlKM(
 				g_sCtrl.pszBufferName,
 				g_sCtrl.ui32BufferSize,
 				_LookupFlags(HTB_OPMODE_DROPLATEST) | g_ui32TLBaseFlags,
-				NULL, NULL );
+				_OnTLReaderOpenCallback, NULL, NULL, NULL );
 		PVR_LOGR_IF_ERROR( eError, "TLStreamCreate");
 		g_bConfigured = IMG_TRUE;
 	}

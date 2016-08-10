@@ -859,6 +859,9 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		HTBLOGK(HTB_SF_MAIN_KICK_3D,
 				s3DKCCBCmd.uCmdData.sCmdKickData.psContext,
 				ui323DCmdOffset);
+		RGX_HWPERF_HOST_ENQ(psTransferContext, OSGetCurrentClientProcessIDKM(),
+		                    ui32FWCtx, ui32ExtJobRef, ui32JobId,
+		                    RGX_HWPERF_KICK_TYPE_TQ3D);
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
@@ -878,8 +881,6 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		RGXHWPerfFTraceGPUEnqueueEvent(psDeviceNode->pvDevice,
 				ui32FWCtx, ui32JobId, RGX_HWPERF_KICK_TYPE_TQ3D);
 #endif
-		RGX_HWPERF_HOST_ENQ(psTransferContext, OSGetCurrentClientProcessIDKM(),
-				ui32FWCtx, ui32ExtJobRef, ui32JobId, RGX_HWPERF_KICK_TYPE_TQ3D);
 	}
 
 	if (ui322DCmdCount)
@@ -896,6 +897,9 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		HTBLOGK(HTB_SF_MAIN_KICK_2D,
 				s2DKCCBCmd.uCmdData.sCmdKickData.psContext,
 				ui322DCmdOffset);
+		RGX_HWPERF_HOST_ENQ(psTransferContext, OSGetCurrentClientProcessIDKM(),
+		                    ui32FWCtx, ui32ExtJobRef, ui32JobId,
+		                    RGX_HWPERF_KICK_TYPE_TQ2D);
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
@@ -915,8 +919,6 @@ PVRSRV_ERROR PVRSRVRGXSubmitTransferKM(RGX_SERVER_TQ_CONTEXT	*psTransferContext,
 		RGXHWPerfFTraceGPUEnqueueEvent(psDeviceNode->pvDevice,
 				ui32FWCtx, ui32JobId, RGX_HWPERF_KICK_TYPE_TQ2D);
 #endif
-		RGX_HWPERF_HOST_ENQ(psTransferContext, OSGetCurrentClientProcessIDKM(),
-				ui32FWCtx, ui32ExtJobRef, ui32JobId, RGX_HWPERF_KICK_TYPE_TQ2D);
 	}
 
 	/*

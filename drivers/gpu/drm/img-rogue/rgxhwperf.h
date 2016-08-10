@@ -52,6 +52,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "connection_server.h"
 #include "rgxdevice.h"
 #include "rgx_hwperf_km.h"
+#include "pvrsrv.h"
 
 
 /******************************************************************************
@@ -106,15 +107,21 @@ void RGXHWPerfHostDeInit(void);
 
 void RGXHWPerfHostSetEventFilter(IMG_UINT32 ui32Filter);
 
-void RGXHWPerfHostPostEnqEvent(const RGX_HWPERF_KICK_TYPE ui32EnqType,
-                               const IMG_UINT32 ui32Pid,
-                               const IMG_UINT32 ui32FWCtx,
-                               const IMG_UINT32 ui32ExtJobRef,
-                               const IMG_UINT32 ui32IntJobRef);
+void RGXHWPerfHostPostEnqEvent(RGX_HWPERF_KICK_TYPE eEnqType,
+                               IMG_UINT32 ui32Pid,
+                               IMG_UINT32 ui32FWCtx,
+                               IMG_UINT32 ui32ExtJobRef,
+                               IMG_UINT32 ui32IntJobRef);
 
-#define __RGX_HWPERF_HOST_EN(CTX) \
-		(((PVRSRV_RGXDEV_INFO *)CTX->psDeviceNode->pvDevice)->bHWPerfHostEnabled == IMG_TRUE)
-#define __RGX_HWPERF_HOST_FILTER(CTX, EV) \
+void RGXHWPerfHostPostUfoEvent(RGX_HWPERF_UFO_EV eUfoType,
+                               RGX_HWPERF_UFO_DATA_ELEMENT psUFOData[],
+                               IMG_UINT uiNoOfUFOs);
+
+void RGXHWPerfHostPostClkSyncEvent(void);
+
+IMG_BOOL RGXHWPerfHostIsEventEnabled(RGX_HWPERF_HOST_EVENT_TYPE eEvent);
+
+#define _RGX_HWPERF_HOST_FILTER(CTX, EV) \
 		(((PVRSRV_RGXDEV_INFO *)CTX->psDeviceNode->pvDevice)->ui32HWPerfHostFilter \
 		& RGX_HWPERF_EVENT_MASK_VALUE(EV))
 
@@ -131,9 +138,25 @@ void RGXHWPerfHostPostEnqEvent(const RGX_HWPERF_KICK_TYPE ui32EnqType,
  */
 #define RGX_HWPERF_HOST_ENQ(C, P, X, E, I, K) \
 		do { \
-			if (__RGX_HWPERF_HOST_EN(C) && __RGX_HWPERF_HOST_FILTER(C, RGX_HWPERF_HOST_ENQ)) \
+			if (_RGX_HWPERF_HOST_FILTER(C, RGX_HWPERF_HOST_ENQ)) \
 			{ \
 				RGXHWPerfHostPostEnqEvent((K), (P), (X), (E), (I)); \
+			} \
+		} while (0)
+
+/**
+ * This macro checks if HWPerfHost and the event are enabled and if they are
+ * it posts event to the HWPerfHost stream.
+ *
+ * @param T Host UFO event type
+ * @param D UFO data array
+ * @param N nomber of syncs in data array
+ */
+#define RGX_HWPERF_HOST_UFO(T, D, N) \
+		do { \
+			if (RGXHWPerfHostIsEventEnabled(RGX_HWPERF_HOST_UFO)) \
+			{ \
+				RGXHWPerfHostPostUfoEvent((T), (D), (N)); \
 			} \
 		} while (0)
 
@@ -144,17 +167,32 @@ void RGXHWPerfHostPostEnqEvent(const RGX_HWPERF_KICK_TYPE ui32EnqType,
 #if defined(SUPPORT_GPUTRACE_EVENTS)
 
 PVRSRV_ERROR RGXHWPerfFTraceGPUInit(PVRSRV_RGXDEV_INFO *psDevInfo);
-void RGXHWPerfFTraceGPUDeInit(PVRSRV_RGXDEV_INFO *psDevInfo);
+void RGXHWPerfFTraceGPUDeInit(void);
 
 void RGXHWPerfFTraceGPUEnqueueEvent(PVRSRV_RGXDEV_INFO *psDevInfo,
 		IMG_UINT32 ui32ExternalJobRef, IMG_UINT32 ui32InternalJobRef,
 		RGX_HWPERF_KICK_TYPE eKickType);
 
 PVRSRV_ERROR RGXHWPerfFTraceGPUEventsEnabledSet(IMG_BOOL bNewValue);
-IMG_BOOL RGXHWPerfFTraceGPUEventsEnabled(void);
 
 void RGXHWPerfFTraceGPUThread(void *pvData);
 
+#endif
+
+/**
+ * This macro checks if HWPerfHost and the event are enabled and if they are
+ * it posts event to the HWPerfHost stream.
+ */
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+#define RGX_HWPERF_HOST_CLK_SYNC()
+#else
+#define RGX_HWPERF_HOST_CLK_SYNC() \
+		do { \
+			if (RGXHWPerfHostIsEventEnabled(RGX_HWPERF_HOST_CLK_SYNC)) \
+			{ \
+				RGXHWPerfHostPostClkSyncEvent(); \
+			} \
+		} while (0)
 #endif
 
 /******************************************************************************

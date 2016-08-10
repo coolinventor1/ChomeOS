@@ -226,7 +226,6 @@ RA_Alloc (RA_ARENA *pArena,
 	return RA_PreAlloc(pArena, uSize, RA_NO_IMPORT_MULTIPLIER,
 	                   uFlags, uAlignment, pBase, pActualSize,
 	                   phPriv);
-
 }
 
 /**

@@ -56,6 +56,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "debug_request_ids.h"
 #include "connection_server.h"
 #include "htbuffer.h"
+#include "rgxhwperf.h"
 
 #if defined(SUPPORT_SECURE_EXPORT)
 #include "ossecure_export.h"
@@ -1520,7 +1521,8 @@ e0:
 static
 PVRSRV_ERROR _SyncPrimOpComplete(SERVER_OP_COOKIE *psServerCookie)
 {
-	IMG_UINT32 i;
+	RGX_HWPERF_UFO_DATA_ELEMENT asUFOData[PVRSRV_MAX_SYNC_PRIMS];
+	IMG_UINT32 i, ui32UFOIdx = 0;
 
 	for (i=0;i<psServerCookie->ui32ClientSyncCount;i++)
 	{
@@ -1530,15 +1532,35 @@ PVRSRV_ERROR _SyncPrimOpComplete(SERVER_OP_COOKIE *psServerCookie)
 			IMG_UINT32 ui32Index = psServerCookie->paui32Index[i];
 			SYNC_PRIMITIVE_BLOCK *psSyncBlock = psServerCookie->papsSyncPrimBlock[ui32BlockIndex];
 
+			asUFOData[ui32UFOIdx].sUpdate.ui32FWAddr = psSyncBlock->uiFWAddr.ui32Addr + ui32Index * sizeof(IMG_UINT32);
+			asUFOData[ui32UFOIdx].sUpdate.ui32OldValue = psSyncBlock->pui32LinAddr[ui32Index];
+			asUFOData[ui32UFOIdx].sUpdate.ui32NewValue = psServerCookie->paui32UpdateValue[i];
+			ui32UFOIdx++;
+
 			psSyncBlock->pui32LinAddr[ui32Index] = psServerCookie->paui32UpdateValue[i];
 		}
 	}
 
 	for (i=0;i<psServerCookie->ui32ServerSyncCount;i++)
 	{
+		IMG_BOOL bUpdate = psServerCookie->paui32ServerFenceValue[i] != psServerCookie->paui32ServerUpdateValue[i];
+
+		if (bUpdate)
+		{
+			asUFOData[ui32UFOIdx].sUpdate.ui32FWAddr = ServerSyncGetFWAddr(psServerCookie->papsServerSync[i]);
+			asUFOData[ui32UFOIdx].sUpdate.ui32OldValue = ServerSyncGetValue(psServerCookie->papsServerSync[i]);
+			asUFOData[ui32UFOIdx].sUpdate.ui32NewValue = psServerCookie->paui32ServerUpdateValue[i];
+			ui32UFOIdx++;
+		}
+
 		ServerSyncCompleteOp(psServerCookie->papsServerSync[i],
-							 (psServerCookie->paui32ServerFenceValue[i] != psServerCookie->paui32ServerUpdateValue[i]),
+							 bUpdate,
 							 psServerCookie->paui32ServerUpdateValue[i]);
+	}
+
+	if (ui32UFOIdx > 0)
+	{
+		RGX_HWPERF_HOST_UFO(RGX_HWPERF_UFO_EV_UPDATE, asUFOData, ui32UFOIdx);
 	}
 
 	psServerCookie->bActive = IMG_FALSE;

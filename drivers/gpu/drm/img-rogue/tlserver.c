@@ -134,7 +134,8 @@ TLServerOpenStreamKM(IMG_PCHAR  	 	   pszName,
 	// Only one client/descriptor per stream supported
 	if (psNode->psRDesc != NULL)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "Can not open stream, stream already opened"));
+		PVR_DPF((PVR_DBG_ERROR, "Can not open \"%s\" stream, stream already"
+		        " opened", pszName));
 		eError = PVRSRV_ERROR_ALREADY_OPEN;
 		goto e0;
 	}
@@ -174,6 +175,12 @@ TLServerOpenStreamKM(IMG_PCHAR  	 	   pszName,
 			 "TLServerOpenStreamKM evList=%p, evObj=%p", 
 			 psNode->hDataEventObj, 
 			 psNode->psRDesc->hDataEvent));
+
+	if (psNode->psStream->pfOnReaderOpenCallback != NULL)
+	{
+		psNode->psStream->pfOnReaderOpenCallback(
+		        psNode->psStream->pvOnReaderOpenUserData);
+	}
 
 	PVR_DPF_RETURN_OK;
 

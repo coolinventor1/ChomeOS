@@ -127,10 +127,10 @@ typedef void (*PFN_RGXFW_LOG) (const IMG_CHAR* pszFmt, ...);
  ******************************************************************************
  * HWPERF
  *****************************************************************************/
-/* Size of the Firmware L1 HWPERF buffer in bytes (256KB). Accessed by the
+/* Size of the Firmware L1 HWPERF buffer in bytes (2MB). Accessed by the
  * Firmware and host driver. */
 #define RGXFW_HWPERF_L1_SIZE_MIN		(0x004000)
-#define RGXFW_HWPERF_L1_SIZE_DEFAULT    (0x040000)
+#define RGXFW_HWPERF_L1_SIZE_DEFAULT    (0x200000)
 #define RGXFW_HWPERF_L1_SIZE_MAX        (0xC00000)
 
 /* This padding value must always be greater than or equal to
@@ -234,8 +234,9 @@ typedef struct _RGXFWIF_TRACEBUF_
 	IMG_UINT32				ui32HWPerfDropCount; /* The number of times the FW drops a packet due to buffer full */
 
 	/* These next three items are only valid at runtime when the FW is built
-	 * with RGX_HWPERF_UTILIZATION defined in rgxfw_hwperf.c */
-	IMG_UINT32				ui32HWPerfUt;        /* Buffer utilisation, high watermark of bytes in use */
+	 * with RGX_HWPERF_UTILIZATION & RGX_HWPERF_DROP_TRACKING defined
+	 * in rgxfw_hwperf.c */
+	IMG_UINT32				ui32HWPerfUt;         /* Buffer utilisation, high watermark of bytes in use */
 	IMG_UINT32				ui32FirstDropOrdinal;/* The ordinal of the first packet the FW dropped */
 	IMG_UINT32              ui32LastDropOrdinal; /* The ordinal of the last packet the FW dropped */
 

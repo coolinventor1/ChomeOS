@@ -88,7 +88,9 @@ typedef struct _TL_STREAM_
                                                            using this flag will need to manually signal when
                                                            appropriate using the TLStreamSync() API */
 
-	void			(*pfProducerCallback)(void); /*!< Optional producer callback of type TL_STREAM_SOURCECB */
+	void				(*pfOnReaderOpenCallback)(void *); /*!< Optional on reader connect callback */
+	void				*pvOnReaderOpenUserData; /*!< On reader connect user data */
+	void				(*pfProducerCallback)(void); /*!< Optional producer callback of type TL_STREAM_SOURCECB */
 	void				*pvProducerUserData;	             /*!< Producer callback user data */
 
 	volatile IMG_UINT32 ui32Read; 				/*!< Pointer to the beginning of available data */

@@ -198,6 +198,8 @@ typedef enum
 typedef enum {
 	RGX_HWPERF_HOST_INVALID        = 0x00,
 	RGX_HWPERF_HOST_ENQ            = 0x01,
+	RGX_HWPERF_HOST_UFO            = 0x02,
+	RGX_HWPERF_HOST_CLK_SYNC       = 0x04,
 
 	/* last */
 	RGX_HWPERF_HOST_LAST_TYPE,
@@ -370,26 +372,6 @@ static_assert((RGX_HWPERF_STREAM_ID_LAST - 1) < (RGX_HWPERF_TYPEID_STREAM_MASK >
 
 /* This is the maximum frame contexts that are supported in the driver at the moment */
 #define RGX_HWPERF_HW_MAX_WORK_CONTEXT               2
-/*! This structure holds the field data of a Hardware packet.
- */
-#define RGX_HWPERF_HW_DATA_FIELDS_LIST \
-IMG_UINT32 ui32DMCyc;         /*!< DataMaster cycle count register, 0 if none */\
-IMG_UINT32 ui32FrameNum;      /*!< Frame number */\
-IMG_UINT32 ui32PID;           /*!< Process identifier */\
-IMG_UINT32 ui32DMContext;     /*!< RenderContext for a TA,3D, Compute context for CDM, etc. */\
-IMG_UINT32 ui32RenderTarget;  /*!< RenderTarget for a TA,3D, 0x0 otherwise */\
-IMG_UINT32 ui32ExtJobRef;     /*!< Externally provided job reference used to track work for debugging purposes */\
-IMG_UINT32 ui32IntJobRef;     /*!< Internally provided job reference used to track work for debugging purposes */\
-IMG_UINT32 ui32TimeCorrIndex; /*!< Index to the time correlation at the time the packet was generated */\
-IMG_UINT32 ui32BlkInfo;       /*!< <31..16> NumBlocks <15..0> Counterblock stream offset */\
-IMG_UINT32 ui32WorkContext;   /*!< Work context number. Frame number for RTU DM, 0x0 otherwise */
-
-typedef struct
-{
-	RGX_HWPERF_HW_DATA_FIELDS_LIST
-} RGX_HWPERF_HW_DATA_FIELDS;
-
-RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS);
 
 /*! Masks for use with the RGX_HWPERF_UFO_EV eEvType field */
 #define RGX_HWPERF_UFO_STREAMSIZE_MASK 0xFFFF0000U
@@ -411,25 +393,6 @@ RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS);
 /*! Obtains the offset of the ufo stream in the packet */
 #define RGX_HWPERF_GET_UFO_STREAMOFFSET(_streaminfo)\
         ((_streaminfo & RGX_HWPERF_UFO_STREAMOFFSET_MASK) >> RGX_HWPERF_UFO_STREAMOFFSET_SHIFT)
-
-typedef enum {
-	RGX_HWPERF_KICK_TYPE_TA3D,
-	RGX_HWPERF_KICK_TYPE_TQ2D,
-	RGX_HWPERF_KICK_TYPE_TQ3D,
-	RGX_HWPERF_KICK_TYPE_CDM,
-	RGX_HWPERF_KICK_TYPE_RS,
-	RGX_HWPERF_KICK_TYPE_VRDM,
-	RGX_HWPERF_KICK_TYPE_LAST
-} RGX_HWPERF_KICK_TYPE;
-
-typedef struct
-{
-	RGX_HWPERF_KICK_TYPE ui32EnqType;
-	IMG_UINT32 ui32PID;
-	IMG_UINT32 ui32ExtJobRef;
-	IMG_UINT32 ui32IntJobRef;
-	IMG_UINT32 ui32FWCtx;
-} RGX_HWPERF_HOST_ENQ_DATA;
 
 /******************************************************************************
  * 	API Types
@@ -621,6 +584,36 @@ typedef enum
 
 RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_CONFIG_CNTBLK);
 
+/******************************************************************************
+ * 	Data Stream Common Types
+ *****************************************************************************/
+
+/* These structures are used on both GPU and CPU and must be a size that is a
+ * multiple of 64 bits, 8 bytes to allow the FW to write 8 byte quantities
+ * at 8 byte aligned addresses.  RGX_FW_STRUCT_*_ASSERT() is used to check this.
+ */
+
+/*! This structure holds the field data of a Hardware packet.
+ */
+#define RGX_HWPERF_HW_DATA_FIELDS_LIST \
+IMG_UINT32 ui32DMCyc;         /*!< DataMaster cycle count register, 0 if none */\
+IMG_UINT32 ui32FrameNum;      /*!< Frame number */\
+IMG_UINT32 ui32PID;           /*!< Process identifier */\
+IMG_UINT32 ui32DMContext;     /*!< RenderContext for a TA,3D, Compute context for CDM, etc. */\
+IMG_UINT32 ui32RenderTarget;  /*!< RenderTarget for a TA,3D, 0x0 otherwise */\
+IMG_UINT32 ui32ExtJobRef;     /*!< Externally provided job reference used to track work for debugging purposes */\
+IMG_UINT32 ui32IntJobRef;     /*!< Internally provided job reference used to track work for debugging purposes */\
+IMG_UINT32 ui32TimeCorrIndex; /*!< Index to the time correlation at the time the packet was generated */\
+IMG_UINT32 ui32BlkInfo;       /*!< <31..16> NumBlocks <15..0> Counterblock stream offset */\
+IMG_UINT32 ui32WorkContext;   /*!< Work context number. Frame number for RTU DM, 0x0 otherwise */
+
+typedef struct
+{
+	RGX_HWPERF_HW_DATA_FIELDS_LIST
+} RGX_HWPERF_HW_DATA_FIELDS;
+
+RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_HW_DATA_FIELDS);
+
 typedef enum {
 	RGX_HWPERF_UFO_EV_UPDATE,
 	RGX_HWPERF_UFO_EV_CHECK_SUCCESS,
@@ -694,6 +687,44 @@ typedef struct
 } RGX_HWPERF_UFO_DATA;
 
 RGX_FW_STRUCT_SIZE_ASSERT(RGX_HWPERF_UFO_DATA);
+
+typedef enum {
+	RGX_HWPERF_KICK_TYPE_TA3D,
+	RGX_HWPERF_KICK_TYPE_TQ2D,
+	RGX_HWPERF_KICK_TYPE_TQ3D,
+	RGX_HWPERF_KICK_TYPE_CDM,
+	RGX_HWPERF_KICK_TYPE_RS,
+	RGX_HWPERF_KICK_TYPE_VRDM,
+	RGX_HWPERF_KICK_TYPE_LAST
+} RGX_HWPERF_KICK_TYPE;
+
+typedef struct
+{
+	RGX_HWPERF_KICK_TYPE ui32EnqType;
+	IMG_UINT32 ui32PID;
+	IMG_UINT32 ui32ExtJobRef;
+	IMG_UINT32 ui32IntJobRef;
+	IMG_UINT32 ui32FWCtx;
+} RGX_HWPERF_HOST_ENQ_DATA;
+
+/* This macro is not a real size of the array. The size is dynamic and
+ * calculated in runtime. The final size of the array is reflected in the
+ * size field of a packet header. */
+#define RGX_HWPERF_ONE_OR_MORE_ELEMENTS \
+    (sizeof(RGX_HWPERF_UFO_DATA_ELEMENT) / sizeof(IMG_UINT32))
+
+typedef struct
+{
+	RGX_HWPERF_UFO_EV eEvType;
+	IMG_UINT32 ui32StreamInfo;
+	IMG_UINT32 aui32StreamData[RGX_HWPERF_ONE_OR_MORE_ELEMENTS];
+} RGX_HWPERF_HOST_UFO_DATA;
+
+typedef struct {
+	IMG_UINT64 ui64CRTimestamp;
+	IMG_UINT64 ui64OSTimestamp;
+	IMG_UINT32 ui32ClockSpeed;
+} RGX_HWPERF_HOST_CLK_SYNC_DATA;
 
 #if defined (__cplusplus)
 }

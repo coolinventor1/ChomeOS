@@ -572,14 +572,14 @@ static const struct drm_encoder_helper_funcs mtk_dpi_encoder_helper_funcs = {
 	.atomic_check = mtk_dpi_atomic_check,
 };
 
-static void mtk_dpi_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+static void mtk_dpi_comp_enable(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
 	mtk_dpi_power_on(dpi, DPI_POWER_START);
 }
 
-static void mtk_dpi_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+static void mtk_dpi_comp_disable(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
 
@@ -587,8 +587,8 @@ static void mtk_dpi_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 }
 
 static const struct mtk_ddp_comp_funcs mtk_dpi_funcs = {
-	.start = mtk_dpi_start,
-	.stop = mtk_dpi_stop,
+	.enable = mtk_dpi_comp_enable,
+	.disable = mtk_dpi_comp_disable,
 };
 
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)

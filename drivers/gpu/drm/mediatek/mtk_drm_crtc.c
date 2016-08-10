@@ -309,6 +309,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	mtk_disp_mutex_enable(mtk_crtc->mutex);
 
 	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
+
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
+		mtk_ddp_comp_enable(mtk_crtc->ddp_comp[i]);
+
 	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
 	cmdq_rec_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 	cmdq_rec_wait(cmdq_handle, mtk_crtc->cmdq_event);
@@ -358,9 +362,11 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	cmdq_rec_flush(cmdq_handle);
 	cmdq_rec_destroy(cmdq_handle);
 
-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		mtk_ddp_comp_disable(mtk_crtc->ddp_comp[i]);
 		mtk_disp_mutex_remove_comp(mtk_crtc->mutex,
 					   mtk_crtc->ddp_comp[i]->id);
+	}
 	mtk_disp_mutex_disable(mtk_crtc->mutex);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mtk_ddp_remove_comp_from_path(mtk_crtc->config_regs,

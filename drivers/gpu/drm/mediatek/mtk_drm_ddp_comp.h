@@ -69,6 +69,8 @@ struct mtk_ddp_comp_funcs {
 		       unsigned int bpc, struct cmdq_rec *handle);
 	void (*start)(struct mtk_ddp_comp *comp, struct cmdq_rec *handle);
 	void (*stop)(struct mtk_ddp_comp *comp, struct cmdq_rec *handle);
+	void (*enable)(struct mtk_ddp_comp *comp);
+	void (*disable)(struct mtk_ddp_comp *comp);
 	void (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc,
 			      struct cmdq_rec *handle);
 	void (*disable_vblank)(struct mtk_ddp_comp *comp,
@@ -113,6 +115,18 @@ static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp,
 {
 	if (comp->funcs && comp->funcs->stop)
 		comp->funcs->stop(comp, handle);
+}
+
+static inline void mtk_ddp_comp_enable(struct mtk_ddp_comp *comp)
+{
+	if (comp->funcs && comp->funcs->enable)
+		comp->funcs->enable(comp);
+}
+
+static inline void mtk_ddp_comp_disable(struct mtk_ddp_comp *comp)
+{
+	if (comp->funcs && comp->funcs->disable)
+		comp->funcs->disable(comp);
 }
 
 static inline void mtk_ddp_comp_enable_vblank(struct mtk_ddp_comp *comp,

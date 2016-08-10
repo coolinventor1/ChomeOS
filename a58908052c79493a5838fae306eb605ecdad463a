@@ -16,6 +16,24 @@
       "revId": "a58908052c79493a5838fae306eb605ecdad463a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "596b579b_bc804df5",
+        "filename": "net/netfilter/xt_qtaguid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-10T22:26:06Z",
+      "side": 1,
+      "message": "I could probably generate three of these functions with a #define macro, but I\u0027m not sure that would make the code any clearer.\n\nThe fourth one calls tag_ref_set_tree_erase on each iteration, so it would need to be unique.",
+      "parentUuid": "596b579b_b9cdbf8c",
+      "revId": "a58908052c79493a5838fae306eb605ecdad463a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

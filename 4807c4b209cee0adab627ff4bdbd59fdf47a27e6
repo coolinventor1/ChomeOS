@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3eef6971_20054a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-10T23:43:59Z",
+      "side": 1,
+      "message": "nit:\"This patch changes\" I\u0027d prefer 3rd person being used consistently.",
+      "revId": "4807c4b209cee0adab627ff4bdbd59fdf47a27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "596b579b_3c299def",
         "filename": "fs/proc/proc_net.c",
         "patchSetId": 3
@@ -37,6 +54,30 @@
       "side": 1,
       "message": "We do it to make sure we use valid values for uid/gid and we want to call proc_set_user() in case proc_set_user() will be extended to do some more work in the future.",
       "parentUuid": "596b579b_3c299def",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "4807c4b209cee0adab627ff4bdbd59fdf47a27e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eef6971_207c2ae5",
+        "filename": "fs/proc/proc_net.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-08-10T23:43:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "596b579b_fcb6453f",
       "range": {
         "startLine": 204,
         "startChar": 0,

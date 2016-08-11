@@ -453,7 +453,7 @@ static void hwzram_impl_timer_fn(unsigned long data)
 	if (decompr) {
 		hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP,
 				      (unsigned long long)decompr);
-		for (i = 0; i < 16; i++) {
+		for (i = 0; i < hwz->decompr_cmd_count; i++) {
 			if (decompr & (1 << i))
 				hwzram_impl_complete_decompression(hwz, i);
 		}

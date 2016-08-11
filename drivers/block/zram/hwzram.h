@@ -334,6 +334,8 @@ enum decompr_status {
 /* amount of space for each register set */
 #define ZRAM_DCMD_REGSET_SIZE 0x40
 
+#define ZRAM_DECOMPR_REGS 0x800
+
 /* helpers to calculate offsets for decompression register set "n" */
 #define ZRAM_DCMD_CSIZE(n) (0x800 + ((n)* ZRAM_DCMD_REGSET_SIZE))
 #define ZRAM_DCMD_DEST(n) (0x808 + ((n) * ZRAM_DCMD_REGSET_SIZE))

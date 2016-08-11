@@ -549,6 +549,56 @@ static struct mii_bus * edma_find_miibus(struct platform_device *pdev)
 	return mdio_data->mii_bus;
 }
 
+
+static u32 edma_init_cinfohw(struct edma_common_info *edma_cinfo)
+{
+	struct edma_hw *hw = &edma_cinfo->hw;
+	struct platform_device *pdev = edma_cinfo->pdev;
+	struct device_node *np = pdev->dev.of_node;
+	struct resource *res;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+
+	edma_cinfo->hw.hw_addr = devm_ioremap_resource(&pdev->dev, res);
+	if (IS_ERR(edma_cinfo->hw.hw_addr))
+		return 0;
+
+	/* Fill HW defaults */
+	hw->tx_intr_mask = EDMA_TX_IMR_NORMAL_MASK;
+	hw->rx_intr_mask = EDMA_RX_IMR_NORMAL_MASK;
+
+	of_property_read_u32(np, "qcom,page-mode", &edma_cinfo->page_mode);
+	of_property_read_u32(np, "qcom,rx_head_buf_size",
+			     &hw->rx_head_buff_size);
+
+	if (overwrite_mode) {
+		dev_info(&pdev->dev, "page mode overwritten");
+		edma_cinfo->page_mode = page_mode;
+	}
+
+	if (edma_cinfo->page_mode)
+		hw->rx_head_buff_size = EDMA_RX_HEAD_BUFF_SIZE_JUMBO;
+	else if (edma_cinfo->fraglist_mode)
+		hw->rx_head_buff_size = jumbo_mru;
+	else if (!hw->rx_head_buff_size)
+		hw->rx_head_buff_size = EDMA_RX_HEAD_BUFF_SIZE;
+
+	hw->misc_intr_mask = 0;
+	hw->wol_intr_mask = 0;
+
+	hw->intr_clear_type = EDMA_INTR_CLEAR_TYPE;
+	hw->intr_sw_idx_w = EDMA_INTR_SW_IDX_W_TYPE;
+
+	/* configure RSS type to the different protocol that can be
+	 * supported
+	 */
+	hw->rss_type = EDMA_RSS_TYPE_IPV4TCP | EDMA_RSS_TYPE_IPV6_TCP |
+		EDMA_RSS_TYPE_IPV4_UDP | EDMA_RSS_TYPE_IPV6UDP |
+		EDMA_RSS_TYPE_IPV4 | EDMA_RSS_TYPE_IPV6;
+
+	return edma_cinfo->hw.hw_addr;
+}
+
 /* edma_axi_probe()
  *	Initialise an adapter identified by a platform_device structure.
  *
@@ -558,9 +608,7 @@ static struct mii_bus * edma_find_miibus(struct platform_device *pdev)
 static int edma_axi_probe(struct platform_device *pdev)
 {
 	struct edma_common_info *edma_cinfo;
-	struct edma_hw *hw;
 	struct edma_adapter *adapter[EDMA_MAX_PORTID_SUPPORTED];
-	struct resource *res;
 	struct device_node *np = pdev->dev.of_node;
 	struct device_node *pnp;
 	int i, j, k, err = 0;
@@ -626,53 +674,9 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 	edma_cinfo->rx_ring_count = EDMA_RX_RING_SIZE;
 
-	hw = &edma_cinfo->hw;
-
-	/* Fill HW defaults */
-	hw->tx_intr_mask = EDMA_TX_IMR_NORMAL_MASK;
-	hw->rx_intr_mask = EDMA_RX_IMR_NORMAL_MASK;
-
-	of_property_read_u32(np, "qcom,page-mode", &edma_cinfo->page_mode);
-	of_property_read_u32(np, "qcom,rx_head_buf_size",
-			     &hw->rx_head_buff_size);
-
-	if (overwrite_mode) {
-		dev_info(&pdev->dev, "page mode overwritten");
-		edma_cinfo->page_mode = page_mode;
-	}
-
 	if (jumbo_mru)
 		edma_cinfo->fraglist_mode = 1;
 
-	if (edma_cinfo->page_mode)
-		hw->rx_head_buff_size = EDMA_RX_HEAD_BUFF_SIZE_JUMBO;
-	else if (edma_cinfo->fraglist_mode)
-		hw->rx_head_buff_size = jumbo_mru;
-	else if (!hw->rx_head_buff_size)
-		hw->rx_head_buff_size = EDMA_RX_HEAD_BUFF_SIZE;
-
-	hw->misc_intr_mask = 0;
-	hw->wol_intr_mask = 0;
-
-	hw->intr_clear_type = EDMA_INTR_CLEAR_TYPE;
-	hw->intr_sw_idx_w = EDMA_INTR_SW_IDX_W_TYPE;
-
-	/* configure RSS type to the different protocol that can be
-	 * supported
-	 */
-	hw->rss_type = EDMA_RSS_TYPE_IPV4TCP | EDMA_RSS_TYPE_IPV6_TCP |
-		EDMA_RSS_TYPE_IPV4_UDP | EDMA_RSS_TYPE_IPV6UDP |
-		EDMA_RSS_TYPE_IPV4 | EDMA_RSS_TYPE_IPV6;
-
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-
-	edma_cinfo->hw.hw_addr = devm_ioremap_resource(&pdev->dev, res);
-	if (IS_ERR(edma_cinfo->hw.hw_addr)) {
-		err = PTR_ERR(edma_cinfo->hw.hw_addr);
-		goto err_ioremap;
-	}
-
-	edma_hw_addr = (u32)edma_cinfo->hw.hw_addr;
 
 	/* Parse tx queue interrupt number from device tree */
 	for (i = 0; i < edma_cinfo->num_tx_queues; i++)
@@ -690,7 +694,14 @@ static int edma_axi_probe(struct platform_device *pdev)
 		j += ((num_rxq == 4) ?  2 : 1);
 	}
 
+	edma_hw_addr = edma_init_cinfohw(edma_cinfo);
+	if (IS_ERR(edma_hw_addr)) {
+		err = (int)edma_hw_addr;
+		goto err_cinfo;
+	}
+
 	edma_cinfo->rx_head_buffer_len = edma_cinfo->hw.rx_head_buff_size;
+
 	edma_cinfo->rx_page_buffer_len = PAGE_SIZE;
 
 	err = edma_alloc_queues_tx(edma_cinfo);

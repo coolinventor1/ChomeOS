@@ -73,6 +73,52 @@
     },
     {
       "key": {
+        "uuid": "9ec93547_6e432f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-11T23:11:45Z",
+      "side": 1,
+      "message": "I have read all comments from Google reviewers, and replied with my response. I will update the change according to review comments soon.\nHere are some explanations for kernel touch pointers:\n\nThe Linux kernel does not provide any support for accelerating packet processing (until switchdev n 4.4).    As such, accelerating packet processing requires making changes to Linux that enable the acceleration SW/HW to choose what should be accelerated and then to actually accelerate the packets.  The following is a detailed description of each “touch point” (modification) of the Linux kernel to enable SW acceleration for routing.  The acceleration engine is called Shortcut-Forwarding Engine (sfe).\n\nKernel touch pointers can be split to following catalogues:\n1. SFE\n1.1 added a hook in “netif_receive_skb()” to pass packet to SFE for acceleration.\n1.2 added a field “fast_forwarded” in sk_buff to skip some heavy processing in kernel.\n1.3 added a field “flow_cookie” in sk_buff to pass flow cookie from EDMA driver to SFE.\n\n2. support multiple listeners of connect event\nMultiple modules need to listen on connection events. \"net-\u003ect.nf_conntrack_event_cb\" can support only one listener, so we replaced it with a notification chain \"net-\u003ect.nf_conntrack_chain\" to support multiple listeners.\n\n3. update stats to keep FDB entry alive\n3.1 added a new function “br_dev_update_stats” in Linux bridge. Fast-classifier has an option to skip bridge processing for routed packets. So Fast-classifier need this function to update stats of FDB entry.\n\n4. export global variable “nf_ct_tcp_no_window_check” \n4.1 SFE need this variable to decide if TCP sequence checking is needed or not.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ec93547_0e386bf1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1158641
+      },
+      "writtenOn": "2016-08-11T23:11:45Z",
+      "side": 1,
+      "message": "I have read all comments from Google reviewers, and replied with my response. I will update the change according to review comments soon.\nHere are some explanations for kernel touch pointers:\n\nThe Linux kernel does not provide any support for accelerating packet processing (until switchdev n 4.4).    As such, accelerating packet processing requires making changes to Linux that enable the acceleration SW/HW to choose what should be accelerated and then to actually accelerate the packets.  The following is a detailed description of each “touch point” (modification) of the Linux kernel to enable SW acceleration for routing.  The acceleration engine is called Shortcut-Forwarding Engine (sfe).\n\nKernel touch pointers can be split to following catalogues:\n1. SFE\n1.1 added a hook in “netif_receive_skb()” to pass packet to SFE for acceleration.\n1.2 added a field “fast_forwarded” in sk_buff to skip some heavy processing in kernel.\n1.3 added a field “flow_cookie” in sk_buff to pass flow cookie from EDMA driver to SFE.\n\n2. support multiple listeners of connect event\nMultiple modules need to listen on connection events. \"net-\u003ect.nf_conntrack_event_cb\" can support only one listener, so we replaced it with a notification chain \"net-\u003ect.nf_conntrack_chain\" to support multiple listeners.\n\n3. update stats to keep FDB entry alive\n3.1 added a new function “br_dev_update_stats” in Linux bridge. Fast-classifier has an option to skip bridge processing for routed packets. So Fast-classifier need this function to update stats of FDB entry.\n\n4. export global variable “nf_ct_tcp_no_window_check” \n4.1 SFE need this variable to decide if TCP sequence checking is needed or not.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "746662d2_7a779967",
         "filename": "include/linux/skbuff.h",
         "patchSetId": 2

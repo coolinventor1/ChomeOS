@@ -847,6 +847,26 @@ static void hwzram_compr_fifo_init(struct hwzram_impl *hwz)
 		} else {
 			data |= (uint64_t)virt_to_phys(hwz->fifo);
 		}
+	} else {
+		int i;
+		void *p;
+		struct compr_desc_0 *desc;
+		struct compr_desc_1 *desc1;
+
+		for (i = 0 ; i < hwz->fifo_size; i++) {
+			p = hwz->fifo + (i * hwz->descriptor_size);
+			if (hwz->descriptor_type) {
+				desc1 = p;
+				memset(desc1->dst_addr, 0,
+				       sizeof(*(desc1->dst_addr)) *
+				       ZRAM_NUM_OF_FREE_BLOCKS);
+			} else {
+				desc = p;
+				memset(desc->dst_addr, 0,
+				       sizeof(*(desc->dst_addr)) *
+				       ZRAM_NUM_OF_FREE_BLOCKS);
+			}
+		}
 	}
 
 	hwzram_write_register(hwz, ZRAM_CDESC_LOC, data);

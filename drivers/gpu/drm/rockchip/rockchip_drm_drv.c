@@ -367,72 +367,38 @@ static struct drm_driver rockchip_drm_driver = {
 static int rockchip_drm_sys_suspend(struct device *dev)
 {
 	struct drm_device *drm = dev_get_drvdata(dev);
-	struct drm_connector *connector;
+	struct rockchip_drm_private *priv = drm->dev_private;
+	struct drm_atomic_state *state;
+	int ret;
 
-	if (!drm)
-		return 0;
-
-	drm_modeset_lock_all(drm);
-	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
-		int old_dpms = connector->dpms;
-
-		if (connector->funcs->dpms)
-			connector->funcs->dpms(connector, DRM_MODE_DPMS_OFF);
-
-		/* Set the old mode back to the connector for resume */
-		connector->dpms = old_dpms;
+	state = drm_atomic_helper_suspend(drm);
+	ret = PTR_ERR_OR_ZERO(state);
+	if (ret) {
+		DRM_ERROR("Failed to suspend rockchip drm %d\n", ret);
+		return ret;
 	}
-	drm_modeset_unlock_all(drm);
 
+	priv->suspend_state = state;
 	return 0;
 }
 
 static int rockchip_drm_sys_resume(struct device *dev)
 {
 	struct drm_device *drm = dev_get_drvdata(dev);
-	struct drm_connector *connector;
-	enum drm_connector_status status;
-	bool changed = false;
+	struct rockchip_drm_private *priv = drm->dev_private;
+	int ret;
 
-	if (!drm)
-		return 0;
-
-	drm_modeset_lock_all(drm);
-	list_for_each_entry(connector, &drm->mode_config.connector_list, head) {
-		int desired_mode = connector->dpms;
-
-		/*
-		 * at suspend time, we save dpms to connector->dpms,
-		 * restore the old_dpms, and at current time, the connector
-		 * dpms status must be DRM_MODE_DPMS_OFF.
-		 */
-		connector->dpms = DRM_MODE_DPMS_OFF;
-
-		/*
-		 * If the connector has been disconnected during suspend,
-		 * disconnect it from the encoder and leave it off. We'll notify
-		 * userspace at the end.
-		 */
-		if (desired_mode == DRM_MODE_DPMS_ON) {
-			status = connector->funcs->detect(connector, true);
-			if (status == connector_status_disconnected) {
-				connector->encoder = NULL;
-				connector->status = status;
-				changed = true;
-				continue;
-			}
-		}
-		if (connector->funcs->dpms)
-			connector->funcs->dpms(connector, desired_mode);
+	if (!priv->suspend_state) {
+		DRM_ERROR("No suspend state saved, cannot resume\n");
+		return -ENOENT;
 	}
-	drm_modeset_unlock_all(drm);
 
-	drm_helper_resume_force_mode(drm);
+	ret = drm_atomic_helper_resume(drm, priv->suspend_state);
+	if (ret)
+		DRM_ERROR("Failed to resume! (%d)\n", ret);
 
-	if (changed)
-		drm_kms_helper_hotplug_event(drm);
-
-	return 0;
+	priv->suspend_state = NULL;
+	return ret;
 }
 #endif
 

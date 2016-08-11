@@ -577,10 +577,8 @@ static int edma_axi_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 	edma_cinfo = kzalloc(sizeof(struct edma_common_info), GFP_KERNEL);
-	if (!edma_cinfo) {
-		err = -ENOMEM;
-		goto err_alloc;
-	}
+	if (!edma_cinfo)
+		return -ENOMEM;
 
 	edma_cinfo->pdev = pdev;
 
@@ -1087,7 +1085,6 @@ err_ioremap:
 	}
 err_cinfo:
 	vfree(edma_cinfo);
-err_alloc:
 	return err;
 }
 

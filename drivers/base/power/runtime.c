@@ -237,9 +237,14 @@ static int rpm_check_suspend_allowed(struct device *dev)
 
 	if (dev->power.runtime_error)
 		retval = -EINVAL;
-	else if (dev->power.disable_depth > 0)
+	else if (dev->power.disable_depth > 0) {
+		if (dev && !strcmp(dev_name(dev), "ff8f0000.vop")) {
+			dev_err(dev, "spcrash: disable_depth=%d\n",
+				dev->power.disable_depth);
+			dump_stack();
+		}
 		retval = -EACCES;
-	else if (atomic_read(&dev->power.usage_count) > 0)
+	} else if (atomic_read(&dev->power.usage_count) > 0)
 		retval = -EAGAIN;
 	else if (!pm_children_suspended(dev))
 		retval = -EBUSY;
@@ -388,6 +393,14 @@ static int rpm_callback(int (*cb)(struct device *), struct device *dev)
 	}
 
 	dev->power.runtime_error = retval;
+
+	if (retval == -EACCES) {
+		if (dev && !strcmp(dev_name(dev), "ff8f0000.vop")) {
+			dev_err(dev, "spcrash: disable_depth=%d\n",
+				dev->power.disable_depth);
+			dump_stack();
+		}
+	}
 	return retval != -EACCES ? retval : -EIO;
 }
 
@@ -609,8 +622,14 @@ static int rpm_resume(struct device *dev, int rpmflags)
 	else if (dev->power.disable_depth == 1 && dev->power.is_suspended
 	    && dev->power.runtime_status == RPM_ACTIVE)
 		retval = 1;
-	else if (dev->power.disable_depth > 0)
+	else if (dev->power.disable_depth > 0) {
+		if (dev && !strcmp(dev_name(dev), "ff8f0000.vop")) {
+			dev_err(dev, "spcrash: disable_depth=%d\n",
+				dev->power.disable_depth);
+			dump_stack();
+		}
 		retval = -EACCES;
+	}
 	if (retval)
 		goto out;
 
@@ -1197,6 +1216,12 @@ void __pm_runtime_disable(struct device *dev, bool check_resume)
 
  out:
 	spin_unlock_irq(&dev->power.lock);
+
+	if (dev && !strcmp(dev_name(dev), "ff8f0000.vop")) {
+		dev_err(dev, "spcrash: disable_depth=%d\n",
+			dev->power.disable_depth);
+		dump_stack();
+	}
 }
 EXPORT_SYMBOL_GPL(__pm_runtime_disable);
 
@@ -1216,6 +1241,12 @@ void pm_runtime_enable(struct device *dev)
 		dev_warn(dev, "Unbalanced %s!\n", __func__);
 
 	spin_unlock_irqrestore(&dev->power.lock, flags);
+
+	if (dev && !strcmp(dev_name(dev), "ff8f0000.vop")) {
+		dev_err(dev, "spcrash: disable_depth=%d\n",
+			dev->power.disable_depth);
+		dump_stack();
+	}
 }
 EXPORT_SYMBOL_GPL(pm_runtime_enable);
 

@@ -628,7 +628,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	clk_disable(vop->dclk);
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
-	pm_runtime_put(vop->dev);
+	pm_runtime_put_sync(vop->dev);
 
 	if (vop->psr_enabled) {
 		vop->psr_enabled = false;
@@ -1030,6 +1030,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	uint32_t pin_pol, val;
 	int ret;
 
+	dev_err(vop->dev, "spdrm: vop_crtc_enable\n");
 	ret = vop_enable(crtc);
 	if (ret) {
 		DRM_ERROR("Failed to enable vop (%d)\n", ret);

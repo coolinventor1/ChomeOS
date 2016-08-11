@@ -85,7 +85,8 @@ static int mtkip_of_probe(struct platform_device *pdev)
 
 	/* Initialization of hwzram_impl */
 	hwz = hwzram_impl_init(&pdev->dev, mtkip_default_fifo_size,
-			       mem->start, irq, mtkip_platform_init);
+			       mem->start, irq, mtkip_platform_init,
+			       0x1000);
 
 	platform_set_drvdata(pdev, hwz);
 

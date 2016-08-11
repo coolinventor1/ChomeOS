@@ -198,6 +198,10 @@ static int hwzram_allocator_init(struct hwzram_impl_allocator *allocator,
 void hwzram_write_register(struct hwzram_impl *hwz, unsigned int offset,
 				  uint64_t val)
 {
+	if (hwz->decompr_reg_offset &&
+	    offset >= ZRAM_DECOMPR_REGS)
+		offset += hwz->decompr_reg_offset;
+
 	if (!hwz->full_width_reg_access) {
 		volatile uint32_t *lo = (uint32_t *)&hwz->regs[offset];
 		volatile uint32_t *hi = (uint32_t *)&hwz->regs[offset +
@@ -217,6 +221,10 @@ uint64_t hwzram_read_register(struct hwzram_impl *hwz,
 				     unsigned int offset)
 {
 	uint64_t ret;
+
+	if (hwz->decompr_reg_offset &&
+	    offset >= ZRAM_DECOMPR_REGS)
+		offset += hwz->decompr_reg_offset;
 
 	if (!hwz->full_width_reg_access) {
 		volatile uint32_t *lo = (uint32_t*)(hwz->regs + offset);
@@ -242,6 +250,14 @@ static void hwzram_impl_dump_regs(struct hwzram_impl *hwz)
 		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
 			hwzram_read_register(hwz, offset));
 
+	if (hwz->decompr_reg_offset) {
+		pr_info("%s: dump_regs: global (decompression)\n", hwz->name);
+		for (offset = ZRAM_HWID; offset <= ZRAM_ERR_MSK; offset += 8)
+			pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
+				hwzram_read_register(hwz, offset +
+						     hwz->decompr_reg_offset));
+	}
+
 	pr_info("%s: dump_regs: compression\n", hwz->name);
 	for (offset = ZRAM_CDESC_LOC; offset <= ZRAM_CINTERP_CTRL; offset += 8)
 		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
@@ -251,6 +267,14 @@ static void hwzram_impl_dump_regs(struct hwzram_impl *hwz)
 	for (offset = ZRAM_BUSCFG; offset <= 0x118; offset += 8)
 		pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
 			hwzram_read_register(hwz, offset));
+
+	if (hwz->decompr_reg_offset) {
+		pr_info("%s: dump_regs: vendor (decompression)\n", hwz->name);
+		for (offset = ZRAM_BUSCFG; offset <= 0x118; offset += 8)
+			pr_info("%s: 0x%03X: 0x%016llX\n", hwz->name, offset,
+				hwzram_read_register(hwz, offset +
+					hwz->decompr_reg_offset));
+	}
 
 }
 
@@ -400,20 +424,27 @@ static void hwzram_impl_complete_decompression(struct hwzram_impl *hwz,
 static void hwzram_impl_timer_fn(unsigned long data)
 {
 	struct hwzram_impl *hwz = (void *)data;
-	u64 compr, decompr, error;
+	u64 compr, decompr, error, decompr_error = 0;
 	unsigned long flags;
 	int i;
 
 	compr   = hwzram_read_register(hwz, ZRAM_INTRP_STS_CMP);
-	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP);
+	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP +
+				       hwz->decompr_reg_offset);
 	error   = hwzram_read_register(hwz, ZRAM_INTRP_STS_ERROR);
+	if (hwz->decompr_reg_offset)
+		decompr_error = hwzram_read_register(hwz, ZRAM_INTRP_STS_ERROR +
+						     hwz->decompr_reg_offset);
 
-	pr_devel("%s: (%s) error 0x%llx compr 0x%llx decompr 0x%llx\n",
+
+	pr_devel("%s: (%s) error 0x%llx compr 0x%llx decompr 0x%llx "
+		 "decompr_error 0x%llx\n",
 		 hwz->name, __func__, (unsigned long long)error,
-		 (unsigned long long)compr, (unsigned long long)decompr);
+		 (unsigned long long)compr, (unsigned long long)decompr,
+		 (unsigned long long)decompr_error);
 
 	/* !!! if error handle errors */
-	if (error) {
+	if (error || decompr_error) {
 		pr_err("%s: error interrupt was active\n", hwz->name);
 		hwzram_impl_dump_regs(hwz);
 		return;
@@ -519,7 +550,8 @@ static irqreturn_t hwzram_impl_decompr_irq(int irq, void *data)
 	u64 decompr;
 	int i;
 
-	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP);
+	decompr = hwzram_read_register(hwz, ZRAM_INTRP_STS_DCMP +
+				       hwz->decompr_reg_offset);
 
 	pr_devel("%s: (%s) irq %d decompr status 0x%llx\n", hwz->name, __func__,
 		 irq, (unsigned long long)decompr);
@@ -531,7 +563,8 @@ static irqreturn_t hwzram_impl_decompr_irq(int irq, void *data)
 			 * the command associated with this interrupt
 			 */
 			if (decompr & (1 << i) && hwz->decompr_irqs[i] == irq) {
-				hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP,
+				hwzram_write_register(hwz, ZRAM_INTRP_STS_DCMP +
+						      hwz->decompr_reg_offset,
 						      1 << i);
 				hwzram_impl_complete_decompression(hwz, i);
 			}
@@ -546,26 +579,38 @@ static irqreturn_t hwzram_impl_decompr_irq(int irq, void *data)
 #define HWZRAM_RESET_WAIT_TIME 10
 #define HWZRAM_MAX_RESET_WAIT 100
 
-static int hwzram_reset(struct hwzram_impl *hwz)
+static int __hwzram_reset(struct hwzram_impl *hwz, unsigned int offset)
 {
 	uint64_t tmp = (uint64_t)-1ULL;
 	unsigned int count = 0;
 
-	hwzram_write_register(hwz, ZRAM_GCTRL, tmp);
+	hwzram_write_register(hwz, ZRAM_GCTRL + offset, tmp);
 	while (count < HWZRAM_MAX_RESET_WAIT &&
-	       hwzram_read_register(hwz, ZRAM_GCTRL)) {
+	       hwzram_read_register(hwz, ZRAM_GCTRL + offset)) {
 		usleep_range(HWZRAM_RESET_WAIT_TIME,
 			     HWZRAM_RESET_WAIT_TIME * 2);
 		count++;
 	}
 
 	if (count == HWZRAM_MAX_RESET_WAIT) {
-		pr_warn("%s: timeout waiting for reset\n",
-			hwz->name);
+		pr_warn("%s: timeout waiting for reset offset (%u)\n",
+			hwz->name, offset);
 		return 1;
 	}
 
 	return 0;
+}
+
+static int hwzram_reset(struct hwzram_impl *hwz)
+{
+	int ret = __hwzram_reset(hwz, 0);
+	if (ret)
+		return ret;
+
+	if (hwz->decompr_reg_offset)
+		ret = __hwzram_reset(hwz, hwz->decompr_reg_offset);
+
+	return ret;
 }
 
 static
@@ -1154,7 +1199,7 @@ static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
 					      int *irqs, int irq_count)
 {
 	int ret, i;
-	uint64_t hwid, hwfeatures, hwfeatures2;
+	uint64_t hwid, hwfeatures, hwfeatures2, decompr_hwfeatures2;
 	int expected_irq_count = 1;
 
 	/* default to 4B register accesses until proven otherwise */
@@ -1168,13 +1213,21 @@ static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
 
 	hwid = hwzram_read_register(hwz, ZRAM_HWID);
 	hwfeatures = hwzram_read_register(hwz, ZRAM_HWFEATURES);
+	if (hwz->decompr_reg_offset)
+		decompr_hwfeatures2 = hwzram_read_register(hwz,
+							   hwz->decompr_reg_offset +
+							   ZRAM_HWFEATURES2);
 
 	hwz->descriptor_type = ZRAM_FEATURES2_DESC_TYPE(hwfeatures2);
 	hwz->fifo_fixed = ZRAM_FEATURES2_DESC_FIXED(hwfeatures2);
 	hwz->max_buffer_count = ZRAM_FEATURES2_BUF_MAX(hwfeatures2);
 	hwz->need_cache_flush = ZRAM_FEATURES2_RD_COHERENT(hwfeatures2);
 	hwz->need_cache_invalidate = ZRAM_FEATURES2_WR_COHERENT(hwfeatures2);
-	hwz->decompr_cmd_count = ZRAM_FEATURES2_DECOMPR_CMDS(hwfeatures2);
+	if (decompr_hwfeatures2)
+		hwz->decompr_cmd_count =
+			ZRAM_FEATURES2_DECOMPR_CMDS(decompr_hwfeatures2);
+	else
+		hwz->decompr_cmd_count = ZRAM_FEATURES2_DECOMPR_CMDS(hwfeatures2);
 	hwz->compr_fifo_count = ZRAM_FEATURES2_FIFOS(hwfeatures2);
 
 	if (!hwz->max_buffer_count) {
@@ -1192,7 +1245,6 @@ static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
 		if (ret)
 			goto out_cleanup;
 	}
-
 
 	if (hwz->decompr_cmd_count) {
 		ret = __hwzram_impl_decompr_init(hwz);
@@ -1322,7 +1374,12 @@ static struct hwzram_impl *__hwzram_impl_init(struct hwzram_impl *hwz,
 	/* enable all the interrupts */
 	hwzram_write_register(hwz, ZRAM_INTRP_MASK_ERROR, 0ULL);
 	hwzram_write_register(hwz, ZRAM_INTRP_MASK_CMP, 0ULL);
-	hwzram_write_register(hwz, ZRAM_INTRP_MASK_DCMP, 0ULL);
+	hwzram_write_register(hwz, ZRAM_INTRP_MASK_DCMP + hwz->decompr_reg_offset,
+			      0ULL);
+	if (hwz->decompr_reg_offset)
+		hwzram_write_register(hwz,
+				      hwz->decompr_reg_offset +
+				      ZRAM_INTRP_MASK_ERROR, 0ULL);
 
 	return hwz;
 
@@ -1346,7 +1403,8 @@ out_cleanup:
 
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 				     phys_addr_t regs, int *irqs,
-				     int irq_count)
+				     int irq_count,
+				     unsigned int decompr_reg_offset)
 {
 	struct hwzram_impl *ret;
 	struct hwzram_impl *hwz;
@@ -1364,6 +1422,7 @@ struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
 		pr_err("unable to allocate hwzram_impl object\n");
 		return ERR_PTR(-ENOMEM);
 	}
+	hwz->decompr_reg_offset = decompr_reg_offset;
 	hwz->dev = dev;
 	hwz->regs = devm_ioremap(hwz->dev, regs, HWZRAM_REGS_SIZE);
 	if (!hwz->regs) {

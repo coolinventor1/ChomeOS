@@ -139,6 +139,9 @@ struct hwzram_impl {
 
 	__iomem uint8_t *regs;
 
+	/* decompression register offset -- only needed on split implementations */
+	unsigned int decompr_reg_offset;
+
 	/* in-memory allocated location (not aligned) for cacheable fifo */
 	void *fifo_alloc;
 
@@ -223,7 +226,8 @@ void hwzram_return(struct hwzram *hwz);
  * error_irq and the rest of the interrupt arguments should be zero.
  */
 struct hwzram_impl *hwzram_impl_init(struct device *dev, uint16_t fifo_size,
-				     phys_addr_t regs, int *irqs, int irq_count);
+				     phys_addr_t regs, int *irqs, int irq_count,
+				     unsigned int decompr_reg_offset);
 
 /* tear down hardware block, mostly done when hwzram_impl is unloaded */
 void hwzram_impl_destroy(struct hwzram_impl *hwz);

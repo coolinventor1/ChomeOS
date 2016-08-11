@@ -50,7 +50,7 @@ static int hwzram_pci_driver_probe(struct pci_dev *dev,
 
 	hwz = hwzram_impl_init(&dev->dev, hwzram_default_fifo_size,
 			       dev->resource[0].start,
-			       &dev->irq, 1);
+			       &dev->irq, 1, 0);
 	if (IS_ERR(hwz))
 		return -EINVAL;
 
@@ -102,7 +102,7 @@ static int hwzram_impl_of_probe(struct platform_device *pdev)
 
 
 	hwz = hwzram_impl_init(&pdev->dev, hwzram_default_fifo_size,
-			       mem->start, irqs, irq_count);
+			       mem->start, irqs, irq_count, 0);
 
 	platform_set_drvdata(pdev, hwz);
 

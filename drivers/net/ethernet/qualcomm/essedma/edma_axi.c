@@ -29,7 +29,7 @@ char edma_axi_driver_name[] = "ess_edma";
 static const u32 default_msg = NETIF_MSG_DRV | NETIF_MSG_PROBE |
 	NETIF_MSG_LINK | NETIF_MSG_TIMER | NETIF_MSG_IFDOWN | NETIF_MSG_IFUP;
 
-static u32 edma_hw_addr;
+static void __iomem *edma_hw_addr;
 
 struct timer_list edma_stats_timer;
 
@@ -72,12 +72,12 @@ MODULE_PARM_DESC(num_rxq, "change the number of rx queues");
 
 void edma_write_reg(u16 reg_addr, u32 reg_value)
 {
-	writel(reg_value, ((void __iomem *)(edma_hw_addr + reg_addr)));
+	writel(reg_value, edma_hw_addr + reg_addr);
 }
 
 void edma_read_reg(u16 reg_addr, volatile u32 *reg_value)
 {
-	*reg_value = readl((void __iomem *)(edma_hw_addr + reg_addr));
+	*reg_value = readl(edma_hw_addr + reg_addr);
 }
 
 /* edma_change_tx_coalesce()
@@ -550,7 +550,7 @@ static struct mii_bus * edma_find_miibus(struct platform_device *pdev)
 }
 
 
-static u32 edma_init_cinfohw(struct edma_common_info *edma_cinfo)
+static void __iomem *edma_init_cinfohw(struct edma_common_info *edma_cinfo)
 {
 	struct edma_hw *hw = &edma_cinfo->hw;
 	struct platform_device *pdev = edma_cinfo->pdev;
@@ -561,7 +561,7 @@ static u32 edma_init_cinfohw(struct edma_common_info *edma_cinfo)
 
 	edma_cinfo->hw.hw_addr = devm_ioremap_resource(&pdev->dev, res);
 	if (IS_ERR(edma_cinfo->hw.hw_addr))
-		return 0;
+		return edma_cinfo->hw.hw_addr;
 
 	/* Fill HW defaults */
 	hw->tx_intr_mask = EDMA_TX_IMR_NORMAL_MASK;
@@ -696,7 +696,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 	edma_hw_addr = edma_init_cinfohw(edma_cinfo);
 	if (IS_ERR(edma_hw_addr)) {
-		err = (int)edma_hw_addr;
+		err = PTR_ERR(edma_hw_addr);
 		goto err_cinfo;
 	}
 
@@ -1152,7 +1152,7 @@ static int edma_axi_remove(struct platform_device *pdev)
 
 	vfree(edma_cinfo);
 
-	edma_hw_addr = 0;
+	edma_hw_addr = NULL;
 	return 0;
 }
 

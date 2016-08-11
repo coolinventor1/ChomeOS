@@ -323,7 +323,7 @@ static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
 
 		/* clean up descriptor memory just for paranoia */
 		if (hwz->descriptor_type)
-			memset(desc1->dst_addr, 0, sizeof(*(desc->dst_addr)) *
+			memset(desc1->dst_addr, 0, sizeof(*(desc1->dst_addr)) *
 			       ZRAM_NUM_OF_FREE_BLOCKS);
 		else
 			memset(desc->dst_addr, 0, sizeof(*(desc->dst_addr)) *

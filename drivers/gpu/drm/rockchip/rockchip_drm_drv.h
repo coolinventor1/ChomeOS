@@ -74,6 +74,8 @@ struct rockchip_drm_private {
 	struct iommu_domain *domain;
 	struct drm_mm mm;
 
+	struct drm_atomic_state *suspend_state;
+
 	struct list_head psr_list;
 	struct mutex psr_list_mutex;
 };

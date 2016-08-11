@@ -567,6 +567,10 @@ static int edma_axi_probe(struct platform_device *pdev)
 	int portid_bmp;
 	int idx = 0, idx_mac = 0;
 
+	/* Make sure we never try to initialize two devices. */
+	if (edma_hw_addr)
+		return -EINVAL;
+
 	if (CONFIG_NR_CPUS != EDMA_CPU_CORES_SUPPORTED) {
 		dev_err(&pdev->dev, "Invalid CPU Cores\n");
 		return -EINVAL;
@@ -1137,6 +1141,7 @@ static int edma_axi_remove(struct platform_device *pdev)
 
 	vfree(edma_cinfo);
 
+	edma_hw_addr = 0;
 	return 0;
 }
 

@@ -70,6 +70,24 @@
       "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_b07460dd",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-12T20:08:02Z",
+      "side": 1,
+      "message": "I think we\u0027ve all agreed not to do it in firmware. You\u0027re welcome, Julius :)\n\nstdout-path is an old thing. The new-ish part is just that it\u0027s helping along earlycon to determine the \"preferred console.\"\n\nBut the main reason that this is here now for us, is that earlycon doesn\u0027t seem to support the same early${foo}\u003dttySx,\u003cbaud,options\u003e kind of parameter that earlyprintk supported. I\u0027m not quite sure if that\u0027s a bug or design. It\u0027s not documented for earlycon, but it is for earlyprintk. Though at some point Rob Herring claimed that earlycon supported the same form as earlyprintk, and therefore felt justified killing earlyprintk. (Gotta love Rob...)",
+      "parentUuid": "bee6f9fc_65b93c2e",
+      "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

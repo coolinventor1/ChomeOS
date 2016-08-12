@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee6f9fc_9c18658e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2016-08-12T02:03:37Z",
+      "side": 1,
+      "message": "BIGCPU\nmin\t0.7986V\t\nmax\t1.3057V\t\n\nLITCPU\t\nmin\t0.7997V\t\nmax\t1.3002V\t\n\nGPU\nmin\t0.7910V\t\nmax\t1.2139V",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 38
+      },
+      "revId": "6cbbee2ee55e43edd031345a1121dc21c2ed2943",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

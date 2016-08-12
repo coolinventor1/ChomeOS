@@ -16,6 +16,24 @@
       "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_02686e1a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-12T16:45:40Z",
+      "side": 1,
+      "message": "I\u0027m not really sure. I know that in practice, I\u0027ve seen it in the static device tree (see Linux upstream, which includes this property in many dts(i) files; and also Oak in v3.18). And it is something that is quite well established for a given board, at least.\n\nFWIW, ePAPR says: \"The chosen node does not represent a real device in the system but describes parameters chosen or specified by the system firmware at run time.\" So technically, you may be right. But that doesn\u0027t mean you\u0027re practically right :) What do y\u0027all think?\n\nNow I have a curiosity question:\nIf we were to make coreboot/depthcharge do this, would it do this only when serial output is enabled? (i.e., not on production FW?) If so, that would seriously handicap earlycon for non-serial-enable FW, since we\u0027d have to specify weird terminal instead [1].\n\n[1] Note: AFAICT, earlycon\u003d doesn\u0027t accept ttySx names; we\u0027d have to use the uart addresses, of the form earlycon\u003duart[8250],0x\u003caddr\u003e[,options].",
+      "parentUuid": "bee6f9fc_bf427347",
+      "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_450b6082",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118439
+      },
+      "writtenOn": "2016-08-12T20:29:14Z",
+      "side": 1,
+      "message": "My understanding is that switchdev provides kernel layer support for control of hardware switches to accelerate the network stack operations.  It does not provide a software layer which creates state based on the 5-tuple to deliver packets directly to the egress interface as is done by SFE.  So to backport switchdev to 3.18 would only help us with things like the NSS, not for SFE.",
+      "parentUuid": "bee6f9fc_e21382b4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "746662d2_7a779967",
         "filename": "include/linux/skbuff.h",
         "patchSetId": 2

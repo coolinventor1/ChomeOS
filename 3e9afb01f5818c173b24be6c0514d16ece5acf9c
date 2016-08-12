@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee6f9fc_bf427347",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-12T12:49:44Z",
+      "side": 1,
+      "message": "Curiosity question: Wouldn\u0027t that normally be set by the BIOS/rommon/coreboot ?",
+      "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

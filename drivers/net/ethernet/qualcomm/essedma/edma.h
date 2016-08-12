@@ -41,7 +41,10 @@
 #include <asm-generic/bug.h>
 #include "ess_edma.h"
 
-#define EDMA_CPU_CORES_SUPPORTED 4
+#if CONFIG_NR_CPUS != 4
+#error qualcomm/essedma driver requires CONFIG_NR_CPUS be set to 4.
+#endif
+
 #define EDMA_MAX_PORTID_SUPPORTED 5
 #define EDMA_MAX_VLAN_SUPPORTED  EDMA_MAX_PORTID_SUPPORTED
 #define EDMA_MAX_PORTID_BITMAP_INDEX (EDMA_MAX_PORTID_SUPPORTED + 1)
@@ -50,10 +53,6 @@
 
 #define EDMA_MAX_RECEIVE_QUEUE 8
 #define EDMA_MAX_TRANSMIT_QUEUE 16
-
-/* WAN/LAN adapter number */
-#define EDMA_WAN 0
-#define EDMA_LAN 1
 
 /* VLAN tag */
 #define EDMA_LAN_DEFAULT_VLAN 1

@@ -40,10 +40,12 @@ struct timer_list edma_stats_timer;
 char edma_tx_irq[16][64];
 char edma_rx_irq[8][64];
 struct net_device *edma_netdev[EDMA_MAX_PORTID_SUPPORTED];
-static u16 tx_start[4] = {EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
-			EDMA_TXQ_START_CORE2, EDMA_TXQ_START_CORE3};
-static u32 tx_mask[4] = {EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
-			EDMA_TXQ_IRQ_MASK_CORE2, EDMA_TXQ_IRQ_MASK_CORE3};
+static u16 tx_start[CONFIG_NR_CPUS] =
+			{ EDMA_TXQ_START_CORE0, EDMA_TXQ_START_CORE1,
+			EDMA_TXQ_START_CORE2, EDMA_TXQ_START_CORE3 };
+static u32 tx_mask[CONFIG_NR_CPUS] =
+			{ EDMA_TXQ_IRQ_MASK_CORE0, EDMA_TXQ_IRQ_MASK_CORE1,
+			EDMA_TXQ_IRQ_MASK_CORE2, EDMA_TXQ_IRQ_MASK_CORE3 };
 
 static u32 edma_default_ltag  __read_mostly = EDMA_LAN_DEFAULT_VLAN;
 static u32 edma_default_wtag  __read_mostly = EDMA_WAN_DEFAULT_VLAN;
@@ -623,11 +625,6 @@ static int edma_axi_probe(struct platform_device *pdev)
 	if (edma_hw_addr)
 		return -EINVAL;
 
-	if (CONFIG_NR_CPUS != EDMA_CPU_CORES_SUPPORTED) {
-		dev_err(&pdev->dev, "Invalid CPU Cores\n");
-		return -EINVAL;
-	}
-
 	if ((num_rxq != 4) && (num_rxq != 8)) {
 		dev_err(&pdev->dev, "Invalid RX queue, edma probe failed\n");
 		return -EINVAL;
@@ -686,12 +683,12 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 	/* Fill ring details */
 	edma_cinfo->num_tx_queues = EDMA_MAX_TRANSMIT_QUEUE;
-	edma_cinfo->num_txq_per_core = (EDMA_MAX_TRANSMIT_QUEUE / 4);
+	edma_cinfo->num_txq_per_core = EDMA_MAX_TRANSMIT_QUEUE / CONFIG_NR_CPUS;
 	edma_cinfo->tx_ring_count = EDMA_TX_RING_SIZE;
 
 	/* Update num rx queues based on module parameter */
 	edma_cinfo->num_rx_queues = num_rxq;
-	edma_cinfo->num_rxq_per_core = ((num_rxq == 4) ? 1 : 2);
+	edma_cinfo->num_rxq_per_core = num_rxq / CONFIG_NR_CPUS;
 
 	edma_cinfo->rx_ring_count = EDMA_RX_RING_SIZE;
 
@@ -703,16 +700,14 @@ static int edma_axi_probe(struct platform_device *pdev)
 	for (i = 0; i < edma_cinfo->num_tx_queues; i++)
 		edma_cinfo->tx_irq[i] = platform_get_irq(pdev, i);
 
-	/* Parse rx queue interrupt number from device tree
-	 * Here we are setting j to point to the point where we
-	 * left tx interrupt parsing(i.e 16) and run run the loop
-	 * from 0 to 7 to parse rx interrupt number.
+	/* Parse rx queue interrupt number from device tree.
+	 * j is where we ended tx interrupt parsing (i.e 16) and now
+	 * run from 0 to 7 to parse rx interrupt number.
 	 */
-	for (i = 0, j = edma_cinfo->num_tx_queues, k = 0;
-			i < edma_cinfo->num_rx_queues; i++) {
+	for (i = k = 0, j = edma_cinfo->num_tx_queues; i < num_rxq; i++) {
 		edma_cinfo->rx_irq[k] = platform_get_irq(pdev, j);
-		k += ((num_rxq == 4) ?  2 : 1);
-		j += ((num_rxq == 4) ?  2 : 1);
+		k += num_rxq / CONFIG_NR_CPUS;
+		j += num_rxq / CONFIG_NR_CPUS; 
 	}
 
 	edma_hw_addr = edma_init_cinfohw(edma_cinfo);
@@ -955,7 +950,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 		goto err_reset;
 	}
 
-	/* populate per_core_info, do a napi_Add, request 16 TX irqs,
+	/* populate percpu_info, do a napi_Add, request 16 TX irqs,
 	 * 8 RX irqs, do a napi enable
 	 */
 	for (i = 0; i < CONFIG_NR_CPUS; i++) {
@@ -980,7 +975,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 
 		/* Request irq per core */
 		for (j = edma_cinfo->edma_percpu_info[i].tx_start;
-		     j < tx_start[i] + 4; j++) {
+		     j < tx_start[i] + CONFIG_NR_CPUS; j++) {
 			sprintf(&edma_tx_irq[j][0], "edma_eth_tx%d", j);
 			err = request_irq(edma_cinfo->tx_irq[j],
 					  edma_interrupt,

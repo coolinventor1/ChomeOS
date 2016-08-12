@@ -25,11 +25,15 @@
 /* Weight round robin and virtual QID shift */
 #define EDMA_WRR_VID_SCTL_SHIFT 16
 
+
 char edma_axi_driver_name[] = "ess_edma";
 static const u32 default_msg = NETIF_MSG_DRV | NETIF_MSG_PROBE |
 	NETIF_MSG_LINK | NETIF_MSG_TIMER | NETIF_MSG_IFDOWN | NETIF_MSG_IFUP;
 
 static void __iomem *edma_hw_addr;
+
+static struct device *gmac_device[EDMA_MAX_PORTID_SUPPORTED];
+static struct class *essedma_class;
 
 struct timer_list edma_stats_timer;
 
@@ -641,11 +645,18 @@ static int edma_axi_probe(struct platform_device *pdev)
 		goto err_cinfo;
 	}
 
+	essedma_class = class_create(THIS_MODULE, "essedma");
+	if (IS_ERR(essedma_class)) {
+		err = PTR_ERR(essedma_class);
+		goto err_cinfo;
+	}
+
 	/* Initialize the netdev array before allocation
 	 * to avoid double free
 	 */
 	for (i = 0 ; i < edma_cinfo->num_gmac ; i++)
 		edma_netdev[i] = NULL;
+
 
 	for (i = 0 ; i < edma_cinfo->num_gmac ; i++) {
 		edma_netdev[i] = alloc_etherdev_mqs(sizeof(struct edma_adapter),
@@ -658,7 +669,17 @@ static int edma_axi_probe(struct platform_device *pdev)
 			goto err_ioremap;
 		}
 
-		SET_NETDEV_DEV(edma_netdev[i], &pdev->dev);
+		/* create "/sys/devices/soc/c080000.edma/gmac0/" directory */
+		gmac_device[i] = device_create(essedma_class, &pdev->dev,
+					0, edma_netdev[i], "gmac%d", i);
+		if (!gmac_device[i]) {
+			dev_err(&pdev->dev, "%s/gmac%d not created\n",
+					pdev->name, i);
+			goto err_ioremap;
+		}
+
+		/* SET_NETDEV_DEV(netdevice_t *, struct device *); */
+		SET_NETDEV_DEV(edma_netdev[i], gmac_device[i]);
 		platform_set_drvdata(pdev, edma_netdev[i]);
 		edma_cinfo->netdev[i] = edma_netdev[i];
 	}
@@ -854,8 +875,10 @@ static int edma_axi_probe(struct platform_device *pdev)
 		/* this check is needed if parent and daughter dts have
 		 * different number of gmac nodes
 		 */
-		if (idx == edma_cinfo->num_gmac)
+		if (idx == edma_cinfo->num_gmac) {
+			of_node_put(np);
 			break;
+		}
 
 		/* Populate port-id to netdev lookup table */
 		vlan_tag = of_get_property(pnp, "vlan_tag", &len);
@@ -1095,9 +1118,17 @@ err_tx_qinit:
 	iounmap(edma_cinfo->hw.hw_addr);
 err_ioremap:
 	for (i = 0; i < edma_cinfo->num_gmac; i++) {
-		if (edma_netdev[i])
+		if (edma_netdev[i]) {
 			free_netdev(edma_netdev[i]);
+			edma_netdev[i]=NULL;
+		}
+		if (gmac_device[i]) {
+			device_destroy(essedma_class, 0);
+			gmac_device[i]=NULL;
+		}
 	}
+
+	class_destroy(essedma_class);
 err_cinfo:
 	vfree(edma_cinfo);
 	return err;

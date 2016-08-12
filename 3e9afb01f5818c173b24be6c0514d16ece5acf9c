@@ -52,6 +52,24 @@
       "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6f9fc_65b93c2e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2016-08-12T18:46:41Z",
+      "side": 1,
+      "message": "Please don\u0027t make firmware do this. We\u0027ve never needed to do anything like this before. We don\u0027t have an easy way to get to the information which UART we\u0027re using at the time we\u0027re able to write device tree entries (not even when firmware serial is enabled, and even less so when not).\n\nAlso, I don\u0027t quite get what this is in the first place... haven\u0027t all console usage decisions traditionally always been part of the command line? Why did they introduce this separate thing here?",
+      "parentUuid": "bee6f9fc_02686e1a",
+      "revId": "3e9afb01f5818c173b24be6c0514d16ece5acf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

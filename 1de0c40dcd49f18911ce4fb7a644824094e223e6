@@ -271,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "bee6f9fc_a2325a56",
+        "filename": "net/core/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-08-12T16:37:37Z",
+      "side": 1,
+      "message": "If everyone has always paid $1000 and now has to pay $1001 just so you can pay $100 then of course I do care. Wouldn\u0027t you?",
+      "parentUuid": "596b579b_d91fd30e",
+      "revId": "1de0c40dcd49f18911ce4fb7a644824094e223e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9974efbe_48ef2bee",
         "filename": "net/core/dev.c",
         "patchSetId": 2

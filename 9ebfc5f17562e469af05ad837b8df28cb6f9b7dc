@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e3a5d56_81c03a9a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-12T22:17:58Z",
+      "side": 1,
+      "message": "What about pcfg_output_low?  If it doesn\u0027t exist, model on pcfg_output_high",
+      "range": {
+        "startLine": 1039,
+        "startChar": 39,
+        "endLine": 1039,
+        "endChar": 53
+      },
+      "revId": "9ebfc5f17562e469af05ad837b8df28cb6f9b7dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

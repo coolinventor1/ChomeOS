@@ -179,17 +179,21 @@ static int dw_i2c_plat_probe(struct platform_device *pdev)
 		of_property_read_u32(pdev->dev.of_node, "clock-frequency",
 				     &dev->clk_freq);
 
-		/* Only standard mode at 100kHz and fast mode at 400kHz
-		 * are supported.
-		 */
-		if (dev->clk_freq != 100000 && dev->clk_freq != 400000) {
-			dev_err(&pdev->dev, "Only 100kHz and 400kHz supported");
-			return -EINVAL;
-		}
 	} else {
 		pdata = dev_get_platdata(&pdev->dev);
 		if (pdata)
 			dev->clk_freq = pdata->i2c_scl_freq;
+	}
+
+	/*
+	 * Only standard mode at 100kHz, fast mode at 400kHz,
+	 * and fast mode plus at 1MHz are supported.
+	 */
+	if (dev->clk_freq != 100000 && dev->clk_freq != 400000
+	    && dev->clk_freq != 1000000) {
+		dev_err(&pdev->dev,
+			"Only 100kHz, 400kHz and 1MHz are supported");
+		return -EINVAL;
 	}
 
 	r = i2c_dw_eval_lock_support(dev);

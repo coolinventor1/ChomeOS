@@ -287,7 +287,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_ddp_comp_enable(mtk_crtc->ddp_comp[i]);
 
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
+	cmdq_rec_create(gce_dev, 0, &cmdq_handle);
 	/*
 	 * During an atomic update, Mediatek DRM disables/enables crtcs and
 	 * encoders first, and then applies plane state (enable/FB address)
@@ -346,7 +346,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	int i;
 
 	DRM_DEBUG_DRIVER("%s\n", __func__);
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
+	cmdq_rec_create(gce_dev, 0, &cmdq_handle);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], cmdq_handle);
 	cmdq_rec_flush(cmdq_handle);

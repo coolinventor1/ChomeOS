@@ -543,13 +543,15 @@ static int cdn_dp_audio_codec_init(struct cdn_dp_device *dp,
 static int cdn_dp_get_cap_lanes(struct cdn_dp_device *dp,
 				struct extcon_dev *edev)
 {
-	bool dfp, dptx;
+	union extcon_property_value property;
+	bool dptx;
 	u8 lanes;
 
-	dfp = extcon_get_state(edev, EXTCON_USB_HOST);
 	dptx = extcon_get_state(edev, EXTCON_DISP_DP);
+	extcon_get_property(edev, EXTCON_DISP_DP,
+			    EXTCON_PROP_USB_SUPERSPEED, &property);
 
-	if (dfp && dptx)
+	if (dptx && property.intval)
 		lanes = 2;
 	else if (dptx)
 		lanes = 4;

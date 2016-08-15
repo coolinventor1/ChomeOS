@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6fd9aa_b484e071",
+        "filename": "net/wireless-4.2/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-15T17:40:45Z",
+      "side": 1,
+      "message": "can you use #ifdef DONT_ALLOW_STA_MODE_BRIDGE instead of commenting ?\nput  a comment around this as \n/*\n *  Allow Station to be added to bridge. Normally  a station can \n *  not be used to bridge traffic with other interfaces in the bridge. \n *  But this will allow a special case where a bridge is created with \n *  a single station interface.\n*/",
+      "revId": "a464370efe799b754e4d1564f35d1d683c1cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be6fd9aa_546e2cc2",
+        "filename": "net/wireless-4.2/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-15T17:40:45Z",
+      "side": 1,
+      "message": "same is here.",
+      "revId": "a464370efe799b754e4d1564f35d1d683c1cfc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

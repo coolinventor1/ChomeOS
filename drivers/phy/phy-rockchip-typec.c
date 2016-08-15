@@ -601,12 +601,20 @@ static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
 	if (ufp) {
 		mode = MODE_UFP_USB;
 		id = EXTCON_USB;
-	} else if (dfp && dp) {
-		mode = MODE_DFP_USB | MODE_DFP_DP;
 	} else if (dp) {
 		mode = MODE_DFP_DP;
 		id = EXTCON_DISP_DP;
+		ret = extcon_get_property(edev, id, EXTCON_PROP_USB_SUPERSPEED,
+					  &property);
+		if (ret) {
+			dev_err(tcphy->dev, "get property failed\n");
+			return ret;
+		}
+
+		if (property.intval)
+			mode |= MODE_DFP_USB;
 	}
+
 
 	ret = extcon_get_property(edev, id, EXTCON_PROP_USB_TYPEC_POLARITY,
 				  &property);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6fd9aa_b4b940e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-15T17:53:27Z",
+      "side": 1,
+      "message": "Would be cleaner to have a CQ-DEPEND\u003dCL:370324\n\n...since that fixes a bug introduced by this one.",
+      "revId": "0cfc9aa86c246e5a8d7bf1b72ea624a164137383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

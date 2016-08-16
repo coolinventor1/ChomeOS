@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b74e7be_19d50bb7",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-16T04:21:35Z",
+      "side": 1,
+      "message": "Please set a default value.",
+      "revId": "4b1c6576020353880b270587168d45d71a95af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b74e7be_39da47e6",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-16T04:21:35Z",
+      "side": 1,
+      "message": "Don\u0027t need this value.\n\nJust return res.a0 in the if block and return something else at the end of the function.",
+      "revId": "4b1c6576020353880b270587168d45d71a95af52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

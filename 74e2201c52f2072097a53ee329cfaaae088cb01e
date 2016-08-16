@@ -16,6 +16,24 @@
       "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_ff523b11",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-08-16T23:41:02Z",
+      "side": 1,
+      "message": "Yes, I suppose there is, but I\u0027m not convinced there\u0027s any harm in this scenario. Perhaps I\u0027m missing something.",
+      "parentUuid": "9ec93547_6b37a1e4",
+      "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

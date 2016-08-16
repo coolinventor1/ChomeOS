@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b2d0fd5_2910ed07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-16T19:04:46Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t clear on what to say, given we still aren\u0027t sure why we get a non-zero voltage.\n\nAnyway, fixed as well as I could think.",
+      "parentUuid": "5b2d0fd5_694ca548",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "2f12064cdbb1aed3458cb83a959cf50f8e2868ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b2d0fd5_a955fdce",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-08-16T18:58:15Z",
       "side": 1,
       "message": "Just call it \"driven\"",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1039,
+        "endChar": 25
+      },
+      "revId": "2f12064cdbb1aed3458cb83a959cf50f8e2868ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_a97e9d42",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-16T19:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2d0fd5_a955fdce",
       "range": {
         "startLine": 1039,
         "startChar": 19,

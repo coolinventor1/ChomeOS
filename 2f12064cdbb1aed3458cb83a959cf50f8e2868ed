@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b2d0fd5_694ca548",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-16T18:58:15Z",
+      "side": 1,
+      "message": "I think even driving it down was claimed to still have 200mV problem.\n\n...but driving is more important for correctness than just this.  On the schematics we have an external PULLUP on this signal pulling it up to P1.8V_WLAN.  If we only use a pull down then once we turn on P1.8V_WLAN we\u0027ll have two pulls battling it out, which isn\u0027t ideal (especially because neither is a \"strong\" pull so we\u0027ll end up at some middling state).\n\nDriving is better so we don\u0027t have fighting pulls.",
+      "range": {
+        "startLine": 36,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "2f12064cdbb1aed3458cb83a959cf50f8e2868ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2d0fd5_a955fdce",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-16T18:58:15Z",
+      "side": 1,
+      "message": "Just call it \"driven\"",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1039,
+        "endChar": 25
+      },
+      "revId": "2f12064cdbb1aed3458cb83a959cf50f8e2868ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

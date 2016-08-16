@@ -1181,6 +1181,82 @@ static void dw_hdmi_phy_sel_interface_control(struct dw_hdmi *hdmi, u8 enable)
 			 HDMI_PHY_CONF0_SELDIPIF_MASK);
 }
 
+#include <linux/fs.h>
+#include <linux/debugfs.h>
+#include <linux/seq_file.h>
+
+struct phytest {
+	u32 cpce;
+	u32 gmp;
+	u32 curr;
+	u32 term;
+	u32 sym_ctr;
+	u32 vlev_ctr;
+};
+
+static bool is_phytest = false;
+static struct phytest phy;
+void dw_hdmi_poweron(struct dw_hdmi *hdmi);
+
+static int dw_hdmi_phytest_show(struct seq_file *s, void *v)
+{
+	printk("write --> struct phytest {\n");
+	printk("  cpce     = %x\n", phy.cpce);
+	printk("  gmp      = %x\n", phy.gmp);
+	printk("  curr     = %x\n", phy.curr);
+	printk("  term     = %x\n", phy.term);
+	printk("  sym_ctr  = %x\n", phy.sym_ctr);
+	printk("  vlev_ctr = %x\n", phy.vlev_ctr);
+	printk("}\n");
+
+	return 0;
+}
+
+static ssize_t dw_hdmi_phytest_write(struct file *file, const char __user *buf,
+				 size_t count, loff_t *ppos)
+{
+	struct dw_hdmi *hdmi = ((struct seq_file *)file->private_data)->private;
+	char kbuf[25];
+
+	if (copy_from_user(kbuf, buf, count))
+		return -EFAULT;
+
+	if (sscanf(kbuf, "%x%x%x%x%x%x", &phy.cpce, &phy.gmp, &phy.curr,
+		   &phy.term, &phy.sym_ctr, &phy.vlev_ctr) != 6)
+		return -EINVAL;
+
+	printk("write --> struct phytest {\n");
+	printk("  cpce     = %x\n", phy.cpce);
+	printk("  gmp      = %x\n", phy.gmp);
+	printk("  curr     = %x\n", phy.curr);
+	printk("  term     = %x\n", phy.term);
+	printk("  sym_ctr  = %x\n", phy.sym_ctr);
+	printk("  vlev_ctr = %x\n", phy.vlev_ctr);
+	printk("}\n");
+
+	is_phytest = true;
+
+	dw_hdmi_poweron(hdmi);
+
+	return count;
+}
+
+static int dw_hdmi_phytest_open(struct inode *inode, struct file *file)
+{
+	struct dw_hdmi *hdmi = inode->i_private;
+
+	return single_open(file, dw_hdmi_phytest_show, hdmi);
+}
+
+static const struct file_operations dw_hdmi_phytest_fops = {
+	.owner = THIS_MODULE,
+	.open = dw_hdmi_phytest_open,
+	.read = seq_read,
+	.write = dw_hdmi_phytest_write,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
 static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 			      unsigned char res, int cscon)
 {
@@ -1234,43 +1310,60 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 		    HDMI_PHY_I2CM_SLAVE_ADDR);
 	hdmi_phy_test_clear(hdmi, 0);
 
-	/* PLL/MPLL Cfg - always match on final entry */
-	for (i = 0; mpll_config[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
-		    mpll_config[i].mpixelclock)
-			break;
+	if (is_phytest) {
+		hdmi_phy_i2c_write(hdmi, phy.cpce, 0x06);
+		hdmi_phy_i2c_write(hdmi, phy.gmp, 0x15);
+		hdmi_phy_i2c_write(hdmi, phy.curr, 0x10);
 
-	hdmi_phy_i2c_write(hdmi, mpll_config[i].res[res_idx].cpce, 0x06);
-	hdmi_phy_i2c_write(hdmi, mpll_config[i].res[res_idx].gmp, 0x15);
+		hdmi_phy_i2c_write(hdmi, 0x0000, 0x13);  /* PLLPHBYCTRL */
+		hdmi_phy_i2c_write(hdmi, 0x0006, 0x17);
 
-	for (i = 0; curr_ctrl[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
-		    curr_ctrl[i].mpixelclock)
-			break;
+		/* RESISTANCE TERM 133Ohm Cfg */
+		hdmi_phy_i2c_write(hdmi, phy.term, 0x19);  /* TXTERM */
+		/* PREEMP Cgf 0.00 */
+		hdmi_phy_i2c_write(hdmi, phy.sym_ctr, 0x09); /* CKSYMTXCTRL */
+		/* TX/CK LVL 10 */
+		hdmi_phy_i2c_write(hdmi, phy.vlev_ctr, 0x0E); /* VLEVCTRL */
+	} else {
+		/* PLL/MPLL Cfg - always match on final entry */
+		for (i = 0; mpll_config[i].mpixelclock != (~0UL); i++)
+			if (hdmi->hdmi_data.video_mode.mpixelclock <=
+			    mpll_config[i].mpixelclock)
+				break;
 
-	if (curr_ctrl[i].mpixelclock == (~0UL)) {
-		dev_err(hdmi->dev, "Pixel clock %d - unsupported by HDMI\n",
-			hdmi->hdmi_data.video_mode.mpixelclock);
-		return -EINVAL;
+		hdmi_phy_i2c_write(hdmi, mpll_config[i].res[res_idx].cpce, 0x06);
+		hdmi_phy_i2c_write(hdmi, mpll_config[i].res[res_idx].gmp, 0x15);
+
+		for (i = 0; curr_ctrl[i].mpixelclock != (~0UL); i++)
+			if (hdmi->hdmi_data.video_mode.mpixelclock <=
+			    curr_ctrl[i].mpixelclock)
+				break;
+
+		if (curr_ctrl[i].mpixelclock == (~0UL)) {
+			dev_err(hdmi->dev, "Pixel clock %d - unsupported by HDMI\n",
+				hdmi->hdmi_data.video_mode.mpixelclock);
+			return -EINVAL;
+		}
+
+		/* CURRCTRL */
+		hdmi_phy_i2c_write(hdmi, curr_ctrl[i].curr[res_idx], 0x10);
+
+		hdmi_phy_i2c_write(hdmi, 0x0000, 0x13);  /* PLLPHBYCTRL */
+		hdmi_phy_i2c_write(hdmi, 0x0006, 0x17);
+
+		for (i = 0; phy_config[i].mpixelclock != (~0UL); i++)
+			if (hdmi->hdmi_data.video_mode.mpixelclock <=
+			    phy_config[i].mpixelclock)
+				break;
+
+		/* RESISTANCE TERM 133Ohm Cfg */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].term, 0x19);  /* TXTERM */
+		/* PREEMP Cgf 0.00 */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].sym_ctr, 0x09); /* CKSYMTXCTRL */
+		/* TX/CK LVL 10 */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].vlev_ctr, 0x0E); /* VLEVCTRL */
+
 	}
-
-	/* CURRCTRL */
-	hdmi_phy_i2c_write(hdmi, curr_ctrl[i].curr[res_idx], 0x10);
-
-	hdmi_phy_i2c_write(hdmi, 0x0000, 0x13);  /* PLLPHBYCTRL */
-	hdmi_phy_i2c_write(hdmi, 0x0006, 0x17);
-
-	for (i = 0; phy_config[i].mpixelclock != (~0UL); i++)
-		if (hdmi->hdmi_data.video_mode.mpixelclock <=
-		    phy_config[i].mpixelclock)
-			break;
-
-	/* RESISTANCE TERM 133Ohm Cfg */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].term, 0x19);  /* TXTERM */
-	/* PREEMP Cgf 0.00 */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].sym_ctr, 0x09); /* CKSYMTXCTRL */
-	/* TX/CK LVL 10 */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].vlev_ctr, 0x0E); /* VLEVCTRL */
 
 	/* REMOVE CLK TERM */
 	hdmi_phy_i2c_write(hdmi, 0x8000, 0x05);  /* CKCALCTRL */
@@ -2097,7 +2190,7 @@ static void hdmi_init_interrupts(struct dw_hdmi *hdmi)
 		    HDMI_A_APIINTMSK);
 }
 
-static void dw_hdmi_poweron(struct dw_hdmi *hdmi)
+void dw_hdmi_poweron(struct dw_hdmi *hdmi)
 {
 	dw_hdmi_setup(hdmi, &hdmi->previous_mode);
 }

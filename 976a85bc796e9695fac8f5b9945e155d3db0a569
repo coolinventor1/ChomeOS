@@ -22,6 +22,30 @@
       "revId": "976a85bc796e9695fac8f5b9945e155d3db0a569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b36ef10_01568a07",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1129024
+      },
+      "writtenOn": "2016-08-16T11:58:41Z",
+      "side": 1,
+      "message": "Actually we are having a maximum bit mask of 24 bits, So checking here up to 3 bytes.",
+      "parentUuid": "2f2ad160_e5bf7174",
+      "range": {
+        "startLine": 458,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 36
+      },
+      "revId": "976a85bc796e9695fac8f5b9945e155d3db0a569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

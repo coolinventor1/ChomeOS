@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbe60bfd_70b8182a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-17T17:01:42Z",
+      "side": 1,
+      "message": "Change CL description:\n\nCHROMIUM: HACK: clk: rockchip: don\u0027t use frac clocks for VOP on rk3399\n\nIn order to get low jitter on the pixel clock, testing indicates that the fractional divider that can be a source to the VOPs needs to be _at least_ \"divide by 20\".  Even with a source PLL of 2.4 GHz that gives us a maximum pixel clock of 120 MHz.  This is not enough to support all pixel clocks that we expect to need.\n\nIn theory we could be dynamic and use the fractional clock to make some of the stranger clock frequencies that are \u003c 120 MHz.  That would be ideal, but at the moment it\u0027s pretty hard because:\n* CLK_SET_RATE_PARENT doesn\u0027t work on fractional clocks.  See http://crosreview.com/371641\n* We\u0027d need to integrate the concept of jitter into the Rockchip clock framework and VOP client (maybe using clk_get_accuracy?) so we could set jitter requirements for the pixel clock and make sure that the fraction clock isn\u0027t configured in a way to give too much jitter.\n\nThe above is a very difficult task.  Until all that is done, let\u0027s simply hack out the connection to the fractional clock which will force common clock framework to just never use it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "3a8569860cff599135fb515c6e3c488e15d81fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

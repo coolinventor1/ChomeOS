@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bb85bf5_f854315e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-17T07:59:48Z",
+      "side": 1,
+      "message": "checkpatch: Duplicate signature.",
+      "revId": "cc0f2bd89404a9185a9ea654a40907a101a5a45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

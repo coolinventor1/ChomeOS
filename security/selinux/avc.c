@@ -996,7 +996,7 @@ static noinline int avc_denied(u32 ssid, u32 tsid,
 	 */
 	const bool ns_selinux_permissive =
 	    ssid == current_sid &&
-	    !task_active_pid_ns(current)->selinux_enforcing;
+	    !task_active_pid_ns(current)->selinux_enforce;
 	if (ssid == SECINITSID_KERNEL || ns_selinux_permissive) {
 		avd->allowed = 0xffffffff;
 		return 0;

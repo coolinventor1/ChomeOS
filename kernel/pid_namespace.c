@@ -115,7 +115,7 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
 	ns->parent = get_pid_ns(parent_pid_ns);
 	ns->user_ns = get_user_ns(user_ns);
 	ns->nr_hashed = PIDNS_HASH_ADDING;
-	ns->selinux_enforcing = parent_pid_ns->selinux_enforcing;
+	ns->selinux_enforce = parent_pid_ns->selinux_enforce;
 	INIT_WORK(&ns->proc_work, proc_cleanup_work);
 
 	set_bit(0, ns->pidmap[0].page);
@@ -303,10 +303,10 @@ static int pid_ns_ctl_selinux_enforcing_handler(struct ctl_table *table,
 		return -EPERM;
 
 	/* This value cannot be lowered. */
-	if (write && pid_ns->selinux_enforcing)
+	if (write && pid_ns->selinux_enforce)
 		return -EPERM;
 
-	tmp.data = &pid_ns->selinux_enforcing;
+	tmp.data = &pid_ns->selinux_enforce;
 	return proc_dointvec_minmax(&tmp, write, buffer, lenp, ppos);
 }
 

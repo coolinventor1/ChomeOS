@@ -53,7 +53,7 @@ struct pid_namespace {
 	 * is not compatible with the rest of Chrome OS (and Chrome OS uses
 	 * different mechanisms to achive stronger security restrictions).
 	 */
-	int selinux_enforcing;
+	int selinux_enforce;
 };
 
 extern struct pid_namespace init_pid_ns;

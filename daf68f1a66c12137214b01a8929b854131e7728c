@@ -16,6 +16,24 @@
       "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_3fd4a31b",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-17T00:18:05Z",
+      "side": 1,
+      "message": "Actually, do you even need this lock? Nothing else seems to use it, and the common clk code has it\u0027s own lock that will protect this function.",
+      "parentUuid": "bbe60bfd_df265f61",
+      "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -34,6 +34,42 @@
       "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_629db255",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-17T00:25:30Z",
+      "side": 1,
+      "message": "yes, we need this lock. Since we will check the vblank in dcf, so we need to guarantee the vop clk do not change when we do ddr dvfs scaling, this lock can do it.",
+      "parentUuid": "bbe60bfd_3fd4a31b",
+      "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_9fe217f6",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-17T00:25:30Z",
+      "side": 1,
+      "message": "oh, yes.",
+      "parentUuid": "bbe60bfd_df265f61",
+      "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

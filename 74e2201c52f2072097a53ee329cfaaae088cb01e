@@ -34,6 +34,24 @@
       "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bb85bf5_b8835901",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-08-17T02:14:24Z",
+      "side": 1,
+      "message": "I though it is okay, just effect the latest request PSR state.",
+      "parentUuid": "bbe60bfd_ff523b11",
+      "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

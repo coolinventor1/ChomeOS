@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b794741_857cb64b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-18T19:56:52Z",
+      "side": 1,
+      "message": "Isn\u0027t the PHY the main important part of this CL? With that, we can get proper USB3 support. We don\u0027t actually need the PM runtime stuff yet, do we?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 26
+      },
+      "revId": "1ef331cd6a5c712ad4d6fa3b2ee1f8ea95e797eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_45d00e52",
+        "filename": "drivers/usb/dwc3/core.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-18T19:56:52Z",
+      "side": 1,
+      "message": "We need to reconcile this with your upstream work. Why delayed_work here, but a normal work_struct upstream? You\u0027re not delaying at all, so the latter seems to make more sense.",
+      "range": {
+        "startLine": 864,
+        "startChar": 2,
+        "endLine": 864,
+        "endChar": 26
+      },
+      "revId": "1ef331cd6a5c712ad4d6fa3b2ee1f8ea95e797eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_65566adb",
+        "filename": "drivers/usb/dwc3/core.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-18T19:56:52Z",
+      "side": 1,
+      "message": "Why delayed work here, but normal work_struct in your upstream posting? We should reconcile that. Since you\u0027re not using any delay, the latter makes more sense to me.",
+      "range": {
+        "startLine": 864,
+        "startChar": 2,
+        "endLine": 864,
+        "endChar": 26
+      },
+      "revId": "1ef331cd6a5c712ad4d6fa3b2ee1f8ea95e797eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

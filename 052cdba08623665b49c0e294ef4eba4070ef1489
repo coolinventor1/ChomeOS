@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b794741_c00b8c2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-18T19:16:25Z",
+      "side": 1,
+      "message": "This message only repeats what the code does.\n\nCan you add what effect this has on the clocks (something that can be measured?)\n\nWhy this is necessary now?\nWhy isn\u0027t this needed for EVT3? (Or separate CL for EVT3?)",
+      "revId": "052cdba08623665b49c0e294ef4eba4070ef1489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

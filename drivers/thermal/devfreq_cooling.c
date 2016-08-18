@@ -105,6 +105,7 @@ static int partition_enable_opps(struct devfreq_cooling_device *dfc,
 				 unsigned long cdev_state)
 {
 	int i;
+	unsigned int freq_cap = 0;
 	struct device *dev = dfc->devfreq->dev.parent;
 
 	for (i = 0; i < dfc->freq_table_size; i++) {
@@ -112,6 +113,9 @@ static int partition_enable_opps(struct devfreq_cooling_device *dfc,
 		int ret = 0;
 		unsigned int freq = dfc->freq_table[i];
 		bool want_enable = i >= cdev_state ? true : false;
+
+		if (want_enable && !freq_cap)
+			freq_cap = freq;
 
 		rcu_read_lock();
 		opp = dev_pm_opp_find_freq_exact(dev, freq, !want_enable);
@@ -130,6 +134,9 @@ static int partition_enable_opps(struct devfreq_cooling_device *dfc,
 		if (ret)
 			return ret;
 	}
+
+	if (cdev_state)
+		dev_info(dev, "thermal throttled: max_freq=%u\n", freq_cap);
 
 	return 0;
 }

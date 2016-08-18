@@ -531,7 +531,9 @@ static void allow_maximum_power(struct thermal_zone_device *tz)
 		if ((instance->trip != params->trip_max_desired_temperature) ||
 		    (!cdev_is_power_actor(instance->cdev)))
 			continue;
-
+		if (instance->target)
+			dev_info(&instance->cdev->device,
+				 "restore maximum OPP\n");
 		instance->target = 0;
 		instance->cdev->updated = false;
 		thermal_cdev_update(instance->cdev);
@@ -648,6 +650,8 @@ static int power_allocator_throttle(struct thermal_zone_device *tz, int trip)
 		return ret;
 	}
 
+	dev_dbg(&tz->device, "temperature=%d, controlling power\n",
+		 current_temp);
 	return allocate_power(tz, current_temp, control_temp);
 }
 

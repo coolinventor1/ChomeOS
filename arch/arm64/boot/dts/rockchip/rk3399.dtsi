@@ -350,7 +350,7 @@
 	// TODO(briannorris): this node is based on WIP/FROMLIST
 	// bindings; revisit
 	usbdrd3_0: usb@fe800000 {
-		compatible = "rockchip,dwc3";
+		compatible = "rockchip,rk3399-dwc3";
 		clocks = <&cru SCLK_USB3OTG0_REF>, <&cru SCLK_USB3OTG0_SUSPEND>,
 			 <&cru ACLK_USB3OTG0>, <&cru ACLK_USB3_RKSOC_AXI_PERF>,
 			 <&cru ACLK_USB3>, <&cru ACLK_USB3_GRF>;
@@ -366,6 +366,10 @@
 			reg = <0x0 0xfe800000 0x0 0x100000>;
 			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
 			dr_mode = "otg";
+			phys = <&tcphy0_usb3>;
+			phy-names = "usb3-phy";
+			resets = <&cru SRST_A_USB3_OTG0>;
+			reset-names = "usb3-otg";
 			snps,dis_enblslpm_quirk;
 			// TODO: replace with upstream property
 			snps,phyif_utmi_16_bits;
@@ -378,7 +382,7 @@
 	// TODO(briannorris): this node is based on WIP/FROMLIST
 	// bindings; revisit
 	usbdrd3_1: usb@fe900000 {
-		compatible = "rockchip,dwc3";
+		compatible = "rockchip,rk3399-dwc3";
 		clocks = <&cru SCLK_USB3OTG1_REF>, <&cru SCLK_USB3OTG1_SUSPEND>,
 			 <&cru ACLK_USB3OTG1>, <&cru ACLK_USB3_RKSOC_AXI_PERF>,
 			 <&cru ACLK_USB3>, <&cru ACLK_USB3_GRF>;
@@ -394,6 +398,10 @@
 			reg = <0x0 0xfe900000 0x0 0x100000>;
 			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
 			dr_mode = "otg";
+			phys = <&tcphy1_usb3>;
+			phy-names = "usb3-phy";
+			resets = <&cru SRST_A_USB3_OTG1>;
+			reset-names = "usb3-otg";
 			snps,dis_enblslpm_quirk;
 			// TODO: replace with upstream property
 			snps,phyif_utmi_16_bits;

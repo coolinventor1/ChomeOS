@@ -16,6 +16,24 @@
       "revId": "207c5e42d430c2a1e29024ace3cfc203c8e70bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_2e88471e",
+        "filename": "chromeos/config/armel/chromiumos-ipq40xx.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-18T01:23:02Z",
+      "side": 1,
+      "message": "Good catch!\n\nThis is missing because it\u0027s only in drivers/net/wireless-4.2/ and kernelconfig doesn\u0027t know about -4.2.\n\nI\u0027ll add another CL to include ATH10K_AHB in the drivers/net/wireless/...KConfig AND I\u0027ll make sure this is set in the next patchset.",
+      "parentUuid": "9b794741_0e222bb6",
+      "revId": "207c5e42d430c2a1e29024ace3cfc203c8e70bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

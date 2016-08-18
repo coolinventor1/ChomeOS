@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0ad3d3_5a7bd5c9",
+        "filename": "drivers/thermal/devfreq_cooling.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-18T07:01:42Z",
+      "side": 1,
+      "message": "How about:\n\ndev_info(dev, \"Cooling state set to %lu. New max freq \u003d %u kHz\\n\", state, dfc-\u003efreq_table[state]);\n\n\nThe check on line 172 should filter duplicates, the check on 177 should ensure the freq is valid, and the check on line 181 will ensure the operation completed succesfully.",
+      "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b0ad3d3_5a4ab580",
+        "filename": "drivers/thermal/thermal_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-18T07:01:42Z",
+      "side": 1,
+      "message": "Can we spit something out here, like what gets printed by  trace_thermal_zone_trip():\n\n        TP_printk(\"thermal_zone\u003d%s id\u003d%d temp_prev\u003d%d temp\u003d%d\",\n                __get_str(thermal_zone), __entry-\u003eid, __entry-\u003etemp_prev,\n                __entry-\u003etemp)",
+      "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

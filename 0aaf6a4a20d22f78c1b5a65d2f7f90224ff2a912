@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7b0ad3d3_fa2d89a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-18T07:03:03Z",
+      "side": 1,
+      "message": "also, can you please fix up the commit message before landing...",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b0ad3d3_5a7bd5c9",
         "filename": "drivers/thermal/devfreq_cooling.c",
         "patchSetId": 1

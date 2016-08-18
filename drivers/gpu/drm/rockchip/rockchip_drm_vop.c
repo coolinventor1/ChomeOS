@@ -124,6 +124,9 @@ struct vop {
 
 	const struct vop_data *data;
 
+	struct work_struct       psr_work;
+	unsigned int             psr_state;
+
 	uint32_t *regsbak;
 	void __iomem *regs;
 
@@ -906,6 +909,21 @@ static const struct drm_plane_funcs vop_plane_funcs = {
 	.atomic_destroy_state = vop_atomic_plane_destroy_state,
 };
 
+static void rockchip_vop_psr_work(struct work_struct *work)
+{
+	struct vop *vop = container_of(work, typeof(*vop), psr_work);
+	unsigned long flags;
+
+	spin_lock_irqsave(&vop->irq_lock, flags);
+
+	if (vop->psr_state)
+		VOP_CTRL_SET(vop, standby, 1);
+	else
+		VOP_CTRL_SET(vop, standby, 0);
+
+	spin_unlock_irqrestore(&vop->irq_lock, flags);
+}
+
 static int vop_crtc_enable_vblank(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -914,13 +932,16 @@ static int vop_crtc_enable_vblank(struct drm_crtc *crtc)
 	if (WARN_ON(!vop->is_enabled))
 		return -EPERM;
 
+	rockchip_drm_psr_disable(&vop->crtc);
+
 	spin_lock_irqsave(&vop->irq_lock, flags);
 
 	VOP_INTR_SET_TYPE(vop, enable, FS_INTR, 1);
 
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
-	rockchip_drm_psr_disable(&vop->crtc);
+	vop->psr_state = false;
+	schedule_work(&vop->psr_work);
 
 	return 0;
 }
@@ -933,13 +954,16 @@ static void vop_crtc_disable_vblank(struct drm_crtc *crtc)
 	if (WARN_ON(!vop->is_enabled))
 		return;
 
+	rockchip_drm_psr_enable(&vop->crtc);
+
 	spin_lock_irqsave(&vop->irq_lock, flags);
 
 	VOP_INTR_SET_TYPE(vop, enable, FS_INTR, 0);
 
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
-	rockchip_drm_psr_enable(&vop->crtc);
+	vop->psr_state = true;
+	schedule_work(&vop->psr_work);
 }
 
 static void vop_crtc_wait_for_update(struct drm_crtc *crtc)
@@ -1642,6 +1666,9 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 		return ret;
 
 	pm_runtime_enable(&pdev->dev);
+
+	vop->psr_state = false;
+	INIT_WORK(&vop->psr_work, rockchip_vop_psr_work);
 
 	rockchip_drm_psr_disable(&vop->crtc);
 

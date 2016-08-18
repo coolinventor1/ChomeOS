@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_9ee23d94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-18T23:45:31Z",
+      "side": 1,
+      "message": "CHROMIUM: HACK: Reserve VPLL for vop0 (big VOP) for external connectors",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "13d39f426f1ad7af03570d8b9465a5277b7ab043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_3e31e903",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-18T23:45:31Z",
+      "side": 1,
+      "message": "There are a few possible problems with the \u0027normal\u0027 VOP clk tree:\n\n1. At the whim of firmware, it\u0027s possible that VPLL will be initialized\nto something that is a multiple of our chosen pixel clock (like 266666 MHz). At the whim of common clock framework it\u0027s possible that VPLL will be chosen as the parent clock of the little VOP and be used by eDP. Now\nwhen we plug into type C then we\u0027ll want to change VPLL. Common clock\nframework is not currently smart enough to know that it should reparent\nthe little VOP to CPLL / GPLL in this case. Instead the eDP pixel clock\nwill be unexpectedly changed. Note that there are some \"whims\" there,\nbut generally I don\u0027t like relying on un-guaranteed behavior.\n\n2. Even if little vop gets cpll / gpll (YAY), the common clock framework\ncould (on a whim) decide to also point the big VOP to cpll / gpll, maybe\nbecause you plug into a external display that happens to have pixel\nclock that can be made from cpll / gpll. Then you might change your\ndisplay mode. Rather than reparent the big VOP back to vpll, the CCF\nmight (on a whim) decide to change the rate of CPLL / GPLL, which would\nbe a terrible idea. \n\nTo summarize: the CCF has too much \"automatic\"\nbehavior if you\u0027ve got both CLK_SET_RATE_PARENT and you allow\nauto-remuxing (the default).  It\u0027s going to bite us unless we do\nsomething to make sure that only the expected parents are used.\n\nMark dummy for all the PLL which we don\u0027t want to assign to someone.\nThat will give VPLL to big VOP, and give CPLL to little VOP.\n\nAlso: add CLK_SET_RATE_PARENT for the big VOP.  Now that the big VOP controls the VPLL and only the VPLL this is safe to do.  This will allow us to make any pixel clock that even divides a defined PLL rate.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "13d39f426f1ad7af03570d8b9465a5277b7ab043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_5eaf152d",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-18T23:45:31Z",
+      "side": 1,
+      "message": "Either the patch description should mention this or we should split it into a separate patch.",
+      "range": {
+        "startLine": 1166,
+        "startChar": 39,
+        "endLine": 1166,
+        "endChar": 58
+      },
+      "revId": "13d39f426f1ad7af03570d8b9465a5277b7ab043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

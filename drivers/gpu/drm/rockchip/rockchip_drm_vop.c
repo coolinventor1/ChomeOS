@@ -917,6 +917,11 @@ static int vop_crtc_enable_vblank(struct drm_crtc *crtc)
 	if (WARN_ON(!vop->is_enabled))
 		return -EPERM;
 
+//	pm_runtime_get_sync(vop->dev);
+	clk_enable(vop->hclk);
+	clk_enable(vop->dclk);
+	clk_enable(vop->aclk);
+
 	spin_lock_irqsave(&vop->irq_lock, flags);
 
 	VOP_INTR_SET_TYPE(vop, enable, FS_INTR, 1);
@@ -943,6 +948,11 @@ static void vop_crtc_disable_vblank(struct drm_crtc *crtc)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 
 	rockchip_drm_psr_enable(&vop->crtc);
+
+	clk_disable(vop->dclk);
+	clk_disable(vop->aclk);
+	clk_disable(vop->hclk);
+//	pm_runtime_put(vop->dev);
 }
 
 static void vop_crtc_wait_for_update(struct drm_crtc *crtc)

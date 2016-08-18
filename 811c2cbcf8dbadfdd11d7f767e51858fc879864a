@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b0ad3d3_1a015db6",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-18T17:09:32Z",
+      "side": 1,
+      "message": "Srini, 31 frames are part of success pkts and other 1 frame is part of retry pkts. \nIt will not be in failed pkts. These frames will be retried. After 64 retries if it is not success it will be dropped and updated in failed pkts.",
+      "parentUuid": "9b794741_3a12bdb3",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "811c2cbcf8dbadfdd11d7f767e51858fc879864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f39c5b7_88988a0e",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
         "patchSetId": 4

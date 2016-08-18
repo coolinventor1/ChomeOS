@@ -3153,6 +3153,7 @@ int i915_gem_evict_everything(struct drm_device *dev);
 /* belongs in i915_gem_gtt.h */
 static inline void i915_gem_chipset_flush(struct drm_device *dev)
 {
+	wmb();
 	if (INTEL_INFO(dev)->gen < 6)
 		intel_gtt_chipset_flush();
 }

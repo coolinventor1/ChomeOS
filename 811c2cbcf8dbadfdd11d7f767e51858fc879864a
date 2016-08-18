@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b794741_3a12bdb3",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-18T16:31:27Z",
+      "side": 1,
+      "message": "soryy, dont quite understand the logic here.\nif there are non zero success packets and 0 \nfailure packets then the status is  set to IEEE80211_TX_STAT_ACK. Lets say if with in an AMPDU\nof 32 frames, 31 frames succeed and 1 frame fails then the\nIEEE80211_TX_STATS_ACK is not set. is that correct ? isn\u0027t it wrong ?\nThe failed frames will be retried in next AMPDU correct ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "811c2cbcf8dbadfdd11d7f767e51858fc879864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f39c5b7_88988a0e",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/htt_rx.c",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b794741_0e222bb6",
+        "filename": "chromeos/config/armel/chromiumos-ipq40xx.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-18T00:20:29Z",
+      "side": 1,
+      "message": "This is a must have, otherwise we will lost WiFI interface",
+      "revId": "207c5e42d430c2a1e29024ace3cfc203c8e70bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

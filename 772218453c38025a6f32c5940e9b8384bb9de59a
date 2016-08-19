@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_277e78dd",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-19T07:18:18Z",
+      "side": 1,
+      "message": "/*\n * The dfi controller can monitor DDR load. It has an upper and lower threshold\n * for the operating points. Whenever the usage leaves these bounds an event is\n * generated to indicate the DDR frequency should be changed.\n */",
+      "revId": "772218453c38025a6f32c5940e9b8384bb9de59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1309,8 +1309,13 @@ static void mxt_input_touchevent_T100(struct mxt_data *data, u8 *message)
 						 touch_major);
 			}
 		} else {
-			if (event & TOUCH_STATUS_EVENT_UP ||
-					event & TOUCH_STATUS_EVENT_SUP) {
+			if (event & TOUCH_STATUS_EVENT_SUP) {
+				input_mt_slot(input_dev, id);
+				input_report_abs(input_dev,
+						 ABS_MT_PRESSURE, 255);
+				input_sync(data->input_dev);
+			}
+			if (event & TOUCH_STATUS_EVENT_UP) {
 				input_mt_slot(input_dev, id);
 				input_mt_report_slot_state(input_dev,
 							   MT_TOOL_FINGER,

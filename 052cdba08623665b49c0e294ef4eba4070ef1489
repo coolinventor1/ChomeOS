@@ -16,6 +16,24 @@
       "revId": "052cdba08623665b49c0e294ef4eba4070ef1489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b794741_b7d1e304",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-08-19T00:27:51Z",
+      "side": 1,
+      "message": "Hello Grant,\n\nIt is only for EVT3. The gory details can be found at:\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d55698",
+      "parentUuid": "9b794741_c00b8c2e",
+      "revId": "052cdba08623665b49c0e294ef4eba4070ef1489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

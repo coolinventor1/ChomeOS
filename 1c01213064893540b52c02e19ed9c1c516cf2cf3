@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fd0b27_857e610d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T20:44:08Z",
+      "side": 1,
+      "message": "CHROMIUM: net: add SW Shortcut Forwarding Engine",
+      "revId": "1c01213064893540b52c02e19ed9c1c516cf2cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_db720cdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T20:44:08Z",
+      "side": 1,
+      "message": "This is a reasonably good explaination of the functionality - thanks for adding this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 79
+      },
+      "revId": "1c01213064893540b52c02e19ed9c1c516cf2cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_5b315c02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T20:44:08Z",
+      "side": 1,
+      "message": "Please add an exact Reference to the code you started with. Full URL of the git repo, branch name, and SHA1.",
+      "revId": "1c01213064893540b52c02e19ed9c1c516cf2cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_1b1bd488",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T20:44:08Z",
+      "side": 1,
+      "message": "BUG\u003dchrome-os-partner:56410",
+      "revId": "1c01213064893540b52c02e19ed9c1c516cf2cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08fd0b27_bb23c0a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-08-19T20:44:08Z",
+      "side": 1,
+      "message": "TEST\u003d\u003ccommand lines or list of test suites run and which HW it was run on - DK04 is close enough.\u003e\n\ne.g. This is what I did for https://chromium-review.googlesource.com/#/c/372021/:\n\nTEST\u003d../platform/ap-daemons/autotest/tools/run_lab_test.py --board\u003dgale \\\n\t--pool\u003dwifi suite:jetstream_sanity\n\nYou will likely have run a different test suite at QCA. I just want to know the name of the tests and/or full suite. \n\nIncluding this line implies (a) you have test results that you can share the logs of in email (perhaps only under NDA) and (b) the logs show the tests all passed.",
+      "revId": "1c01213064893540b52c02e19ed9c1c516cf2cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

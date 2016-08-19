@@ -859,7 +859,7 @@ ap_i2c_audio: &i2c8 {
 };
 
 &vopl {
-	status = "okay";
+	status = "disabled";
 	assigned-clocks = <&cru ACLK_VOP1>, <&cru HCLK_VOP1>;
 	assigned-clock-rates = <400000000>, <200000000>;
 };

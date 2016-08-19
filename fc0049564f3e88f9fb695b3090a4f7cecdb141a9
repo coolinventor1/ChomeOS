@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ccd355_4ce67f42",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-19T22:56:41Z",
+      "side": 1,
+      "message": "It turns out that pinctrl seems to assert this hog at suspend time even though another user has claimed it.  :(\n\nIf we decide to have a pinctrl sleep state like this we\u0027ll have to resolve.",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 902,
+        "endChar": 22
+      },
+      "revId": "fc0049564f3e88f9fb695b3090a4f7cecdb141a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_ccd90f80",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-19T22:56:41Z",
+      "side": 1,
+      "message": "Turns out that we can turn off pp1800_audio like this, but things seem unhappy with pp1500 / pp3000.\n\nProbably this is because, as caxu@ said, these lines go to the UART and I have serial console enabled. Possibly things would work without serial console???\n\n...but given the limitations, going to ATF might make sense after all.  :(",
+      "range": {
+        "startLine": 904,
+        "startChar": 0,
+        "endLine": 907,
+        "endChar": 18
+      },
+      "revId": "fc0049564f3e88f9fb695b3090a4f7cecdb141a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

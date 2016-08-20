@@ -615,7 +615,6 @@ static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
 			mode |= MODE_DFP_USB;
 	}
 
-
 	ret = extcon_get_property(edev, id, EXTCON_PROP_USB_TYPEC_POLARITY,
 				  &property);
 	if (ret) {
@@ -644,10 +643,9 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 		goto unlock_ret;
 	}
 
-	if (!(new_mode & (MODE_DFP_USB | MODE_UFP_USB))) {
-		ret = -ENODEV;
+	/* DP-only mode; fall back to USB2 */
+	if (!(new_mode & (MODE_DFP_USB | MODE_UFP_USB)))
 		goto unlock_ret;
-	}
 
 	if (tcphy->mode == new_mode)
 		goto unlock_ret;

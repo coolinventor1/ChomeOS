@@ -1202,6 +1202,33 @@ err_aclk_pcie:
 	return err;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int rockchip_pcie_suspend(struct device *dev)
+{
+	struct rockchip_pcie_port *port = dev_get_drvdata(dev);
+
+	/* in case devices caused the electric leakage */
+	gpiod_direction_input(port->ep_gpio);
+
+	return 0;
+}
+
+static int rockchip_pcie_resume(struct device *dev)
+{
+	struct rockchip_pcie_port *port = dev_get_drvdata(dev);
+
+	/* restore the state */
+	gpiod_direction_output(port->ep_gpio, 1);
+
+	return 0;
+}
+#endif
+
+static const struct dev_pm_ops rockchip_pcie_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend, rockchip_pcie_resume)
+};
+
+
 static const struct of_device_id rockchip_pcie_of_match[] = {
 	{ .compatible = "rockchip,rk3399-pcie", },
 	{}
@@ -1211,6 +1238,7 @@ static struct platform_driver rockchip_pcie_driver = {
 	.driver = {
 		.name = "rockchip-pcie",
 		.of_match_table = rockchip_pcie_of_match,
+		.pm = &rockchip_pcie_pm_ops,
 	},
 	.probe = rockchip_pcie_probe,
 

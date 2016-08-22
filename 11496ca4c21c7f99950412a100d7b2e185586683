@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ac3770_6546e62d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 64
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-22T05:57:09Z",
+      "side": 1,
+      "message": "checkpatch.pl: use tabs where possible.",
+      "revId": "11496ca4c21c7f99950412a100d7b2e185586683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

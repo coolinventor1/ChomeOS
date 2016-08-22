@@ -1584,11 +1584,23 @@ static int pl330_update(struct pl330_dmac *pl330)
 	unsigned long flags;
 	void __iomem *regs;
 	u32 val;
-	int id, ev, ret = 0;
+	int i, id, ev, ret = 0;
 
 	regs = pl330->base;
 
-	spin_lock_irqsave(&pl330->lock, flags);
+	local_irq_save(flags);
+
+	for (i = 0; i < pl330->pcfg.num_chan; i++) {
+		struct pl330_thread *thrd;
+		struct dma_pl330_chan *pch;
+
+		thrd = &pl330->channels[i];
+		pch = get_dma_channel(pl330, thrd);
+		if (pch)
+			spin_lock(&pch->lock);
+	}
+
+	spin_lock(&pl330->lock);
 
 	val = readl(regs + FSM) & 0x1;
 	if (val)
@@ -1620,6 +1632,15 @@ static int pl330_update(struct pl330_dmac *pl330)
 		dev_err(pl330->ddma.dev, "%s:%d Unexpected!\n", __func__,
 			__LINE__);
 		ret = 1;
+		for (i = 0; i < pl330->pcfg.num_chan; i++) {
+			struct pl330_thread *thrd;
+			struct dma_pl330_chan *pch;
+
+			thrd = &pl330->channels[i];
+			pch = get_dma_channel(pl330, thrd);
+			if (pch)
+				spin_lock(&pch->lock);
+		}
 		goto updt_exit;
 	}
 
@@ -1640,8 +1661,6 @@ static int pl330_update(struct pl330_dmac *pl330)
 
 			thrd = &pl330->channels[id];
 			pch = get_dma_channel(pl330, thrd);
-			if (pch)
-				spin_lock_irqsave(&pch->lock, flags);
 
 			active = thrd->req_running;
 			if (active == -1) /* Aborted */
@@ -1656,7 +1675,7 @@ static int pl330_update(struct pl330_dmac *pl330)
 			/* Get going again ASAP */
 			_start(thrd);
 			if (pch)
-				spin_unlock_irqrestore(&pch->lock, flags);
+				spin_unlock(&pch->lock);
 
 			/* For now, just make a list of callbacks to be done */
 			list_add_tail(&descdone->rqd, &pl330->req_done);

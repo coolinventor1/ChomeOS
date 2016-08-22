@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "c8ccd355_666fd22e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T17:46:06Z",
+      "side": 1,
+      "message": "FIXUP: normally references the original commit (I think). Brian ?",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_0615ae98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T17:46:06Z",
+      "side": 1,
+      "message": "Should have BUG\u003d and TEST\u003d here.",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ccd355_9b27b75e",
         "filename": "drivers/phy/phy-rockchip-typec.c",
         "patchSetId": 1

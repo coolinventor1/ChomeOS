@@ -52,6 +52,24 @@
       "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_60833ab5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-22T02:57:37Z",
+      "side": 1,
+      "message": "I suspect a lot of the complexity will go away if we reach a point where all devices on \u003e\u003d3.14 are running ARC, because then we can remove the android_test USE flag entirely.",
+      "parentUuid": "e8ac3770_4582ca69",
+      "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

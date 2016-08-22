@@ -194,6 +194,7 @@ struct tcpm_port {
 	enum tcpm_state prev_state;
 	enum tcpm_state state;
 	enum tcpm_state delayed_state;
+	enum tcpm_state saved_delayed_state;
 	unsigned long delayed_runtime;
 	unsigned long delay_ms;
 
@@ -680,18 +681,41 @@ static int tcpm_pd_send_sink_caps(struct tcpm_port *port)
 static void tcpm_set_state(struct tcpm_port *port, enum tcpm_state state,
 			   unsigned int delay_ms)
 {
-	if (delay_ms) {
+	unsigned int real_delay_ms = delay_ms;
+
+	/*
+	 * If reverting to a previous delayed state, use the
+	 * previous timeout.
+	 */
+	if (port->saved_delayed_state == state &&
+	    port->delay_ms == delay_ms) {
+		if (time_is_after_jiffies(port->delayed_runtime))
+			real_delay_ms = jiffies_to_msecs(port->delayed_runtime -
+							 jiffies);
+		else
+			real_delay_ms = 0;
+	}
+
+	if (real_delay_ms) {
 		tcpm_log(port, "pending state change %s -> %s @ %u ms",
 			 tcpm_states[port->state], tcpm_states[state],
-			 delay_ms);
+			 real_delay_ms);
+		port->saved_delayed_state = INVALID_STATE;
 		port->delayed_state = state;
 		mod_delayed_work(port->wq, &port->state_machine,
-				 msecs_to_jiffies(delay_ms));
-		port->delayed_runtime = jiffies + msecs_to_jiffies(delay_ms);
+				 msecs_to_jiffies(real_delay_ms));
+		port->delayed_runtime = jiffies +
+					msecs_to_jiffies(real_delay_ms);
 		port->delay_ms = delay_ms;
 	} else {
 		tcpm_log(port, "state change %s -> %s",
 			 tcpm_states[port->state], tcpm_states[state]);
+		/*
+		 * If the new state matches the old state, save a previous
+		 * delayed state to be able to use its old timeout.
+		 */
+		if (state == port->state)
+			port->saved_delayed_state = port->delayed_state;
 		port->delayed_state = INVALID_STATE;
 		port->prev_state = port->state;
 		port->state = state;

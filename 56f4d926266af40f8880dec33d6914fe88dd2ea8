@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c863f325_f7ceba2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-22T20:38:31Z",
+      "side": 1,
+      "message": "william send me a patch for USB3 RX, I think that patch should merge in this one.",
+      "parentUuid": "08fd0b27_0f182a88",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ccd355_0615ae98",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

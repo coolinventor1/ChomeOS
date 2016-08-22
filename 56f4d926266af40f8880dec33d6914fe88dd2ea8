@@ -194,6 +194,24 @@
       "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_3f2cafaf",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-22T23:43:32Z",
+      "side": 1,
+      "message": "A Dock plugged, the extcon send 2 steps notification: 1) DFP; 2)DFP + DP, and super speed property.\nAt 1st step, it is not USB3 mode, only usb2 mode, at this case, if return 0 and do nothing here, the USB3 controller will think this phy is ON, and un-reset the OTG_RST.\nAt 2nd step, the DP_power_on start to init the PHY, but the USB3 PIPE might be timeout, since the OTG_RST has been release.",
+      "parentUuid": "c863f325_d7ff3e93",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

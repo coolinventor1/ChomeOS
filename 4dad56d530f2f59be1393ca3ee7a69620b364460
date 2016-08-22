@@ -34,6 +34,24 @@
       "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8ac3770_4582ca69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-08-22T02:54:23Z",
+      "side": 1,
+      "message": "Ok. This kind of config option mixing between the ebuild and chromeos/config seems quite messy. Anyway...",
+      "parentUuid": "c8ccd355_a0e5a29f",
+      "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "08fd0b27_0f182a88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-22T17:52:13Z",
+      "side": 1,
+      "message": "I think this one isn\u0027t extremely formal. But it probably is best to have the subject line be:\n\n  \"FIXUP: \u003coriginal commit subject in this repo\"\n\nso:\n\n  \"FIXUP: FROMLIST: phy: Add USB Type-C PHY driver for rk3399\"\n\nand then write out the commit message as verbosely as you\u0027d like. So include any description of bug fixes or other sorts of edits/mistakes you\u0027d like. (And of course, include the patchwork link, like you did already.)",
+      "parentUuid": "c8ccd355_666fd22e",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ccd355_0615ae98",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

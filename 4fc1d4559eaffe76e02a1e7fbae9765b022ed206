@@ -22,6 +22,30 @@
       "revId": "4fc1d4559eaffe76e02a1e7fbae9765b022ed206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8ac3770_05985273",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1121209
+      },
+      "writtenOn": "2016-08-22T07:47:44Z",
+      "side": 1,
+      "message": "Although in current case the P1.0x6B value is 0x04, we are not sure if it\u0027s always 0x04. But always print this value indeed provide us some information for debug if we encounter problem.",
+      "parentUuid": "e8ac3770_8575225e",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 48
+      },
+      "revId": "4fc1d4559eaffe76e02a1e7fbae9765b022ed206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

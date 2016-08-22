@@ -34,6 +34,24 @@
       "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_26feaa56",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T17:44:35Z",
+      "side": 1,
+      "message": "2) may have an interesting side effect: CableMatters 201014-BLK reports mux\u003d0 from the EC, but a USB3 flash drive connects in SuperSpeed (USB3) mode. So maybe it isn\u0027t entirely unnecessary.\n\nMaybe rename tcphy_cfg_usb_pll() to tcphy_cfg_usb3_pll() ? Just a thought; not sure if it is worth it.",
+      "parentUuid": "c8ccd355_a6c85a53",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

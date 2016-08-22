@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ac3770_c591da4e",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-22T08:13:25Z",
+      "side": 1,
+      "message": "can we use clamp here?\nhttp://lxr.free-electrons.com/source/include/linux/kernel.h#L773",
+      "revId": "fceec2c4bba2433d2e52dac5f243d4d6fd5255bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8ac3770_48a09f8b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vpu_hw_h264e.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-22T08:13:25Z",
+      "side": 1,
+      "message": "Out of curiosity. Why it is 464 instead of 460?",
+      "range": {
+        "startLine": 740,
+        "startChar": 20,
+        "endLine": 740,
+        "endChar": 23
+      },
+      "revId": "fceec2c4bba2433d2e52dac5f243d4d6fd5255bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_a0e5a29f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-22T02:51:08Z",
+      "side": 1,
+      "message": "I think the eclass is skipping the dependency checks?  Testing on a standard upstream tree:\n\nNETFILTER_XT_TARGET_CONNMARK depends on NF_CONNTRACK.  If I set NF_CONNTRACK\u003dm and set NETFILTER_XT_TARGET_CONNMARK\u003dy then run `make oldconfig`, the Kconfig system sets NETFILTER_XT_TARGET_CONNMARK\u003dm automatically.\n\nIt looks like this dependency resolution doesn\u0027t happen in the scripted builds.\n\nBesides:\n\n - We want the IPv4 and IPv6 options to use consistent settings.\n - We don\u0027t want qtaguid to be a module.\n - We probably don\u0027t want to handle 4.4 differently from 3.14 and 3.18.",
+      "parentUuid": "e8ac3770_256a2ebb",
+      "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

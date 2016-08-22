@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68bbe7d1_7fa9c724",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": ".. has two PLL clocks.",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_3f5aef5e",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": "3 working modes: ...",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_7f64671d",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": ", both PLLs need to be initialized. This allows the PHY to switch between USB3 ...",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_9f685bf2",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": "In the DP only mode, only the DP PLL needs to be powered on, and the 4 lanes are all used for DP.",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_bf651f19",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": "gets ... decides which mode to select:",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_3f410f6b",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": "... supports normal and flip orientation. The ...",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68bbe7d1_1f27ebcd",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-22T23:44:43Z",
+      "side": 1,
+      "message": "is reported by the EXTCON_PROP_USB_TYPEC_POLARITY property: true is ...",
+      "revId": "f1794b344e5045e5cdf46317a30d06146292a179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

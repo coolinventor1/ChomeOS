@@ -16,6 +16,24 @@
       "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8ccd355_a6c85a53",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-08-22T17:39:29Z",
+      "side": 1,
+      "message": "1. DP only mode, do not do anything about this USB3 phy is fine, tcphy_cfg_usb_pll is for USB3 only, so I think it is coeerct.\n2. USB2 only mode(without DP), do these usb3 phy init process, will not hurt anybody, but unnecessary. maybe the tcphy_get_mode should return 0, at USB2 mode.",
+      "parentUuid": "c8ccd355_9b27b75e",
+      "revId": "56f4d926266af40f8880dec33d6914fe88dd2ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

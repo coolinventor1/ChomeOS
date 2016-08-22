@@ -70,6 +70,24 @@
       "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "481e23a7_c8c5cf3a",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-08-22T20:58:43Z",
+      "side": 1,
+      "message": "From workqueue.h:\n\"This puts a job in the kernel-global workqueue if it was not already queued and leaves it in the same position on the kernel-global workqueue otherwise.\"\n\nSo I don\u0027t think it\u0027s possible to have 2 concurrent workers",
+      "parentUuid": "9b794741_cb6bb51d",
+      "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

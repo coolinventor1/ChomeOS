@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ac3770_256a2ebb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-08-22T02:35:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we fix the Kconfig file instead?",
+      "revId": "4dad56d530f2f59be1393ca3ee7a69620b364460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

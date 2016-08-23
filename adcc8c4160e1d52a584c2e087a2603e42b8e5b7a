@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68c76782_f96e7730",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4954,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-08-23T11:08:44Z",
+      "side": 1,
+      "message": "Change the cpumask_xor into a cpumask_andnot() instead:\n\n    cpumask_andnot(\u0026visit_cpus, \u0026visit_cpus, \n    \t\t   sched_group_cpus(sg));",
+      "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

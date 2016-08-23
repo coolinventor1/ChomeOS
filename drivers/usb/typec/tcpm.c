@@ -2155,9 +2155,11 @@ static void run_state_machine(struct tcpm_port *port)
 			tcpm_set_state(port, SNK_ATTACHED, 0);
 			break;
 		}
-		if (tcpm_port_is_disconnected(port))
+		if (tcpm_port_is_disconnected(port)) {
 			tcpm_set_state(port, SNK_UNATTACHED,
 				       PD_T_PD_DEBOUNCE);
+			break;
+		}
 		if (tcpm_port_is_source(port))
 			tcpm_set_state(port, SRC_ATTACHED, 0);
 		/* XXX Are we supposed to stay in this state ? */
@@ -2556,6 +2558,7 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 			    enum typec_cc_status cc2)
 {
 	enum typec_cc_status old_cc1, old_cc2;
+	enum tcpm_state new_state;
 
 	old_cc1 = port->cc1;
 	old_cc2 = port->cc2;
@@ -2600,10 +2603,27 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
 		break;
 	case SNK_ATTACH_WAIT:
-		tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
+		if ((port->cc1 == TYPEC_CC_OPEN &&
+		     port->cc2 != TYPEC_CC_OPEN) ||
+		    (port->cc1 != TYPEC_CC_OPEN &&
+		     port->cc2 == TYPEC_CC_OPEN))
+			new_state = SNK_DEBOUNCED;
+		else if (tcpm_port_is_disconnected(port))
+			new_state = SNK_UNATTACHED;
+		else
+			break;
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
 		break;
 	case SNK_DEBOUNCED:
-		tcpm_set_state(port, SNK_DEBOUNCED, 0);
+		if (tcpm_port_is_disconnected(port))
+			new_state = SNK_UNATTACHED;
+		else if (port->vbus_present)
+			new_state = tcpm_try_src(port) ? SRC_TRY : SNK_ATTACHED;
+		else
+			new_state = SNK_UNATTACHED;
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SNK_DEBOUNCED, 0);
 		break;
 	case SNK_READY:
 		if (tcpm_port_is_disconnected(port))
@@ -2641,13 +2661,28 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 	case SNK_DISCOVERY_DEBOUNCE:
 		break;
 
-	case SNK_TRY_WAIT:
 	case SRC_TRYWAIT:
-		/*
-		 * CC state change while waiting for debounce to next state.
-		 * Revert to originating state and let state machine handle it.
-		 */
-		tcpm_set_state(port, port->state, 0);
+		/* Hand over to state machine if needed */
+		if (!port->vbus_present && tcpm_port_is_source(port))
+			new_state = SRC_ATTACHED;
+		else
+			new_state = SRC_TRYWAIT_UNATTACHED;
+
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SRC_TRYWAIT, 0);
+		break;
+	case SNK_TRY_WAIT:
+		if (port->vbus_present && tcpm_port_is_sink(port)) {
+			tcpm_set_state(port, SNK_ATTACHED, 0);
+			break;
+		}
+		if (!tcpm_port_is_sink(port))
+			new_state = SRC_TRYWAIT;
+		else
+			new_state = SRC_TRYWAIT_UNATTACHED;
+
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SNK_TRY_WAIT, 0);
 		break;
 
 	case SRC_TRY:
@@ -2657,7 +2692,17 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 		tcpm_set_state(port, SRC_TRY, 0);
 		break;
 	case SNK_TRYWAIT_DEBOUNCE:
-		tcpm_set_state(port, SNK_TRYWAIT_DEBOUNCE, 0);
+		if (port->vbus_present) {
+			tcpm_set_state(port, SNK_ATTACHED, 0);
+			break;
+		}
+		if (tcpm_port_is_source(port)) {
+			tcpm_set_state(port, SRC_ATTACHED, 0);
+			break;
+		}
+		if (tcpm_port_is_disconnected(port) &&
+		    port->delayed_state != SNK_UNATTACHED)
+			tcpm_set_state(port, SNK_TRYWAIT_DEBOUNCE, 0);
 		break;
 
 	case PR_SWAP_SNK_SRC_SINK_OFF:
@@ -2678,6 +2723,8 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 
 static void _tcpm_pd_vbus_on(struct tcpm_port *port)
 {
+	enum tcpm_state new_state;
+
 	tcpm_log_force(port, "VBUS on");
 	port->vbus_present = true;
 	switch (port->state) {
@@ -2706,15 +2753,24 @@ static void _tcpm_pd_vbus_on(struct tcpm_port *port)
 	case SNK_TRY:
 		/* Do nothing, waiting for timeout */
 		break;
-	case SNK_TRY_WAIT:
 	case SRC_TRYWAIT:
-		/*
-		 * vbus change while waiting for debounce to next state.
-		 * Revert to originating state and let state machine handle it.
-		 */
-		tcpm_set_state(port, port->state, 0);
+		/* Hand over to state machine if needed */
+		if (port->delayed_state != SRC_TRYWAIT_UNATTACHED)
+			tcpm_set_state(port, SRC_TRYWAIT, 0);
 		break;
+	case SNK_TRY_WAIT:
+		if (tcpm_port_is_sink(port)) {
+			tcpm_set_state(port, SNK_ATTACHED, 0);
+			break;
+		}
+		if (!tcpm_port_is_sink(port))
+			new_state = SRC_TRYWAIT;
+		else
+			new_state = SRC_TRYWAIT_UNATTACHED;
 
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SNK_TRY_WAIT, 0);
+		break;
 	case SNK_TRYWAIT:
 		tcpm_set_state(port, SNK_TRYWAIT_VBUS, 0);
 		break;
@@ -2726,6 +2782,8 @@ static void _tcpm_pd_vbus_on(struct tcpm_port *port)
 
 static void _tcpm_pd_vbus_off(struct tcpm_port *port)
 {
+	enum tcpm_state new_state;
+
 	tcpm_log_force(port, "VBUS off");
 	port->vbus_present = false;
 	port->vbus_never_low = false;
@@ -2742,15 +2800,24 @@ static void _tcpm_pd_vbus_off(struct tcpm_port *port)
 	case SNK_TRY:
 		/* Do nothing, waiting for timeout */
 		break;
-	case SNK_TRY_WAIT:
 	case SRC_TRYWAIT:
-		/*
-		 * vbus change while waiting for debounce to next state.
-		 * Revert to originating state and let state machine handle it.
-		 */
-		tcpm_set_state(port, port->state, 0);
+		/* Hand over to state machine if needed */
+		if (tcpm_port_is_source(port))
+			new_state = SRC_ATTACHED;
+		else
+			new_state = SRC_TRYWAIT_UNATTACHED;
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SRC_TRYWAIT, 0);
 		break;
+	case SNK_TRY_WAIT:
+		if (!tcpm_port_is_sink(port))
+			new_state = SRC_TRYWAIT;
+		else
+			new_state = SRC_TRYWAIT_UNATTACHED;
 
+		if (new_state != port->delayed_state)
+			tcpm_set_state(port, SNK_TRY_WAIT, 0);
+		break;
 	case SNK_TRYWAIT_VBUS:
 		tcpm_set_state(port, SNK_TRYWAIT, 0);
 		break;

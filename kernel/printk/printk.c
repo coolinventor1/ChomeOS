@@ -55,9 +55,28 @@
 #include "console_cmdline.h"
 #include "braille.h"
 
-#ifdef CONFIG_EARLY_PRINTK_DIRECT
 extern void printascii(char *);
-#endif
+
+#define UART_BASE	0xde000000
+#define LSR		0x5
+#define   LSR_THRE	0x20
+
+int can_transmit(void)
+{
+	return readl((volatile void *)(UART_BASE + 4 * LSR)) & LSR_THRE;
+}
+
+void printascii(char *buff)
+{
+	volatile void *addr = (void *)UART_BASE;
+	int i = 0;
+	while ((buff[i] != '\0') && (i != 5000)) {
+		if (can_transmit()) {
+			writeb(buff[i], addr);
+			i++;
+		}
+	}
+}
 
 int console_printk[4] = {
 	CONSOLE_LOGLEVEL_DEFAULT,	/* console_loglevel */
@@ -1758,9 +1777,7 @@ asmlinkage int vprintk_emit(int facility, int level,
 		}
 	}
 
-#ifdef CONFIG_EARLY_PRINTK_DIRECT
 	printascii(text);
-#endif
 
 	if (level == LOGLEVEL_DEFAULT)
 		level = default_message_loglevel;

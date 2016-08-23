@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6889273e_49d2a1cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119560
+      },
+      "writtenOn": "2016-08-23T03:39:38Z",
+      "side": 1,
+      "message": "should be 59e21e3d00e6, i.e. eff4677e9fb9 depends on 59e21e3d00e6, will correct it\n\nharrypan@BM6675:~/linux$ git show 59e21e3d00e6 --stat\ncommit 59e21e3d00e6bc23186763c3e0bf11baf8924124\nAuthor: Borislav Petkov \u003cbp@suse.de\u003e\nDate:   Mon Apr 4 22:24:59 2016 +0200\n\n    x86/cpufeature: Replace cpu_has_tsc with boot_cpu_has() usage\n    \n    Signed-off-by: Borislav Petkov \u003cbp@suse.de\u003e\n\u003csnip\u003e\n    Link: http://lkml.kernel.org/r/1459801503-15600-7-git-send-email-bp@alien8.de\n    Signed-off-by: Ingo Molnar \u003cmingo@kernel.org\u003e\n\n arch/x86/include/asm/cpufeature.h |  1 -\n arch/x86/include/asm/tsc.h        |  2 +-\n arch/x86/kernel/apic/apic.c       | 10 +++++-----\n arch/x86/kernel/cpu/common.c      |  2 +-\n arch/x86/kernel/tsc.c             | 12 ++++++------\n drivers/input/joystick/analog.c   |  6 +++---\n drivers/net/hamradio/baycom_epp.c |  8 ++++----\n 7 files changed, 20 insertions(+), 21 deletions(-)",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "e1ea6f75f54d439f9f00e1b549c28b0e1f97a09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

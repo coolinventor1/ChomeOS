@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683a0757_8ae92f7e",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-23T20:45:52Z",
+      "side": 1,
+      "message": "This does not work as intended. If a device is already connected, rockchip_otg_extcon_work() won\u0027t do anything due to the code in line 828, and the device won\u0027t be activated at boot. I see this a lot with a Type-C Ethernet adapter. If this happens, the \"USB HOST connected\" message is seen at boot time, but \"rockchip_otg_extcon_work : 851\" is missing.",
+      "revId": "6523b769dd8b178591bd67b390b3934d1e66a120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -44,6 +44,8 @@ struct pwm_regulator_data {
 	struct regulator_ops ops;
 
 	int state;
+
+	unsigned int settle_us;
 };
 
 struct pwm_voltages {
@@ -138,6 +140,16 @@ static int pwm_regulator_is_enabled(struct regulator_dev *dev)
 	return pwm_is_enabled(drvdata->pwm);
 }
 
+//static const char *rdev_get_name(struct regulator_dev *rdev)
+//{
+//	if (rdev->constraints && rdev->constraints->name)
+//		return rdev->constraints->name;
+//	else if (rdev->desc->name)
+//		return rdev->desc->name;
+//	else
+//		return "";
+//}
+
 static int pwm_regulator_get_voltage(struct regulator_dev *rdev)
 {
 	struct pwm_regulator_data *drvdata = rdev_get_drvdata(rdev);
@@ -168,24 +180,22 @@ static int pwm_regulator_get_voltage(struct regulator_dev *rdev)
 	return voltage + min_uV;
 }
 
-static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
-				     int req_min_uV, int req_max_uV,
-				     unsigned int *selector)
+static int _pwm_regulator_set_voltage(struct regulator_dev *rdev, int req_uV)
 {
 	struct pwm_regulator_data *drvdata = rdev_get_drvdata(rdev);
 	unsigned int min_uV_duty = drvdata->continuous.min_uV_dutycycle;
 	unsigned int max_uV_duty = drvdata->continuous.max_uV_dutycycle;
 	unsigned int duty_unit = drvdata->continuous.dutycycle_unit;
-	unsigned int ramp_delay = rdev->constraints->ramp_delay;
 	int min_uV = rdev->constraints->min_uV;
 	int max_uV = rdev->constraints->max_uV;
 	int diff_uV = max_uV - min_uV;
 	struct pwm_state pstate;
 	unsigned int diff_duty;
 	unsigned int dutycycle;
-	int old_uV = pwm_regulator_get_voltage(rdev);
 	int ret;
 
+//	pr_info("%s ...to %d uV\n", rdev_get_name(rdev), req_uV);
+	
 	pwm_prepare_new_state(drvdata->pwm, &pstate);
 
 	if (max_uV_duty < min_uV_duty)
@@ -193,7 +203,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	else
 		diff_duty = max_uV_duty - min_uV_duty;
 
-	dutycycle = DIV_ROUND_CLOSEST_ULL((u64)(req_min_uV - min_uV) *
+	dutycycle = DIV_ROUND_CLOSEST_ULL((u64)(req_uV - min_uV) *
 					  diff_duty,
 					  diff_uV);
 
@@ -210,14 +220,83 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 		return ret;
 	}
 
-	if (ramp_delay == 0)
-		return 0;
-
-	/* Ramp delay is in uV/uS. Adjust to uS and delay */
-	ramp_delay = DIV_ROUND_UP(abs(req_min_uV - old_uV), ramp_delay);
-	usleep_range(ramp_delay, ramp_delay + DIV_ROUND_UP(ramp_delay, 10));
-
 	return 0;
+}
+
+static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
+				     int req_min_uV, int req_max_uV,
+				     unsigned int *selector)
+{
+	struct pwm_regulator_data *drvdata = rdev_get_drvdata(rdev);
+	unsigned int ramp_delay = rdev->constraints->ramp_delay;
+	unsigned int settle_us = drvdata->settle_us;
+	unsigned int num_steps = 1;
+	unsigned int delay_us = 0;
+	unsigned int step_us;
+	int step_uV = 0;
+	int i;
+	int old_uV = 0;
+	int ret;
+
+//	pr_info("%s Want %d uV => %d uV (%d us)\n", rdev_get_name(rdev), pwm_regulator_get_voltage(rdev), req_min_uV, settle_us);
+	
+	/*
+	 * settle_us w/ no ramp_delay - set PWM, regulator will be
+	 * ready in settle_us no matter how big the jump.
+	 *
+	 * ramp_delay w/ no settle_us - set PWM, delay based on how
+	 * big the jump and regulator will be ready.
+	 *
+	 * both ramp_delay and settle_us - Figure out how long to ramp
+	 * and divide into steps.
+	 *   like: 1334 uV / uS ramp delay
+	 *          150 uS settle_us
+	 *       400000 uV change
+	 *
+	 *   total ramp time will be (400000 uV / (1333 uV / uS))
+	 *   ...or 300 uS
+	 *   ...so 2 steps
+	 *
+	 *   like: 1334 uV / uS ramp delay
+	 *          150 uS settle_us
+	 *       300000 uV change
+	 *
+	 *   total ramp time will be (300000 uV / (1333 uV / uS))
+	 *   ...or 225 uS
+	 *   ...so 2 steps (rounding up)
+	 */
+	if (ramp_delay) {
+		int change_uV;
+
+		old_uV = pwm_regulator_get_voltage(rdev);
+		change_uV = req_min_uV - old_uV;
+		delay_us = DIV_ROUND_UP(abs(change_uV), ramp_delay);
+		
+		if (settle_us) {
+			num_steps = DIV_ROUND_UP(delay_us, settle_us);
+			step_uV = DIV_ROUND_UP(change_uV, (int)num_steps);
+
+			delay_us = settle_us * num_steps;
+		}
+	} else if (settle_us) {
+		delay_us = settle_us;
+	}
+
+	step_us = DIV_ROUND_UP(delay_us, num_steps);
+	for (i = 1; i < num_steps; i++) {
+		/* old_uV and step_uV are non-zero if num_steps != 1 */
+		_pwm_regulator_set_voltage(rdev, old_uV + i * step_uV);
+		//pr_info("%s ...delay %d us\n", rdev_get_name(rdev), step_us);
+		usleep_range(step_us, step_us + DIV_ROUND_UP(step_us, 10));
+	}
+	
+	ret = _pwm_regulator_set_voltage(rdev, req_min_uV);
+	if (step_us) {
+		//pr_info("%s ...delay %d us\n", rdev_get_name(rdev), step_us);
+		usleep_range(step_us, step_us + DIV_ROUND_UP(step_us, 10));
+	}
+
+	return ret;
 }
 
 static struct regulator_ops pwm_regulator_voltage_table_ops = {
@@ -319,6 +398,7 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 	struct regulator_dev *regulator;
 	struct regulator_config config = { };
 	struct device_node *np = pdev->dev.of_node;
+	u32 pval;
 	int ret;
 
 	if (!np) {
@@ -343,6 +423,9 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 					       &drvdata->desc);
 	if (!init_data)
 		return -ENOMEM;
+
+        if (!of_property_read_u32(np, "pwm-regulator-settle-us", &pval))
+		drvdata->settle_us = pval;
 
 	config.of_node = np;
 	config.dev = &pdev->dev;

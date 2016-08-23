@@ -188,8 +188,8 @@
 		regulator-min-microvolt = <798600>;
 		regulator-max-microvolt = <1305700>;
 
-		// TODO: scope; change driver to ramp slower too?
-		regulator-ramp-delay = <6000>;
+		regulator-ramp-delay = <1500>;
+		pwm-regulator-settle-us = <200>;
 
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
@@ -210,8 +210,8 @@
 		regulator-min-microvolt = <799700>;
 		regulator-max-microvolt = <1300200>;
 
-		// TODO: scope; change driver to ramp slower too?
-		regulator-ramp-delay = <6000>;
+		regulator-ramp-delay = <1500>;
+		pwm-regulator-settle-us = <200>;
 
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
@@ -233,7 +233,8 @@
 		regulator-max-microvolt = <1213900>;
 
 		// TODO: scope; change driver to ramp slower too?
-		regulator-ramp-delay = <6000>;
+		regulator-ramp-delay = <1500>;
+		pwm-regulator-settle-us = <200>;
 
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;
@@ -255,7 +256,8 @@
 		regulator-max-microvolt = <1050700>;
 
 		// TODO: scope; change driver to ramp slower too?
-		regulator-ramp-delay = <6000>;
+		regulator-ramp-delay = <1500>;
+		pwm-regulator-settle-us = <100>;
 
 		pwm-supply = <&ppvar_sys>;
 		pwm-dutycycle-range = <100 0>;

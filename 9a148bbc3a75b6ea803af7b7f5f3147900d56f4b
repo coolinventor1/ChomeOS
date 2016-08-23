@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6889273e_e95515f8",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-08-23T07:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ac3770_05c61273",
+      "revId": "9a148bbc3a75b6ea803af7b7f5f3147900d56f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8ac3770_25cb0e7c",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
         "patchSetId": 65
@@ -30,6 +48,30 @@
       "writtenOn": "2016-08-22T07:28:37Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 244,
+        "startChar": 35,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "9a148bbc3a75b6ea803af7b7f5f3147900d56f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6889273e_09826968",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-08-23T07:25:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8ac3770_25cb0e7c",
       "range": {
         "startLine": 244,
         "startChar": 35,

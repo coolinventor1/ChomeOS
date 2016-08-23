@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68bbe7d1_9303f468",
+        "filename": "arch/x86/kernel/tsc_msr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-08-23T13:38:30Z",
+      "side": 1,
+      "message": "errant tab",
+      "range": {
+        "startLine": 61,
+        "startChar": 64,
+        "endLine": 61,
+        "endChar": 65
+      },
+      "revId": "aef177960187059b3c23530a12d97f58d95fdc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

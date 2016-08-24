@@ -46,6 +46,30 @@
       "revId": "edb9160fbda77c28b67e4a17082220ce2f7c1a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8fa13f2_7f97ab38",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4952,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-08-24T18:37:15Z",
+      "side": 1,
+      "message": "That will up to the following function.\nif (cpumask_equal(sched_group_cpus(sg), sched_group_cpus(eenv-\u003esg_top)))\n\t\t\t\t\t\ngoto next_cpu;\n\n\nWhen the device is per cpu, that will go next cpu. Although I put it _before_ next_cpu label, that should fix the issue. That should be a noop if we put it _after_ next_cpu label.So that\u0027s same with me",
+      "parentUuid": "c8fa13f2_bc6781bb",
+      "range": {
+        "startLine": 4951,
+        "startChar": 0,
+        "endLine": 4952,
+        "endChar": 9
+      },
+      "revId": "edb9160fbda77c28b67e4a17082220ce2f7c1a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

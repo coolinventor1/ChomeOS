@@ -22,6 +22,30 @@
       "revId": "edb9160fbda77c28b67e4a17082220ce2f7c1a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68c76782_9c3529f1",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4952,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-08-24T18:26:15Z",
+      "side": 1,
+      "message": "As I understand it, the bug Caesar reports happens when we don\u0027t enter the for_each_domain() loop because the cpu is out of the sched domain hierarchy.  In that case, you want to remove it as otherwise you loop forever in \"while (!cpumask_empty(\u0026visit_cpus))\".\n\nThe next_cpu label is for when the for_each_domain() loop has reached the \"die\" sd (in the case of kevin).  As the for_each_domain() loop removes the cpu from the visit_cpus array on the first pass (when it\u0027s looping on the lowest sched domain, \"mc\" for kevin) by the time you hit next_cpu you have removed the cpu already, so if you moved cpumask_clear_cpu() after next_cpu, it will always be a noop.\n\nI\u0027ll double check this tomorrow with.  However, I think that if Caesar\u0027s V+1 means that he has tested it and it works, I would go and merge it as it is.",
+      "parentUuid": "c8fa13f2_bc6781bb",
+      "range": {
+        "startLine": 4951,
+        "startChar": 0,
+        "endLine": 4952,
+        "endChar": 9
+      },
+      "revId": "edb9160fbda77c28b67e4a17082220ce2f7c1a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

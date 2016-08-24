@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0877cb47_944f0cc7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-24T16:22:01Z",
+      "side": 1,
+      "message": "it\u0027s upstream .h file, and it has been there, so....",
+      "parentUuid": "0877cb47_11e00ebd",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0877cb47_5118d6d2",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0877cb47_34417895",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-24T16:22:01Z",
+      "side": 1,
+      "message": "i think we can keep do ddr frequency scaling even it timeout.",
+      "parentUuid": "0877cb47_5118d6d2",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0877cb47_11124eb1",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-24T05:49:15Z",
       "side": 1,
       "message": "this isn\u0027t 100ms, is it?",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0877cb47_f4b53091",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-24T16:22:01Z",
+      "side": 1,
+      "message": "yes, will fix next version",
+      "parentUuid": "0877cb47_11124eb1",
       "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -115,6 +169,24 @@
       "writtenOn": "2016-08-24T05:49:15Z",
       "side": 1,
       "message": "it doesn\u0027t necessarily mean a 2-\u003e1 change (you could be re-disabling the same one which is 1-\u003e1).\n\nBut it doesn\u0027t matter since we want to enable DMC if we have exactly 1 VOP enabled and it\u0027s the internal one. So we should change this to if (num_enabled_crtc \u003d\u003d 1 \u0026\u0026 is_little_vop)",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0877cb47_347e58b9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-24T16:22:01Z",
+      "side": 1,
+      "message": "is it internal panel alway use little_vop? And some device may only have external display, like chromebit or box.",
+      "parentUuid": "0877cb47_5163f644",
       "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

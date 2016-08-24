@@ -88,6 +88,24 @@
       "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0877cb47_b1549a57",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-24T06:14:02Z",
+      "side": 1,
+      "message": "Hmm ok, then you would only be dropping the older event (for example instead of disable/enable, you only do enable). I haven\u0027t checked, but I think that\u0027s ok per the panel sequencing rules.",
+      "parentUuid": "481e23a7_c8c5cf3a",
+      "revId": "74e2201c52f2072097a53ee329cfaaae088cb01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

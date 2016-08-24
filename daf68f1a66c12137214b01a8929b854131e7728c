@@ -70,6 +70,24 @@
       "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbe60bfd_82d71ef6",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-24T06:18:20Z",
+      "side": 1,
+      "message": "How does this lock protect against that?",
+      "parentUuid": "bbe60bfd_629db255",
+      "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

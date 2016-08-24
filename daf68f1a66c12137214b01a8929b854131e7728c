@@ -88,6 +88,24 @@
       "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0877cb47_74606037",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-08-24T16:12:44Z",
+      "side": 1,
+      "message": "all the rockchip clock use the same lock.",
+      "parentUuid": "bbe60bfd_82d71ef6",
+      "revId": "daf68f1a66c12137214b01a8929b854131e7728c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

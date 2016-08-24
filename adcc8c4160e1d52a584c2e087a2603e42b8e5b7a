@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c8fa13f2_fc08e900",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-08-24T18:00:26Z",
+      "side": 1,
+      "message": "Sorry, done now.",
+      "parentUuid": "68c76782_b9611fa8",
+      "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68c76782_f96e7730",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Then move the \"cpumask_clear_cpu(cpu, \u0026visit_cpus);\" after the for_each_domain() loop and you will not need to change the cpumask_xor() at all.",
       "parentUuid": "68bbe7d1_0e5c17f3",
+      "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8fa13f2_5c9f5da8",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4954,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-08-24T18:00:26Z",
+      "side": 1,
+      "message": "Okay, thanks for the explanation.",
+      "parentUuid": "68c76782_395f4feb",
       "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

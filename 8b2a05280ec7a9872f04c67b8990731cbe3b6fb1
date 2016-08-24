@@ -16,6 +16,24 @@
       "revId": "8b2a05280ec7a9872f04c67b8990731cbe3b6fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8fa13f2_45eca08c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-08-24T21:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fa13f2_5c3bddc8",
+      "revId": "8b2a05280ec7a9872f04c67b8990731cbe3b6fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

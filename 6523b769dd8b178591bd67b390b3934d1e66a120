@@ -16,6 +16,24 @@
       "revId": "6523b769dd8b178591bd67b390b3934d1e66a120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0877cb47_aef3d7d2",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-24T02:57:20Z",
+      "side": 1,
+      "message": "Additional note: I understand that the phy is initialized earlier in the probe function. Maybe the problem is that otg_reset isn\u0027t deasserted, or some other initialization code is not (always) executed.",
+      "parentUuid": "683a0757_8ae92f7e",
+      "revId": "6523b769dd8b178591bd67b390b3934d1e66a120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

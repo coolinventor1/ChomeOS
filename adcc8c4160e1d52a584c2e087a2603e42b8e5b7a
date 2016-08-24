@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "68c76782_b9611fa8",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-08-24T09:04:04Z",
+      "side": 1,
+      "message": "What I meant was that with your patch we do not need this condition.  Therefore, we can join this \"if (!sd)\" condition with the next one:\n\n   if (sd \u0026\u0026 sd-\u003eparent)",
+      "parentUuid": "683a0757_e12fc68b",
+      "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68c76782_f96e7730",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Work?\nif (!sd-\u003echild)\n    cpumask_andnot(\u0026visit_cpus, \u0026visit_cpus, \n    \t\t   sched_group_cpus(sg));\n..\n\nThat will kernel NULL cras when I test the cpu up/down.\n[   20.916521] CPU3: shutdown\n[   20.919258] psci: CPU3 killed.\n[   20.936904] Unable to handle kernel NULL pointer dereference at virtual address 00000000\n[   20.936928] CPU0: update max cpu_capacity 409\n[   20.949342] pgd \u003d ffffffc001f2a000\n[   20.952738] [00000000] *pgd\u003d0000000000225003, *pud\u003d0000000000225003, *pmd\u003d0000000000226003, *pte\u003d00e80000fee00707\n[   20.963041] Internal error: Oops: 96000005 [#1] PREEMPT SMP\n[   20.968605] Modules linked in: uinput uvcvideo videobuf2_vmalloc videobuf2_memops videobuf2_v4l2 videobuf2_core mwifiex_pcie mwifiex ipt_MASQUERADE nf_nat_masquerade_ipv4 iptable_nat nf_nat_ipv4 nf_nat0\n[   20.990721] pgd \u003d ffffffc0e7447000\n[   20.990723] [00000000] *pgd\u003d0000000000000000, *pud\u003d0000000000000000\n\n[   21.008849]  ip6table_filter asix usbnet mii joydev snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device ppp_async ppp_generic slhc tun\n[   21.022596] CPU: 5 PID: 0 Comm: swapper/5 Not tainted 4.4.14 #42\n[   21.028592] Hardware name: Google Kevin (DT)\n[   21.032855] task: ffffffc0ee060000 ti: ffffffc0ee054000 task.ti: ffffffc0ee054000\n[   21.040334] PC is at sched_group_energy+0xf0/0x458\n[   21.045118] LR is at sched_group_energy+0xc8/0x458",
       "parentUuid": "68c76782_f96e7730",
+      "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68c76782_395f4feb",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4954,
+      "author": {
+        "id": 1133379
+      },
+      "writtenOn": "2016-08-24T09:04:04Z",
+      "side": 1,
+      "message": "Then move the \"cpumask_clear_cpu(cpu, \u0026visit_cpus);\" after the for_each_domain() loop and you will not need to change the cpumask_xor() at all.",
+      "parentUuid": "68bbe7d1_0e5c17f3",
       "revId": "adcc8c4160e1d52a584c2e087a2603e42b8e5b7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

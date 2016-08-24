@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8fa13f2_1c415547",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-24T17:51:37Z",
+      "side": 1,
+      "message": "My vote would be to do something more dynamic like pwr_regulator_delay_us() in my hack patch \u003chttps://chromium-review.googlesource.com/#/c/374482/1/drivers/regulator/pwm-regulator.c\u003e\n\nIf you aren\u0027t dynamic then users of this generic code that want small delays will be penalized.\n\nAlso note that setting the upper bounds of the range as * 2 is probably overkill.  10% should be enough.  The stupid usleep_range() code will often pick the upper bound and so you\u0027ll end up with twice as big of a delay as you want.\n\nSome discussion of this is in \u003chttps://patchwork.kernel.org/patch/9201831/\u003e",
+      "range": {
+        "startLine": 850,
+        "startChar": 9,
+        "endLine": 850,
+        "endChar": 30
+      },
+      "revId": "da8f1da16ef23443d2e9bc04ee3d99fb1f2a11bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

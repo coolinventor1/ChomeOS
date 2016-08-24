@@ -846,7 +846,8 @@ static int spi_transfer_one_message(struct spi_master *master,
 			goto out;
 
 		if (xfer->delay_usecs)
-			udelay(xfer->delay_usecs);
+			usleep_range(xfer->delay_usecs,
+				     xfer->delay_usecs * 2);
 
 		if (xfer->cs_change) {
 			if (list_is_last(&xfer->transfer_list,

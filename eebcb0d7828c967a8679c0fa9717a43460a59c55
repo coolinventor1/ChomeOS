@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e8c8b7e8_2be05def",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-25T00:04:48Z",
+      "side": 1,
+      "message": "if upstream gets it wrong, doesn\u0027t mean we also should :)",
+      "parentUuid": "0877cb47_944f0cc7",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0877cb47_5118d6d2",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 11
@@ -187,6 +205,24 @@
       "side": 1,
       "message": "is it internal panel alway use little_vop? And some device may only have external display, like chromebit or box.",
       "parentUuid": "0877cb47_5163f644",
+      "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8c8b7e8_abcbad7c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-08-25T00:04:48Z",
+      "side": 1,
+      "message": "Right now it is always using the little vop, but sadly we don\u0027t want to keep doing this forever (we want to switch dynamically). It is probably better to look at the connector and check if its type is eDP.",
+      "parentUuid": "0877cb47_347e58b9",
       "revId": "eebcb0d7828c967a8679c0fa9717a43460a59c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

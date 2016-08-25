@@ -1201,6 +1201,32 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 	spin_unlock(&vop->reg_lock);
 }
 
+static struct vop *global_vop = NULL;
+
+int vop_enter_standby(void)
+{
+	struct vop *vop = global_vop;
+
+	spin_lock(&vop->reg_lock);
+	VOP_CTRL_SET(vop, standby, 1);
+	spin_unlock(&vop->reg_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(vop_enter_standby);
+
+int vop_exit_standby(void)
+{
+	struct vop *vop = global_vop;
+
+	spin_lock(&vop->reg_lock);
+	VOP_CTRL_SET(vop, standby, 0);
+	spin_unlock(&vop->reg_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(vop_exit_standby);
+
 static void vop_crtc_atomic_begin(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
@@ -1208,6 +1234,7 @@ static void vop_crtc_atomic_begin(struct drm_crtc *crtc,
 	struct drm_device *drm = vop->drm_dev;
 	unsigned long flags;
 
+	global_vop = vop;
 	rockchip_drm_psr_flush(crtc);
 
 	spin_lock_irqsave(&drm->event_lock, flags);

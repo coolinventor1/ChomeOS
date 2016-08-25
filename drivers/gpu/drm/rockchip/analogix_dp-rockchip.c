@@ -89,6 +89,9 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 	spin_unlock_irqrestore(&dp->psr_lock, flags);
 }
 
+extern int vop_enter_standby(void);
+extern int vop_exit_standby(void);
+
 static void analogix_dp_psr_work(struct work_struct *work)
 {
 	struct rockchip_dp_device *dp =
@@ -112,11 +115,26 @@ static void analogix_dp_psr_work(struct work_struct *work)
 	}
 
 	spin_lock_irqsave(&dp->psr_lock, flags);
-	if (dp->psr_state == EDP_VSC_PSR_STATE_ACTIVE)
-		analogix_dp_enable_psr(dp->dev);
-	else
-		analogix_dp_disable_psr(dp->dev);
-	spin_unlock_irqrestore(&dp->psr_lock, flags);
+
+	if (dp->psr_state == EDP_VSC_PSR_STATE_ACTIVE) {
+		spin_unlock_irqrestore(&dp->psr_lock, flags);
+
+		dev_info(dp->dev, "eDP-Rockchip enable PSR\n");
+		ret = analogix_dp_enable_psr(dp->dev);
+		if (ret)
+			return;
+
+		vop_enter_standby();
+	} else {
+		spin_unlock_irqrestore(&dp->psr_lock, flags);
+
+		vop_exit_standby();
+
+		dev_info(dp->dev, "eDP-Rockchip disable PSR\n");
+		ret = analogix_dp_disable_psr(dp->dev);
+		if (ret)
+			return;
+	}
 }
 
 static int rockchip_dp_pre_init(struct rockchip_dp_device *dp)

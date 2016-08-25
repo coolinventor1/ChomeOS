@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453d2ebc_f0928052",
+        "filename": "drivers/mmc/host/sdhci-of-arasan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-08-25T10:12:15Z",
+      "side": 1,
+      "message": "remove this.",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 1
+      },
+      "revId": "3949a5f8831e3785688fb6bb46b52b76b98f160f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

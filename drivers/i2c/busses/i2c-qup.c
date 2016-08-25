@@ -132,6 +132,20 @@
 /* Max timeout in ms for 32k bytes */
 #define TOUT_MAX			300
 
+#define SCL_NOISE_REJECT		24
+#define SCL_NOISE_REJECT_MASK		0x3
+#define SDA_NOISE_REJECT		26
+#define SDA_NOISE_REJECT_MASK		0x3
+#define QUP_CLK_NOISE_REJECT_ENABLE	0x2
+
+#define I2C_SCL_NOISE_REJECTION(reg_val, noise_rej_val) \
+		(((reg_val) & ~(SCL_NOISE_REJECT_MASK << SCL_NOISE_REJECT)) | \
+		(((noise_rej_val) & SCL_NOISE_REJECT) << SCL_NOISE_REJECT))
+
+#define I2C_SDA_NOISE_REJECTION(reg_val, noise_rej_val) \
+		(((reg_val) & ~(SDA_NOISE_REJECT_MASK << SDA_NOISE_REJECT)) | \
+		(((noise_rej_val) & SDA_NOISE_REJECT_MASK) << SDA_NOISE_REJECT))
+
 struct qup_i2c_block {
 	int	count;
 	int	pos;
@@ -161,6 +175,7 @@ struct qup_i2c_dev {
 	struct i2c_adapter	adap;
 
 	int			clk_ctl;
+	u32			mstr_cfg;
 	int			out_fifo_sz;
 	int			in_fifo_sz;
 	int			out_blk_sz;
@@ -1259,7 +1274,8 @@ static int qup_i2c_xfer_v2(struct i2c_adapter *adap,
 
 	/* Configure QUP as I2C mini core */
 	writel(I2C_MINI_CORE | I2C_N_VAL_V2, qup->base + QUP_CONFIG);
-	writel(QUP_V2_TAGS_EN, qup->base + QUP_I2C_MASTER_GEN);
+
+	writel(qup->mstr_cfg | QUP_V2_TAGS_EN, qup->base + QUP_I2C_MASTER_GEN);
 
 	if ((qup->is_dma)) {
 		/* All i2c_msgs should be transferred using either dma or cpu */
@@ -1378,6 +1394,7 @@ static int qup_i2c_probe(struct platform_device *pdev)
 	int src_clk_freq;
 	u32 clk_freq = 100000;
 	int blocks;
+	u32 noise_rej_scl = 0x3, noise_rej_sda = 0x3;
 
 	qup = devm_kzalloc(&pdev->dev, sizeof(*qup), GFP_KERNEL);
 	if (!qup)
@@ -1534,6 +1551,26 @@ nodma:
 	hs_div = 3;
 	qup->clk_ctl = (hs_div << 8) | (fs_div & 0xff);
 
+	if (of_property_read_bool(node, "noise-reject-enable")) {
+
+		of_property_read_u32(node, "noise-reject-scl", &noise_rej_scl);
+		of_property_read_u32(node, "noise-reject-sda", &noise_rej_sda);
+
+		/*
+		 * Enable the noise rejection
+		 */
+		qup->mstr_cfg = QUP_CLK_NOISE_REJECT_ENABLE;
+
+		writel(qup->mstr_cfg, qup->base + QUP_I2C_MASTER_GEN);
+		/*
+		 * Set SCL, SDA noise rejection values
+		 */
+		qup->clk_ctl = I2C_SCL_NOISE_REJECTION(qup->clk_ctl,
+							noise_rej_scl);
+
+		qup->clk_ctl = I2C_SDA_NOISE_REJECTION(qup->clk_ctl,
+							noise_rej_sda);
+	}
 	/*
 	 * Time it takes for a byte to be clocked out on the bus.
 	 * Each byte takes 9 clock cycles (8 bits + 1 ack).

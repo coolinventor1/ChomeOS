@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "453d2ebc_53739616",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/pvr_mtk_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-25T14:15:46Z",
+      "side": 1,
+      "message": "Sorry, we cannot accept code into the kernel with a license like this.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "a3b6f38dd523351c12d71b84727a102fe28c4d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

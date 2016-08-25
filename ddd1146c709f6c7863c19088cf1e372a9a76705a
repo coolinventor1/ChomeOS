@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c54afe97_02afae77",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-25T21:55:08Z",
+      "side": 1,
+      "message": "These are wrong, also.\n\n...and there are 3 relevant counts: big, little, and gpu.  Which is another reason why we don\u0027t want to do this here.",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 27
+      },
+      "revId": "ddd1146c709f6c7863c19088cf1e372a9a76705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

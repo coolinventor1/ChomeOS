@@ -22,6 +22,30 @@
       "revId": "ddd1146c709f6c7863c19088cf1e372a9a76705a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c54afe97_423d36e1",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-08-25T22:07:25Z",
+      "side": 1,
+      "message": "\u003e These are wrong, also.\n \u003e \n \u003e ...and there are 3 relevant counts: big, little, and gpu.  Which is\n \u003e another reason why we don\u0027t want to do this here.\n\n\nignore these....\n\nI\u0027m picking up all power domain related patches from rockchip inside kernel.",
+      "parentUuid": "c54afe97_02afae77",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 27
+      },
+      "revId": "ddd1146c709f6c7863c19088cf1e372a9a76705a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

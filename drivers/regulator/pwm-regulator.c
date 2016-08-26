@@ -44,6 +44,8 @@ struct pwm_regulator_data {
 	struct regulator_ops ops;
 
 	int state;
+
+	unsigned int settle_time_us;
 };
 
 struct pwm_voltages {
@@ -177,6 +179,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	unsigned int max_uV_duty = drvdata->continuous.max_uV_dutycycle;
 	unsigned int duty_unit = drvdata->continuous.dutycycle_unit;
 	unsigned int ramp_delay = rdev->constraints->ramp_delay;
+	unsigned int delay = drvdata->settle_time_us;
 	int min_uV = rdev->constraints->min_uV;
 	int max_uV = rdev->constraints->max_uV;
 	int diff_uV = max_uV - min_uV;
@@ -210,12 +213,11 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 		return ret;
 	}
 
-	if (ramp_delay == 0)
-		return 0;
+	if (ramp_delay != 0)
+		/* Adjust ramp delay to uS and add to settle time. */
+		delay += DIV_ROUND_UP(abs(req_min_uV - old_uV), ramp_delay);
 
-	/* Ramp delay is in uV/uS. Adjust to uS and delay */
-	ramp_delay = DIV_ROUND_UP(abs(req_min_uV - old_uV), ramp_delay);
-	usleep_range(ramp_delay, ramp_delay + DIV_ROUND_UP(ramp_delay, 10));
+	usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
 
 	return 0;
 }
@@ -319,6 +321,7 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 	struct regulator_dev *regulator;
 	struct regulator_config config = { };
 	struct device_node *np = pdev->dev.of_node;
+	u32 pval;
 	int ret;
 
 	if (!np) {
@@ -343,6 +346,9 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 					       &drvdata->desc);
 	if (!init_data)
 		return -ENOMEM;
+
+	if (!of_property_read_u32(np, "settle-time-us", &pval))
+		drvdata->settle_time_us = pval;
 
 	config.of_node = np;
 	config.dev = &pdev->dev;

@@ -34,6 +34,10 @@ Only required for Voltage Table Mode:
 			    First cell is voltage in microvolts (uV)
 			    Second cell is duty-cycle in percent (%)
 
+Optional properties:
+- settle-time-us:	Time to settle down after voltage change
+			(unit: us).
+
 Optional properties for Continuous mode:
 - pwm-dutycycle-unit:	Integer value encoding the dutycycle unit. If not
 			defined, <100> is assumed, meaning that

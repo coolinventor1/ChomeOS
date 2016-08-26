@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "65d2321a_01deaa03",
+        "filename": "drivers/thermal/devfreq_cooling.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-08-26T03:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0ad3d3_5a7bd5c9",
+      "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b0ad3d3_5a4ab580",
         "filename": "drivers/thermal/thermal_core.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
       "writtenOn": "2016-08-18T07:01:42Z",
       "side": 1,
       "message": "Can we spit something out here, like what gets printed by  trace_thermal_zone_trip():\n\n        TP_printk(\"thermal_zone\u003d%s id\u003d%d temp_prev\u003d%d temp\u003d%d\",\n                __get_str(thermal_zone), __entry-\u003eid, __entry-\u003etemp_prev,\n                __entry-\u003etemp)",
+      "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65d2321a_61ba1682",
+        "filename": "drivers/thermal/thermal_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-08-26T03:27:50Z",
+      "side": 1,
+      "message": "This is too verbose as these handle_thermal_trip* functions are called every second. On elm this will print out there temperature readings for the three trip points every second.",
+      "parentUuid": "7b0ad3d3_5a4ab580",
       "revId": "0aaf6a4a20d22f78c1b5a65d2f7f90224ff2a912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -184,8 +184,10 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 	if (!private)
 		return -ENOMEM;
 
-	mutex_init(&private->commit.lock);
-	INIT_WORK(&private->commit.work, rockchip_drm_atomic_work);
+	mutex_init(&private->commit_mutex);
+	private->commit_wq = alloc_ordered_workqueue("rk_drm_commit_wq", 0);
+	if (!private->commit_wq)
+		return -ENOMEM;
 
 	drm_dev->dev_private = private;
 
@@ -264,6 +266,7 @@ err_config_cleanup:
 
 static int rockchip_drm_unload(struct drm_device *drm_dev)
 {
+	struct rockchip_drm_private *priv = drm_dev->dev_private;
 	struct device *dev = drm_dev->dev;
 
 	rockchip_drm_fbdev_fini(drm_dev);
@@ -272,6 +275,7 @@ static int rockchip_drm_unload(struct drm_device *drm_dev)
 	component_unbind_all(dev, drm_dev);
 	rockchip_iommu_cleanup(drm_dev);
 	drm_mode_config_cleanup(drm_dev);
+	destroy_workqueue(priv->commit_wq);
 	drm_dev->dev_private = NULL;
 
 	return 0;

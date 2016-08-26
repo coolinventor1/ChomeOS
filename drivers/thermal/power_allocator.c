@@ -648,6 +648,8 @@ static int power_allocator_throttle(struct thermal_zone_device *tz, int trip)
 		return ret;
 	}
 
+	dev_dbg(&tz->device, "Controlling power: last_temp=%d, temp=%d\n",
+		tz->last_temperature, current_temp);
 	return allocate_power(tz, current_temp, control_temp);
 }
 

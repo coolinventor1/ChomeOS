@@ -457,6 +457,94 @@ static int max8973_init_dcdc(struct max8973_chip *max,
 	return ret;
 }
 
+static int max8973_thermal_read_temp(void *data, int *temp)
+{
+	struct max8973_chip *mchip = data;
+	unsigned int val;
+	int ret;
+
+	ret = regmap_read(mchip->regmap, MAX8973_CHIPID1, &val);
+	if (ret < 0) {
+		dev_err(mchip->dev, "register CHIPID1 read failed, %d", ret);
+		return ret;
+	}
+
+	/* + 1 to trigger cdev */
+	if (val & MAX77621_CHIPID_TJINT_S)
+		*temp = MAX77621_TJINT_WARNING_TEMP_120 + 1000;
+	else
+		*temp = MAX77621_NORMAL_OPERATING_TEMP;
+
+	return 0;
+}
+
+static irqreturn_t max8973_thermal_irq(int irq, void *data)
+{
+	struct max8973_chip *mchip = data;
+	unsigned int val;
+
+	if (regmap_read(mchip->regmap, MAX8973_CHIPID2, &val) < 0) {
+		dev_err(mchip->dev, "handle thermal irq failed\n");
+		return IRQ_NONE;
+	}
+
+	if (val & MAX77621_CHIPID_TJINT_I) {
+		dev_dbg(mchip->dev, "Junction Temp warning occurred\n");
+		thermal_zone_device_update(mchip->tz_device,
+				   THERMAL_EVENT_UNSPECIFIED);
+		return IRQ_HANDLED;
+	} else {
+		return IRQ_NONE;
+	}
+}
+
+static const struct thermal_zone_of_device_ops max8973_thermal_ops = {
+	.get_temp = max8973_thermal_read_temp,
+};
+
+static int max8973_thermal_init(struct max8973_chip *mchip)
+{
+	int ret;
+
+	if (mchip->id != MAX77621)
+		return 0;
+
+	mchip->tz_device = thermal_zone_of_sensor_register(mchip->dev, 0,
+					mchip, &max8973_thermal_ops);
+	if (IS_ERR_OR_NULL(mchip->tz_device)) {
+		ret = PTR_ERR(mchip->tz_device);
+		dev_err(mchip->dev,
+			"Device can not register as thermal sensor: %d\n", ret);
+		return ret;
+	}
+
+	ret = devm_request_threaded_irq(mchip->dev,
+					mchip->irq,
+					NULL, max8973_thermal_irq,
+					IRQF_ONESHOT,
+					dev_name(mchip->dev), mchip);
+	if (ret < 0) {
+		dev_err(mchip->dev, "request irq %d failed: %d\n",
+			mchip->irq, ret);
+		goto fail;
+	}
+	mchip->thermal_support = true;
+	return 0;
+
+fail:
+	thermal_zone_of_sensor_unregister(mchip->dev, mchip->tz_device);
+	return ret;
+}
+
+static int max8973_thermal_deinit(struct max8973_chip *mchip)
+{
+	if (!mchip->thermal_support)
+		return 0;
+
+	thermal_zone_of_sensor_unregister(mchip->dev, mchip->tz_device);
+	return 0;
+}
+
 static const struct regmap_config max8973_regmap_config = {
 	.reg_bits		= 8,
 	.val_bits		= 8,

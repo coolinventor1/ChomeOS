@@ -26,6 +26,12 @@
 
 #define to_rockchip_fb(x) container_of(x, struct rockchip_drm_fb, fb)
 
+static inline struct rockchip_atomic_state *
+to_rockchip_state(struct drm_atomic_state *state)
+{
+	return container_of(state, struct rockchip_atomic_state, base);
+}
+
 struct rockchip_drm_fb {
 	struct drm_framebuffer fb;
 	struct drm_gem_object *obj[ROCKCHIP_MAX_FB_BUFFER];
@@ -234,10 +240,10 @@ static void wait_for_fences(struct drm_device *dev,
 }
 
 static void
-rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
+rockchip_atomic_commit_complete(struct rockchip_atomic_state *rk_state)
 {
-	struct drm_atomic_state *state = commit->state;
-	struct drm_device *dev = commit->dev;
+	struct drm_atomic_state *state = &rk_state->base;
+	struct drm_device *dev = state->dev;
 
 	wait_for_fences(dev, state);
 
@@ -269,12 +275,12 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	drm_atomic_state_free(state);
 }
 
-void rockchip_drm_atomic_work(struct work_struct *work)
+static void rockchip_drm_atomic_work(struct work_struct *work)
 {
-	struct rockchip_atomic_commit *commit = container_of(work,
-					struct rockchip_atomic_commit, work);
+	struct rockchip_atomic_state *rk_state = container_of(work,
+				struct rockchip_atomic_state, commit_work);
 
-	rockchip_atomic_commit_complete(commit);
+	rockchip_atomic_commit_complete(rk_state);
 }
 
 int rockchip_drm_atomic_commit(struct drm_device *dev,
@@ -282,7 +288,7 @@ int rockchip_drm_atomic_commit(struct drm_device *dev,
 			       bool nonblock)
 {
 	struct rockchip_drm_private *private = dev->dev_private;
-	struct rockchip_atomic_commit *commit = &private->commit;
+	struct rockchip_atomic_state *rk_state = to_rockchip_state(state);
 	int ret;
 
 	ret = drm_atomic_helper_prepare_planes(dev, state);
@@ -290,22 +296,38 @@ int rockchip_drm_atomic_commit(struct drm_device *dev,
 		return ret;
 
 	/* serialize outstanding nonblocking commits */
-	mutex_lock(&commit->lock);
-	flush_work(&commit->work);
+	mutex_lock(&private->commit_mutex);
+	flush_workqueue(private->commit_wq);
 
 	drm_atomic_helper_swap_state(dev, state);
 
-	commit->dev = dev;
-	commit->state = state;
+	if (nonblock) {
+		INIT_WORK(&rk_state->commit_work, rockchip_drm_atomic_work);
+		queue_work(private->commit_wq, &rk_state->commit_work);
+	} else {
+		rockchip_atomic_commit_complete(rk_state);
+	}
 
-	if (nonblock)
-		schedule_work(&commit->work);
-	else
-		rockchip_atomic_commit_complete(commit);
-
-	mutex_unlock(&commit->lock);
+	mutex_unlock(&private->commit_mutex);
 
 	return 0;
+}
+
+static struct drm_atomic_state *
+rockchip_drm_atomic_state_alloc(struct drm_device *dev)
+{
+	struct rockchip_atomic_state *state;
+
+	state = kzalloc(sizeof(*state), GFP_KERNEL);
+	if (!state)
+		return NULL;
+
+	if (drm_atomic_state_init(dev, &state->base) < 0) {
+		kfree(state);
+		return NULL;
+	}
+
+	return &state->base;
 }
 
 static const struct drm_mode_config_funcs rockchip_drm_mode_config_funcs = {
@@ -313,6 +335,7 @@ static const struct drm_mode_config_funcs rockchip_drm_mode_config_funcs = {
 	.output_poll_changed = rockchip_drm_output_poll_changed,
 	.atomic_check = drm_atomic_helper_check,
 	.atomic_commit = rockchip_drm_atomic_commit,
+	.atomic_state_alloc = rockchip_drm_atomic_state_alloc,
 };
 
 struct drm_framebuffer *

@@ -1300,6 +1300,43 @@ static void cmdq_task_remove_wfe(struct cmdq_task *task)
 	}
 }
 
+static void cmdq_task_cmd_in_pc(struct cmdq_thread *thread, int tid,
+				unsigned long block_pa)
+{
+	struct cmdq_task *task;
+	u32 task_end_pa;
+	const char *module;
+	u32 inst_a;
+	u32 inst_b;
+	u32 irq_flag;
+	u32 op;
+
+	task = thread->cur_task[thread->wait_cookie % CMDQ_MAX_TASK_IN_THREAD];
+	task_end_pa = task->mva_base + task->command_size;
+	if (!(block_pa >= task->mva_base &&
+	      block_pa < task_end_pa - CMDQ_INST_SIZE)) {
+		dev_err(task->cqctx->dev, "pc is not in this task\n");
+		return;
+	}
+
+	cmdq_core_parse_error(task, tid, &module, &irq_flag, &inst_a, &inst_b);
+	op = inst_a >> CMDQ_OP_CODE_SHIFT;
+	switch (op) {
+	case CMDQ_CODE_WFE:
+		dev_err(task->cqctx->dev,
+			"%s in CMDQ IRQ:0x%02x, INST:(0x%08x, 0x%08x), OP:WAIT EVENT:%s\n",
+			module, irq_flag, inst_a, inst_b,
+			cmdq_event_get_name(inst_a & CMDQ_ARG_A_MASK));
+		break;
+	default:
+		dev_err(task->cqctx->dev,
+			"%s in CMDQ IRQ:0x%02x, INST:(0x%08x, 0x%08x), OP:%s\n",
+			module, irq_flag, inst_a, inst_b,
+			cmdq_core_parse_op(op));
+		break;
+	}
+}
+
 static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread,
 				  unsigned long curr_pa)
 {
@@ -1317,8 +1354,8 @@ static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread,
 	return cmdq_command_is_wfe(va);
 }
 
-static void cmdq_thread_wait_end(struct cmdq *cqctx, int tid,
-				 unsigned long end_pa)
+static unsigned long cmdq_thread_wait_end(
+		struct cmdq *cqctx, int tid, unsigned long end_pa)
 {
 	void __iomem *gce_base = cqctx->base;
 	unsigned long curr_pa;
@@ -1328,7 +1365,14 @@ static void cmdq_thread_wait_end(struct cmdq *cqctx, int tid,
 			CMDQ_THR_SHIFT * tid,
 			curr_pa, curr_pa == end_pa, 1, 20)) {
 		dev_err(cqctx->dev, "GCE thread(%d) cannot run to end.\n", tid);
+		dev_err(cqctx->dev, "status = 0x%x\n",
+			readl(gce_base +
+			      CMDQ_THR_CURR_STATUS_OFFSET +
+			      CMDQ_THR_SHIFT * tid));
+		dev_err(cqctx->dev, "pc = 0x%lx\n", curr_pa);
+		return curr_pa;
 	}
+	return 0;
 }
 
 static bool cmdq_pc_in_boundary(unsigned long curr, unsigned long end)
@@ -1408,7 +1452,7 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 		       gce_base + CMDQ_THR_ENABLE_TASK_OFFSET +
 		       CMDQ_THR_SHIFT * tid);
 	} else {
-		unsigned long curr_pa, end_pa;
+		unsigned long curr_pa, end_pa, block_pa;
 		bool merge_wfe;
 
 		status = cmdq_thread_suspend(cqctx, tid);
@@ -1439,7 +1483,9 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 		 */
 		if (merge_wfe && !cmdq_thread_is_in_wfe(thread, curr_pa)) {
 			cmdq_thread_resume(cqctx, tid);
-			cmdq_thread_wait_end(cqctx, tid, end_pa);
+			block_pa = cmdq_thread_wait_end(cqctx, tid, end_pa);
+			if (block_pa)
+				cmdq_task_cmd_in_pc(thread, tid, block_pa);
 			status = cmdq_thread_suspend(cqctx, tid);
 			if (status < 0) {
 				spin_unlock_irqrestore(&cqctx->exec_lock,

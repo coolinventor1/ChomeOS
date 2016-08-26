@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d2321a_2131eeee",
+        "filename": "drivers/thermal/power_allocator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-26T06:56:35Z",
+      "side": 1,
+      "message": "I think this trace is better for the dev_dbg().  It has lots of useful data.\n\nPerhaps we should use dev_info() iff (total_granted_power \u003c total_req_power) ?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 39
+      },
+      "revId": "7f4a0bf4d42704f7ff1d998ff9711064f030dfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65d2321a_41143252",
+        "filename": "drivers/thermal/power_allocator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-08-26T06:56:35Z",
+      "side": 1,
+      "message": "Perhaps we can get more information adding this inside allocate_power().",
+      "range": {
+        "startLine": 651,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 38
+      },
+      "revId": "7f4a0bf4d42704f7ff1d998ff9711064f030dfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -255,9 +255,7 @@ struct cmdq {
 
 	/* mutex, spinlock, flag */
 	struct mutex		task_mutex;	/* for task list */
-	struct mutex		clock_mutex;	/* for clock operation */
 	spinlock_t		thread_lock;	/* for cmdq hardware thread */
-	int			thread_usage;
 	spinlock_t		exec_lock;	/* for exec task */
 
 	/* command buffer pool */
@@ -336,19 +334,6 @@ static const char *cmdq_event_get_name(enum cmdq_event event)
 			return cmdq_events[i].name;
 
 	return "CMDQ_EVENT_UNKNOWN";
-}
-
-static void cmdq_event_reset(struct cmdq *cqctx)
-{
-	int i;
-
-	/* set all defined HW events to 0 */
-	for (i = 0; i < ARRAY_SIZE(cmdq_events); i++) {
-		if (cmdq_events[i].event >= CMDQ_MAX_HW_EVENT_COUNT)
-			break;
-		writel(cmdq_events[i].event,
-		       cqctx->base + CMDQ_SYNC_TOKEN_UPD_OFFSET);
-	}
 }
 
 static int cmdq_subsys_base_addr_to_id(u32 base_addr)
@@ -831,32 +816,6 @@ static struct cmdq_task *cmdq_core_acquire_task(struct cmdq_command *cmd_desc,
 	return task;
 }
 
-static int cmdq_clk_enable(struct cmdq *cqctx)
-{
-	struct device *dev = cqctx->dev;
-	int ret = 0;
-
-	if (cqctx->thread_usage == 0) {
-		ret = clk_prepare_enable(cqctx->clock);
-		if (ret) {
-			dev_err(dev, "prepare and enable clk:%s fail\n",
-				CMDQ_CLK_NAME);
-			return ret;
-		}
-		cmdq_event_reset(cqctx);
-	}
-	cqctx->thread_usage++;
-
-	return ret;
-}
-
-static void cmdq_clk_disable(struct cmdq *cqctx)
-{
-	cqctx->thread_usage--;
-	if (cqctx->thread_usage <= 0)
-		clk_disable_unprepare(cqctx->clock);
-}
-
 static int cmdq_core_find_free_thread(struct cmdq *cqctx, int tid)
 {
 	struct cmdq_thread *thread = cqctx->thread;
@@ -888,12 +847,8 @@ static struct cmdq_thread *cmdq_core_acquire_thread(struct cmdq *cqctx,
 	int tid;
 
 	tid = cmdq_core_find_free_thread(cqctx, candidate_tid);
-	if (tid != CMDQ_INVALID_THREAD) {
-		mutex_lock(&cqctx->clock_mutex);
-		cmdq_clk_enable(cqctx);
-		mutex_unlock(&cqctx->clock_mutex);
+	if (tid != CMDQ_INVALID_THREAD)
 		return &cqctx->thread[tid];
-	}
 	return NULL;
 }
 
@@ -901,10 +856,6 @@ static void cmdq_core_release_thread(struct cmdq *cqctx, int tid)
 {
 	if (WARN_ON(tid == CMDQ_INVALID_THREAD))
 		return;
-
-	mutex_lock(&cqctx->clock_mutex);
-	cmdq_clk_disable(cqctx);
-	mutex_unlock(&cqctx->clock_mutex);
 }
 
 static void cmdq_task_remove_thread(struct cmdq_task *task)
@@ -2420,7 +2371,6 @@ static int cmdq_core_initialize(struct platform_device *pdev,
 
 	/* initial mutex, spinlock */
 	mutex_init(&lcqctx->task_mutex);
-	mutex_init(&lcqctx->clock_mutex);
 	spin_lock_init(&lcqctx->thread_lock);
 	spin_lock_init(&lcqctx->exec_lock);
 
@@ -2814,6 +2764,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		ret = PTR_ERR(cqctx->clock);
 		goto fail;
 	}
+	clk_prepare_enable(cqctx->clock);
 
 	return ret;
 
@@ -2824,9 +2775,33 @@ fail:
 
 static int cmdq_remove(struct platform_device *pdev)
 {
+	struct cmdq *cqctx = platform_get_drvdata(pdev);
+
+	clk_disable_unprepare(cqctx->clock);
 	cmdq_core_deinitialize(pdev);
 	return 0;
 }
+
+static int cmdq_suspend(struct device *dev)
+{
+        struct cmdq *cmdq = dev_get_drvdata(dev);
+
+	clk_disable_unprepare(cmdq->clock);
+        return 0;
+}
+
+static int cmdq_resume(struct device *dev)
+{
+        struct cmdq *cmdq = dev_get_drvdata(dev);
+
+	clk_prepare_enable(cmdq->clock);
+        return 0;
+}
+
+static const struct dev_pm_ops cmdq_pm_ops = {
+	.suspend = cmdq_suspend,
+	.resume = cmdq_resume,
+};
 
 static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt8173-gce",},
@@ -2839,6 +2814,7 @@ static struct platform_driver cmdq_drv = {
 	.driver = {
 		.name = CMDQ_DRIVER_DEVICE_NAME,
 		.owner = THIS_MODULE,
+		.pm = &cmdq_pm_ops,
 		.of_match_table = cmdq_of_ids,
 	}
 };

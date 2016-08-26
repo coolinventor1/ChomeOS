@@ -131,7 +131,7 @@ SrvInitParamInitBOOL(EnableHWR, IMG_FALSE);
 SrvInitParamInitUINT32(HWRDebugDumpLimit, RGXFWIF_HWR_DEBUG_DUMP_ALL);
 SrvInitParamInitBOOL(CheckMList, IMG_TRUE);
 #else
-SrvInitParamInitUINT32(HWRDebugDumpLimit, 1); /* dump only first HWR */
+SrvInitParamInitUINT32(HWRDebugDumpLimit, RGXFWIF_HWR_DEBUG_DUMP_ALL); /* dump only first HWR */
 SrvInitParamInitBOOL(CheckMList, IMG_FALSE);
 #endif
 SrvInitParamInitBOOL(ZeroFreelist, IMG_FALSE);
@@ -162,10 +162,10 @@ static SRV_INIT_PARAM_UINT32_LOOKUP asLogTypeTable[] = {
 	{ "tbi", 1},
 	{ "none", 0}
 };
-SrvInitParamInitUINT32List(FirmwareLogType, 0, asLogTypeTable); 
+SrvInitParamInitUINT32List(FirmwareLogType, 2, asLogTypeTable); 
 
 static SRV_INIT_PARAM_UINT32_LOOKUP asLogGroupTable[] = { RGXFWIF_LOG_GROUP_NAME_VALUE_MAP };
-SrvInitParamInitUINT32BitField(EnableLogGroup, 0, asLogGroupTable);
+SrvInitParamInitUINT32BitField(EnableLogGroup, 0x662, asLogGroupTable);
 
 #if	defined(PVRSRV_GPUVIRT_GUESTDRV)
 	/* These functionality is n/a to guest drivers */

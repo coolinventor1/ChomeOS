@@ -1357,6 +1357,14 @@ static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread,
 	return cmdq_command_is_wfe(va);
 }
 
+static bool cmdq_thread_is_in_wfe_2(struct cmdq *cqctx, int tid)
+{
+	udelay(1); /* let gce run and then check its status */
+	dev_err(cqctx->dev, "check wait token\n");
+	return readl(cqctx->base + CMDQ_THR_WAIT_TOKEN_OFFSET +
+		     CMDQ_THR_SHIFT * tid) & BIT(31);
+}
+
 static unsigned long cmdq_thread_wait_end(
 		struct cmdq *cqctx, int tid, unsigned long end_pa)
 {
@@ -1492,7 +1500,8 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 		 * case 2. If already exited WFE, wait for current task to end
 		 * and then jump directly to new task.
 		 */
-		if (merge_wfe && !cmdq_thread_is_in_wfe(thread, curr_pa)) {
+		if (merge_wfe && !(cmdq_thread_is_in_wfe(thread, curr_pa) ||
+				   cmdq_thread_is_in_wfe_2(cqctx, tid))) {
 			cmdq_thread_resume(cqctx, tid);
 			block_pa = cmdq_thread_wait_end(cqctx, tid, end_pa);
 			if (block_pa)

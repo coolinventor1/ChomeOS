@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5d7023a_8df281cf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-28T18:08:48Z",
+      "side": 1,
+      "message": "Is this documented in the bindings ?",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5d7023a_6df875ae",
+        "filename": "drivers/usb/dwc3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-28T18:08:48Z",
+      "side": 1,
+      "message": "Did you try an x86_64 allmodconfig or similar third-party build ? We should make sure this compiles before marking it COMPILE_TEST.",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5d7023a_cde889e5",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-28T18:08:48Z",
+      "side": 1,
+      "message": "Unnecessary initialization (after using kzalloc).",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_65a750b9",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-28T18:08:48Z",
+      "side": 1,
+      "message": "Unnecessary initialization.",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5d7023a_aded3df3",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-28T18:08:48Z",
+      "side": 1,
+      "message": "This is missing the clk_disable_unprepare() calls.\nOverall it would be nice to have the error cleanup bundled at the end. You might consider jumping to err1 and check there is rockchip-\u003eclks[i] is non-null.",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

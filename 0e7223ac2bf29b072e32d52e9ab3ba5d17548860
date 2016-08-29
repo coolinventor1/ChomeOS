@@ -16,6 +16,24 @@
       "revId": "0e7223ac2bf29b072e32d52e9ab3ba5d17548860",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25059ac3_3a77fd98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-29T21:40:50Z",
+      "side": 1,
+      "message": "You can ask Bjorn why this isn\u0027t in -next :)",
+      "parentUuid": "25059ac3_da6881c3",
+      "revId": "0e7223ac2bf29b072e32d52e9ab3ba5d17548860",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

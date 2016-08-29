@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "05d6d636_ebba11d1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T18:00:41Z",
+      "side": 1,
+      "message": "The reset and reset-names properties would have to be attached to the \u0027rockchip,rk3399-dwc3\u0027 node since that is where they are pulled from.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_ab9d3964",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T18:00:41Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_7090304a",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2

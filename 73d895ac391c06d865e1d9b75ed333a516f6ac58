@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25059ac3_5aa0f1e5",
+        "filename": "Documentation/devicetree/bindings/devfreq/event/rockchip-dfi.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-29T21:52:23Z",
+      "side": 1,
+      "message": "Swap compatible and reg as requested in upstream feedback.",
+      "revId": "73d895ac391c06d865e1d9b75ed333a516f6ac58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

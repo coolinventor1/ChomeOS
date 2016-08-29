@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25059ac3_17a65404",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T20:14:18Z",
+      "side": 1,
+      "message": "Question to answer: is 0 the correct return value if domain \u003d\u003d NULL, or should the function abort in this case ?",
+      "revId": "76c8d7bb60d5667be7653a88a8efd9033495ad6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

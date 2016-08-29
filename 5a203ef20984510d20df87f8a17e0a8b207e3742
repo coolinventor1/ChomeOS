@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4589ae76_303c28be",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-29T07:30:59Z",
+      "side": 1,
+      "message": "It\u0027s not in Chromeos-4.4 bindings.\nBut I have upload it to upstream, \n[v11,5/5] usb: dwc3: rockchip: add devicetree bindings documentation\nhttps://patchwork.kernel.org/patch/9284103/\n\nI think we can backort the upstream patch.",
+      "parentUuid": "e5d7023a_8df281cf",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d7023a_6df875ae",
         "filename": "drivers/usb/dwc3/Kconfig",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-28T18:08:48Z",
       "side": 1,
       "message": "Did you try an x86_64 allmodconfig or similar third-party build ? We should make sure this compiles before marking it COMPILE_TEST.",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4589ae76_305508f8",
+        "filename": "drivers/usb/dwc3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-29T07:30:59Z",
+      "side": 1,
+      "message": "Sorry, I havn\u0027t try x86_64 allmodconfig or similar third-party build.\n\nSo may I delete \"COMPILE_TEST\", or I should to keep \"COMPILE_TEST\" and try to fix  x86_64 allmodconfig or similar third-party build problem?",
+      "parentUuid": "e5d7023a_6df875ae",
       "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4589ae76_f0878076",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-29T07:30:59Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it.",
+      "parentUuid": "e5d7023a_cde889e5",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_65a750b9",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "4589ae76_907cf47c",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-29T07:30:59Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it.",
+      "parentUuid": "05d6d636_65a750b9",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d7023a_aded3df3",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-08-28T18:08:48Z",
       "side": 1,
       "message": "This is missing the clk_disable_unprepare() calls.\nOverall it would be nice to have the error cleanup bundled at the end. You might consider jumping to err1 and check there is rockchip-\u003eclks[i] is non-null.",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4589ae76_d094bc94",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-29T07:30:59Z",
+      "side": 1,
+      "message": "Yes, it\u0027s good idea to remove the error cleanup bundled at the end. I\u0027ll try to fix it. Thanks.",
+      "parentUuid": "e5d7023a_aded3df3",
       "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

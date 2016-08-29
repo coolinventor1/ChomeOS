@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05d6d636_7090304a",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "Nitpick: I am not really a friend of tab-aligned variables. You might want to check if other files in the same directory use it to get an idea if the upstream maintainer accepts it. Some do, some don\u0027t.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_508d3430",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "This leaves the usb2 phy powered on but returns an error (while leaving otg reset asserted). Maybe it should be powered off ?",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_0b78ad20",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "Nitpick: \"unconnected\" sounds odd. \"disconnected\", maybe ? Also, it is a bit inconsistent with the connected message, which says \"USB HOST connected\".",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_eb7c5116",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "Nitpick: Unnecessary empty line.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_ab865910",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "I think it would be better to make this \"ret \u003d PTR_ERR(clk); goto err0;\" and handle clanup there. Also see below.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_4b96a53e",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "Same as above. \"clk_put(); goto err0;\". Also see below.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_0ba1cd90",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "Nitpick: You could move the of_get_child_by_name() calls further up, at least ahead of extcon registration (if not further up), to simplify error handling. It doesn\u0027t make much sense to even enable the clocks if those nodes are not there.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_eba5719c",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "This could also be moved further up, if possible ahead of actually doing anything, to simplify error cleanup.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05d6d636_6b89611e",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-29T15:46:42Z",
+      "side": 1,
+      "message": "You could add a label \u0027err0:\u0027 here and check for \"i \u003c num_clocks \u0026\u0026 rockchip-\u003eclks[i]\" to include the above error cases.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

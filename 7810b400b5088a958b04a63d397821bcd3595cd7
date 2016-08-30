@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5934ad9_2a4e9f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-30T17:52:04Z",
+      "side": 1,
+      "message": "Doug can comment with his preference, but we\u0027ve done this with pp3300_wifi_bt/pp1800_pcie. Would make sense to be consistent.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "7810b400b5088a958b04a63d397821bcd3595cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

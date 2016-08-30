@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a5934ad9_4a4e8b98",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T18:34:32Z",
+      "side": 1,
+      "message": "I don\u0027t entirely understand the value of this spinlock. The connected flag is checked outside the lock, and the mode is checked outside the spinlock as well. Can you explain what it is actually protecting ?",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_a494a893",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3

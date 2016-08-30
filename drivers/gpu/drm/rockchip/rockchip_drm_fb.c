@@ -256,6 +256,9 @@ rockchip_atomic_wait_for_complete(struct drm_device *dev, struct drm_atomic_stat
 		if (!crtc->state->active)
 			continue;
 
+		if (old_state->legacy_cursor_update)
+			continue;
+
 		if (!drm_atomic_helper_framebuffer_changed(dev,
 				old_state, crtc))
 			continue;

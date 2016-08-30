@@ -17,6 +17,7 @@
 #include <drm/drm_atomic.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
+#include <drm/drm_flip_work.h>
 #include <drm/drm_plane_helper.h>
 
 #include <linux/kernel.h>
@@ -119,6 +120,9 @@ struct vop {
 	struct completion dsp_hold_completion;
 	struct completion wait_update_complete;
 	struct drm_pending_vblank_event *event;
+
+	struct drm_flip_work cursor_unref_work;
+	unsigned long cursor_pending;
 
 	struct completion line_flag_completion;
 
@@ -753,6 +757,15 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
 	vop_plane_state->enable = false;
 }
 
+static void vop_cursor_unref_worker(struct drm_flip_work *work, void *val)
+{
+	struct vop *vop = container_of(work, struct vop, cursor_unref_work);
+	struct drm_framebuffer *fb = val;
+
+	drm_crtc_vblank_put(&vop->crtc);
+	drm_framebuffer_unreference(fb);
+}
+
 static void vop_plane_atomic_update(struct drm_plane *plane,
 		struct drm_plane_state *old_state)
 {
@@ -783,6 +796,15 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 
 	if (WARN_ON(!vop->is_enabled))
 		return;
+
+	if (plane->type == DRM_PLANE_TYPE_CURSOR && old_state->fb
+	    && old_state->fb != state->fb) {
+		struct rockchip_crtc_state *rk_crtc_state;
+
+		rk_crtc_state = to_rockchip_crtc_state(crtc->state);
+		drm_framebuffer_reference(old_state->fb);
+		rk_crtc_state->old_cursor_fb = old_state->fb;
+	}
 
 	if (!vop_plane_state->enable) {
 		vop_plane_atomic_disable(plane, old_state);
@@ -1140,6 +1162,7 @@ static void vop_wait_for_irq_handler(struct vop *vop)
 static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
+	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc->state);
 	struct vop *vop = to_vop(crtc);
 	u32 active_irqs;
 	int ret;
@@ -1159,6 +1182,14 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 	 * signalling flip completion we need to wait for it to finish.
 	 */
 	vop_wait_for_irq_handler(vop);
+
+	if (s->old_cursor_fb) {
+		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
+
+		drm_flip_work_queue(&vop->cursor_unref_work, s->old_cursor_fb);
+		s->old_cursor_fb = NULL;
+		set_bit(0, &vop->cursor_pending);
+	}
 }
 
 static void vop_crtc_atomic_begin(struct drm_crtc *crtc,
@@ -1270,6 +1301,10 @@ static void vop_handle_vblank(struct vop *vop)
 
 	if (!completion_done(&vop->wait_update_complete))
 		complete(&vop->wait_update_complete);
+
+	if (test_and_clear_bit(0, &vop->cursor_pending))
+		drm_flip_work_commit(&vop->cursor_unref_work,
+				     system_unbound_wq);
 }
 
 static irqreturn_t vop_isr(int irq, void *data)
@@ -1408,6 +1443,9 @@ static int vop_create_crtc(struct vop *vop)
 		goto err_cleanup_crtc;
 	}
 
+	drm_flip_work_init(&vop->cursor_unref_work, "unref_cursror",
+			   vop_cursor_unref_worker);
+
 	init_completion(&vop->dsp_hold_completion);
 	init_completion(&vop->wait_update_complete);
 	init_completion(&vop->line_flag_completion);
@@ -1451,6 +1489,7 @@ static void vop_destroy_crtc(struct vop *vop)
 	 * references the CRTC.
 	 */
 	drm_crtc_cleanup(crtc);
+	drm_flip_work_cleanup(&vop->cursor_unref_work);
 }
 
 static int vop_initial(struct vop *vop)

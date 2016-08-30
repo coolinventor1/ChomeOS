@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5934ad9_9e2539c7",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-08-30T00:42:45Z",
+      "side": 1,
+      "message": "I think you\u0027ll want to enable AES_X86_64 too, since that gets force-enabled through:\n\n    config CRYPTO_AES_NI_INTEL\n        tristate \"AES cipher algorithms (AES-NI)\"\n        depends on X86\n        select CRYPTO_AES_X86_64 if 64BIT\n        select CRYPTO_AES_586 if !64BIT\n\nThe 32-bit version looks OK, because AES_586\u003dy already.",
+      "revId": "cd40a3526d738c54fb897a113d9557b3c19ea4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

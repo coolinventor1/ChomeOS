@@ -282,6 +282,24 @@
     },
     {
       "key": {
+        "uuid": "a5934ad9_4442044e",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T08:03:00Z",
+      "side": 1,
+      "message": "This is odd. Are you saying that this driver _depends_ on PM ? What would you expect to happen if CONFIG_PM is not enabled ?",
+      "parentUuid": "a51a6a55_637d42ba",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_4b96a53e",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -352,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "a5934ad9_c43534db",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T08:03:00Z",
+      "side": 1,
+      "message": "Ok, makes sense.",
+      "parentUuid": "a51a6a55_43ce862f",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_eba5719c",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -416,6 +452,24 @@
       "side": 1,
       "message": "Just as I replied above, I have a problem to do clk disable in err0. In pm runtime suspend, it will do clk disable. So if we add clk disable in err0 too, and while err1 happens, we will duplicate disable clks.",
       "parentUuid": "05d6d636_6b89611e",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_643f00b5",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T08:03:00Z",
+      "side": 1,
+      "message": "Not sure I understand. Wouldn\u0027t you have a double enable as well (from clk_prepare_enable() and from dwc3_rockchip_runtime_resume() ? Also, again, what happens if CONFIG_PM is not enabled ?",
+      "parentUuid": "a51a6a55_e3a93226",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

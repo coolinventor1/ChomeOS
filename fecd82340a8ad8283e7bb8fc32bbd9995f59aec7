@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653952b8_c9a45151",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-30T23:20:03Z",
+      "side": 1,
+      "message": "It would be a good idea to say what is the correcy MV buffer size here and how it was wrong before.",
+      "range": {
+        "startLine": 12,
+        "startChar": 38,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "fecd82340a8ad8283e7bb8fc32bbd9995f59aec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

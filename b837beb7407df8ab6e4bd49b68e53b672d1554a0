@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5934ad9_a494a893",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T09:20:05Z",
+      "side": 1,
+      "message": "having this call here means that a notification may occur immediately. This appears to be racy, since the notifier code uses values (such as rockchip-\u003edwc) which are only set later in the probe function.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_24a978d4",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T09:20:05Z",
+      "side": 1,
+      "message": "Would be nice to get an understanding why those four instructions are needed (only) if there is an extcon driver.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_e48eb081",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T09:20:05Z",
+      "side": 1,
+      "message": "Unless I am missing something, the extcon worker is not executed from the probe function. If the extcon driver was instantiated before this driver, result will be that the initial state won\u0027t be reported. I think the worker needs to be triggered from here to synchronize the initial state, maybe in the if(rockchip-\u003eedev) conditional code above.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

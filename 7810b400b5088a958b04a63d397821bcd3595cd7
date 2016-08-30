@@ -22,6 +22,29 @@
       "revId": "7810b400b5088a958b04a63d397821bcd3595cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5934ad9_35f28000",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-30T19:37:36Z",
+      "side": 1,
+      "message": "The regulator framework actually has specific support to allow two fixed regulators to share the same GPIO.  If either regulator turns on then the regulator will turn on.\n\nI don\u0027t know that the code is terribly well tested, but it\u0027s there.\n\nIt doesn\u0027t really matter a huge amount, but it is nice to describe the hardware accurately (AKA include both supplies) unless there\u0027s some type of problem with that.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "7810b400b5088a958b04a63d397821bcd3595cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

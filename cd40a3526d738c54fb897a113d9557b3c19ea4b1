@@ -16,6 +16,24 @@
       "revId": "cd40a3526d738c54fb897a113d9557b3c19ea4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_c39a765c",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1115919
+      },
+      "writtenOn": "2016-08-30T00:48:22Z",
+      "side": 1,
+      "message": "According to my local test, it was not mandatory. Anyway done. Thank you for suggestion.",
+      "parentUuid": "a5934ad9_9e2539c7",
+      "revId": "cd40a3526d738c54fb897a113d9557b3c19ea4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

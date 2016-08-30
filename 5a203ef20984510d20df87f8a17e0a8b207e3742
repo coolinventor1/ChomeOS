@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_43c84652",
+        "filename": "drivers/usb/dwc3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:30:18Z",
+      "side": 1,
+      "message": "Yeah， thanks very much",
+      "parentUuid": "05d6d636_70a710b9",
+      "revId": "5a203ef20984510d20df87f8a17e0a8b207e3742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5d7023a_cde889e5",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1

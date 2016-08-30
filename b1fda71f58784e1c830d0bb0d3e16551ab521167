@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_e3f13295",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:30:18Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it",
+      "parentUuid": "05d6d636_2bdec903",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_ebba11d1",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_03e72eda",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:30:18Z",
+      "side": 1,
+      "message": "Oh, sorry, I have modified it on my develop-branch, but forgot to\nmodify here. The reset and reset-name need to remove to \u0027rockchip,rk3399-dwc3\u0027, I\u0027ll fix it now",
+      "parentUuid": "05d6d636_ebba11d1",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_ab9d3964",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-08-29T18:00:41Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_23e42ad3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T01:30:18Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it",
+      "parentUuid": "05d6d636_ab9d3964",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

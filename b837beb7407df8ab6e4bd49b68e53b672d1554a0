@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "31908109_1f272376",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-08-30T20:59:08Z",
+      "side": 1,
+      "message": "In my tests this is always NULL because the usb3 generic Phy is not yet instantiated. Testing shows that it is only instantiated about one second later on my system. Alternate solution might be to store child_pdev in struct dwc3_rockchip and get the platform data in the worker function.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_24a978d4",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3

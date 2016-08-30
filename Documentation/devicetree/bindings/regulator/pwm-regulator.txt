@@ -40,10 +40,6 @@ Optional properties:
 			(unit: us). For regulators with a ramp delay
 			the two values are added.
 
-- settle-time-down-us:	Time to settle down after a voltage decrease
-			(unit: us). For regulators with a ramp delay
-			the two values are added.
-
 Optional properties for Continuous mode:
 - pwm-dutycycle-unit:	Integer value encoding the dutycycle unit. If not
 			defined, <100> is assumed, meaning that

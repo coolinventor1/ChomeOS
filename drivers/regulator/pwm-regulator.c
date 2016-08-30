@@ -46,7 +46,6 @@ struct pwm_regulator_data {
 	int state;
 
 	u32 settle_time_up_us;
-	u32 settle_time_down_us;
 };
 
 struct pwm_voltages {
@@ -217,7 +216,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	if (req_min_uV > old_uV)
 		delay = drvdata->settle_time_up_us;
 	else
-		delay = drvdata->settle_time_down_us;
+		delay = 0;
 
 	if ((delay == 0) && (ramp_delay == 0))
 		return 0;
@@ -357,8 +356,6 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 
 	of_property_read_u32(np, "settle-time-up-us",
 			&drvdata->settle_time_up_us);
-	of_property_read_u32(np, "settle-time-down-us",
-			&drvdata->settle_time_down_us);
 
 	config.of_node = np;
 	config.dev = &pdev->dev;

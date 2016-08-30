@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_a372da10",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Thanks.\nI have checked the other dwc3-xx.c in this directory, and I found\nthat most of them (except dwc3-st.c) use tab-aligned variables.",
+      "parentUuid": "05d6d636_7090304a",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_508d3430",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -135,6 +153,24 @@
       "writtenOn": "2016-08-29T15:46:42Z",
       "side": 1,
       "message": "This leaves the usb2 phy powered on but returns an error (while leaving otg reset asserted). Maybe it should be powered off ?",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_c377d6ff",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Ah, it\u0027s really wrong.\nWe need to do power off and dessert before return error.\nI\u0027ll fix it",
+      "parentUuid": "05d6d636_508d3430",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -158,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_e37cd2e4",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it with \"USB HOST disconnected\"",
+      "parentUuid": "05d6d636_0b78ad20",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_eb7c5116",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -169,6 +223,24 @@
       "writtenOn": "2016-08-29T15:46:42Z",
       "side": 1,
       "message": "Nitpick: Unnecessary empty line.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_0362ce41",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "I\u0027ll fix it.",
+      "parentUuid": "05d6d636_eb7c5116",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -192,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_637d42ba",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Yes, I agree that put all of the err handling in the end.\nBut I have a problem to do clk disable in err0.\nIn the current error handling process, we just do clk unprepare and clk put in error handling, and do clk disable in runtime suspend function (dwc3_rockchip_runtime_suspend).\nIf we make this  \"ret \u003d PTR_ERR(clk); goto err0;\", we\u0027ll drop clk disable. \nDo you have some suggestion about the problem? Thansks~",
+      "parentUuid": "05d6d636_ab865910",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_4b96a53e",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -203,6 +293,24 @@
       "writtenOn": "2016-08-29T15:46:42Z",
       "side": 1,
       "message": "Same as above. \"clk_put(); goto err0;\". Also see below.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_83aa3e1b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Just as I replied above, I have a problem to do clk disable in err0.",
+      "parentUuid": "05d6d636_4b96a53e",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -226,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_43ce862f",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "It may not be able to moved  of_find_device_by_node further up,\nor else we\u0027ll get NULL. Because the child_pdev of the child node is created in of_platform_populate() --\u003e of_platform_bus_create --\u003eof_platform_device_create_pdata(), so we need to do  of_find_device_by_node() after of_platform_populate()",
+      "parentUuid": "05d6d636_0ba1cd90",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_eba5719c",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -243,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "a51a6a55_c350b667",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "It may not be able to move platform_get_drvdata further up.\nBecause it depends on platform_set_drvdata(pdec, dwc) in dwc3_probe(), so we need to call  of_platform_populate() to do dwc3 probe before platform_get_drvdata(child_pdev).",
+      "parentUuid": "05d6d636_eba5719c",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05d6d636_6b89611e",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 2
@@ -254,6 +398,24 @@
       "writtenOn": "2016-08-29T15:46:42Z",
       "side": 1,
       "message": "You could add a label \u0027err0:\u0027 here and check for \"i \u003c num_clocks \u0026\u0026 rockchip-\u003eclks[i]\" to include the above error cases.",
+      "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a51a6a55_e3a93226",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-08-30T03:42:20Z",
+      "side": 1,
+      "message": "Just as I replied above, I have a problem to do clk disable in err0. In pm runtime suspend, it will do clk disable. So if we add clk disable in err0 too, and while err1 happens, we will duplicate disable clks.",
+      "parentUuid": "05d6d636_6b89611e",
       "revId": "b1fda71f58784e1c830d0bb0d3e16551ab521167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

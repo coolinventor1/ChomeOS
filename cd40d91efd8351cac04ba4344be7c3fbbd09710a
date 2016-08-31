@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_a4a40c56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T17:25:44Z",
+      "side": 1,
+      "message": "Noted, but I\u0027ll ask questions anyway :)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 63
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_048b40ca",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T17:25:44Z",
+      "side": 1,
+      "message": "In practice, this should be quite different for each regulator, right (i.e., different minimum load)?",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_84ae3038",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-31T17:25:44Z",
+      "side": 1,
+      "message": "But this should be the same for all, right?",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_1bc44304",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_h264e.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-31T03:38:35Z",
+      "side": 1,
+      "message": "could we have the size as the length of buf?\ni.e., call swap_endinaess((u64 *)table, 52 * 2 *464 / 8);",
+      "revId": "9e562af555a11dfeacd99d7fc82f55cbe7df849a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

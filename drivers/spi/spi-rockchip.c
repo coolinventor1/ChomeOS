@@ -718,6 +718,11 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 
 	pm_runtime_set_active(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
+	ret = pm_runtime_get_sync(&pdev->dev);
+	if (ret < 0) {
+		dev_err(&pdev->dev, "pm runtime get failed, e = %d\n", ret);
+		goto err_register_master;
+	}
 
 	master->auto_runtime_pm = true;
 	master->bus_num = pdev->id;
@@ -766,6 +771,8 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 		master->dma_tx = rs->dma_tx.ch;
 		master->dma_rx = rs->dma_rx.ch;
 	}
+
+	//pm_runtime_put(&pdev->dev);
 
 	ret = devm_spi_register_master(&pdev->dev, master);
 	if (ret) {

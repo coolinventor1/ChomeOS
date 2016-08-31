@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_1b156353",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-31T04:11:08Z",
+      "side": 1,
+      "message": "s/enable/is enabled/",
+      "revId": "af9e07ebec0bc3077c47fc9c2e5d496dd659f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_5b0fdb40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-31T04:11:08Z",
+      "side": 1,
+      "message": "s/require/requires/",
+      "revId": "af9e07ebec0bc3077c47fc9c2e5d496dd659f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_dbfacb09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-31T04:11:08Z",
+      "side": 1,
+      "message": "s/incorrect/an incorrect/\ns/, configure/is configured/",
+      "revId": "af9e07ebec0bc3077c47fc9c2e5d496dd659f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_7b11f75c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-08-31T04:11:08Z",
+      "side": 1,
+      "message": "s/corruption/corrupted/",
+      "revId": "af9e07ebec0bc3077c47fc9c2e5d496dd659f1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_beb6dd46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-31T08:23:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part. Does it mean 4 * mb_count + mb_count, which would be in turn 5 * mb_count?",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "4d7408ba806f41150cff1a929e977d8666a33cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

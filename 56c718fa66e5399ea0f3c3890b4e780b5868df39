@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f16a69fa_be6ffdba",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_h264e.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-31T08:16:47Z",
+      "side": 1,
+      "message": "nit: This function could have a bit more meaningful name, for example buffer_cpu_to_be64().",
+      "revId": "56c718fa66e5399ea0f3c3890b4e780b5868df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f16a69fa_7e76059c",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_h264e.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-08-31T08:16:47Z",
+      "side": 1,
+      "message": "nit: This could be simplified to\n\n\twhile (size--)\n\t\t*buf \u003d cpu_to_be64(*(buf++));",
+      "range": {
+        "startLine": 717,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 2
+      },
+      "revId": "56c718fa66e5399ea0f3c3890b4e780b5868df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

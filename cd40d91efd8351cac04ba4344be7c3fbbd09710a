@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "31a6c1c4_2f600904",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2016-08-31T18:28:52Z",
+      "side": 1,
+      "message": "Correct, but we don\u0027t have good measurements for it yet.",
+      "parentUuid": "f16a69fa_048b40ca",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 28
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f16a69fa_84ae3038",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 3
@@ -64,6 +88,53 @@
         "startChar": 2,
         "endLine": 216,
         "endChar": 26
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a6c1c4_2feba973",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2016-08-31T18:28:52Z",
+      "side": 1,
+      "message": "This will indeed be the same for BIG, LIT, and GPU since they use the same IC.",
+      "parentUuid": "f16a69fa_84ae3038",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31a6c1c4_8f1ad577",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2016-08-31T18:28:52Z",
+      "side": 1,
+      "message": "Turns out the TPS65261 that we\u0027re using for CENTERLOGIC won\u0027t turn off the rail if it hits OVP, so we don\u0027t need to baby it here.",
+      "range": {
+        "startLine": 261,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 27
       },
       "revId": "cd40d91efd8351cac04ba4344be7c3fbbd09710a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

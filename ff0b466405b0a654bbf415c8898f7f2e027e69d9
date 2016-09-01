@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ba4138_0f24851b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-01T20:11:09Z",
+      "side": 1,
+      "message": "Don\u0027t remember why I had this. It probably doesn\u0027t need to be that high, but it\u0027s possible we needed some time between power-on and starting to use it.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "ff0b466405b0a654bbf415c8898f7f2e027e69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ba4138_aff9f96e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-01T20:11:09Z",
+      "side": 1,
+      "message": "I forgot to kill this TODO.",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 20
+      },
+      "revId": "ff0b466405b0a654bbf415c8898f7f2e027e69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

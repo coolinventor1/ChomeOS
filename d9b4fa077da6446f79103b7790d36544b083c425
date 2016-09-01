@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ba4138_ef64a119",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debugfs_sta.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-09-01T20:38:24Z",
+      "side": 1,
+      "message": "There will be some incorrect packet counting issues  in general.\nThe success count in incorrectly incremented once for each AMPDU.\nAlso if the entire AMPDU fails then the retry count will not reflect it as\nwe are not calling the ieee80211_tx_status_noskb. correct ?\nWe can check in the CL for now and we need to address this at a later time.",
+      "revId": "d9b4fa077da6446f79103b7790d36544b083c425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

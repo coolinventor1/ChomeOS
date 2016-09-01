@@ -105,6 +105,30 @@
       "revId": "56c718fa66e5399ea0f3c3890b4e780b5868df39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_70496e5a",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3288_vpu_hw_h264e.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1114689
+      },
+      "writtenOn": "2016-09-01T00:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a56583_ad328547",
+      "range": {
+        "startLine": 717,
+        "startChar": 0,
+        "endLine": 722,
+        "endChar": 2
+      },
+      "revId": "56c718fa66e5399ea0f3c3890b4e780b5868df39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

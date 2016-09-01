@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_f680b162",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T12:14:38Z",
+      "side": 1,
+      "message": "Do you means that we can move dwc3_rockchip_extcon_register at the end of the probe,at  least after dwc3 probe successfully?",
+      "parentUuid": "f1d7c939_363999de",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31908109_1f272376",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3

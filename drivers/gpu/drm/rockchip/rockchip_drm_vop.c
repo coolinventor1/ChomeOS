@@ -23,6 +23,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>
+#include <linux/iopoll.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
@@ -1097,10 +1098,26 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	VOP_CTRL_SET(vop, standby, 0);
 }
 
+static u32 vop_get_active_irqs(struct vop *vop)
+{
+	unsigned long flags;
+	u32 active_irqs;
+
+	spin_lock_irqsave(&vop->irq_lock, flags);
+
+	active_irqs = VOP_INTR_GET_TYPE(vop, status, INTR_MASK);
+
+	spin_unlock_irqrestore(&vop->irq_lock, flags);
+
+	return active_irqs;
+}
+
 static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
 	struct vop *vop = to_vop(crtc);
+	u32 active_irqs;
+	int ret;
 
 	if (WARN_ON(!vop->is_enabled))
 		return;
@@ -1110,6 +1127,13 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 	vop_cfg_done(vop);
 
 	spin_unlock(&vop->reg_lock);
+
+	ret = readx_poll_timeout_atomic(vop_get_active_irqs, vop, active_irqs,
+					!(active_irqs & FS_INTR), 0, 10000);
+	if (ret)
+		DRM_DEV_ERROR(vop->dev, "VOP vblank IRQ stuck for 10 ms\n");
+
+	synchronize_irq(vop->irq);
 }
 
 static void vop_crtc_atomic_begin(struct drm_crtc *crtc,

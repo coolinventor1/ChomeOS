@@ -161,7 +161,7 @@ PNAME(mux_pll_src_dmyvpll_cpll_gpll_24m_p)	= { "dummy_vpll", "cpll",
 
 PNAME(mux_dclk_vop0_p)			= { "dclk_vop0_div",
 					    "dclk_vop0_frac" };
-PNAME(mux_dclk_vop1_p)			= { "dclk_vop1_div",
+PNAME(mux_dclk_vop1_p)			= { "dummy_dclk_vop1_div",
 					    "dclk_vop1_frac" };
 
 PNAME(mux_clk_cif_p)			= { "clk_cifout_src", "xin24m" };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917dad55_e22786ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002584
+      },
+      "writtenOn": "2016-09-01T21:52:54Z",
+      "side": 1,
+      "message": "please include a BUG\u003d\u003cbug_number\u003e\n\nThis is needed for making merge requests as these changes are needed on older release branches!",
+      "revId": "41c776808dc7d7d4ced8661d40f84c8244cc3a9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

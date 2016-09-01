@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_22c0341a",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:03:52Z",
+      "side": 1,
+      "message": "\"rockchip-\u003econnected\" can be remove outside the spinlock.\n\"dwc3_set_mode\" is better to protect by spinlock. Because the GCTL mode register can be touched concurrently (e.g. in debugfs.c dwc3_mode_write())",
+      "parentUuid": "a5934ad9_4a4e8b98",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_a494a893",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-08-30T09:20:05Z",
       "side": 1,
       "message": "having this call here means that a notification may occur immediately. This appears to be racy, since the notifier code uses values (such as rockchip-\u003edwc) which are only set later in the probe function.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_f6c9d14e",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:03:52Z",
+      "side": 1,
+      "message": "Yes, a notification may occur immediately afer call this funciton.\nSo I  try do get dwc in dwc3_rockchip_otg_extcon_evt_work(), if it\u0027s NULL, need to return immediately. \nAnd I\u0027ll try to get extcon initial state in the end of the probe,  make sure that we don\u0027t drop the notificaton",
+      "parentUuid": "a5934ad9_a494a893",
       "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_62351c92",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:03:52Z",
+      "side": 1,
+      "message": "Ah, I have reproduce this problem on my side.\nI didn\u0027t meet problem before, because I use fusb302 driver on my develop branch, but   chromeos use ec driver, there are some difference in probe order sequence.\nIt\u0027s a good way to get the platform data dwc in the worker function, and I have another solution that just return EPROBE_DEFER if rockchip-\u003edwc is NULL, in my test, it can works well. Do you agree to return EPROBE_DEFER here?",
+      "parentUuid": "31908109_1f272376",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_24a978d4",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_169e9d59",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:03:52Z",
+      "side": 1,
+      "message": "Because on rockchip platform,  runtime PM depends on extcon notifier.\nThe dwc3 core device and dwc3 rockchip device will enter runtime suspend after these four instructions. If without extcon, we can\u0027t do runtime resume. So if we don\u0027t have extcon, we can\u0027t enable runtime with these four instructions.",
+      "parentUuid": "a5934ad9_24a978d4",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_e48eb081",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2016-08-30T09:20:05Z",
       "side": 1,
       "message": "Unless I am missing something, the extcon worker is not executed from the probe function. If the extcon driver was instantiated before this driver, result will be that the initial state won\u0027t be reported. I think the worker needs to be triggered from here to synchronize the initial state, maybe in the if(rockchip-\u003eedev) conditional code above.",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_a29e6464",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-01T08:03:52Z",
+      "side": 1,
+      "message": "Ah, it need to get extcon initial state in the if(rockchip-\u003eedev), I\u0027ll fix it.",
+      "parentUuid": "a5934ad9_e48eb081",
       "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

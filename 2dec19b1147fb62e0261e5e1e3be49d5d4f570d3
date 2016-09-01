@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d7c939_1648ddb1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-09-01T09:29:05Z",
+      "side": 1,
+      "message": "Does it no need? The cru node will be over-written at rk3399-gru.dtsi.",
+      "range": {
+        "startLine": 1083,
+        "startChar": 21,
+        "endLine": 1083,
+        "endChar": 34
+      },
+      "revId": "2dec19b1147fb62e0261e5e1e3be49d5d4f570d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_f64c31c7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2016-09-01T09:29:05Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 19,
+        "endLine": 1091,
+        "endChar": 28
+      },
+      "revId": "2dec19b1147fb62e0261e5e1e3be49d5d4f570d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

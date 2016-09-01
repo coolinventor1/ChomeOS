@@ -45,7 +45,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 #include "devicemem_typedefs.h"
-#include "pvr_tlcommon.h"
+#include "pvrsrv_tlcommon.h"
 #include "device.h"
 #include "lock.h"
 
@@ -108,7 +108,7 @@ typedef struct _TL_STREAM_
 	IMG_HANDLE			hProducerEvent;			/*!< Handle to wait on if there is not enough space */
 	IMG_HANDLE			hProducerEventObj;		/*!< Handle to signal blocked reserve calls */
 
-	POS_LOCK 			hStreamLock;			/*!< Lock for ui32Pending & ui32Write*/
+	POS_LOCK 			hStreamLock;			/*!< Writers Lock for ui32Pending & ui32Write*/
 } TL_STREAM, *PTL_STREAM;
 
 /* there need to be enough space reserved in the buffer for 2 minimal packets
@@ -191,13 +191,16 @@ typedef struct _TL_GDATA_
 TL_GLOBAL_DATA* TLGGD(void);		/* TLGetGlobalData() */
 
 PVRSRV_ERROR TLInit(PVRSRV_DEVICE_NODE *psDevNode);
-void TLDeInit(void);
+void TLDeInit(PVRSRV_DEVICE_NODE *psDevNode);
 
 PVRSRV_DEVICE_NODE* TLGetGlobalRgxDevice(void);
 
 void  TLAddStreamNode(PTL_SNODE psAdd);
 PTL_SNODE TLFindStreamNodeByName(IMG_PCHAR pszName);
 PTL_SNODE TLFindStreamNodeByDesc(PTL_STREAM_DESC psDesc);
+IMG_UINT32 TLDiscoverStreamNodes(IMG_CHAR *pszNamePattern,
+                                 IMG_UINT32 *pui32Streams,
+                                 IMG_UINT32 ui32Max);
 
 /****************************************************************************************
  Function Name	: TLTryRemoveStreamAndFreeStreamNode
@@ -264,8 +267,8 @@ void TLStreamDestroy (PTL_STREAM);
 /*
  * Test related functions
  */
-PVRSRV_ERROR TUtilsInit (void);
-PVRSRV_ERROR TUtilsDeinit (void);
+PVRSRV_ERROR TUtilsInit (PVRSRV_DEVICE_NODE *psDeviceNode);
+PVRSRV_ERROR TUtilsDeinit (PVRSRV_DEVICE_NODE *psDeviceNode);
 
 
 #endif /* __TLINTERN_H__ */

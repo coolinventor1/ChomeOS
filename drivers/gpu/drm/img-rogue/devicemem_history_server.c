@@ -51,6 +51,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "devicemem_server.h"
 #include "lock.h"
 #include "devicemem_history_server.h"
+#include "pdump_km.h"
 
 /* a device memory allocation */
 typedef struct _DEVICEMEM_HISTORY_ALLOCATION_
@@ -118,7 +119,7 @@ static void DeviceMemHistoryFmt(IMG_UINT32 ui32Off, IMG_CHAR szBuffer[PVR_MAX_DE
 	OSSNPrintf(szBuffer, PVR_MAX_DEBUG_MESSAGE_LEN,
 				/* PID NAME MAP/UNMAP MIN-MAX SIZE AbsUS AgeUS*/
 				"%04u %-40s %-6s "
-				IMG_DEV_VIRTADDR_FMTSPEC "-" IMG_DEV_VIRTADDR_FMTSPEC" "
+				IMG_DEV_VIRTADDR_FMTSPEC "-" IMG_DEV_VIRTADDR_FMTSPEC " "
 				"0x%08llX "
 				"%013llu", /* 13 digits is over 2 hours of ns */
 				psAlloc->uiPID,
@@ -229,6 +230,21 @@ void DevicememHistoryDeInitKM(void)
 	OSLockDestroy(gsDevicememHistoryData.hLock);
 }
 
+#if defined(PDUMP)
+static void DevicememHistoryWritePDump(IMG_DEV_VIRTADDR sDevVAddr, size_t uiSize,
+						const char szString[DEVICEMEM_HISTORY_TEXT_BUFSZ],
+						IMG_BOOL bAlloc)
+{
+	PDUMPCOMMENT("[SrvPFD] Op: %s Addr: " IMG_DEV_VIRTADDR_FMTSPEC
+					" Size: " IMG_DEVMEM_SIZE_FMTSPEC
+					" Name: %s",
+							bAlloc ? "MAP" : "UNMAP",
+							sDevVAddr.uiAddr,
+							(IMG_UINT64) uiSize,
+							szString);
+}
+#endif
+
 static PVRSRV_ERROR DevicememHistoryWrite(IMG_DEV_VIRTADDR sDevVAddr, size_t uiSize,
 						const char szString[DEVICEMEM_HISTORY_TEXT_BUFSZ],
 						IMG_BOOL bAlloc)
@@ -254,6 +270,10 @@ static PVRSRV_ERROR DevicememHistoryWrite(IMG_DEV_VIRTADDR sDevVAddr, size_t uiS
 
 	DevicememHistoryUnlock();
 
+#if defined(PDUMP)
+	DevicememHistoryWritePDump(sDevVAddr, uiSize, szString, bAlloc);
+#endif
+
 	return PVRSRV_OK;
 }
 
@@ -267,7 +287,10 @@ PVRSRV_ERROR DevicememHistoryUnmapKM(IMG_DEV_VIRTADDR sDevVAddr, size_t uiSize, 
 	return DevicememHistoryWrite(sDevVAddr, uiSize, szString, IMG_FALSE);
 }
 
-IMG_BOOL DevicememHistoryQuery(DEVICEMEM_HISTORY_QUERY_IN *psQueryIn, DEVICEMEM_HISTORY_QUERY_OUT *psQueryOut)
+IMG_BOOL DevicememHistoryQuery(DEVICEMEM_HISTORY_QUERY_IN *psQueryIn,
+                               DEVICEMEM_HISTORY_QUERY_OUT *psQueryOut,
+                               IMG_UINT32 ui32PageSizeBytes,
+                               IMG_BOOL bMatchAnyAllocInPage)
 {
 	IMG_UINT32 ui32Entry;
 
@@ -283,6 +306,7 @@ IMG_BOOL DevicememHistoryQuery(DEVICEMEM_HISTORY_QUERY_IN *psQueryIn, DEVICEMEM_
 	do
 	{
 		DEVICEMEM_HISTORY_ALLOCATION *psAlloc;
+		IMG_DEV_VIRTADDR             sAllocStartAddr, sAllocEndAddr;
 
 		/* searching backwards (from newest to oldest)
 		 * wrap around backwards when going past zero
@@ -290,9 +314,20 @@ IMG_BOOL DevicememHistoryQuery(DEVICEMEM_HISTORY_QUERY_IN *psQueryIn, DEVICEMEM_
 		ui32Entry = (ui32Entry != 0) ? ui32Entry - 1 : DEVICEMEM_HISTORY_ALLOCATION_HISTORY_LEN - 1;
 		psAlloc = &gsDevicememHistoryData.psAllocations[ui32Entry];
 
+		if (bMatchAnyAllocInPage)
+		{
+			sAllocStartAddr.uiAddr = psAlloc->sDevVAddr.uiAddr & ~(IMG_UINT64)(ui32PageSizeBytes - 1);
+			sAllocEndAddr.uiAddr   = (psAlloc->sDevVAddr.uiAddr + psAlloc->uiSize + ui32PageSizeBytes-1) & ~(IMG_UINT64)(ui32PageSizeBytes - 1);
+		}
+		else
+		{
+			sAllocStartAddr.uiAddr = psAlloc->sDevVAddr.uiAddr;
+			sAllocEndAddr.uiAddr   = psAlloc->sDevVAddr.uiAddr + psAlloc->uiSize;
+		}
+
 		if(((psAlloc->uiPID == psQueryIn->uiPID) || (psQueryIn->uiPID == DEVICEMEM_HISTORY_PID_ANY)) &&
-			(psQueryIn->sDevVAddr.uiAddr >= psAlloc->sDevVAddr.uiAddr) &&
-			(psQueryIn->sDevVAddr.uiAddr < psAlloc->sDevVAddr.uiAddr + psAlloc->uiSize))
+			(psQueryIn->sDevVAddr.uiAddr >= sAllocStartAddr.uiAddr) &&
+			(psQueryIn->sDevVAddr.uiAddr <  sAllocEndAddr.uiAddr))
 		{
 				DEVICEMEM_HISTORY_QUERY_OUT_RESULT *psResult = &psQueryOut->sResults[psQueryOut->ui32NumResults];
 

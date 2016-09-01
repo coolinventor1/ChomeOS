@@ -173,6 +173,9 @@ DevmemUnpin(DEVMEM_MEMDESC *psMemDesc);
 IMG_INTERNAL PVRSRV_ERROR
 DevmemPin(DEVMEM_MEMDESC *psMemDesc);
 
+IMG_INTERNAL PVRSRV_ERROR
+DevmemGetHeapInt(DEVMEM_HEAP *psHeap,
+				 IMG_HANDLE *phDevmemHeap);
 
 /*
  * DevmemCreateContext()
@@ -366,6 +369,15 @@ DevmemAllocateSparse(SHARED_DEV_CONNECTION hDevConnection,
 					 DEVMEM_FLAGS_T uiFlags,
 					 const IMG_PCHAR pszText,
 					 DEVMEM_MEMDESC **ppsMemDescPtr);
+
+PVRSRV_ERROR
+DevmemWrapExtMem(IMG_HANDLE hBridge,
+                 IMG_DEVMEM_SIZE_T uiSize,
+                 IMG_CPU_VIRTADDR pvCpuVAddr,
+                 IMG_DEVMEM_ALIGN_T uiAlign,
+                 DEVMEM_FLAGS_T uiFlags,
+                 const IMG_PCHAR pszText,
+                 DEVMEM_MEMDESC **ppsMemDescPtr);
 
 /*
  * DevmemFree()
@@ -601,7 +613,8 @@ DevmemLocalImport(IMG_HANDLE hBridge,
 				  IMG_HANDLE hExtHandle,
 				  DEVMEM_FLAGS_T uiFlags,
 				  DEVMEM_MEMDESC **ppsMemDescPtr,
-				  IMG_DEVMEM_SIZE_T *puiSizePtr);
+				  IMG_DEVMEM_SIZE_T *puiSizePtr,
+				  const IMG_CHAR *pszAnnotation);
 
 IMG_INTERNAL PVRSRV_ERROR
 DevmemIsDevVirtAddrValid(DEVMEM_CONTEXT *psContext,

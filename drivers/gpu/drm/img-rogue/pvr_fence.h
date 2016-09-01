@@ -3,6 +3,7 @@
 /*************************************************************************/ /*!
 @File
 @Title          PowerVR Linux fence interface
+@Codingstyle    LinuxKernel
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
 @License        Dual MIT/GPLv2
 

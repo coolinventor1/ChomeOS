@@ -47,10 +47,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvr_debug.h"
 
 #include "allocmem.h"
+#include "devicemem.h"
 #include "pvrsrv_error.h"
 #include "osfunc.h"
 
-#include "pvr_tlcommon.h"
+#include "pvrsrv_tlcommon.h"
 #include "tlintern.h"
 #include "tlstream.h"
 
@@ -92,7 +93,7 @@ static INLINE IMG_UINT32 suggestAllocSize(IMG_UINT32 ui32LRead,
 		}
 	}
     /* The max size of a TL packet currently is UINT16. adjust accordingly */
-	return MIN(ui32AvSpace, IMG_UINT16_MAX);
+	return MIN(ui32AvSpace, PVRSRVTL_MAX_PACKET_SIZE);
 }
 
 /* Returns bytes left in the buffer. Negative if there is not any.
@@ -138,8 +139,8 @@ TLStreamCreate(IMG_HANDLE *phStream,
 	DEVMEM_FLAGS_T uiMemFlags =  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
 								 PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE | 
 								 PVRSRV_MEMALLOCFLAG_GPU_READABLE |
-								 PVRSRV_MEMALLOCFLAG_GPU_WRITEABLE |
 								 PVRSRV_MEMALLOCFLAG_CPU_CACHE_INCOHERENT | /* CPU only */
+								 PVRSRV_MEMALLOCFLAG_CPU_CACHE_CLEAN |
 								 PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC;
 
 	PVR_DPF_ENTERED;
@@ -149,7 +150,8 @@ TLStreamCreate(IMG_HANDLE *phStream,
 	{ 
 		PVR_DPF_RETURN_RC(PVRSRV_ERROR_INVALID_PARAMS);
 	}
-	if (OSStringLength(szStreamName) >= PRVSRVTL_MAX_STREAM_NAME_SIZE) 
+	if (szStreamName == NULL || *szStreamName == '\0' ||
+	    OSStringLength(szStreamName) >= PRVSRVTL_MAX_STREAM_NAME_SIZE)
 	{
 		PVR_DPF_RETURN_RC(PVRSRV_ERROR_INVALID_PARAMS);
 	}
@@ -505,7 +507,7 @@ DoTLStreamReserve(IMG_HANDLE hStream,
 		PVR_DPF_RETURN_RC(PVRSRV_ERROR_NOT_READY);
 	}
 
-	if ( IMG_UINT16_MAX < lReqSizeAligned )
+	if ( PVRSRVTL_MAX_PACKET_SIZE < lReqSizeAligned )
 	{
 		psTmp->ui32Pending = NOTHING_PENDING;
 		if (pui32AvSpace)
@@ -697,16 +699,16 @@ TLStreamCommit(IMG_HANDLE hStream, IMG_UINT32 ui32ReqSize)
 	ui32OldWrite = ui32LWrite;
 
 	// Space in buffer is aligned
-	ui32ReqSize = PVRSRVTL_ALIGN(ui32ReqSize);
+	ui32ReqSize = PVRSRVTL_ALIGN(ui32ReqSize) + sizeof(PVRSRVTL_PACKETHDR);
 
-	/* Sanity check. ReqSize + packet header size. */
-	if ( ui32LPending != ui32ReqSize + sizeof(PVRSRVTL_PACKETHDR) )
+	/* Check pending reserver and ReqSize + packet header size. */
+	if ((ui32LPending == NOTHING_PENDING) || (ui32ReqSize > ui32LPending))
 	{
 		PVR_DPF_RETURN_RC(PVRSRV_ERROR_STREAM_MISUSE);
 	}
 
 	/* Update pointer to written data. */
-	ui32LWrite = (ui32LWrite + ui32LPending) % psTmp->ui32Size;
+	ui32LWrite = (ui32LWrite + ui32ReqSize) % psTmp->ui32Size;
 
 	/* and reset LPending to 0 since data are now submitted  */
 	ui32LPending = NOTHING_PENDING;
@@ -842,8 +844,11 @@ TLStreamSync(IMG_HANDLE psStream)
 	}
 	psTmp = (PTL_STREAM)psStream;
 	
-	/* Signal clients only when data is available to read */
-	if (psTmp->ui32Read != psTmp->ui32Write)
+	/* If read client exists and has opened stream in blocking mode,
+	 * signal when data is available to read. */
+	if (psTmp->psNode->psRDesc &&
+		 (!(psTmp->psNode->psRDesc->ui32Flags & PVRSRV_STREAM_FLAG_ACQUIRE_NONBLOCKING)) &&
+			psTmp->ui32Read != psTmp->ui32Write)
 	{
 		eError = OSEventObjectSignal(psTmp->psNode->hDataEventObj);
 	}

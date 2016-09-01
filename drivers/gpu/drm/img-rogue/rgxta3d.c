@@ -66,6 +66,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "physmem.h"
 #include "sync_server.h"
 #include "sync_internal.h"
+#include "sync.h"
 #include "process_stats.h"
 
 #if defined(SUPPORT_BUFFER_SYNC)
@@ -74,6 +75,17 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #if defined(SUPPORT_NATIVE_FENCE_SYNC)
 #include "pvr_sync.h"
+#endif
+
+#if defined(SUPPORT_PDVFS)
+#include "rgxpdvfs.h"
+#endif
+
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+#include "hash.h"
+#include "rgxworkest.h"
+
+#define HASH_CLEAN_LIMIT 6
 #endif
 
 typedef struct _DEVMEM_REF_LOOKUP_
@@ -111,14 +123,18 @@ struct _RGX_SERVER_RENDER_CONTEXT_ {
 #define RC_CLEANUP_3D_COMPLETE		(1 << 1)
 	PVRSRV_CLIENT_SYNC_PRIM		*psCleanupSync;
 	DLLIST_NODE					sListNode;
-	SYNC_ADDR_LIST			sSyncAddrListTAFence;
-	SYNC_ADDR_LIST			sSyncAddrListTAUpdate;
-	SYNC_ADDR_LIST			sSyncAddrList3DFence;
-	SYNC_ADDR_LIST			sSyncAddrList3DUpdate;
-	ATOMIC_T				hJobId;
+	SYNC_ADDR_LIST				sSyncAddrListTAFence;
+	SYNC_ADDR_LIST				sSyncAddrListTAUpdate;
+	SYNC_ADDR_LIST				sSyncAddrList3DFence;
+	SYNC_ADDR_LIST				sSyncAddrList3DUpdate;
+	ATOMIC_T					hJobId;
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+	WORKEST_HOST_DATA				sWorkEstData;
+#endif
 };
 
 
+#if ! defined(NO_HARDWARE)
 static
 #ifdef __GNUC__
 	__attribute__((noreturn))
@@ -134,6 +150,7 @@ void sleep_for_ever(void)
 	}
 #endif
 }
+#endif
 
 
 /*
@@ -151,7 +168,8 @@ PVRSRV_ERROR _DestroyTAContext(RGX_SERVER_RC_TA_DATA *psTAData,
 	eError = RGXFWRequestCommonContextCleanUp(psDeviceNode,
 											  psTAData->psServerCommonContext,
 											  psCleanupSync,
-											  RGXFWIF_DM_TA);
+											  RGXFWIF_DM_TA,
+											  IMG_FALSE);
 	if (eError == PVRSRV_ERROR_RETRY)
 	{
 		return eError;
@@ -201,7 +219,8 @@ PVRSRV_ERROR _Destroy3DContext(RGX_SERVER_RC_3D_DATA *ps3DData,
 	eError = RGXFWRequestCommonContextCleanUp(psDeviceNode,
 											  ps3DData->psServerCommonContext,
 											  psCleanupSync,
-											  RGXFWIF_DM_3D);
+											  RGXFWIF_DM_3D,
+											  IMG_FALSE);
 	if (eError == PVRSRV_ERROR_RETRY)
 	{
 		return eError;
@@ -303,6 +322,7 @@ static PVRSRV_ERROR _UpdateFwFreelistSize(RGX_FREELIST *psFreeList,
 									RGXFWIF_DM_GP,
 									&sGPCCBCmd,
 									sizeof(sGPCCBCmd),
+									0,
 									IMG_TRUE);
 		if (eError != PVRSRV_ERROR_RETRY)
 		{
@@ -391,7 +411,7 @@ static void _CheckFreelist(RGX_FREELIST *psFreeList,
 											ui32Entry,
 											ui32Entry2,
 											psFreeList->ui32CurrentFLPages));
-				bFreelistBad = IMG_FALSE;
+				bFreelistBad = IMG_TRUE;
 			}
     	}
     }
@@ -472,6 +492,8 @@ PVRSRV_ERROR RGXGrowFreeList(RGX_FREELIST *psFreeList,
 									&ui32MappingTable,
 									RGX_BIF_PM_PHYSICAL_PAGE_ALIGNSHIFT,
 									PVRSRV_MEMALLOCFLAG_GPU_READABLE,
+									OSStringLength("Free List") + 1,
+									"Free List",
 									&psPMRNode->psPMR);
 	if(eError != PVRSRV_OK)
 	{
@@ -682,11 +704,9 @@ void RGXProcessRequestGrow(PVRSRV_RGXDEV_INFO *psDevInfo,
 	if (psFreeList)
 	{
 		/* Try to grow the freelist */
-		PMRLock();
 		eError = RGXGrowFreeList(psFreeList,
 								psFreeList->ui32GrowFLPages,
 								&psFreeList->sMemoryBlockHead);
-		PMRUnlock();
 		if (eError == PVRSRV_OK)
 		{
 			/* Grow successful, return size of grow size */
@@ -722,23 +742,12 @@ void RGXProcessRequestGrow(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
-#if defined(PDUMP)
-			/* RGXScheduleCommand leads to PMRPDumpLoadMem.
-			 * This call originates from the MISR so the PMR lock can't be taken at
-			 * the bridge level, and the PMR lock can't be taken inside RGXScheduleCommand
-			 * because this would lead to bridge calls which acquire the PMR lock in the bridge
-			 * trying to acquire the lock twice
-			 */
-			PMRLock();
-#endif
 			eError = RGXScheduleCommand(psDevInfo,
-												RGXFWIF_DM_3D,
-												&s3DCCBCmd,
-												sizeof(s3DCCBCmd),
-												IMG_FALSE);
-#if defined(PDUMP)
-			PMRUnlock();
-#endif
+										RGXFWIF_DM_3D,
+										&s3DCCBCmd,
+										sizeof(s3DCCBCmd),
+										0,
+										IMG_FALSE);
 			if (eError != PVRSRV_ERROR_RETRY)
 			{
 				break;
@@ -778,8 +787,6 @@ static void _RGXCheckFreeListReconstruction(PDLLIST_NODE psNode)
 	ui32StartPage = (psFreeList->ui32MaxFLPages - psFreeList->ui32CurrentFLPages - psPMRNode->ui32NumPages);
 	uiOffset = psFreeList->uiFreeListPMROffset + (ui32StartPage * sizeof(IMG_UINT32));
 
-	PMRLock();
-
 	PMRUnwritePMPageList(psPMRNode->psPageList);
 	psPMRNode->psPageList = NULL;
 	eError = PMRWritePMPageList(
@@ -811,132 +818,155 @@ static void _RGXCheckFreeListReconstruction(PDLLIST_NODE psNode)
 		}
 	}
 
-	PMRUnlock();
-
 	psFreeList->ui32CurrentFLPages += psPMRNode->ui32NumPages;
 }
+
+
+static PVRSRV_ERROR RGXReconstructFreeList(RGX_FREELIST *psFreeList)
+{
+	DLLIST_NODE       *psNode, *psNext;
+	RGXFWIF_FREELIST  *psFWFreeList;
+	PVRSRV_ERROR      eError;
+
+	//PVR_DPF((PVR_DBG_ERROR, "FreeList RECONSTRUCTION: Reconstructing freelist %p (ID=%u)", psFreeList, psFreeList->ui32FreelistID));
+
+	/* Do the FreeList Reconstruction */
+	psFreeList->ui32CurrentFLPages = 0;
+
+	/* Reconstructing Init FreeList pages */
+	dllist_foreach_node(&psFreeList->sMemoryBlockInitHead, psNode, psNext)
+	{
+		_RGXCheckFreeListReconstruction(psNode);
+	}
+
+	/* Reconstructing Grow FreeList pages */
+	dllist_foreach_node(&psFreeList->sMemoryBlockHead, psNode, psNext)
+	{
+		_RGXCheckFreeListReconstruction(psNode);
+	}
+
+	/* Reset the firmware freelist structure */
+	eError = DevmemAcquireCpuVirtAddr(psFreeList->psFWFreelistMemDesc, (void **)&psFWFreeList);
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
+	psFWFreeList->ui32CurrentStackTop       = psFWFreeList->ui32CurrentPages - 1;
+	psFWFreeList->ui32AllocatedPageCount    = 0;
+	psFWFreeList->ui32AllocatedMMUPageCount = 0;
+	psFWFreeList->ui32HWRCounter++;
+
+	DevmemReleaseCpuVirtAddr(psFreeList->psFWFreelistMemDesc);
+
+	/* Check the Freelist checksum if required (as the list is fully populated) */
+	if (psFreeList->bCheckFreelist)
+	{
+		IMG_UINT64  ui64CheckSum;
+		
+		_CheckFreelist(psFreeList, psFreeList->ui32CurrentFLPages, psFreeList->ui64FreelistChecksum, &ui64CheckSum);
+	}
+
+	return eError;
+}
+
 
 void RGXProcessRequestFreelistsReconstruction(PVRSRV_RGXDEV_INFO *psDevInfo,
                                               IMG_UINT32 ui32FreelistsCount,
                                               IMG_UINT32 *paui32Freelists)
 {
-	PVRSRV_ERROR eError;
-	RGX_FREELIST *psFreeList;
-	IMG_UINT32 ui32Loop, ui32Loop2;
-	RGXFWIF_KCCB_CMD sTACCBCmd;
-	IMG_UINT64 ui64CheckSum;
-
-	PVR_ASSERT(psDevInfo);
+	PVRSRV_ERROR      eError = PVRSRV_OK;
+	DLLIST_NODE       *psNode, *psNext;
+	IMG_UINT32        ui32Loop;
+	RGXFWIF_KCCB_CMD  sTACCBCmd;
+	
+	PVR_ASSERT(psDevInfo != NULL);
 	PVR_ASSERT(ui32FreelistsCount <= (MAX_HW_TA3DCONTEXTS * RGXFW_MAX_FREELISTS));
 
-	//PVR_DPF((PVR_DBG_ERROR,"FreeList RECONSTRUCTION: Reconstructing %u freelist(s)", ui32FreelistsCount));
+	//PVR_DPF((PVR_DBG_ERROR, "FreeList RECONSTRUCTION: %u freelist(s) requested for reconstruction", ui32FreelistsCount));
 
-	/* initialise the command */
+	/*
+	 *  Initialise the response command (in case we don't find a freelist ID)...
+	 */
 	sTACCBCmd.eCmdType = RGXFWIF_KCCB_CMD_FREELISTS_RECONSTRUCTION_UPDATE;
-	sTACCBCmd.uCmdData.sFreeListsReconstructionData.ui32FreelistsCount = 0;
+	sTACCBCmd.uCmdData.sFreeListsReconstructionData.ui32FreelistsCount = ui32FreelistsCount;
 
 	for (ui32Loop = 0; ui32Loop < ui32FreelistsCount; ui32Loop++)
 	{
-		/* check if there is more than one occurrence of FL on the list */
-		for (ui32Loop2 = ui32Loop + 1; ui32Loop2 < ui32FreelistsCount; ui32Loop2++)
+		sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[ui32Loop] = paui32Freelists[ui32Loop] |
+		                                                                             RGXFWIF_FREELISTS_RECONSTRUCTION_FAILED_FLAG;
+	}
+
+	/*
+	 *  The list of freelists we have been given for reconstruction will
+	 *  consist of local and global freelists (maybe MMU as well). Any
+	 *  local freelists will have their global list specified as well.
+	 *  However there may be other local freelists not listed, which are
+	 *  going to have their global freelist reconstructed. Therefore we
+	 *  have to find those freelists as well meaning we will have to
+	 *  iterate the entire list of freelists to find which must be reconstructed.
+	 */
+	OSLockAcquire(psDevInfo->hLockFreeList);
+	dllist_foreach_node(&psDevInfo->sFreeListHead, psNode, psNext)
+	{
+		RGX_FREELIST  *psFreeList  = IMG_CONTAINER_OF(psNode, RGX_FREELIST, sNode);
+		IMG_BOOL      bReconstruct = IMG_FALSE;
+
+		/*
+		 *  Check if this freelist needs to be reconstructed (was it requested
+		 *  or was its global freelist requested)...
+		 */
+		for (ui32Loop = 0; ui32Loop < ui32FreelistsCount; ui32Loop++)
 		{
-			if (paui32Freelists[ui32Loop] == paui32Freelists[ui32Loop2])
+			if (paui32Freelists[ui32Loop] == psFreeList->ui32FreelistID  ||
+			    paui32Freelists[ui32Loop] == psFreeList->ui32FreelistGlobalID)
 			{
-				/* There is a duplicate on a list, skip current Freelist */
+				bReconstruct = IMG_TRUE;
 				break;
 			}
 		}
 
-		if (ui32Loop2 < ui32FreelistsCount)
+		if (bReconstruct)
 		{
-			/* There is a duplicate on the list, skip current Freelist */
-			continue;
-		}
-
-		/* find the freelist with the corresponding ID */
-		psFreeList = FindFreeList(psDevInfo, paui32Freelists[ui32Loop]);
-
-		if (psFreeList)
-		{
-			DLLIST_NODE *psNode, *psNext;
-			//PVR_DPF((PVR_DBG_ERROR,"FreeList RECONSTRUCTION: Reconstructing freelist %08X", (IMG_UINT32)psFreeList));
-
-			/* Do the FreeList Reconstruction */
-
-			psFreeList->ui32CurrentFLPages = 0;
-
-			/* Reconstructing Init FreeList pages */
-			dllist_foreach_node(&psFreeList->sMemoryBlockInitHead, psNode, psNext)
-			{
-				_RGXCheckFreeListReconstruction(psNode);
-			}
-
-			/* Reconstructing Grow FreeList pages */
-			dllist_foreach_node(&psFreeList->sMemoryBlockHead, psNode, psNext)
-			{
-				_RGXCheckFreeListReconstruction(psNode);
-			}
-
-			if (psFreeList->bCheckFreelist)
-			{
-				/* Check the Freelist checksum (as the list is fully populated) */
-				_CheckFreelist(psFreeList, psFreeList->ui32CurrentFLPages, psFreeList->ui64FreelistChecksum, &ui64CheckSum);
-			}
-
-			eError = PVRSRV_OK;
-
+			eError = RGXReconstructFreeList(psFreeList);
 			if (eError == PVRSRV_OK)
 			{
-				/* Freelist reconstruction successful */
-				sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[sTACCBCmd.uCmdData.sFreeListsReconstructionData.ui32FreelistsCount] =
-				                    paui32Freelists[ui32Loop];
+				for (ui32Loop = 0; ui32Loop < ui32FreelistsCount; ui32Loop++)
+				{
+					if (paui32Freelists[ui32Loop] == psFreeList->ui32FreelistID)
+					{
+						/* Reconstruction of this requested freelist was successful... */
+						sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[ui32Loop] &= ~RGXFWIF_FREELISTS_RECONSTRUCTION_FAILED_FLAG;
+						break;
+					}
+				}
 			}
-#if 0
 			else
 			{
-				/* Freelist reconstruction failed */
-				sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[sTACCBCmd.uCmdData.sFreeListsReconstructionData.ui32FreelistsCount] =
-				                    paui32Freelists[ui32Loop] | RGXFWIF_FREELISTS_RECONSTRUCTION_FAILED_FLAG;
-
 				PVR_DPF((PVR_DBG_ERROR,"Reconstructing of FreeList %p failed (error %u)",
-				         psFreeList,
-				         eError));
+						 psFreeList,
+						 eError));
 			}
-#endif
-			sTACCBCmd.uCmdData.sFreeListsReconstructionData.ui32FreelistsCount++;
 		}
-		else
-		{
-			/* Should never happen */
-			PVR_DPF((PVR_DBG_ERROR,"RGXProcessRequestFreelistsReconstruction: FreeList Lookup for FreeList ID 0x%08X failed. "
-										"Last allocated FreeList ID: 0x%08X",
-										paui32Freelists[ui32Loop],
-										psDevInfo->ui32FreelistCurrID - 1));
-			PVR_ASSERT(IMG_FALSE);
-		}
+	}
+	OSLockRelease(psDevInfo->hLockFreeList);
+
+	/* Check that all freelists were found and reconstructed... */
+	for (ui32Loop = 0; ui32Loop < ui32FreelistsCount; ui32Loop++)
+	{
+		PVR_ASSERT((sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[ui32Loop] &
+		            RGXFWIF_FREELISTS_RECONSTRUCTION_FAILED_FLAG) == 0);
 	}
 
 	/* send feedback */
-
 	LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 	{
-#if defined(PDUMP)
-			/* RGXScheduleCommand leads to PMRPDumpLoadMem.
-			 * This call originates from the MISR so the PMR lock can't be taken at
-			 * the bridge level, and the PMR lock can't be taken inside RGXScheduleCommand
-			 * because this would lead to bridge calls which acquire the PMR lock in the bridge
-			 * trying to acquire the lock twice
-			 */
-		PMRLock();
-#endif
 		eError = RGXScheduleCommand(psDevInfo,
 		                            RGXFWIF_DM_TA,
 		                            &sTACCBCmd,
 		                            sizeof(sTACCBCmd),
+		                            0,
 		                            IMG_FALSE);
-#if defined(PDUMP)
-		PMRUnlock();
-#endif
 		if (eError != PVRSRV_ERROR_RETRY)
 		{
 			break;
@@ -952,7 +982,7 @@ void RGXProcessRequestFreelistsReconstruction(PVRSRV_RGXDEV_INFO *psDevInfo,
 IMG_EXPORT
 PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
                                PVRSRV_DEVICE_NODE	*psDeviceNode,
-                               IMG_UINT32			psRenderTarget,
+							   IMG_UINT32			psRenderTarget, /* FIXME this should not be IMG_UINT32 */
 							   IMG_DEV_VIRTADDR		psPMMListDevVAddr,
 							   IMG_DEV_VIRTADDR		psVFPPageTableAddr,
 							   RGX_FREELIST			*apsFreeLists[RGXFW_MAX_FREELISTS],
@@ -990,14 +1020,13 @@ PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 	
 	/* Prepare cleanup struct */
-	psTmpCleanup = OSAllocMem(sizeof(*psTmpCleanup));
+	psTmpCleanup = OSAllocZMem(sizeof(*psTmpCleanup));
 	if (psTmpCleanup == NULL)
 	{
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto AllocError;
 	}
 
-	OSMemSet(psTmpCleanup, 0, sizeof(*psTmpCleanup));
 	*ppsCleanupData = psTmpCleanup;
 
 	/* Allocate cleanup sync */
@@ -1049,6 +1078,8 @@ PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
 	eError = DevmemAcquireCpuVirtAddr(*ppsMemDesc, (void **)&psHWRTData);
 	PVR_LOGG_IF_ERROR(eError, "Devmem AcquireCpuVirtAddr", FWRTDataCpuMapError);
 
+	/* FIXME: MList is something that that PM writes physical addresses to,
+	 * so ideally its best allocated in kernel */
 	psHWRTData->psPMMListDevVAddr = psPMMListDevVAddr;
 	psHWRTData->psParentRenderTarget.ui32Addr = psRenderTarget;
 	#if defined(SUPPORT_VFP)
@@ -1080,7 +1111,7 @@ PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
 		psTmpCleanup->apsFreeLists[ui32Loop]->ui32RefCount++;
 		psHWRTData->apsFreeLists[ui32Loop].ui32Addr = psTmpCleanup->apsFreeLists[ui32Loop]->sFreeListFWDevVAddr.ui32Addr;		
 		/* invalid initial snapshot value, the snapshot is always taken during first kick
-		 * and hence the value get replaced during the first kick anyway. So its safe to set it 0.
+		 * and hence the value get replaced during the first kick anyway. So it's safe to set it 0.
 		*/
 		psHWRTData->aui32FreeListHWRSnapshot[ui32Loop] = 0;
 	}
@@ -1136,7 +1167,7 @@ PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
 			goto FWAllocateRTArryError;
 		}
 
-		RGXSetFirmwareAddress(&psRTACtl->paui32ValidRenderTargets,
+		RGXSetFirmwareAddress(&psRTACtl->sValidRenderTargets,
 										psTmpCleanup->psRTArrayMemDesc,
 										0, RFW_FWADDR_FLAG_NONE);
 
@@ -1160,15 +1191,15 @@ PVRSRV_ERROR RGXCreateHWRTData(CONNECTION_DATA      *psConnection,
 			goto FWAllocateRTAccArryError;
 		}
 
-		RGXSetFirmwareAddress(&psRTACtl->paui32NumRenders,
+		RGXSetFirmwareAddress(&psRTACtl->sNumRenders,
                                                 psTmpCleanup->psRendersAccArrayMemDesc,
                                                 0, RFW_FWADDR_FLAG_NONE);
 		psRTACtl->ui16MaxRTs = ui16MaxRTs;
 	}
 	else
 	{
-		psRTACtl->paui32ValidRenderTargets.ui32Addr = 0;
-		psRTACtl->paui32NumRenders.ui32Addr = 0;
+		psRTACtl->sValidRenderTargets.ui32Addr = 0;
+		psRTACtl->sNumRenders.ui32Addr = 0;
 		psRTACtl->ui16MaxRTs = 1;
 	}
 		
@@ -1260,12 +1291,12 @@ PVRSRV_ERROR RGXDestroyHWRTData(RGX_RTDATA_CLEANUP_DATA *psCleanupData)
 		RGXUnsetFirmwareAddress(psCleanupData->psRTArrayMemDesc);
 		DevmemFwFree(psCleanupData->psRTArrayMemDesc);
 	}
+
 	if(psCleanupData->psRendersAccArrayMemDesc)
 	{
 		RGXUnsetFirmwareAddress(psCleanupData->psRendersAccArrayMemDesc);
 		DevmemFwFree(psCleanupData->psRendersAccArrayMemDesc);
 	}
-
 
 	SyncPrimFree(psCleanupData->psCleanupSync);
 
@@ -1289,6 +1320,7 @@ PVRSRV_ERROR RGXCreateFreeList(CONNECTION_DATA      *psConnection,
 							   IMG_UINT32			ui32MaxFLPages,
 							   IMG_UINT32			ui32InitFLPages,
 							   IMG_UINT32			ui32GrowFLPages,
+							   RGX_FREELIST			*psGlobalFreeList,
 							   IMG_BOOL				bCheckFreelist,
 							   IMG_DEV_VIRTADDR		sFreeListDevVAddr,
 							   PMR					*psFreeListPMR,
@@ -1302,14 +1334,13 @@ PVRSRV_ERROR RGXCreateFreeList(CONNECTION_DATA      *psConnection,
 	PVRSRV_RGXDEV_INFO			*psDevInfo = psDeviceNode->pvDevice;
 
 	/* Allocate kernel freelist struct */
-	psFreeList = OSAllocMem(sizeof(*psFreeList));
+	psFreeList = OSAllocZMem(sizeof(*psFreeList));
 	if (psFreeList == NULL)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "RGXCreateFreeList: failed to allocate host data structure"));
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto ErrorAllocHost;
 	}
-	OSMemSet(psFreeList, 0, sizeof(*psFreeList));
 
 	/* Allocate cleanup sync */
 	eError = SyncPrimAlloc(psDeviceNode->hSyncPrimContext,
@@ -1323,10 +1354,10 @@ PVRSRV_ERROR RGXCreateFreeList(CONNECTION_DATA      *psConnection,
 	}
 
 	/*
-	 * This FW FreeList context is only mapped into kernel for initialisation.
-	 * Otherwise this allocation is only used by the FW.
-	 * Therefore the GPU cache doesn't need coherency,
-	 * and write-combine is suffice on the CPU side (WC buffer will be flushed at the first TA-kick)
+	 * This FW FreeList context is only mapped into kernel for initialisation
+	 * and reconstruction (at other times it is not mapped and only used by
+	 * the FW. Therefore the GPU cache doesn't need coherency, and write-combine
+	 * is suffice on the CPU side (WC buffer will be flushed at the first TA-kick)
 	 */
 	eError = DevmemFwAllocate(psDevInfo,
 							sizeof(*psFWFreeList),
@@ -1354,6 +1385,7 @@ PVRSRV_ERROR RGXCreateFreeList(CONNECTION_DATA      *psConnection,
 	psFreeList->psFWFreelistMemDesc = psFWFreelistMemDesc;
 	RGXSetFirmwareAddress(&psFreeList->sFreeListFWDevVAddr, psFWFreelistMemDesc, 0, RFW_FWADDR_FLAG_NONE);
 	psFreeList->ui32FreelistID = psDevInfo->ui32FreelistCurrID++;
+	psFreeList->ui32FreelistGlobalID = (psGlobalFreeList ? psGlobalFreeList->ui32FreelistID : 0);
 	psFreeList->ui32MaxFLPages = ui32MaxFLPages;
 	psFreeList->ui32InitFLPages = ui32InitFLPages;
 	psFreeList->ui32GrowFLPages = ui32GrowFLPages;
@@ -1490,6 +1522,11 @@ PVRSRV_ERROR RGXDestroyFreeList(RGX_FREELIST *psFreeList)
 		return eError;
 	}
 
+	/* Remove FreeList from linked list before we destroy it... */
+	OSLockAcquire(psFreeList->psDevInfo->hLockFreeList);
+	dllist_remove_node(&psFreeList->sNode);
+	OSLockRelease(psFreeList->psDevInfo->hLockFreeList);
+
 	if (psFreeList->bCheckFreelist)
 	{
 		RGXFWIF_FREELIST  *psFWFreeList;
@@ -1531,11 +1568,6 @@ PVRSRV_ERROR RGXDestroyFreeList(RGX_FREELIST *psFreeList)
 	/* consistency checks */
 	PVR_ASSERT(dllist_is_empty(&psFreeList->sMemoryBlockInitHead));
 	PVR_ASSERT(psFreeList->ui32CurrentFLPages == 0);
-
-	/* Remove FreeList from list */
-	OSLockAcquire(psFreeList->psDevInfo->hLockFreeList);
-	dllist_remove_node(&psFreeList->sNode);
-	OSLockRelease(psFreeList->psDevInfo->hLockFreeList);
 
 	SyncPrimFree(psFreeList->psCleanupSync);
 
@@ -1628,14 +1660,13 @@ PVRSRV_ERROR RGXCreateRenderTarget(CONNECTION_DATA      *psConnection,
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 	
-	psCleanupData = OSAllocMem(sizeof(*psCleanupData));
+	psCleanupData = OSAllocZMem(sizeof(*psCleanupData));
 	if (psCleanupData == NULL)
 	{
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto err_out;
 	}
 
-	OSMemSet(psCleanupData, 0, sizeof(*psCleanupData));
 	psCleanupData->psDeviceNode = psDeviceNode;
 	/*
 	 * This FW render target context is only mapped into kernel for initialisation.
@@ -1759,17 +1790,16 @@ PVRSRV_ERROR RGXCreateZSBufferKM(CONNECTION_DATA * psConnection,
 	RGXFWIF_FWZSBUFFER			*psFWZSBuffer;
 	RGX_ZSBUFFER_DATA			*psZSBuffer;
 	DEVMEM_MEMDESC				*psFWZSBufferMemDesc;
-	IMG_BOOL					bOnDemand = ((uiMapFlags & PVRSRV_MEMALLOCFLAG_NO_OSPAGES_ON_ALLOC) > 0);
+	IMG_BOOL					bOnDemand = PVRSRV_CHECK_ON_DEMAND(uiMapFlags) ? IMG_TRUE : IMG_FALSE;
 
 	/* Allocate host data structure */
-	psZSBuffer = OSAllocMem(sizeof(*psZSBuffer));
+	psZSBuffer = OSAllocZMem(sizeof(*psZSBuffer));
 	if (psZSBuffer == NULL)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"RGXCreateZSBufferKM: Failed to allocate cleanup data structure for ZS-Buffer"));
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto ErrorAllocCleanup;
 	}
-	OSMemSet(psZSBuffer, 0, sizeof(*psZSBuffer));
 
 	eError = SyncPrimAlloc(psDeviceNode->hSyncPrimContext,
 						   &psZSBuffer->psCleanupSync,
@@ -1930,7 +1960,7 @@ RGXBackingZSBuffer(RGX_ZSBUFFER_DATA *psZSBuffer)
 		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
-	if ((psZSBuffer->uiMapFlags & PVRSRV_MEMALLOCFLAG_NO_OSPAGES_ON_ALLOC) == 0)
+	if (!psZSBuffer->bOnDemand)
 	{
 		/* Only deferred allocations can be populated */
 		return PVRSRV_ERROR_INVALID_PARAMS;
@@ -2140,12 +2170,10 @@ void RGXProcessRequestZSBufferBacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 		IMG_BOOL bBackingDone = IMG_TRUE;
 
 		/* Populate ZLS */
-		PMRLock();
 		eError = RGXBackingZSBuffer(psZSBuffer);
-		PMRUnlock();
 		if (eError != PVRSRV_OK)
 		{
-			PVR_DPF((PVR_DBG_ERROR,"Populating ZS-Buffer failed failed with error %u (ID = 0x%08x)", eError, ui32ZSBufferID));
+			PVR_DPF((PVR_DBG_ERROR,"Populating ZS-Buffer failed with error %u (ID = 0x%08x)", eError, ui32ZSBufferID));
 			bBackingDone = IMG_FALSE;
 		}
 
@@ -2157,10 +2185,11 @@ void RGXProcessRequestZSBufferBacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
 			eError = RGXScheduleCommand(psDevInfo,
-												RGXFWIF_DM_TA,
-												&sTACCBCmd,
-												sizeof(sTACCBCmd),
-												IMG_FALSE);
+										RGXFWIF_DM_TA,
+										&sTACCBCmd,
+										sizeof(sTACCBCmd),
+										0,
+										IMG_FALSE);
 			if (eError != PVRSRV_ERROR_RETRY)
 			{
 				break;
@@ -2199,9 +2228,7 @@ void RGXProcessRequestZSBufferUnbacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 	if (psZSBuffer)
 	{
 		/* Unpopulate ZLS */
-		PMRLock();
 		eError = RGXUnbackingZSBuffer(psZSBuffer);
-		PMRUnlock();
 		if (eError != PVRSRV_OK)
 		{
 			PVR_DPF((PVR_DBG_ERROR,"UnPopulating ZS-Buffer failed failed with error %u (ID = 0x%08x)", eError, ui32ZSBufferID));
@@ -2216,10 +2243,11 @@ void RGXProcessRequestZSBufferUnbacking(PVRSRV_RGXDEV_INFO *psDevInfo,
 		LOOP_UNTIL_TIMEOUT(MAX_HW_TIME_US)
 		{
 			eError = RGXScheduleCommand(psDevInfo,
-												RGXFWIF_DM_TA,
-												&sTACCBCmd,
-												sizeof(sTACCBCmd),
-												IMG_FALSE);
+										RGXFWIF_DM_TA,
+										&sTACCBCmd,
+										sizeof(sTACCBCmd),
+										0,
+										IMG_FALSE);
 			if (eError != PVRSRV_ERROR_RETRY)
 			{
 				break;
@@ -2413,14 +2441,17 @@ PVRSRV_ERROR PVRSRVRGXCreateRenderContextKM(CONNECTION_DATA				*psConnection,
 
 	/* Prepare cleanup structure */
 	*ppsRenderContext = NULL;
-	psRenderContext = OSAllocMem(sizeof(*psRenderContext));
+	psRenderContext = OSAllocZMem(sizeof(*psRenderContext));
 	if (psRenderContext == NULL)
 	{
 		return PVRSRV_ERROR_OUT_OF_MEMORY;
 	}
 
-	OSMemSet(psRenderContext, 0, sizeof(*psRenderContext));
 	psRenderContext->psDeviceNode = psDeviceNode;
+
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+	WorkEstRCInit(&(psRenderContext->sWorkEstData));
+#endif
 
 	/*
 		Create the FW render context, this has the TA and 3D FW common
@@ -2435,17 +2466,6 @@ PVRSRV_ERROR PVRSRVRGXCreateRenderContextKM(CONNECTION_DATA				*psConnection,
 	{
 		goto fail_fwrendercontext;
 	}
-
-	/*
-		As the common context alloc will dump the TA and 3D common contexts
-		after the've been setup we skip of the 2 common contexts and dump the
-		rest of the structure
-	*/
-	PDUMPCOMMENT("Dump shared part of render context context");
-	DevmemPDumpLoadMem(psRenderContext->psFWRenderContextMemDesc,
-					   (sizeof(RGXFWIF_FWCOMMONCONTEXT) * 2),
-					   sizeof(RGXFWIF_FWRENDERCONTEXT) - (sizeof(RGXFWIF_FWCOMMONCONTEXT) * 2),
-					   PDUMP_FLAGS_CONTINUOUS);
 
 	/* Allocate cleanup sync */
 	eError = SyncPrimAlloc(psDeviceNode->hSyncPrimContext,
@@ -2630,6 +2650,11 @@ PVRSRV_ERROR PVRSRVRGXDestroyRenderContextKM(RGX_SERVER_RENDER_CONTEXT *psRender
 		SyncAddrListDeinit(&psRenderContext->sSyncAddrList3DFence);
 		SyncAddrListDeinit(&psRenderContext->sSyncAddrList3DUpdate);
 
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+		WorkEstRCDeInit(&(psRenderContext->sWorkEstData),
+                        psDevInfo);
+#endif
+
 		OSFreeMem(psRenderContext);
 	}
 
@@ -2643,6 +2668,9 @@ e0:
 }
 
 
+/* TODO !!! this was local on the stack, and we managed to blow the stack for the kernel. 
+ * THIS - 46 argument function needs to be sorted out.
+ */
 /* 1 command for the TA */
 static RGX_CCB_CMD_HELPER_DATA asTACmdHelperData[1];
 /* Up to 3 commands for the 3D (partial render fence, partial reader, and render) */
@@ -2653,6 +2681,7 @@ static RGX_CCB_CMD_HELPER_DATA as3DCmdHelperData[3];
  */
 IMG_EXPORT
 PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
+								 IMG_UINT32					ui32ClientCacheOpSeqNum,
 								 IMG_UINT32					ui32ClientTAFenceCount,
 								 SYNC_PRIMITIVE_BLOCK				**apsClientTAFenceSyncPrimBlock,
 								 IMG_UINT32					*paui32ClientTAFenceSyncOffset,
@@ -2689,7 +2718,6 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 								 IMG_UINT32					ui323DCmdSize,
 								 IMG_PBYTE					pui83DDMCmd,
 								 IMG_UINT32					ui32ExtJobRef,
-								 IMG_UINT32					ui32IntJobRef,
 								 IMG_BOOL					bLastTAInScene,
 								 IMG_BOOL					bKickTA,
 								 IMG_BOOL					bKickPR,
@@ -2705,7 +2733,12 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 								 IMG_BOOL			*pbCommittedRefCounts3D,
 								 IMG_UINT32			ui32SyncPMRCount,
 								 IMG_UINT32			*paui32SyncPMRFlags,
-								 PMR				**ppsSyncPMRs)
+								 PMR				**ppsSyncPMRs,
+								 IMG_UINT32			ui32RenderTargetSize,
+								 IMG_UINT32			ui32NumberOfDrawCalls,
+								 IMG_UINT32			ui32NumberOfIndices,
+								 IMG_UINT32			ui32NumberOfMRTs,
+								 IMG_UINT64			ui64DeadlineInus)
 {
 
 	IMG_UINT32				ui32TACmdCount=0;
@@ -2735,6 +2768,9 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	PRGXFWIF_UFO_ADDR			*pauiClient3DUpdateUFOAddress;
 	PRGXFWIF_UFO_ADDR			uiPRFenceUFOAddress;
 
+	PRGXFWIF_WORKLOAD_DATA sWorkloadDataFWAddrTA;
+	PRGXFWIF_WORKLOAD_DATA sWorkloadDataFWAddr3D;
+
 #if defined(SUPPORT_BUFFER_SYNC)
 	struct pvr_buffer_sync_append_data *psAppendData = NULL;
 #endif
@@ -2758,7 +2794,10 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 			__func__, i32CheckFenceFD));
 	}
 #endif
-	PVR_UNREFERENCED_PARAMETER(ui32IntJobRef);
+
+	/* Set addresses to zero to guard against bad dereferencing */
+	sWorkloadDataFWAddrTA.ui32Addr = 0;
+	sWorkloadDataFWAddr3D.ui32Addr = 0;
 
 	ui32JobId = OSAtomicIncrement(&psRenderContext->hJobId);
 
@@ -2849,7 +2888,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	/*
 		Sanity check we have a PR kick if there are client or server fences
 	*/
-	if (!bKickPR & ((ui32Client3DFenceCount != 0) || (ui32Server3DSyncPrims != 0)))
+	if (!bKickPR && ((ui32Client3DFenceCount != 0) || (ui32Server3DSyncPrims != 0)))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: 3D fence (client or server) passed without a PR kick", __FUNCTION__));
 		return PVRSRV_ERROR_INVALID_PARAMS;
@@ -2858,6 +2897,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	if (ui32SyncPMRCount)
 	{
 #if defined(SUPPORT_BUFFER_SYNC)
+		PVRSRV_DEVICE_NODE *psDeviceNode = psRenderContext->psDeviceNode;
 		IMG_UINT32 ui32ClientIntUpdateCount = 0;
 		PRGXFWIF_UFO_ADDR *pauiClientIntUpdateUFOAddress = NULL;
 		IMG_UINT32 *paui32ClientIntUpdateValue = NULL;
@@ -2890,7 +2930,8 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 			paui32ClientIntUpdateValue = paui32ClientPRUpdateValue;
 		}
 
-		err = pvr_buffer_sync_append_start(ui32SyncPMRCount,
+		err = pvr_buffer_sync_append_start(psDeviceNode->psBufferSyncContext,
+										   ui32SyncPMRCount,
 										   ppsSyncPMRs,
 										   paui32SyncPMRFlags,
 										   ui32ClientTAFenceCount,
@@ -3026,6 +3067,19 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 	{
 		RGX_SERVER_RC_TA_DATA *psTAData = &psRenderContext->sTAData;
 
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+		/* Prepare workload estimation */
+		WorkEstPrepare(psRenderContext->psDeviceNode->pvDevice,
+		               &(psRenderContext->sWorkEstData),
+		               &sWorkloadDataFWAddrTA,
+		               &(psRenderContext->sWorkEstData.sWorkloadMatchingDataTA),
+		               ui32RenderTargetSize,
+		               ui32NumberOfDrawCalls,
+		               ui32NumberOfIndices,
+		               ui32NumberOfMRTs,
+		               ui64DeadlineInus);
+#endif
+
 		/* Init the TA command helper */
 		eError = RGXCmdHelperInitCmdCCB(FWCommonContextGetClientCCB(psTAData->psServerCommonContext),
 		                                ui32ClientTAFenceCount,
@@ -3046,6 +3100,11 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		                                ui32ExtJobRef,
 		                                ui32JobId,
 		                                bPDumpContinuous,
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+		                                &sWorkloadDataFWAddrTA,
+#else
+										NULL,
+#endif
 		                                "TA",
 		                                asTACmdHelperData);
 		if (eError != PVRSRV_OK)
@@ -3121,6 +3180,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										ui32ExtJobRef,
 										ui32JobId,
 										bPDumpContinuous,
+										NULL,
 										"3D-PR-Fence",
 										&as3DCmdHelperData[ui323DCmdCount++]);
 		if (eError != PVRSRV_OK)
@@ -3152,6 +3212,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										ui32ExtJobRef,
 										ui32JobId,
 										bPDumpContinuous,
+										NULL,
 										"3D-PR",
 										&as3DCmdHelperData[ui323DCmdCount++]);
 		if (eError != PVRSRV_OK)
@@ -3184,6 +3245,18 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 			}
 		}
 
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+		/* Prepare workload estimation */
+		WorkEstPrepare(psRenderContext->psDeviceNode->pvDevice,
+		               &(psRenderContext->sWorkEstData),
+		               &sWorkloadDataFWAddr3D,
+		               &(psRenderContext->sWorkEstData.sWorkloadMatchingData3D),
+		               ui32RenderTargetSize,
+		               ui32NumberOfDrawCalls,
+		               ui32NumberOfIndices,
+		               ui32NumberOfMRTs,
+		               ui64DeadlineInus);
+#endif
 		/* Init the 3D command helper */
 		eError = RGXCmdHelperInitCmdCCB(FWCommonContextGetClientCCB(ps3DData->psServerCommonContext),
 										0,
@@ -3204,6 +3277,11 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										ui32ExtJobRef,
 										ui32JobId,
 										bPDumpContinuous,
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+										&sWorkloadDataFWAddr3D,
+#else
+										NULL,
+#endif
 										"3D",
 										&as3DCmdHelperData[ui323DCmdCount++]);
 		if (eError != PVRSRV_OK)
@@ -3271,6 +3349,10 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		sTAKCCBCmd.uCmdData.sCmdKickData.psContext = FWCommonContextGetFWAddress(psRenderContext->sTAData.psServerCommonContext);
 		sTAKCCBCmd.uCmdData.sCmdKickData.ui32CWoffUpdate = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psRenderContext->sTAData.psServerCommonContext));
 
+		/* Add the Workload data into the KCCB kick */
+		sTAKCCBCmd.uCmdData.sCmdKickData.sWorkloadDataFWAddress =
+			sWorkloadDataFWAddrTA;
+
 		if(bCommitRefCountsTA)
 		{
 			AttachKickResourcesCleanupCtls((PRGXFWIF_CLEANUP_CTL *) &sTAKCCBCmd.uCmdData.sCmdKickData.apsCleanupCtl,
@@ -3301,6 +3383,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										RGXFWIF_DM_TA,
 										&sTAKCCBCmd,
 										sizeof(sTAKCCBCmd),
+										ui32ClientCacheOpSeqNum,
 										bPDumpContinuous);
 			if (eError2 != PVRSRV_ERROR_RETRY)
 			{
@@ -3323,6 +3406,10 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 		s3DKCCBCmd.eCmdType = RGXFWIF_KCCB_CMD_KICK;
 		s3DKCCBCmd.uCmdData.sCmdKickData.psContext = FWCommonContextGetFWAddress(psRenderContext->s3DData.psServerCommonContext);
 		s3DKCCBCmd.uCmdData.sCmdKickData.ui32CWoffUpdate = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psRenderContext->s3DData.psServerCommonContext));
+
+		/* Add the Workload data into the KCCB kick */
+		s3DKCCBCmd.uCmdData.sCmdKickData.sWorkloadDataFWAddress =
+			sWorkloadDataFWAddr3D;
 
 		if(bCommitRefCounts3D)
 		{
@@ -3351,6 +3438,7 @@ PVRSRV_ERROR PVRSRVRGXKickTA3DKM(RGX_SERVER_RENDER_CONTEXT	*psRenderContext,
 										RGXFWIF_DM_3D,
 										&s3DKCCBCmd,
 										sizeof(s3DKCCBCmd),
+										ui32ClientCacheOpSeqNum,
 										bPDumpContinuous);
 			if (eError2 != PVRSRV_ERROR_RETRY)
 			{

@@ -59,9 +59,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxsync.h"
 
 PVRSRV_ERROR RGXKickSyncKM(PVRSRV_DEVICE_NODE        *psDeviceNode,
+                           IMG_UINT32                ui32ClientCacheOpSeqNum,
                            RGX_SERVER_COMMON_CONTEXT *psServerCommonContext,
-						   RGXFWIF_DM                eDM,
-						   IMG_CHAR                  *pszCommandName,
+                           RGXFWIF_DM                eDM,
+                           IMG_CHAR                  *pszCommandName,
                            IMG_UINT32                ui32ClientFenceCount,
                            PRGXFWIF_UFO_ADDR         *pauiClientFenceUFOAddress,
                            IMG_UINT32                *paui32ClientFenceValue,
@@ -110,6 +111,7 @@ PVRSRV_ERROR RGXKickSyncKM(PVRSRV_DEVICE_NODE        *psDeviceNode,
 									  ui32ExtJobRef,
 									  ui32JobId,
 									  bPDumpContinuous,
+									  NULL,
 									  pszCommandName,
 									  asCmdHelperData);
 	if (eError != PVRSRV_OK)
@@ -151,7 +153,9 @@ PVRSRV_ERROR RGXKickSyncKM(PVRSRV_DEVICE_NODE        *psDeviceNode,
 	sCmpKCCBCmd.uCmdData.sCmdKickData.psContext = FWCommonContextGetFWAddress(psServerCommonContext);
 	sCmpKCCBCmd.uCmdData.sCmdKickData.ui32CWoffUpdate = RGXGetHostWriteOffsetCCB(FWCommonContextGetClientCCB(psServerCommonContext));
 	sCmpKCCBCmd.uCmdData.sCmdKickData.ui32NumCleanupCtl = 0;
-
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+	sCmpKCCBCmd.uCmdData.sCmdKickData.sWorkloadDataFWAddress.ui32Addr = 0;
+#endif
 	/*
 	 * Submit the compute command to the firmware.
 	 */
@@ -161,6 +165,7 @@ PVRSRV_ERROR RGXKickSyncKM(PVRSRV_DEVICE_NODE        *psDeviceNode,
 									eDM,
 									&sCmpKCCBCmd,
 									sizeof(sCmpKCCBCmd),
+									ui32ClientCacheOpSeqNum,
 									bPDumpContinuous);
 		if (eError2 != PVRSRV_ERROR_RETRY)
 		{

@@ -48,11 +48,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv.h"
 #include "pmr.h"
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(3,5,0) || defined(SUPPORT_ION) || defined(KERNEL_HAS_DMABUF_VMAP_MMAP)
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,5,0)) || defined(SUPPORT_ION) || defined(KERNEL_HAS_DMABUF_VMAP_MMAP)
 
-#if defined(SUPPORT_DRM)
-#include "pvr_drm.h"
-#endif
+#include <linux/err.h>
+#include <linux/slab.h>
+#include <linux/dma-buf.h>
+#include <linux/scatterlist.h>
 
 #include "img_types.h"
 #include "pvr_debug.h"
@@ -67,23 +68,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "private_data.h"
 #include "module_common.h"
 
-#if defined(SUPPORT_DRM)
-#include <drm/drmP.h>
-#endif
-
 #if defined(PVR_RI_DEBUG)
 #include "ri_server.h"
 #endif
 
-#include <linux/err.h>
-#include <linux/slab.h>
-#include <linux/dma-buf.h>
-#include <linux/scatterlist.h>
-
-#if defined(CHROMIUMOS_WORKAROUNDS_KERNEL318)
-#define dma_buf_begin_cpu_access(A,B,C,D) dma_buf_begin_cpu_access(A,D)
-#define dma_buf_end_cpu_access(A,B,C,D)   dma_buf_end_cpu_access(A,D)
-#endif
+#include "kernel_compatibility.h"
 
 /*
  * dma_buf_ops
@@ -217,10 +206,12 @@ static PVRSRV_ERROR PMRFinalizeDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 		void *pvKernAddr;
 		int i, err;
 
-		err = dma_buf_begin_cpu_access(psDmaBuf, 0, psDmaBuf->size, DMA_FROM_DEVICE);
+		err = dma_buf_begin_cpu_access(psDmaBuf, DMA_FROM_DEVICE);
 		if (err)
 		{
-			PVR_DPF((PVR_DBG_ERROR, "%s: Failed to begin cpu access for free poisoning", __func__));
+			PVR_DPF((PVR_DBG_ERROR,
+					 "%s: Failed to begin cpu access for free poisoning (err=%d)",
+					 __func__, err));
 			PVR_ASSERT(IMG_FALSE);
 			goto exit;
 		}
@@ -230,7 +221,9 @@ static PVRSRV_ERROR PMRFinalizeDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 			pvKernAddr = dma_buf_kmap(psDmaBuf, i);
 			if (IS_ERR_OR_NULL(pvKernAddr))
 			{
-				PVR_DPF((PVR_DBG_ERROR, "%s: Failed to poison allocation before free", __func__));
+				PVR_DPF((PVR_DBG_ERROR,
+						 "%s: Failed to poison allocation before free (err=%ld)",
+						 __func__, pvKernAddr ? PTR_ERR(pvKernAddr) : -ENOMEM));
 				PVR_ASSERT(IMG_FALSE);
 				goto exit_end_access;
 			}
@@ -241,7 +234,9 @@ static PVRSRV_ERROR PMRFinalizeDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 		}
 
 exit_end_access:
-		dma_buf_end_cpu_access(psDmaBuf, 0, psDmaBuf->size, DMA_TO_DEVICE);
+		do {
+			err = dma_buf_end_cpu_access(psDmaBuf, DMA_TO_DEVICE);
+		} while (err == -EAGAIN || err == -EINTR);
 	}
 
 exit:
@@ -259,8 +254,7 @@ exit:
 	return PVRSRV_OK;
 }
 
-static PVRSRV_ERROR PMRLockPhysAddressesDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
-					       IMG_UINT32 uiLog2DevPageSize)
+static PVRSRV_ERROR PMRLockPhysAddressesDmaBuf(PMR_IMPL_PRIVDATA pvPriv)
 {
 	PMR_DMA_BUF_DATA *psPrivData = pvPriv;
 	struct dma_buf_attachment *psAttachment = psPrivData->psAttachment;
@@ -272,7 +266,7 @@ static PVRSRV_ERROR PMRLockPhysAddressesDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
 	IMG_UINT32 i;
 
 	table = dma_buf_map_attachment(psAttachment, DMA_BIDIRECTIONAL);
-	if (!table)
+	if (IS_ERR_OR_NULL(table))
 	{
 		eError = PVRSRV_ERROR_INVALID_PARAMS;
 		goto fail_map;
@@ -289,7 +283,7 @@ static PVRSRV_ERROR PMRLockPhysAddressesDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
 
 	if (WARN_ON(!ui32PageCount))
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to lock dmabuf with no pages",
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to lock dma-buf with no pages",
 				 __func__));
 		eError = PVRSRV_ERROR_INVALID_PARAMS;
 		goto fail_page_count;
@@ -390,7 +384,7 @@ PMRAcquireKernelMappingDataDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
 	PVRSRV_ERROR eError;
 	int err;
 
-	err = dma_buf_begin_cpu_access(psDmaBuf, 0, psDmaBuf->size, DMA_BIDIRECTIONAL);
+	err = dma_buf_begin_cpu_access(psDmaBuf, DMA_BIDIRECTIONAL);
 	if (err)
 	{
 		eError = PVRSRV_ERROR_PMR_NO_KERNEL_MAPPING;
@@ -410,7 +404,9 @@ PMRAcquireKernelMappingDataDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
 	return PVRSRV_OK;
 
 fail_kmap:
-	dma_buf_end_cpu_access(psDmaBuf, 0, psDmaBuf->size, DMA_BIDIRECTIONAL);
+	do {
+		err = dma_buf_end_cpu_access(psDmaBuf, DMA_BIDIRECTIONAL);
+	} while (err == -EAGAIN || err == -EINTR);
 
 fail:
 	PVR_ASSERT(eError != PVRSRV_OK);
@@ -423,10 +419,13 @@ static void PMRReleaseKernelMappingDataDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
 	PMR_DMA_BUF_DATA *psPrivData = pvPriv;
 	struct dma_buf *psDmaBuf = psPrivData->psAttachment->dmabuf;
 	void *pvKernAddr = hHandle;
+	int err;
 
 	dma_buf_vunmap(psDmaBuf, pvKernAddr);
 
-	dma_buf_end_cpu_access(psDmaBuf, 0, psDmaBuf->size, DMA_BIDIRECTIONAL);
+	do {
+		err = dma_buf_end_cpu_access(psDmaBuf, DMA_BIDIRECTIONAL);
+	} while (err == -EAGAIN || err == -EINTR);
 }
 
 static PVRSRV_ERROR PMRMMapDmaBuf(PMR_IMPL_PRIVDATA pvPriv,
@@ -465,7 +464,8 @@ static PMR_IMPL_FUNCTAB _sPMRDmaBufFuncTab =
  *****************************************************************************/
 
 PVRSRV_ERROR
-PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
+PhysmemCreateNewDmaBufBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
+				PHYS_HEAP *psHeap,
 				struct dma_buf_attachment *psAttachment,
 				PFN_DESTROY_DMABUF_PMR pfnDestroy,
 				PVRSRV_MEMALLOCFLAGS_T uiFlags,
@@ -473,39 +473,16 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 {
 	struct dma_buf *psDmaBuf = psAttachment->dmabuf;
 	PMR_DMA_BUF_DATA *psPrivData;
-	IMG_BOOL bMappingTable = IMG_TRUE;
+	IMG_UINT32 ui32MappingTable = 0;
 	PMR_FLAGS_T uiPMRFlags;
 	IMG_BOOL bZeroOnAlloc;
 	IMG_BOOL bPoisonOnAlloc;
 	IMG_BOOL bPoisonOnFree;
 	PVRSRV_ERROR eError;
 
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC)
-	{
-		bZeroOnAlloc = IMG_TRUE;
-	}
-	else
-	{
-		bZeroOnAlloc = IMG_FALSE;
-	}
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_ALLOC)
-	{
-		bPoisonOnAlloc = IMG_TRUE;
-	}
-	else
-	{
-		bPoisonOnAlloc = IMG_FALSE;
-	}
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_FREE)
-	{
-		bPoisonOnFree = IMG_TRUE;
-	}
-	else
-	{
-		bPoisonOnFree = IMG_FALSE;
-	}
+	bZeroOnAlloc = PVRSRV_CHECK_ZERO_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnAlloc = PVRSRV_CHECK_POISON_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnFree = PVRSRV_CHECK_POISON_ON_FREE(uiFlags) ? IMG_TRUE : IMG_FALSE;
 
 	if (bZeroOnAlloc && bPoisonOnFree)
 	{
@@ -531,10 +508,7 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 		void *pvKernAddr;
 		int i, err;
 
-		err = dma_buf_begin_cpu_access(psDmaBuf,
-					       0,
-					       psDmaBuf->size,
-					       DMA_FROM_DEVICE);
+		err = dma_buf_begin_cpu_access(psDmaBuf, DMA_FROM_DEVICE);
 		if (err)
 		{
 			eError = PVRSRV_ERROR_PMR_NO_KERNEL_MAPPING;
@@ -547,15 +521,14 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 			if (IS_ERR_OR_NULL(pvKernAddr))
 			{
 				PVR_DPF((PVR_DBG_ERROR,
-					 "%s: Failed to map page for %s",
-					 __func__,
-					 bZeroOnAlloc ? "zeroing" : "poisoning"));
+						 "%s: Failed to map page for %s (err=%ld)",
+						 __func__, bZeroOnAlloc ? "zeroing" : "poisoning",
+						 pvKernAddr ? PTR_ERR(pvKernAddr) : -ENOMEM));
 				eError = PVRSRV_ERROR_PMR_NO_KERNEL_MAPPING;
 
-				dma_buf_end_cpu_access(psDmaBuf,
-						       0,
-						       psDmaBuf->size,
-						       DMA_TO_DEVICE);
+				do {
+					err = dma_buf_end_cpu_access(psDmaBuf, DMA_TO_DEVICE);
+				} while (err == -EAGAIN || err == -EINTR);
 
 				goto fail_kmap;
 			}
@@ -572,10 +545,9 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 			dma_buf_kunmap(psDmaBuf, i, pvKernAddr);
 		}
 
-		dma_buf_end_cpu_access(psDmaBuf,
-				       0,
-				       psDmaBuf->size,
-				       DMA_TO_DEVICE);
+		do {
+			err = dma_buf_end_cpu_access(psDmaBuf, DMA_TO_DEVICE);
+		} while (err == -EAGAIN || err == -EINTR);
 	}
 
 	uiPMRFlags = (PMR_FLAGS_T)(uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK);
@@ -586,15 +558,16 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 	 */
 	PVR_ASSERT(uiPMRFlags == (uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK));
 
-	eError = PMRCreatePMR(psHeap,
+	eError = PMRCreatePMR(psDevNode,
+			      psHeap,
 			      psDmaBuf->size,
 			      psDmaBuf->size,
 			      1,
 			      1,
-			      &bMappingTable,
+			      &ui32MappingTable,
 			      PAGE_SHIFT,
 			      uiPMRFlags,
-			      "PMRDMABUF",
+			      "IMPORTED_DMABUF",
 			      &_sPMRDmaBufFuncTab,
 			      psPrivData,
 			      ppsPMRPtr,
@@ -602,22 +575,10 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 			      IMG_FALSE);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to create PMR", __func__));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to create PMR (%s)",
+				 __func__, PVRSRVGetErrorStringKM(eError)));
 		goto fail_create_pmr;
 	}
-
-#if defined(PVR_RI_DEBUG)
-	eError = RIWritePMREntryKM(*ppsPMRPtr,
-				   sizeof("DMABUF"),
-				   "DMABUF",
-				   psDmaBuf->size);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_WARNING,
-			 "%s: Failed to write PMR entry (%s)",
-			 __func__, PVRSRVGetErrorStringKM(eError)));
-	}
-#endif
 
 	return PVRSRV_OK;
 
@@ -708,10 +669,8 @@ PhysmemExportDmaBuf(CONNECTION_DATA *psConnection,
 
 	if (IS_ERR_OR_NULL(psDmaBuf))
 	{
-		PVR_DPF((PVR_DBG_ERROR,
-		         "%s: dma_buf_export failed (err=%ld)",
-		         __func__,
-		         PTR_ERR(psDmaBuf)));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to export buffer (err=%ld)",
+		         __func__, psDmaBuf ? PTR_ERR(psDmaBuf) : -ENOMEM));
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto fail_pmr_ref;
 	}
@@ -719,10 +678,8 @@ PhysmemExportDmaBuf(CONNECTION_DATA *psConnection,
 	iFd = dma_buf_fd(psDmaBuf, O_RDWR);
 	if (iFd < 0)
 	{
-		PVR_DPF((PVR_DBG_ERROR,
-		         "%s: dma_buf_fd failed (err=%d)",
-		         __func__,
-		         iFd));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get dma-buf fd (err=%d)",
+		         __func__, iFd));
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto fail_dma_buf;
 	}
@@ -749,44 +706,46 @@ PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 		    IMG_DEVMEM_SIZE_T *puiSize,
 		    IMG_DEVMEM_ALIGN_T *puiAlign)
 {
-#if defined(SUPPORT_DRM)
-	struct file *psFile;
-	struct drm_file *psFilePriv;
-#endif
-	struct device *psDev;
 	PMR *psPMR = NULL;
 	struct dma_buf_attachment *psAttachment;
 	struct dma_buf *psDmaBuf;
 	PHYS_HEAP *psHeap;
 	PVRSRV_ERROR eError;
 
-	if (!psConnection)
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+
+	if (!psDevNode)
 	{
 		eError = PVRSRV_ERROR_INVALID_PARAMS;
 		goto fail_params;
 	}
 
-#if defined(SUPPORT_DRM)
-	psFile = LinuxFileFromConnection(psConnection);
-	psFilePriv = psFile->private_data;
-	psDev = psFilePriv->minor->dev->dev;
-#else
-	psDev = &gpsPVRLDMDev->dev;
-#endif
-
 	/* Get the buffer handle */
 	psDmaBuf = dma_buf_get(fd);
 	if (IS_ERR_OR_NULL(psDmaBuf))
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: dma_buf_get failed", __func__));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to get dma-buf from fd (err=%ld)",
+				 __func__, psDmaBuf ? PTR_ERR(psDmaBuf) : -ENOMEM));
 		eError = PVRSRV_ERROR_BAD_MAPPING;
 		goto fail_dma_buf_get;
 	}
 
 	if (psDmaBuf->ops == &sPVRDmaBufOps)
 	{
+		PVRSRV_DEVICE_NODE *psPMRDevNode;
+
 		/* We exported this dma_buf, so we can just get its PMR */
 		psPMR = (PMR *) psDmaBuf->priv;
+
+		/* However, we can't import it if it belongs to a different device */
+		psPMRDevNode = PMR_DeviceNode(psPMR);
+		if (psPMRDevNode != psDevNode)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: PMR invalid for this device\n",
+					 __func__));
+			eError = PVRSRV_ERROR_PMR_NOT_PERMITTED;
+			goto fail_device_match;
+		}
 	}
 	else if (g_psDmaBufHash)
 	{
@@ -808,10 +767,11 @@ PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 		return PVRSRV_OK;
 	}
 
-	psAttachment = dma_buf_attach(psDmaBuf, psDev);
+	psAttachment = dma_buf_attach(psDmaBuf, psDevNode->psDevConfig->pvOSDevice);
 	if (IS_ERR_OR_NULL(psAttachment))
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: dma_buf_get failed", __func__));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to attach to dma-buf (err=%ld)",
+				 __func__, psAttachment? PTR_ERR(psAttachment) : -ENOMEM));
 		eError = PVRSRV_ERROR_BAD_MAPPING;
 		goto fail_dma_buf_attach;
 	}
@@ -827,11 +787,13 @@ PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 	eError = PhysHeapAcquire(DMABUF_IMPORT_PHYSHEAP_ID, &psHeap);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "%s: Failed PhysHeapAcquire", __func__));
+		PVR_DPF((PVR_DBG_ERROR, "%s: Failed to acquire physical heap (%s)",
+				 __func__, PVRSRVGetErrorStringKM(eError)));
 		goto fail_physheap;
 	}
 
-	eError = PhysmemCreateNewDmaBufBackedPMR(psHeap,
+	eError = PhysmemCreateNewDmaBufBackedPMR(psDevNode,
+						 psHeap,
 						 psAttachment,
 						 PhysmemDestroyDmaBuf,
 						 uiFlags,
@@ -876,6 +838,7 @@ fail_physheap:
 	dma_buf_detach(psDmaBuf, psAttachment);
 
 fail_dma_buf_attach:
+fail_device_match:
 	dma_buf_put(psDmaBuf);
 
 fail_dma_buf_get:
@@ -887,7 +850,8 @@ fail_params:
 #else /* LINUX_VERSION_CODE >= KERNEL_VERSION(3,5,0) || defined(SUPPORT_ION) */
 
 PVRSRV_ERROR
-PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
+PhysmemCreateNewDmaBufBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
+                                PHYS_HEAP *psHeap,
                                 struct dma_buf_attachment *psAttachment,
                                 PFN_DESTROY_DMABUF_PMR pfnDestroy,
                                 PVRSRV_MEMALLOCFLAGS_T uiFlags,

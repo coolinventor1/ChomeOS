@@ -50,13 +50,18 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 extern "C" {
 #endif
 
+#if !defined(SUPPORT_KERNEL_SRVINIT)
 #include "common_rgxinit_bridge.h"
+#endif
 #include "common_rgxta3d_bridge.h"
 #if defined(RGX_FEATURE_COMPUTE)
 #include "common_rgxcmp_bridge.h"
 #endif
+#include "common_rgxtq2_bridge.h"
 #include "common_rgxtq_bridge.h"
+#if !defined(EXCLUDE_BREAKPOINT_BRIDGE)
 #include "common_breakpoint_bridge.h"
+#endif
 #include "common_debugmisc_bridge.h"
 #if defined(PDUMP)
 #include "common_rgxpdump_bridge.h"
@@ -65,16 +70,21 @@ extern "C" {
 #if defined(RGX_FEATURE_RAY_TRACING)
 #include "common_rgxray_bridge.h"
 #endif
+#if !defined(EXCLUDE_REGCONFIG_BRIDGE)
 #include "common_regconfig_bridge.h"
+#endif
 #include "common_timerquery_bridge.h"
 #include "common_rgxkicksync_bridge.h"
+#if defined(RGX_FEATURE_SIGNAL_SNOOPING)
+#include "common_rgxsignals_bridge.h"
+#endif
 
-/* 
+/*
  * Bridge Cmd Ids
  */
 
 /* *REMEMBER* to update PVRSRV_BRIDGE_RGX_LAST if you add/remove a bridge
- * group! 
+ * group!
  * Also you need to ensure all PVRSRV_BRIDGE_RGX_xxx_DISPATCH_FIRST
  * offsets follow on from the previous bridge group's commands!
  *
@@ -95,6 +105,7 @@ extern "C" {
 #define PVRSRV_BRIDGE_RGXTQ_DISPATCH_FIRST       (PVRSRV_BRIDGE_DISPATCH_LAST + 1)
 #define PVRSRV_BRIDGE_RGXTQ_DISPATCH_LAST        (PVRSRV_BRIDGE_RGXTQ_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXTQ_CMD_LAST)
 
+
 /* 129: RGX Compute interface functions */
 #define PVRSRV_BRIDGE_RGXCMP                     129UL
 #if defined(RGX_FEATURE_COMPUTE)
@@ -107,8 +118,13 @@ extern "C" {
 
 /* 130: RGX Initialisation interface functions */
 #define PVRSRV_BRIDGE_RGXINIT                    130UL
-#define PVRSRV_BRIDGE_RGXINIT_DISPATCH_FIRST     (PVRSRV_BRIDGE_RGXCMP_DISPATCH_LAST +1)
-#define PVRSRV_BRIDGE_RGXINIT_DISPATCH_LAST      (PVRSRV_BRIDGE_RGXINIT_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXINIT_CMD_LAST)
+#if !defined(SUPPORT_KERNEL_SRVINIT)
+#	define PVRSRV_BRIDGE_RGXINIT_DISPATCH_FIRST  (PVRSRV_BRIDGE_RGXCMP_DISPATCH_LAST +1)
+#	define PVRSRV_BRIDGE_RGXINIT_DISPATCH_LAST   (PVRSRV_BRIDGE_RGXINIT_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXINIT_CMD_LAST)
+#else
+#	define PVRSRV_BRIDGE_RGXINIT_DISPATCH_FIRST  0
+#	define PVRSRV_BRIDGE_RGXINIT_DISPATCH_LAST   (PVRSRV_BRIDGE_RGXCMP_DISPATCH_LAST)
+#endif
 
 /* 131: RGX TA/3D interface functions */
 #define PVRSRV_BRIDGE_RGXTA3D                    131UL
@@ -117,8 +133,13 @@ extern "C" {
 
 /* 132: RGX Breakpoint interface functions */
 #define PVRSRV_BRIDGE_BREAKPOINT                 132UL
+#if !defined(EXCLUDE_BREAKPOINT_BRIDGE)
 #define PVRSRV_BRIDGE_BREAKPOINT_DISPATCH_FIRST  (PVRSRV_BRIDGE_RGXTA3D_DISPATCH_LAST + 1)
 #define PVRSRV_BRIDGE_BREAKPOINT_DISPATCH_LAST   (PVRSRV_BRIDGE_BREAKPOINT_DISPATCH_FIRST + PVRSRV_BRIDGE_BREAKPOINT_CMD_LAST)
+#else
+#define PVRSRV_BRIDGE_BREAKPOINT_DISPATCH_FIRST  0
+#define PVRSRV_BRIDGE_BREAKPOINT_DISPATCH_LAST   (PVRSRV_BRIDGE_RGXTA3D_DISPATCH_LAST)
+#endif
 
 /* 133: RGX Debug/Misc interface functions */
 #define PVRSRV_BRIDGE_DEBUGMISC                  133UL
@@ -152,8 +173,13 @@ extern "C" {
 
 /* 137: RGX Register Configuration interface functions */
 #define PVRSRV_BRIDGE_REGCONFIG                  137UL
+#if !defined(EXCLUDE_REGCONFIG_BRIDGE)
 #define PVRSRV_BRIDGE_REGCONFIG_DISPATCH_FIRST   (PVRSRV_BRIDGE_RGXRAY_DISPATCH_LAST + 1)
 #define PVRSRV_BRIDGE_REGCONFIG_DISPATCH_LAST    (PVRSRV_BRIDGE_REGCONFIG_DISPATCH_FIRST + PVRSRV_BRIDGE_REGCONFIG_CMD_LAST)
+#else
+#define PVRSRV_BRIDGE_REGCONFIG_DISPATCH_FIRST   0
+#define PVRSRV_BRIDGE_REGCONFIG_DISPATCH_LAST    (PVRSRV_BRIDGE_RGXRAY_DISPATCH_LAST)
+#endif
 
 /* 138: RGX Timer Query interface functions */
 #define PVRSRV_BRIDGE_TIMERQUERY                 138UL
@@ -165,13 +191,25 @@ extern "C" {
 #define PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_FIRST (PVRSRV_BRIDGE_TIMERQUERY_DISPATCH_LAST + 1)
 #define PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_LAST  (PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXKICKSYNC_CMD_LAST)
 
+/* 140: RGX signals interface */
+#define PVRSRV_BRIDGE_RGXSIGNALS                140UL
+#if defined(RGX_FEATURE_SIGNAL_SNOOPING)
+#define PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_FIRST (PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_LAST + 1)
+#define PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_LAST  (PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXSIGNALS_CMD_LAST)
+#else
+#define PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_FIRST  0
+#define PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_LAST   (PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_LAST)
+#endif
 
-#define PVRSRV_BRIDGE_RGX_LAST                   (PVRSRV_BRIDGE_RGXKICKSYNC)
-#define PVRSRV_BRIDGE_RGX_DISPATCH_LAST          (PVRSRV_BRIDGE_RGXKICKSYNC_DISPATCH_LAST)
+#define PVRSRV_BRIDGE_RGXTQ2                      141UL
+#define PVRSRV_BRIDGE_RGXTQ2_DISPATCH_FIRST       (PVRSRV_BRIDGE_RGXSIGNALS_DISPATCH_LAST + 1)
+#define PVRSRV_BRIDGE_RGXTQ2_DISPATCH_LAST        (PVRSRV_BRIDGE_RGXTQ2_DISPATCH_FIRST + PVRSRV_BRIDGE_RGXTQ2_CMD_LAST)
+
+#define PVRSRV_BRIDGE_RGX_LAST                   (PVRSRV_BRIDGE_RGXTQ2)
+#define PVRSRV_BRIDGE_RGX_DISPATCH_LAST          (PVRSRV_BRIDGE_RGXTQ2_DISPATCH_LAST)
 
 #if defined (__cplusplus)
 }
 #endif
 
 #endif /* __RGX_BRIDGE_H__ */
-

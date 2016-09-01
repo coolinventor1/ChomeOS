@@ -63,6 +63,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  @Return   PVRSRV_ERROR
 ******************************************************************************/
 PVRSRV_ERROR RGXKickSyncKM(PVRSRV_DEVICE_NODE        *psDeviceNode,
+						   IMG_UINT32                ui32ClientCacheOpSeqNum,
 						   RGX_SERVER_COMMON_CONTEXT *psServerCommonContext,
 						   RGXFWIF_DM                eDM,
 						   IMG_CHAR                  *pszCommandName,

@@ -96,6 +96,8 @@ PVRSRV_ERROR DevPhysMemAlloc(PVRSRV_DEVICE_NODE	*psDevNode,
 								ui32MemSize,
 								ui32PageSize,
 								IMG_FALSE,
+								0,
+								IMG_FALSE,
 								phHandlePtr);
 	if(PVRSRV_OK != eError)
 	{
@@ -123,7 +125,8 @@ PVRSRV_ERROR DevPhysMemAlloc(PVRSRV_DEVICE_NODE	*psDevNode,
 		OSMemSet(pvCpuVAddr, u8Value, ui32MemSize);
 
 		/*Map the page to the CPU VA space */
-		eError = psDevNode->pfnDevPxClean(psMemHandle,
+		eError = psDevNode->pfnDevPxClean(psDevNode,
+		                                  psMemHandle,
 		                                  0,
 		                                  ui32MemSize);
 		if(PVRSRV_OK != eError)
@@ -166,8 +169,8 @@ PVRSRV_ERROR DevPhysMemAlloc(PVRSRV_DEVICE_NODE	*psDevNode,
 										PDUMP_FLAGS_CONTINUOUS);
 			if(PVRSRV_OK != eError)
 			{
-				PDUMP_ERROR(eError, "Failed to write LDB statment to script file");
-				PVR_DPF((PVR_DBG_ERROR, "Failed to write LDB statment to script file, error %d", eError));
+				PDUMP_ERROR(eError, "Failed to write LDB statement to script file");
+				PVR_DPF((PVR_DBG_ERROR, "Failed to write LDB statement to script file, error %d", eError));
 			}
 
 		}
@@ -224,50 +227,49 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
                        IMG_UINT32 *pui32MappingTable,
                        IMG_UINT32 uiLog2PageSize,
                        PVRSRV_MEMALLOCFLAGS_T uiFlags,
+                       IMG_UINT32 uiAnnotationLength,
+                       IMG_CHAR *pszAnnotation,
                        PMR **ppsPMRPtr)
 {
 	PVRSRV_DEVICE_PHYS_HEAP ePhysHeapIdx;
-	PFN_SYS_DEV_CHECK_MEM_ALLOC_SIZE pfnCheckMemAllocSize = \
-										psDevNode->psDevConfig->pfnCheckMemAllocSize;
+	PFN_SYS_DEV_CHECK_MEM_ALLOC_SIZE pfnCheckMemAllocSize =
+		psDevNode->psDevConfig->pfnCheckMemAllocSize;
 
-#if defined(DEBUG)	
-	static IMG_UINT32 ui32AllocCount = 1;
-
-	if (ui32NumVirtChunks > 1)
-	{	/* We don't currently support sparse memory with non OS page sized heaps */
-		PVR_ASSERT(uiLog2PageSize == OSGetPageShift());
-	}
-#endif /* defined(DEBUG) */
-
+	/* We don't currently support sparse memory with non OS page sized heaps */
+	PVR_ASSERT(ui32NumVirtChunks <= 1 || uiLog2PageSize == OSGetPageShift());
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
+	PVR_UNREFERENCED_PARAMETER(uiAnnotationLength);
 
 	/* Lookup the requested physheap index to use for this PMR allocation */
-	ePhysHeapIdx = (uiFlags & PVRSRV_MEMALLOCFLAG_FW_LOCAL)  ? PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL  :
-				   (uiFlags & PVRSRV_MEMALLOCFLAG_CPU_LOCAL) ? PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL :
-						   	   	   	   	   	   	   	   	   	   PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL;
-
-	/********************************
-	 * Sanity check the cache flags *
-	 ********************************/
-	/* Check if we can honour cached cache-coherent allocations */
-	if ((PVRSRV_CPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_CPU_CACHED_CACHE_COHERENT) &&
-		(!PVRSRVSystemHasCacheSnooping()))
+	if (PVRSRV_CHECK_FW_LOCAL(uiFlags))
 	{
-		return PVRSRV_ERROR_UNSUPPORTED_CACHE_MODE;
+		ePhysHeapIdx = PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL;
+	}
+	else if (PVRSRV_CHECK_CPU_LOCAL(uiFlags))
+	{
+		ePhysHeapIdx = PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL;
+	}
+	else
+	{
+		ePhysHeapIdx = PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL;
 	}
 
-	/* Both or neither have to be cache-coherent */
-	if ((PVRSRV_CPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_CPU_CACHE_COHERENT) ^
-		(PVRSRV_GPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_GPU_CACHE_COHERENT))
+	/* Fail if requesting coherency on one side but uncached on the other */
+	if ( (PVRSRV_CHECK_CPU_CACHE_COHERENT(uiFlags) &&
+	         (PVRSRV_CHECK_GPU_UNCACHED(uiFlags) || PVRSRV_CHECK_GPU_WRITE_COMBINE(uiFlags))) )
 	{
-		return PVRSRV_ERROR_UNSUPPORTED_CACHE_MODE;
+		PVR_DPF((PVR_DBG_ERROR, "Request for CPU coherency but specifying GPU uncached "
+				"Please use GPU cached flags for coherency."));
+		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
-	if ((PVRSRV_CPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_CPU_CACHED_CACHE_COHERENT) ^
-		(PVRSRV_GPU_CACHE_MODE(uiFlags) == PVRSRV_MEMALLOCFLAG_GPU_CACHED_CACHE_COHERENT))
+	if ( (PVRSRV_CHECK_GPU_CACHE_COHERENT(uiFlags) &&
+	         (PVRSRV_CHECK_CPU_UNCACHED(uiFlags) || PVRSRV_CHECK_CPU_WRITE_COMBINE(uiFlags))) )
 	{
-		return PVRSRV_ERROR_UNSUPPORTED_CACHE_MODE;
+		PVR_DPF((PVR_DBG_ERROR, "Request for GPU coherency but specifying CPU uncached "
+				"Please use CPU cached flags for coherency."));
+		return PVRSRV_ERROR_INVALID_PARAMS;
 	}
 
 
@@ -284,8 +286,10 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
 	/* Apply memory budgeting policy */
 	if (pfnCheckMemAllocSize)
 	{
-		PVRSRV_ERROR eError = \
-						pfnCheckMemAllocSize(psDevNode, (IMG_UINT64)uiChunkSize*ui32NumPhysChunks);
+		IMG_UINT64 uiMemSize = (IMG_UINT64)uiChunkSize * ui32NumPhysChunks;
+		PVRSRV_ERROR eError;
+
+		eError = pfnCheckMemAllocSize(psDevNode->psDevConfig->hSysData, uiMemSize);
 		if (eError != PVRSRV_OK)
 		{
 			return eError;
@@ -295,6 +299,8 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
 #if defined(DEBUG)
 	if (gPMRAllocFail > 0)
 	{
+		static IMG_UINT32 ui32AllocCount = 1;
+
 		if (ui32AllocCount < gPMRAllocFail)
 		{
 			ui32AllocCount++;
@@ -316,6 +322,7 @@ PhysmemNewRamBackedPMR(CONNECTION_DATA * psConnection,
 											pui32MappingTable,
 											uiLog2PageSize,
 											uiFlags,
+											pszAnnotation,
 											ppsPMRPtr);
 }
 
@@ -329,6 +336,8 @@ PhysmemNewRamBackedLockedPMR(CONNECTION_DATA * psConnection,
 							IMG_UINT32 *pui32MappingTable,
 							IMG_UINT32 uiLog2PageSize,
 							PVRSRV_MEMALLOCFLAGS_T uiFlags,
+							IMG_UINT32 uiAnnotationLength,
+							IMG_CHAR *pszAnnotation,
 							PMR **ppsPMRPtr)
 {
 
@@ -342,11 +351,13 @@ PhysmemNewRamBackedLockedPMR(CONNECTION_DATA * psConnection,
 									pui32MappingTable,
 									uiLog2PageSize,
 									uiFlags,
+									uiAnnotationLength,
+									pszAnnotation,
 									ppsPMRPtr);
 
 	if (eError == PVRSRV_OK)
 	{
-		eError = PMRLockSysPhysAddresses(*ppsPMRPtr, uiLog2PageSize);
+		eError = PMRLockSysPhysAddresses(*ppsPMRPtr);
 	}
 
 	return eError;

@@ -42,10 +42,10 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#include "img_types.h"
-
 #ifndef _SYNC_EXTERNAL_
 #define _SYNC_EXTERNAL_
+
+#include "img_types.h"
 
 #define SYNC_MAX_CLASS_NAME_LEN 32
 
@@ -74,7 +74,7 @@ typedef struct PVRSRV_CLIENT_SYNC_PRIM_OP
 	IMG_UINT32					ui32UpdateValue;		/*!< The Update value (only used if PVRSRV_CLIENT_SYNC_PRIM_OP_UPDATE is set) */
 } PVRSRV_CLIENT_SYNC_PRIM_OP;
 
-#if defined(__KERNEL__) && defined(ANDROID) && !defined(__GENKSYMS__)
+#if defined(__KERNEL__) && defined(LINUX) && !defined(__GENKSYMS__)
 #define __pvrsrv_defined_struct_enum__
 #include <services_kernel_client.h>
 #endif

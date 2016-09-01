@@ -45,18 +45,17 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "srvinit.h"
 #include "pvr_debug.h"
 #include "osfunc.h"
+#include "km_apphint_defs.h"
+
+#include "htbuffer_types.h"
+#include "htbuffer_init.h"
 
 #include "devicemem.h"
 #include "devicemem_pdump.h"
 
 #include "client_rgxinit_bridge.h"
-#include "rgx_fwif_km.h"
-#include "rgx_fwif_client.h"
-#include "rgx_fwif_alignchecks.h"
-#include "rgx_fwif_sig_km.h"
-#if !defined(SUPPORT_KERNEL_SRVINIT) && defined(PDUMP)
+
 #include "rgx_fwif_sig.h"
-#endif
 
 #include "rgx_compat_bvnc.h"
 
@@ -65,7 +64,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "virt_validation_defs.h"
 #endif
 
-#include "srvinit_param.h"
 #include "srvinit_pdump.h"
 
 #include "rgx_fwif_hwperf.h"
@@ -80,10 +78,12 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_hwperf_km.h"
 #if !defined(SUPPORT_KERNEL_SRVINIT)
 #include "rgx_hwperf.h"
-/* Check server assumptions of certain HWPerf types which can not be used 
- * directly in the KM server. */
-static_assert(RGXFW_HWPERF_L1_PADDING_DEFAULT>=RGX_HWPERF_V2_MAX_PACKET_SIZE,
-			  "RGXFW_HWPERF_L1_PADDING_DEFAULT overflows max HWPerf packet size");
+#include "rgx_fwif_km.h"
+#include "rgx_fwif_client.h"
+#include "rgx_fwif_alignchecks.h"
+#endif
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
+static RGX_INIT_COMMAND asDbgCommands[RGX_MAX_DEBUG_COMMANDS];
 #endif
 
 #if defined(SUPPORT_TRUSTED_DEVICE)
@@ -94,85 +94,479 @@ static_assert(RGXFW_HWPERF_L1_PADDING_DEFAULT>=RGX_HWPERF_V2_MAX_PACKET_SIZE,
 #include "pvrsrv_device.h"
 #endif
 
-static RGX_INIT_COMMAND asDbgCommands[RGX_MAX_DEBUG_COMMANDS];
-static RGX_INIT_COMMAND asDbgBusCommands[RGX_MAX_DBGBUS_COMMANDS];
-static RGX_INIT_COMMAND asDeinitCommands[RGX_MAX_DEINIT_COMMANDS];
-
 
 #define	HW_PERF_FILTER_DEFAULT         0x00000000 /* Default to no HWPerf */
 #define HW_PERF_FILTER_DEFAULT_ALL_ON  0xFFFFFFFF /* All events */
 
-/* Services initialisation parameters */
-SrvInitParamInitBOOL(EnableSignatureChecks, RGXFW_SIG_CHECKS_ENABLED_DEFAULT);
-SrvInitParamInitUINT32(SignatureChecksBufSize, RGXFW_SIG_BUFFER_SIZE_DEFAULT);
-SrvInitParamInitBOOL(Enable2ndThread, IMG_FALSE);
-SrvInitParamInitUINT32(EnableFWContextSwitch, RGXFWIF_INICFG_CTXSWITCH_DM_ALL);
-SrvInitParamInitUINT32(FWContextSwitchProfile, 2); /* Default to maximum coverage */
-SrvInitParamInitUINT32(FirmwarePerf, FW_PERF_CONF_NONE);
-SrvInitParamInitBOOL(EnableHWPerf, IMG_FALSE);
-SrvInitParamInitUINT32(HWPerfFWBufSizeInKB, 0);	/* Default to server default */
-SrvInitParamInitUINT32(HWPerfFilter0, HW_PERF_FILTER_DEFAULT);
-SrvInitParamInitUINT32(HWPerfFilter1, HW_PERF_FILTER_DEFAULT);
-SrvInitParamInitBOOL(EnableHWPerfHost, IMG_FALSE);
-SrvInitParamInitUINT32(HWPerfHostFilter, HW_PERF_FILTER_DEFAULT);
-SrvInitParamInitBOOL(HWPerfDisableCustomCounterFilter, IMG_FALSE);
-SrvInitParamInitUINT32(EnableAPM, RGX_ACTIVEPM_DEFAULT);
-SrvInitParamInitUINT32(EnableRDPowerIsland, RGX_RD_POWER_ISLAND_DEFAULT);
-SrvInitParamInitUINT32(UseMETAT1, RGX_META_T1_OFF); /* Default to not using thread 1 */
-SrvInitParamInitBOOL(DustRequestInject, IMG_FALSE);
 
-#if defined(HWR_DEFAULT_ENABLED)
-SrvInitParamInitBOOL(EnableHWR, IMG_TRUE);
+#if defined(SUPPORT_KERNEL_SRVINIT) && defined(SUPPORT_VALIDATION)
+#include "pvrsrv_apphint.h"
+#endif
+
+#if defined(SUPPORT_KERNEL_SRVINIT) && defined(LINUX)
+#include "km_apphint.h"
+#include "os_srvinit_param.h"
 #else
-SrvInitParamInitBOOL(EnableHWR, IMG_FALSE);
-#endif
+#include "srvinit_param.h"
+/*!
+*******************************************************************************
+ * AppHint mnemonic data type helper tables
+******************************************************************************/
+/* apphint map of name vs. enable flag */
+static SRV_INIT_PARAM_UINT32_LOOKUP htb_loggroup_tbl[] = {
+#define X(a, b) { #b, HTB_LOG_GROUP_FLAG(a) },
+	HTB_LOG_SFGROUPLIST
+#undef X
+};
+/* apphint map of arg vs. OpMode */
+static SRV_INIT_PARAM_UINT32_LOOKUP htb_opmode_tbl[] = {
+	{ "droplatest", HTB_OPMODE_DROPLATEST},
+	{ "dropoldest", HTB_OPMODE_DROPOLDEST},
+	/* HTB should never be started in HTB_OPMODE_BLOCK
+	 * as this can lead to deadlocks
+	 */
+};
 
-#if defined(DEBUG)
-SrvInitParamInitUINT32(HWRDebugDumpLimit, RGXFWIF_HWR_DEBUG_DUMP_ALL);
-SrvInitParamInitBOOL(CheckMList, IMG_TRUE);
-#else
-SrvInitParamInitUINT32(HWRDebugDumpLimit, 1); /* dump only first HWR */
-SrvInitParamInitBOOL(CheckMList, IMG_FALSE);
-#endif
-SrvInitParamInitBOOL(ZeroFreelist, IMG_FALSE);
-SrvInitParamInitBOOL(DisableClockGating, IMG_FALSE);
-SrvInitParamInitBOOL(DisablePDP, IMG_FALSE);
-#if defined(SUPPORT_GPUTRACE_EVENTS)
-SrvInitParamInitBOOL(EnableFTraceGPU, IMG_FALSE);
-#endif
-#if defined(HW_ERN_41805) || defined(HW_ERN_42606)
-SrvInitParamInitUINT32(TruncateMode, 0);
-#endif
-#if defined(HW_ERN_42290) && defined(RGX_FEATURE_TPU_FILTERING_MODE_CONTROL)
-SrvInitParamInitBOOL(NewFilteringMode, IMG_TRUE);
-#endif
-#if defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-SrvInitParamInitUINT32(JonesDisableMask, 0);
-#endif
-SrvInitParamInitBOOL(DisableFEDLogging, IMG_FALSE);
-SrvInitParamInitBOOL(EnableRTUBypass, IMG_FALSE);
-#if defined(DEBUG)
-SrvInitParamInitBOOL(AssertOutOfMemory, IMG_FALSE);
-#endif
-SrvInitParamInitBOOL(EnableCDMKillingRandMode, IMG_FALSE);
-SrvInitParamInitBOOL(DisableDMOverlap, IMG_FALSE);
-
-static SRV_INIT_PARAM_UINT32_LOOKUP asLogTypeTable[] = {
+static SRV_INIT_PARAM_UINT32_LOOKUP fwt_logtype_tbl[] = {
 	{ "trace", 2},
 	{ "tbi", 1},
 	{ "none", 0}
 };
-SrvInitParamInitUINT32List(FirmwareLogType, 0, asLogTypeTable); 
 
-static SRV_INIT_PARAM_UINT32_LOOKUP asLogGroupTable[] = { RGXFWIF_LOG_GROUP_NAME_VALUE_MAP };
-SrvInitParamInitUINT32BitField(EnableLogGroup, 0, asLogGroupTable);
+static SRV_INIT_PARAM_UINT32_LOOKUP fwt_loggroup_tbl[] = { RGXFWIF_LOG_GROUP_NAME_VALUE_MAP };
 
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These functionality is n/a to guest drivers */
+/*
+ * Services AppHints initialisation
+ */
+#define X(a, b, c, d, e, f, g) SrvInitParamInit ## b( a, f, g )
+APPHINT_LIST_ALL
+#undef X
+#endif /* SUPPORT_KERNEL_SRVINIT && LINUX */
+
+/*
+ * Container for all the apphints used by this module
+ */
+typedef struct _RGX_SRVINIT_APPHINTS_
+{
+	IMG_BOOL   bDustRequestInject;
+	IMG_BOOL   bEnableSignatureChecks;
+	IMG_UINT32 ui32SignatureChecksBufSize;
+
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
+#if defined(DEBUG)
+	IMG_BOOL   bAssertOnOutOfMem;
+	IMG_BOOL   bAssertOnHWRTrigger;
+#endif
+	IMG_BOOL   bCheckMlist;
+	IMG_BOOL   bDisableClockGating;
+	IMG_BOOL   bDisableDMOverlap;
+	IMG_BOOL   bDisableFEDLogging;
+	IMG_BOOL   bDisablePDP;
+	IMG_BOOL   bEnableCDMKillRand;
+	IMG_BOOL   bEnableFTrace;
+	IMG_BOOL   bEnableHWPerf;
+	IMG_BOOL   bEnableHWPerfHost;
+	IMG_BOOL   bEnableHWR;
+	IMG_BOOL   bEnableRTUBypass;
+	IMG_BOOL   bFilteringMode;
+	IMG_BOOL   bHWPerfDisableCustomCounterFilter;
+	IMG_BOOL   bZeroFreelist;
+	IMG_UINT32 ui32EnableFWContextSwitch;
+	IMG_UINT32 ui32FWContextSwitchProfile;
+	IMG_UINT32 ui32HWPerfFWBufSize;
+	IMG_UINT32 ui32HWPerfHostBufSize;
+	IMG_UINT32 ui32HWPerfFilter0;
+	IMG_UINT32 ui32HWPerfFilter1;
+	IMG_UINT32 ui32HWPerfHostFilter;
+	IMG_UINT32 ui32HWRDebugDumpLimit;
+	IMG_UINT32 ui32JonesDisableMask;
+	IMG_UINT32 ui32LogType;
+	IMG_UINT32 ui32TruncateMode;
+	FW_PERF_CONF eFirmwarePerf;
+	RGX_ACTIVEPM_CONF eRGXActivePMConf;
+	RGX_META_T1_CONF eUseMETAT1;
+	RGX_RD_POWER_ISLAND_CONF eRGXRDPowerIslandConf;
+#endif /* !defined(PVRSRV_GPUVIRT_GUESTDRV) */
+
+#if defined(SUPPORT_GPUVIRT_VALIDATION)
+	IMG_UINT32 aui32OSidMin[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS];
+	IMG_UINT32 aui32OSidMax[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS];
+#endif
+	IMG_BOOL   bEnableTrustedDeviceAceConfig;
+} RGX_SRVINIT_APPHINTS;
+
+
+/*!
+*******************************************************************************
+
+ @Function      GetApphints
+
+ @Description   Read init time apphints and initialise internal variables
+
+ @Input         psHints : Pointer to apphints container
+
+ @Return        void
+
+******************************************************************************/
+static INLINE void GetApphints(RGX_SRVINIT_APPHINTS *psHints)
+{
+	void *pvParamState = SrvInitParamOpen();
+	IMG_UINT32 ui32ParamTemp;
+	/*
+	 * NB AppHints initialised to a default value via SrvInitParamInit* macros above
+	 */
+
+	SrvInitParamGetBOOL(pvParamState,     DustRequestInject, psHints->bDustRequestInject);
+	SrvInitParamGetBOOL(pvParamState,     EnableSignatureChecks, psHints->bEnableSignatureChecks);
+	SrvInitParamGetUINT32(pvParamState,   SignatureChecksBufSize, psHints->ui32SignatureChecksBufSize);
+
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	{
+		/* All the other apphints are n/a in guest drivers */
+		IMG_UINT32 ui32LogType;
+
+		SrvInitParamGetUINT32BitField(pvParamState, EnableLogGroup, ui32LogType);
+		SrvInitParamGetUINT32List(pvParamState, FirmwareLogType, ui32ParamTemp);
+		SrvInitParamGetUINT32BitField(pvParamState, EnableLogGroup, ui32LogType);
+		SrvInitParamGetUINT32List(pvParamState, FirmwareLogType, ui32ParamTemp);
+	}
 #else
-/************************************************************************
-* Private functions
-************************************************************************/
+
+#if defined(DEBUG)
+	SrvInitParamGetBOOL(pvParamState,    AssertOutOfMemory, psHints->bAssertOnOutOfMem);
+	SrvInitParamGetBOOL(pvParamState,    AssertOnHWRTrigger, psHints->bAssertOnHWRTrigger);
+#endif
+	SrvInitParamGetBOOL(pvParamState,    CheckMList, psHints->bCheckMlist);
+	SrvInitParamGetBOOL(pvParamState,    DisableClockGating, psHints->bDisableClockGating);
+	SrvInitParamGetBOOL(pvParamState,    DisableDMOverlap, psHints->bDisableDMOverlap);
+	SrvInitParamGetBOOL(pvParamState,    DisableFEDLogging, psHints->bDisableFEDLogging);
+	SrvInitParamGetUINT32(pvParamState,  EnableAPM, ui32ParamTemp);
+	psHints->eRGXActivePMConf = ui32ParamTemp;
+	SrvInitParamGetBOOL(pvParamState,    EnableCDMKillingRandMode, psHints->bEnableCDMKillRand);
+	SrvInitParamGetBOOL(pvParamState,    EnableFTraceGPU, psHints->bEnableFTrace);
+	SrvInitParamGetUINT32(pvParamState,  EnableFWContextSwitch, psHints->ui32EnableFWContextSwitch);
+	SrvInitParamGetBOOL(pvParamState,    EnableHWPerf, psHints->bEnableHWPerf);
+	SrvInitParamGetBOOL(pvParamState,    EnableHWPerfHost, psHints->bEnableHWPerfHost);
+	SrvInitParamGetBOOL(pvParamState,    EnableHWR, psHints->bEnableHWR);
+	SrvInitParamGetUINT32(pvParamState,  EnableRDPowerIsland, ui32ParamTemp);
+	psHints->eRGXRDPowerIslandConf = ui32ParamTemp;
+	SrvInitParamGetBOOL(pvParamState,    EnableRTUBypass, psHints->bEnableRTUBypass);
+	SrvInitParamGetUINT32(pvParamState,  FirmwarePerf, ui32ParamTemp);
+	psHints->eFirmwarePerf = ui32ParamTemp;
+	SrvInitParamGetUINT32(pvParamState,  FWContextSwitchProfile, psHints->ui32FWContextSwitchProfile);
+	SrvInitParamGetBOOL(pvParamState,    HWPerfDisableCustomCounterFilter, psHints->bHWPerfDisableCustomCounterFilter);
+	SrvInitParamGetUINT32(pvParamState,  HWPerfHostBufSizeInKB, psHints->ui32HWPerfHostBufSize);
+	SrvInitParamGetUINT32(pvParamState,  HWPerfFWBufSizeInKB, psHints->ui32HWPerfFWBufSize);
+#if defined(SUPPORT_KERNEL_SRVINIT) && defined(LINUX)
+	/* name changes */
+	{
+		IMG_UINT64 ui64Tmp;
+		SrvInitParamGetBOOL(pvParamState,    DisablePDumpPanic, psHints->bDisablePDP);
+		SrvInitParamGetUINT64(pvParamState,  HWPerfFWFilter, ui64Tmp);
+		psHints->ui32HWPerfFilter0 = (IMG_UINT32)(ui64Tmp & 0xffffffffllu);
+		psHints->ui32HWPerfFilter1 = (IMG_UINT32)((ui64Tmp >> 32) & 0xffffffffllu);
+	}
+#else
+	SrvInitParamGetBOOL(pvParamState,    DisablePDP, psHints->bDisablePDP);
+	SrvInitParamGetUINT32(pvParamState,  HWPerfFilter0, psHints->ui32HWPerfFilter0);
+	SrvInitParamGetUINT32(pvParamState,  HWPerfFilter1, psHints->ui32HWPerfFilter1);
+	SrvInitParamUnreferenced(DisablePDumpPanic);
+	SrvInitParamUnreferenced(HWPerfFWFilter);
+#endif
+	SrvInitParamGetUINT32(pvParamState,  HWPerfHostFilter, psHints->ui32HWPerfHostFilter);
+	SrvInitParamGetUINT32(pvParamState,  HWRDebugDumpLimit, ui32ParamTemp);
+	psHints->ui32HWRDebugDumpLimit = MIN(ui32ParamTemp, RGXFWIF_HWR_DEBUG_DUMP_ALL);
+
+#define RGX_CR_JONES_FIX_MT_ORDER_ISP_TE_CLRMSK	(0XFFFFFFCFU)
+#define RGX_CR_JONES_FIX_MT_ORDER_ISP_EN	(0X00000020U)
+#define RGX_CR_JONES_FIX_MT_ORDER_TE_EN		(0X00000010U)
+	SrvInitParamGetUINT32(pvParamState,  JonesDisableMask, ui32ParamTemp);
+	if (((ui32ParamTemp & ~RGX_CR_JONES_FIX_MT_ORDER_ISP_TE_CLRMSK) == RGX_CR_JONES_FIX_MT_ORDER_ISP_EN) ||
+		((ui32ParamTemp & ~RGX_CR_JONES_FIX_MT_ORDER_ISP_TE_CLRMSK) == RGX_CR_JONES_FIX_MT_ORDER_TE_EN))
+	{
+		ui32ParamTemp |= (RGX_CR_JONES_FIX_MT_ORDER_TE_EN |
+						  RGX_CR_JONES_FIX_MT_ORDER_ISP_EN);
+		PVR_DPF((PVR_DBG_WARNING, "Tile reordering mode requires both TE and ISP enabled. Forcing JonesDisableMask = %d",
+				ui32ParamTemp));
+	}
+	psHints->ui32JonesDisableMask = ui32ParamTemp;
+
+	SrvInitParamGetBOOL(pvParamState,    NewFilteringMode, psHints->bFilteringMode);
+	SrvInitParamGetUINT32(pvParamState,  TruncateMode, psHints->ui32TruncateMode);
+	SrvInitParamGetUINT32(pvParamState,  UseMETAT1, ui32ParamTemp);
+	psHints->eUseMETAT1 = ui32ParamTemp & RGXFWIF_INICFG_METAT1_MASK;
+
+	SrvInitParamGetBOOL(pvParamState,    ZeroFreelist, psHints->bZeroFreelist);
+
+
+	/*
+	 * HWPerf filter apphints setup
+	 */
+	if (psHints->bEnableHWPerf)
+	{
+		if (psHints->ui32HWPerfFilter0 == 0 && psHints->ui32HWPerfFilter1 == 0)
+		{
+			psHints->ui32HWPerfFilter0 = HW_PERF_FILTER_DEFAULT_ALL_ON;
+			psHints->ui32HWPerfFilter1 = HW_PERF_FILTER_DEFAULT_ALL_ON;
+		}
+	}
+	else
+	{
+		if (psHints->ui32HWPerfFilter0 != 0 || psHints->ui32HWPerfFilter1 != 0)
+		{
+			psHints->bEnableHWPerf = IMG_TRUE;
+		}
+	}
+
+#if defined(SUPPORT_GPUTRACE_EVENTS)
+	if (psHints->bEnableFTrace)
+	{
+		/* In case we have not set EnableHWPerf AppHint just request creation
+		 * of certain events we need for the FTrace i.e. only the Kick/Finish
+		 * HW events */
+		if (!psHints->bEnableHWPerf)
+		{
+			psHints->ui32HWPerfFilter0 = (IMG_UINT32) (RGX_HWPERF_EVENT_MASK_HW_KICKFINISH & 0xFFFFFFFF);
+			psHints->ui32HWPerfFilter1 = (IMG_UINT32) ((RGX_HWPERF_EVENT_MASK_HW_KICKFINISH & 0xFFFFFFFF00000000) >> 32);
+		}
+		else
+		{
+			psHints->ui32HWPerfFilter0 = HW_PERF_FILTER_DEFAULT_ALL_ON;
+			psHints->ui32HWPerfFilter1 = HW_PERF_FILTER_DEFAULT_ALL_ON;
+		}
+
+	}
+#endif
+	
+	if (psHints->bEnableHWPerfHost)
+	{
+		if (psHints->ui32HWPerfHostFilter == 0)
+		{
+			psHints->ui32HWPerfHostFilter = HW_PERF_FILTER_DEFAULT_ALL_ON;
+		}
+	}
+	else
+	{
+		if (psHints->ui32HWPerfHostFilter != 0)
+		{
+			psHints->bEnableHWPerfHost = IMG_TRUE;
+		}
+	}
+
+	/*
+	 * FW logs apphints
+	 */
+	{
+		IMG_UINT32 ui32LogType;
+		IMG_BOOL bFirmwareLogTypeConfigured, bAnyLogGroupConfigured;
+
+		SrvInitParamGetUINT32BitField(pvParamState, EnableLogGroup, ui32LogType);
+		bAnyLogGroupConfigured = ui32LogType ? IMG_TRUE : IMG_FALSE;
+		bFirmwareLogTypeConfigured = SrvInitParamGetUINT32List(pvParamState, FirmwareLogType, ui32ParamTemp);
+
+		if (bFirmwareLogTypeConfigured)
+		{
+			if (ui32ParamTemp == 2 /* TRACE */)
+			{
+				if (!bAnyLogGroupConfigured)
+				{
+					/* No groups configured - defaulting to MAIN group */
+					ui32LogType |= RGXFWIF_LOG_TYPE_GROUP_MAIN;
+				}
+				ui32LogType |= RGXFWIF_LOG_TYPE_TRACE;
+			}
+			else if (ui32ParamTemp == 1 /* TBI */)
+			{
+				if (!bAnyLogGroupConfigured)
+				{
+					/* No groups configured - defaulting to MAIN group */
+					ui32LogType |= RGXFWIF_LOG_TYPE_GROUP_MAIN;
+				}
+				ui32LogType &= ~RGXFWIF_LOG_TYPE_TRACE;
+			}
+			else if (ui32ParamTemp == 0 /* NONE */)
+			{
+				ui32LogType = RGXFWIF_LOG_TYPE_NONE;
+			}
+		}
+		else
+		{
+			/* No log type configured - defaulting to TRACE */
+			ui32LogType |= RGXFWIF_LOG_TYPE_TRACE;
+		}
+
+		psHints->ui32LogType = ui32LogType;
+	}
+#endif /* !defined(PVRSRV_GPUVIRT_GUESTDRV) */
+
+
+#if defined(SUPPORT_GPUVIRT_VALIDATION)
+	/*
+	 * GPU virtualisation validation apphints
+	 */
+	{
+		IMG_UINT uiCounter, uiRegion;
+
+		PVR_DPF((PVR_DBG_MESSAGE,"\n[GPU Virtualization Validation]: Reading OSid limits\n"));
+
+		for (uiRegion = 0; uiRegion < GPUVIRT_VALIDATION_NUM_REGIONS; uiRegion++)
+		{
+			for (uiCounter = 0; uiCounter < GPUVIRT_VALIDATION_NUM_OS; uiCounter++)
+			{
+				IMG_CHAR   pszHintString[GPUVIRT_VALIDATION_MAX_STRING_LENGTH];
+				IMG_UINT32 ui32Default = 0;
+
+				snprintf(pszHintString, GPUVIRT_VALIDATION_MAX_STRING_LENGTH, "OSidRegion%dMin%d", uiRegion, uiCounter);
+				PVRSRVGetAppHint(pvParamState,
+				                 pszHintString,
+				                 IMG_UINT_TYPE,
+				                 &ui32Default,
+				                 &(psHints->aui32OSidMin[uiCounter][uiRegion]));
+
+				snprintf(pszHintString, GPUVIRT_VALIDATION_MAX_STRING_LENGTH, "OSidRegion%dMax%d", uiRegion, uiCounter);
+				PVRSRVGetAppHint(pvParamState,
+				                 pszHintString,
+				                 IMG_UINT_TYPE,
+				                 &ui32Default,
+				                 &(psHints->aui32OSidMax[uiCounter][uiRegion]));
+			}
+		}
+
+		for (uiCounter = 0; uiCounter < GPUVIRT_VALIDATION_NUM_OS; uiCounter++)
+		{
+			for (uiRegion = 0; uiRegion < GPUVIRT_VALIDATION_NUM_REGIONS; uiRegion++)
+			{
+				PVR_DPF((PVR_DBG_MESSAGE,
+				         "\n[GPU Virtualization Validation]: Region:%d, OSid:%d, Min:%u, Max:%u\n",
+				         uiRegion, uiCounter,
+				         psHints->aui32OSidMin[uiCounter][uiRegion],
+				         psHints->aui32OSidMax[uiCounter][uiRegion]));
+			}
+		}
+	}
+#endif /* defined(SUPPORT_GPUVIRT_VALIDATION) */
+	SrvInitParamGetBOOL(pvParamState, EnableTrustedDeviceAceConfig, psHints->bEnableTrustedDeviceAceConfig);
+
+
+	SrvInitParamClose(pvParamState);
+}
+
+
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
+/*!
+*******************************************************************************
+
+ @Function      GetFWConfigFlags
+
+ @Description   Initialise and return FW config flags
+
+ @Input         psHints            : Apphints container
+ @Input         pui32FWConfigFlags : Pointer to config flags
+
+ @Return        void
+
+******************************************************************************/
+static INLINE void GetFWConfigFlags(RGX_SRVINIT_APPHINTS *psHints,
+                                    IMG_UINT32 *pui32FWConfigFlags)
+{
+	IMG_UINT32 ui32FWConfigFlags = 0;
+
+#if defined(DEBUG)
+	ui32FWConfigFlags |= psHints->bAssertOnOutOfMem ? RGXFWIF_INICFG_ASSERT_ON_OUTOFMEMORY : 0;
+	ui32FWConfigFlags |= psHints->bAssertOnHWRTrigger ? RGXFWIF_INICFG_ASSERT_ON_HWR_TRIGGER : 0;
+#endif
+	ui32FWConfigFlags |= psHints->bCheckMlist ? RGXFWIF_INICFG_CHECK_MLIST_EN : 0;
+	ui32FWConfigFlags |= psHints->bDisableClockGating ? RGXFWIF_INICFG_DISABLE_CLKGATING_EN : 0;
+	ui32FWConfigFlags |= psHints->bDisableDMOverlap ? RGXFWIF_INICFG_DISABLE_DM_OVERLAP : 0;
+	ui32FWConfigFlags |= psHints->bDisablePDP ? RGXFWIF_SRVCFG_DISABLE_PDP_EN : 0;
+	ui32FWConfigFlags |= psHints->bEnableCDMKillRand ? RGXFWIF_INICFG_CDM_KILL_MODE_RAND_EN : 0;
+#if defined(SUPPORT_GPUTRACE_EVENTS)
+	/* Since FTrace GPU events depends on HWPerf, ensure it is enabled here */
+	ui32FWConfigFlags |= psHints->bEnableFTrace ? RGXFWIF_INICFG_HWPERF_EN : 0;
+#endif
+	ui32FWConfigFlags |= psHints->bEnableHWPerf ? RGXFWIF_INICFG_HWPERF_EN : 0;
+#if !defined(NO_HARDWARE)
+	ui32FWConfigFlags |= psHints->bEnableHWR ? RGXFWIF_INICFG_HWR_EN : 0;
+#endif
+#if defined(RGX_FEATURE_RAY_TRACING)
+	ui32FWConfigFlags |= psHints->bEnableRTUBypass ? RGXFWIF_INICFG_RTU_BYPASS_EN : 0;
+#endif
+	ui32FWConfigFlags |= psHints->bHWPerfDisableCustomCounterFilter ? RGXFWIF_INICFG_HWP_DISABLE_FILTER : 0;
+	ui32FWConfigFlags |= (psHints->eFirmwarePerf == FW_PERF_CONF_CUSTOM_TIMER) ? RGXFWIF_INICFG_CUSTOM_PERF_TIMER_EN : 0;
+	ui32FWConfigFlags |= (psHints->eFirmwarePerf == FW_PERF_CONF_POLLS) ? RGXFWIF_INICFG_POLL_COUNTERS_EN : 0;
+	ui32FWConfigFlags |= psHints->eUseMETAT1 << RGXFWIF_INICFG_METAT1_SHIFT;
+	ui32FWConfigFlags |= psHints->ui32EnableFWContextSwitch & ~RGXFWIF_INICFG_CTXSWITCH_CLRMSK;
+	ui32FWConfigFlags |= (psHints->ui32FWContextSwitchProfile << RGXFWIF_INICFG_CTXSWITCH_PROFILE_SHIFT) & RGXFWIF_INICFG_CTXSWITCH_PROFILE_MASK;
+
+	*pui32FWConfigFlags = ui32FWConfigFlags;
+}
+
+
+/*!
+*******************************************************************************
+
+ @Function      GetFilterFlags
+
+ @Description   Initialise and return filter flags
+
+ @Input         psHints : Apphints container
+
+ @Return        Filter flags
+
+******************************************************************************/
+static INLINE IMG_UINT32 GetFilterFlags(RGX_SRVINIT_APPHINTS *psHints)
+{
+	IMG_UINT32 ui32FilterFlags = 0;
+
+	ui32FilterFlags |= psHints->bFilteringMode ? RGXFWIF_FILTCFG_NEW_FILTER_MODE : 0;
+	if (psHints->ui32TruncateMode == 2)
+	{
+		ui32FilterFlags |= RGXFWIF_FILTCFG_TRUNCATE_INT;
+	}
+	else if (psHints->ui32TruncateMode == 3)
+	{
+		ui32FilterFlags |= RGXFWIF_FILTCFG_TRUNCATE_HALF;
+	}
+
+	return ui32FilterFlags;
+}
+#endif  /* !defined(PVRSRV_GPUVIRT_GUESTDRV) */
+
+
+/*!
+*******************************************************************************
+
+ @Function      GetDeviceFlags
+
+ @Description   Initialise and return device flags
+
+ @Input         psHints          : Apphints container
+ @Input         pui32DeviceFlags : Pointer to device flags
+
+ @Return        void
+
+******************************************************************************/
+static INLINE void GetDeviceFlags(RGX_SRVINIT_APPHINTS *psHints,
+                                  IMG_UINT32 *pui32DeviceFlags)
+{
+	IMG_UINT32 ui32DeviceFlags = 0;
+
+	ui32DeviceFlags |= psHints->bDustRequestInject? RGXKMIF_DEVICE_STATE_DUST_REQUEST_INJECT_EN : 0;
+
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
+	ui32DeviceFlags |= psHints->bZeroFreelist ? RGXKMIF_DEVICE_STATE_ZERO_FREELIST : 0;
+	ui32DeviceFlags |= psHints->bDisableFEDLogging ? RGXKMIF_DEVICE_STATE_DISABLE_DW_LOGGING_EN : 0;
+	ui32DeviceFlags |= psHints->bEnableHWPerfHost ? RGXKMIF_DEVICE_STATE_HWPERF_HOST_EN : 0;
+#if defined(SUPPORT_GPUTRACE_EVENTS)
+	ui32DeviceFlags |= psHints->bEnableFTrace ? RGXKMIF_DEVICE_STATE_FTRACE_EN : 0;
+#endif
+#endif
+
+	*pui32DeviceFlags = ui32DeviceFlags;
+}
+
+
+#if	!defined(PVRSRV_GPUVIRT_GUESTDRV)
 /*!
 *******************************************************************************
 
@@ -250,7 +644,9 @@ static IMG_BOOL PrepareDebugScript(RGX_SCRIPT_BUILD* psDbgInitScript, IMG_BOOL b
 #endif
 	DBG_READ32(RGX_CR_SLC_STATUS0,						"SLC_STATUS0                     ");
 	DBG_READ64(RGX_CR_SLC_STATUS1,						"SLC_STATUS1                     ");
+#if defined(RGX_FEATURE_SLC_BANKS) && (RGX_FEATURE_SLC_BANKS == 4)
 	DBG_READ64(RGX_CR_SLC_STATUS2,						"SLC_STATUS2                     ");
+#endif
 
 #if defined(RGX_FEATURE_SLC_VIVT)
 	DBG_READ64(RGX_CR_CONTEXT_MAPPING0,					"CONTEXT_MAPPING0                ");
@@ -308,47 +704,6 @@ static IMG_BOOL PrepareDebugScript(RGX_SCRIPT_BUILD* psDbgInitScript, IMG_BOOL b
 
 	DBG_READ32(RGX_CR_ISP_CTL,							"ISP_CTL                         ");
 	DBG_READ32(RGX_CR_ISP_STATUS,						"ISP_STATUS                      ");
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	DBG_READ32(RGX_CR_ISP_STORE0,						"ISP_STORE0                      ");
-	DBG_READ32(RGX_CR_ISP_STORE1,						"ISP_STORE1                      ");
-	DBG_READ32(RGX_CR_ISP_STORE2,						"ISP_STORE2                      ");
-	#if (RGX_FEATURE_NUM_ISP_IPP_PIPES > 3)
-	DBG_READ32(RGX_CR_ISP_STORE3,						"ISP_STORE3                      ");
-	DBG_READ32(RGX_CR_ISP_STORE4,						"ISP_STORE4                      ");
-	DBG_READ32(RGX_CR_ISP_STORE5,						"ISP_STORE5                      ");
-	#endif
-	#if (RGX_FEATURE_NUM_ISP_IPP_PIPES > 6)
-	DBG_READ32(RGX_CR_ISP_STORE6,						"ISP_STORE6                      ");
-	DBG_READ32(RGX_CR_ISP_STORE7,						"ISP_STORE7                      ");
-	#endif
-	DBG_READ32(RGX_CR_ISP_RESUME0,						"ISP_RESUME0                     ");
-	DBG_READ32(RGX_CR_ISP_RESUME1,						"ISP_RESUME1                     ");
-	DBG_READ32(RGX_CR_ISP_RESUME2,						"ISP_RESUME2                     ");
-	#if (RGX_FEATURE_NUM_ISP_IPP_PIPES > 3)
-	DBG_READ32(RGX_CR_ISP_RESUME3,						"ISP_RESUME3                     ");
-	DBG_READ32(RGX_CR_ISP_RESUME4,						"ISP_RESUME4                     ");
-	DBG_READ32(RGX_CR_ISP_RESUME5,						"ISP_RESUME5                     ");
-	#endif
-	#if (RGX_FEATURE_NUM_ISP_IPP_PIPES > 6)
-	DBG_READ32(RGX_CR_ISP_RESUME6,						"ISP_RESUME6                     ");
-	DBG_READ32(RGX_CR_ISP_RESUME7,						"ISP_RESUME7                     ");
-	#endif
-#else
-	{
-		IMG_UINT	uiPipe;
-		IMG_CHAR	pszLabel[64]; /* larger than necessary in case alignment changes */
-		for (uiPipe = 0; uiPipe < RGX_FEATURE_NUM_ISP_IPP_PIPES; uiPipe++)
-		{
-			OSSNPrintf(pszLabel, sizeof(pszLabel),		"ISP_XTP_STORE%02d                 ", uiPipe);
-			DBG_READ32(RGX_CR_ISP_XTP_STORE0 + 0x8*uiPipe, pszLabel);
-		}
-		for (uiPipe = 0; uiPipe < RGX_FEATURE_NUM_ISP_IPP_PIPES; uiPipe++)
-		{
-			OSSNPrintf(pszLabel, sizeof(pszLabel),		"ISP_XTP_RESUME%02d                ", uiPipe);
-			DBG_READ32(RGX_CR_ISP_XTP_RESUME0 + 0x8*uiPipe, pszLabel);
-		}
-	}
-#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
 	DBG_READ32(RGX_CR_MTS_INTCTX,						"MTS_INTCTX                      ");
 	DBG_READ32(RGX_CR_MTS_BGCTX,						"MTS_BGCTX                       ");
 	DBG_READ32(RGX_CR_MTS_BGCTX_COUNTED_SCHEDULE,		"MTS_BGCTX_COUNTED_SCHEDULE      ");
@@ -418,257 +773,426 @@ static IMG_BOOL PrepareDebugScript(RGX_SCRIPT_BUILD* psDbgInitScript, IMG_BOOL b
 	return IMG_TRUE;
 }
 
+
+#if defined(SUPPORT_TRUSTED_DEVICE) && !defined(NO_HARDWARE)
+/*************************************************************************/ /*!
+ @Function       RGXTDProcessFWImage
+
+ @Description    Fetch and send data used by the trusted device to complete
+                 the FW image setup
+
+ @Input          psDeviceNode - Device node
+ @Input          psRGXFW      - Firmware blob
+
+ @Return         PVRSRV_ERROR
+*/ /**************************************************************************/
+static PVRSRV_ERROR RGXTDProcessFWImage(PVRSRV_DEVICE_NODE *psDeviceNode,
+                                        struct RGXFW *psRGXFW)
+{
+	PVRSRV_DEVICE_CONFIG *psDevConfig = psDeviceNode->psDevConfig;
+	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
+	PVRSRV_TD_FW_PARAMS sTDFWParams;
+	PVRSRV_ERROR eError;
+
+	if (psDevConfig->pfnTDSendFWImage == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "RGXTDProcessFWImage: TDProcessFWImage not implemented!"));
+		return PVRSRV_ERROR_NOT_IMPLEMENTED;
+	}
+
+	sTDFWParams.pvFirmware = RGXFirmwareData(psRGXFW);
+	sTDFWParams.ui32FirmwareSize = RGXFirmwareSize(psRGXFW);
+	sTDFWParams.sFWCodeDevVAddrBase = psDevInfo->sFWCodeDevVAddrBase;
+	sTDFWParams.sFWDataDevVAddrBase = psDevInfo->sFWDataDevVAddrBase;
+	sTDFWParams.sFWCorememCodeFWAddr = psDevInfo->sFWCorememCodeFWAddr;
+	sTDFWParams.sFWInitFWAddr = psDevInfo->sFWInitFWAddr;
+
+	eError = psDevConfig->pfnTDSendFWImage(psDevConfig->hSysData, &sTDFWParams);
+
+	return eError;
+}
+#endif
+
 /*!
 *******************************************************************************
 
- @Function		PrepareDebugScript
+ @Function     AcquireHostData
 
- @Description	Generates a script to dump debug info
+ @Description  Acquire Device MemDesc and CPU pointer for a given PMR
 
- @Input			psScript
+ @Input        hServices      : Services connection
+ @Input        hPMR           : PMR
+ @Output       ppsHostMemDesc : Returned MemDesc
+ @Output       ppvHostAddr    : Returned CPU pointer
 
- @Return		IMG_BOOL True if it runs out of cmds when building the script
+ @Return       PVRSRV_ERROR
 
 ******************************************************************************/
-static IMG_BOOL PrepareDebugBusScript(RGX_SCRIPT_BUILD* psDbgBusScript)
+static INLINE
+PVRSRV_ERROR AcquireHostData(SHARED_DEV_CONNECTION hServices,
+                             IMG_HANDLE hPMR,
+                             DEVMEM_MEMDESC **ppsHostMemDesc,
+                             void **ppvHostAddr)
 {
-#if defined(RGX_FEATURE_PERFBUS) && defined(SUPPORT_DEBUG_BUS_DUMP)
-	IMG_UINT32 i;
-#define DUMP_DEBUG_BUS(N,R,C)	if (!ScriptDBGBusReadBlock(psDbgBusScript, N, R, C)) return IMG_FALSE;
-#define DBG_WRITE(R,V)			if (!ScriptWriteRGXReg(psDbgBusScript, R, V)) return IMG_FALSE;
-									  
-	DUMP_DEBUG_BUS("TA group", RGX_CR_TA_PERF, 9);
-	DUMP_DEBUG_BUS("RAST group", RGX_CR_RASTERISATION_PERF, 10);
-	DUMP_DEBUG_BUS("HUB group", RGX_CR_HUB_BIFPMCACHE_PERF, 17);
+	IMG_HANDLE hImportHandle;
+	IMG_DEVMEM_SIZE_T uiImportSize;
+	PVRSRV_ERROR eError;
 
-	for (i = 0; i < RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST; i++)
+	eError = DevmemMakeLocalImportHandle(hServices,
+	                                     hPMR,
+	                                     &hImportHandle);
+	if (eError != PVRSRV_OK)
 	{
-		IMG_CHAR aszGroupName[100];
-		DBG_WRITE(RGX_CR_TPU_MCU_L0_PERF_INDIRECT, i);
-		snprintf(aszGroupName, sizeof(aszGroupName), "TPU group %d", i);
-		DUMP_DEBUG_BUS(aszGroupName, RGX_CR_TPU_MCU_L0_PERF, 6);
+		PVR_DPF((PVR_DBG_ERROR, "AcquireHostData: DevmemMakeLocalImportHandle failed (%d)", eError));
+		goto acquire_failmakehandle;
 	}
 
-	for (i = 0; i < RGX_HWPERF_PHANTOM_INDIRECT_BY_CLUSTER; i++)
+	eError = DevmemLocalImport(hServices,
+	                           hImportHandle,
+	                           PVRSRV_MEMALLOCFLAG_CPU_READABLE |
+	                           PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
+	                           PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
+	                           PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE,
+	                           ppsHostMemDesc,
+	                           &uiImportSize,
+	                           "AcquireHostData");
+	if (eError != PVRSRV_OK)
 	{
-		IMG_CHAR aszGroupName[100];
-		DBG_WRITE(RGX_CR_USC_PERF_INDIRECT, i);
-		snprintf(aszGroupName, sizeof(aszGroupName), "USC group %d", i);
-		DUMP_DEBUG_BUS(aszGroupName, RGX_CR_USC_PERF, 11);
+		PVR_DPF((PVR_DBG_ERROR, "AcquireHostData: DevmemLocalImport failed (%d)", eError));
+		goto acquire_failimport;
 	}
-#undef DUMP_DEBUG_BUS
-#undef DBG_WRITE
-#else
-	PVR_UNREFERENCED_PARAMETER(psDbgBusScript);
-#endif /* RGX_FEATURE_PERFBUS && SUPPORT_DEBUG_BUS_DUMP*/
 
-	return IMG_TRUE;
+	eError = DevmemAcquireCpuVirtAddr(*ppsHostMemDesc,
+	                                  ppvHostAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "AcquireHostData: DevmemAcquireCpuVirtAddr failed (%d)", eError));
+		goto acquire_failcpuaddr;
+	}
+
+	/* We don't need the import handle anymore */
+	DevmemUnmakeLocalImportHandle(hServices, hImportHandle);
+
+	return PVRSRV_OK;
+
+
+acquire_failcpuaddr:
+	DevmemFree(*ppsHostMemDesc);
+
+acquire_failimport:
+	DevmemUnmakeLocalImportHandle(hServices, hImportHandle);
+
+acquire_failmakehandle:
+	return eError;
 }
 
 /*!
 *******************************************************************************
 
- @Function		PrepareDeinitScript
+ @Function     ReleaseHostData
 
- @Description	Generates a script to suspend the hw threads
+ @Description  Releases resources associated with a Device MemDesc
 
- @Input			psScript
+ @Input        psHostMemDesc : MemDesc to free
 
- @Return		IMG_BOOL True if it runs out of cmds when building the script
+ @Return       PVRSRV_ERROR
 
 ******************************************************************************/
-static IMG_BOOL PrepareDeinitScript(RGX_SCRIPT_BUILD* psScript)
+static INLINE void ReleaseHostData(DEVMEM_MEMDESC *psHostMemDesc)
 {
-	/* Wait for Sidekick to signal IDLE except for the Garten Wrapper */
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SIDEKICK_IDLE,
-			RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN),
-			RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN))) return IMG_FALSE;
-#else
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_JONES_IDLE,
-			RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN),
-			RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN))) return IMG_FALSE;
-#endif
-
-#if !defined(SUPPORT_SHARED_SLC)
-	/* Wait for SLC to signal IDLE */
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SLC_IDLE,
-			RGX_CR_SLC_IDLE_MASKFULL,
-			RGX_CR_SLC_IDLE_MASKFULL)) return IMG_FALSE;
-#else
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SLC3_IDLE,
-			RGX_CR_SLC3_IDLE_MASKFULL,
-			RGX_CR_SLC3_IDLE_MASKFULL)) return IMG_FALSE;
-#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
-#endif /* SUPPORT_SHARED_SLC */
-
-	/* unset MTS DM association with threads */
-	if(!ScriptWriteRGXReg(
-			psScript, 
-			RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC,
-			RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC_DM_ASSOC_CLRMSK & RGX_CR_MTS_INTCTX_THREAD0_DM_ASSOC_MASKFULL)) return IMG_FALSE;
-	if(!ScriptWriteRGXReg(
-			psScript, 
-			RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC,
-			RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC_DM_ASSOC_CLRMSK & RGX_CR_MTS_BGCTX_THREAD0_DM_ASSOC_MASKFULL)) return IMG_FALSE;
-
-	if(!ScriptWriteRGXReg(
-			psScript, 
-			RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC,
-			RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC_DM_ASSOC_CLRMSK & RGX_CR_MTS_INTCTX_THREAD1_DM_ASSOC_MASKFULL)) return IMG_FALSE;
-	if(!ScriptWriteRGXReg(
-			psScript, 
-			RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC,
-			RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC_DM_ASSOC_CLRMSK & RGX_CR_MTS_BGCTX_THREAD1_DM_ASSOC_MASKFULL)) return IMG_FALSE;
-
-#if defined(RGX_FEATURE_META)
-	/* Disabling threads is only required for pdumps to stop the fw gracefully */
-	/* Disable thread 0 */
-	if(!ScriptWriteMetaRegThroughSP(psScript, 
-						 META_CR_T0ENABLE_OFFSET,
-						 ~META_CR_TXENABLE_ENABLE_BIT)) return IMG_FALSE;
-
-	/* Disable thread 1 */
-	if(!ScriptWriteMetaRegThroughSP(psScript, 
-						 META_CR_T1ENABLE_OFFSET,
-						 ~META_CR_TXENABLE_ENABLE_BIT)) return IMG_FALSE;
-
-	/* Only in PDUMPS: Clear down any irq raised by META 
-	   (done after disabling the FW threads to avoid a race condition) */
-	if(!ScriptWriteRGXRegPDUMPOnly(
-			psScript, 
-			RGX_CR_META_SP_MSLVIRQSTATUS,
-			0x0)) return IMG_FALSE;
-
-	/* Wait for the Slave Port to finish all the transactions */
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_META_SP_MSLVCTRL1, 
-			RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN, 
-			RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN)
-	  ) return IMG_FALSE;
-#endif
-	/* Extra Idle checks */
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_BIF_STATUS_MMU, 
-			0,
-			RGX_CR_BIF_STATUS_MMU_MASKFULL)
-	  ) return IMG_FALSE;
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_BIFPM_STATUS_MMU, 
-			0,
-			RGX_CR_BIFPM_STATUS_MMU_MASKFULL)
-	  ) return IMG_FALSE;
-#if !defined(RGX_FEATURE_XT_TOP_INFRASTRUCTURE) && !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_BIF_READS_EXT_STATUS, 
-			0,
-			RGX_CR_BIF_READS_EXT_STATUS_MASKFULL)
-	  ) return IMG_FALSE;
-#endif
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_BIFPM_READS_EXT_STATUS, 
-			0,
-			RGX_CR_BIFPM_READS_EXT_STATUS_MASKFULL)
-	  ) return IMG_FALSE;
-	if(!ScriptPoll64RGXReg
-		(
-			psScript, 
-			RGX_CR_SLC_STATUS1, 
-			0,
-#if defined(FIX_HW_BRN_43276)
-			RGX_CR_SLC_STATUS1_MASKFULL & RGX_CR_SLC_STATUS1_READS1_EXT_CLRMSK & RGX_CR_SLC_STATUS1_READS0_EXT_CLRMSK)
-#else
-			RGX_CR_SLC_STATUS1_MASKFULL)
-#endif 
-	  ) return IMG_FALSE;
-
-	if(!ScriptPoll64RGXReg(
-			psScript, 
-			RGX_CR_SLC_STATUS2, 
-			0,
-			RGX_CR_SLC_STATUS2_MASKFULL)
-	  ) return IMG_FALSE;
-
-#if !defined(SUPPORT_SHARED_SLC)
-	/* Wait for SLC to signal IDLE */
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SLC_IDLE,
-			RGX_CR_SLC_IDLE_MASKFULL,
-			RGX_CR_SLC_IDLE_MASKFULL)) return IMG_FALSE;
-#else
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SLC3_IDLE,
-			RGX_CR_SLC3_IDLE_MASKFULL,
-			RGX_CR_SLC3_IDLE_MASKFULL)) return IMG_FALSE;
-#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
-#endif /* SUPPORT_SHARED_SLC */
-
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_SIDEKICK_IDLE,
-			RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN),
-			RGX_CR_SIDEKICK_IDLE_MASKFULL^(RGX_CR_SIDEKICK_IDLE_GARTEN_EN|RGX_CR_SIDEKICK_IDLE_SOCIF_EN|RGX_CR_SIDEKICK_IDLE_HOSTIF_EN))) return IMG_FALSE;
-#else
-	if(!ScriptPollRGXReg(
-			psScript, 
-			RGX_CR_JONES_IDLE,
-			RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN),
-			RGX_CR_JONES_IDLE_MASKFULL^(RGX_CR_JONES_IDLE_GARTEN_EN|RGX_CR_JONES_IDLE_SOCIF_EN|RGX_CR_JONES_IDLE_HOSTIF_EN))) return IMG_FALSE;
-#endif
-
-#if defined(RGX_FEATURE_META)
-#if !defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	/* Wait for Sidekick to signal IDLE including the Garten Wrapper if
-	   there is no debugger attached (TxVECINT_BHALT = 0x0) */
-	if(!ScriptMetaRegCondPollRGXReg(
-			psScript, 
-			META_CR_TxVECINT_BHALT,
-			0x0,
-			0xFFFFFFFFU,
-			RGX_CR_SIDEKICK_IDLE,
-			RGX_CR_SIDEKICK_IDLE_GARTEN_EN,
-			RGX_CR_SIDEKICK_IDLE_GARTEN_EN)) return IMG_FALSE;
-#else
-	/* Wait for Jone to signal IDLE including the Garten Wrapper if
-	   there is no debugger attached (TxVECINT_BHALT = 0x0) */
-	if(!ScriptMetaRegCondPollRGXReg(
-			psScript, 
-			META_CR_TxVECINT_BHALT,
-			0x0,
-			0xFFFFFFFFU,
-			RGX_CR_JONES_IDLE,
-			RGX_CR_JONES_IDLE_GARTEN_EN,
-			RGX_CR_JONES_IDLE_GARTEN_EN)) return IMG_FALSE;
-#endif /* RGX_FEATURE_S7_TOP_INFRASTRUCTURE */
-#else
-	if(!ScriptPollRGXReg(
-			psScript,
-			RGX_CR_SIDEKICK_IDLE,
-			RGX_CR_SIDEKICK_IDLE_GARTEN_EN,
-			RGX_CR_SIDEKICK_IDLE_GARTEN_EN)) return IMG_FALSE;
-
-#endif
-
-	return IMG_TRUE;
+	DevmemReleaseCpuVirtAddr(psHostMemDesc);
+	DevmemFree(psHostMemDesc);
 }
+
+/*!
+*******************************************************************************
+
+ @Function     InitFirmware
+
+ @Description  Allocate, initialise and pdump Firmware code and data memory
+
+ @Input        hServices       : Services connection
+ @Input        psHints         : Apphints
+ @Input        psBVNC          : Compatibility checks
+ @Output       phFWCodePMR     : FW code PMR handle
+ @Output       phFWDataPMR     : FW data PMR handle
+ @Output       phFWCorememPMR  : FW coremem code PMR handle
+ @Output       phHWPerfDataPMR : HWPerf control PMR handle
+
+ @Return       PVRSRV_ERROR
+
+******************************************************************************/
+static PVRSRV_ERROR InitFirmware(SHARED_DEV_CONNECTION hServices,
+                                 RGX_SRVINIT_APPHINTS *psHints,
+                                 RGXFWIF_COMPCHECKS_BVNC *psBVNC,
+                                 IMG_HANDLE *phFWCodePMR,
+                                 IMG_HANDLE *phFWDataPMR,
+                                 IMG_HANDLE *phFWCorememPMR,
+                                 IMG_HANDLE *phHWPerfDataPMR)
+{
+	struct RGXFW      *psRGXFW;
+	const IMG_BYTE    *pbRGXFirmware;
+
+	/* FW code memory */
+	IMG_DEVMEM_SIZE_T uiFWCodeAllocSize;
+	IMG_DEV_VIRTADDR  sFWCodeDevVAddrBase;
+	DEVMEM_MEMDESC    *psFWCodeHostMemDesc;
+	void              *pvFWCodeHostAddr;
+
+	/* FW data memory */
+	IMG_DEVMEM_SIZE_T uiFWDataAllocSize;
+	IMG_DEV_VIRTADDR  sFWDataDevVAddrBase;
+	DEVMEM_MEMDESC    *psFWDataHostMemDesc;
+	void              *pvFWDataHostAddr;
+
+	/* FW coremem code memory */
+	IMG_DEVMEM_SIZE_T uiFWCorememCodeAllocSize;
+	IMG_DEV_VIRTADDR  sFWCorememDevVAddrBase;
+
+	/* 
+	 * Only declare psFWCorememHostMemDesc where used (PVR_UNREFERENCED_PARAMETER doesn't
+	 * help for local vars when using certain compilers)
+	 */
+#if defined(RGX_META_COREMEM_CODE) && !defined(SUPPORT_TRUSTED_DEVICE)
+	DEVMEM_MEMDESC    *psFWCorememHostMemDesc;
+#endif
+	void              *pvFWCorememHostAddr;
+
+	RGXFWIF_DEV_VIRTADDR sFWCorememFWAddr; /* FW coremem data */
+	RGXFWIF_DEV_VIRTADDR sRGXFwInit;       /* FW init struct */
+
+	RGX_INIT_LAYER_PARAMS sInitParams;
+#if !defined(SUPPORT_KERNEL_SRVINIT)
+	IMG_UINT32 aui32RGXFWAlignChecks[] = {RGXFW_ALIGN_CHECKS_INIT};
+#endif
+	IMG_UINT32 ui32FWConfigFlags;
+	PVRSRV_ERROR eError;
+
+	/*
+	 * Get pointer to Firmware image
+	 */
+
+	psRGXFW = RGXLoadFirmware(hServices);
+	if (psRGXFW == NULL)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: RGXLoadFirmware failed"));
+		eError = PVRSRV_ERROR_INIT_FAILURE;
+		goto cleanup_initfw;
+	}
+	pbRGXFirmware = RGXFirmwareData(psRGXFW);
+
+
+	/*
+	 * Allocate Firmware memory
+	 */
+
+	RGXGetFWImageAllocSize(&uiFWCodeAllocSize,
+	                       &uiFWDataAllocSize,
+	                       &uiFWCorememCodeAllocSize);
+
+	eError = BridgeRGXInitAllocFWImgMem(hServices,
+	                                    uiFWCodeAllocSize,
+	                                    uiFWDataAllocSize,
+	                                    uiFWCorememCodeAllocSize,
+	                                    phFWCodePMR,
+	                                    &sFWCodeDevVAddrBase,
+	                                    phFWDataPMR,
+	                                    &sFWDataDevVAddrBase,
+	                                    phFWCorememPMR,
+	                                    &sFWCorememDevVAddrBase,
+	                                    &sFWCorememFWAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: PVRSRVRGXInitAllocFWImgMem failed (%d)", eError));
+		goto cleanup_initfw;
+	}
+
+
+	/*
+	 * Setup Firmware initialisation data
+	 */
+
+	GetFWConfigFlags(psHints, &ui32FWConfigFlags);
+
+	eError = BridgeRGXInitFirmware(hServices,
+	                               &sRGXFwInit,
+	                               psHints->bEnableSignatureChecks,
+	                               psHints->ui32SignatureChecksBufSize,
+	                               psHints->ui32HWPerfFWBufSize,
+	                               (IMG_UINT64)psHints->ui32HWPerfFilter0 |
+	                               ((IMG_UINT64)psHints->ui32HWPerfFilter1 << 32),
+#if defined(SUPPORT_KERNEL_SRVINIT)
+	                               0,
+	                               NULL,
+#else
+	                               IMG_ARR_NUM_ELEMS(aui32RGXFWAlignChecks),
+	                               aui32RGXFWAlignChecks,
+#endif
+	                               ui32FWConfigFlags,
+	                               psHints->ui32LogType,
+	                               GetFilterFlags(psHints),
+	                               psHints->ui32JonesDisableMask,
+	                               psHints->ui32HWRDebugDumpLimit,
+	                               psBVNC,
+	                               sizeof(RGXFWIF_HWPERF_CTL),
+	                               phHWPerfDataPMR,
+	                               psHints->eRGXRDPowerIslandConf,
+	                               psHints->eFirmwarePerf);
+
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: PVRSRVRGXInitFirmware failed (%d)", eError));
+		goto cleanup_initfw;
+	}
+
+	/*
+	 * Acquire pointers to Firmware allocations
+	 */
+
+#if !defined(SUPPORT_TRUSTED_DEVICE) || defined(NO_HARDWARE)
+	eError = AcquireHostData(hServices,
+	                         *phFWCodePMR,
+	                         &psFWCodeHostMemDesc,
+	                         &pvFWCodeHostAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: AcquireHostData for FW code failed (%d)", eError));
+		goto release_code;
+	}
+#else
+	PVR_UNREFERENCED_PARAMETER(psFWCodeHostMemDesc);
+
+	/* We can't get a pointer to a secure FW allocation from within the DDK */
+	pvFWCodeHostAddr = NULL;
+#endif
+
+	eError = AcquireHostData(hServices,
+	                         *phFWDataPMR,
+	                         &psFWDataHostMemDesc,
+	                         &pvFWDataHostAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: AcquireHostData for FW data failed (%d)", eError));
+		goto release_data;
+	}
+
+#if defined(RGX_META_COREMEM_CODE) && !defined(SUPPORT_TRUSTED_DEVICE)
+	eError = AcquireHostData(hServices,
+	                         *phFWCorememPMR,
+	                         &psFWCorememHostMemDesc,
+	                         &pvFWCorememHostAddr);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: AcquireHostData for FW coremem code failed (%d)", eError));
+		goto release_corememcode;
+	}
+#else
+	pvFWCorememHostAddr = NULL;
+#endif
+
+
+	/*
+	 * Process the Firmware image and setup code and data segments.
+	 *
+	 * When the trusted device is enabled and the FW code lives
+	 * in secure memory we will only setup the data segments here,
+	 * while the code segments will be loaded to secure memory
+	 * by the trusted device.
+	 */
+	sInitParams.hServices = hServices;
+
+	eError = RGXProcessFWImage(&sInitParams,
+	                           pbRGXFirmware,
+	                           pvFWCodeHostAddr,
+	                           pvFWDataHostAddr,
+	                           pvFWCorememHostAddr,
+	                           &sFWCodeDevVAddrBase,
+	                           &sFWDataDevVAddrBase,
+	                           &sFWCorememDevVAddrBase,
+	                           &sFWCorememFWAddr,
+	                           &sRGXFwInit,
+#if defined(RGXFW_META_SUPPORT_2ND_THREAD)
+	                           2,
+#else
+	                           psHints->eUseMETAT1 == RGX_META_T1_OFF ? 1 : 2,
+#endif
+	                           psHints->eUseMETAT1 == RGX_META_T1_MAIN ? 1 : 0);
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: RGXProcessFWImage failed (%d)", eError));
+		goto release_corememcode;
+	}
+
+#if defined(SUPPORT_TRUSTED_DEVICE) && !defined(NO_HARDWARE)
+	RGXTDProcessFWImage(hServices, psRGXFW);
+#endif
+
+
+	/*
+	 * Perform final steps (if any) on the kernel
+	 * before pdumping the Firmware allocations
+	 */
+	eError = BridgeRGXInitFinaliseFWImage(hServices);
+
+	if (eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "InitFirmware: RGXInitFinaliseFWImage failed (%d)", eError));
+		goto release_corememcode;
+	}
+
+	/*
+	 * PDump Firmware allocations
+	 */
+
+#if !defined(SUPPORT_TRUSTED_DEVICE) || defined(NO_HARDWARE)
+	SRVINITPDumpComment(hServices, "Dump firmware code image");
+	DevmemPDumpLoadMem(psFWCodeHostMemDesc,
+	                   0,
+	                   uiFWCodeAllocSize,
+	                   PDUMP_FLAGS_CONTINUOUS);
+#endif
+
+	SRVINITPDumpComment(hServices, "Dump firmware data image");
+	DevmemPDumpLoadMem(psFWDataHostMemDesc,
+	                   0,
+	                   uiFWDataAllocSize,
+	                   PDUMP_FLAGS_CONTINUOUS);
+
+#if defined(RGX_META_COREMEM_CODE) && !defined(SUPPORT_TRUSTED_DEVICE)
+	SRVINITPDumpComment(hServices, "Dump firmware coremem image");
+	DevmemPDumpLoadMem(psFWCorememHostMemDesc,
+	                   0,
+	                   RGX_META_COREMEM_CODE_SIZE,
+	                   PDUMP_FLAGS_CONTINUOUS);
+#endif
+
+
+	/*
+	 * Release Firmware allocations and clean up
+	 */
+
+release_corememcode:
+#if defined(RGX_META_COREMEM_CODE) && !defined(SUPPORT_TRUSTED_DEVICE)
+	ReleaseHostData(psFWCorememHostMemDesc);
+#endif
+
+release_data:
+	ReleaseHostData(psFWDataHostMemDesc);
+
+#if !defined(SUPPORT_TRUSTED_DEVICE) || defined(NO_HARDWARE)
+release_code:
+	ReleaseHostData(psFWCodeHostMemDesc);
+#endif
+
+cleanup_initfw:
+	if (psRGXFW != NULL)
+	{
+		RGXUnloadFirmware(psRGXFW);
+	}
+
+	return eError;
+}
+
 
 #if defined(PDUMP)
 /*!
@@ -764,8 +1288,6 @@ static void InitialiseHWPerfCounters(SHARED_DEV_CONNECTION hServices, DEVMEM_MEM
 			}
 		}
 	}
-
-
 }
 /*!
 *******************************************************************************
@@ -812,50 +1334,82 @@ static void InitialiseCustomCounters(SHARED_DEV_CONNECTION hServices, DEVMEM_MEM
 		}
 	}
 }
-#endif
 
-#if defined(SUPPORT_TRUSTED_DEVICE) && !defined(NO_HARDWARE)
-/*************************************************************************/ /*!
- @Function       RGXTDProcessFWImage
+/*!
+*******************************************************************************
 
- @Description    Fetch and send data used by the trusted device to complete
-                 the FW image setup
+ @Function     InitialiseAllCounters
 
- @Input          psDeviceNode - Device node
- @Input          psRGXFW      - Firmware blob
+ @Description  Initialise HWPerf and custom counters
 
- @Return         PVRSRV_ERROR
-*/ /**************************************************************************/
-static PVRSRV_ERROR RGXTDProcessFWImage(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                        struct RGXFW *psRGXFW)
+ @Input        hServices      : Services connection
+ @Input        hHWPerfDataPMR : HWPerf control PMR handle
+
+ @Return       PVRSRV_ERROR
+
+******************************************************************************/
+static PVRSRV_ERROR InitialiseAllCounters(SHARED_DEV_CONNECTION hServices,
+                                          IMG_HANDLE hHWPerfDataPMR)
 {
-	PVRSRV_DEVICE_CONFIG *psDevConfig = psDeviceNode->psDevConfig;
-	PVRSRV_RGXDEV_INFO *psDevInfo = psDeviceNode->pvDevice;
-	PVRSRV_TD_FW_PARAMS sTDFWParams;
+	RGXFWIF_HWPERF_CTL *psHWPerfInitData;
+	DEVMEM_MEMDESC *psHWPerfDataMemDesc;
 	PVRSRV_ERROR eError;
 
-	if (psDevConfig->pfnTDSendFWImage == NULL)
+	eError = AcquireHostData(hServices,
+	                         hHWPerfDataPMR,
+	                         &psHWPerfDataMemDesc,
+	                         (void **)&psHWPerfInitData);
+
+
+	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXTDProcessFWImage: TDProcessFWImage not implemented!"));
-		return PVRSRV_ERROR_NOT_IMPLEMENTED;
+		PVR_LOGG_IF_ERROR(eError, "DevmemAcquireCpuVirtAddr", failHWPerfCountersMemDescAqCpuVirt);
 	}
 
-	sTDFWParams.pvFirmware = RGXFirmwareData(psRGXFW);
-	sTDFWParams.ui32FirmwareSize = RGXFirmwareSize(psRGXFW);
-	sTDFWParams.sFWCodeDevVAddrBase = psDevInfo->sFWCodeDevVAddrBase;
-	sTDFWParams.sFWDataDevVAddrBase = psDevInfo->sFWDataDevVAddrBase;
-	sTDFWParams.sFWCorememCodeFWAddr = psDevInfo->sFWCorememCodeFWAddr;
-	sTDFWParams.sFWInitFWAddr = psDevInfo->sFWInitFWAddr;
+	InitialiseHWPerfCounters(hServices, psHWPerfDataMemDesc, psHWPerfInitData);
+	InitialiseCustomCounters(hServices, psHWPerfDataMemDesc);
 
-	eError = psDevConfig->pfnTDSendFWImage(&sTDFWParams);
+failHWPerfCountersMemDescAqCpuVirt:
+	ReleaseHostData(psHWPerfDataMemDesc);
 
 	return eError;
 }
-#endif
+#endif /* PDUMP */
+#endif /* !defined(PVRSRV_GPUVIRT_GUESTDRV) */
 
-#endif /* defined(PVRSRV_GPUVIRT_GUESTDRV) */
 
+static void
+_ParseHTBAppHints(SHARED_DEV_CONNECTION hServices)
+{
+	PVRSRV_ERROR eError;
+	void * pvParamState = NULL;
+	IMG_UINT32 ui32LogType;
+	IMG_BOOL bAnyLogGroupConfigured;
 
+	IMG_CHAR * szBufferName = "PVRHTBuffer";
+	IMG_UINT32 ui32BufferSize;
+	HTB_OPMODE_CTRL eOpMode;
+
+	/* Services initialisation parameters */
+	pvParamState = SrvInitParamOpen();
+
+	SrvInitParamGetUINT32BitField(pvParamState, EnableHTBLogGroup, ui32LogType);
+	bAnyLogGroupConfigured = ui32LogType ? IMG_TRUE: IMG_FALSE;
+	SrvInitParamGetUINT32List(pvParamState, HTBOperationMode, eOpMode);
+	SrvInitParamGetUINT32(pvParamState, HTBufferSize, ui32BufferSize);
+
+	eError = HTBConfigure(hServices, szBufferName, ui32BufferSize);
+	PVR_LOGG_IF_ERROR(eError, "PVRSRVHTBConfigure", cleanup);
+
+	if (bAnyLogGroupConfigured)
+	{
+		eError = HTBControl(hServices, 1, &ui32LogType, 0, 0, HTB_LOGMODE_ALLPID, eOpMode);
+		PVR_LOGG_IF_ERROR(eError, "PVRSRVHTBControl", cleanup);
+	}
+
+cleanup:
+	SrvInitParamClose(pvParamState);
+}
 /*!
 *******************************************************************************
 
@@ -873,384 +1427,41 @@ static PVRSRV_ERROR RGXTDProcessFWImage(PVRSRV_DEVICE_NODE *psDeviceNode,
 IMG_INTERNAL
 PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 {
-	PVRSRV_ERROR				eError;
+	PVRSRV_ERROR eError;
 	RGXFWIF_COMPCHECKS_BVNC_DECLARE_AND_INIT(sBVNC);
 
-	IMG_UINT32			aui32RGXFWAlignChecks[] = {RGXFW_ALIGN_CHECKS_INIT};
+	/* Services initialisation parameters */
+	RGX_SRVINIT_APPHINTS sApphints = {0};
+	IMG_UINT32 ui32DeviceFlags;
 
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
 	/* Server scripts */
-	RGX_SCRIPT_BUILD	sDbgInitScript    = {RGX_MAX_DEBUG_COMMANDS,  0, IMG_FALSE, asDbgCommands};
-	RGX_SCRIPT_BUILD	sDbgBusInitScript = {RGX_MAX_DBGBUS_COMMANDS, 0, IMG_FALSE, asDbgBusCommands};
-	RGX_SCRIPT_BUILD	sDeinitScript     = {RGX_MAX_DEINIT_COMMANDS, 0, IMG_FALSE, asDeinitCommands};
+	RGX_SCRIPT_BUILD sDbgInitScript = {RGX_MAX_DEBUG_COMMANDS,  0, IMG_FALSE, asDbgCommands};
 
-	/* FW code memory */
-	IMG_DEVMEM_SIZE_T			uiFWCodeAllocSize = 0;	
-	void						*pvFWCodeHostAddr;
+	/* FW allocations handles */
+	IMG_HANDLE hFWCodePMR;
+	IMG_HANDLE hFWDataPMR;
+	IMG_HANDLE hFWCorememPMR;
 
-	/* FW data memory */
-	IMG_DEVMEM_SIZE_T			uiFWDataAllocSize = 0;	
-	IMG_DEV_VIRTADDR			sFWDataDevVAddrBase;
-
-	/* FW Coremem buffer */
-	IMG_DEVMEM_SIZE_T			uiFWCorememCodeAllocSize = 0;
-#if defined(RGX_META_COREMEM_CODE) || defined(RGX_META_COREMEM_DATA)
-	IMG_HANDLE 					hFWCorememImportHandle;
-	IMG_DEVMEM_SIZE_T			uiFWCorememImportSize;
-	DEVMEM_MEMDESC				*psFWCorememHostMemDesc;
-#endif
-
-	IMG_DEV_VIRTADDR			sFWCorememDevVAddrBase;
-	IMG_HANDLE					hFWCorememPMR;
-
-	RGXFWIF_DEV_VIRTADDR		sFWCorememFWAddr;
-	/* FW code memory */
-	IMG_DEV_VIRTADDR			sFWCodeDevVAddrBase;
-	IMG_HANDLE					hFWCodePMR;
-	/* FW data memory */
-	IMG_HANDLE					hFWDataPMR;
-	RGXFWIF_DEV_VIRTADDR 		sRGXFwInit;
-
-	/* Services initialisation parameters*/
-	void				*pvParamState = NULL;
-	IMG_UINT32			ui32ParamTemp;
-	IMG_BOOL			bEnableSignatureChecks;
-	IMG_UINT32			ui32SignatureChecksBufSize;
-	IMG_UINT32			ui32DeviceFlags = 0;
-	IMG_UINT32			ui32FWConfigFlags = 0;
-	IMG_UINT32			ui32HWPerfFilter0, ui32HWPerfFilter1;
-	IMG_UINT32			ui32HWPerfHostFilter;
-	IMG_UINT32			ui32HWPerfFWBufSize;
-	IMG_UINT32			ui32HWRDebugDumpLimit;
-	RGX_RD_POWER_ISLAND_CONF	eRGXRDPowerIslandConf;
-	RGX_META_T1_CONF    eUseMETAT1;
-	RGX_ACTIVEPM_CONF		eRGXActivePMConf;
-	IMG_BOOL			bDustRequestInject;
-
-	IMG_UINT32			ui32LogType;
-	IMG_UINT32			ui32FilterFlags = 0;
-	IMG_UINT32			ui32JonesDisableMask = 0;	/*!< Bitfield to disable Jones ECO fixes */
-	IMG_BOOL			bFirmwareLogTypeConfigured;
-	IMG_UINT32			ui32LogTypeTemp = 0;
-	IMG_BOOL			bAnyLogGroupConfigured = IMG_FALSE;	
-
-	FW_PERF_CONF		eFirmwarePerf;
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These variables are n/a in guest drivers */
-#else
-	/* FW code memory */
-	DEVMEM_MEMDESC		*psFWCodeHostMemDesc;
-	IMG_HANDLE 			hFWCodeImportHandle;
-	IMG_DEVMEM_SIZE_T	uiFWCodeImportSize;
-	/* FW data memory */
-	DEVMEM_MEMDESC		*psFWDataHostMemDesc;
-	IMG_HANDLE 			hFWDataImportHandle;
-	IMG_DEVMEM_SIZE_T	uiFWDataImportSize;
-	void				*pvFWDataHostAddr;
-	void                *pvFWCorememHostAddr;
-	struct RGXFW 		*psRGXFW;
-	const IMG_BYTE 		*pbRGXFirmware;
-	
-	IMG_UINT32			ui32FWContextSwitchProfile;	
-	IMG_UINT32			ui32TruncateMode = 0;
-	IMG_BOOL			bFilteringMode = IMG_FALSE;
-	IMG_BOOL			bEnable2Thrds;	
-	IMG_BOOL            bHWPerfDisableCustomCounterFilter;
-	IMG_BOOL			bEnableHWR;
-	IMG_BOOL			bEnableHWPerf;
-	IMG_BOOL			bEnableHWPerfHost;
-	IMG_UINT32			ui32EnableFWContextSwitch;
-	IMG_BOOL			bZeroFreelist;
-	IMG_BOOL			bCheckMlist;
-#if defined(DEBUG)
-	IMG_BOOL			bAssertOnOutOfMem = IMG_FALSE;
-#endif
-	IMG_BOOL			bEnableCDMKillRand = IMG_FALSE;
-	IMG_BOOL			bDisableDMOverlap = IMG_FALSE;
-	IMG_BOOL			bDisableClockGating;
-	IMG_BOOL			bDisablePDP;
-	IMG_BOOL			bEnableRTUBypass;
-#if defined(SUPPORT_GPUTRACE_EVENTS)
-	IMG_BOOL			bEnableFTrace;
-#endif
-	IMG_BOOL			bDisableFEDLogging;
-
-	RGX_INIT_LAYER_PARAMS sInitParams;
-
-#if defined(SUPPORT_GPUVIRT_VALIDATION)
-	IMG_UINT32			aui32OSidMin[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS];
-	IMG_UINT32			aui32OSidMax[GPUVIRT_VALIDATION_NUM_OS][GPUVIRT_VALIDATION_NUM_REGIONS];
-#endif
-#if defined(PDUMP)
-	RGXFWIF_HWPERF_CTL *psHWPerfInitData;
-	DEVMEM_MEMDESC				*psHWPerfDataMemDesc;
-	IMG_HANDLE 				hHWPerfDataImportHandle;
-	IMG_DEVMEM_SIZE_T			uiHWPerfDataImportSize;
-#endif
-#endif
-	IMG_HANDLE					hHWPerfDataPMR;
-
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* Guest drivers do not perform firmware loading */
-	PVR_UNREFERENCED_PARAMETER(pvFWCodeHostAddr);
-#else
-	psRGXFW = RGXLoadFirmware();
-	if (psRGXFW == NULL)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Firmware load failed"));
-		eError = PVRSRV_ERROR_INIT_FAILURE;
-		goto cleanup;
-	}
-	pbRGXFirmware = RGXFirmwareData(psRGXFW);
+	/* HWPerf Ctl allocation handle */
+	IMG_HANDLE hHWPerfDataPMR;
 #endif
 
 	/* Services initialisation parameters */
-	pvParamState = SrvInitParamOpen();
-
-	SrvInitParamGetUINT32(pvParamState, FirmwarePerf, ui32ParamTemp);
-	eFirmwarePerf = ui32ParamTemp;
-
-	SrvInitParamGetUINT32(pvParamState, HWRDebugDumpLimit, ui32HWRDebugDumpLimit);
-	SrvInitParamGetUINT32(pvParamState, HWPerfFWBufSizeInKB, ui32HWPerfFWBufSize);
-	SrvInitParamGetUINT32(pvParamState, SignatureChecksBufSize, ui32SignatureChecksBufSize);
-	SrvInitParamGetUINT32(pvParamState, HWPerfFilter0, ui32HWPerfFilter0);
-	SrvInitParamGetUINT32(pvParamState, HWPerfFilter1, ui32HWPerfFilter1);
-	SrvInitParamGetUINT32(pvParamState, HWPerfHostFilter, ui32HWPerfHostFilter);
-	SrvInitParamGetBOOL(pvParamState, EnableSignatureChecks, bEnableSignatureChecks);
-
-	SrvInitParamGetUINT32(pvParamState, EnableAPM, ui32ParamTemp);
-	eRGXActivePMConf = ui32ParamTemp;
-
-	SrvInitParamGetUINT32(pvParamState, EnableRDPowerIsland, ui32ParamTemp);
-	eRGXRDPowerIslandConf = ui32ParamTemp;
-
-	SrvInitParamGetUINT32(pvParamState, UseMETAT1, ui32ParamTemp);
-	eUseMETAT1 = ui32ParamTemp & RGXFWIF_INICFG_METAT1_MASK;
-
-	SrvInitParamGetBOOL(pvParamState, DustRequestInject, bDustRequestInject);
-
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These parameter is n/a in guest drivers */
-#else
-	SrvInitParamGetBOOL(pvParamState, Enable2ndThread, bEnable2Thrds);
-	SrvInitParamGetUINT32(pvParamState, EnableFWContextSwitch, ui32EnableFWContextSwitch);
-	SrvInitParamGetUINT32(pvParamState, FWContextSwitchProfile, ui32FWContextSwitchProfile);
-
-	SrvInitParamGetBOOL(pvParamState, EnableHWPerf,	bEnableHWPerf);
-	SrvInitParamGetBOOL(pvParamState, EnableHWPerfHost, bEnableHWPerfHost);
-	SrvInitParamGetBOOL(pvParamState, HWPerfDisableCustomCounterFilter, bHWPerfDisableCustomCounterFilter);
-
-	SrvInitParamGetBOOL(pvParamState, EnableHWR, bEnableHWR);
-	SrvInitParamGetBOOL(pvParamState, CheckMList, bCheckMlist);
-	SrvInitParamGetBOOL(pvParamState, ZeroFreelist,	bZeroFreelist);
-	SrvInitParamGetBOOL(pvParamState, DisableClockGating, bDisableClockGating);
-	SrvInitParamGetBOOL(pvParamState, DisablePDP, bDisablePDP);
-#if defined(SUPPORT_GPUTRACE_EVENTS)
-	SrvInitParamGetBOOL(pvParamState, EnableFTraceGPU, bEnableFTrace);
-#endif
-#if defined(HW_ERN_41805) || defined(HW_ERN_42606)
-	SrvInitParamGetUINT32(pvParamState, TruncateMode, ui32TruncateMode);
-#endif
-#if defined(HW_ERN_42290) && defined(RGX_FEATURE_TPU_FILTERING_MODE_CONTROL)
-	SrvInitParamGetBOOL(pvParamState, NewFilteringMode, bFilteringMode);
-#endif
-	SrvInitParamGetBOOL(pvParamState, DisableFEDLogging, bDisableFEDLogging);
-	SrvInitParamGetBOOL(pvParamState, EnableRTUBypass, bEnableRTUBypass);
-
-#if defined(DEBUG)
-	SrvInitParamGetBOOL(pvParamState, AssertOutOfMemory, bAssertOnOutOfMem);
-#endif
-	SrvInitParamGetBOOL(pvParamState, EnableCDMKillingRandMode, bEnableCDMKillRand);
-	SrvInitParamGetBOOL(pvParamState, DisableDMOverlap, bDisableDMOverlap);
-#if defined(RGX_FEATURE_S7_TOP_INFRASTRUCTURE)
-	SrvInitParamGetUINT32(pvParamState, JonesDisableMask, ui32JonesDisableMask);
-	ui32JonesDisableMask = ui32JonesDisableMask & ~RGX_CR_JONES_FIX_DISABLE_CLRMSK;
-#endif
-
-#if defined(SUPPORT_GPUVIRT_VALIDATION)
-{
-	IMG_UINT	uiCounter, uiRegion;
-	void		*pvHintState = NULL;
-
-	PVR_DPF((PVR_DBG_MESSAGE,"\n[GPU Virtualization Validation]: Reading OSid limits\n"));
-
-	PVRSRVCreateAppHintState(IMG_SRVCLIENT, 0, &pvHintState);
-
-	for (uiRegion = 0; uiRegion < GPUVIRT_VALIDATION_NUM_REGIONS; uiRegion++)
-	{
-		for (uiCounter = 0; uiCounter < GPUVIRT_VALIDATION_NUM_OS; uiCounter++)
-		{
-			IMG_CHAR	pszHintString[GPUVIRT_VALIDATION_MAX_STRING_LENGTH];
-			IMG_UINT32	ui32Default = 0;
-
-			snprintf(pszHintString, GPUVIRT_VALIDATION_MAX_STRING_LENGTH, "OSidRegion%dMin%d", uiRegion, uiCounter );
-
-			PVRSRVGetAppHint(pvHintState, pszHintString, IMG_UINT_TYPE, &ui32Default, &(aui32OSidMin[uiCounter][uiRegion]));
-
-			snprintf(pszHintString, GPUVIRT_VALIDATION_MAX_STRING_LENGTH, "OSidRegion%dMax%d", uiRegion, uiCounter );
-
-			PVRSRVGetAppHint(pvHintState, pszHintString, IMG_UINT_TYPE, &ui32Default, &(aui32OSidMax[uiCounter][uiRegion]));
-		}
-	}
-
-	for (uiCounter = 0; uiCounter < GPUVIRT_VALIDATION_NUM_OS; uiCounter++)
-	{
-		for (uiRegion = 0; uiRegion < GPUVIRT_VALIDATION_NUM_REGIONS; uiRegion++)
-		{
-			PVR_DPF((PVR_DBG_MESSAGE,"\n[GPU Virtualization Validation]: Region:%d, OSid:%d, Min:%u, Max:%u\n",uiRegion, uiCounter, aui32OSidMin[uiCounter][uiRegion], aui32OSidMax[uiCounter][uiRegion]));
-		}
-	}
-
-	PVRSRVFreeAppHintState(IMG_SRVCLIENT, pvHintState);
-}
-#endif
-
-	ui32HWRDebugDumpLimit = MIN(ui32HWRDebugDumpLimit, RGXFWIF_HWR_DEBUG_DUMP_ALL);
-#endif
-
-	bFirmwareLogTypeConfigured = SrvInitParamGetUINT32List(pvParamState, FirmwareLogType, ui32LogTypeTemp);
-	bAnyLogGroupConfigured = SrvInitParamGetUINT32BitField(pvParamState, EnableLogGroup, ui32LogType);
-
-	if (bFirmwareLogTypeConfigured)
-	{
-		if (ui32LogTypeTemp == 2 /* TRACE */)
-		{
-			if (!bAnyLogGroupConfigured)
-			{
-				/* no groups configured - defaulting to MAIN group */
-				ui32LogType |= RGXFWIF_LOG_TYPE_GROUP_MAIN;
-			}
-			ui32LogType |= RGXFWIF_LOG_TYPE_TRACE;
-		}
-		else if (ui32LogTypeTemp == 1 /* TBI */)
-		{
-			if (!bAnyLogGroupConfigured)
-			{
-				/* no groups configured - defaulting to MAIN group */
-				ui32LogType |= RGXFWIF_LOG_TYPE_GROUP_MAIN;
-			}
-			ui32LogType &= ~RGXFWIF_LOG_TYPE_TRACE;
-		}
-		else if (ui32LogTypeTemp == 0 /* NONE */)
-		{
-			ui32LogType = RGXFWIF_LOG_TYPE_NONE;
-		}
-	}
-	else
-	{
-		/* no log type configured - defaulting to TRACE */
-		ui32LogType |= RGXFWIF_LOG_TYPE_TRACE;
-	}
-
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These functionality is n/a to guest drivers */
-#else
-	if (bEnable2Thrds)
-	{
-		eError = PVRSRV_ERROR_NOT_SUPPORTED;
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Enable2ndThread parameter not supported (%d)", eError));
-#if defined(FIX_HW_BRN_40298)
-		/* If the second thread needs to be enabled, then we need a proper WA for this BRN */
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: 2nd Thread Enabled but WA not implemented (%d)", eError));
-#endif
-		goto cleanup;
-	}
-	ui32FWConfigFlags |= (ui32EnableFWContextSwitch & ~RGXFWIF_INICFG_CTXSWITCH_CLRMSK);
-	ui32FWConfigFlags |= ((ui32FWContextSwitchProfile << RGXFWIF_INICFG_CTXSWITCH_PROFILE_SHIFT) & RGXFWIF_INICFG_CTXSWITCH_PROFILE_MASK);
-	ui32FWConfigFlags |= bEnableHWPerf? RGXFWIF_INICFG_HWPERF_EN : 0;
-	ui32FWConfigFlags |= bHWPerfDisableCustomCounterFilter ? RGXFWIF_INICFG_HWP_DISABLE_FILTER : 0;
-	ui32FWConfigFlags |= bCheckMlist? RGXFWIF_INICFG_CHECK_MLIST_EN : 0;
-#if !defined(NO_HARDWARE)
-	ui32FWConfigFlags |= bEnableHWR? RGXFWIF_INICFG_HWR_EN : 0;
-#endif
-	ui32FWConfigFlags |= bDisableClockGating? RGXFWIF_INICFG_DISABLE_CLKGATING_EN : 0;
-
-	ui32FWConfigFlags |= (eFirmwarePerf==FW_PERF_CONF_POLLS)? RGXFWIF_INICFG_POLL_COUNTERS_EN : 0;
-	ui32FWConfigFlags |= (eFirmwarePerf==FW_PERF_CONF_CUSTOM_TIMER)? RGXFWIF_INICFG_CUSTOM_PERF_TIMER_EN : 0;
-
-	ui32FWConfigFlags |= bDisablePDP? RGXFWIF_SRVCFG_DISABLE_PDP_EN : 0;
-	ui32FWConfigFlags |= bEnableCDMKillRand? RGXFWIF_INICFG_CDM_KILL_MODE_RAND_EN : 0;
-#if defined(DEBUG)
-	ui32FWConfigFlags |= bAssertOnOutOfMem? RGXFWIF_INICFG_ASSERT_ON_OUTOFMEMORY : 0;
-#endif
-	ui32FWConfigFlags |= bDisableDMOverlap? RGXFWIF_INICFG_DISABLE_DM_OVERLAP : 0;
-
-	ui32DeviceFlags |= bZeroFreelist ? RGXKMIF_DEVICE_STATE_ZERO_FREELIST : 0;
-	ui32DeviceFlags |= bDisableFEDLogging ? RGXKMIF_DEVICE_STATE_DISABLE_DW_LOGGING_EN : 0;
-	ui32DeviceFlags |= bDustRequestInject? RGXKMIF_DEVICE_STATE_DUST_REQUEST_INJECT_EN : 0;
-
-	if (bEnableHWPerfHost)
-	{
-		if (ui32HWPerfHostFilter == 0)
-		{
-			ui32HWPerfHostFilter = HW_PERF_FILTER_DEFAULT_ALL_ON;
-		}
-	}
-	else
-	{
-		if (ui32HWPerfHostFilter != 0)
-		{
-			bEnableHWPerfHost = IMG_TRUE;
-		}
-	}
-	ui32DeviceFlags |= bEnableHWPerfHost ? RGXKMIF_DEVICE_STATE_HWPERF_HOST_EN : 0;
-	if (bEnableHWPerf && (ui32HWPerfFilter0 == 0 && ui32HWPerfFilter1 == 0))
-	{
-		ui32HWPerfFilter0 = HW_PERF_FILTER_DEFAULT_ALL_ON;
-		ui32HWPerfFilter1 = HW_PERF_FILTER_DEFAULT_ALL_ON;
-	}
-#if defined(SUPPORT_GPUTRACE_EVENTS)
-	if (bEnableFTrace)
-	{
-		ui32DeviceFlags |= RGXKMIF_DEVICE_STATE_FTRACE_EN;
-		/* Since FTrace GPU events depends on HWPerf, ensure it is enabled here */
-		ui32FWConfigFlags |= RGXFWIF_INICFG_HWPERF_EN;
-
-		/* In case we have not set EnableHWPerf AppHint just request creation
-		 * of certain events we need for the FTrace.
-		 */
-		if (!bEnableHWPerf)
-		{
-			ui32HWPerfFilter0 = 0x007BFF00;
-			ui32HWPerfFilter1 = 0x0;
-		}
-		else
-		{
-			ui32HWPerfFilter0 = HW_PERF_FILTER_DEFAULT_ALL_ON;
-			ui32HWPerfFilter1 = HW_PERF_FILTER_DEFAULT_ALL_ON;
-		}
-
-	}
-#endif
-
-#if defined(RGX_FEATURE_RAY_TRACING)
-	ui32FWConfigFlags |= bEnableRTUBypass ? RGXFWIF_INICFG_RTU_BYPASS_EN : 0;
-#endif
-
-	ui32FWConfigFlags |= (eUseMETAT1 << RGXFWIF_INICFG_METAT1_SHIFT);
-
-	ui32FilterFlags |= bFilteringMode ? RGXFWIF_FILTCFG_NEW_FILTER_MODE : 0;
-	if(ui32TruncateMode == 2)
-	{
-		ui32FilterFlags |= RGXFWIF_FILTCFG_TRUNCATE_INT;
-	}
-	else if(ui32TruncateMode == 3)
-	{
-		ui32FilterFlags |= RGXFWIF_FILTCFG_TRUNCATE_HALF;
-	}
-#endif /* defined(PVRSRV_GPUVIRT_GUESTDRV) */
-	
-	/* Require a minimum amount of memory for the signature buffers */
-	if (ui32SignatureChecksBufSize < RGXFW_SIG_BUFFER_SIZE_DEFAULT)
-	{
-		ui32SignatureChecksBufSize = RGXFW_SIG_BUFFER_SIZE_DEFAULT;
-	}
+	_ParseHTBAppHints(hServices);
+	GetApphints(&sApphints);
+	GetDeviceFlags(&sApphints, &ui32DeviceFlags);
 
 #if defined(SUPPORT_KERNEL_SRVINIT)
-	rgx_bvnc_packed(&sBVNC.ui32BNC, sBVNC.aszV, sBVNC.ui32VLenMax, RGX_BVNC_KM_B, RGX_BVNC_KM_V_ST, RGX_BVNC_KM_N, RGX_BVNC_KM_C); 
+	/*
+	 * FIXME:
+	 * Is this check redundant for the kernel mode version of srvinit?
+	 * How do we check the user mode BVNC in this case?
+	 */
+	rgx_bvnc_packed(&sBVNC.ui64BNC, sBVNC.aszV, sBVNC.ui32VLenMax, RGX_BVNC_KM_B, RGX_BVNC_KM_V_ST, RGX_BVNC_KM_N, RGX_BVNC_KM_C); 
 #else
-	rgx_bvnc_packed(&sBVNC.ui32BNC, sBVNC.aszV, sBVNC.ui32VLenMax, RGX_BVNC_B, RGX_BVNC_V_ST, RGX_BVNC_N, RGX_BVNC_C); 
+	rgx_bvnc_packed(&sBVNC.ui64BNC, sBVNC.aszV, sBVNC.ui32VLenMax, RGX_BVNC_B, RGX_BVNC_V_ST, RGX_BVNC_N, RGX_BVNC_C); 
 #endif
-
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 {
@@ -1262,246 +1473,50 @@ PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 	{
 		for (uiRegion = 0; uiRegion < GPUVIRT_VALIDATION_NUM_REGIONS; uiRegion++)
 		{
-			aui32Buffer[ui32Counter++] = aui32OSidMin[uiOS][uiRegion];
-			aui32Buffer[ui32Counter++] = aui32OSidMax[uiOS][uiRegion];
+			aui32Buffer[ui32Counter++] = sApphints.aui32OSidMin[uiOS][uiRegion];
+			aui32Buffer[ui32Counter++] = sApphints.aui32OSidMax[uiOS][uiRegion];
 		}
 	}
 
-	BridgeGPUVIRTPopulateLMASubArenas(hServices, ui32Counter, aui32Buffer);
+	BridgeGPUVIRTPopulateLMASubArenas(hServices, ui32Counter, aui32Buffer, sApphints.bEnableTrustedDeviceAceConfig);
 }
 #endif
 
 
-	/*
-	 * FW Memory allocation
-	 */
-	RGXGetFWImageAllocSize(&uiFWCodeAllocSize,
-	                       &uiFWDataAllocSize,
-	                       &uiFWCorememCodeAllocSize);
-
-	/* Do firmware memory allocations that back its code and data sections */
-	eError = BridgeRGXInitAllocFWImgMem(hServices,
-	                                    uiFWCodeAllocSize,
-	                                    uiFWDataAllocSize,
-	                                    uiFWCorememCodeAllocSize,
-	                                    &hFWCodePMR,
-	                                    &sFWCodeDevVAddrBase,
-	                                    &hFWDataPMR,
-	                                    &sFWDataDevVAddrBase,
-	                                    &hFWCorememPMR,
-	                                    &sFWCorememDevVAddrBase,
-	                                    &sFWCorememFWAddr);
-	if(eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: PVRSRVRGXInitAllocFWImgMemfailed (%d)", eError));
-		goto cleanup;
-	}
-
-	/* Initialize firmware configuration */
-	eError = BridgeRGXInitFirmware(hServices,
-	                               &sRGXFwInit,
-	                               bEnableSignatureChecks,
-	                               ui32SignatureChecksBufSize,
-	                               ui32HWPerfFWBufSize,
-	                               (IMG_UINT64)ui32HWPerfFilter0|((IMG_UINT64)ui32HWPerfFilter1<<32),
-	                               sizeof(aui32RGXFWAlignChecks),
-	                               aui32RGXFWAlignChecks,
-	                               ui32FWConfigFlags,
-	                               ui32LogType,
-	                               ui32FilterFlags,
-	                               ui32JonesDisableMask,
-	                               ui32HWRDebugDumpLimit,
-	                               &sBVNC,
-	                               sizeof(RGXFWIF_HWPERF_CTL),
-	                               &hHWPerfDataPMR,
-	                               eRGXRDPowerIslandConf,
-	                               eFirmwarePerf);
-
-	if(eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: PVRSRVRGXInitFirmware failed (%d)", eError));
-		goto cleanup;
-	}
-
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRLock();
-#endif
-
 #if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These functionality is n/a to guest drivers */
-#else
-#if !defined(SUPPORT_TRUSTED_DEVICE)
-	DevmemMakeLocalImportHandle(hServices,
-	                            hFWCodePMR,
-	                            &hFWCodeImportHandle);
-
-	DevmemLocalImport(hServices,
-	                  hFWCodeImportHandle,
-	                  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
-	                  PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE,
-	                  &psFWCodeHostMemDesc,
-	                  &uiFWCodeImportSize);
-
-	DevmemAcquireCpuVirtAddr(psFWCodeHostMemDesc,
-	                         &pvFWCodeHostAddr);
-#else
-	PVR_UNREFERENCED_PARAMETER(hFWCodeImportHandle);
-	PVR_UNREFERENCED_PARAMETER(psFWCodeHostMemDesc);
-	PVR_UNREFERENCED_PARAMETER(uiFWCodeImportSize);
-
-	/* We can't get a pointer to a secure FW allocation from within the DDK */
-	pvFWCodeHostAddr = NULL;
-#endif
-
-	DevmemMakeLocalImportHandle(hServices,
-	                            hFWDataPMR,
-	                            &hFWDataImportHandle);
-
-	DevmemLocalImport(hServices,
-	                  hFWDataImportHandle,
-	                  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
-	                  PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE,
-	                  &psFWDataHostMemDesc,
-	                  &uiFWDataImportSize);
-
-	DevmemAcquireCpuVirtAddr(psFWDataHostMemDesc,
-	                         &pvFWDataHostAddr);
-
-
-	/* Map FW coremem buffer to copy the coremem contents on it */
-#if defined(RGX_META_COREMEM_CODE) || defined(RGX_META_COREMEM_DATA)
-	DevmemMakeLocalImportHandle(hServices,
-	                            hFWCorememPMR,
-	                            &hFWCorememImportHandle);
-
-	DevmemLocalImport(hServices,
-	                  hFWCorememImportHandle,
-	                  PVRSRV_MEMALLOCFLAG_CPU_READABLE |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
-	                  PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
-	                  PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE,
-	                  &psFWCorememHostMemDesc,
-	                  &uiFWCorememImportSize);
-
-	DevmemAcquireCpuVirtAddr(psFWCorememHostMemDesc,
-	                         &pvFWCorememHostAddr);
-#else
-	pvFWCorememHostAddr = NULL;
-#endif
-
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRUnlock();
-#endif
-
-	/*
-	 * Process the FW image and setup code and data segments.
-	 *
-	 * When the trusted device is enabled and the FW image lives
-	 * in secure memory we will only setup the data segments here,
-	 * while the code segments will be loaded to secure memory
-	 * by the trusted device.
-	 */
-	sInitParams.hServices = hServices;
-
-	eError = RGXProcessFWImage(&sInitParams,
-	                           pbRGXFirmware,
-	                           pvFWCodeHostAddr,
-	                           pvFWDataHostAddr,
-	                           pvFWCorememHostAddr,
-	                           &sFWCodeDevVAddrBase,
-	                           &sFWDataDevVAddrBase,
-	                           &sFWCorememDevVAddrBase,
-	                           &sFWCorememFWAddr,
-	                           &sRGXFwInit,
-	                           eUseMETAT1 == RGX_META_T1_OFF ? 1 : 2,
-	                           eUseMETAT1 == RGX_META_T1_MAIN ? 1 : 0);
+	eError = BridgeRGXInitGuest(hServices,
+								sApphints.bEnableSignatureChecks,
+								sApphints.ui32SignatureChecksBufSize,
+								ui32DeviceFlags,
+								&sBVNC);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: RGXProcessFWImage failed (%d)", eError));
+		PVR_DPF((PVR_DBG_ERROR, "RGXInit: BridgeRGXInitGuest failed (%d)", eError));
 		goto cleanup;
 	}
-
-#if defined(SUPPORT_TRUSTED_DEVICE) && !defined(NO_HARDWARE)
-	RGXTDProcessFWImage(hServices, psRGXFW);
-#endif
-
-	/*
-	 * FW image processing complete, perform final steps
-	 * (if any) on the kernel before pdumping the FW code
-	 */
-	eError = BridgeRGXInitFinaliseFWImage(hServices,
-	                                      hFWCodePMR,
-	                                      uiFWCodeAllocSize);
+#else
+	eError = InitFirmware(hServices,
+	                      &sApphints,
+	                      &sBVNC,
+	                      &hFWCodePMR,
+	                      &hFWDataPMR,
+	                      &hFWCorememPMR,
+	                      &hHWPerfDataPMR);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: RGXInitFinaliseFWImage failed (%d)", eError));
+		PVR_DPF((PVR_DBG_ERROR, "RGXInit: InitFirmware failed (%d)", eError));
 		goto cleanup;
 	}
-
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRLock();
-#endif
-
-#if !defined(SUPPORT_TRUSTED_DEVICE)
-	/* dump the fw code */
-	SRVINITPDumpComment(hServices, "Dump firmware code image");
-	DevmemPDumpLoadMem(psFWCodeHostMemDesc,
-							 0,
-							 uiFWCodeAllocSize,
-							 PDUMP_FLAGS_CONTINUOUS);
-#endif
-	SRVINITPDumpComment(hServices, "Dump firmware data image");
-	DevmemPDumpLoadMem(psFWDataHostMemDesc,
-							 0,
-							 uiFWDataAllocSize,
-							 PDUMP_FLAGS_CONTINUOUS);
-
-
-#if defined(RGX_META_COREMEM_CODE) && !defined(SUPPORT_TRUSTED_DEVICE)
-	SRVINITPDumpComment(hServices, "Dump firmware coremem image");
-	DevmemPDumpLoadMem(psFWCorememHostMemDesc,
-							 0,
-							 RGX_META_COREMEM_CODE_SIZE,
-							 PDUMP_FLAGS_CONTINUOUS);
-
-	/* clean the mappings that are not required anymore */
-	DevmemReleaseCpuVirtAddr(psFWCorememHostMemDesc);
-	DevmemFree(psFWCorememHostMemDesc);
-	DevmemUnmakeLocalImportHandle(hServices,
-	                              hFWCorememImportHandle);
-#endif
-	
-	/* clean the mappings that are not required anymore */
-	DevmemReleaseCpuVirtAddr(psFWDataHostMemDesc);
-	DevmemFree(psFWDataHostMemDesc);
-	DevmemUnmakeLocalImportHandle(hServices,
-	                              hFWDataImportHandle);
-
-#if !defined(SUPPORT_TRUSTED_DEVICE)
-	DevmemReleaseCpuVirtAddr(psFWCodeHostMemDesc);
-	DevmemFree(psFWCodeHostMemDesc);
-	DevmemUnmakeLocalImportHandle(hServices,
-	                              hFWCodeImportHandle);
-#endif
-
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRUnlock();
-#endif
 
 	/*
 	 * Build Debug info script
 	 */
 	sDbgInitScript.psCommands = asDbgCommands;
 
-	if(!PrepareDebugScript(&sDbgInitScript, eFirmwarePerf != FW_PERF_CONF_NONE))
+	if(!PrepareDebugScript(&sDbgInitScript, sApphints.eFirmwarePerf != FW_PERF_CONF_NONE))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the dbg commands"));
 	}
-
 
 	/* finish the script */
 	if(!ScriptHalt(&sDbgInitScript))
@@ -1509,79 +1524,24 @@ PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the terminating dbg script"));
 	}
 
-	/*
-	 * Build Debugbus script
-	 */
-	sDbgBusInitScript.psCommands = asDbgBusCommands;
-
-	if(!PrepareDebugBusScript(&sDbgBusInitScript))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the dbg commands"));
-	}
-
-	/* finish the script */
-	if(!ScriptHalt(&sDbgBusInitScript))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the terminating dbg script"));
-	}
-
-	/*
-	 * Build deinit script
-	 */
-	sDeinitScript.psCommands = asDeinitCommands;
-
-	if(!PrepareDeinitScript(&sDeinitScript))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the deinit commands"));
-	}
-
-	/* finish the script */
-	if(!ScriptHalt(&sDeinitScript))
-	{
-		PVR_DPF((PVR_DBG_ERROR, "RGXInit: Run out of mem for the terminating deinit script"));
-	}
 #if defined(PDUMP)
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRLock();
-#endif
-	/* Acquire HWPerf data mem handle to be able to fill it later */
-	DevmemMakeLocalImportHandle(hServices,
-	                            hHWPerfDataPMR,
-	                            &hHWPerfDataImportHandle);
-
-	DevmemLocalImport(hServices,
-	                        hHWPerfDataImportHandle,
-	                        PVRSRV_MEMALLOCFLAG_CPU_READABLE |
-	                        PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE |
-	                        PVRSRV_MEMALLOCFLAG_GPU_CACHE_INCOHERENT |
-	                        PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE,
-	                        &psHWPerfDataMemDesc,
-	                        &uiHWPerfDataImportSize);
-	eError = DevmemAcquireCpuVirtAddr(psHWPerfDataMemDesc, (void **)&psHWPerfInitData);
+	eError = InitialiseAllCounters(hServices, hHWPerfDataPMR);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_LOGG_IF_ERROR(eError, "DevmemAcquireCpuVirtAddr", failHWPerfCountersMemDescAqCpuVirt);
+		PVR_DPF((PVR_DBG_ERROR, "RGXInit: InitialiseAllCounters failed (%d)", eError));
+		goto cleanup;
 	}
-
-	InitialiseHWPerfCounters(hServices, psHWPerfDataMemDesc, psHWPerfInitData);
-	InitialiseCustomCounters(hServices, psHWPerfDataMemDesc);
-
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRUnlock();
 #endif
-#endif
-#endif /* defined(PVRSRV_GPUVIRT_GUESTDRV) */
 
 	/*
 	 * Perform second stage of RGX initialisation
 	 */
 	eError = BridgeRGXInitDevPart2(hServices,
 	                               sDbgInitScript.psCommands,
-	                               sDbgBusInitScript.psCommands,
-	                               sDeinitScript.psCommands,
 	                               ui32DeviceFlags,
-	                               ui32HWPerfHostFilter,
-	                               eRGXActivePMConf,
+	                               sApphints.ui32HWPerfHostBufSize,
+	                               sApphints.ui32HWPerfHostFilter,
+	                               sApphints.eRGXActivePMConf,
 	                               hFWCodePMR,
 	                               hFWDataPMR,
 	                               hFWCorememPMR,
@@ -1593,10 +1553,11 @@ PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 		goto cleanup;
 	}
 
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* These functionality is n/a to guest drivers */
-#else
-#if !defined(SUPPORT_KERNEL_SRVINIT) && defined(PDUMP)
+#if defined(SUPPORT_KERNEL_SRVINIT) && defined(SUPPORT_VALIDATION)
+	PVRSRVAppHintDumpState();
+#endif
+
+#if defined(PDUMP)
 	/*
 	 * Dump the list of signature registers
 	 */
@@ -1669,31 +1630,8 @@ PVRSRV_ERROR RGXInit(SHARED_DEV_CONNECTION hServices)
 #endif /*   defined(PVRSRV_GPUVIRT_GUESTDRV) */
 
 	eError = PVRSRV_OK;
-#if defined(PDUMP)
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRLock();
-#endif
 
-	DevmemReleaseCpuVirtAddr(psHWPerfDataMemDesc);
-	DevmemFree(psHWPerfDataMemDesc);
-	DevmemUnmakeLocalImportHandle(hServices,
-	                              hHWPerfDataImportHandle);
-#if defined(SUPPORT_KERNEL_SRVINIT)
-	PMRUnlock();
-#endif
-failHWPerfCountersMemDescAqCpuVirt:
-#endif
 cleanup:
-	SrvInitParamClose(pvParamState);
-
-#if	defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* Guest driver do not unload firmware */
-#else
-	if (psRGXFW != NULL)
-	{
-		RGXUnloadFirmware(psRGXFW);
-	}
-#endif
 	return eError;
 }
 

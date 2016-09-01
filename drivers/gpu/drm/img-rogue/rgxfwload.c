@@ -45,6 +45,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/version.h>
 #include <linux/kernel.h>
 
+#include "device.h"
 #include "module_common.h"
 #include "rgxfwload.h"
 #include "pvr_debug.h"
@@ -243,12 +244,12 @@ static inline bool VerifyFirmware(const struct firmware *psFW)
 #endif /* defined(RGX_FW_SIGNED) */
 
 IMG_INTERNAL struct RGXFW *
-RGXLoadFirmware(void)
+RGXLoadFirmware(SHARED_DEV_CONNECTION psDeviceNode)
 {
 	const struct firmware *psFW;
 	int res;
 
-	res = request_firmware(&psFW, RGX_FW_FILENAME, &gpsPVRLDMDev->dev);
+	res = request_firmware(&psFW, RGX_FW_FILENAME, psDeviceNode->psDevConfig->pvOSDevice);
 	if (res != 0)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: request_firmware() failed (%d)",

@@ -50,7 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgx_fwif_km.h"
 #include "rgx_fwif.h"
 #include "rgxscript.h"
-#include "cache_external.h"
+#include "cache_ops.h"
 #include "device.h"
 #include "osfunc.h"
 #include "rgxlayer_km_impl.h"
@@ -60,6 +60,9 @@ typedef struct _RGX_SERVER_COMMON_CONTEXT_ RGX_SERVER_COMMON_CONTEXT;
 typedef struct {
 	DEVMEM_MEMDESC		*psFWFrameworkMemDesc;
 	IMG_DEV_VIRTADDR	*psMCUFenceAddr;
+#if RGX_FEATURE_CDM_CONTROL_STREAM_FORMAT == 2 && defined(RGX_FEATURE_SIGNAL_SNOOPING)
+	IMG_DEV_VIRTADDR	*psResumeSignalAddr;
+#endif
 } RGX_COMMON_CONTEXT_INFO;
 
 
@@ -141,21 +144,20 @@ typedef struct
 
 typedef struct _PVRSRV_RGXDEV_INFO_
 {
-	PVRSRV_DEVICE_TYPE		eDeviceType;
-	PVRSRV_DEVICE_CLASS		eDeviceClass;
 	PVRSRV_DEVICE_NODE		*psDeviceNode;
 
-	IMG_UINT8				ui8VersionMajor;
-	IMG_UINT8				ui8VersionMinor;
-	IMG_UINT32				ui32CoreConfig;
-	IMG_UINT32				ui32CoreFlags;
+	/* FIXME: This is a workaround due to having 2 inits but only 1 deinit */
+	IMG_BOOL				bDevInit2Done;
 
 	IMG_BOOL                bFirmwareInitialised;
 	IMG_BOOL				bPDPEnabled;
 
+	IMG_HANDLE				hDbgReqNotify;
+
 	/* Kernel mode linear address of device registers */
 	void					*pvRegsBaseKM;
 
+	/* FIXME: The alloc for this should go through OSAllocMem in future */
 	IMG_HANDLE				hRegMapping;
 
 	/* System physical address of device registers*/
@@ -221,20 +223,24 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	IMG_UINT32				ui32SigSHChecksSize;
 #endif
 
-	DEVMEM_MEMDESC			*psRGXFWIfTraceBufCtlMemDesc;			/*!< memdesc of trace buffer control structure */
-	DEVMEM_MEMDESC			*psRGXFWIfTraceBufferMemDesc[RGXFW_THREAD_NUM];	/*!< memdesc of actual FW trace (log) buffer(s) */
-	RGXFWIF_TRACEBUF		*psRGXFWIfTraceBuf;	/* structure containing trace control data and actual trace buffer */
+#if defined (PDUMP)
+	IMG_BOOL				bDumpedKCCBCtlAlready;
+#endif
 
 #if defined(PVRSRV_GPUVIRT_GUESTDRV)
 	/* 
-		Guest drivers do not support these functionality:
-			- H/W perf & reset
-			- GPU dvfs, trace & utilization
+		Guest drivers do not support these functionalities:
+			- H/W perf & device power management
 			- F/W initialization & management
+			- GPU dvfs, trace & utilization
 	 */
 	DEVMEM_MEMDESC			*psRGXFWIfInitMemDesc;
 	RGXFWIF_DEV_VIRTADDR	sFWInitFWAddr;
 #else
+	DEVMEM_MEMDESC			*psRGXFWIfTraceBufCtlMemDesc;	/*!< memdesc of trace buffer control structure */
+	DEVMEM_MEMDESC			*psRGXFWIfTraceBufferMemDesc[RGXFW_THREAD_NUM];	/*!< memdesc of actual FW trace (log) buffer(s) */
+	RGXFWIF_TRACEBUF		*psRGXFWIfTraceBuf;		/* structure containing trace control data and actual trace buffer */
+
 	DEVMEM_MEMDESC			*psRGXFWIfHWRInfoBufCtlMemDesc;
 	RGXFWIF_HWRINFOBUF		*psRGXFWIfHWRInfoBuf;
 
@@ -261,33 +267,44 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	DEVMEM_HEAP				*psGuestFirmwareHeap[RGXFW_NUM_OS-1];
 	DEVMEM_MEMDESC			*psGuestFirmwareMemDesc[RGXFW_NUM_OS-1];
 #endif
-
 	DEVMEM_MEMDESC			*psMETAT1StackMemDesc;
 
-#if defined (PDUMP)
-	IMG_BOOL				bDumpedKCCBCtlAlready;
-#endif
-
-	/*! Handles to the lock and stream objects used to transport
-	 * HWPerf data to user side clients. See RGXHWPerfInitOnDemandResources()
-	 * and RGXHWPerfDeinit().
-	 * Set during initialisation if the application hint turns bit 7
-	 * 'Enable HWPerf' on in the ConfigFlags sent to the FW. FW stores this
-	 * bit in the RGXFW_CTL.ui32StateFlags member. They may also get
-	 * set by the API RGXCtrlHWPerf(). Thus these members may be 0 if HWPerf is
-	 * not enabled as these members are created on demand and destroyed at
-	 * driver unload.
+#if defined (SUPPORT_PDVFS)
+	/**
+	 * Host memdesc and pointer to memory containing core clock rate in Hz.
+	 * Firmware (PDVFS) updates the memory on changing the core clock rate over
+	 * GPIO.
+	 * Note: Shared memory needs atomic access from Host driver and firmware,
+	 * hence size should not be greater than memory transaction granularity.
+	 * Currently it's is chosen to be 32 bits.
 	 */
-	POS_LOCK 				hLockHWPerfModule;
-	IMG_HANDLE				hHWPerfStream;
-	IMG_UINT64				ui64HWPerfFilter; /*! Event filter for HWPerf stream (settable by AppHint) */
-	IMG_BOOL				bHWPerfHostEnabled; /*! HWPerfHost enable flag (settable by AppHint */
-	IMG_UINT32				ui32HWPerfHostFilter; /*! Event filter for HWPerfHost stream (settable by AppHint) */
-	POS_LOCK 				hLockHWPerfHostStream; /*! Lock guarding access to HWPerfHost stream */
-	IMG_HANDLE				hHWPerfHostStream; /*! Host side only HWPerf stream */
-	IMG_UINT32				ui32HWPerfHostNextOrdinal; /*! Ordinal number for HWPerfHost */
+	DEVMEM_MEMDESC			*psRGXFWIFCoreClkRateMemDesc;
+	volatile IMG_UINT32		*pui32RGXFWIFCoreClkRate;
+	/**
+	 * Last sampled core clk rate.
+	 */
+	volatile IMG_UINT32		ui32CoreClkRateSnapshot;
+#endif
+	/*
+	   HWPerf data for the RGX device
+	 */
+
+	POS_LOCK    hHWPerfLock;  /*! Critical section lock that protects HWPerf code
+	                           *  from multiple thread duplicate init/deinit
+	                           *  and loss/freeing of FW & Host resources while in
+	                           *  use in another thread e.g. MSIR. */
+
+	IMG_UINT64  ui64HWPerfFilter; /*! Event filter for FW events (settable by AppHint) */
+	IMG_HANDLE  hHWPerfStream;    /*! TL Stream buffer (L2) for firmware event stream */
+
+	IMG_UINT32  ui32HWPerfHostFilter;      /*! Event filter for HWPerfHost stream (settable by AppHint) */
+	POS_LOCK    hLockHWPerfHostStream;     /*! Lock guarding access to HWPerfHost stream from multiple threads */
+	IMG_HANDLE  hHWPerfHostStream;         /*! TL Stream buffer for host only event stream */
+	IMG_UINT32  ui32HWPerfHostBufSize;     /*! Host side buffer size in bytes */
+	IMG_UINT32  ui32HWPerfHostNextOrdinal; /*! Ordinal number for HWPerfHost events */
+
 #if defined(SUPPORT_GPUTRACE_EVENTS)
-	void					*pvGpuFtraceData;
+	void        *pvGpuFtraceData;
 #endif
 	
 	/* Poll data for detecting firmware fatal errors */
@@ -298,12 +315,17 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 
 	/* Client stall detection */
 	IMG_BOOL				bStalledClient;
-#endif /* defined(PVRSRV_GPUVIRT_GUESTDRV) */
+#endif
+
+	IMG_BOOL				bWorkEstEnabled;
+	IMG_BOOL				bPDVFSEnabled;
 
 	void					*pvLISRData;
 	void					*pvMISRData;
 	void					*pvAPMISRData;
-	
+
+	volatile IMG_UINT32		aui32SampleIRQCount[RGXFW_THREAD_NUM];
+
 	DEVMEM_MEMDESC			*psRGXFaultAddressMemDesc;
 
 #if defined(FIX_HW_BRN_37200)
@@ -325,6 +347,7 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	DLLIST_NODE				sFreeListHead;		/*!< List of growable Freelists */
 	POS_LOCK 				hLockRPMFreeList;	/*!< Lock to protect simultaneous access to RPM Freelists */
 	DLLIST_NODE				sRPMFreeListHead;	/*!< List of growable RPM Freelists */
+	POS_LOCK				hLockRPMContext;	/*!< Lock to protect simultaneous access to RPM contexts */
 	PSYNC_PRIM_CONTEXT		hSyncPrimContext;
 	PVRSRV_CLIENT_SYNC_PRIM *psPowSyncPrim;
 
@@ -351,9 +374,7 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	DEVMEM_MEMDESC			*psCompletedMemDesc;	/*!< kicks Completed on QueryId */
 	IMG_UINT32				*pui32CompletedById;	/*!< CPU mapping of the above */
 
-#if defined(PVRSRV_GPUVIRT_GUESTDRV)
-	/* Guest drivers currently do not support GPU DVFS/Utilization  */
-#else
+#if !defined(PVRSRV_GPUVIRT_GUESTDRV)
 	/* GPU DVFS Table */
 	RGX_GPU_DVFS_TABLE  *psGpuDVFSTable;
 
@@ -395,7 +416,7 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	DLLIST_NODE 			sComputeCtxtListHead;
 	DLLIST_NODE 			sTransferCtxtListHead;
 	DLLIST_NODE 			sRaytraceCtxtListHead;
-	DLLIST_NODE 			sKickSyncCtxtListHead;	
+	DLLIST_NODE 			sKickSyncCtxtListHead;
 
 	DLLIST_NODE 			sCommonCtxtListHead;
 	IMG_UINT32				ui32CommonCtxtCurrentID;	/*!< ID assigned to the next common context */
@@ -412,6 +433,11 @@ typedef struct _PVRSRV_RGXDEV_INFO_
 	RGX_DUST_STATE			sDustReqState;
 
 	RGX_POWER_LAYER_PARAMS	sPowerParams;
+
+	RGXFWIF_DM				eBPDM;					/*!< Current breakpoint data master */
+	IMG_BOOL				bBPSet;					/*!< A Breakpoint has been set */
+
+	IMG_BOOL				bCoherencyTestDone;
 } PVRSRV_RGXDEV_INFO;
 
 
@@ -436,8 +462,8 @@ typedef struct _RGX_DATA_
 {
 	/*! Timing information */
 	RGX_TIMING_INFORMATION	*psRGXTimingInfo;
-	IMG_BOOL bHasTDMetaCodePhysHeap;
-	IMG_UINT32 uiTDMetaCodePhysHeapID;
+	IMG_BOOL bHasTDFWCodePhysHeap;
+	IMG_UINT32 uiTDFWCodePhysHeapID;
 	IMG_BOOL bHasTDSecureBufPhysHeap;
 	IMG_UINT32 uiTDSecureBufPhysHeapID;
 } RGX_DATA;

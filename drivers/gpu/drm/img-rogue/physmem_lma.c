@@ -50,6 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "allocmem.h"
 #include "osfunc.h"
 #include "pvrsrv.h"
+#include "devicemem_server_utils.h"
 #include "physmem_lma.h"
 #include "pdump_physmem.h"
 #include "pdump_km.h"
@@ -96,6 +97,12 @@ typedef struct _PMR_LMALLOCARRAY_DATA_ {
 	  PMR is freed.
 	*/
 	IMG_BOOL bPoisonOnFree;
+
+	/* Physical heap and arena pointers for this allocation */
+	PHYS_HEAP* psPhysHeap;
+	RA_ARENA* psArena;
+	PVRSRV_MEMALLOCFLAGS_T uiAllocFlags;
+
 } PMR_LMALLOCARRAY_DATA;
 
 static PVRSRV_ERROR _MapAlloc(PVRSRV_DEVICE_NODE *psDevNode, 
@@ -105,6 +112,7 @@ static PVRSRV_ERROR _MapAlloc(PVRSRV_DEVICE_NODE *psDevNode,
 							  PMR_FLAGS_T ulFlags,
 							  void **pvPtr)
 {
+	IMG_UINT32 ui32CPUCacheFlags = DevmemCPUCacheMode(psDevNode, ulFlags);
 	IMG_CPU_PHYADDR sCpuPAddr;
 	PHYS_HEAP *psPhysHeap;
 
@@ -119,7 +127,7 @@ static PVRSRV_ERROR _MapAlloc(PVRSRV_DEVICE_NODE *psDevNode,
 
 	PhysHeapDevPAddrToCpuPAddr(psPhysHeap, 1, &sCpuPAddr, psDevPAddr);
 
-	*pvPtr = OSMapPhysToLin(sCpuPAddr,	uiSize,	ulFlags);
+	*pvPtr = OSMapPhysToLin(sCpuPAddr, uiSize, ui32CPUCacheFlags);
 	if (*pvPtr == NULL)
 	{
 		return PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -136,7 +144,7 @@ static void _UnMapAlloc(PVRSRV_DEVICE_NODE *psDevNode,
 						PMR_FLAGS_T ulFlags,
 						void *pvPtr)
 {
-	OSUnMapPhysToLin(pvPtr, uiSize, 0);
+	OSUnMapPhysToLin(pvPtr, uiSize, PVRSRV_CPU_CACHE_MODE(ulFlags));
 }
 
 static PVRSRV_ERROR
@@ -158,7 +166,7 @@ _PoisonAlloc(PVRSRV_DEVICE_NODE *psDevNode,
 					   psDevPAddr,
 					   uiAllocSize,
 					   bFwLocalAlloc,
-					   0,
+					   PVRSRV_MEMALLOCFLAG_CPU_UNCACHED,
 					   &pvKernLin);
 	if (eError != PVRSRV_OK)
 	{
@@ -199,7 +207,7 @@ _ZeroAlloc(PVRSRV_DEVICE_NODE *psDevNode,
 					   psDevPAddr,
 					   uiAllocSize,
 					   bFwLocalAlloc,
-					   0,
+					   PVRSRV_MEMALLOCFLAG_CPU_UNCACHED,
 					   &pvKernLin);
 	if (eError != PVRSRV_OK)
 	{
@@ -227,7 +235,7 @@ _AllocLMPageArray(PVRSRV_DEVICE_NODE *psDevNode,
 			  PMR_SIZE_T uiChunkSize,
 			  IMG_UINT32 ui32NumPhysChunks,
 			  IMG_UINT32 ui32NumVirtChunks,
-			  IMG_BOOL *pabMappingTable,
+			  IMG_UINT32 *pabMappingTable,
 			  IMG_UINT32 uiLog2PageSize,
 			  IMG_BOOL bZero,
 			  IMG_BOOL bPoisonOnAlloc,
@@ -235,6 +243,8 @@ _AllocLMPageArray(PVRSRV_DEVICE_NODE *psDevNode,
 			  IMG_BOOL bContig,
 			  IMG_BOOL bOnDemand,
 			  IMG_BOOL bFwLocalAlloc,
+			  PHYS_HEAP* psPhysHeap,
+			  PVRSRV_MEMALLOCFLAGS_T uiAllocFlags,
 			  PMR_LMALLOCARRAY_DATA **ppsPageArrayDataPtr
 			  )
 {
@@ -259,13 +269,12 @@ _AllocLMPageArray(PVRSRV_DEVICE_NODE *psDevNode,
 		goto errorOnParam;
 	}
 
-	psPageArrayData = OSAllocMem(sizeof(PMR_LMALLOCARRAY_DATA));
+	psPageArrayData = OSAllocZMem(sizeof(PMR_LMALLOCARRAY_DATA));
 	if (psPageArrayData == NULL)
 	{
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto errorOnAllocArray;
 	}
-	OSMemSet(psPageArrayData, 0, sizeof(PMR_LMALLOCARRAY_DATA));
 
 	if (bContig)
 	{
@@ -319,6 +328,8 @@ _AllocLMPageArray(PVRSRV_DEVICE_NODE *psDevNode,
  	psPageArrayData->bHasLMPages = IMG_FALSE;
  	psPageArrayData->bOnDemand = bOnDemand;
  	psPageArrayData->bFwLocalAlloc = bFwLocalAlloc;
+ 	psPageArrayData->psPhysHeap = psPhysHeap;
+ 	psPageArrayData->uiAllocFlags = uiAllocFlags;
 
 	*ppsPageArrayDataPtr = psPageArrayData;
 
@@ -342,33 +353,25 @@ static PVRSRV_ERROR
 _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 {
 	PVRSRV_ERROR eError;
-	IMG_BOOL bAllocResult;
 	RA_BASE_T uiCardAddr;
 	RA_LENGTH_T uiActualSize;
 	IMG_UINT32 i,ui32Index=0;
 	IMG_UINT32 uiAllocSize;
 	IMG_UINT32 uiLog2AllocSize;
+	IMG_UINT32 uiRegionId;
 	PVRSRV_DEVICE_NODE *psDevNode;
 	IMG_BOOL bPoisonOnAlloc;
 	IMG_BOOL bZeroOnAlloc;
 	RA_ARENA *pArena;
 
 	PVR_ASSERT(NULL != psPageArrayData);
-    PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
+	PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
 
-    uiAllocSize = psPageArrayData->uiAllocSize;
-    uiLog2AllocSize = psPageArrayData->uiLog2AllocSize;
-    psDevNode = psPageArrayData->psDevNode;
-    bPoisonOnAlloc = psPageArrayData->bPoisonOnAlloc;
-    bZeroOnAlloc = psPageArrayData->bZeroOnAlloc;
-    pArena = psDevNode->psLocalDevMemArena;
-
-    if(psPageArrayData->uiTotalNumPages < (psPageArrayData->iNumPagesAllocated + psPageArrayData->uiPagesToAlloc))
-    {
-    	PVR_DPF((PVR_DBG_ERROR,"Pages requested to allocate larger than original PMR alloc Size"));
-    	eError = PVRSRV_ERROR_PMR_BAD_MAPPINGTABLE_SIZE;
-    	return eError;
-    }
+	uiAllocSize = psPageArrayData->uiAllocSize;
+	uiLog2AllocSize = psPageArrayData->uiLog2AllocSize;
+	psDevNode = psPageArrayData->psDevNode;
+	bPoisonOnAlloc =  psPageArrayData->bPoisonOnAlloc;
+	bZeroOnAlloc =  psPageArrayData->bZeroOnAlloc;
 
 #if defined(SUPPORT_PVRSRV_GPUVIRT)
 	if (psPageArrayData->bFwLocalAlloc)
@@ -377,23 +380,43 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 		pArena = psDevNode->psKernelFwMemArena[psDevNode->uiKernelFwRAIdx];
 		psDevNode->uiKernelFwRAIdx = 0;
 	}
+	else
 #endif
+	{
+		/* Get suitable local memory region for this allocation */
+		uiRegionId = PhysHeapGetRegionId(psPageArrayData->psPhysHeap, psPageArrayData->uiAllocFlags);
+
+		PVR_ASSERT(uiRegionId < psDevNode->ui32NumOfLocalMemArenas);
+		pArena = psDevNode->apsLocalDevMemArenas[uiRegionId];
+	}
+
+	if(psPageArrayData->uiTotalNumPages < (psPageArrayData->iNumPagesAllocated + psPageArrayData->uiPagesToAlloc))
+	{
+		PVR_DPF((PVR_DBG_ERROR,"Pages requested to allocate larger than original PMR alloc Size"));
+		eError = PVRSRV_ERROR_PMR_BAD_MAPPINGTABLE_SIZE;
+		return eError;
+	}
+
+
+#if defined(SUPPORT_GPUVIRT_VALIDATION)
+	{
+		IMG_UINT32  ui32OSid=0, ui32OSidReg=0;
+		IMG_BOOL    bOSidAxiProt;
+		IMG_PID     pId;
+
+		pId=OSGetCurrentClientProcessIDKM();
+		RetrieveOSidsfromPidList(pId, &ui32OSid, &ui32OSidReg, &bOSidAxiProt);
+
+		pArena=psDevNode->psOSidSubArena[ui32OSid];
+		PVR_DPF((PVR_DBG_MESSAGE,"(GPU Virtualization Validation): Giving from OS slot %d",ui32OSid));
+	}
+#endif
+
+	psPageArrayData->psArena = pArena;
 
 	for(i=0;i<psPageArrayData->uiPagesToAlloc;i++)
 	{
 
-#if defined(SUPPORT_GPUVIRT_VALIDATION)
-{
-		IMG_UINT32  ui32OSid=0, ui32OSidReg=0;
-		IMG_PID     pId;
-
-		pId=OSGetCurrentClientProcessIDKM();
-		RetrieveOSidsfromPidList(pId, &ui32OSid, &ui32OSidReg);
-
-		pArena=psDevNode->psOSidSubArena[ui32OSid];
-		PVR_DPF((PVR_DBG_MESSAGE,"(GPU Virtualization Validation): Giving from OS slot %d",ui32OSid));
-}
-#endif
 		/*This part of index finding should happen before allocating page. Just avoiding intricate paths */
 		if(psPageArrayData->uiTotalNumPages == psPageArrayData->uiPagesToAlloc)
 		{
@@ -424,15 +447,15 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 			}
 		}
 
-		bAllocResult = RA_Alloc(pArena,
-								uiAllocSize,
-								RA_NO_IMPORT_MULTIPLIER,
-								0,                                      /* No flags */
-								1ULL << uiLog2AllocSize,
-								&uiCardAddr,
-								&uiActualSize,
-								NULL);                      /* No private handle */
-
+		eError = RA_Alloc(pArena,
+		                  uiAllocSize,
+		                  RA_NO_IMPORT_MULTIPLIER,
+		                  0,                       /* No flags */
+		                  1ULL << uiLog2AllocSize,
+		                  "LMA_Page_Alloc",
+		                  &uiCardAddr,
+		                  &uiActualSize,
+		                  NULL);                   /* No private handle */
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 {
@@ -440,7 +463,7 @@ _AllocLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData, IMG_UINT32 *pui32MapTable)
 }
 #endif
 
-		if (!bAllocResult)
+		if (PVRSRV_OK != eError)
 		{
 			PVR_DPF((PVR_DBG_ERROR,"Failed to Allocate the page @index:%d",ui32Index));
 			eError = PVRSRV_ERROR_PMR_FAILED_TO_ALLOC_PAGES;
@@ -528,7 +551,7 @@ PVR_DPF((PVR_DBG_ERROR,
 
 		if(ui32Index < psPageArrayData->uiTotalNumPages)
 		{
-			RA_Free(psDevNode->psLocalDevMemArena, psPageArrayData->pasDevPAddr[ui32Index].uiAddr);
+			RA_Free(pArena, psPageArrayData->pasDevPAddr[ui32Index].uiAddr);
 			psPageArrayData->pasDevPAddr[ui32Index].uiAddr = INVALID_PAGE;
 		}
 	}
@@ -553,10 +576,10 @@ _FreeLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData,IMG_UINT32 *pui32FreeIndices
 {
 	IMG_UINT32 uiAllocSize;
 	IMG_UINT32 i,ui32PagesToFree=0,ui32PagesFreed=0,ui32Index=0;
-	PVRSRV_DEVICE_NODE *psDevNode = psPageArrayData->psDevNode;
-	RA_ARENA *pArena = psDevNode->psLocalDevMemArena;
+	RA_ARENA *pArena = psPageArrayData->psArena;
 
 #if defined(SUPPORT_PVRSRV_GPUVIRT)
+	PVRSRV_DEVICE_NODE *psDevNode = psPageArrayData->psDevNode;
 	if (psPageArrayData->bFwLocalAlloc)
 	{
 		PVR_ASSERT(psDevNode->uiKernelFwRAIdx < RGXFW_NUM_OS);
@@ -596,7 +619,6 @@ _FreeLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData,IMG_UINT32 *pui32FreeIndices
 			}
 
 			RA_Free(pArena,	psPageArrayData->pasDevPAddr[ui32Index].uiAddr);
-			psPageArrayData->pasDevPAddr[ui32Index].uiAddr = INVALID_PAGE;
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if !defined(PVRSRV_ENABLE_MEMORY_STATS)
@@ -604,10 +626,11 @@ _FreeLMPages(PMR_LMALLOCARRAY_DATA *psPageArrayData,IMG_UINT32 *pui32FreeIndices
 			PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE_ALLOC_LMA_PAGES, uiAllocSize);
 #else
 			{
-				PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_LMA_PAGES, psPageArrayData->pasDevPAddr[i].uiAddr);
+				PVRSRVStatsRemoveMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_LMA_PAGES, psPageArrayData->pasDevPAddr[ui32Index].uiAddr);
 			}
 #endif
 #endif
+			psPageArrayData->pasDevPAddr[ui32Index].uiAddr = INVALID_PAGE;
 		}
 	}
 	psPageArrayData->iNumPagesAllocated -= ui32PagesFreed;
@@ -663,8 +686,7 @@ PMRFinalizeLocalMem(PMR_IMPL_PRIVDATA pvPriv
 /* callback function for locking the system physical page addresses.
    As we are LMA there is nothing to do as we control physical memory. */
 static PVRSRV_ERROR
-PMRLockSysPhysAddressesLocalMem(PMR_IMPL_PRIVDATA pvPriv,
-							 IMG_UINT32 uiLog2DevPageSize)
+PMRLockSysPhysAddressesLocalMem(PMR_IMPL_PRIVDATA pvPriv)
 {
 
     PVRSRV_ERROR eError;
@@ -681,8 +703,6 @@ PMRLockSysPhysAddressesLocalMem(PMR_IMPL_PRIVDATA pvPriv,
     		return eError;
     	}
     }
-
-	PVR_UNREFERENCED_PARAMETER(uiLog2DevPageSize);
 
 	return PVRSRV_OK;
 
@@ -772,8 +792,7 @@ PMRAcquireKernelMappingDataLocalMem(PMR_IMPL_PRIVDATA pvPriv,
 	PMR_LMALLOCARRAY_DATA *psLMAllocArrayData = NULL;
 	void *pvKernLinAddr = NULL;
 	IMG_UINT32 ui32PageIndex = 0;
-
-	PVR_UNREFERENCED_PARAMETER(ulFlags);
+	size_t uiOffsetMask = uiOffset;
 
 	psLMAllocArrayData = pvPriv;
 
@@ -793,6 +812,7 @@ PMRAcquireKernelMappingDataLocalMem(PMR_IMPL_PRIVDATA pvPriv,
 
 		/* Locate the desired physical page to map in */
 		ui32PageIndex = uiOffset >> psLMAllocArrayData->uiLog2AllocSize;
+		uiOffsetMask = (1U << psLMAllocArrayData->uiLog2AllocSize) - 1;
 	}
 
 	PVR_ASSERT(ui32PageIndex < psLMAllocArrayData->uiTotalNumPages);
@@ -804,7 +824,7 @@ PMRAcquireKernelMappingDataLocalMem(PMR_IMPL_PRIVDATA pvPriv,
 						ulFlags,
 						&pvKernLinAddr);
 
-	*ppvKernelAddressOut = ((IMG_CHAR *) pvKernLinAddr) + (uiOffset & ((1U << psLMAllocArrayData->uiLog2AllocSize) - 1));
+	*ppvKernelAddressOut = ((IMG_CHAR *) pvKernLinAddr) + (uiOffset & uiOffsetMask);
 	*phHandleOut = pvKernLinAddr;
 
 	return eError;
@@ -884,7 +904,7 @@ CopyBytesLocalMem(PMR_IMPL_PRIVDATA pvPriv,
 								&psLMAllocArrayData->pasDevPAddr[uiAllocIndex],
 								psLMAllocArrayData->uiAllocSize,
 								psLMAllocArrayData->bFwLocalAlloc,
-								0,
+								PVRSRV_MEMALLOCFLAG_CPU_UNCACHED,
 								&pvMapping);
 			if (eError != PVRSRV_OK)
 			{
@@ -913,7 +933,7 @@ CopyBytesLocalMem(PMR_IMPL_PRIVDATA pvPriv,
 								&psLMAllocArrayData->pasDevPAddr[0],
 								psLMAllocArrayData->uiAllocSize,
 								psLMAllocArrayData->bFwLocalAlloc,
-								0,
+								PVRSRV_MEMALLOCFLAG_CPU_UNCACHED,
 								&pvMapping);
 			if (eError != PVRSRV_OK)
 			{
@@ -1022,9 +1042,9 @@ PMRChangeSparseMemLocalMem(PMR_IMPL_PRIVDATA pPriv,
 	if(SPARSE_RESIZE_BOTH == (uiFlags & SPARSE_RESIZE_BOTH))
 	{
 		ui32CommonRequstCount = (ui32AllocPageCount > ui32FreePageCount)?ui32FreePageCount:ui32AllocPageCount;
-#ifdef PDUMP
-		PDUMP_PANIC(RGX, SPARSEMEM_SWAP, "Request to swap alloc & free pages not supported ");
-#endif
+
+		PDUMP_PANIC(SPARSEMEM_SWAP,
+					"Request to swap alloc & free pages not supported");
 	}
 	if(SPARSE_RESIZE_ALLOC == (uiFlags & SPARSE_RESIZE_ALLOC))
 	{
@@ -1249,7 +1269,7 @@ PVRSRV_ERROR PMRChangeSparseMemCPUMapLocalMem(PMR_IMPL_PRIVDATA pPriv,
             &sCpuAddrPtr,
             &bValid);
 
-	/* Phys address of heap is computed here by substracting the offset of this page
+	/* Phys address of heap is computed here by subtracting the offset of this page
 	 * basically phys address of any page = Base address of heap + offset of the page
 	 */
 	sCpuAddrPtr.uiAddr -= psPMRPageArrayData->pasDevPAddr[0].uiAddr;
@@ -1257,7 +1277,7 @@ PVRSRV_ERROR PMRChangeSparseMemCPUMapLocalMem(PMR_IMPL_PRIVDATA pPriv,
 	psPageArray = psPMRPageArrayData->pasDevPAddr;
 	return OSChangeSparseMemCPUAddrMap((void **)psPageArray,
 											sCpuVABase,
-											((uintptr_t)(sCpuAddrPtr.uiAddr)),
+											sCpuAddrPtr,
 											ui32AllocPageCount,
 											pai32AllocIndices,
 											ui32FreePageCount,
@@ -1274,12 +1294,16 @@ static PMR_IMPL_FUNCTAB _sPMRLMAFuncTab = {
 	&PMRUnlockSysPhysAddressesLocalMem,
 	/* pfnDevPhysAddr */
 	&PMRSysPhysAddrLocalMem,
-	/* pfnPDumpSymbolicAddr */
-	NULL,
 	/* pfnAcquireKernelMappingData */
 	&PMRAcquireKernelMappingDataLocalMem,
 	/* pfnReleaseKernelMappingData */
 	&PMRReleaseKernelMappingDataLocalMem,
+#if defined(INTEGRITY_OS)
+	/* pfnMapMemoryObject */
+    NULL,
+	/* pfnUnmapMemoryObject */
+    NULL,
+#endif
 	/* pfnReadBytes */
 	&PMRReadBytesLocalMem,
 	/* pfnWriteBytes */
@@ -1307,6 +1331,7 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 							IMG_UINT32 *pui32MappingTable,
 							IMG_UINT32 uiLog2PageSize,
 							PVRSRV_MEMALLOCFLAGS_T uiFlags,
+							IMG_CHAR *pszAnnotation,
 							PMR **ppsPMRPtr)
 {
 	PVRSRV_ERROR eError;
@@ -1319,48 +1344,27 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 	IMG_BOOL bZero;
 	IMG_BOOL bPoisonOnAlloc;
 	IMG_BOOL bPoisonOnFree;
-	IMG_BOOL bOnDemand = ((uiFlags & PVRSRV_MEMALLOCFLAG_NO_OSPAGES_ON_ALLOC) > 0);
+	IMG_BOOL bOnDemand;
 	IMG_BOOL bContig;
-	IMG_BOOL bFwLocalAlloc = uiFlags & PVRSRV_MEMALLOCFLAG_FW_LOCAL ? IMG_TRUE : IMG_FALSE;
+	IMG_BOOL bFwLocalAlloc;
 
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC)
+	if (PVRSRV_CHECK_KERNEL_CPU_MAPPABLE(uiFlags) &&
+		(ui32NumPhysChunks == ui32NumVirtChunks))
 	{
-		bZero = IMG_TRUE;
-	}
-	else
-	{
-		bZero = IMG_FALSE;
-	}
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_ALLOC)
-	{
-		bPoisonOnAlloc = IMG_TRUE;
-	}
-	else
-	{
-		bPoisonOnAlloc = IMG_FALSE;
-	}
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_FREE)
-	{
-		bPoisonOnFree = IMG_TRUE;
-	}
-	else
-	{
-		bPoisonOnFree = IMG_FALSE;
-	}
-
-	if (uiFlags & PVRSRV_MEMALLOCFLAG_KERNEL_CPU_MAPPABLE)
-	{
-		bContig = (ui32NumPhysChunks == ui32NumVirtChunks)?IMG_TRUE:IMG_FALSE;
+		bContig = IMG_TRUE;
 	}
 	else
 	{
 		bContig = IMG_FALSE;
 	}
 
-	if ((uiFlags & PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC) &&
-		(uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_ALLOC))
+	bOnDemand = PVRSRV_CHECK_ON_DEMAND(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bFwLocalAlloc = PVRSRV_CHECK_FW_LOCAL(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bZero = PVRSRV_CHECK_ZERO_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnAlloc = PVRSRV_CHECK_POISON_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnFree = PVRSRV_CHECK_POISON_ON_FREE(uiFlags) ? IMG_TRUE : IMG_FALSE;
+
+	if (bZero && bPoisonOnAlloc)
 	{
 		/* Zero on Alloc and Poison on Alloc are mutually exclusive */
 		eError = PVRSRV_ERROR_INVALID_PARAMS;
@@ -1374,6 +1378,16 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 	uiLog2PageSize = OSGetPageShift() > uiLog2PageSize
 		? OSGetPageShift()
 		: uiLog2PageSize;
+
+    if (bFwLocalAlloc)
+    {
+		psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL];
+    }
+    else
+    {
+    	psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL];
+    }
+
 
 	/* Create Array structure that holds the physical pages */
 	eError = _AllocLMPageArray(psDevNode,
@@ -1389,6 +1403,8 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 						   bContig,
 						   bOnDemand,
 						   bFwLocalAlloc,
+						   psPhysHeap,
+						   uiFlags,
 						   &psPrivData);
 	if (eError != PVRSRV_OK)
 	{
@@ -1423,17 +1439,9 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
     	PDUMPCOMMENT("Deferred Allocation PMR (LMA)");
     }
 
-    if (bFwLocalAlloc)
-    {
-		psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL];
-    }
-    else
-    {
-    	psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL];
-    }
 
-
-	eError = PMRCreatePMR(psPhysHeap,
+	eError = PMRCreatePMR(psDevNode,
+						  psPhysHeap,
 						  uiSize,
                           uiChunkSize,
                           ui32NumPhysChunks,
@@ -1441,7 +1449,7 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
                           pui32MappingTable,
 						  uiLog2PageSize,
 						  uiPMRFlags,
-						  "PMRLMA",
+						  pszAnnotation,
 						  &_sPMRLMAFuncTab,
 						  psPrivData,
 						  &psPMR,
@@ -1449,6 +1457,7 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 						  IMG_FALSE);
 	if (eError != PVRSRV_OK)
 	{
+		PVR_DPF((PVR_DBG_ERROR, "PhysmemNewLocalRamBackedPMR: Unable to create PMR (status=%d)", eError));
 		goto errorOnCreate;
 	}
 
@@ -1459,7 +1468,7 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
 	return PVRSRV_OK;
 
 errorOnCreate:
-	if(!bOnDemand)
+	if(!bOnDemand && psPrivData->bHasLMPages)
 	{
 		eError2 = _FreeLMPages(psPrivData, NULL,0);
 		PVR_ASSERT(eError2 == PVRSRV_OK);
@@ -1482,6 +1491,7 @@ struct PidOSidCouplingList
 	IMG_PID     pId;
 	IMG_UINT32  ui32OSid;
 	IMG_UINT32	ui32OSidReg;
+    IMG_BOOL    bOSidAxiProt;
 
 	struct PidOSidCouplingList *psNext;
 };
@@ -1490,11 +1500,12 @@ typedef struct PidOSidCouplingList PidOSidCouplingList;
 static PidOSidCouplingList *psPidOSidHead=NULL;
 static PidOSidCouplingList *psPidOSidTail=NULL;
 
-void InsertPidOSidsCoupling(IMG_PID pId, IMG_UINT32 ui32OSid, IMG_UINT32 ui32OSidReg)
+void InsertPidOSidsCoupling(IMG_PID pId, IMG_UINT32 ui32OSid, IMG_UINT32 ui32OSidReg, IMG_BOOL bOSidAxiProt)
 {
 	PidOSidCouplingList *psTmp;
 
-	PVR_DPF((PVR_DBG_MESSAGE,"(GPU Virtualization Validation): Inserting (PID/ OSid/ OSidReg) (%d/ %d/ %d) into list",pId,ui32OSid, ui32OSidReg));
+    PVR_DPF((PVR_DBG_MESSAGE,"(GPU Virtualization Validation): Inserting (PID/ OSid/ OSidReg/ IsSecure) (%d/ %d/ %d/ %s) into list",
+                 pId,ui32OSid, ui32OSidReg, (bOSidAxiProt)?"Yes":"No"));
 
 	psTmp=OSAllocMem(sizeof(PidOSidCouplingList));
 
@@ -1507,6 +1518,7 @@ void InsertPidOSidsCoupling(IMG_PID pId, IMG_UINT32 ui32OSid, IMG_UINT32 ui32OSi
 	psTmp->pId=pId;
 	psTmp->ui32OSid=ui32OSid;
 	psTmp->ui32OSidReg=ui32OSidReg;
+    psTmp->bOSidAxiProt = bOSidAxiProt;
 
 	psTmp->psNext=NULL;
 	if (psPidOSidHead==NULL)
@@ -1523,7 +1535,7 @@ void InsertPidOSidsCoupling(IMG_PID pId, IMG_UINT32 ui32OSid, IMG_UINT32 ui32OSi
 	return ;
 }
 
-void RetrieveOSidsfromPidList(IMG_PID pId, IMG_UINT32 *pui32OSid, IMG_UINT32 * pui32OSidReg)
+void RetrieveOSidsfromPidList(IMG_PID pId, IMG_UINT32 *pui32OSid, IMG_UINT32 *pui32OSidReg, IMG_BOOL *pbOSidAxiProt)
 {
 	PidOSidCouplingList *psTmp;
 
@@ -1531,8 +1543,9 @@ void RetrieveOSidsfromPidList(IMG_PID pId, IMG_UINT32 *pui32OSid, IMG_UINT32 * p
 	{
 		if (psTmp->pId==pId)
 		{
-			(*pui32OSid) = psTmp->ui32OSid;
-			(*pui32OSidReg) = psTmp->ui32OSidReg;
+            (*pui32OSid)     = psTmp->ui32OSid;
+            (*pui32OSidReg)  = psTmp->ui32OSidReg;
+            (*pbOSidAxiProt) = psTmp->bOSidAxiProt;
 
 			return ;
 		}
@@ -1540,10 +1553,12 @@ void RetrieveOSidsfromPidList(IMG_PID pId, IMG_UINT32 *pui32OSid, IMG_UINT32 * p
 
 	(*pui32OSid)=0;
 	(*pui32OSidReg)=0;
+    (*pbOSidAxiProt) = IMG_FALSE;
+
 	return ;
 }
 
-void    RemovePidOSidCoupling(IMG_PID pId)
+void RemovePidOSidCoupling(IMG_PID pId)
 {
 	PidOSidCouplingList *psTmp, *psPrev=NULL;
 

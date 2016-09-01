@@ -58,6 +58,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv_error.h"
 
 #include "pdump.h"
+#include "devicemem_server_utils.h"
 
 #include "osfunc.h"
 #include "pdump_km.h"
@@ -67,11 +68,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pvrsrv.h"
 
 #include "allocmem.h"
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC) && defined(LINUX)
-#include <linux/vmalloc.h>
-#include <linux/mm.h>
-#include <asm/pgtable.h>
-#endif
 #include "lock.h"
 
 #if defined(SUPPORT_SECURE_EXPORT)
@@ -93,7 +89,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
    There is almost certainly only one of these, ever, in the system.
    But, let's keep the notion of a context anyway, "just-in-case".
 */
-struct _PMR_CTX_
+static struct _PMR_CTX_
 {
     /* For debugging, and PDump, etc., let's issue a forever
        incrementing serial number to each allocation. */
@@ -139,6 +135,10 @@ struct _PMR_
        (thus it is normal for allocated and exported memory to have a refcount of 3)
        The object is destroyed when and only when the refcount reaches 0
     */
+
+	/* Device node on which this PMR was created and is valid */
+	PVRSRV_DEVICE_NODE *psDevNode;
+
     /*
        Physical address translation (device <> cpu) is done on a per device
        basis which means we need the physical heap info
@@ -175,7 +175,10 @@ struct _PMR_
 
     /* And for pdump */
     const IMG_CHAR *pszPDumpDefaultMemspaceName;
-    const IMG_CHAR *pszPDumpFlavour;
+#if defined(PDUMP)
+    /* Allocation annotation */
+    IMG_CHAR *pszAnnotation;
+#endif
 
     /* Logical size of allocation.  "logical", because a PMR can
        represent memory that will never physically exist.  This is the
@@ -257,40 +260,6 @@ struct _PMR_PAGELIST_
 
 #define MIN3(a,b,c)	(((a) < (b)) ? (((a) < (c)) ? (a):(c)) : (((b) < (c)) ? (b):(c)))
 
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-#if defined(LINUX)
-static INLINE IMG_BOOL _IsVmallocAddr(const void *pvAddr)
-{
-	unsigned long lAddr = (unsigned long) pvAddr;
-	return (lAddr >= VMALLOC_START) && (lAddr < VMALLOC_END);
-}
-#endif
-
-static INLINE void *_AllocMem(const size_t size)
-{
-#if defined(LINUX)
-	if (size > OSGetPageSize())
-		return vmalloc(size);
-	else
-		return OSAllocMem(size);
-#else
-	return OSAllocMem(size);
-#endif
-}
-
-static INLINE void _FreeMem(void *pvAddr)
-{
-#if defined(LINUX)
-	if (_IsVmallocAddr(pvAddr))
-		vfree(pvAddr);
-	else
-		OSFreeMem(pvAddr);
-#else
-	OSFreeMem(pvAddr);
-#endif
-}
-#endif
-
 static PVRSRV_ERROR
 _PMRCreate(PMR_SIZE_T uiLogicalSize,
            PMR_SIZE_T uiChunkSize,
@@ -302,9 +271,6 @@ _PMRCreate(PMR_SIZE_T uiLogicalSize,
            PMR **ppsPMR)
 {
     void *pvPMRLinAddr;
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-    void *pvMapLinAddr;
-#endif
     PMR *psPMR;
     PMR_MAPPING_TABLE *psMappingTable;
     struct _PMR_CTX_ *psContext;
@@ -340,38 +306,19 @@ _PMRCreate(PMR_SIZE_T uiLogicalSize,
 		}
 	}
 
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-	pvPMRLinAddr = OSAllocMem(sizeof(*psPMR) + sizeof(*psMappingTable));
-#else
 	pvPMRLinAddr = OSAllocMem(sizeof(*psPMR) + sizeof(*psMappingTable) + sizeof(IMG_UINT32) * ui32NumVirtChunks);
-#endif
+
 	if (pvPMRLinAddr == NULL)
 	{
 		return PVRSRV_ERROR_OUT_OF_MEMORY;
 	}
 
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-	pvMapLinAddr = _AllocMem(sizeof(IMG_UINT32) * ui32NumVirtChunks);
-	if (pvMapLinAddr == NULL)
-	{
-		OSFreeMem(pvPMRLinAddr);
-		return PVRSRV_ERROR_OUT_OF_MEMORY;
-	}
-
 	psPMR = (PMR *) pvPMRLinAddr;
 	psMappingTable = (PMR_MAPPING_TABLE *) (((IMG_CHAR *) pvPMRLinAddr) + sizeof(*psPMR));
-	psMappingTable->aui32Translation = (IMG_UINT32 *) pvMapLinAddr;
-#else
-	psPMR = (PMR *) pvPMRLinAddr;
-	psMappingTable = (PMR_MAPPING_TABLE *) (((IMG_CHAR *) pvPMRLinAddr) + sizeof(*psPMR));
-#endif
 
 	eError = OSLockCreate(&psPMR->hLock, LOCK_TYPE_PASSIVE);
 	if (eError != PVRSRV_OK)
 	{
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-		_FreeMem(psMappingTable->aui32Translation);
-#endif
 		OSFreeMem(psPMR);
 		return eError;
 	}
@@ -423,13 +370,6 @@ _RefNoLock(PMR *psPMR)
 	/* We need to ensure that this function is always executed under
 	 * PMRLock. The only exception acceptable is the unloading of the driver.
 	 */
-#if defined(PVRSRV_DEBUG_PMR)
-	if ((!PVRSRVGetPVRSRVData()->bUnload) && !PMRIsLockedByMe())
-	{
-		PVR_DPF((PVR_DBG_ERROR, "_RefNoLock: call processed without PMRLock" ));
-		OSDumpStack();
-	}
-#endif
 	psPMR->uiRefCount++;
 	return psPMR->uiRefCount;
 }
@@ -441,13 +381,6 @@ _UnrefNoLock(PMR *psPMR)
 	/* We need to ensure that this function is always executed under
 	 * PMRLock. The only exception acceptable is the unloading of the driver.
 	 */
-#if defined(PVRSRV_DEBUG_PMR)
-	if ((!PVRSRVGetPVRSRVData()->bUnload) && !PMRIsLockedByMe())
-	{
-		PVR_DPF((PVR_DBG_ERROR, "_UnrefNoLock: call processed without PMRLock" ));
-		OSDumpStack();
-	}
-#endif
 	psPMR->uiRefCount--;
 	return psPMR->uiRefCount;
 }
@@ -502,8 +435,9 @@ _UnrefAndMaybeDestroy(PMR *psPMR)
 		psCtx = psPMR->psContext;
 
 		OSLockDestroy(psPMR->hLock);
-#if defined(PVRSRV_SPLIT_LARGE_OSMEM_ALLOC)
-		_FreeMem(psPMR->psMappingTable->aui32Translation);
+
+#if defined(PDUMP)
+		OSFreeMem(psPMR->pszAnnotation);
 #endif
         OSFreeMem(psPMR);
 
@@ -528,7 +462,8 @@ static IMG_BOOL _PMRIsSparse(const PMR *psPMR)
 }
 
 PVRSRV_ERROR
-PMRCreatePMR(PHYS_HEAP *psPhysHeap,
+PMRCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
+             PHYS_HEAP *psPhysHeap,
              PMR_SIZE_T uiLogicalSize,
              PMR_SIZE_T uiChunkSize,
              IMG_UINT32 ui32NumPhysChunks,
@@ -536,7 +471,7 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
              IMG_UINT32 *pui32MappingTable,
              PMR_LOG2ALIGN_T uiLog2ContiguityGuarantee,
              PMR_FLAGS_T uiFlags,
-             const IMG_CHAR *pszPDumpFlavour,
+             IMG_CHAR *pszAnnotation,
              const PMR_IMPL_FUNCTAB *psFuncTab,
              PMR_IMPL_PRIVDATA pvPrivData,
              PMR **ppsPMRPtr,
@@ -545,6 +480,17 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
 {
     PMR *psPMR = NULL;
     PVRSRV_ERROR eError;
+    IMG_CHAR *pszPMRAnnotation = NULL;
+
+#if defined(PDUMP)
+    pszPMRAnnotation = OSAllocMem(sizeof(IMG_CHAR) * PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH);
+    if (pszPMRAnnotation == NULL)
+    {
+    	eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+		goto e0;
+    }
+    OSStringNCopy(pszPMRAnnotation, pszAnnotation, PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH);
+#endif
 
     eError = _PMRCreate(uiLogicalSize,
 						uiChunkSize,
@@ -556,13 +502,17 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
                         &psPMR);
     if (eError != PVRSRV_OK)
     {
+    	OSFreeMem(pszPMRAnnotation);
         goto e0;
     }
 
+#if defined(PDUMP)
+    psPMR->pszAnnotation = pszPMRAnnotation;
+#endif
+    psPMR->psDevNode = psDevNode;
     psPMR->psPhysHeap = psPhysHeap;
     psPMR->psFuncTab = psFuncTab;
     psPMR->pszPDumpDefaultMemspaceName = PhysHeapPDumpMemspaceName(psPhysHeap);
-    psPMR->pszPDumpFlavour = pszPDumpFlavour;
     psPMR->pvFlavourData = pvPrivData;
     psPMR->uiRefCount = 1;
     psPMR->bForcePersistent = bForcePersistent;
@@ -572,9 +522,25 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
 
 	if (phPDumpAllocInfo)
 	{
+		PMR_FLAGS_T uiFlags = psPMR->uiFlags;
+		IMG_BOOL bInitialise =  IMG_FALSE;
+		IMG_UINT32 ui32InitValue = 0;
+
+		if (PVRSRV_CHECK_ZERO_ON_ALLOC(uiFlags))
+		{
+			bInitialise = IMG_TRUE;
+		}
+		else if(PVRSRV_CHECK_POISON_ON_ALLOC(uiFlags))
+		{
+			ui32InitValue = 0xDEADBEEF;
+			bInitialise = IMG_TRUE;
+		}
+
 		PDumpPMRMallocPMR(psPMR,
 						  (uiChunkSize * ui32NumVirtChunks),
 						  1ULL<<uiLog2ContiguityGuarantee,
+						  bInitialise,
+						  ui32InitValue,
 						  bForcePersistent,
 						  phPDumpAllocInfo);
 	}
@@ -590,18 +556,11 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
 }
 
 PVRSRV_ERROR PMRLockSysPhysAddressesNested(PMR *psPMR,
-                        IMG_UINT32 uiLog2RequiredContiguity,
-                        IMG_UINT32 ui32NestingLevel)
+                                           IMG_UINT32 ui32NestingLevel)
 {
     PVRSRV_ERROR eError;
 
     PVR_ASSERT(psPMR != NULL);
-
-    if (uiLog2RequiredContiguity > psPMR->uiLog2ContiguityGuarantee)
-    {
-        eError = PVRSRV_ERROR_PMR_INCOMPATIBLE_CONTIGUITY;
-        goto e0;
-    }
 
 	OSLockAcquireNested(psPMR->hLock, ui32NestingLevel);
     /* We also count the locks as references, so that the PMR is not
@@ -625,8 +584,7 @@ PVRSRV_ERROR PMRLockSysPhysAddressesNested(PMR *psPMR,
             /* must always have lock and unlock in pairs! */
             PVR_ASSERT(psPMR->psFuncTab->pfnUnlockPhysAddresses != NULL);
 
-            eError = psPMR->psFuncTab->pfnLockPhysAddresses(psPMR->pvFlavourData,
-                                                            uiLog2RequiredContiguity);
+            eError = psPMR->psFuncTab->pfnLockPhysAddresses(psPMR->pvFlavourData);
 
             if (eError != PVRSRV_OK)
             {
@@ -643,16 +601,14 @@ PVRSRV_ERROR PMRLockSysPhysAddressesNested(PMR *psPMR,
     _UnrefNoLock(psPMR);
     PVR_ASSERT(psPMR->uiRefCount != 0);
     OSLockRelease(psPMR->hLock);
- e0:
     PVR_ASSERT(eError != PVRSRV_OK);
     return eError;
 }
 
 PVRSRV_ERROR
-PMRLockSysPhysAddresses(PMR *psPMR,
-                        IMG_UINT32 uiLog2RequiredContiguity)
+PMRLockSysPhysAddresses(PMR *psPMR)
 {
-	return PMRLockSysPhysAddressesNested(psPMR, uiLog2RequiredContiguity, 0);
+	return PMRLockSysPhysAddressesNested(psPMR, 0);
 }
 
 PVRSRV_ERROR
@@ -722,13 +678,6 @@ PMRUnpinPMR(PMR *psPMR, IMG_BOOL bDevMapped)
 	{
 		eError = psPMR->psFuncTab->pfnUnpinMem(psPMR->pvFlavourData);
 	}
-	else
-	{
-		eError = PVRSRV_ERROR_NOT_SUPPORTED;
-		PVR_DPF((PVR_DBG_ERROR,
-		         "%s: Unpinning is not supported by this PMR implementation",
-		         __func__));
-	}
 
 e_exit:
 	return eError;
@@ -745,13 +694,6 @@ PMRPinPMR(PMR *psPMR)
 	{
 		eError = psPMR->psFuncTab->pfnPinMem(psPMR->pvFlavourData,
 											psPMR->psMappingTable);
-	}
-	else
-	{
-		eError = PVRSRV_ERROR_NOT_SUPPORTED;
-		PVR_DPF((PVR_DBG_ERROR,
-		         "%s: Pinning is not supported by this PMR implementation",
-		         __func__));
 	}
 
 	return eError;
@@ -839,6 +781,7 @@ PMRExportPMR(PMR *psPMR,
 PVRSRV_ERROR
 PMRUnexportPMR(PMR_EXPORT *psPMRExport)
 {
+    /* FIXME: probably shouldn't be assertions? */
     PVR_ASSERT(psPMRExport != NULL);
     PVR_ASSERT(psPMRExport->psPMR != NULL);
     PVR_ASSERT(psPMRExport->psPMR->uiRefCount > 0);
@@ -852,7 +795,9 @@ PMRUnexportPMR(PMR_EXPORT *psPMRExport)
 
 
 PVRSRV_ERROR
-PMRImportPMR(PMR_EXPORT *psPMRExport,
+PMRImportPMR(CONNECTION_DATA *psConnection,
+             PVRSRV_DEVICE_NODE *psDevNode,
+             PMR_EXPORT *psPMRExport,
              PMR_PASSWORD_T uiPassword,
              PMR_SIZE_T uiSize,
              PMR_LOG2ALIGN_T uiLog2Contig,
@@ -860,11 +805,20 @@ PMRImportPMR(PMR_EXPORT *psPMRExport,
 {
     PMR *psPMR;
 
+    PVR_UNREFERENCED_PARAMETER(psConnection);
+
+    /* FIXME: probably shouldn't be assertions? */
     PVR_ASSERT(psPMRExport != NULL);
     PVR_ASSERT(psPMRExport->psPMR != NULL);
     PVR_ASSERT(psPMRExport->psPMR->uiRefCount > 0);
 
     psPMR = psPMRExport->psPMR;
+
+    if (psPMR->psDevNode != psDevNode)
+    {
+        PVR_DPF((PVR_DBG_ERROR, "%s: PMR invalid for this device\n", __func__));
+        return PVRSRV_ERROR_PMR_NOT_PERMITTED;
+    }
 
     if (psPMR->uiKey != uiPassword)
     {
@@ -923,12 +877,16 @@ PMRUnexportPMR(PMR_EXPORT *psPMRExport)
 
 
 PVRSRV_ERROR
-PMRImportPMR(PMR_EXPORT *psPMRExport,
+PMRImportPMR(CONNECTION_DATA *psConnection,
+             PVRSRV_DEVICE_NODE *psDevNode,
+             PMR_EXPORT *psPMRExport,
              PMR_PASSWORD_T uiPassword,
              PMR_SIZE_T uiSize,
              PMR_LOG2ALIGN_T uiLog2Contig,
              PMR **ppsPMR)
 {
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(psPMRExport);
 	PVR_UNREFERENCED_PARAMETER(uiPassword);
 	PVR_UNREFERENCED_PARAMETER(uiSize);
@@ -988,7 +946,9 @@ PVRSRV_ERROR PMRSecureUnexportPMR(PMR *psPMR)
 	return PVRSRV_OK;
 }
 
-PVRSRV_ERROR PMRSecureImportPMR(IMG_SECURE_TYPE hSecure,
+PVRSRV_ERROR PMRSecureImportPMR(CONNECTION_DATA *psConnection,
+								PVRSRV_DEVICE_NODE *psDevNode,
+								IMG_SECURE_TYPE hSecure,
 								PMR **ppsPMR,
 								IMG_DEVMEM_SIZE_T *puiSize,
 								IMG_DEVMEM_ALIGN_T *puiAlign)
@@ -996,10 +956,18 @@ PVRSRV_ERROR PMRSecureImportPMR(IMG_SECURE_TYPE hSecure,
 	PVRSRV_ERROR eError;
 	PMR *psPMR;
 
+	PVR_UNREFERENCED_PARAMETER(psConnection);
+
 	eError = OSSecureImport(hSecure, (void **) &psPMR);
 	if (eError != PVRSRV_OK)
 	{
 		goto e0;
+	}
+
+	if (psPMR->psDevNode != psDevNode)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s: PMR invalid for this device\n", __func__));
+		return PVRSRV_ERROR_PMR_NOT_PERMITTED;
 	}
 
 	_Ref(psPMR);
@@ -1045,7 +1013,6 @@ _PMRAcquireKernelMappingData(PMR *psPMR,
     PVRSRV_ERROR eError;
     void *pvKernelAddress;
     IMG_HANDLE hPriv;
-    PMR_FLAGS_T ulFlags;
 
     PVR_ASSERT(psPMR != NULL);
 
@@ -1071,14 +1038,12 @@ _PMRAcquireKernelMappingData(PMR *psPMR,
     }
     PVR_ASSERT (psPMR->psFuncTab->pfnReleaseKernelMappingData != NULL);
 
-    ulFlags = PMR_Flags(psPMR);
-
     eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                            uiLogicalOffset,
                                                            uiSize,
                                                            &pvKernelAddress,
                                                            &hPriv,
-                                                           ulFlags);
+                                                           psPMR->uiFlags);
     if (eError != PVRSRV_OK)
     {
         goto e0;
@@ -1156,6 +1121,47 @@ PMRReleaseKernelMappingData(PMR *psPMR,
     return PVRSRV_OK;
 }
 
+#if defined(INTEGRITY_OS)
+/* 
+ * INTEGRITY_TODO Maybe we can move PMRMapMemoryObject and PMRUnmapMemoryObject under 
+ * env/integrity/osfunc.c 
+ */
+PVRSRV_ERROR
+PMRMapMemoryObject(PMR *psPMR,
+                   IMG_HANDLE hMemObj,
+                   IMG_HANDLE hPriv)
+{
+	PVRSRV_ERROR eError = PVRSRV_OK;
+
+	PVR_ASSERT (psPMR->psFuncTab->pfnMapMemoryObject != IMG_NULL);
+
+	eError = psPMR->psFuncTab->pfnMapMemoryObject(hPriv, hMemObj);
+
+	return eError;
+}
+
+PVRSRV_ERROR
+PMRUnmapMemoryObject(PMR *psPMR,
+                   IMG_HANDLE hPriv)
+{
+	PVRSRV_ERROR eError = PVRSRV_OK;
+
+	PVR_ASSERT (psPMR->psFuncTab->pfnMapMemoryObject != IMG_NULL);
+
+	eError = psPMR->psFuncTab->pfnUnmapMemoryObject(hPriv);
+
+	return eError;
+}
+
+#if defined(USING_HYPERVISOR)
+IMG_HANDLE PMRGetPmr(PMR *psPMR, IMG_SIZE_T ulOffset)
+{
+    PVR_ASSERT(psPMR->psFuncTab->pfnGetPmr != NULL);
+    return psPMR->psFuncTab->pfnGetPmr(psPMR->pvFlavourData, ulOffset);
+}
+#endif
+#endif /* INTEGRITY_OS */
+
 /*
 	_PMRLogicalOffsetToPhysicalOffset
 
@@ -1217,7 +1223,7 @@ _PMRLogicalOffsetToPhysicalOffset(const PMR *psPMR,
 					uiOffset,
 					TRUNCATE_64BITS_TO_32BITS(psMappingTable->uiChunkSize),
 					&ui32Remain);
-
+			
 			if (psMappingTable->aui32Translation[ui64ChunkIndex] == TRANSLATION_INVALID)
 			{
 				bValid[idx] = IMG_FALSE;
@@ -1266,8 +1272,7 @@ _PMR_ReadBytesPhysical(PMR *psPMR,
     {
         /* defer to callback if present */
 
-        eError = PMRLockSysPhysAddresses(psPMR,
-                                         psPMR->uiLog2ContiguityGuarantee);
+        eError = PMRLockSysPhysAddresses(psPMR);
         if (eError != PVRSRV_OK)
         {
             goto e0;
@@ -1290,14 +1295,13 @@ _PMR_ReadBytesPhysical(PMR *psPMR,
 
         IMG_HANDLE hKernelMappingHandle;
         IMG_UINT8 *pcKernelAddress;
-        PMR_FLAGS_T ulFlags = PMR_Flags(psPMR);
 
         eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                                (size_t) uiPhysicalOffset,
                                                                uiBufSz,
                                                                (void **)&pcKernelAddress,
                                                                &hKernelMappingHandle,
-                                                               ulFlags);
+                                                               psPMR->uiFlags);
         if (eError != PVRSRV_OK)
         {
             goto e0;
@@ -1385,7 +1389,7 @@ PMR_ReadBytes(PMR *psPMR,
 			if ((eError != PVRSRV_OK) || (uiRead != uiBytesToCopy))
 			{
 				PVR_DPF((PVR_DBG_ERROR,
-						 "%s: Failed to read chunk (eError = %s, uiRead = "IMG_SIZE_FMTSPEC" uiBytesToCopy = "IMG_SIZE_FMTSPEC")",
+						 "%s: Failed to read chunk (eError = %s, uiRead = " IMG_SIZE_FMTSPEC " uiBytesToCopy = " IMG_SIZE_FMTSPEC ")",
 						 __FUNCTION__,
 						 PVRSRVGetErrorStringKM(eError),
 						 uiRead,
@@ -1396,9 +1400,15 @@ PMR_ReadBytes(PMR *psPMR,
 		}
 		else
 		{
+			PVR_DPF((PVR_DBG_WARNING,
+					"%s: Invalid phys offset at logical offset (" IMG_DEVMEM_OFFSET_FMTSPEC ") logical size (" IMG_DEVMEM_OFFSET_FMTSPEC ")",
+					__FUNCTION__,
+					uiLogicalOffset,
+					psPMR->uiLogicalSize));
 			/* Fill invalid chunks with 0 */
 			OSMemSet(&pcBuffer[uiBytesCopied], 0, uiBytesToCopy);
 			uiRead = uiBytesToCopy;
+			eError = PVRSRV_ERROR_FAILED_TO_GET_PHYS_ADDR;
 		}
 		uiLogicalOffset += uiRead;
 		uiBytesCopied += uiRead;
@@ -1421,8 +1431,7 @@ _PMR_WriteBytesPhysical(PMR *psPMR,
     {
         /* defer to callback if present */
 
-        eError = PMRLockSysPhysAddresses(psPMR,
-                                         psPMR->uiLog2ContiguityGuarantee);
+        eError = PMRLockSysPhysAddresses(psPMR);
         if (eError != PVRSRV_OK)
         {
             goto e0;
@@ -1445,14 +1454,13 @@ _PMR_WriteBytesPhysical(PMR *psPMR,
 
         IMG_HANDLE hKernelMappingHandle;
         IMG_UINT8 *pcKernelAddress;
-        PMR_FLAGS_T ulFlags = PMR_Flags(psPMR);
 
         eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                                (size_t) uiPhysicalOffset,
                                                                uiBufSz,
                                                                (void **)&pcKernelAddress,
                                                                &hKernelMappingHandle,
-                                                               ulFlags);
+                                                               psPMR->uiFlags);
         if (eError != PVRSRV_OK)
         {
             goto e0;
@@ -1495,16 +1503,12 @@ PMR_WriteBytes(PMR *psPMR,
                size_t *puiNumBytes)
 {
     PVRSRV_ERROR eError = PVRSRV_OK;
-	#if 0
-    PMR_FLAGS_T uiFlags;
-	#endif
     IMG_DEVMEM_OFFSET_T uiPhysicalOffset;
     size_t uiBytesCopied = 0;
 
+	/* FIXME: When we honour CPU mapping flags remove the #if 0*/
 	#if 0
-	/* Check that writes are allowed */
-    uiFlags = PMR_Flags(psPMR);
-	if (!(uiFlags & PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE))
+	if (!PVRSRV_CHECK_CPU_WRITEABLE(psPMR->uiFlags))
 	{
 		return PVRSRV_ERROR_PMR_NOT_PERMITTED;
 	}
@@ -1557,7 +1561,7 @@ PMR_WriteBytes(PMR *psPMR,
 			if ((eError != PVRSRV_OK) || (uiWrite != uiBytesToCopy))
 			{
 				PVR_DPF((PVR_DBG_ERROR,
-						 "%s: Failed to read chunk (eError = %s, uiWrite = "IMG_SIZE_FMTSPEC" uiBytesToCopy = "IMG_SIZE_FMTSPEC")",
+						 "%s: Failed to read chunk (eError = %s, uiWrite = " IMG_SIZE_FMTSPEC " uiBytesToCopy = " IMG_SIZE_FMTSPEC ")",
 						 __FUNCTION__,
 						 PVRSRVGetErrorStringKM(eError),
 						 uiWrite,
@@ -1614,6 +1618,14 @@ PMRUnrefUnlockPMR(PMR *psPMR)
 	return PVRSRV_OK;
 }
 
+PVRSRV_DEVICE_NODE *
+PMR_DeviceNode(const PMR *psPMR)
+{
+    PVR_ASSERT(psPMR != NULL);
+
+    return psPMR->psDevNode;
+}
+
 PMR_FLAGS_T
 PMR_Flags(const PMR *psPMR)
 {
@@ -1643,8 +1655,10 @@ PMR_LogicalSize(const PMR *psPMR,
 
 void
 PMR_IsOffsetValid(const PMR *psPMR,
-                IMG_DEVMEM_OFFSET_T uiLogicalOffset,
-                IMG_BOOL *pbValid)
+				IMG_UINT32 ui32Log2PageSize,
+				IMG_UINT32 ui32NumOfPages,
+				IMG_DEVMEM_OFFSET_T uiLogicalOffset,
+				IMG_BOOL *pbValid)
 {
 	IMG_DEVMEM_OFFSET_T uiPhysicalOffset;
     IMG_UINT32 ui32BytesRemain;
@@ -1653,12 +1667,12 @@ PMR_IsOffsetValid(const PMR *psPMR,
     PVR_ASSERT(psPMR->uiLogicalSize >= uiLogicalOffset);
 
 	_PMRLogicalOffsetToPhysicalOffset(psPMR,
-	                                  0,
-	                                  1,
-	                                  uiLogicalOffset,
-	                                  &uiPhysicalOffset,
-	                                  &ui32BytesRemain,
-	                                  pbValid);
+									ui32Log2PageSize,
+									ui32NumOfPages,
+									uiLogicalOffset,
+									&uiPhysicalOffset,
+									&ui32BytesRemain,
+									pbValid);
 }
 
 PMR_MAPPING_TABLE *
@@ -1718,6 +1732,40 @@ PMR_DevPhysAddr(const PMR *psPMR,
 												  puiPhysicalOffset,
 												  pbValid,
 												  psDevAddrPtr);
+
+
+#if defined(PLATO_MEMORY_CONFIG)
+    /* Currently excluded from the default build because of performance concerns.
+     *
+     * We do not need this part in other systems because the GPU has the same address view of system RAM as the CPU.
+     * Ideally this should be directly part of the PMR factories and they should always return 
+     * the device physical address and not CPU physical or even better they should return the
+	 * DMA bus address. */
+
+		if (PhysHeapGetType(psPMR->psPhysHeap) == PHYS_HEAP_TYPE_UMA)
+		{
+			IMG_DEV_PHYADDR *psDevPAddrCorrected = OSAllocMem(ui32NumOfPages * sizeof(IMG_DEV_PHYADDR));
+			if (psDevPAddrCorrected == NULL)
+			{
+				if (puiPhysicalOffset != auiPhysicalOffset)
+				{
+					OSFreeMem(puiPhysicalOffset);
+				}
+				eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+				goto e0;
+			}
+
+			PhysHeapCpuPAddrToDevPAddr(psPMR->psPhysHeap,
+									   ui32NumOfPages,
+									   psDevPAddrCorrected,
+									   (IMG_CPU_PHYADDR *) psDevAddrPtr);
+
+			/* Copy the translated addresses to the correct array */
+			memcpy(psDevAddrPtr, psDevPAddrCorrected, ui32NumOfPages * sizeof(IMG_DEV_PHYADDR));
+
+			OSFreeMem(psDevPAddrCorrected);
+		}
+#endif
 	}
 
 	if (puiPhysicalOffset != auiPhysicalOffset)
@@ -1852,40 +1900,38 @@ _PMR_PDumpSymbolicAddrPhysical(const PMR *psPMR,
                                IMG_DEVMEM_OFFSET_T *puiNewOffset,
                                IMG_DEVMEM_OFFSET_T *puiNextSymName)
 {
-	const IMG_CHAR *pszPrefix;
+#if defined(RGX_FEATURE_GPU_CPU_COHERENCY)
+	if (DevmemCPUCacheCoherency(psPMR->psDevNode, psPMR->uiFlags) ||
+		DevmemDeviceCacheCoherency(psPMR->psDevNode, psPMR->uiFlags))
+	{
+		OSSNPrintf(pszMemspaceName,
+		           ui32MemspaceNameLen,
+		           PMR_MEMSPACE_CACHE_COHERENT_FMTSPEC,
+		           psPMR->pszPDumpDefaultMemspaceName);
+	}
+	else
+#endif
+	{
+		OSSNPrintf(pszMemspaceName, ui32MemspaceNameLen, PMR_MEMSPACE_FMTSPEC,
+		           psPMR->pszPDumpDefaultMemspaceName);
+	}
 
-    if (psPMR->psFuncTab->pfnPDumpSymbolicAddr != NULL)
-    {
-        /* defer to callback if present */
-        return psPMR->psFuncTab->pfnPDumpSymbolicAddr(psPMR->pvFlavourData,
-                                                      uiPhysicalOffset,
-                                                      pszMemspaceName,
-                                                      ui32MemspaceNameLen,
-                                                      pszSymbolicAddr,
-                                                      ui32SymbolicAddrLen,
-                                                      puiNewOffset,
-                                                      puiNextSymName);
-    }
-    else
-    {
-        OSSNPrintf(pszMemspaceName, ui32MemspaceNameLen, "%s",
-                   psPMR->pszPDumpDefaultMemspaceName);
+	if (psPMR->pszAnnotation != NULL)
+	{
+		OSSNPrintf(pszSymbolicAddr, ui32SymbolicAddrLen, PMR_SYMBOLICADDR_FMTSPEC,
+		           PMR_DEFAULT_PREFIX, psPMR->uiSerialNum, psPMR->pszAnnotation);
+		PDumpMakeStringValid(pszSymbolicAddr, strlen(pszSymbolicAddr));
+	}
+	else
+	{
+		OSSNPrintf(pszSymbolicAddr, ui32SymbolicAddrLen, PMR_SYMBOLICADDR_FMTSPEC,
+		           PMR_DEFAULT_PREFIX, psPMR->uiSerialNum, "");
+	}
 
-        if (psPMR->pszPDumpFlavour != NULL)
-        {
-            pszPrefix = psPMR->pszPDumpFlavour;
-        }
-        else
-        {
-            pszPrefix = PMR_DEFAULT_PREFIX;
-        }
-        OSSNPrintf(pszSymbolicAddr, ui32SymbolicAddrLen, PMR_SYMBOLICADDR_FMTSPEC,
-                   pszPrefix, psPMR->uiSerialNum);
-        *puiNewOffset = uiPhysicalOffset;
-        *puiNextSymName = (IMG_DEVMEM_OFFSET_T) psPMR->uiLogicalSize;
+	*puiNewOffset = uiPhysicalOffset;
+	*puiNextSymName = (IMG_DEVMEM_OFFSET_T) psPMR->uiLogicalSize;
 
-        return PVRSRV_OK;
-    }
+	return PVRSRV_OK;
 }
 
 
@@ -1951,15 +1997,14 @@ PMRPDumpLoadMemValue32(PMR *psPMR,
                      PDUMP_FLAGS_T uiPDumpFlags)
 {
     PVRSRV_ERROR eError;
-    IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
-    IMG_CHAR aszSymbolicName[PMR_MAX_SYMBOLIC_ADDRESS_LENGTH_DEFAULT];
+    IMG_CHAR aszMemspaceName[PHYSMEM_PDUMP_MEMSPACE_MAX_LENGTH];
+    IMG_CHAR aszSymbolicName[PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH];
     IMG_DEVMEM_OFFSET_T uiPDumpSymbolicOffset;
     IMG_DEVMEM_OFFSET_T uiNextSymName;
 
     PVR_ASSERT(uiLogicalOffset + sizeof(IMG_UINT32) <= psPMR->uiLogicalSize);
 
-    eError = PMRLockSysPhysAddresses(psPMR,
-                                     psPMR->uiLog2ContiguityGuarantee);
+    eError = PMRLockSysPhysAddresses(psPMR);
     PVR_ASSERT(eError == PVRSRV_OK);
 
 	/* Get the symbolic address of the PMR */
@@ -2004,15 +2049,14 @@ PMRPDumpLoadMemValue64(PMR *psPMR,
                      PDUMP_FLAGS_T uiPDumpFlags)
 {
     PVRSRV_ERROR eError;
-    IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
-    IMG_CHAR aszSymbolicName[PMR_MAX_SYMBOLIC_ADDRESS_LENGTH_DEFAULT];
+    IMG_CHAR aszMemspaceName[PHYSMEM_PDUMP_MEMSPACE_MAX_LENGTH];
+    IMG_CHAR aszSymbolicName[PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH];
     IMG_DEVMEM_OFFSET_T uiPDumpSymbolicOffset;
     IMG_DEVMEM_OFFSET_T uiNextSymName;
 
     PVR_ASSERT(uiLogicalOffset + sizeof(IMG_UINT64) <= psPMR->uiLogicalSize);
 
-    eError = PMRLockSysPhysAddresses(psPMR,
-                                     psPMR->uiLog2ContiguityGuarantee);
+    eError = PMRLockSysPhysAddresses(psPMR);
     PVR_ASSERT(eError == PVRSRV_OK);
 
 	/* Get the symbolic address of the PMR */
@@ -2060,8 +2104,8 @@ PMRPDumpLoadMem(PMR *psPMR,
 {
 	/* common variables */
 	PVRSRV_ERROR eError = PVRSRV_OK;
-	IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
-	IMG_CHAR aszSymbolicName[PMR_MAX_SYMBOLIC_ADDRESS_LENGTH_DEFAULT];
+	IMG_CHAR aszMemspaceName[PHYSMEM_PDUMP_MEMSPACE_MAX_LENGTH];
+	IMG_CHAR aszSymbolicName[PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH];
 	IMG_DEVMEM_OFFSET_T uiPDumpSymbolicOffset;
 	PDUMP_FILEOFFSET_T uiParamStreamFileOffset;
 	size_t uiBufSz;
@@ -2107,8 +2151,7 @@ PMRPDumpLoadMem(PMR *psPMR,
 
 		PVR_LOGR_IF_NOMEM(pcBuffer, "OSAllocMem");
 
-		eError = PMRLockSysPhysAddresses(psPMR,
-								psPMR->uiLog2ContiguityGuarantee);
+		eError = PMRLockSysPhysAddresses(psPMR);
 		PVR_ASSERT(eError == PVRSRV_OK);
 
 		pszParamStreamFileName = aszParamStreamFilename;
@@ -2232,8 +2275,8 @@ PMRPDumpSaveToFile(const PMR *psPMR,
                    IMG_UINT32 uiFileOffset)
 {
     PVRSRV_ERROR eError;
-    IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
-    IMG_CHAR aszSymbolicName[PMR_MAX_SYMBOLIC_ADDRESS_LENGTH_DEFAULT];
+    IMG_CHAR aszMemspaceName[PHYSMEM_PDUMP_MEMSPACE_MAX_LENGTH];
+    IMG_CHAR aszSymbolicName[PHYSMEM_PDUMP_SYMNAME_MAX_LENGTH];
     IMG_DEVMEM_OFFSET_T uiOutOffset;
     IMG_DEVMEM_OFFSET_T uiNextSymName;
 
@@ -2264,6 +2307,10 @@ PMRPDumpSaveToFile(const PMR *psPMR,
 }
 #endif	/* PDUMP */
 
+/*
+   FIXME: Find a better way to do this
+ */
+
 void *PMRGetPrivateDataHack(const PMR *psPMR,
                                 const PMR_IMPL_FUNCTAB *psFuncTab)
 {
@@ -2284,7 +2331,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
     IMG_DEVMEM_SIZE_T uiWordSize;
     IMG_UINT32 uiNumPages;
     IMG_UINT32 uiPageIndex;
-    PMR_FLAGS_T uiFlags;
+    PMR_FLAGS_T uiFlags = psPageListPMR->uiFlags;
     PMR_PAGELIST *psPageList;
 #if defined(PDUMP)
     IMG_CHAR aszTableEntryMemspaceName[100];
@@ -2307,6 +2354,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
     IMG_UINT32 *pui32DataPtr = NULL;
     IMG_BOOL *pbPageIsValid;
 #endif
+    /* FIXME: should this be configurable? */
     uiWordSize = 4;
 
     /* check we're being asked to write the same number of 4-byte units as there are pages */
@@ -2339,8 +2387,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
     }
 
     /* the PMR into which we are writing must not be user CPU mappable: */
-    uiFlags = PMR_Flags(psPageListPMR);
-    if ((uiFlags & (PVRSRV_MEMALLOCFLAG_CPU_READABLE | PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE)) != 0)
+	if (PVRSRV_CHECK_CPU_READABLE(uiFlags) || PVRSRV_CHECK_CPU_WRITEABLE(uiFlags))
     {
 		PVR_DPF((PVR_DBG_ERROR, "masked flags = 0x%08x", (uiFlags & (PVRSRV_MEMALLOCFLAG_CPU_READABLE | PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE))));
 		PVR_DPF((PVR_DBG_ERROR, "Page list PMR allows CPU mapping (0x%08x)", uiFlags));
@@ -2373,8 +2420,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
 
     /* Need to lock down the physical addresses of the reference PMR */
     /* N.B.  This also checks that the requested "contiguity" is achievable */
-    eError = PMRLockSysPhysAddresses(psReferencePMR,
-                                     uiLog2PageSize);
+    eError = PMRLockSysPhysAddresses(psReferencePMR);
     if(eError != PVRSRV_OK)
     {
         goto e1;
@@ -2509,7 +2555,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
 
         PVR_ASSERT(((pasDevAddrPtr[uiPageIndex].uiAddr >> uiLog2PageSize) & 0xFFFFFFFF00000000ll) == 0);
 
-        /* Write the physcial page index into the page list PMR */
+        /* Write the physical page index into the page list PMR */
         *pui32DataPtr++ = TRUNCATE_64BITS_TO_32BITS(pasDevAddrPtr[uiPageIndex].uiAddr >> uiLog2PageSize);
 
         /* Last page so unmap */
@@ -2551,7 +2597,7 @@ e3:
 }
 
 
-PVRSRV_ERROR
+PVRSRV_ERROR /* FIXME: should be void */
 PMRUnwritePMPageList(PMR_PAGELIST *psPageList)
 {
     PVRSRV_ERROR eError2;
@@ -2887,6 +2933,12 @@ PMRDeInit()
 	OSLockDestroy(_gsSingletonPMRContext.hLock);
 
     _gsSingletonPMRContext.bModuleInitialised = IMG_FALSE;
+
+    /*
+      FIXME:
+
+      should deinitialise the mutex here
+    */
 
     return PVRSRV_OK;
 }

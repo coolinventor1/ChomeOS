@@ -43,6 +43,23 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
+
+#include <linux/version.h>
+#include <linux/device.h>
+#include <linux/dma-mapping.h>
+#include <linux/mm.h>
+#include <linux/slab.h>
+#include <linux/highmem.h>
+#include <linux/mm_types.h>
+#include <linux/vmalloc.h>
+#include <linux/gfp.h>
+#include <linux/sched.h>
+#include <linux/atomic.h>
+#include <asm/io.h>
+#if defined(CONFIG_X86)
+#include <asm/cacheflush.h>
+#endif
+
 /* include5/ */
 #include "img_types.h"
 #include "pvr_debug.h"
@@ -57,46 +74,17 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "pmr.h"
 #include "pmr_impl.h"
 #include "devicemem_server_utils.h"
-#include "syscommon.h"
 
 /* ourselves */
 #include "physmem_osmem.h"
+#include "physmem_osmem_linux.h"
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #include "process_stats.h"
 #endif
 
-#include <linux/version.h>
+#include "kernel_compatibility.h"
 
-#if (LINUX_VERSION_CODE > KERNEL_VERSION(3,0,0))
-#include <linux/mm.h>
-#define PHYSMEM_SUPPORTS_SHRINKER
-#endif
-
-#include <linux/slab.h>
-#include <linux/highmem.h>
-#include <linux/mm_types.h>
-#include <linux/vmalloc.h>
-#include <linux/gfp.h>
-#include <linux/sched.h>
-#include <linux/atomic.h>
-#include <asm/io.h>
-#if defined(CONFIG_X86)
-#include <asm/cacheflush.h>
-#endif
-
-#include "physmem_osmem_linux.h"
-
-/* Provide SHRINK_STOP definition for kernel older than 3.12 */
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(3,12,0))
-#define SHRINK_STOP (~0UL)
-#endif
-
-/* GFP_WAIT got renamed to GFP_RECLAIM in 4.4 */
-/* This allows our code to use the new name on older kernels */
-#if LINUX_VERSION_CODE < KERNEL_VERSION(4,4,0)
-#define __GFP_RECLAIM __GFP_WAIT
-#endif
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,10,0))
 static IMG_UINT32 g_uiMaxOrder = PVR_LINUX_PHYSMEM_MAX_ALLOC_ORDER_NUM;
@@ -109,10 +97,13 @@ static IMG_UINT32 g_uiMaxOrder = 0;
 
 
 struct _PMR_OSPAGEARRAY_DATA_ {
+	/* Device for which this allocation has been made */
+	PVRSRV_DEVICE_NODE *psDevNode;
+
     /*
      * iNumPagesAllocated:
      * Number of pages allocated in this PMR so far.
-     * Don't think more 8G memory will be used in one PMR
+     * This allows for up to (2^31 - 1) pages. With 4KB pages, that's 8TB of memory for each PMR.
      */
     IMG_INT32 iNumPagesAllocated;
 
@@ -154,13 +145,16 @@ struct _PMR_OSPAGEARRAY_DATA_ {
     IMG_BOOL bPoisonOnAlloc;
     IMG_BOOL bOnDemand;
     IMG_BOOL bUnpinned; /* Should be protected by page pool lock */
+
     /*
-	 The cache mode of the PMR (required at free time)
-	 Boolean used to track if we need to revert the cache attributes
-	 of the pages used in this allocation. Depends on OS/architecture.
-	*/
+      The cache mode of the PMR. Additionally carrying the CPU-Cache-Clean
+      flag, advising us to do cache maintenance on behalf of the caller.
+
+      Boolean used to track if we need to revert the cache attributes
+      of the pages used in this allocation. Depends on OS/architecture.
+    */
     IMG_UINT32 ui32CPUCacheFlags;
-	IMG_BOOL bUnsetMemoryType;
+    IMG_BOOL bUnsetMemoryType;
 };
 
 /***********************************
@@ -181,11 +175,18 @@ static PVRSRV_ERROR
 _FreePagesFromPoolUnlocked(IMG_UINT32 uiMaxPagesToFree,
 						   IMG_UINT32 *puiPagesFreed);
 
+static inline void
+_ApplyCacheMaintenance(PVRSRV_DEVICE_NODE *psDevNode,
+                       struct page **ppsPage,
+                       IMG_UINT32 uiNumPages,
+                       IMG_BOOL bFlush);
+
 static inline PVRSRV_ERROR
-_ApplyOSPagesAttribute(struct page **ppsPage,
-					   IMG_UINT32 uiNumPages,
-					   IMG_BOOL bFlush,
-					   IMG_UINT32 ui32CPUCacheFlags);
+_ApplyOSPagesAttribute(PVRSRV_DEVICE_NODE *psDevNode,
+                       struct page **ppsPage,
+                       IMG_UINT32 uiNumPages,
+                       IMG_BOOL bFlush,
+                       IMG_UINT32 ui32CPUCacheFlags);
 
 /* A struct for our page pool holding an array of pages.
  * We always put units of page arrays to the pool but are
@@ -219,7 +220,7 @@ static IMG_UINT32 g_ui32UnpinPageCount = 0;
 static IMG_UINT32 g_ui32PagePoolEntryCount = 0;
 
 /* Pool entry limits */
-#if defined(PVR_LINUX_PHYSMEM_MAX_POOL_PAGES) && !defined(SUPPORT_PVRSRV_GPUVIRT)
+#if defined(PVR_LINUX_PHYSMEM_MAX_POOL_PAGES)
 static const IMG_UINT32 g_ui32PagePoolMaxEntries = PVR_LINUX_PHYSMEM_MAX_POOL_PAGES;
 static const IMG_UINT32 g_ui32PagePoolMaxEntries_5Percent= PVR_LINUX_PHYSMEM_MAX_POOL_PAGES / 20;
 #else
@@ -227,7 +228,7 @@ static const IMG_UINT32 g_ui32PagePoolMaxEntries = 0;
 static const IMG_UINT32 g_ui32PagePoolMaxEntries_5Percent = 0;
 #endif
 
-#if defined(PVR_LINUX_PHYSMEM_MAX_EXCESS_POOL_PAGES)  && !defined(SUPPORT_PVRSRV_GPUVIRT)
+#if defined(PVR_LINUX_PHYSMEM_MAX_EXCESS_POOL_PAGES)
 static const IMG_UINT32 g_ui32PagePoolMaxExcessEntries = PVR_LINUX_PHYSMEM_MAX_EXCESS_POOL_PAGES;
 #else
 static const IMG_UINT32 g_ui32PagePoolMaxExcessEntries = 0;
@@ -281,7 +282,7 @@ _AddUnpinListEntryUnlocked(struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData)
 {
 	LinuxUnpinEntry *psUnpinEntry;
 
-	psUnpinEntry = OSAllocMem(sizeof(LinuxUnpinEntry));
+	psUnpinEntry = OSAllocMem(sizeof(*psUnpinEntry));
 	if (!psUnpinEntry)
 	{
 		PVR_DPF((PVR_DBG_ERROR,
@@ -328,7 +329,7 @@ static inline IMG_BOOL
 _GetPoolListHead(IMG_UINT32 ui32CPUCacheFlags,
 				 struct list_head **ppsPoolHead)
 {
-	switch(ui32CPUCacheFlags)
+	switch(PVRSRV_CPU_CACHE_MODE(ui32CPUCacheFlags))
 	{
 		case PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE:
 #if defined(CONFIG_X86)
@@ -358,7 +359,6 @@ _GetPoolListHead(IMG_UINT32 ui32CPUCacheFlags,
 	return IMG_TRUE;
 }
 
-#if defined(PHYSMEM_SUPPORTS_SHRINKER)
 static struct shrinker g_sShrinker;
 
 /* Returning the number of pages that still reside in the page pool. 
@@ -520,7 +520,6 @@ static struct shrinker g_sShrinker =
 	.seeks = DEFAULT_SEEKS
 };
 #endif
-#endif /* defined(PHYSMEM_SUPPORTS_SHRINKER) */
 
 
 /* Register the shrinker so Linux can reclaim cached pages */
@@ -530,13 +529,11 @@ void LinuxInitPhysmem(void)
 	
 	_PagePoolLock();
 	g_psLinuxPagePoolCache = kmem_cache_create("pvr-pp", sizeof(LinuxPagePoolEntry), 0, 0, NULL);
-#if defined(PHYSMEM_SUPPORTS_SHRINKER)
-	/* Only create the shrinker if we created the cache OK */
-		if (g_psLinuxPagePoolCache)
+	if (g_psLinuxPagePoolCache)
 	{
+		/* Only create the shrinker if we created the cache OK */
 		register_shrinker(&g_sShrinker);
 	}
-#endif
 	_PagePoolUnlock();
 }
 
@@ -557,9 +554,7 @@ void LinuxDeinitPhysmem(void)
 	/* Free the page cache */
 	kmem_cache_destroy(g_psLinuxPagePoolCache);
 	
-#if defined(PHYSMEM_SUPPORTS_SHRINKER)
 	unregister_shrinker(&g_sShrinker);
-#endif
 	_PagePoolUnlock();
 	
 	kmem_cache_destroy(g_psLinuxPageArray);
@@ -647,7 +642,7 @@ _DumpPoolStructure(void)
 #endif
 }
 
-/* Will take excess pages from the pool with aquired pool lock and then free 
+/* Will take excess pages from the pool with acquired pool lock and then free 
  * them without pool lock being held. 
  * Designed to run in the deferred free thread. */
 static PVRSRV_ERROR
@@ -722,7 +717,7 @@ _FreeExcessPagesFromPool(void)
 		{
 #if defined(CONFIG_X86)
 			/* Set the correct page caching attributes on x86 */
-			if (g_aui32CPUCacheFlags[uiPoolIdx] != PVRSRV_MEMALLOCFLAG_CPU_CACHED)
+			if (!PVRSRV_CHECK_CPU_CACHED(g_aui32CPUCacheFlags[uiPoolIdx]))
 			{
 				int ret;
 				ret = set_pages_array_wb(psPagePoolEntry->ppsPageArray,
@@ -810,7 +805,7 @@ _FreePagesFromPoolUnlocked(IMG_UINT32 uiMaxPagesToFree,
 
 #if defined(CONFIG_X86)
 			/* Set the correct page caching attributes on x86 */
-			if (g_aui32CPUCacheFlags[j] != PVRSRV_MEMALLOCFLAG_CPU_CACHED)
+			if (!PVRSRV_CHECK_CPU_CACHED(g_aui32CPUCacheFlags[j]))
 			{
 				int ret;
 				ret = set_pages_array_wb(ppsPageArray, uiItemsToFree);
@@ -951,12 +946,13 @@ exit_ok:
 /* Same as _GetPagesFromPoolUnlocked but handles locking and 
  * checks first whether pages from the pool are a valid option. */
 static inline void
-_GetPagesFromPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
-						IMG_UINT32 uiPagesToAlloc,
-						IMG_UINT32 uiOrder,
-						IMG_BOOL bZero,
-						struct page **ppsPageArray,
-						IMG_UINT32 *puiPagesFromPool)
+_GetPagesFromPoolLocked(PVRSRV_DEVICE_NODE *psDevNode,
+                        IMG_UINT32 ui32CPUCacheFlags,
+                        IMG_UINT32 uiPagesToAlloc,
+                        IMG_UINT32 uiOrder,
+                        IMG_BOOL bZero,
+                        struct page **ppsPageArray,
+                        IMG_UINT32 *puiPagesFromPool)
 {
 	/* The page pool stores only order 0 pages. If we need zeroed memory we 
 	 * directly allocate from the OS because it is faster than doing it ourself. */
@@ -964,7 +960,7 @@ _GetPagesFromPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
 	{
 		if (uiPagesToAlloc < PVR_LINUX_PHYSMEM_MIN_PAGES_TO_WAIT_FOR_POOL)
 		{
-			/* In case the request is a few pages, just try to acqure the pool lock */
+			/* In case the request is a few pages, just try to acquire the pool lock */
 			if (_PagePoolTrylock() == 0)
 			{
 				return;
@@ -983,6 +979,18 @@ _GetPagesFromPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
 								  ppsPageArray,
 								  puiPagesFromPool);
 		_PagePoolUnlock();
+
+		/* Do cache maintenance so allocations from the pool can be
+		 * considered clean */
+		if (PVRSRV_CHECK_CPU_CACHED(ui32CPUCacheFlags) &&
+		    PVRSRV_CHECK_CPU_CACHE_CLEAN(ui32CPUCacheFlags))
+		{
+			_ApplyCacheMaintenance(psDevNode,
+			                       ppsPageArray,
+			                       *puiPagesFromPool,
+			                       IMG_FALSE);
+		}
+
 	}	
 	
 	return;
@@ -1017,7 +1025,7 @@ _SignalDeferFree(void)
 {
 
 	PVRSRV_CLEANUP_THREAD_WORK *psCleanupThreadFn;
-	psCleanupThreadFn = OSAllocMem(sizeof(PVRSRV_CLEANUP_THREAD_WORK));
+	psCleanupThreadFn = OSAllocMem(sizeof(*psCleanupThreadFn));
 
 	if(!psCleanupThreadFn)
 	{
@@ -1115,29 +1123,16 @@ _PutPagesToPoolUnlocked(IMG_UINT32 ui32CPUCacheFlags,
  * suitable to be stored in the page pool. */
 static inline IMG_BOOL
 _PutPagesToPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
-					  struct page **ppsPageArray,
-					  IMG_BOOL bUnpinned, 
-					  IMG_UINT32 uiOrder,
-					  IMG_UINT32 uiNumPages)
+                      struct page **ppsPageArray,
+                      IMG_BOOL bUnpinned, 
+                      IMG_UINT32 uiOrder,
+                      IMG_UINT32 uiNumPages)
 {
 	
 	if (uiOrder == 0 &&
 		!bUnpinned &&
 		uiNumPages >= PVR_LINUX_PHYSMEM_MIN_PAGES_TO_ADD_TO_POOL)
 	{
-		/* Do cache maintenance so allocations from the pool can be
-		 * considered clean */
-		if (ui32CPUCacheFlags == PVRSRV_MEMALLOCFLAG_CPU_CACHED)
-		{
-			PVRSRV_ERROR eError;
-			eError = _ApplyOSPagesAttribute(ppsPageArray,
-			                                uiNumPages,
-			                                IMG_FALSE,
-			                                ui32CPUCacheFlags);
-			if (eError != PVRSRV_OK)
-				return IMG_FALSE;
-		}
-
 		_PagePoolLock();
 		
 		/* Try to quickly move page array to the pool */
@@ -1173,10 +1168,11 @@ _PutPagesToPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
 static inline unsigned int
 _GetGFPFlags(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData)
 {
+	struct device *psDev = psPageArrayData->psDevNode->psDevConfig->pvOSDevice;
 	unsigned int gfp_flags = 0;
 	gfp_flags = GFP_USER | __GFP_NOWARN | __GFP_NOMEMALLOC;
 
-	if (SysDevicePhysAddressMask() == SYS_PHYS_ADDRESS_32_BIT)
+	if (*psDev->dma_mask == DMA_BIT_MASK(32))
 	{
 		/* Limit to 32 bit.
 		 * Achieved by NOT setting __GFP_HIGHMEM for 32 bit systems and
@@ -1238,16 +1234,17 @@ static const IMG_UINT32 _FreePoisonSize = 11;
 
 /* Allocate and initialise the structure to hold the metadata of the allocation */
 static PVRSRV_ERROR
-_AllocOSPageArray(PMR_SIZE_T uiChunkSize,
-        IMG_UINT32 ui32NumPhysChunks,
-        IMG_UINT32 ui32NumVirtChunks,
-        IMG_UINT32 uiLog2DevPageSize,
-        IMG_BOOL bZero,
-        IMG_BOOL bPoisonOnAlloc,
-        IMG_BOOL bPoisonOnFree,
-        IMG_BOOL bOnDemand,
-        IMG_UINT32 ui32CPUCacheFlags,
-		struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr)
+_AllocOSPageArray(PVRSRV_DEVICE_NODE *psDevNode,
+                  PMR_SIZE_T uiChunkSize,
+                  IMG_UINT32 ui32NumPhysChunks,
+                  IMG_UINT32 ui32NumVirtChunks,
+                  IMG_UINT32 uiLog2DevPageSize,
+                  IMG_BOOL bZero,
+                  IMG_BOOL bPoisonOnAlloc,
+                  IMG_BOOL bPoisonOnFree,
+                  IMG_BOOL bOnDemand,
+                  IMG_UINT32 ui32CPUCacheFlags,
+                  struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr)
 {
     PVRSRV_ERROR eError;
     PMR_SIZE_T uiSize = uiChunkSize * ui32NumVirtChunks;
@@ -1266,12 +1263,12 @@ _AllocOSPageArray(PMR_SIZE_T uiChunkSize,
         goto e_freed_psPageArrayData;
     }
 
-    /* Check that we allocate the correct contiguitiy */
+    /* Check that we allocate the correct contiguity */
     PVR_ASSERT(PAGE_SHIFT <= uiLog2DevPageSize);
     if ((uiSize & ((1ULL << uiLog2DevPageSize) - 1)) != 0)
     {
     	PVR_DPF((PVR_DBG_ERROR,
-    			"Allocation size "PMR_SIZE_FMTSPEC" is not multiple of page size 2^%u !",
+    			"Allocation size " PMR_SIZE_FMTSPEC " is not multiple of page size 2^%u !",
                  uiSize,
                  uiLog2DevPageSize));
 
@@ -1317,21 +1314,22 @@ _AllocOSPageArray(PMR_SIZE_T uiChunkSize,
     }
 
     /* Init metadata */
+    psPageArrayData->psDevNode = psDevNode;
     psPageArrayData->iNumPagesAllocated = 0;
     psPageArrayData->uiTotalNumPages = ui32NumVirtPages;
     psPageArrayData->uiLog2DevPageSize = uiLog2DevPageSize;
-    
+
     psPageArrayData->bPDumpMalloced = IMG_FALSE;
     psPageArrayData->bZero = bZero;
- 	psPageArrayData->bPoisonOnFree = bPoisonOnFree;
- 	psPageArrayData->bPoisonOnAlloc = bPoisonOnAlloc;
- 	psPageArrayData->bOnDemand = bOnDemand;
- 	psPageArrayData->bUnpinned = IMG_FALSE;
+    psPageArrayData->bPoisonOnFree = bPoisonOnFree;
+    psPageArrayData->bPoisonOnAlloc = bPoisonOnAlloc;
+    psPageArrayData->bOnDemand = bOnDemand;
+    psPageArrayData->bUnpinned = IMG_FALSE;
     psPageArrayData->ui32CPUCacheFlags = ui32CPUCacheFlags;
 
 	/* Indicate whether this is an allocation with default caching attribute (i.e cached) or not */
-	if (ui32CPUCacheFlags == PVRSRV_MEMALLOCFLAG_CPU_UNCACHED || 
-	    ui32CPUCacheFlags == PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE)
+	if (PVRSRV_CHECK_CPU_UNCACHED(ui32CPUCacheFlags) ||
+	    PVRSRV_CHECK_CPU_WRITE_COMBINE(ui32CPUCacheFlags))
 	{
 		psPageArrayData->bUnsetMemoryType = IMG_TRUE;
 	}
@@ -1350,34 +1348,90 @@ e_freed_psPageArrayData:
    return eError;
 }
 
-/* Change the caching attribute of pages on x86 systems 
- * (does cache maintainance as well). 
+
+static inline void
+_ApplyCacheMaintenance(PVRSRV_DEVICE_NODE *psDevNode,
+                       struct page **ppsPage,
+                       IMG_UINT32 uiNumPages,
+                       IMG_BOOL bFlush)
+{
+	PVRSRV_ERROR eError = PVRSRV_ERROR_RETRY;
+	IMG_UINT32 ui32Idx;
+
+	if (uiNumPages >= PVR_DIRTY_PAGECOUNT_FLUSH_THRESHOLD)
+	{
+		/* May fail so fallback to range-based flush */
+		eError = OSCPUOperation(PVRSRV_CACHE_OP_FLUSH);
+	}
+
+	if (eError != PVRSRV_OK)
+	{
+		for (ui32Idx = 0; ui32Idx < uiNumPages;  ++ui32Idx)
+		{
+			IMG_CPU_PHYADDR sCPUPhysAddrStart, sCPUPhysAddrEnd;
+			void *pvPageVAddr;
+
+			pvPageVAddr = kmap(ppsPage[ui32Idx]);
+			sCPUPhysAddrStart.uiAddr = page_to_phys(ppsPage[ui32Idx]);
+			sCPUPhysAddrEnd.uiAddr = sCPUPhysAddrStart.uiAddr + PAGE_SIZE;
+
+			/* If we're zeroing, we need to make sure the cleared memory is pushed out
+			   of the cache before the cache lines are invalidated */
+			if (bFlush)
+			{
+				OSFlushCPUCacheRangeKM(psDevNode,
+									   pvPageVAddr,
+									   pvPageVAddr + PAGE_SIZE,
+									   sCPUPhysAddrStart,
+									   sCPUPhysAddrEnd);
+			}
+			else
+			{
+				OSInvalidateCPUCacheRangeKM(psDevNode,
+											pvPageVAddr,
+											pvPageVAddr + PAGE_SIZE,
+											sCPUPhysAddrStart,
+											sCPUPhysAddrEnd);
+			}
+
+			kunmap(ppsPage[ui32Idx]);
+		}
+	}
+
+}
+
+/* Change the caching attribute of pages on x86 systems and takes care of
+ * cache maintenance. This function is supposed to be called once for pages that
+ * came from alloc_pages().
  * 
  * Flush/Invalidate pages in case the allocation is not cached. Necessary to
  * remove pages from the cache that might be flushed later and corrupt memory. */
 static inline PVRSRV_ERROR 
-_ApplyOSPagesAttribute(struct page **ppsPage,
-					   IMG_UINT32 uiNumPages,
-					   IMG_BOOL bFlush,
-					   IMG_UINT32 ui32CPUCacheFlags)
+_ApplyOSPagesAttribute(PVRSRV_DEVICE_NODE *psDevNode,
+                       struct page **ppsPage,
+                       IMG_UINT32 uiNumPages,
+                       IMG_BOOL bFlush,
+                       IMG_UINT32 ui32CPUCacheFlags)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
-	
+	IMG_BOOL bCPUCached = PVRSRV_CHECK_CPU_CACHED(ui32CPUCacheFlags);
+	IMG_BOOL bCPUUncached = PVRSRV_CHECK_CPU_UNCACHED(ui32CPUCacheFlags);
+	IMG_BOOL bCPUWriteCombine = PVRSRV_CHECK_CPU_WRITE_COMBINE(ui32CPUCacheFlags);
+
 	if (ppsPage != NULL)
 	{
 #if defined (CONFIG_X86)	
 		/* On x86 we have to set page cache attributes for non-cached pages. 
 		 * The call is implicitly taking care of all flushing/invalidating
-		 * and therefore we can skip the usual cache maintainance after this. */
-		if (PVRSRV_CPU_CACHE_MODE(ui32CPUCacheFlags) == PVRSRV_MEMALLOCFLAG_CPU_UNCACHED ||
-			PVRSRV_CPU_CACHE_MODE(ui32CPUCacheFlags) == PVRSRV_MEMALLOCFLAG_CPU_WRITE_COMBINE)
+		 * and therefore we can skip the usual cache maintenance after this. */
+		if (bCPUUncached || bCPUWriteCombine)
 		{
 			/*  On X86 if we already have a mapping (e.g. low memory) we need to change the mode of
 				current mapping before we map it ourselves	*/
 			int ret = IMG_FALSE;
 			PVR_UNREFERENCED_PARAMETER(bFlush);
-	
-			switch (ui32CPUCacheFlags)
+
+			switch (PVRSRV_CPU_CACHE_MODE(ui32CPUCacheFlags))
 			{
 				case PVRSRV_MEMALLOCFLAG_CPU_UNCACHED:
 					ret = set_pages_array_uc(ppsPage, uiNumPages);
@@ -1405,9 +1459,14 @@ _ApplyOSPagesAttribute(struct page **ppsPage,
 			}
 		}
 		else
-#else
-	PVR_UNREFERENCED_PARAMETER(ui32CPUCacheFlags);
 #endif
+		/* Cache maintenance if:
+		 *     cached && (cleanFlag || bFlush)
+		 * OR
+		 *     uncached || write-combine
+		 */
+		if ( (bCPUCached && (PVRSRV_CHECK_CPU_CACHE_CLEAN(ui32CPUCacheFlags) || bFlush)) ||
+		      bCPUUncached || bCPUWriteCombine )
 		{
 			/*  We can be given pages which still remain in the cache.
 				In order to make sure that the data we write through our mappings
@@ -1417,49 +1476,10 @@ _ApplyOSPagesAttribute(struct page **ppsPage,
 				Note:
 				This still seems to be true if we request cold pages, it's just less
 				likely to be in the cache. */
-
-			IMG_UINT32 ui32Idx;
-
-			eError = PVRSRV_ERROR_RETRY;
-			if (uiNumPages >= PVR_DIRTY_PAGECOUNT_FLUSH_THRESHOLD)
-			{
-				/* May fail so fallback to range-based flush */
-				eError = OSCPUOperation(PVRSRV_CACHE_OP_FLUSH);
-			}
-
-			if (eError != PVRSRV_OK)
-			{
-				for (ui32Idx = 0; ui32Idx < uiNumPages;  ++ui32Idx)
-				{
-					IMG_CPU_PHYADDR sCPUPhysAddrStart, sCPUPhysAddrEnd;
-					void *pvPageVAddr;
-
-					pvPageVAddr = kmap(ppsPage[ui32Idx]);
-					sCPUPhysAddrStart.uiAddr = page_to_phys(ppsPage[ui32Idx]);
-					sCPUPhysAddrEnd.uiAddr = sCPUPhysAddrStart.uiAddr + PAGE_SIZE;
-
-					/* If we're zeroing, we need to make sure the cleared memory is pushed out
-					   of the cache before the cache lines are invalidated */
-					if (bFlush)
-					{
-						OSFlushCPUCacheRangeKM(pvPageVAddr,
-											   pvPageVAddr + PAGE_SIZE,
-											   sCPUPhysAddrStart,
-											   sCPUPhysAddrEnd);
-					}
-					else
-					{
-						OSInvalidateCPUCacheRangeKM(pvPageVAddr,
-													pvPageVAddr + PAGE_SIZE,
-													sCPUPhysAddrStart,
-													sCPUPhysAddrEnd);
-					}
-
-					kunmap(ppsPage[ui32Idx]);
-				}
-
-				eError = PVRSRV_OK;
-			}
+			_ApplyCacheMaintenance(psDevNode,
+			                       ppsPage,
+			                       uiNumPages,
+			                       bFlush);
 		}
 	}
 
@@ -1498,7 +1518,7 @@ _AllocOSPage(unsigned int gfp_flags,
 	}
 #endif
 
-	/* Store the page (or multiple splittet pages) in the page array */
+	/* Store the page (or multiple split pages) in the page array */
 	for (ui32Count = 0; ui32Count < (1 << uiAllocOrder); ui32Count++)
 	{	
 		ppsPage[uiPageIndex + ui32Count] = &(psPage[ui32Count]);
@@ -1519,8 +1539,7 @@ _AllocOSPage(unsigned int gfp_flags,
  * we only support sparse allocations on device pages that are OS page sized.
  */
 static PVRSRV_ERROR
-_AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
-				   IMG_UINT32 ui32CPUCacheFlags)
+_AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData)
 {
 	PVRSRV_ERROR eError;
 	IMG_UINT32 uiArrayIndex = 0;
@@ -1541,12 +1560,13 @@ _AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	uiPagesToAlloc = psPageArrayData->uiTotalNumPages;
 
 	/* Try to get pages from the pool since it is faster */
-	_GetPagesFromPoolLocked(ui32CPUCacheFlags,
-							uiPagesToAlloc,
-							ui32MinOrder,
-							psPageArrayData->bZero,
-							ppsPageArray,
-							&uiPagesFromPool);
+	_GetPagesFromPoolLocked(psPageArrayData->psDevNode,
+	                        psPageArrayData->ui32CPUCacheFlags,
+	                        uiPagesToAlloc,
+	                        ui32MinOrder,
+	                        psPageArrayData->bZero,
+	                        ppsPageArray,
+	                        &uiPagesFromPool);
 
 	uiArrayIndex = uiPagesFromPool;
 
@@ -1600,10 +1620,12 @@ _AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 			else
 			{
 				/* Failed to alloc pages at required contiguity. Failed allocation */
-				PVR_DPF((PVR_DBG_ERROR, "%s: alloc_pages failed to honour request at %d of %d (%s)",
+				PVR_DPF((PVR_DBG_ERROR, "%s: alloc_pages failed to honour request at %u of %u, flags = %x, order = %u (%s)",
 								__FUNCTION__,
 								uiArrayIndex,
 								uiPagesToAlloc,
+								ui32GfpFlags,
+								ui32Order,
 								PVRSRVGetErrorStringKM(eError)));
 				
 				eError = PVRSRV_ERROR_PMR_FAILED_TO_ALLOC_PAGES;
@@ -1618,11 +1640,12 @@ _AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	}
 
 	/* Do the cache management as required */
-	eError = _ApplyOSPagesAttribute (&ppsPageArray[uiPagesFromPool],
-									 uiPagesToAlloc - uiPagesFromPool,
-									 psPageArrayData->bZero,
-									 ui32CPUCacheFlags);
-	
+	eError = _ApplyOSPagesAttribute(psPageArrayData->psDevNode,
+	                                &ppsPageArray[uiPagesFromPool],
+	                                uiPagesToAlloc - uiPagesFromPool,
+	                                psPageArrayData->bZero,
+	                                psPageArrayData->ui32CPUCacheFlags);
+
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to to set page attributes"));
@@ -1663,8 +1686,7 @@ e_free_pages:
 
 static PVRSRV_ERROR
 _AllocOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
-					 IMG_UINT32 ui32CPUCacheFlags,
-					 IMG_UINT32 *puiAllocIndicies,
+					 IMG_UINT32 *puiAllocIndices,
 					 IMG_UINT32 uiPagesToAlloc)
 {
 	PVRSRV_ERROR eError;
@@ -1690,7 +1712,6 @@ _AllocOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	}
 	
 	uiOrder = psPageArrayData->uiLog2DevPageSize - PAGE_SHIFT;
-	ui32CPUCacheFlags = psPageArrayData->ui32CPUCacheFlags;
 	
 	/* Check the requested number of pages if they fit in the page array */
 	if(psPageArrayData->uiTotalNumPages < \
@@ -1708,67 +1729,70 @@ _AllocOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	}
 
 	/* Try to get pages from the pool since it is faster */
-	_GetPagesFromPoolLocked(ui32CPUCacheFlags,
-							uiPagesToAlloc,
-							uiOrder,
-							psPageArrayData->bZero,
-							ppsTempPageArray,
-							&uiPagesFromPool);	
+	_GetPagesFromPoolLocked(psPageArrayData->psDevNode,
+	                        psPageArrayData->ui32CPUCacheFlags,
+	                        uiPagesToAlloc,
+	                        uiOrder,
+	                        psPageArrayData->bZero,
+	                        ppsTempPageArray,
+	                        &uiPagesFromPool);
 	
 	/* Allocate pages from the OS or move the pages that we got from the pool 
 	 * to the page array */
 	DisableOOMKiller();
 	for (i = 0; i < uiPagesToAlloc; i++)
 	{
-		/* Check if the indicies we are allocating are in range */
-		if (puiAllocIndicies[i] >= psPageArrayData->uiTotalNumPages)
+		/* Check if the indices we are allocating are in range */
+		if (puiAllocIndices[i] >= psPageArrayData->uiTotalNumPages)
 		{
 			PVR_DPF((PVR_DBG_ERROR, 
 					 "%s: Given alloc index %u at %u is larger than page array %u.",
 					 __FUNCTION__,
 					 i,
-					 puiAllocIndicies[i],
+					 puiAllocIndices[i],
 					 psPageArrayData->uiTotalNumPages));
 			eError = PVRSRV_ERROR_DEVICEMEM_OUT_OF_RANGE;
 			goto e_free_pages;
 		}
 
 		/* Check if there is not already a page allocated at this position */
-		if (INVALID_PAGE != ppsPageArray[puiAllocIndicies[i]])
+		if (INVALID_PAGE != ppsPageArray[puiAllocIndices[i]])
 		{
 			PVR_DPF((PVR_DBG_ERROR,
 					 "%s: Mapping number %u at page array index %u already exists",
 					 __func__,
 					 i,
-					 puiAllocIndicies[i]));
+					 puiAllocIndices[i]));
 			eError = PVRSRV_ERROR_PMR_MAPPING_ALREADY_EXISTS;
 			goto e_free_pages;
 		}
 
-		/* Finally asign a page to the array. 
+		/* Finally assign a page to the array. 
 		 * Either from the pool or allocate a new one. */
 		if (uiPagesFromPool != 0)
 		{
 			uiPagesFromPool--;
-			ppsPageArray[puiAllocIndicies[i]] =  ppsTempPageArray[uiPagesFromPool];
+			ppsPageArray[puiAllocIndices[i]] =  ppsTempPageArray[uiPagesFromPool];
 		}
 		else
 		{
-			ppsPageArray[puiAllocIndicies[i]] = alloc_pages(gfp_flags, uiOrder);
-			if(ppsPageArray[puiAllocIndicies[i]] != NULL)
+			ppsPageArray[puiAllocIndices[i]] = alloc_pages(gfp_flags, uiOrder);
+			if(ppsPageArray[puiAllocIndices[i]] != NULL)
 			{
 				/* Reusing the temp page array if it has no pool pages anymore */
-				ppsTempPageArray[uiTempPageArrayIndex] = ppsPageArray[puiAllocIndicies[i]];
+				ppsTempPageArray[uiTempPageArrayIndex] = ppsPageArray[puiAllocIndices[i]];
 				uiTempPageArrayIndex++;
 			}
 			else
 			{
 				/* Failed to alloc pages at required contiguity. Failed allocation */
 				PVR_DPF((PVR_DBG_ERROR, 
-						 "%s: alloc_pages failed to honour request at %d of %d",
+						 "%s: alloc_pages failed to honour request at %u of %u, flags = %x, order = %u",
 						 __FUNCTION__,
 						 i,
-						 uiPagesToAlloc));
+						 uiPagesToAlloc,
+						 gfp_flags,
+						 uiOrder));
 				eError = PVRSRV_ERROR_PMR_FAILED_TO_ALLOC_PAGES;
 				goto e_free_pages;
 			}
@@ -1777,10 +1801,11 @@ _AllocOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	EnableOOMKiller();
 
 	/* Do the cache management as required */
-	eError = _ApplyOSPagesAttribute (ppsTempPageArray,
-									 uiTempPageArrayIndex,
-									 psPageArrayData->bZero,
-									 ui32CPUCacheFlags);
+	eError = _ApplyOSPagesAttribute(psPageArrayData->psDevNode,
+	                                ppsTempPageArray,
+	                                uiTempPageArrayIndex,
+	                                psPageArrayData->bZero,
+	                                psPageArrayData->ui32CPUCacheFlags);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to to set page attributes"));
@@ -1815,9 +1840,9 @@ e_free_pages:
 		{
 			_FreeOSPage(0,
 						IMG_FALSE,
-						ppsPageArray[puiAllocIndicies[ui32PageToFree]]);
+						ppsPageArray[puiAllocIndices[ui32PageToFree]]);
 	
-			ppsPageArray[puiAllocIndicies[ui32PageToFree]] = (struct page *) INVALID_PAGE;
+			ppsPageArray[puiAllocIndices[ui32PageToFree]] = (struct page *) INVALID_PAGE;
 		}
 	}
 
@@ -1831,38 +1856,33 @@ e_exit:
 /* Allocate pages for a given page array. 
  * 
  * The executed allocation path depends whether an array with allocation 
- * indicies has been passed or not */
+ * indices has been passed or not */
 static PVRSRV_ERROR
-_AllocOSPages(struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr,
-			  IMG_UINT32 *puiAllocIndicies,
+_AllocOSPages(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
+			  IMG_UINT32 *puiAllocIndices,
 			  IMG_UINT32 uiPagesToAlloc)
 {
 	PVRSRV_ERROR eError;
 	IMG_UINT32 i;
-	struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData = *ppsPageArrayDataPtr;
 	struct page **ppsPageArray;
-	IMG_UINT32 ui32CPUCacheFlags;
 
     /* Sanity checks */
     PVR_ASSERT(NULL != psPageArrayData);
     PVR_ASSERT(NULL != psPageArrayData->pagearray);
     PVR_ASSERT(0 <= psPageArrayData->iNumPagesAllocated);
 
-	ui32CPUCacheFlags = psPageArrayData->ui32CPUCacheFlags;
     ppsPageArray = psPageArrayData->pagearray;
 	
-	/* Go the sparse alloc path if we have an array with alloc indicies.*/
-	if (puiAllocIndicies != NULL)
+	/* Go the sparse alloc path if we have an array with alloc indices.*/
+	if (puiAllocIndices != NULL)
 	{
 		eError =  _AllocOSPages_Sparse(psPageArrayData,
-									   ui32CPUCacheFlags,
-									   puiAllocIndicies,
+									   puiAllocIndices,
 									   uiPagesToAlloc);
 	}
 	else
 	{
-		eError =  _AllocOSPages_Fast(psPageArrayData,
-									 ui32CPUCacheFlags);
+		eError =  _AllocOSPages_Fast(psPageArrayData);
 	}
 
 	if (eError != PVRSRV_OK)
@@ -1874,7 +1894,7 @@ _AllocOSPages(struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr,
 	{
 		for (i = 0; i < uiPagesToAlloc; i++)
 		{
-			IMG_UINT32 uiIdx = puiAllocIndicies ? puiAllocIndicies[i] : i;
+			IMG_UINT32 uiIdx = puiAllocIndices ? puiAllocIndices[i] : i;
 			_PoisonPages(ppsPageArray[uiIdx],
 						 0,
 						 _AllocPoison,
@@ -1890,7 +1910,7 @@ _AllocOSPages(struct _PMR_OSPAGEARRAY_DATA_ **ppsPageArrayDataPtr,
 		for (i = 0; i < uiPagesToAlloc; i++)
 		{
 			IMG_CPU_PHYADDR sCPUPhysAddr;
-			IMG_UINT32 uiIdx = puiAllocIndicies ? puiAllocIndicies[i] : i;
+			IMG_UINT32 uiIdx = puiAllocIndices ? puiAllocIndices[i] : i;
 
 			sCPUPhysAddr.uiAddr = page_to_phys(ppsPageArray[uiIdx]);
 			PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE_ALLOC_UMA_PAGES,
@@ -2044,13 +2064,14 @@ _FreeOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	{
 		for (i  = 0; i  < uiNumPages; i ++)
 		{
-
 			uiPageIndex = pai32FreeIndices ? pai32FreeIndices[i] : i ;
-
-			_PoisonPages(ppsPageArray[uiPageIndex],
-						 0,
-						 _FreePoison,
-						 _FreePoisonSize);
+			if(INVALID_PAGE != ppsPageArray[uiPageIndex])
+			{
+				_PoisonPages(ppsPageArray[uiPageIndex],
+							 0,
+							 _FreePoison,
+							 _FreePoisonSize);
+			}
 		}
 	}
 	
@@ -2069,10 +2090,10 @@ _FreeOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	
 	/* Try to move the temp page array to the pool */
 	bSuccess = _PutPagesToPoolLocked(psPageArrayData->ui32CPUCacheFlags,
-									 ppsTempPageArray,
-									 psPageArrayData->bUnpinned,
-									 uiOrder,
-									 uiTempIdx);
+	                                 ppsTempPageArray,
+	                                 psPageArrayData->bUnpinned,
+	                                 uiOrder,
+	                                 uiTempIdx);
 	if (bSuccess)
 	{
 		goto exit_ok;
@@ -2139,10 +2160,10 @@ _FreeOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData)
 
 	/* Try to move the page array to the pool */
 	bSuccess = _PutPagesToPoolLocked(psPageArrayData->ui32CPUCacheFlags,
-									 ppsPageArray,
-									 psPageArrayData->bUnpinned,
-									 uiOrder,
-									 uiNumPages);
+	                                 ppsPageArray,
+	                                 psPageArrayData->bUnpinned,
+	                                 uiOrder,
+	                                 uiNumPages);
 	if (bSuccess)
 	{
 		psPageArrayData->pagearray = NULL;
@@ -2274,9 +2295,7 @@ PMRFinalizeOSMem(PMR_IMPL_PRIVDATA pvPriv
 /* callback function for locking the system physical page addresses.
    This function must be called before the lookup address func. */
 static PVRSRV_ERROR
-PMRLockSysPhysAddressesOSMem(PMR_IMPL_PRIVDATA pvPriv,
-                             // struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData,
-                             IMG_UINT32 uiLog2DevPageSize)
+PMRLockSysPhysAddressesOSMem(PMR_IMPL_PRIVDATA pvPriv)
 {
     PVRSRV_ERROR eError;
     struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData;
@@ -2286,25 +2305,11 @@ PMRLockSysPhysAddressesOSMem(PMR_IMPL_PRIVDATA pvPriv,
     if (psOSPageArrayData->bOnDemand)
     {
 		/* Allocate Memory for deferred allocation */
-    	eError = _AllocOSPages(&psOSPageArrayData, NULL, psOSPageArrayData->uiTotalNumPages);
+		eError = _AllocOSPages(psOSPageArrayData, NULL, psOSPageArrayData->uiTotalNumPages);
     	if (eError != PVRSRV_OK)
     	{
     		return eError;
     	}
-    }
-
-    /* Physical page addresses are already locked down in this
-       implementation, so there is no need to acquire physical
-       addresses.  We do need to verify that the physical contiguity
-       requested by the caller (i.e. page size of the device they
-       intend to map this memory into) is compatible with (i.e. not of
-       coarser granularity than) our already known physicial
-       contiguity of the pages */
-    if (uiLog2DevPageSize > psOSPageArrayData->uiLog2DevPageSize)
-    {
-        /* or NOT_MAPPABLE_TO_THIS_PAGE_SIZE ? */
-        eError = PVRSRV_ERROR_PMR_INCOMPATIBLE_CONTIGUITY;
-        return eError;
     }
 
     eError = PVRSRV_OK;
@@ -2392,7 +2397,6 @@ PMRAcquireKernelMappingDataOSMem(PMR_IMPL_PRIVDATA pvPriv,
     struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData = pvPriv;
     void *pvAddress;
     pgprot_t prot = PAGE_KERNEL;
-    IMG_UINT32 ui32CPUCacheFlags = DevmemCPUCacheMode(ulFlags);
     IMG_UINT32 ui32PageOffset;
     size_t uiMapOffset;
     IMG_UINT32 ui32PageCount;
@@ -2423,7 +2427,7 @@ PMRAcquireKernelMappingDataOSMem(PMR_IMPL_PRIVDATA pvPriv,
 		ui32PageCount -= ui32PageOffset;
 	}
 
-	switch (ui32CPUCacheFlags)
+	switch (PVRSRV_CPU_CACHE_MODE(psOSPageArrayData->ui32CPUCacheFlags))
 	{
 		case PVRSRV_MEMALLOCFLAG_CPU_UNCACHED:
 				prot = pgprot_noncached(prot);
@@ -2441,7 +2445,7 @@ PMRAcquireKernelMappingDataOSMem(PMR_IMPL_PRIVDATA pvPriv,
 				goto e0;
 	}
 	
-	psData = OSAllocMem(sizeof(PMR_OSPAGEARRAY_KERNMAP_DATA));
+	psData = OSAllocMem(sizeof(*psData));
 	if (psData == NULL)
 	{
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -2500,9 +2504,6 @@ static void PMRReleaseKernelMappingDataOSMem(PMR_IMPL_PRIVDATA pvPriv,
 static
 PVRSRV_ERROR PMRUnpinOSMem(PMR_IMPL_PRIVDATA pPriv)
 {
-
-#if defined(PHYSMEM_SUPPORTS_SHRINKER)
-
 	struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData = pPriv;
 	PVRSRV_ERROR eError = PVRSRV_OK;
 
@@ -2530,19 +2531,12 @@ PVRSRV_ERROR PMRUnpinOSMem(PMR_IMPL_PRIVDATA pPriv)
 e_exit:
 	_PagePoolUnlock();
 	return eError;
-
-#else
-	PVR_UNREFERENCED_PARAMETER(pPriv);
-	return PVRSRV_OK;
-#endif
 }
 
 static
 PVRSRV_ERROR PMRPinOSMem(PMR_IMPL_PRIVDATA pPriv,
 							PMR_MAPPING_TABLE *psMappingTable)
 {
-#if defined(PHYSMEM_SUPPORTS_SHRINKER)
-
 	PVRSRV_ERROR eError;
 	struct _PMR_OSPAGEARRAY_DATA_ *psOSPageArrayData = pPriv;
 	IMG_UINT32  *pui32MapTable = NULL;
@@ -2569,10 +2563,10 @@ PVRSRV_ERROR PMRPinOSMem(PMR_IMPL_PRIVDATA pPriv,
 	/* If pages were reclaimed we allocate new ones and
 	 * return PVRSRV_ERROR_PMR_NEW_MEMORY  */
 	if(1 == psMappingTable->ui32NumVirtChunks){
-		eError = _AllocOSPages(&psOSPageArrayData, NULL, psOSPageArrayData->uiTotalNumPages);
+		eError = _AllocOSPages(psOSPageArrayData, NULL, psOSPageArrayData->uiTotalNumPages);
 	}else
 	{
-		pui32MapTable = (IMG_UINT32 *)OSAllocMem(sizeof(IMG_UINT32) * psMappingTable->ui32NumPhysChunks);
+		pui32MapTable = (IMG_UINT32 *)OSAllocMem(sizeof(*pui32MapTable) * psMappingTable->ui32NumPhysChunks);
 		if(NULL == pui32MapTable)
 		{
 			eError = PVRSRV_ERROR_PMR_FAILED_TO_ALLOC_PAGES;
@@ -2590,7 +2584,7 @@ PVRSRV_ERROR PMRPinOSMem(PMR_IMPL_PRIVDATA pPriv,
 				pui32MapTable[j++] = ui32Temp;
 			}
 		}
-		eError = _AllocOSPages(&psOSPageArrayData, pui32MapTable, psMappingTable->ui32NumPhysChunks);
+		eError = _AllocOSPages(psOSPageArrayData, pui32MapTable, psMappingTable->ui32NumPhysChunks);
 	}
 
 	if (eError != PVRSRV_OK)
@@ -2614,11 +2608,6 @@ e_exit:
 	OSFreeMem(pui32MapTable);
 e_exit_mapalloc_failure:
 	return eError;
-
-#else
-	PVR_UNREFERENCED_PARAMETER(pPriv);
-	return PVRSRV_OK;
-#endif
 }
 
 /*************************************************************************/ /*!
@@ -2640,7 +2629,7 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 	IMG_UINT32 ui32AdtnlAllocPages=0, ui32AdtnlFreePages=0,ui32CommonRequstCount=0,ui32Loop=0;
 	struct _PMR_OSPAGEARRAY_DATA_ *psPMRPageArrayData = (struct _PMR_OSPAGEARRAY_DATA_ *)pPriv;
 	struct page *page;
-	PVRSRV_ERROR eError = ~PVRSRV_OK;
+	PVRSRV_ERROR eError;
 	IMG_UINT32	ui32Index = 0,uiAllocpgidx,uiFreepgidx;
 	IMG_UINT32 ui32Order =  psPMRPageArrayData->uiLog2DevPageSize - PAGE_SHIFT;
 
@@ -2651,9 +2640,9 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 	if(SPARSE_RESIZE_BOTH == (uiFlags & SPARSE_RESIZE_BOTH))
 	{
 		ui32CommonRequstCount = (ui32AllocPageCount > ui32FreePageCount)?ui32FreePageCount:ui32AllocPageCount;
-#ifdef PDUMP
-		PDUMP_PANIC(RGX, SPARSEMEM_SWAP, "Request to swap alloc & free pages not supported ");
-#endif
+
+		PDUMP_PANIC(SPARSEMEM_SWAP,
+					"Request to swap alloc & free pages not supported");
 	}
 	if(SPARSE_RESIZE_ALLOC == (uiFlags & SPARSE_RESIZE_ALLOC))
 	{
@@ -2746,7 +2735,7 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 		{
 
 				/*Alloc pages*/
-				eError = _AllocOSPages(&psPMRPageArrayData, pai32AllocIndices, ui32AdtnlAllocPages);
+				eError = _AllocOSPages(psPMRPageArrayData, pai32AllocIndices, ui32AdtnlAllocPages);
 				if(PVRSRV_OK != eError)
 				{
 					PVR_DPF((PVR_DBG_MESSAGE, "%s: New Addtl Allocation of pages failed", __FUNCTION__));
@@ -2808,6 +2797,10 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 			eError = _FreeOSPages(psPMRPageArrayData,
 								  &pai32FreeIndices[ui32Loop],
 								  ui32AdtnlFreePages);
+			if (eError != PVRSRV_OK)
+			{
+				goto SparseMemChangeFailed;
+			}
 			while(ui32Loop < ui32FreePageCount)
 			{
 				psPMRMapTable->aui32Translation[pai32FreeIndices[ui32Loop]] = TRANSLATION_INVALID;
@@ -2839,19 +2832,19 @@ PVRSRV_ERROR PMRChangeSparseMemCPUMapOSMem(PMR_IMPL_PRIVDATA pPriv,
 {
 	struct page **psPageArray;
 	struct _PMR_OSPAGEARRAY_DATA_ *psPMRPageArrayData = (struct _PMR_OSPAGEARRAY_DATA_ *)pPriv;
-	PVRSRV_ERROR eError = ~PVRSRV_OK;
+	IMG_CPU_PHYADDR sCPUPAddr;
 
+	sCPUPAddr.uiAddr = 0;
 	psPageArray = psPMRPageArrayData->pagearray;
 	return OSChangeSparseMemCPUAddrMap((void **)psPageArray,
 											sCpuVAddrBase,
-											0,
+											sCPUPAddr,
 											ui32AllocPageCount,
 											pai32AllocIndices,
 											ui32FreePageCount,
 											pai32FreeIndices,
 											pui32Status,
 											IMG_FALSE);
-	return eError;
 }
 
 static PMR_IMPL_FUNCTAB _sPMROSPFuncTab = {
@@ -2869,76 +2862,76 @@ static PMR_IMPL_FUNCTAB _sPMROSPFuncTab = {
     .pfnFinalize = &PMRFinalizeOSMem,
 };
 
-static PVRSRV_ERROR
-_NewOSAllocPagesPMR(PVRSRV_DEVICE_NODE *psDevNode,
-                    IMG_DEVMEM_SIZE_T uiSize,
-					IMG_DEVMEM_SIZE_T uiChunkSize,
-					IMG_UINT32 ui32NumPhysChunks,
-					IMG_UINT32 ui32NumVirtChunks,
-					IMG_UINT32 *puiAllocIndicies,
-                    IMG_UINT32 uiLog2DevPageSize,
-                    PVRSRV_MEMALLOCFLAGS_T uiFlags,
-                    PMR **ppsPMRPtr)
+PVRSRV_ERROR
+PhysmemNewOSRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
+						 IMG_DEVMEM_SIZE_T uiSize,
+						 IMG_DEVMEM_SIZE_T uiChunkSize,
+						 IMG_UINT32 ui32NumPhysChunks,
+						 IMG_UINT32 ui32NumVirtChunks,
+						 IMG_UINT32 *puiAllocIndices,
+						 IMG_UINT32 uiLog2PageSize,
+						 PVRSRV_MEMALLOCFLAGS_T uiFlags,
+						 IMG_CHAR *pszAnnotation,
+						 PMR **ppsPMRPtr)
 {
-    PVRSRV_ERROR eError;
-    PVRSRV_ERROR eError2;
-    PMR *psPMR;
-    struct _PMR_OSPAGEARRAY_DATA_ *psPrivData;
-    IMG_HANDLE hPDumpAllocInfo = NULL;
-    PMR_FLAGS_T uiPMRFlags;
+	PVRSRV_ERROR eError;
+	PVRSRV_ERROR eError2;
+	PMR *psPMR;
+	struct _PMR_OSPAGEARRAY_DATA_ *psPrivData;
+	IMG_HANDLE hPDumpAllocInfo = NULL;
+	PMR_FLAGS_T uiPMRFlags;
 	PHYS_HEAP *psPhysHeap;
-    IMG_BOOL bZero = IMG_FALSE;
-    IMG_BOOL bPoisonOnAlloc = IMG_FALSE;
-    IMG_BOOL bPoisonOnFree = IMG_FALSE;
-    IMG_BOOL bOnDemand = ((uiFlags & PVRSRV_MEMALLOCFLAG_NO_OSPAGES_ON_ALLOC) > 0);
-	IMG_BOOL bCpuLocal = ((uiFlags & PVRSRV_MEMALLOCFLAG_CPU_LOCAL) > 0);
-	IMG_UINT32 ui32CPUCacheFlags = (IMG_UINT32) DevmemCPUCacheMode(uiFlags);
-#if defined(SUPPORT_PVRSRV_GPUVIRT)
-	IMG_BOOL bFwLocalAlloc = uiFlags & PVRSRV_MEMALLOCFLAG_FW_LOCAL ? IMG_TRUE : IMG_FALSE;
-	PVR_ASSERT(bFwLocalAlloc == 0);
+	IMG_BOOL bZero;
+	IMG_BOOL bPoisonOnAlloc;
+	IMG_BOOL bPoisonOnFree;
+	IMG_BOOL bOnDemand;
+	IMG_BOOL bCpuLocal;
+	IMG_UINT32 ui32CPUCacheFlags = DevmemCPUCacheMode(psDevNode, uiFlags);
+	if (PVRSRV_CHECK_CPU_CACHE_CLEAN(uiFlags))
+	{
+		ui32CPUCacheFlags |= PVRSRV_MEMALLOCFLAG_CPU_CACHE_CLEAN;
+	}
+
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	/*
+	 * The host driver (but not guest) can still use this factory for firmware
+	 * allocations
+	 */
+	PVR_ASSERT(!PVRSRV_CHECK_FW_LOCAL(uiFlags));
 #endif
 
-    if (uiFlags & PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC)
-    {
-        bZero = IMG_TRUE;
-    }
+	bOnDemand = PVRSRV_CHECK_ON_DEMAND(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bCpuLocal = PVRSRV_CHECK_CPU_LOCAL(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bZero = PVRSRV_CHECK_ZERO_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnAlloc = PVRSRV_CHECK_POISON_ON_ALLOC(uiFlags) ? IMG_TRUE : IMG_FALSE;
+	bPoisonOnFree = PVRSRV_CHECK_POISON_ON_FREE(uiFlags) ? IMG_TRUE : IMG_FALSE;
 
-    if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_ALLOC)
-    {
-        bPoisonOnAlloc = IMG_TRUE;
-    }
+	if (bZero && bPoisonOnAlloc)
+	{
+		/* Zero on Alloc and Poison on Alloc are mutually exclusive */
+		eError = PVRSRV_ERROR_INVALID_PARAMS;
+		goto errorOnParam;
+	}
 
-    if (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_FREE)
-    {
-        bPoisonOnFree = IMG_TRUE;
-    }
-
-    if ((uiFlags & PVRSRV_MEMALLOCFLAG_ZERO_ON_ALLOC) &&
-        (uiFlags & PVRSRV_MEMALLOCFLAG_POISON_ON_ALLOC))
-    {
-        /* Zero on Alloc and Poison on Alloc are mutually exclusive */
-        eError = PVRSRV_ERROR_INVALID_PARAMS;
-        goto errorOnParam;
-    }
-
-	/* Silently round up alignment/pagesize if request was less that
-	   PAGE_SHIFT, because it would never be harmful for memory to be
-	   _more_ contiguous that was desired */
-	uiLog2DevPageSize = PAGE_SHIFT > uiLog2DevPageSize
-		? PAGE_SHIFT
-		: uiLog2DevPageSize;
+	/*
+	 * Silently round up alignment/pagesize if request was less that PAGE_SHIFT
+	 * because it would never be harmful for memory to be _more_ contiguous that
+	 * was desired.
+	 */
+	uiLog2PageSize = PAGE_SHIFT > uiLog2PageSize ? PAGE_SHIFT : uiLog2PageSize;
 
 	/* Create Array structure that hold the physical pages */
-	eError = _AllocOSPageArray(uiChunkSize,
-						   ui32NumPhysChunks,
-						   ui32NumVirtChunks,
-						   uiLog2DevPageSize,
-						   bZero,
-						   bPoisonOnAlloc,
-						   bPoisonOnFree,
-						   bOnDemand,
-						   ui32CPUCacheFlags,
-						   &psPrivData);
+	eError = _AllocOSPageArray(psDevNode,
+	                           uiChunkSize,
+	                           ui32NumPhysChunks,
+	                           ui32NumVirtChunks,
+	                           uiLog2PageSize,
+	                           bZero,
+	                           bPoisonOnAlloc,
+	                           bPoisonOnFree,
+	                           bOnDemand,
+	                           ui32CPUCacheFlags,
+	                           &psPrivData);
 	if (eError != PVRSRV_OK)
 	{
 		goto errorOnAllocPageArray;
@@ -2947,89 +2940,97 @@ _NewOSAllocPagesPMR(PVRSRV_DEVICE_NODE *psDevNode,
 	if (!bOnDemand)
 	{
 		/* Do we fill the whole page array or just parts (sparse)? */
-		if(ui32NumPhysChunks == ui32NumVirtChunks)
+		if (ui32NumPhysChunks == ui32NumVirtChunks)
 		{
 			/* Allocate the physical pages */
-			eError = _AllocOSPages(&psPrivData, NULL, psPrivData->uiTotalNumPages);
-
-		}else
+			eError = _AllocOSPages(psPrivData, NULL, psPrivData->uiTotalNumPages);
+		}
+		else
 		{
-			if(0 != ui32NumPhysChunks)
+			if (ui32NumPhysChunks != 0)
 			{
 				/* Calculate the number of pages we want to allocate */
-				IMG_UINT32 uiPagesToAlloc = 0;
-				uiPagesToAlloc = (IMG_UINT32) ( (((ui32NumPhysChunks * uiChunkSize) - 1) >> uiLog2DevPageSize) + 1 );
+				IMG_UINT32 uiPagesToAlloc =
+					(IMG_UINT32) ((((ui32NumPhysChunks * uiChunkSize) - 1) >> uiLog2PageSize) + 1);
+
 				/* Make sure calculation is correct */
-				PVR_ASSERT( ((PMR_SIZE_T) uiPagesToAlloc << uiLog2DevPageSize) == (ui32NumPhysChunks * uiChunkSize) );
+				PVR_ASSERT(((PMR_SIZE_T) uiPagesToAlloc << uiLog2PageSize) ==
+						   (ui32NumPhysChunks * uiChunkSize) );
 
 				/* Allocate the physical pages */
-				eError = _AllocOSPages(&psPrivData, puiAllocIndicies, uiPagesToAlloc);
+				eError = _AllocOSPages(psPrivData, puiAllocIndices,
+									   uiPagesToAlloc);
 			}
 		}
+
 		if (eError != PVRSRV_OK)
 		{
 			goto errorOnAllocPages;
 		}
 	}
 
-    /* In this instance, we simply pass flags straight through.
+	/*
+	 * In this instance, we simply pass flags straight through.
+	 *
+	 * Generically, uiFlags can include things that control the PMR factory, but
+	 * we don't need any such thing (at the time of writing!), and our caller
+	 * specifies all PMR flags so we don't need to meddle with what was given to
+	 * us.
+	 */
+	uiPMRFlags = (PMR_FLAGS_T)(uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK);
 
-       Generically, uiFlags can include things that control the PMR
-       factory, but we don't need any such thing (at the time of
-       writing!), and our caller specifies all PMR flags so we don't
-       need to meddle with what was given to us.
-    */
-    uiPMRFlags = (PMR_FLAGS_T)(uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK);
-    /* check no significant bits were lost in cast due to different
-       bit widths for flags */
-    PVR_ASSERT(uiPMRFlags == (uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK));
+	/*
+	 * Check no significant bits were lost in cast due to different bit widths
+	 * for flags
+	 */
+	PVR_ASSERT(uiPMRFlags == (uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK));
 
-    if (bOnDemand)
-    {
-    	PDUMPCOMMENT("Deferred Allocation PMR (UMA)");
-    }
-    if (bCpuLocal)
-    {
-    	PDUMPCOMMENT("CPU_LOCAL allocation requested");
+	if (bOnDemand)
+	{
+		PDUMPCOMMENT("Deferred Allocation PMR (UMA)");
+	}
+
+	if (bCpuLocal)
+	{
+		PDUMPCOMMENT("CPU_LOCAL allocation requested");
 		psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL];
-    }
+	}
 	else
 	{
 		psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL];
 	}
 
-    eError = PMRCreatePMR(psPhysHeap,
-                          uiSize,
-                          uiChunkSize,
-                          ui32NumPhysChunks,
-                          ui32NumVirtChunks,
-                          puiAllocIndicies,
-                          uiLog2DevPageSize,
-                          uiPMRFlags,
-                          "PMROSAP",
-                          &_sPMROSPFuncTab,
-                          psPrivData,
-                          &psPMR,
-                          &hPDumpAllocInfo,
-    					  IMG_FALSE);
-    if (eError != PVRSRV_OK)
-    {
-        goto errorOnCreate;
-    }
-
+	eError = PMRCreatePMR(psDevNode,
+						  psPhysHeap,
+						  uiSize,
+						  uiChunkSize,
+						  ui32NumPhysChunks,
+						  ui32NumVirtChunks,
+						  puiAllocIndices,
+						  uiLog2PageSize,
+						  uiPMRFlags,
+						  pszAnnotation,
+						  &_sPMROSPFuncTab,
+						  psPrivData,
+						  &psPMR,
+						  &hPDumpAllocInfo,
+						  IMG_FALSE);
+	if (eError != PVRSRV_OK)
+	{
+		goto errorOnCreate;
+	}
 
 	psPrivData->hPDumpAllocInfo = hPDumpAllocInfo;
 	psPrivData->bPDumpMalloced = IMG_TRUE;
 
-    *ppsPMRPtr = psPMR;
-    return PVRSRV_OK;
+	*ppsPMRPtr = psPMR;
+
+	return PVRSRV_OK;
 
 errorOnCreate:
 	if (!bOnDemand)
 	{
-		eError2 = _FreeOSPages(psPrivData,
-							   NULL,
-							   0);
+		eError2 = _FreeOSPages(psPrivData, NULL, 0);
 		PVR_ASSERT(eError2 == PVRSRV_OK);
 	}
 
@@ -3039,28 +3040,6 @@ errorOnAllocPages:
 
 errorOnAllocPageArray:
 errorOnParam:
-    PVR_ASSERT(eError != PVRSRV_OK);
-    return eError;
-}
-
-PVRSRV_ERROR
-PhysmemNewOSRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
-                         IMG_DEVMEM_SIZE_T uiSize,
-						 IMG_DEVMEM_SIZE_T uiChunkSize,
-						 IMG_UINT32 ui32NumPhysChunks,
-						 IMG_UINT32 ui32NumVirtChunks,
-						 IMG_UINT32 *puiAllocIndicies,
-                         IMG_UINT32 uiLog2PageSize,
-                         PVRSRV_MEMALLOCFLAGS_T uiFlags,
-                         PMR **ppsPMRPtr)
-{
-    return _NewOSAllocPagesPMR(psDevNode,
-                               uiSize,
-                               uiChunkSize,
-                               ui32NumPhysChunks,
-                               ui32NumVirtChunks,
-                               puiAllocIndicies,
-                               uiLog2PageSize,
-                               uiFlags,
-                               ppsPMRPtr);
+	PVR_ASSERT(eError != PVRSRV_OK);
+	return eError;
 }

@@ -47,14 +47,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * Any new dependency should be added to rgxlayer_km.h. */
 #include "rgxstartstop.h"
 
-#if defined(RGX_FEATURE_MIPS)
-#include "devicemem_utils.h"
-#include "osfunc.h"
-#include "pdump_km.h"
-#include "physheap.h"
-#include "rgxfwutils.h"
-#endif
-
 #if defined(SUPPORT_SHARED_SLC)
 #include "rgxapi_km.h"
 #include "rgxdevice.h"
@@ -82,7 +74,6 @@ static void RGXEnableClocks(const void *hPrivate)
 
 
 #if defined(RGX_FEATURE_META)
-#if defined(PDUMP)
 static PVRSRV_ERROR RGXWriteMetaRegThroughSP(const void *hPrivate, IMG_UINT32 ui32RegAddr, IMG_UINT32 ui32RegValue)
 {
 	PVRSRV_ERROR eError = PVRSRV_OK;
@@ -100,8 +91,6 @@ static PVRSRV_ERROR RGXWriteMetaRegThroughSP(const void *hPrivate, IMG_UINT32 ui
 
 	return eError;
 }
-#endif /* PDUMP */
-
 
 static PVRSRV_ERROR RGXReadMetaRegThroughSP(const void *hPrivate,
                                             IMG_UINT32 ui32RegAddr,
@@ -126,9 +115,63 @@ static PVRSRV_ERROR RGXReadMetaRegThroughSP(const void *hPrivate,
 	                      RGX_CR_META_SP_MSLVCTRL1_READY_EN|RGX_CR_META_SP_MSLVCTRL1_GBLPORT_IDLE_EN);
 	if (eError != PVRSRV_OK) return eError;
 
+#if !defined(NO_HARDWARE)
 	*ui32RegValue = RGXReadReg32(hPrivate, RGX_CR_META_SP_MSLVDATAX);
+#else
+	*ui32RegValue = 0xFFFFFFFF;
+#endif
 
 	return eError;
+}
+
+static PVRSRV_ERROR RGXWriteMetaCoreRegThoughSP(const void *hPrivate,
+                                                IMG_UINT32 ui32CoreReg,
+                                                IMG_UINT32 ui32Value)
+{
+	IMG_UINT32 i = 0;
+
+	RGXWriteMetaRegThroughSP(hPrivate, META_CR_TXUXXRXDT_OFFSET, ui32Value);
+	RGXWriteMetaRegThroughSP(hPrivate, META_CR_TXUXXRXRQ_OFFSET, ui32CoreReg & ~META_CR_TXUXXRXRQ_RDnWR_BIT);
+
+	do
+	{
+		RGXReadMetaRegThroughSP(hPrivate, META_CR_TXUXXRXRQ_OFFSET, &ui32Value);
+	} while (((ui32Value & META_CR_TXUXXRXRQ_DREADY_BIT) != META_CR_TXUXXRXRQ_DREADY_BIT) && (i++ < 1000));
+
+	if (i == 1000)
+	{
+		RGXCommentLogPower(hPrivate, "RGXWriteMetaCoreRegThoughSP: Timeout");
+		return PVRSRV_ERROR_TIMEOUT;
+	}
+
+	return PVRSRV_OK;
+}
+
+static PVRSRV_ERROR RGXStartFirmware(const void *hPrivate)
+{
+	PVRSRV_ERROR eError;
+
+	/* Give privilege to debug and slave port */
+	RGXWriteMetaRegThroughSP(hPrivate, META_CR_SYSC_JTAG_THREAD, META_CR_SYSC_JTAG_THREAD_PRIV_EN);
+
+	/* Point Meta to the bootloader address, global (uncached) range */
+	eError = RGXWriteMetaCoreRegThoughSP(hPrivate,
+										 PC_ACCESS(0),
+										 RGXFW_BOOTLDR_META_ADDR | META_MEM_GLOBAL_RANGE_BIT);
+
+	if (eError != PVRSRV_OK)
+	{
+		RGXCommentLogPower(hPrivate, "RGXStart: RGX Firmware Slave boot Start failed!");
+		return eError;
+	}
+
+	/* Enable minim encoding */
+	RGXWriteMetaRegThroughSP(hPrivate, META_CR_TXPRIVEXT, META_CR_TXPRIVEXT_MINIM_EN);
+
+	/* Enable Meta thread */
+	RGXWriteMetaRegThroughSP(hPrivate, META_CR_T0ENABLE_OFFSET, META_CR_TXENABLE_ENABLE_BIT);
+
+	return PVRSRV_OK;
 }
 #endif /* RGX_FEATURE_META */
 
@@ -146,22 +189,21 @@ static PVRSRV_ERROR RGXReadMetaRegThroughSP(const void *hPrivate,
  @Return        void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXInitMetaProcWrapper(const void *hPrivate)
+static void RGXInitMetaProcWrapper(const void *hPrivate)
 {
 	IMG_UINT64 ui64GartenConfig;
-	PVRSRV_ERROR eError = PVRSRV_OK;
 
 	/* Set Garten IDLE to META idle and Set the Garten Wrapper BIF Fence address */
 
 	/* Garten IDLE bit controlled by META */
 	ui64GartenConfig = RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_IDLE_CTRL_META;
 
-	/* The fence addr is set here and then re-initialised at the fw init sequence. 
-     The following assignment is deprecated and will be removed in future */
-	ui64GartenConfig |= (RGXFW_BOOTLDR_DEVV_ADDR & ~RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_FENCE_ADDR_CLRMSK);
+	/* The fence addr is set at the fw init sequence */
 
-	/* Set PC = 0 for fences */
+	/* Setup the context to use for fences */
 	ui64GartenConfig &= RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_FENCE_PC_BASE_CLRMSK;
+	ui64GartenConfig |= (IMG_UINT64) META_MMU_CONTEXT_MAPPING
+	                    << RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_FENCE_PC_BASE_SHIFT;
 
 #if defined(RGX_FEATURE_SLC_VIVT)
 #if !defined(FIX_HW_BRN_51281)
@@ -178,8 +220,6 @@ static PVRSRV_ERROR RGXInitMetaProcWrapper(const void *hPrivate)
 
 	RGXCommentLogPower(hPrivate, "RGXStart: Configure META wrapper");
 	RGXWriteReg64(hPrivate, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig);
-
-	return eError;
 }
 
 #else  /* RGX_FEATURE_META */
@@ -191,151 +231,99 @@ static PVRSRV_ERROR RGXInitMetaProcWrapper(const void *hPrivate)
 
  @Description   Configures the hardware wrapper of the MIPS processor
 
- @Input         psDeviceNode    : Device node structure
- @Input         psDeviceConfig  : Device config structure
-
- @Return        void
-
-******************************************************************************/
-static PVRSRV_ERROR RGXInitMipsProcWrapper(PVRSRV_RGXDEV_INFO *psDevInfo,
-                                           PVRSRV_DEVICE_CONFIG *psDevConfig)
-{
-	PVRSRV_ERROR eError = PVRSRV_OK;
-
-#if !defined(NO_HARDWARE) || defined(PDUMP)
-	/* Garten IDLE bit controlled by MIPS */
-	IMG_UINT64 ui64GartenConfig = RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_IDLE_CTRL_META;
-	IMG_UINT32 ui32BootCodeOffset = (IMG_UINT32)RGXMIPSFW_BOOTCODE_BASE_PAGE * (IMG_UINT32)RGXMIPSFW_PAGE_SIZE;
-	PMR *psPMR = (PMR *)(psDevInfo->psRGXFWCodeMemDesc->psImport->hPMR);
-#endif
-
-	/* We need to setup the MIPS wrapper register in case of a MIPS-based BVNC*/
-#if !defined(NO_HARDWARE)
-	IMG_UINT32 ui32NMIOffset = (IMG_UINT32)RGXMIPSFW_NMI_BASE_PAGE * (IMG_UINT32)RGXMIPSFW_PAGE_SIZE;
-	IMG_DEV_PHYADDR sDevAddrPtr;
-	IMG_DEV_PHYADDR sPhyRegAddr;
-	void *pvRegsBaseKM;
-	IMG_BOOL bValid;
-
-	eError = RGXGetPhyAddr(psPMR, &sDevAddrPtr, ui32BootCodeOffset, (IMG_UINT32)RGXMIPSFW_LOG2_PAGE_SIZE, 1, &bValid);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXGetPhyAddr failed (%u)",
-                        eError));
-		return eError;
-	}
-
-	/* Write into the RGX_CR_MTS_MIPS_WRAPPER_CONFIG to set the register transactions ID */
-	/* The physical address needs to be translate in case we are in a LMA scenario*/
-	PhysHeapCpuPAddrToDevPAddr(psDevInfo->psDeviceNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL],
-	                           1, &sPhyRegAddr, &(psDevConfig->sRegsCpuPBase));
-
-	pvRegsBaseKM = OSMapPhysToLin(psDevConfig->sRegsCpuPBase, psDevConfig->ui32RegsSize, 0);
-	OSWriteHWReg64(pvRegsBaseKM,
-	               RGX_CR_MIPS_WRAPPER_CONFIG,
-	               (sPhyRegAddr.uiAddr >> RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN) | (RGX_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS));
-
-	/* Write the register Boot remap registers */
-	OSWriteHWReg64(pvRegsBaseKM,
-	               RGX_CR_MIPS_ADDR_REMAP1_CONFIG1,
-	               RGXMIPSFW_BOOTLDR_ADDR_PHY | 1);
-
-	/* only 0xC bits of the original address survive (4K bootloader), we take the low 32-bits (12 bits aligned) of the physAddr*/
-	OSWriteHWReg64(pvRegsBaseKM,
-	               RGX_CR_MIPS_ADDR_REMAP1_CONFIG2,
-	               (sDevAddrPtr.uiAddr & ~RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_ADDR_OUT_CLRMSK) | RGXMIPSFW_LOG2_REMAP1_SEGMENT_SIZE);
-
-	eError = RGXGetPhyAddr(psPMR, &sDevAddrPtr, ui32NMIOffset, (IMG_UINT32)RGXMIPSFW_LOG2_PAGE_SIZE, 1, &bValid);
-	if (eError != PVRSRV_OK)
-	{
-		PVR_DPF((PVR_DBG_ERROR,"RGXGetPhyAddr failed (%u)",
-                         eError));
-		return eError;
-	}
-
-	/* Write the register remap registers for NMI code and data */
-	OSWriteHWReg64(pvRegsBaseKM,
-	               RGX_CR_MIPS_ADDR_REMAP3_CONFIG1,
-	               RGXMIPSFW_NMI_ADDR_PHY | 1);
-
-	/* only 0xC bits of the original address survive, we take the low 32-bits (12 bits aligned) of the physAddr*/
-	OSWriteHWReg64(pvRegsBaseKM,
-	               RGX_CR_MIPS_ADDR_REMAP3_CONFIG2,
-	               (sDevAddrPtr.uiAddr & ~RGX_CR_MIPS_ADDR_REMAP3_CONFIG2_ADDR_OUT_CLRMSK) | RGXMIPSFW_LOG2_REMAP3_SEGMENT_SIZE);
-
-	/* Set the garten idle bit to be driven by the MIPS cpu_idle signal */
-	OSWriteHWReg64(pvRegsBaseKM, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig);
-
-	/* Turn on the EJTAG probe */
-	OSWriteHWReg32(pvRegsBaseKM, RGX_CR_MIPS_DEBUG_CONFIG, 0);
-
-	OSUnMapPhysToLin(pvRegsBaseKM, psDevConfig->ui32RegsSize, 0);
-#endif
-
-#if defined(PDUMP)
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Configure MIPS wrapper");
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Write the register transaction ID");
-	PDumpRegLabelToInternalVar(RGX_PDUMPREG_NAME, RGX_CR_MIPS_WRAPPER_CONFIG, ":SYSMEM:$1", PDUMP_FLAGS_CONTINUOUS);
-	/* The register transactions identifier is 16-bit aligned */
-	PDumpWriteVarSHRValueOp(":SYSMEM:$1", RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN, PDUMP_FLAGS_CONTINUOUS);
-	/* Enable micromips instruction encoding */
-	PDumpWriteVarORValueOp(":SYSMEM:$1", RGX_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS, PDUMP_FLAGS_CONTINUOUS);
-	/* Do the actual register write */
-	PDumpInternalVarToReg64(RGX_PDUMPREG_NAME,
-	                        RGX_CR_MIPS_WRAPPER_CONFIG,
-	                        ":SYSMEM:$1",
-	                        0);
-
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Write the register Boot remap registers");
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_MIPS_ADDR_REMAP1_CONFIG1, RGXMIPSFW_BOOTLDR_ADDR_PHY | 1, PDUMP_FLAGS_CONTINUOUS);
-	PDumpMemLabelToInternalVar(":SYSMEM:$1",
-	                           psPMR,
-	                           psDevInfo->psRGXFWCodeMemDesc->uiOffset + ui32BootCodeOffset,
-	                           PDUMP_FLAGS_CONTINUOUS);
-	PDumpWriteVarANDValueOp(":SYSMEM:$1",
-	                        ~RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_ADDR_OUT_CLRMSK,
-	                        PDUMP_FLAGS_CONTINUOUS);
-	PDumpWriteVarORValueOp(":SYSMEM:$1",
-	                       RGXMIPSFW_LOG2_REMAP1_SEGMENT_SIZE,
-	                       PDUMP_FLAGS_CONTINUOUS);
-	PDumpInternalVarToReg32(RGX_PDUMPREG_NAME,
-	                        RGX_CR_MIPS_ADDR_REMAP1_CONFIG2,
-	                        ":SYSMEM:$1",
-	                        PDUMP_FLAGS_CONTINUOUS);
-	PDUMPCOMMENTWITHFLAGS(PDUMP_FLAGS_CONTINUOUS, "Set the GARTEN_IDLE type to MIPS");
-	PDUMPREG64(RGX_PDUMPREG_NAME, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, ui64GartenConfig, PDUMP_FLAGS_CONTINUOUS);
-#endif /* PDUMP */
-	return eError;
-}
-#endif /* RGX_FEATURE_META */
-
-
-/*!
-*******************************************************************************
-
- @Function      RGXInitFWProcWrapper
-
- @Description   Configures the hardware wrapper of the Firmware processor
-
  @Input         hPrivate  : Implementation specific data
 
  @Return        void
 
 ******************************************************************************/
-static PVRSRV_ERROR RGXInitFWProcWrapper(const void *hPrivate)
+static void RGXInitMipsProcWrapper(const void *hPrivate)
 {
-#if defined(RGX_FEATURE_META)
-	return RGXInitMetaProcWrapper(hPrivate);
-#else
-	PVRSRV_RGXDEV_INFO *psDevInfo;
-	PVRSRV_DEVICE_CONFIG *psDevConfig;
+	IMG_DEV_PHYADDR sPhyAddr;
+	IMG_UINT64 ui64RemapSettings = RGXMIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE; /* Same for all remap registers */
 
-	PVR_ASSERT(hPrivate != NULL);
-	psDevInfo = ((RGX_POWER_LAYER_PARAMS*)hPrivate)->psDevInfo;
-	psDevConfig = ((RGX_POWER_LAYER_PARAMS*)hPrivate)->psDevConfig;
-	return RGXInitMipsProcWrapper(psDevInfo, psDevConfig);
+	RGXCommentLogPower(hPrivate, "RGXStart: Configure MIPS wrapper");
+
+	/*
+	 * MIPS wrapper (registers transaction ID and ISA mode) setup
+	 */
+
+	RGXAcquireGPURegsAddr(hPrivate, &sPhyAddr);
+
+	RGXCommentLogPower(hPrivate, "RGXStart: Write wrapper config register");
+	RGXMIPSWrapperConfig(hPrivate,
+	                     RGX_CR_MIPS_WRAPPER_CONFIG,
+	                     sPhyAddr.uiAddr,
+	                     RGXMIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN,
+	                     RGX_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS);
+
+	/*
+	 * Boot remap setup
+	 */
+
+	RGXAcquireBootRemapAddr(hPrivate, &sPhyAddr);
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/* Do not mark accesses to a FW code remap region as DRM accesses */
+	ui64RemapSettings &= RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_TRUSTED_CLRMSK;
 #endif
+
+	RGXCommentLogPower(hPrivate, "RGXStart: Write boot remap registers");
+	RGXBootRemapConfig(hPrivate,
+	                   RGX_CR_MIPS_ADDR_REMAP1_CONFIG1,
+	                   RGXMIPSFW_BOOT_REMAP_PHYS_ADDR_IN | RGX_CR_MIPS_ADDR_REMAP1_CONFIG1_MODE_ENABLE_EN,
+	                   RGX_CR_MIPS_ADDR_REMAP1_CONFIG2,
+	                   sPhyAddr.uiAddr,
+	                   ~RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_ADDR_OUT_CLRMSK,
+	                   ui64RemapSettings);
+
+	/*
+	 * Data remap setup
+	 */
+
+	RGXAcquireDataRemapAddr(hPrivate, &sPhyAddr);
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/* Remapped data in non-secure memory */
+	ui64RemapSettings &= RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_TRUSTED_CLRMSK;
+#endif
+
+	RGXCommentLogPower(hPrivate, "RGXStart: Write data remap registers");
+	RGXDataRemapConfig(hPrivate,
+	                   RGX_CR_MIPS_ADDR_REMAP2_CONFIG1,
+	                   RGXMIPSFW_DATA_REMAP_PHYS_ADDR_IN | RGX_CR_MIPS_ADDR_REMAP2_CONFIG1_MODE_ENABLE_EN,
+	                   RGX_CR_MIPS_ADDR_REMAP2_CONFIG2,
+	                   sPhyAddr.uiAddr,
+	                   ~RGX_CR_MIPS_ADDR_REMAP2_CONFIG2_ADDR_OUT_CLRMSK,
+	                   ui64RemapSettings);
+
+	/*
+	 * Code remap setup
+	 */
+
+	RGXAcquireCodeRemapAddr(hPrivate, &sPhyAddr);
+
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/* Do not mark accesses to a FW code remap region as DRM accesses */
+	ui64RemapSettings &= RGX_CR_MIPS_ADDR_REMAP1_CONFIG2_TRUSTED_CLRMSK;
+#endif
+
+	RGXCommentLogPower(hPrivate, "RGXStart: Write exceptions remap registers");
+	RGXCodeRemapConfig(hPrivate,
+	                   RGX_CR_MIPS_ADDR_REMAP3_CONFIG1,
+	                   RGXMIPSFW_CODE_REMAP_PHYS_ADDR_IN | RGX_CR_MIPS_ADDR_REMAP3_CONFIG1_MODE_ENABLE_EN,
+	                   RGX_CR_MIPS_ADDR_REMAP3_CONFIG2,
+	                   sPhyAddr.uiAddr,
+	                   ~RGX_CR_MIPS_ADDR_REMAP3_CONFIG2_ADDR_OUT_CLRMSK,
+	                   ui64RemapSettings);
+
+	/* Garten IDLE bit controlled by MIPS */
+	RGXCommentLogPower(hPrivate, "RGXStart: Set GARTEN_IDLE type to MIPS");
+	RGXWriteReg64(hPrivate, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG, RGX_CR_MTS_GARTEN_WRAPPER_CONFIG_IDLE_CTRL_META);
+
+	/* Turn on the EJTAG probe (only useful driver live) */
+	RGXWriteReg32(hPrivate, RGX_CR_MIPS_DEBUG_CONFIG, 0);
 }
+#endif /* RGX_FEATURE_META */
 
 
 #if !defined(RGX_FEATURE_S7_CACHE_HIERARCHY)
@@ -383,7 +371,11 @@ static void _RGXInitSLC(const void *hPrivate)
 	 * SLC Bypass control
 	 */
 	ui32Reg = RGX_CR_SLC_CTRL_MISC;
+#if defined(FIX_HW_BRN_60084)
+	ui32RegVal = RGX_CR_SLC_CTRL_MISC_ADDR_DECODE_MODE_PVR_HASH1|RGX_CR_SLC_CTRL_MISC_ENABLE_PSG_HAZARD_CHECK_EN;
+#else
 	ui32RegVal = RGX_CR_SLC_CTRL_MISC_ADDR_DECODE_MODE_PVR_HASH1;
+#endif
 
 	/* Bypass burst combiner if SLC line size is smaller than 1024 bits */
 #if (RGX_FEATURE_SLC_CACHE_LINE_SIZE_BITS < 1024)
@@ -418,14 +410,16 @@ static void _RGXInitSLC3(const void *hPrivate)
 	 * SLC control
 	 */
 	ui32Reg = RGX_CR_SLC3_CTRL_MISC;
-	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_WEAVED_HASH;
+	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_WEAVED_HASH | 
+	             RGX_CR_SLC3_CTRL_MISC_WRITE_COMBINER_EN;
 	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 #else
 	/*
 	 * SLC control
 	 */
 	ui32Reg = RGX_CR_SLC3_CTRL_MISC;
-	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_SCRAMBLE_PVR_HASH;
+	ui32RegVal = RGX_CR_SLC3_CTRL_MISC_ADDR_DECODE_MODE_SCRAMBLE_PVR_HASH | 
+	             RGX_CR_SLC3_CTRL_MISC_WRITE_COMBINER_EN;
 	RGXWriteReg32(hPrivate, ui32Reg, ui32RegVal);
 
 	/*
@@ -477,10 +471,12 @@ static void _RGXInitSLC3(const void *hPrivate)
 #endif /* RGX_FEATURE_S7_CACHE_HIERARCHY */
 
 
+#if defined(RGX_FEATURE_META) && !defined(RGX_FEATURE_SLC_VIVT)
+#define RGX_INIT_BIF _RGXInitBIF_META
 /*!
 *******************************************************************************
 
- @Function      RGXInitBIF
+ @Function      _RGXInitBIF_META
 
  @Description   Initialise RGX BIF
 
@@ -489,9 +485,8 @@ static void _RGXInitSLC3(const void *hPrivate)
  @Return        void
 
 ******************************************************************************/
-static void RGXInitBIF(const void *hPrivate)
+static void _RGXInitBIF_META(const void *hPrivate)
 {
-#if !defined(RGX_FEATURE_MIPS)
 	IMG_DEV_PHYADDR sPCAddr;
 
 	/*
@@ -504,7 +499,6 @@ static void RGXInitBIF(const void *hPrivate)
 	 */
 	RGXCommentLogPower(hPrivate, "RGX firmware MMU Page Catalogue");
 
-#if !defined(RGX_FEATURE_SLC_VIVT)
 	/* Write the cat-base address */
 	RGXWriteKernelMMUPC64(hPrivate,
 	                      RGX_CR_BIF_CAT_BASE0,
@@ -514,7 +508,49 @@ static void RGXInitBIF(const void *hPrivate)
 	                      >> RGX_CR_BIF_CAT_BASE0_ADDR_ALIGNSHIFT)
 	                      << RGX_CR_BIF_CAT_BASE0_ADDR_SHIFT)
 	                      & ~RGX_CR_BIF_CAT_BASE0_ADDR_CLRMSK);
-#else
+	/*
+	 * Trusted Firmware boot
+	 */
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	RGXCommentLogPower(hPrivate, "RGXInitBIF: Trusted Device enabled");
+	RGXWriteReg32(hPrivate, RGX_CR_BIF_TRUST, RGX_CR_BIF_TRUST_ENABLE_EN);
+#endif
+}
+#endif
+
+#if defined(RGX_FEATURE_META) && defined(RGX_FEATURE_SLC_VIVT)
+#define RGX_INIT_BIF _RGXInitBIF_META_SLC_VIVT
+/*!
+*******************************************************************************
+
+ @Function      _RGXInitBIF_META_SLC_VIVT
+
+ @Description   Initialise RGX BIF
+
+ @Input         hPrivate : Implementation specific data
+
+ @Return        void
+
+******************************************************************************/
+static void _RGXInitBIF_META_SLC_VIVT(const void *hPrivate)
+{
+	IMG_DEV_PHYADDR sPCAddr;
+	IMG_UINT32 uiPCAddr;
+
+	/*
+	 * Acquire the address of the Kernel Page Catalogue.
+	 */
+	RGXAcquireKernelMMUPC(hPrivate, &sPCAddr);
+	uiPCAddr = (((sPCAddr.uiAddr >> RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT)
+	             << RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT)
+	            & ~RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_CLRMSK);
+
+	/*
+	 * Write the kernel catalogue base.
+	 */
+	RGXCommentLogPower(hPrivate, "RGX firmware MMU Page Catalogue");
+
+
 	/* Set the mapping context */
 	RGXWriteReg32(hPrivate, RGX_CR_MMU_CBASE_MAPPING_CONTEXT, 0);
 
@@ -523,22 +559,45 @@ static void RGXInitBIF(const void *hPrivate)
 	                      RGX_CR_MMU_CBASE_MAPPING,
 	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT,
 	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT,
-	                      (IMG_UINT32)(((sPCAddr.uiAddr
-	                      >> RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT)
-	                      << RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT)
-	                      & ~RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_CLRMSK));
-#endif /* RGX_FEATURE_SLC_VIVT */
+	                      uiPCAddr);
 
+#if defined(SUPPORT_TRUSTED_DEVICE)
+	/* Set-up MMU ID 1 mapping to the same PC used by MMU ID 0 */
+	RGXWriteReg32(hPrivate, RGX_CR_MMU_CBASE_MAPPING_CONTEXT, 1);
+	RGXWriteKernelMMUPC32(hPrivate,
+	                      RGX_CR_MMU_CBASE_MAPPING,
+	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_ALIGNSHIFT,
+	                      RGX_CR_MMU_CBASE_MAPPING_BASE_ADDR_SHIFT,
+	                      uiPCAddr);
+#endif /* SUPPORT_TRUSTED_DEVICE */
+}
+#endif
+
+#if defined(RGX_FEATURE_MIPS)
+#define RGX_INIT_BIF _RGXInitBIF_MIPS
+/*!
+*******************************************************************************
+
+ @Function      _RGXInitBIF_MIPS
+
+ @Description   Initialise RGX BIF
+
+ @Input         hPrivate : Implementation specific data
+
+ @Return        void
+
+******************************************************************************/
+static void _RGXInitBIF_MIPS(const void *hPrivate)
+{
 	/*
-	 * Trusted META boot
+	 * Trusted Firmware boot
 	 */
 #if defined(SUPPORT_TRUSTED_DEVICE)
 	RGXCommentLogPower(hPrivate, "RGXInitBIF: Trusted Device enabled");
 	RGXWriteReg32(hPrivate, RGX_CR_BIF_TRUST, RGX_CR_BIF_TRUST_ENABLE_EN);
 #endif
-
-#endif /* RGX_FEATURE_MIPS */
 }
+#endif
 
 
 #if defined(RGX_FEATURE_AXI_ACELITE)
@@ -574,6 +633,12 @@ static void RGXAXIACELiteInit(const void *hPrivate)
 	             (2U << RGX_CR_AXI_ACE_LITE_CONFIGURATION_ARCACHE_COHERENT_SHIFT) |
 	             (2U << RGX_CR_AXI_ACE_LITE_CONFIGURATION_ARCACHE_CACHE_MAINTENANCE_SHIFT);
 
+#if defined(SUPPORT_TRUSTED_DEVICE) && defined(RGX_FEATURE_SLC_VIVT)
+	RGXCommentLogPower(hPrivate, "OSID 0 and 1 are trusted");
+	ui64RegVal |= IMG_UINT64_C(0xFC)
+	              << RGX_CR_AXI_ACE_LITE_CONFIGURATION_OSID_SECURITY_SHIFT;
+#endif
+
 	RGXCommentLogPower(hPrivate, "Init AXI-ACE interface");
 	RGXWriteReg64(hPrivate, ui32RegAddr, ui64RegVal);
 }
@@ -582,7 +647,16 @@ static void RGXAXIACELiteInit(const void *hPrivate)
 
 PVRSRV_ERROR RGXStart(const void *hPrivate)
 {
+#if defined(RGX_FEATURE_META)
+	IMG_BOOL bDoFWSlaveBook = RGXDoFWSlaveBoot(hPrivate);
+#endif
 	PVRSRV_ERROR eError = PVRSRV_OK;
+
+#if defined(RGX_FEATURE_SYS_BUS_SECURE_RESET)
+	/* Disable the default sys_bus_secure protection to perform minimal setup */
+	RGXCommentLogPower(hPrivate, "RGXStart: Disable sys_bus_secure");
+	RGXWriteReg32(hPrivate, RGX_CR_SYS_BUS_SECURE, 0);
+#endif
 
 #if defined(FIX_HW_BRN_37453)
 	/* Force all clocks on*/
@@ -654,13 +728,28 @@ PVRSRV_ERROR RGXStart(const void *hPrivate)
 #endif
 
 #if defined(RGX_FEATURE_META)
-	/* Configure META to Master boot */
-	RGXCommentLogPower(hPrivate, "RGXStart: META Master boot");
-	RGXWriteReg32(hPrivate, RGX_CR_META_BOOT, RGX_CR_META_BOOT_MODE_EN);
+	if (bDoFWSlaveBook)
+	{
+		/* Configure META to Slave boot */
+		RGXCommentLogPower(hPrivate, "RGXStart: META Slave boot");
+		RGXWriteReg32(hPrivate, RGX_CR_META_BOOT, 0);
+	}
+	else
+	{
+		/* Configure META to Master boot */
+		RGXCommentLogPower(hPrivate, "RGXStart: META Master boot");
+		RGXWriteReg32(hPrivate, RGX_CR_META_BOOT, RGX_CR_META_BOOT_MODE_EN);
+	}
 #endif
 
-	/* Initialises META/MIPS wrapper */
-	RGXInitFWProcWrapper(hPrivate);
+	/*
+	 * Initialise Firmware wrapper
+	 */
+#if defined(RGX_FEATURE_META)
+	RGXInitMetaProcWrapper(hPrivate);
+#else
+	RGXInitMipsProcWrapper(hPrivate);
+#endif
 
 #if defined(RGX_FEATURE_AXI_ACELITE)
 	/* We must init the AXI-ACE interface before 1st BIF transaction */
@@ -670,7 +759,7 @@ PVRSRV_ERROR RGXStart(const void *hPrivate)
 	/*
 	 * Initialise BIF.
 	 */
-	RGXInitBIF(hPrivate);
+	RGX_INIT_BIF(hPrivate);
 
 	RGXCommentLogPower(hPrivate, "RGXStart: Take %s out of reset", RGXFW_PROCESSOR);
 
@@ -691,10 +780,25 @@ PVRSRV_ERROR RGXStart(const void *hPrivate)
 	RGXWriteReg64(hPrivate, RGX_CR_CLK_CTRL, RGX_CR_CLK_CTRL_ALL_AUTO);
 #endif
 
-	RGXCommentLogPower(hPrivate, "RGXStart: RGX Firmware Master boot Start");
+#if defined(RGX_FEATURE_META)
+	if (bDoFWSlaveBook)
+	{
+		eError = RGXIOCoherencyTest(hPrivate);
+		if (eError != PVRSRV_OK) return eError;
+
+		RGXCommentLogPower(hPrivate, "RGXStart: RGX Firmware Slave boot Start");
+		eError = RGXStartFirmware(hPrivate);
+		if (eError != PVRSRV_OK) return eError;
+	}
+	else
+#endif
+	{
+		RGXCommentLogPower(hPrivate, "RGXStart: RGX Firmware Master boot Start");
+	}
 
 	/* Enable Sys Bus security */
 #if defined(SUPPORT_TRUSTED_DEVICE)
+	RGXCommentLogPower(hPrivate, "RGXStart: Enable sys_bus_secure");
 	RGXWriteReg32(hPrivate, RGX_CR_SYS_BUS_SECURE, RGX_CR_SYS_BUS_SECURE_ENABLE_EN);
 #endif
 
@@ -824,11 +928,13 @@ PVRSRV_ERROR RGXStop(const void *hPrivate)
 #endif
 	if (eError != PVRSRV_OK) return eError;
 
+#if defined(RGX_FEATURE_SLC_BANKS) && (RGX_FEATURE_SLC_BANKS == 4)
 	eError = RGXPollReg64(hPrivate,
 	                      RGX_CR_SLC_STATUS2,
 	                      0,
 	                      RGX_CR_SLC_STATUS2_MASKFULL);
 	if (eError != PVRSRV_OK) return eError;
+#endif
 
 
 #if !defined(SUPPORT_SHARED_SLC)

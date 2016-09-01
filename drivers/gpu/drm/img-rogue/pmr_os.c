@@ -43,23 +43,28 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <asm/io.h>
 #include <asm/page.h>
 #include <linux/mm.h>
+#include <linux/dma-mapping.h>
+#if defined(CONFIG_L4_LINUX)
+#include <asm/api-l4env/api.h>
+#endif
 #include <linux/version.h>
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
+#include <linux/pfn_t.h>
+#include <linux/pfn.h>
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 
 #include "img_defs.h"
 #include "pvr_debug.h"
 #include "allocmem.h"
 #include "devicemem_server_utils.h"
-
-#if defined(SUPPORT_DRM)
-#include "pvr_drm.h"
-#endif
-
 #include "pmr.h"
 #include "pmr_os.h"
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #include "process_stats.h"
 #endif
+
+#include "kernel_compatibility.h"
 
 /*
  * x86_32:
@@ -74,7 +79,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * Other platforms:
  * Use remap_pfn_range by default because it does not issue a cache flush.
  * It is known that ARM32 benefits from this. When other platforms become
- * available it has to be investigated if this asumption holds for them as well.
+ * available it has to be investigated if this assumption holds for them as well.
  *
  * Since vm_insert_page does more precise memory accounting we have the build
  * flag PVR_MMAP_USE_VM_INSERT that forces its use. This is useful as a debug
@@ -105,7 +110,7 @@ static void MMapPMROpen(struct vm_area_struct *ps_vma)
 	 * locking down the physical addresses. */
 	PMRRefPMR(psPMR);
 
-	if (PMRLockSysPhysAddresses(psPMR, PAGE_SHIFT) != PVRSRV_OK)
+	if (PMRLockSysPhysAddresses(psPMR) != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: Could not lock down physical addresses, aborting.", __func__));
 		PMRUnrefPMR(psPMR);
@@ -115,8 +120,6 @@ static void MMapPMROpen(struct vm_area_struct *ps_vma)
 static void MMapPMRClose(struct vm_area_struct *ps_vma)
 {
 	PMR *psPMR = ps_vma->vm_private_data;
-
-	PMRLock();
 
 #if defined(PVRSRV_ENABLE_PROCESS_STATS)
 #if	defined(PVRSRV_ENABLE_MEMORY_STATS)
@@ -137,8 +140,6 @@ static void MMapPMRClose(struct vm_area_struct *ps_vma)
 
 	PMRUnlockSysPhysAddresses(psPMR);
 	PMRUnrefPMR(psPMR);
-
-	PMRUnlock();
 }
 
 /*
@@ -154,8 +155,6 @@ static int MMapVAccess(struct vm_area_struct *ps_vma, unsigned long addr,
 	size_t uiBytesCopied;
 	PVRSRV_ERROR eError;
 	int iRetVal = -EINVAL;
-
-	PMRLock();
 
 	if (write)
 	{
@@ -174,8 +173,6 @@ static int MMapVAccess(struct vm_area_struct *ps_vma, unsigned long addr,
 				       &uiBytesCopied);
 	}
 
-	PMRUnlock();
-
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "%s: Error from %s (%d)",
@@ -191,7 +188,7 @@ static int MMapVAccess(struct vm_area_struct *ps_vma, unsigned long addr,
 	return iRetVal;
 }
 
-static struct vm_operations_struct gsMMapOps =
+static const struct vm_operations_struct gsMMapOps =
 {
 	.open = &MMapPMROpen,
 	.close = &MMapPMRClose,
@@ -202,13 +199,16 @@ PVRSRV_ERROR
 OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 {
 	struct vm_area_struct *ps_vma = pOSMMapData;
+	PVRSRV_DEVICE_NODE *psDevNode = PMR_DeviceNode(psPMR);
 	PVRSRV_ERROR eError;
 	size_t uiLength;
 	IMG_DEVMEM_OFFSET_T uiOffset;
-	unsigned long uiPFN=0;
-	PMR_FLAGS_T ulPMRFlags;
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
+	pfn_t sPFN;
+#else
+	unsigned long uiPFN;
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 	IMG_UINT32 ui32CPUCacheFlags;
-	unsigned long ulNewFlags = 0;
 	pgprot_t sPageProt;
 	IMG_CPU_PHYADDR asCpuPAddr[PMR_MAX_TRANSLATION_STACK_ALLOC];
 	IMG_BOOL abValid[PMR_MAX_TRANSLATION_STACK_ALLOC];
@@ -219,7 +219,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	IMG_BOOL bMixedMap = IMG_FALSE;
 #endif
 
-	eError = PMRLockSysPhysAddresses(psPMR, PAGE_SHIFT);
+	eError = PMRLockSysPhysAddresses(psPMR);
 	if (eError != PVRSRV_OK)
 	{
 		goto e0;
@@ -232,42 +232,9 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 		goto e0;
 	}
 
-	/*
-	 * We ought to call PMR_Flags() here to check the permissions
-	 * against the requested mode, and possibly to set up the cache
-	 * control protflags
-	 */
-	ulPMRFlags = PMR_Flags(psPMR);
+	sPageProt = vm_get_page_prot(ps_vma->vm_flags);
 
-	ulNewFlags = ps_vma->vm_flags;
-#if 0
-	/* Discard user read/write request, we will pull these flags from the PMR */
-	ulNewFlags &= ~(VM_READ | VM_WRITE);
-
-	if (ulPMRFlags & PVRSRV_MEMALLOCFLAG_CPU_READABLE)
-	{
-		ulNewFlags |= VM_READ;
-	}
-	if (ulPMRFlags & PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE)
-	{
-		ulNewFlags |= VM_WRITE;
-	}
-#endif
-
-	ps_vma->vm_flags = ulNewFlags;
-
-#if defined (CONFIG_ARM64)
-	sPageProt = __pgprot_modify(ps_vma->vm_page_prot, 0, vm_get_page_prot(ulNewFlags));
-#elif defined(CONFIG_ARM)
-	sPageProt = __pgprot_modify(ps_vma->vm_page_prot, L_PTE_MT_MASK, vm_get_page_prot(ulNewFlags));
-#elif defined(CONFIG_X86)
-	sPageProt = pgprot_modify(ps_vma->vm_page_prot, vm_get_page_prot(ulNewFlags));
-#elif defined(CONFIG_METAG) || defined(CONFIG_MIPS)
-	sPageProt = vm_get_page_prot(ulNewFlags);
-#else
-#error Please add pgprot_modify equivalent for your system
-#endif
-	ui32CPUCacheFlags = DevmemCPUCacheMode(ulPMRFlags);
+	ui32CPUCacheFlags = DevmemCPUCacheMode(psDevNode, PMR_Flags(psPMR));
 	switch (ui32CPUCacheFlags)
 	{
 		case PVRSRV_MEMALLOCFLAG_CPU_UNCACHED:
@@ -292,11 +259,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	ps_vma->vm_flags |= VM_IO;
 
 /* Don't include the mapping in core dumps */
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,7,0))
 	ps_vma->vm_flags |= VM_DONTDUMP;
-#else
-	ps_vma->vm_flags |= VM_RESERVED;
-#endif
 
 	/*
 	 * Disable mremap because our nopage handler assumes all
@@ -311,7 +274,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	uiNumOfPFNs = uiLength >> PAGE_SHIFT;
 	if (uiNumOfPFNs > PMR_MAX_TRANSLATION_STACK_ALLOC)
 	{
-		psCpuPAddr = OSAllocMem(uiNumOfPFNs * sizeof(IMG_CPU_PHYADDR));
+		psCpuPAddr = OSAllocMem(uiNumOfPFNs * sizeof(*psCpuPAddr));
 		if (psCpuPAddr == NULL)
 		{
 			eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -319,7 +282,7 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 		}
 
 		/* Should allocation fail, clean-up here before exiting */
-		pbValid = OSAllocMem(uiNumOfPFNs * sizeof(IMG_BOOL));
+		pbValid = OSAllocMem(uiNumOfPFNs * sizeof(*pbValid));
 		if (pbValid == NULL)
 		{
 			eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -355,10 +318,16 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 	{
 		if (pbValid[uiOffsetIdx])
 		{
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
+			sPFN = phys_to_pfn_t(psCpuPAddr[uiOffsetIdx].uiAddr, 0);
+
+			if (!pfn_t_valid(sPFN) || page_count(pfn_t_to_page(sPFN)) == 0)
+#else
 			uiPFN = psCpuPAddr[uiOffsetIdx].uiAddr >> PAGE_SHIFT;
 			PVR_ASSERT(((IMG_UINT64)uiPFN << PAGE_SHIFT) == psCpuPAddr[uiOffsetIdx].uiAddr);
 
 			if (!pfn_valid(uiPFN) || page_count(pfn_to_page(uiPFN)) == 0)
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 			{
 				bMixedMap = IMG_TRUE;
 				break;
@@ -389,8 +358,30 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 		 */
 		if (pbValid[uiOffsetIdx])
 		{
+#if defined(CONFIG_L4_LINUX)
+			IMG_CPU_VIRTADDR pvCpuVAddr;
+
+			/* Use L4LINUX specific function, removes per-arch codepath */
+			pvCpuVAddr = l4x_phys_to_virt(psCpuPAddr[uiOffsetIdx].uiAddr);
+			if (pvCpuVAddr == NULL)
+			{
+				eError = PVRSRV_ERROR_DEVICEMEM_MAP_FAILED;
+				goto e3;
+			}
+
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
+			sPFN = phys_to_pfn_t(pvCpuVAddr, 0);
+#else
+			uiPFN = ((uintptr_t) pvCpuVAddr) >> PAGE_SHIFT;
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
+#else /* defined(CONFIG_L4_LINUX) */
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
+			sPFN = phys_to_pfn_t(psCpuPAddr[uiOffsetIdx].uiAddr, 0);
+#else
 			uiPFN = psCpuPAddr[uiOffsetIdx].uiAddr >> PAGE_SHIFT;
 			PVR_ASSERT(((IMG_UINT64)uiPFN << PAGE_SHIFT) == psCpuPAddr[uiOffsetIdx].uiAddr);
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
+#endif /* defined(CONFIG_L4_LINUX) */
 
 #if defined(PMR_OS_USE_VM_INSERT_PAGE)
 			if (bMixedMap)
@@ -399,23 +390,43 @@ OSMMapPMRGeneric(PMR *psPMR, PMR_MMAP_DATA pOSMMapData)
 				 * This path is just for debugging. It should be
 				 * equivalent to the remap_pfn_range() path.
 				 */
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
 				iStatus = vm_insert_mixed(ps_vma,
-							  ps_vma->vm_start + uiOffset,
-							  uiPFN);
+				                          ps_vma->vm_start + uiOffset,
+				                          sPFN);
+#else
+				iStatus = vm_insert_mixed(ps_vma,
+				                          ps_vma->vm_start + uiOffset,
+				                          uiPFN);
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 			}
 			else
 			{
 				/* Since kernel 3.7 this sets VM_MIXEDMAP internally */
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
 				iStatus = vm_insert_page(ps_vma,
-							 ps_vma->vm_start + uiOffset,
-							 pfn_to_page(uiPFN));
+				                         ps_vma->vm_start + uiOffset,
+				                         pfn_t_to_page(sPFN));
+#else
+				iStatus = vm_insert_page(ps_vma,
+				                         ps_vma->vm_start + uiOffset,
+				                         pfn_to_page(uiPFN));
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 			}
 #else
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0))
 			iStatus = remap_pfn_range(ps_vma,
-						  ps_vma->vm_start + uiOffset,
-						  uiPFN,
-						  uiNumContiguousBytes,
-						  ps_vma->vm_page_prot);
+			                          ps_vma->vm_start + uiOffset,
+			                          pfn_t_to_pfn(sPFN),
+			                          uiNumContiguousBytes,
+			                          ps_vma->vm_page_prot);
+#else
+			iStatus = remap_pfn_range(ps_vma,
+			                          ps_vma->vm_start + uiOffset,
+			                          uiPFN,
+			                          uiNumContiguousBytes,
+			                          ps_vma->vm_page_prot);
+#endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 5, 0)) */
 #endif  /* PMR_OS_USE_VM_INSERT_PAGE */
 
 			PVR_ASSERT(iStatus == 0);

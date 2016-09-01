@@ -63,6 +63,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "lock.h"
 
+#if defined(SUPPORT_DEVICEMEMHISTORY_BRIDGE)
+
 
 
 /* ***************************************************************************
@@ -83,7 +85,7 @@ PVRSRVBridgeDevicememHistoryMap(IMG_UINT32 ui32DispatchTableEntry,
 
 	
 	{
-		uiTextInt = OSAllocMemNoStats(DEVICEMEM_HISTORY_TEXT_BUFSZ * sizeof(IMG_CHAR));
+		uiTextInt = OSAllocZMemNoStats(DEVICEMEM_HISTORY_TEXT_BUFSZ * sizeof(IMG_CHAR));
 		if (!uiTextInt)
 		{
 			psDevicememHistoryMapOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -103,7 +105,6 @@ PVRSRVBridgeDevicememHistoryMap(IMG_UINT32 ui32DispatchTableEntry,
 			}
 
 
-
 	psDevicememHistoryMapOUT->eError =
 		DevicememHistoryMapKM(
 					psDevicememHistoryMapIN->sDevVAddr,
@@ -114,11 +115,14 @@ PVRSRVBridgeDevicememHistoryMap(IMG_UINT32 ui32DispatchTableEntry,
 
 
 DevicememHistoryMap_exit:
+
+
 	if (uiTextInt)
 		OSFreeMemNoStats(uiTextInt);
 
 	return 0;
 }
+
 
 static IMG_INT
 PVRSRVBridgeDevicememHistoryUnmap(IMG_UINT32 ui32DispatchTableEntry,
@@ -134,7 +138,7 @@ PVRSRVBridgeDevicememHistoryUnmap(IMG_UINT32 ui32DispatchTableEntry,
 
 	
 	{
-		uiTextInt = OSAllocMemNoStats(DEVICEMEM_HISTORY_TEXT_BUFSZ * sizeof(IMG_CHAR));
+		uiTextInt = OSAllocZMemNoStats(DEVICEMEM_HISTORY_TEXT_BUFSZ * sizeof(IMG_CHAR));
 		if (!uiTextInt)
 		{
 			psDevicememHistoryUnmapOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -154,7 +158,6 @@ PVRSRVBridgeDevicememHistoryUnmap(IMG_UINT32 ui32DispatchTableEntry,
 			}
 
 
-
 	psDevicememHistoryUnmapOUT->eError =
 		DevicememHistoryUnmapKM(
 					psDevicememHistoryUnmapIN->sDevVAddr,
@@ -165,11 +168,14 @@ PVRSRVBridgeDevicememHistoryUnmap(IMG_UINT32 ui32DispatchTableEntry,
 
 
 DevicememHistoryUnmap_exit:
+
+
 	if (uiTextInt)
 		OSFreeMemNoStats(uiTextInt);
 
 	return 0;
 }
+
 
 
 
@@ -179,7 +185,9 @@ DevicememHistoryUnmap_exit:
 
 static POS_LOCK pDEVICEMEMHISTORYBridgeLock;
 static IMG_BOOL bUseLock = IMG_TRUE;
+#endif /* SUPPORT_DEVICEMEMHISTORY_BRIDGE */
 
+#if defined(SUPPORT_DEVICEMEMHISTORY_BRIDGE)
 PVRSRV_ERROR InitDEVICEMEMHISTORYBridge(void);
 PVRSRV_ERROR DeinitDEVICEMEMHISTORYBridge(void);
 
@@ -208,4 +216,14 @@ PVRSRV_ERROR DeinitDEVICEMEMHISTORYBridge(void)
 	PVR_LOGR_IF_ERROR(OSLockDestroy(pDEVICEMEMHISTORYBridgeLock), "OSLockDestroy");
 	return PVRSRV_OK;
 }
+#else /* SUPPORT_DEVICEMEMHISTORY_BRIDGE */
+/* This bridge is conditional on SUPPORT_DEVICEMEMHISTORY_BRIDGE - when not defined,
+ * do not populate the dispatch table with its functions
+ */
+#define InitDEVICEMEMHISTORYBridge() \
+	PVRSRV_OK
 
+#define DeinitDEVICEMEMHISTORYBridge() \
+	PVRSRV_OK
+
+#endif /* SUPPORT_DEVICEMEMHISTORY_BRIDGE */

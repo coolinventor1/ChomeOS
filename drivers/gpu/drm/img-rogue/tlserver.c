@@ -50,6 +50,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "connection_server.h"
 #include "allocmem.h"
+#include "devicemem.h"
 
 #include "tlintern.h"
 #include "tlserver.h"
@@ -264,6 +265,30 @@ TLServerCloseStreamKM(PTL_STREAM_DESC psSD)
 }
 
 PVRSRV_ERROR
+TLServerDiscoverStreamsKM(IMG_CHAR *pszNamePattern,
+                          IMG_UINT32 ui32Max,
+                          IMG_UINT32 *pui32Streams,
+                          IMG_UINT32 *pui32NumFound)
+{
+	if (*pszNamePattern == '\0')
+		return PVRSRV_ERROR_INVALID_PARAMS;
+
+	// Sanity check, quick exit if there are no streams
+	if (TLGGD()->psHead == NULL)
+	{
+		*pui32NumFound = 0;
+		return PVRSRV_OK;
+	}
+
+	OSLockAcquire(TLGGD()->hTLGDLock);
+	*pui32NumFound = TLDiscoverStreamNodes(pszNamePattern, pui32Streams,
+	                                       ui32Max);
+	OSLockRelease(TLGGD()->hTLGDLock);
+
+	return PVRSRV_OK;
+}
+
+PVRSRV_ERROR
 TLServerAcquireDataKM(PTL_STREAM_DESC psSD,
 		   	   		  IMG_UINT32*	  puiReadOffset,
 		   	   		  IMG_UINT32* 	  puiReadLen)
@@ -318,7 +343,12 @@ TLServerAcquireDataKM(PTL_STREAM_DESC psSD,
 				 * Indefinitely as we want the user mode application to have a
 				 * chance to break out and end if it needs to, so we return the
 				 * time out error code. */
+				PVR_DPF((PVR_DBG_VERBOSE, "TL Server timed out"));
 				PVR_DPF_RETURN_RC(eError);
+			}
+			else
+			{
+				PVR_DPF((PVR_DBG_VERBOSE, "TL Server signaled"));
 			}
 		}
 	}

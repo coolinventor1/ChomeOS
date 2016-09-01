@@ -75,12 +75,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "power.h"
 
 #include <linux/device.h>
-#if defined(LDM_PLATFORM)
-#include <linux/platform_device.h>
-#define DEVICE_STRUCT platform_device
-#elif defined(LDM_PCI)
-#define DEVICE_STRUCT pci_dev
-#include <linux/pci.h>
+
+#if !defined(CHROMIUMOS_WORKAROUNDS_KERNEL318)
+#define dev_pm_opp_of_add_table of_init_opp_table
+#define dev_pm_opp_of_remove_table of_free_opp_table
 #endif
 
 static PVRSRV_DEVICE_NODE* gpsDeviceNode = NULL;
@@ -93,6 +91,11 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 	RGX_TIMING_INFORMATION	*psRGXTimingInfo = psRGXData->psRGXTimingInfo;
 	IMG_UINT32		ui32Freq, ui32CurFreq, ui32Volt;
 	struct OPP_STRUCT	*opp;
+
+	if (!psDVFSDevice->bEnabled)
+	{
+		return 0;
+	}
 
 	rcu_read_lock();
 	opp = devfreq_recommended_opp(dev, requested_freq, flags);
@@ -113,12 +116,8 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 		return 0;
 	}
 
-	if (!psDVFSDevice->bEnabled)
-	{
-		return 0;
-	}
-
-	PVRSRVDevicePreClockSpeedChange(0, psDVFSDeviceCfg->bIdleReq, NULL);
+	PVRSRVDevicePreClockSpeedChange(gpsDeviceNode, psDVFSDeviceCfg->bIdleReq,
+									NULL);
 
 	/* Increasing frequency, change voltage first */
 	if (ui32Freq > ui32CurFreq)
@@ -136,7 +135,8 @@ static IMG_INT32 devfreq_target(struct device *dev, long unsigned *requested_fre
 
 	psRGXTimingInfo->ui32CoreClockSpeed = ui32Freq;
 
-	PVRSRVDevicePostClockSpeedChange(0, psDVFSDeviceCfg->bIdleReq, NULL);
+	PVRSRVDevicePostClockSpeedChange(gpsDeviceNode, psDVFSDeviceCfg->bIdleReq,
+									 NULL);
 
 	return 0;
 }
@@ -318,6 +318,13 @@ static int RegisterCoolingDevice(struct device *dev,
 	struct device_node *of_node;
 	int err = 0;
 
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	/* Not supported in GuestOS drivers */
+	PVR_UNREFERENCED_PARAMETER(dev);
+	PVR_UNREFERENCED_PARAMETER(psDVFSDevice);
+	PVR_UNREFERENCED_PARAMETER(powerOps);
+	PVR_UNREFERENCED_PARAMETER(of_node);
+#else
 	if (!powerOps)
 	{
 		dev_info(dev, "Cooling: power ops not registered, not enabling cooling");
@@ -336,47 +343,38 @@ static int RegisterCoolingDevice(struct device *dev,
 	}
 
 	of_node_put(of_node);
+#endif
+
 	return err;
 }
 #endif
 
 #define TO_IMG_ERR(err) ((err == -EPROBE_DEFER) ? PVRSRV_ERROR_PROBE_DEFER : PVRSRV_ERROR_INIT_FAILURE)
 
-PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
+PVRSRV_ERROR InitDVFS(PVRSRV_DEVICE_NODE *psDeviceNode)
 {
 	IMG_DVFS_DEVICE        *psDVFSDevice = NULL;
 	IMG_DVFS_DEVICE_CFG    *psDVFSDeviceCfg = NULL;
 	IMG_DVFS_GOVERNOR_CFG  *psDVFSGovernorCfg = NULL;
 	RGX_TIMING_INFORMATION *psRGXTimingInfo = NULL;
-	struct DEVICE_STRUCT   *psLDMDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device          *psDev = &psLDMDev->dev;
+	struct device          *psDev = psDeviceNode->psDevConfig->pvOSDevice;
 	unsigned long           min_freq = 0, max_freq = 0, min_volt = 0;
 	PVRSRV_ERROR            eError;
-	int                     i, err;
+	int                     err;
 
-	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
+	if (gpsDeviceNode)
 	{
-		PVRSRV_DEVICE_NODE* psDeviceNode = psPVRSRVData->apsRegisteredDevNodes[i];
-
-		if (psDeviceNode && 
-			psDeviceNode->psDevConfig &&
-			psDeviceNode->psDevConfig->eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
-		{
-			RGX_DATA *psRGXData = (RGX_DATA*) psDeviceNode->psDevConfig->hDevData;
-
-			gpsDeviceNode = psDeviceNode;
-			psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-			psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
-			psDVFSGovernorCfg = &psDeviceNode->psDevConfig->sDVFS.sDVFSGovernorCfg;
-			psRGXTimingInfo = psRGXData->psRGXTimingInfo;
-		}
-	}
-
-	if (gpsDeviceNode == NULL)
-	{
-		PVR_DPF((PVR_DBG_ERROR, "Failed to find RGX device"));
+		PVR_DPF((PVR_DBG_ERROR,
+				 "DVFS already initialised for device node %p",
+				 gpsDeviceNode));
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
+
+	gpsDeviceNode = psDeviceNode;
+	psDVFSDevice = &psDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	psDVFSDeviceCfg = &psDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+	psDVFSGovernorCfg = &psDeviceNode->psDevConfig->sDVFS.sDVFSGovernorCfg;
+	psRGXTimingInfo = ((RGX_DATA *)psDeviceNode->psDevConfig->hDevData)->psRGXTimingInfo;
 
 	eError = RGXRegisterGpuUtilStats(&psDVFSDevice->hGpuUtilUserDVFS);
 	if (eError != PVRSRV_OK) {
@@ -475,16 +473,17 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	return PVRSRV_OK;
 
 err_exit:
-	DeinitDVFS(psPVRSRVData, hDevice);
+	DeinitDVFS(psDeviceNode);
 	return eError;
 }
 
-void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
+void DeinitDVFS(PVRSRV_DEVICE_NODE *psDeviceNode)
 {
-	IMG_DVFS_DEVICE      *psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
-	struct DEVICE_STRUCT *psPlatDev = (struct DEVICE_STRUCT *) hDevice;
-	struct device        *psDev = &psPlatDev->dev;
+	IMG_DVFS_DEVICE      *psDVFSDevice = &psDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
+	struct device        *psDev = psDeviceNode->psDevConfig->pvOSDevice;
 	IMG_INT32            i32Error;
+
+	PVR_ASSERT(psDeviceNode == gpsDeviceNode);
 
 	if (!psDVFSDevice)
 		return;
@@ -540,7 +539,12 @@ PVRSRV_ERROR ResumeDVFS(void)
 {
 	IMG_DVFS_DEVICE		*psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
 
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	/* Not supported in GuestOS drivers */
+	psDVFSDevice->bEnabled = IMG_FALSE;
+#else
 	psDVFSDevice->bEnabled = IMG_TRUE;
+#endif
 
 	return PVRSRV_OK;
 }

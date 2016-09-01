@@ -98,7 +98,7 @@ struct _RGX_CLIENT_CCB_ {
    The first string being used as comment when allocating ClientCCB for the given requestor, the second for CCBControl
    structure, and the 3rd one for use in PDUMP comments. The number of tuples in the table must adhere to the following
    build assert. */
-IMG_PCHAR aszCCBRequestors[][3] =
+IMG_CHAR *const aszCCBRequestors[][3] =
 {
 #define REQUESTOR_STRING(prefix,req) #prefix ":" #req
 #define FORM_REQUESTOR_TUPLE(req) { REQUESTOR_STRING(FwClientCCB,req), REQUESTOR_STRING(FwClientCCBControl,req), #req },
@@ -106,7 +106,7 @@ IMG_PCHAR aszCCBRequestors[][3] =
 #undef FORM_REQUESTOR_TUPLE
 };
 /* The number of tuples in the above table is always equal to those provided in the RGX_CCB_REQUESTORS X macro list.
-   In an event of change in value of DPX_MAX_RAY_CONTEXTS to say 'n', appropriate entry/entries upto FC[n-1] must be added to
+   In an event of change in value of DPX_MAX_RAY_CONTEXTS to say 'n', appropriate entry/entries up to FC[n-1] must be added to
    the RGX_CCB_REQUESTORS list. */
 static_assert((sizeof(aszCCBRequestors)/(3*sizeof(aszCCBRequestors[0][0]))) == (REQ_TYPE_FIXED_COUNT + DPX_MAX_RAY_CONTEXTS + 1),
 			  "Mismatch between aszCCBRequestors table and DPX_MAX_RAY_CONTEXTS");
@@ -862,6 +862,7 @@ PVRSRV_ERROR RGXCmdHelperInitCmdCCB(RGX_CLIENT_CCB 			*psClientCCB,
                                     IMG_UINT32              ui32ExtJobRef,
                                     IMG_UINT32              ui32IntJobRef,
                                     IMG_BOOL				bPDumpContinuous,
+                                    PRGXFWIF_WORKLOAD_DATA	*psWorkloadDataFWAddr,
                                     IMG_CHAR				*pszCommandName,
                                     RGX_CCB_CMD_HELPER_DATA	*psCmdHelperData)
 {
@@ -907,7 +908,15 @@ PVRSRV_ERROR RGXCmdHelperInitCmdCCB(RGX_CLIENT_CCB 			*psClientCCB,
 	psCmdHelperData->ui32PreTimeStampCmdSize = 0;
 	psCmdHelperData->ui32PostTimeStampCmdSize = 0;
 	psCmdHelperData->ui32RMWUFOCmdSize = 0;
+	psCmdHelperData->sWorkloadDataFWAddr.ui32Addr = 0;
 
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+	/* Workload Data added */
+	if(psWorkloadDataFWAddr != NULL)
+	{
+		psCmdHelperData->sWorkloadDataFWAddr = *psWorkloadDataFWAddr;
+	}
+#endif
 
 	if (ppPreAddr && (ppPreAddr->ui32Addr != 0))
 	{
@@ -1087,6 +1096,7 @@ PVRSRV_ERROR RGXCmdHelperAcquireCmdCCB(IMG_UINT32 ui32CmdCount,
 			psHeader->ui32CmdSize = psCmdHelperData->ui32FenceCmdSize - sizeof(RGXFWIF_CCB_CMD_HEADER);
 			psHeader->ui32ExtJobRef = psCmdHelperData->ui32ExtJobRef;
 			psHeader->ui32IntJobRef = psCmdHelperData->ui32IntJobRef;
+			psHeader->sWorkloadDataFWAddr.ui32Addr = 0;
 			pui8CmdPtr += sizeof(RGXFWIF_CCB_CMD_HEADER);
 
 			/* Fill in the client fences */
@@ -1138,16 +1148,21 @@ PVRSRV_ERROR RGXCmdHelperAcquireCmdCCB(IMG_UINT32 ui32CmdCount,
 			psHeader->ui32CmdSize = psCmdHelperData->ui32DMCmdSize - sizeof(RGXFWIF_CCB_CMD_HEADER);
 			psHeader->ui32ExtJobRef = psCmdHelperData->ui32ExtJobRef;
 			psHeader->ui32IntJobRef = psCmdHelperData->ui32IntJobRef;
+			psHeader->sWorkloadDataFWAddr.ui32Addr = 0;
 
-
+#if defined(SUPPORT_WORKLOAD_ESTIMATION)
+			if(psCmdHelperData->eType == RGXFWIF_CCB_CMD_TYPE_TA
+			   || psCmdHelperData->eType == RGXFWIF_CCB_CMD_TYPE_3D)
+			{
+				psHeader->sWorkloadDataFWAddr = psCmdHelperData->sWorkloadDataFWAddr;
+			}
+#endif
 			pui8CmdPtr += sizeof(RGXFWIF_CCB_CMD_HEADER);
 
 
 			OSMemCopy(pui8CmdPtr, psCmdHelperData->pui8DMCmd, psCmdHelperData->ui32CmdSize);
 			pui8CmdPtr += psCmdHelperData->ui32CmdSize;
 		}
-
-
 
 		if (psCmdHelperData->ui32PostTimeStampCmdSize != 0)
 		{
@@ -1167,6 +1182,7 @@ PVRSRV_ERROR RGXCmdHelperAcquireCmdCCB(IMG_UINT32 ui32CmdCount,
 			psHeader->ui32CmdSize = psCmdHelperData->ui32RMWUFOCmdSize - sizeof(RGXFWIF_CCB_CMD_HEADER);
 			psHeader->ui32ExtJobRef = psCmdHelperData->ui32ExtJobRef;
 			psHeader->ui32IntJobRef = psCmdHelperData->ui32IntJobRef;
+			psHeader->sWorkloadDataFWAddr.ui32Addr = 0;
 			pui8CmdPtr += sizeof(RGXFWIF_CCB_CMD_HEADER);
 
 			psUFO = (RGXFWIF_UFO *) pui8CmdPtr;
@@ -1193,6 +1209,7 @@ PVRSRV_ERROR RGXCmdHelperAcquireCmdCCB(IMG_UINT32 ui32CmdCount,
 			psHeader->ui32CmdSize = psCmdHelperData->ui32UpdateCmdSize - sizeof(RGXFWIF_CCB_CMD_HEADER);
 			psHeader->ui32ExtJobRef = psCmdHelperData->ui32ExtJobRef;
 			psHeader->ui32IntJobRef = psCmdHelperData->ui32IntJobRef;
+			psHeader->sWorkloadDataFWAddr.ui32Addr = 0;
 			pui8CmdPtr += sizeof(RGXFWIF_CCB_CMD_HEADER);
 
 			/* Fill in the client updates */
@@ -1229,7 +1246,8 @@ PVRSRV_ERROR RGXCmdHelperAcquireCmdCCB(IMG_UINT32 ui32CmdCount,
 			psHeader->ui32CmdSize = psCmdHelperData->ui32UnfencedUpdateCmdSize - sizeof(RGXFWIF_CCB_CMD_HEADER);
 			psHeader->ui32ExtJobRef = psCmdHelperData->ui32ExtJobRef;
 			psHeader->ui32IntJobRef = psCmdHelperData->ui32IntJobRef;
-		
+			psHeader->sWorkloadDataFWAddr.ui32Addr = 0;
+
 			/* jump over the header */
 			psCmdHelperData->pui8ServerUnfencedUpdateStart = ((IMG_UINT8*) psHeader) + sizeof(RGXFWIF_CCB_CMD_HEADER);
 		}
@@ -1299,6 +1317,7 @@ void RGXCmdHelperReleaseCmdCCB(IMG_UINT32 ui32CmdCount,
 			RGXFWIF_UFO *psUFOPtr;
 			IMG_UINT32 ui32UpdateValue;
 			IMG_UINT32 ui32FenceValue;
+			IMG_UINT32 ui32SyncAddr;
 			PVRSRV_ERROR eError;
 			IMG_BOOL bFence = ((psCmdHelperData->paui32ServerSyncFlags[j] & PVRSRV_CLIENT_SYNC_PRIM_OP_CHECK)!=0)?IMG_TRUE:IMG_FALSE;
 			IMG_BOOL bUpdate = ((psCmdHelperData->paui32ServerSyncFlags[j] & PVRSRV_CLIENT_SYNC_PRIM_OP_UPDATE)!=0)?IMG_TRUE:IMG_FALSE;
@@ -1318,12 +1337,20 @@ void RGXCmdHelperReleaseCmdCCB(IMG_UINT32 ui32CmdCount,
 				which ensures the client is playing ball) the filling in of the fence
 				is unconditional.
 			*/
+			eError = ServerSyncGetFWAddr(psCmdHelperData->papsServerSyncs[j], &ui32SyncAddr);
+			if (PVRSRV_OK != eError)
+			{
+				PVR_DPF((PVR_DBG_ERROR,
+					"%s: Failed to read Server Sync FW address (%d)",
+					__FUNCTION__, eError));
+				PVR_ASSERT(eError == PVRSRV_OK);
+			}
 			if (bFence)
 			{
 				PVR_ASSERT(pui8ServerFenceStart != 0);
 
 				psUFOPtr = (RGXFWIF_UFO *) pui8ServerFenceStart;
-				psUFOPtr->puiAddrUFO.ui32Addr = ServerSyncGetFWAddr(psCmdHelperData->papsServerSyncs[j]);
+				psUFOPtr->puiAddrUFO.ui32Addr = ui32SyncAddr;
 				psUFOPtr->ui32Value = ui32FenceValue;
 				pui8ServerFenceStart += sizeof(RGXFWIF_UFO);
 
@@ -1346,7 +1373,7 @@ void RGXCmdHelperReleaseCmdCCB(IMG_UINT32 ui32CmdCount,
 					PVR_ASSERT(pui8ServerUnfencedUpdateStart != 0);
 
 					psUFOPtr = (RGXFWIF_UFO *) pui8ServerUnfencedUpdateStart;
-					psUFOPtr->puiAddrUFO.ui32Addr = ServerSyncGetFWAddr(psCmdHelperData->papsServerSyncs[j]);
+					psUFOPtr->puiAddrUFO.ui32Addr = ui32SyncAddr;
 					psUFOPtr->ui32Value = ui32UpdateValue;
 					pui8ServerUnfencedUpdateStart += sizeof(RGXFWIF_UFO);
 				}
@@ -1356,7 +1383,7 @@ void RGXCmdHelperReleaseCmdCCB(IMG_UINT32 ui32CmdCount,
 					PVR_ASSERT(pui8ServerUpdateStart != 0);
 
 					psUFOPtr = (RGXFWIF_UFO *) pui8ServerUpdateStart;
-					psUFOPtr->puiAddrUFO.ui32Addr = ServerSyncGetFWAddr(psCmdHelperData->papsServerSyncs[j]);
+					psUFOPtr->puiAddrUFO.ui32Addr = ui32SyncAddr;
 					psUFOPtr->ui32Value = ui32UpdateValue;
 					pui8ServerUpdateStart += sizeof(RGXFWIF_UFO);
 				}
@@ -1481,42 +1508,39 @@ IMG_UINT32 RGXCmdHelperGetCommandSize(IMG_UINT32              ui32CmdCount,
 
 static const char *_CCBCmdTypename(RGXFWIF_CCB_CMD_TYPE cmdType)
 {
-	static const char *aCCBCmdName[20] = { "TA", "3D", "CDM", "TQ_3D", "TQ_2D",
-										   "3D_PR", "NULL", "SHG", "RTU", "RTU_FC",
-										   "PRE_TIMESTAMP",
-										   "FENCE", "UPDATE", "RMW_UPDATE",
-										   "FENCE_PR", "PRIORITY",
-										   "POST_TIMESTAMP", "UNFENCED_UPDATE",
-										   "UNFENCED_RMW_UPDATE", "PADDING"};
-	IMG_UINT32	cmdStrIdx = 19;
-
-	PVR_ASSERT( (cmdType == RGXFWIF_CCB_CMD_TYPE_TA)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_3D)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_CDM)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_TQ_3D)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_TQ_2D)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_3D_PR)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_NULL)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_SHG)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_RTU)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_RTU_FC)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_PRE_TIMESTAMP)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_POST_TIMESTAMP)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_FENCE)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_UPDATE)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_RMW_UPDATE)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_FENCE_PR)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_PRIORITY)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_UNFENCED_UPDATE)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_UNFENCED_RMW_UPDATE)
-	            || (cmdType == RGXFWIF_CCB_CMD_TYPE_PADDING));
-
-	if( cmdType !=  RGXFWIF_CCB_CMD_TYPE_PADDING)
+	switch (cmdType)
 	{
-		cmdStrIdx = ((IMG_UINT32)cmdType & ~RGX_CCB_TYPE_TASK) - (RGXFWIF_CCB_CMD_TYPE_TA & ~RGX_CCB_TYPE_TASK);
-	}
+		case RGXFWIF_CCB_CMD_TYPE_TA: return "TA";
+		case RGXFWIF_CCB_CMD_TYPE_3D: return "3D";
+		case RGXFWIF_CCB_CMD_TYPE_CDM: return "CDM";
+		case RGXFWIF_CCB_CMD_TYPE_TQ_3D: return "TQ_3D";
+		case RGXFWIF_CCB_CMD_TYPE_TQ_2D: return "TQ_2D";
+		case RGXFWIF_CCB_CMD_TYPE_3D_PR: return "3D_PR";
+		case RGXFWIF_CCB_CMD_TYPE_NULL: return "NULL";
+		case RGXFWIF_CCB_CMD_TYPE_SHG: return "SHG";
+		case RGXFWIF_CCB_CMD_TYPE_RTU: return "RTU";
+		case RGXFWIF_CCB_CMD_TYPE_RTU_FC: return "RTU_FC";
+		case RGXFWIF_CCB_CMD_TYPE_PRE_TIMESTAMP: return "PRE_TIMESTAMP";
+		case RGXFWIF_CCB_CMD_TYPE_TQ_TDM: return "TQ_TDM";
 
-	return aCCBCmdName[cmdStrIdx];
+		case RGXFWIF_CCB_CMD_TYPE_FENCE: return "FENCE";
+		case RGXFWIF_CCB_CMD_TYPE_UPDATE: return "UPDATE";
+		case RGXFWIF_CCB_CMD_TYPE_RMW_UPDATE: return "RMW_UPDATE";
+		case RGXFWIF_CCB_CMD_TYPE_FENCE_PR: return "FENCE_PR";
+		case RGXFWIF_CCB_CMD_TYPE_PRIORITY: return "PRIORITY";
+
+		case RGXFWIF_CCB_CMD_TYPE_POST_TIMESTAMP: return "POST_TIMESTAMP";
+		case RGXFWIF_CCB_CMD_TYPE_UNFENCED_UPDATE: return "UNFENCED_UPDATE";
+		case RGXFWIF_CCB_CMD_TYPE_UNFENCED_RMW_UPDATE: return "UNFENCED_RMW_UPDATE";
+
+		case RGXFWIF_CCB_CMD_TYPE_PADDING: return "PADDING";
+
+		default:
+			PVR_ASSERT(IMG_FALSE);
+		break;
+	}
+	
+	return "INVALID";
 }
 
 PVRSRV_ERROR CheckForStalledCCB(RGX_CLIENT_CCB  *psCurrentClientCCB)
@@ -1568,12 +1592,13 @@ PVRSRV_ERROR CheckForStalledCCB(RGX_CLIENT_CCB  *psCurrentClientCCB)
 }
 
 #if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING) || defined(PVRSRV_ENABLE_FULL_CCB_DUMP)
-void DumpCCB(
-	PRGXFWIF_FWCOMMONCONTEXT sFWCommonContext,
-	RGX_CLIENT_CCB  *psCurrentClientCCB,
-	DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
-	void *pvDumpDebugFile)
+void DumpCCB(PVRSRV_RGXDEV_INFO *psDevInfo,
+			PRGXFWIF_FWCOMMONCONTEXT sFWCommonContext,
+			RGX_CLIENT_CCB  *psCurrentClientCCB,
+			DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf,
+			void *pvDumpDebugFile)
 {
+	PVRSRV_DEVICE_NODE *psDeviceNode = psDevInfo->psDeviceNode;
 	volatile RGXFWIF_CCCB_CTL *psClientCCBCtrl = psCurrentClientCCB->psClientCCBCtrl;
 	IMG_UINT8 *pui8ClientCCBBuff = psCurrentClientCCB->pui8ClientCCB;
 	IMG_UINT32 ui32Offset = psClientCCBCtrl->ui32ReadOffset;
@@ -1627,7 +1652,8 @@ void DumpCCB(
 				{
 					bLastUFO = (ui32NoOfUpdates-1 == i)? IMG_TRUE: IMG_FALSE;
 #if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING)
-					SyncRecordLookup(psUFOPtr->puiAddrUFO.ui32Addr, pszSyncInfo, CCB_SYNC_INFO_LEN);
+					SyncRecordLookup(psDeviceNode, psUFOPtr->puiAddrUFO.ui32Addr,
+									 pszSyncInfo, CCB_SYNC_INFO_LEN);
 #endif
 					PVR_DUMPDEBUG_LOG("  %s  %s--Addr:0x%08x Val=0x%08x %s",
 						bLastCommand? " ": "|",
@@ -1646,7 +1672,8 @@ void DumpCCB(
 				{
 					bLastUFO = (ui32NoOfUpdates-1 == i)? IMG_TRUE: IMG_FALSE;
 #if defined(PVRSRV_ENABLE_FULL_SYNC_TRACKING)
-					SyncRecordLookup(psUFOPtr->puiAddrUFO.ui32Addr, pszSyncInfo, CCB_SYNC_INFO_LEN);
+					SyncRecordLookup(psDeviceNode, psUFOPtr->puiAddrUFO.ui32Addr,
+									 pszSyncInfo, CCB_SYNC_INFO_LEN);
 #endif
 					PVR_DUMPDEBUG_LOG("  %s  %s--Addr:0x%08x Val++ %s",
 						bLastCommand? " ": "|",

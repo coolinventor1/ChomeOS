@@ -312,7 +312,9 @@ DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
                    PVRSRV_DEVICE_NODE *psDeviceNode,
                    IMG_BOOL bKernelMemoryCtx,
                    DEVMEMINT_CTX **ppsDevmemCtxPtr,
-                   IMG_HANDLE *hPrivData)
+                   IMG_HANDLE *hPrivData,
+				   IMG_UINT32 *ui32CPUCacheLineSize
+                   )
 {
 	PVRSRV_ERROR eError;
 	DEVMEMINT_CTX *psDevmemCtx;
@@ -370,6 +372,9 @@ DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
 	*hPrivData = hPrivDataInt;
 	*ppsDevmemCtxPtr = psDevmemCtx;
 
+	/* Pass the CPU cache line size through the bridge to the user mode as it can't be queried in user mode.*/
+    *ui32CPUCacheLineSize = OSCPUCacheAttributeSize(PVR_DCACHE_LINE_SIZE);
+
 	return PVRSRV_OK;
 
 fail_register:
@@ -379,30 +384,6 @@ fail_mmucontext:
 fail_alloc:
     PVR_ASSERT(eError != PVRSRV_OK);
     return eError;
-}
-
-/*************************************************************************/ /*!
-@Function       DevmemIntCtxCreateCLS
-@Description    Creates and initialises a device memory context.
-@Return         valid Device Memory context handle - Success
-                PVRSRV_ERROR failure code
-*/ /**************************************************************************/
-PVRSRV_ERROR
-DevmemIntCtxCreateCLS(CONNECTION_DATA *psConnection,
-                      PVRSRV_DEVICE_NODE *psDeviceNode,
-                      IMG_BOOL bKernelMemoryCtx,
-                      DEVMEMINT_CTX **ppsDevmemCtxPtr,
-                      IMG_HANDLE *hPrivData,
-                      IMG_UINT32 *pui32CPUCacheLineSize)
-{
-	/* Pass the CPU cache line size through the bridge to the user mode as it can't be queried in user mode.*/
-	*pui32CPUCacheLineSize = OSCPUCacheAttributeSize(PVR_DCACHE_LINE_SIZE);
-
-	return DevmemIntCtxCreate(psConnection,
-	                          psDeviceNode,
-	                          bKernelMemoryCtx,
-	                          ppsDevmemCtxPtr,
-	                          hPrivData);
 }
 
 /*************************************************************************/ /*!
@@ -624,8 +605,7 @@ DevmemIntMapPMR(DEVMEMINT_HEAP *psDevmemHeap,
     ui32NumDevPages = 0xffffffffU & ( ( (uiAllocationSize - 1) >> uiLog2Contiguity) + 1);
     PVR_ASSERT(ui32NumDevPages << uiLog2Contiguity == uiAllocationSize);
 
-    eError = PMRLockSysPhysAddresses(psPMR,
-                                     uiLog2Contiguity);
+    eError = PMRLockSysPhysAddresses(psPMR);
     if (eError != PVRSRV_OK)
 	{
         goto e2;
@@ -647,11 +627,11 @@ DevmemIntMapPMR(DEVMEMINT_HEAP *psDevmemHeap,
 			 * As the allocation fails we need to fail the map request and
 			 * return appropriate error
 			 *
-			 * Wondering if we do dummy allocation first and then physically lock pages later.
-			 * But on further thought failure of dummy allocation has lesser chance than
-			 * failing of physically locking down of the pages.
-			 * Hence we unlock the locked pages if dummy allocation fails. yes this is 
-			 * time consuming but very unlikely to occur */
+			 * Allocation of dummy page is done after locking the pages for PMR physically
+			 * By implementing this way, the best case path of dummy page being most likely to be
+			 * allocated after physically locking down pages, is considered.
+			 * If the dummy page allocation fails, we do unlock the physical address and the impact
+			 * is a bit more in on demand mode of operation */
 			eError = DevmemIntAllocDummyPage(psDevmemHeap);
 			if(PVRSRV_OK != eError)
 			{
@@ -729,21 +709,22 @@ PVRSRV_ERROR
 DevmemIntUnmapPMR(DEVMEMINT_MAPPING *psMapping)
 {
     PVRSRV_ERROR eError;
-    DEVMEMINT_HEAP *psDevmemHeap;
+    DEVMEMINT_HEAP *psDevmemHeap = psMapping->psReservation->psDevmemHeap;
     /* device virtual address of start of allocation */
     IMG_DEV_VIRTADDR sAllocationDevVAddr;
     /* number of pages (device pages) that allocation spans */
     IMG_UINT32 ui32NumDevPages;
     IMG_BOOL bIsSparse = IMG_FALSE, bNeedBacking = IMG_FALSE;
-	PVRSRV_DEVICE_NODE *psDevNode;
 	PMR_FLAGS_T uiPMRFlags;
 #if defined(SUPPORT_BUFFER_SYNC)
+	PVRSRV_DEVICE_NODE *psDevNode = psDevmemHeap->psDevmemCtx->psDevNode;
 	bool bInterruptible = true;
 	unsigned long ulTimeout = MAX_SCHEDULE_TIMEOUT;
 	IMG_INT iErr;
 
 retry:
-	iErr = pvr_buffer_sync_wait(psMapping->psPMR, bInterruptible, ulTimeout);
+	iErr = pvr_buffer_sync_wait(psDevNode->psBufferSyncContext,
+								psMapping->psPMR, bInterruptible, ulTimeout);
 	if (iErr)
 	{
 		if (iErr == -ERESTARTSYS)
@@ -760,9 +741,6 @@ retry:
 		return PVRSRV_ERROR_STILL_MAPPED;
 	}
 #endif
-
-    psDevmemHeap = psMapping->psReservation->psDevmemHeap;
-	psDevNode = psDevmemHeap->psDevmemCtx->psDevNode;
 
     ui32NumDevPages = psMapping->uiNumPages;
     sAllocationDevVAddr = psMapping->psReservation->sBase;
@@ -937,7 +915,7 @@ DeviceMemChangeSparseServer(DEVMEMINT_HEAP *psDevmemHeap,
 					IMG_UINT64 sCpuVAddrBase,
 					IMG_UINT32 *pui32Status)
 {
-	PVRSRV_ERROR eError = ~PVRSRV_OK;
+	PVRSRV_ERROR eError;
 
 	IMG_UINT32 uiLog2PageSize = GET_LOG2_PAGESIZE(),uiPageSize=0;
 
@@ -1070,6 +1048,8 @@ DeviceMemChangeSparseServer(DEVMEMINT_HEAP *psDevmemHeap,
 		}
 	}
 #endif
+	return PVRSRV_OK;
+
 	SparseChangeError:
 	return eError;	
 }
@@ -1192,24 +1172,6 @@ DevmemIntAcquireRemoteCtx(PMR *psPMR,
 			"%s: Failed to acquire remote context. Could not retrieve context with given PMR",
 			__func__));
 	return PVRSRV_ERROR_INVALID_PARAMS;
-}
-
-/*************************************************************************/ /*!
-@Function       DevmemSLCFlushInvalRequest
-@Description    Requests a SLC Flush and Invalidate
-@Input          psDeviceNode    Device node
-@Input          psPmr           PMR
-@Return         PVRSRV_OK
-*/ /**************************************************************************/
-PVRSRV_ERROR
-DevmemSLCFlushInvalRequest(PVRSRV_DEVICE_NODE *psDeviceNode,
-							PMR *psPmr)
-{
-
-	/* invoke SLC flush and invalidate request */
-	psDeviceNode->pfnSLCCacheInvalidateRequest(psDeviceNode, psPmr);
-
-	return PVRSRV_OK;
 }
 
 #if defined (PDUMP)

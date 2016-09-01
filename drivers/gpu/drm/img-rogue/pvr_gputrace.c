@@ -259,6 +259,14 @@ void PVRGpuTraceUfo(
 	}
 }
 
+void PVRGpuTraceFirmware(
+		IMG_UINT64 ui64HWTimestampInOSTime,
+		const IMG_CHAR* pszWorkType,
+		PVR_GPUTRACE_SWITCH_TYPE eSwType)
+{
+	trace_rogue_firmware_activity(ui64HWTimestampInOSTime, pszWorkType, eSwType);
+}
+
 void PVRGpuTraceEventsLost(
 		const RGX_HWPERF_STREAM_ID eStreamId,
 		const IMG_UINT32 ui32LastOrdinal,
@@ -271,7 +279,7 @@ PVRSRV_ERROR PVRGpuTraceInit(PVRSRV_DEVICE_NODE *psDeviceNode)
 {
 	PVRSRV_ERROR eError;
 
-	eError = RGXHWPerfFTraceGPUInit(psDeviceNode->pvDevice);
+	eError = RGXHWPerfFTraceGPUInit(psDeviceNode);
 	if (eError != PVRSRV_OK)
 		return eError;
 
@@ -280,16 +288,20 @@ PVRSRV_ERROR PVRGpuTraceInit(PVRSRV_DEVICE_NODE *psDeviceNode)
 	                               NULL, &gpsPVRDebugFSGpuTracingOnEntry);
 	if (eError != PVRSRV_OK)
 	{
-		RGXHWPerfFTraceGPUDeInit();
+		RGXHWPerfFTraceGPUDeInit(psDeviceNode);
 		return eError;
 	}
 
 	return PVRSRV_OK;
 }
 
-void PVRGpuTraceDeInit(void)
+void PVRGpuTraceDeInit(PVRSRV_DEVICE_NODE *psDeviceNode)
 {
-	RGXHWPerfFTraceGPUDeInit();
+	/* gbFTraceGPUEventsEnabled and gbFTraceGPUEventsPreEnabled are cleared
+	 * in this function. */
+	PVRGpuTraceEnabledSet(IMG_FALSE);
+
+	RGXHWPerfFTraceGPUDeInit(psDeviceNode);
 
 	/* Can be NULL if driver startup failed */
 	if (gpsPVRDebugFSGpuTracingOnEntry)

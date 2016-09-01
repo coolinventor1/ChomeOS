@@ -63,6 +63,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "lock.h"
 
+#if !defined(EXCLUDE_HTBUFFER_BRIDGE)
+
 
 
 /* ***************************************************************************
@@ -83,7 +85,7 @@ PVRSRVBridgeHTBConfigure(IMG_UINT32 ui32DispatchTableEntry,
 
 	if (psHTBConfigureIN->ui32NameSize != 0)
 	{
-		uiNameInt = OSAllocMemNoStats(psHTBConfigureIN->ui32NameSize * sizeof(IMG_CHAR));
+		uiNameInt = OSAllocZMemNoStats(psHTBConfigureIN->ui32NameSize * sizeof(IMG_CHAR));
 		if (!uiNameInt)
 		{
 			psHTBConfigureOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -103,7 +105,6 @@ PVRSRVBridgeHTBConfigure(IMG_UINT32 ui32DispatchTableEntry,
 			}
 
 
-
 	psHTBConfigureOUT->eError =
 		HTBConfigureKM(
 					psHTBConfigureIN->ui32NameSize,
@@ -114,11 +115,14 @@ PVRSRVBridgeHTBConfigure(IMG_UINT32 ui32DispatchTableEntry,
 
 
 HTBConfigure_exit:
+
+
 	if (uiNameInt)
 		OSFreeMemNoStats(uiNameInt);
 
 	return 0;
 }
+
 
 static IMG_INT
 PVRSRVBridgeHTBControl(IMG_UINT32 ui32DispatchTableEntry,
@@ -134,7 +138,7 @@ PVRSRVBridgeHTBControl(IMG_UINT32 ui32DispatchTableEntry,
 
 	if (psHTBControlIN->ui32NumGroups != 0)
 	{
-		ui32GroupEnableInt = OSAllocMemNoStats(psHTBControlIN->ui32NumGroups * sizeof(IMG_UINT32));
+		ui32GroupEnableInt = OSAllocZMemNoStats(psHTBControlIN->ui32NumGroups * sizeof(IMG_UINT32));
 		if (!ui32GroupEnableInt)
 		{
 			psHTBControlOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -154,7 +158,6 @@ PVRSRVBridgeHTBControl(IMG_UINT32 ui32DispatchTableEntry,
 			}
 
 
-
 	psHTBControlOUT->eError =
 		HTBControlKM(
 					psHTBControlIN->ui32NumGroups,
@@ -168,11 +171,14 @@ PVRSRVBridgeHTBControl(IMG_UINT32 ui32DispatchTableEntry,
 
 
 HTBControl_exit:
+
+
 	if (ui32GroupEnableInt)
 		OSFreeMemNoStats(ui32GroupEnableInt);
 
 	return 0;
 }
+
 
 static IMG_INT
 PVRSRVBridgeHTBLog(IMG_UINT32 ui32DispatchTableEntry,
@@ -188,7 +194,7 @@ PVRSRVBridgeHTBLog(IMG_UINT32 ui32DispatchTableEntry,
 
 	if (psHTBLogIN->ui32NumArgs != 0)
 	{
-		ui32ArgsInt = OSAllocMemNoStats(psHTBLogIN->ui32NumArgs * sizeof(IMG_UINT32));
+		ui32ArgsInt = OSAllocZMemNoStats(psHTBLogIN->ui32NumArgs * sizeof(IMG_UINT32));
 		if (!ui32ArgsInt)
 		{
 			psHTBLogOUT->eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -208,7 +214,6 @@ PVRSRVBridgeHTBLog(IMG_UINT32 ui32DispatchTableEntry,
 			}
 
 
-
 	psHTBLogOUT->eError =
 		HTBLogKM(
 					psHTBLogIN->ui32PID,
@@ -221,11 +226,14 @@ PVRSRVBridgeHTBLog(IMG_UINT32 ui32DispatchTableEntry,
 
 
 HTBLog_exit:
+
+
 	if (ui32ArgsInt)
 		OSFreeMemNoStats(ui32ArgsInt);
 
 	return 0;
 }
+
 
 
 
@@ -235,7 +243,9 @@ HTBLog_exit:
 
 static POS_LOCK pHTBUFFERBridgeLock;
 static IMG_BOOL bUseLock = IMG_TRUE;
+#endif /* EXCLUDE_HTBUFFER_BRIDGE */
 
+#if !defined(EXCLUDE_HTBUFFER_BRIDGE)
 PVRSRV_ERROR InitHTBUFFERBridge(void);
 PVRSRV_ERROR DeinitHTBUFFERBridge(void);
 
@@ -267,4 +277,14 @@ PVRSRV_ERROR DeinitHTBUFFERBridge(void)
 	PVR_LOGR_IF_ERROR(OSLockDestroy(pHTBUFFERBridgeLock), "OSLockDestroy");
 	return PVRSRV_OK;
 }
+#else /* EXCLUDE_HTBUFFER_BRIDGE */
+/* This bridge is conditional on EXCLUDE_HTBUFFER_BRIDGE - when defined,
+ * do not populate the dispatch table with its functions
+ */
+#define InitHTBUFFERBridge() \
+	PVRSRV_OK
 
+#define DeinitHTBUFFERBridge() \
+	PVRSRV_OK
+
+#endif /* EXCLUDE_HTBUFFER_BRIDGE */

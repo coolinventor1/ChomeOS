@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_f659d130",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-01T11:59:03Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "f1d7c939_22c0341a",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_a494a893",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yes, a notification may occur immediately afer call this funciton.\nSo I  try do get dwc in dwc3_rockchip_otg_extcon_evt_work(), if it\u0027s NULL, need to return immediately. \nAnd I\u0027ll try to get extcon initial state in the end of the probe,  make sure that we don\u0027t drop the notificaton",
       "parentUuid": "a5934ad9_a494a893",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_363999de",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-01T11:59:03Z",
+      "side": 1,
+      "message": "I personally would prefer to call dwc3_rockchip_extcon_register() only after it is safe to execute the notifier, but your call.",
+      "parentUuid": "f1d7c939_f6c9d14e",
       "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -107,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_d627f5ba",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-01T11:59:03Z",
+      "side": 1,
+      "message": "Sure, I have no problem with it if it works.",
+      "parentUuid": "f1d7c939_62351c92",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a5934ad9_24a978d4",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3
@@ -136,6 +190,24 @@
       "side": 1,
       "message": "Because on rockchip platform,  runtime PM depends on extcon notifier.\nThe dwc3 core device and dwc3 rockchip device will enter runtime suspend after these four instructions. If without extcon, we can\u0027t do runtime resume. So if we don\u0027t have extcon, we can\u0027t enable runtime with these four instructions.",
       "parentUuid": "a5934ad9_24a978d4",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_96428d3d",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-01T11:59:03Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "f1d7c939_169e9d59",
       "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

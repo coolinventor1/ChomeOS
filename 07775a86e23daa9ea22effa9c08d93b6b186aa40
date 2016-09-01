@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ba4138_cfe43da1",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-01T20:31:24Z",
+      "side": 1,
+      "message": "I wonder if we should have notifier chain without #ifdef. Seems reasonable generalization.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ba4138_0f392530",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-01T20:31:24Z",
+      "side": 1,
+      "message": "Isn\u0027t this a bit too large for forced inlining? Hmm, it looks like the whole thing should not be an .h file... Something for later I guess.",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ba4138_0fd005be",
+        "filename": "net/core/dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-01T20:31:24Z",
+      "side": 1,
+      "message": "What does \"athrs\" mean?",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ba4138_6fdd51d6",
+        "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-01T20:31:24Z",
+      "side": 1,
+      "message": "Ideally this should be a separate CL.",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

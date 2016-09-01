@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ba4138_0faf6583",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-01T19:56:24Z",
+      "side": 1,
+      "message": "Uhh, did you mean \u0027off\u0027? And did you measure that this actually takes effect? Probing the digitizer connector is actually really easy.\n\nAlso note that this regulator can\u0027t actually be turned off in revision \u003c 6 boards, due to a missing resistor.",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "1b0b5e47ad2c5b61e0a2a74038d91284d5616892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

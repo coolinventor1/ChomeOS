@@ -1578,6 +1578,9 @@ void drm_atomic_helper_swap_state(struct drm_device *dev,
 		if (!connector)
 			continue;
 
+		if (state->legacy_cursor_update)
+			continue;
+
 		connector->state->state = state;
 		swap(state->connector_states[i], connector->state);
 		connector->state->state = NULL;
@@ -1587,6 +1590,9 @@ void drm_atomic_helper_swap_state(struct drm_device *dev,
 		struct drm_crtc *crtc = state->crtcs[i];
 
 		if (!crtc)
+			continue;
+
+		if (state->legacy_cursor_update)
 			continue;
 
 		crtc->state->state = state;

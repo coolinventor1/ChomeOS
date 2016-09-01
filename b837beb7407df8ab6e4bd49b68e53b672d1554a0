@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "f1d7c939_366759e1",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-01T12:18:40Z",
+      "side": 1,
+      "message": "Yes, that is what I meant; just before the \"if (rockchip-\u003eedev)\" would be optimal.",
+      "parentUuid": "f1d7c939_f680b162",
+      "revId": "b837beb7407df8ab6e4bd49b68e53b672d1554a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31908109_1f272376",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 3

@@ -46,6 +46,30 @@
       "revId": "44938757cfcbdce9cbd117658a3503f893a071bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d7c939_399f4a00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-09-01T16:24:57Z",
+      "side": 1,
+      "message": "mesh beacon interval is 1 second.",
+      "parentUuid": "f1d7c939_c72742bb",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "44938757cfcbdce9cbd117658a3503f893a071bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "f1c8a9e8_b4c4ae36",
+        "filename": "net/core/dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-02T16:27:16Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "917dad55_96927c4c",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ba4138_6fdd51d6",
         "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
         "patchSetId": 6

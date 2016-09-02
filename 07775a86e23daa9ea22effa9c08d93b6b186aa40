@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "917dad55_6b3271ac",
+        "filename": "net/core/dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-02T03:46:30Z",
+      "side": 1,
+      "message": "But it does not have to be atheros card, does it?",
+      "parentUuid": "917dad55_4bddadfe",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ba4138_6fdd51d6",
         "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
         "patchSetId": 6

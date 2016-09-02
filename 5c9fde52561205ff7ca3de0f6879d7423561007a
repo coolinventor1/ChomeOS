@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917dad55_22940e43",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-02T01:29:38Z",
+      "side": 1,
+      "message": "assigned-clock-parents can not make sure the FRAC always be the parent of dclk_vop1, call set_clk_rate will change the relationship. so I HACK a dummy to dclk_vop1_div. in\nhttps://chromium-review.googlesource.com/#/c/379577/3/drivers/clk/rockchip/clk-rk3399.c",
+      "revId": "5c9fde52561205ff7ca3de0f6879d7423561007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

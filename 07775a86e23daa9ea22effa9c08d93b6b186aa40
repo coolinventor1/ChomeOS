@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d602bbf6_45af4035",
+        "filename": "include/net/netfilter/nf_conntrack_ecache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2016-09-02T21:40:46Z",
+      "side": 1,
+      "message": "With the notifier chain, nf_conntrack_event_cb is replaced with nf_conntrack_chain which is of type atomic_notifier_chain. We don\u0027t need the rcu_access anymore.",
+      "parentUuid": "d602bbf6_bf6bb383",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 9
+      },
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ba4138_0f392530",
         "filename": "include/net/netfilter/nf_conntrack_ecache.h",
         "patchSetId": 6

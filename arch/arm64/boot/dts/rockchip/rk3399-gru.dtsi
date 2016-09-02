@@ -481,7 +481,6 @@
 
 
 	/* END REGULATORS */
-
 	firmware {
 		chromeos {
 			pinctrl-names = "default";
@@ -521,8 +520,20 @@
 
 	sound {
 		compatible = "rockchip,rk3399-gru-sound";
-		rockchip,cpu = <&i2s0>;
-		rockchip,codec = <&max98357a &headsetcodec &codec>;
+		rockchip,cpu = <&i2s0 &spdif>;
+		rockchip,codec = <&max98357a &headsetcodec &codec &cdn_dp 1>;
+	};
+};
+
+&cdn_dp {
+	status = "okay";
+	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
+
+	ports {
+		/* Don't use vopl for dp, save it for edp */
+		dp_in: port {
+			/delete-node/ endpoint@1;
+		};
 	};
 };
 
@@ -571,10 +582,6 @@
 };
 
 &display_subsystem {
-	status = "okay";
-};
-
-&edp {
 	status = "okay";
 };
 
@@ -771,6 +778,11 @@ ap_i2c_audio: &i2c8 {
 	vqmmc-supply = <&ppvar_sd_card_io>;
 };
 
+&spdif {
+	status = "okay";
+	#sound-dai-cells = <0>;
+};
+
 &spi1 {
 	status = "okay";
 
@@ -899,6 +911,11 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 	assigned-clocks = <&cru DCLK_VOP1>, <&cru ACLK_VOP1>, <&cru HCLK_VOP1>;
 	assigned-clock-rates = <100000000>, <400000000>, <200000000>;
+
+	/* Don't use vopl for dp, save it for edp */
+	vopl_out: port {
+		/delete-node/ endpoint@1;
+	};
 };
 
 &vopl_mmu {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917dad55_b6eb00a3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-02T04:13:59Z",
+      "side": 1,
+      "message": "This causes crashes at boot, most of the time.\n\nFor now, you should just pass in the drm_crtc and use to_vop to get the vop pointer.",
+      "revId": "919fc914bb675396c952fd5f98c140a8888fcd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

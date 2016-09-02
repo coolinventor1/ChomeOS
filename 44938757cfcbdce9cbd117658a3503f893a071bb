@@ -70,6 +70,30 @@
       "revId": "44938757cfcbdce9cbd117658a3503f893a071bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "917dad55_51463e4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2016-09-02T16:03:22Z",
+      "side": 1,
+      "message": "see the spreadsheet:\nhttps://docs.google.com/a/google.com/spreadsheets/d/1ZQ3acok24PUfozkRVFF0vjPPX0m2ryUlPC8Gqa8u3FY/edit?usp\u003dsharing\nFor a 15dB change in rssi, it takes about 100s to achieve 80% convergence (i.e., 15*0.8 \u003d 12dB delta). I can change the weight if this is not the time scale desired. Let me know.",
+      "parentUuid": "f1d7c939_399f4a00",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "44938757cfcbdce9cbd117658a3503f893a071bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

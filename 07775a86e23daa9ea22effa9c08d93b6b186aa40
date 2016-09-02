@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "917dad55_d67b241b",
+        "filename": "net/core/dev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3607,
+      "author": {
+        "id": 1126189
+      },
+      "writtenOn": "2016-09-02T03:56:49Z",
+      "side": 1,
+      "message": "It does not have to be. Can I change it to sw_fast_nat_recv?",
+      "parentUuid": "917dad55_6b3271ac",
+      "revId": "07775a86e23daa9ea22effa9c08d93b6b186aa40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ba4138_6fdd51d6",
         "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
         "patchSetId": 6

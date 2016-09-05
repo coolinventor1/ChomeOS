@@ -21,48 +21,15 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <drm/drmP.h>
-#include <soc/mediatek/cmdq.h>
-
 #include "mtk_drm_drv.h"
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
-
-static phys_addr_t addr_va2pa(void __iomem *va)
-{
-	struct page *pg = vmalloc_to_page(va);
-
-	return (page_to_pfn(pg) << PAGE_SHIFT) + ((unsigned long)va & 0xfff);
-}
-
-#define cmdq_write(handle, val, reg) \
-		cmdq_rec_write((handle), (val), addr_va2pa(reg))
-#define cmdq_write_mask(handle, val, reg, mask) \
-		cmdq_rec_write_mask((handle), (val), addr_va2pa(reg), (mask))
 
 #define DISP_OD_EN				0x0000
 #define DISP_OD_INTEN				0x0008
 #define DISP_OD_INTSTA				0x000c
 #define DISP_OD_CFG				0x0020
-#define OD_RELAYMODE				BIT(0)
-#define OD_DITHERING				BIT(2)
 #define DISP_OD_SIZE				0x0030
-#define DISP_OD_DITHER_5			0x0114
-#define DISP_OD_DITHER_7			0x011c
-#define DISP_OD_DITHER_15			0x013c
-#define DITHER_LSB_ERR_SHIFT_R(x)		(((x) & 0x7) << 28)
-#define DITHER_OVFLW_BIT_R(x)			(((x) & 0x7) << 24)
-#define DITHER_ADD_LSHIFT_R(x)			(((x) & 0x7) << 20)
-#define DITHER_ADD_RSHIFT_R(x)			(((x) & 0x7) << 16)
-#define DITHER_NEW_BIT_MODE			BIT(0)
-#define DISP_OD_DITHER_16			0x140
-#define DITHER_LSB_ERR_SHIFT_B(x)		(((x) & 0x7) << 28)
-#define DITHER_OVFLW_BIT_B(x)			(((x) & 0x7) << 24)
-#define DITHER_ADD_LSHIFT_B(x)			(((x) & 0x7) << 20)
-#define DITHER_ADD_RSHIFT_B(x)			(((x) & 0x7) << 16)
-#define DITHER_LSB_ERR_SHIFT_G(x)		(((x) & 0x7) << 12)
-#define DITHER_OVFLW_BIT_G(x)			(((x) & 0x7) << 8)
-#define DITHER_ADD_LSHIFT_G(x)			(((x) & 0x7) << 4)
-#define DITHER_ADD_RSHIFT_G(x)			(((x) & 0x7) << 0)
 
 #define DISP_REG_UFO_START			0x0000
 
@@ -71,59 +38,42 @@ static phys_addr_t addr_va2pa(void __iomem *va)
 #define DISP_COLOR_WIDTH			0x0c50
 #define DISP_COLOR_HEIGHT			0x0c54
 
+#define	OD_RELAY_MODE		BIT(0)
+
 #define	UFO_BYPASS		BIT(2)
 
 #define	COLOR_BYPASS_ALL	BIT(7)
 #define	COLOR_SEQ_SEL		BIT(13)
 
 static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
-			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, struct cmdq_rec *handle)
+			     unsigned int h, unsigned int vrefresh)
 {
-	cmdq_write(handle, w, comp->regs + DISP_COLOR_WIDTH);
-	cmdq_write(handle, h, comp->regs + DISP_COLOR_HEIGHT);
+	writel(w, comp->regs + DISP_COLOR_WIDTH);
+	writel(h, comp->regs + DISP_COLOR_HEIGHT);
 }
 
-static void mtk_color_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+static void mtk_color_start(struct mtk_ddp_comp *comp)
 {
-	cmdq_write(handle, COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
+	writel(COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
 	       comp->regs + DISP_COLOR_CFG_MAIN);
-	cmdq_write(handle, 0x1, comp->regs + DISP_COLOR_START);
+	writel(0x1, comp->regs + DISP_COLOR_START);
 }
 
 static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
-			  unsigned int h, unsigned int vrefresh,
-			  unsigned int bpc, struct cmdq_rec *handle)
+			  unsigned int h, unsigned int vrefresh)
 {
-	cmdq_write(handle, w << 16 | h, comp->regs + DISP_OD_SIZE);
-	if (bpc >= 3 && bpc < 10) {
-		cmdq_write(handle, 0, comp->regs + DISP_OD_DITHER_5);
-		cmdq_write(handle, 0, comp->regs + DISP_OD_DITHER_7);
-		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_R(10 - bpc) |
-			   DITHER_ADD_LSHIFT_R(10 - bpc) |
-			   DITHER_NEW_BIT_MODE,
-			   comp->regs + DISP_OD_DITHER_15);
-		cmdq_write(handle, DITHER_LSB_ERR_SHIFT_B(10 - bpc) |
-			   DITHER_ADD_LSHIFT_B(10 - bpc) |
-			   DITHER_LSB_ERR_SHIFT_G(10 - bpc) |
-			   DITHER_ADD_LSHIFT_G(10 - bpc),
-			   comp->regs + DISP_OD_DITHER_16);
-		cmdq_write(handle, OD_DITHERING,
-			   comp->regs + DISP_OD_CFG);
-	} else {
-		cmdq_write(handle, OD_RELAYMODE,
-			   comp->regs + DISP_OD_CFG);
-	}
+	writel(w << 16 | h, comp->regs + DISP_OD_SIZE);
 }
 
-static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+static void mtk_od_start(struct mtk_ddp_comp *comp)
 {
-	cmdq_write(handle, 1, comp->regs + DISP_OD_EN);
+	writel(OD_RELAY_MODE, comp->regs + DISP_OD_CFG);
+	writel(1, comp->regs + DISP_OD_EN);
 }
 
-static void mtk_ufoe_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
+static void mtk_ufoe_start(struct mtk_ddp_comp *comp)
 {
-	cmdq_write(handle, UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
+	writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
 }
 
 static const struct mtk_ddp_comp_funcs ddp_color = {
@@ -226,7 +176,6 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 		comp->clk = NULL;
 
 	type = mtk_ddp_matches[comp_id].type;
-	comp->type = type;
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;

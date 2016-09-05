@@ -15,12 +15,12 @@
 #define MTK_DRM_DDP_COMP_H
 
 #include <linux/io.h>
-#include "mtk_drm_plane.h"
 
 struct device;
 struct device_node;
 struct drm_crtc;
 struct drm_device;
+struct mtk_plane_state;
 
 enum mtk_ddp_comp_type {
 	MTK_DISP_OVL,
@@ -61,26 +61,18 @@ enum mtk_ddp_comp_id {
 };
 
 struct mtk_ddp_comp;
-struct cmdq_rec;
+
 struct mtk_ddp_comp_funcs {
 	void (*config)(struct mtk_ddp_comp *comp, unsigned int w,
-		       unsigned int h, unsigned int vrefresh,
-		       unsigned int bpc, struct cmdq_rec *handle);
-	void (*prepare)(struct mtk_ddp_comp *comp);
-	void (*unprepare)(struct mtk_ddp_comp *comp);
-	void (*start)(struct mtk_ddp_comp *comp, struct cmdq_rec *handle);
-	void (*stop)(struct mtk_ddp_comp *comp, struct cmdq_rec *handle);
-	void (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc,
-			      struct cmdq_rec *handle);
-	void (*disable_vblank)(struct mtk_ddp_comp *comp,
-			       struct cmdq_rec *handle);
-	void (*layer_on)(struct mtk_ddp_comp *comp, unsigned int idx,
-			 struct cmdq_rec *handle);
-	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx,
-			  struct cmdq_rec *handle);
+		       unsigned int h, unsigned int vrefresh);
+	void (*start)(struct mtk_ddp_comp *comp);
+	void (*stop)(struct mtk_ddp_comp *comp);
+	void (*enable_vblank)(struct mtk_ddp_comp *comp, struct drm_crtc *crtc);
+	void (*disable_vblank)(struct mtk_ddp_comp *comp);
+	void (*layer_on)(struct mtk_ddp_comp *comp, unsigned int idx);
+	void (*layer_off)(struct mtk_ddp_comp *comp, unsigned int idx);
 	void (*layer_config)(struct mtk_ddp_comp *comp, unsigned int idx,
-			     struct mtk_plane_pending_state *pending,
-			     struct cmdq_rec *handle);
+			     struct mtk_plane_state *state);
 };
 
 struct mtk_ddp_comp {
@@ -89,83 +81,62 @@ struct mtk_ddp_comp {
 	int irq;
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
-	enum mtk_ddp_comp_type type;
 	const struct mtk_ddp_comp_funcs *funcs;
 };
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
 				       unsigned int w, unsigned int h,
-				       unsigned int vrefresh, unsigned int bpc,
-				       struct cmdq_rec *handle)
+				       unsigned int vrefresh)
 {
 	if (comp->funcs && comp->funcs->config)
-		comp->funcs->config(comp, w, h, vrefresh, bpc, handle);
+		comp->funcs->config(comp, w, h, vrefresh);
 }
 
-static inline void mtk_ddp_comp_prepare(struct mtk_ddp_comp *comp)
-{
-	if (comp->funcs && comp->funcs->prepare)
-		comp->funcs->prepare(comp);
-}
-
-static inline void mtk_ddp_comp_unprepare(struct mtk_ddp_comp *comp)
-{
-	if (comp->funcs && comp->funcs->unprepare)
-		comp->funcs->unprepare(comp);
-}
-
-static inline void mtk_ddp_comp_start(struct mtk_ddp_comp *comp,
-				      struct cmdq_rec *handle)
+static inline void mtk_ddp_comp_start(struct mtk_ddp_comp *comp)
 {
 	if (comp->funcs && comp->funcs->start)
-		comp->funcs->start(comp, handle);
+		comp->funcs->start(comp);
 }
 
-static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp,
-				     struct cmdq_rec *handle)
+static inline void mtk_ddp_comp_stop(struct mtk_ddp_comp *comp)
 {
 	if (comp->funcs && comp->funcs->stop)
-		comp->funcs->stop(comp, handle);
+		comp->funcs->stop(comp);
 }
 
 static inline void mtk_ddp_comp_enable_vblank(struct mtk_ddp_comp *comp,
-					      struct drm_crtc *crtc,
-					      struct cmdq_rec *handle)
+					      struct drm_crtc *crtc)
 {
 	if (comp->funcs && comp->funcs->enable_vblank)
-		comp->funcs->enable_vblank(comp, crtc, handle);
+		comp->funcs->enable_vblank(comp, crtc);
 }
 
-static inline void mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp,
-					       struct cmdq_rec *handle)
+static inline void mtk_ddp_comp_disable_vblank(struct mtk_ddp_comp *comp)
 {
 	if (comp->funcs && comp->funcs->disable_vblank)
-		comp->funcs->disable_vblank(comp, handle);
+		comp->funcs->disable_vblank(comp);
 }
 
 static inline void mtk_ddp_comp_layer_on(struct mtk_ddp_comp *comp,
-					 unsigned int idx,
-					 struct cmdq_rec *handle)
+					 unsigned int idx)
 {
 	if (comp->funcs && comp->funcs->layer_on)
-		comp->funcs->layer_on(comp, idx, handle);
+		comp->funcs->layer_on(comp, idx);
 }
 
 static inline void mtk_ddp_comp_layer_off(struct mtk_ddp_comp *comp,
-					  unsigned int idx,
-					  struct cmdq_rec *handle)
+					  unsigned int idx)
 {
 	if (comp->funcs && comp->funcs->layer_off)
-		comp->funcs->layer_off(comp, idx, handle);
+		comp->funcs->layer_off(comp, idx);
 }
 
 static inline void mtk_ddp_comp_layer_config(struct mtk_ddp_comp *comp,
 					     unsigned int idx,
-					     struct mtk_plane_pending_state *pending,
-					     struct cmdq_rec *handle)
+					     struct mtk_plane_state *state)
 {
 	if (comp->funcs && comp->funcs->layer_config)
-		comp->funcs->layer_config(comp, idx, pending, handle);
+		comp->funcs->layer_config(comp, idx, state);
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,

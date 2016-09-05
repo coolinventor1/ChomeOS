@@ -30,7 +30,6 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_fb.h"
-#include "mtk_drm_fbdev.h"
 #include "mtk_drm_gem.h"
 
 #define DRIVER_NAME "mediatek"
@@ -39,147 +38,11 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
-struct mtk_atomic_state {
-	struct drm_atomic_state base;
-	struct list_head list;
-	struct kref kref;
-	struct work_struct work;
-};
-
-static inline struct mtk_atomic_state *to_mtk_state(struct drm_atomic_state *s)
-{
-	return container_of(s, struct mtk_atomic_state, base);
-}
-
-static void mtk_atomic_state_free(struct kref *k)
-{
-	struct mtk_atomic_state *mtk_state =
-			container_of(k, struct mtk_atomic_state, kref);
-	struct drm_atomic_state *state = &mtk_state->base;
-
-	drm_atomic_state_clear(state);
-	drm_atomic_state_default_release(state);
-	kfree(mtk_state);
-}
-
-void mtk_atomic_state_get(struct drm_atomic_state *state)
-{
-	struct mtk_atomic_state *mtk_state = to_mtk_state(state);
-
-	kref_get(&mtk_state->kref);
-}
-
-static void mtk_atomic_state_put(struct drm_atomic_state *state)
-{
-	struct mtk_atomic_state *mtk_state = to_mtk_state(state);
-
-	kref_put(&mtk_state->kref, mtk_atomic_state_free);
-}
-
-void mtk_atomic_state_put_queue(struct drm_atomic_state *state)
-{
-	struct drm_device *drm = state->dev;
-	struct mtk_drm_private *mtk_drm = drm->dev_private;
-	struct mtk_atomic_state *mtk_state = to_mtk_state(state);
-	unsigned long flags;
-
-	spin_lock_irqsave(&mtk_drm->unreference.lock, flags);
-	list_add_tail(&mtk_state->list, &mtk_drm->unreference.list);
-	spin_unlock_irqrestore(&mtk_drm->unreference.lock, flags);
-
-	schedule_work(&mtk_drm->unreference.work);
-}
-
-static uint32_t mtk_atomic_crtc_mask(struct drm_device *drm,
-				     struct drm_atomic_state *state)
-{
-	uint32_t crtc_mask;
-	int i;
-
-	for (i = 0, crtc_mask = 0; i < drm->mode_config.num_crtc; i++) {
-		struct drm_crtc *crtc = state->crtcs[i];
-
-		if (!crtc)
-			continue;
-		crtc_mask |= (1 << drm_crtc_index(crtc));
-	}
-
-	return crtc_mask;
-}
-
-/*
- * Block until specified crtcs are no longer pending update, and atomically
- * mark them as pending update.
- */
-static int mtk_atomic_get_crtcs(struct drm_device *drm,
+static void mtk_atomic_schedule(struct mtk_drm_private *private,
 				struct drm_atomic_state *state)
 {
-	struct mtk_drm_private *private = drm->dev_private;
-	uint32_t crtc_mask;
-	int ret;
-
-	crtc_mask = mtk_atomic_crtc_mask(drm, state);
-
-	/*
-	 * Wait for all pending updates to complete for the set of crtcs being
-	 * changed in this atomic commit
-	 */
-	spin_lock(&private->commit.crtcs_event.lock);
-	ret = wait_event_interruptible_locked(private->commit.crtcs_event,
-			!(private->commit.crtcs & crtc_mask));
-	if (ret == 0)
-		private->commit.crtcs |= crtc_mask;
-	spin_unlock(&private->commit.crtcs_event.lock);
-
-	return ret;
-}
-
-/*
- * Mark specified crtcs as no longer pending update.
- */
-static void mtk_atomic_put_crtcs(struct drm_device *drm,
-				 struct drm_atomic_state *state)
-{
-	struct mtk_drm_private *private = drm->dev_private;
-	uint32_t crtc_mask;
-
-	crtc_mask = mtk_atomic_crtc_mask(drm, state);
-
-	spin_lock(&private->commit.crtcs_event.lock);
-	private->commit.crtcs &= ~crtc_mask;
-	wake_up_all_locked(&private->commit.crtcs_event);
-	spin_unlock(&private->commit.crtcs_event.lock);
-}
-
-static void mtk_unreference_work(struct work_struct *work)
-{
-	struct mtk_drm_private *mtk_drm = container_of(work,
-			struct mtk_drm_private, unreference.work);
-	unsigned long flags;
-	struct mtk_atomic_state *state, *tmp;
-
-	/*
-	 * framebuffers cannot be unreferenced in atomic context.
-	 * Therefore, only hold the spinlock when iterating unreference_list,
-	 * and drop it when doing the unreference.
-	 */
-	spin_lock_irqsave(&mtk_drm->unreference.lock, flags);
-	list_for_each_entry_safe(state, tmp, &mtk_drm->unreference.list, list) {
-		list_del(&state->list);
-		spin_unlock_irqrestore(&mtk_drm->unreference.lock, flags);
-		mtk_atomic_state_put(&state->base);
-		spin_lock_irqsave(&mtk_drm->unreference.lock, flags);
-	}
-	spin_unlock_irqrestore(&mtk_drm->unreference.lock, flags);
-}
-
-
-static void mtk_atomic_schedule(struct drm_device *drm,
-				struct drm_atomic_state *state)
-{
-	struct mtk_atomic_state *mtk_state = to_mtk_state(state);
-
-	schedule_work(&mtk_state->work);
+	private->commit.state = state;
+	schedule_work(&private->commit.work);
 }
 
 static void mtk_atomic_wait_for_fences(struct drm_atomic_state *state)
@@ -192,9 +55,11 @@ static void mtk_atomic_wait_for_fences(struct drm_atomic_state *state)
 		mtk_fb_wait(plane->state->fb);
 }
 
-static void mtk_atomic_complete(struct drm_device *drm,
+static void mtk_atomic_complete(struct mtk_drm_private *private,
 				struct drm_atomic_state *state)
 {
+	struct drm_device *drm = private->drm;
+
 	mtk_atomic_wait_for_fences(state);
 
 	/*
@@ -213,94 +78,49 @@ static void mtk_atomic_complete(struct drm_device *drm,
 	drm_atomic_helper_commit_modeset_disables(drm, state);
 	drm_atomic_helper_commit_modeset_enables(drm, state);
 	drm_atomic_helper_commit_planes(drm, state, true);
-
 	drm_atomic_helper_wait_for_vblanks(drm, state);
-
 	drm_atomic_helper_cleanup_planes(drm, state);
-
-	mtk_atomic_put_crtcs(drm, state);
-
-	mtk_atomic_state_put(state);
+	drm_atomic_state_free(state);
 }
 
 static void mtk_atomic_work(struct work_struct *work)
 {
-	struct mtk_atomic_state *mtk_state = container_of(work,
-			struct mtk_atomic_state, work);
-	struct drm_atomic_state *state = &mtk_state->base;
-	struct drm_device *drm = state->dev;
+	struct mtk_drm_private *private = container_of(work,
+			struct mtk_drm_private, commit.work);
 
-	mtk_atomic_complete(drm, state);
+	mtk_atomic_complete(private, private->commit.state);
 }
 
 static int mtk_atomic_commit(struct drm_device *drm,
 			     struct drm_atomic_state *state,
 			     bool async)
 {
+	struct mtk_drm_private *private = drm->dev_private;
 	int ret;
 
 	ret = drm_atomic_helper_prepare_planes(drm, state);
 	if (ret)
 		return ret;
 
-	ret = mtk_atomic_get_crtcs(drm, state);
-	if (ret) {
-		drm_atomic_helper_cleanup_planes(drm, state);
-		return ret;
-	}
+	mutex_lock(&private->commit.lock);
+	flush_work(&private->commit.work);
 
 	drm_atomic_helper_swap_state(drm, state);
 
 	if (async)
-		mtk_atomic_schedule(drm, state);
+		mtk_atomic_schedule(private, state);
 	else
-		mtk_atomic_complete(drm, state);
+		mtk_atomic_complete(private, state);
+
+	mutex_unlock(&private->commit.lock);
 
 	return 0;
-}
-
-static void mtk_drm_mode_output_poll_changed(struct drm_device *dev)
-{
-	struct mtk_drm_private *priv = dev->dev_private;
-	struct drm_fb_helper *fb_helper = &priv->fb_helper;
-
-	if (fb_helper)
-		drm_fb_helper_hotplug_event(fb_helper);
-}
-
-static struct drm_atomic_state *mtk_drm_atomic_state_alloc(
-		struct drm_device *dev)
-{
-	struct mtk_atomic_state *mtk_state;
-
-	mtk_state = kzalloc(sizeof(*mtk_state), GFP_KERNEL);
-	if (!mtk_state)
-		return NULL;
-
-	if (drm_atomic_state_init(dev, &mtk_state->base) < 0) {
-		kfree(mtk_state);
-		return NULL;
-	}
-
-	INIT_LIST_HEAD(&mtk_state->list);
-	kref_init(&mtk_state->kref);
-	INIT_WORK(&mtk_state->work, mtk_atomic_work);
-
-	return &mtk_state->base;
-}
-
-static void mtk_drm_atomic_state_free(struct drm_atomic_state *state)
-{
-	mtk_atomic_state_put(state);
 }
 
 static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
 	.atomic_check = drm_atomic_helper_check,
 	.atomic_commit = mtk_atomic_commit,
-	.output_poll_changed = mtk_drm_mode_output_poll_changed,
-	.atomic_state_alloc = mtk_drm_atomic_state_alloc,
-	.atomic_state_free = mtk_drm_atomic_state_free
 };
 
 static const enum mtk_ddp_comp_id mtk_ddp_main[] = {
@@ -397,20 +217,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
-	ret = mtk_fbdev_init(drm);
-	if (ret)
-		goto err_kms_helper_poll_fini;
-
-	INIT_WORK(&private->unreference.work, mtk_unreference_work);
-	INIT_LIST_HEAD(&private->unreference.list);
-	spin_lock_init(&private->unreference.lock);
-	init_waitqueue_head(&private->commit.crtcs_event);
-
 	return 0;
 
-err_kms_helper_poll_fini:
-	drm_kms_helper_poll_fini(drm);
-	drm_vblank_cleanup(drm);
 err_component_unbind:
 	component_unbind_all(drm->dev, drm);
 err_config_cleanup:
@@ -421,8 +229,8 @@ err_config_cleanup:
 
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
-	mtk_fbdev_fini(drm);
 	drm_kms_helper_poll_fini(drm);
+
 	drm_vblank_cleanup(drm);
 	component_unbind_all(drm->dev, drm);
 	drm_mode_config_cleanup(drm);
@@ -572,6 +380,9 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	if (!private)
 		return -ENOMEM;
 
+	mutex_init(&private->commit.lock);
+	INIT_WORK(&private->commit.work, mtk_atomic_work);
+
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	private->config_regs = devm_ioremap_resource(dev, mem);
 	if (IS_ERR(private->config_regs)) {
@@ -579,19 +390,6 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to ioremap mmsys-config resource: %d\n",
 			ret);
 		return ret;
-	}
-
-	node = of_parse_phandle(dev->of_node, "mediatek,gce", 0);
-	if (!node) {
-		dev_err(dev, "Failed to get gce node\n");
-		return -EINVAL;
-	}
-
-	private->gce_pdev = of_find_device_by_node(node);
-	of_node_put(node);
-	if (!private->gce_pdev) {
-		dev_err(dev, "Failed to find gce platform device\n");
-		return -EINVAL;
 	}
 
 	/* Iterate over sibling DISP function blocks */

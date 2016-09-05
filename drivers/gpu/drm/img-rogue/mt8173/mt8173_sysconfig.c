@@ -359,11 +359,15 @@ static void SetVoltage(IMG_UINT32 volt)
 }
 #endif
 
+// HACK: Someone is screwing up platdata, so pass mfg as a global.
+extern struct mtk_mfg gmfg;
+
 PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 {
-	struct platform_device *pDevice = pvOSDevice;
-	struct device *dev = &pDevice->dev;
-	struct mtk_mfg *mfg = dev_get_platdata(dev);
+	//struct platform_device *pDevice = pvOSDevice;
+	//struct device *dev = &pDevice->dev;
+	//struct mtk_mfg *mfg = dev_get_platdata(dev);
+	struct mtk_mfg *mfg = &gmfg;
 
 	if (gsDevice.pvOSDevice)
 	{
@@ -381,6 +385,8 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 	/* Device's physical heaps */
 	gsDevice.pasPhysHeaps       = &gsPhysHeapConfig;
 	gsDevice.ui32PhysHeapCount  = 1;
+
+	printk("XXXXXXX %p\n", mfg);
 
 	gsDevice.ui32IRQ = mfg->rgx_irq;
 
@@ -418,7 +424,6 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 	gsDevice.hSysData = mfg;
 
 	*ppsDevConfig = &gsDevice;
-
 	return PVRSRV_OK;
 }
 

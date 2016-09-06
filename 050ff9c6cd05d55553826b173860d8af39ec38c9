@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762d8fd5_e9db75e0",
+        "filename": "arch/arm/configs/ipq4019_gale_defconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-06T18:47:09Z",
+      "side": 1,
+      "message": "This config was killed, wasn\u0027t it?",
+      "revId": "050ff9c6cd05d55553826b173860d8af39ec38c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

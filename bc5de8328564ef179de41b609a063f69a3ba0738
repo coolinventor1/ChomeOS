@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762d8fd5_0c7b771c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-09-06T20:11:12Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem to match with upstream?  I think it\u0027s the previous patch\u0027s sha1 -- I think it should be commit 6840eb0d7646077dad813cda8b2ace08a56fd1c1",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "bc5de8328564ef179de41b609a063f69a3ba0738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

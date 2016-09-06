@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9685a3ca_8b653548",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:48:01Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good idea.",
+      "parentUuid": "9685a3ca_68ea37d8",
+      "range": {
+        "startLine": 210,
+        "startChar": 19,
+        "endLine": 210,
+        "endChar": 39
+      },
+      "revId": "331b9afe6b2b3be0648aaebe83003024af70405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9685a3ca_e8fde79c",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-06T10:29:08Z",
       "side": 1,
       "message": "Hmm, this message belongs to rk_iommu_irq_handle_one(), not log_iova().",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 38
+      },
+      "revId": "331b9afe6b2b3be0648aaebe83003024af70405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_6b60f136",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:48:01Z",
+      "side": 1,
+      "message": "Hmm, why does it belong there if both are always happening sequentially one after another?\n\nThe point of this change was to avoid log spew when toggling  between read and write void pages.",
+      "parentUuid": "9685a3ca_e8fde79c",
       "range": {
         "startLine": 577,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9685a3ca_ab5d9977",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:48:01Z",
+      "side": 1,
+      "message": "To be honest, I moved it just in case if clearing the interrupt also clears the RK_MMU_STATUS register. Will investigate and move back if it doesn\u0027t.",
+      "parentUuid": "9685a3ca_28cd0f80",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 56
+      },
+      "revId": "331b9afe6b2b3be0648aaebe83003024af70405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9685a3ca_88d8db43",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "9685a3ca_0b512563",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:48:01Z",
+      "side": 1,
+      "message": "We have to clear the interrupt before issuing RK_MMU_CMD_PAGE_FAULT_DONE. Otherwise we might clear interrupt of unhandled fault coming after the one being handled currently.\n\nYes, this is a bug in current code, but this bug actually is what makes the system not die from a fault storm, because when we miss one fault we stop receiving further interrupts.  Void page makes the interrupt rate much more acceptable so we can fix it.",
+      "parentUuid": "9685a3ca_88d8db43",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 63
+      },
+      "revId": "331b9afe6b2b3be0648aaebe83003024af70405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9685a3ca_48c73359",
         "filename": "drivers/iommu/rockchip-iommu.c",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2016-09-06T10:29:08Z",
       "side": 1,
       "message": "I find it much harder to understand this now.\n\nIt used to be simple:\nIf the \u0027valid\u0027 bit is already set for this pte, then fail the mapping b/c this pte is already in use.\n\nNow it is:\nIf the \u0027valid\u0027 bit is already set for this pte or the domain is not NULL and the phys_addr for this pte is in the iommu void page, then fail the mapping.\n\nWhy don\u0027t we just really do the mapping for the zero pages?  Then we won\u0027t need this special handling.",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 52
+      },
+      "revId": "331b9afe6b2b3be0648aaebe83003024af70405d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_2b43c996",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:48:01Z",
+      "side": 1,
+      "message": "I think we still want to have fault messages when a page faults at first, so we need to keep the PTEs without VALID bit set. Now, if a void page is mapped (with the VALID bit set), we can overwrite it with proper page when this function is called, so we need this special handling.",
+      "parentUuid": "9685a3ca_48c73359",
       "range": {
         "startLine": 796,
         "startChar": 0,

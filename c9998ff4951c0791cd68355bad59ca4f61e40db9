@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9685a3ca_cb333d4d",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:52:51Z",
+      "side": 1,
+      "message": "Currently it isn\u0027t. I\u0027m not really sure what would be appropriate time to unmap. Other than that, it\u0027s rather harmless. I\u0027m thinking about something better, though. Any suggestions would be appreciated.",
+      "parentUuid": "9685a3ca_e8e64707",
+      "range": {
+        "startLine": 1419,
+        "startChar": 1,
+        "endLine": 1419,
+        "endChar": 10
+      },
+      "revId": "c9998ff4951c0791cd68355bad59ca4f61e40db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9685a3ca_48d2d323",
         "filename": "drivers/iommu/iommu.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-06T10:10:52Z",
       "side": 1,
       "message": "This calls into the driver and can fail.  We need to check for errors here.",
+      "range": {
+        "startLine": 1419,
+        "startChar": 0,
+        "endLine": 1421,
+        "endChar": 1
+      },
+      "revId": "c9998ff4951c0791cd68355bad59ca4f61e40db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9685a3ca_6bbeb186",
+        "filename": "drivers/iommu/iommu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-06T13:52:51Z",
+      "side": 1,
+      "message": "Yeah, it can, but I\u0027m not really sure if we can do anything if it fails. This is just last resort.\n\nThe only thing that comes to my mind is that if this fails we should stall the IOMMU to block any further accesses from masters.",
+      "parentUuid": "9685a3ca_48d2d323",
       "range": {
         "startLine": 1419,
         "startChar": 0,

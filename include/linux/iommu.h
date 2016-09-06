@@ -75,6 +75,13 @@ struct iommu_domain_geometry {
 #define IOMMU_DOMAIN_DMA	(__IOMMU_DOMAIN_PAGING |	\
 				 __IOMMU_DOMAIN_DMA_API)
 
+enum iommu_void_id {
+	IOMMU_VOID_READ,		/* Void used for read accesses. */
+	IOMMU_VOID_WRITE,		/* Void used for write accesses. */
+
+	NUM_IOMMU_VOID,
+};
+
 struct iommu_domain {
 	unsigned type;
 	const struct iommu_ops *ops;
@@ -83,6 +90,7 @@ struct iommu_domain {
 	void *handler_token;
 	struct iommu_domain_geometry geometry;
 	void *iova_cookie;
+	struct page *void_pages[NUM_IOMMU_VOID];
 };
 
 enum iommu_cap {
@@ -214,8 +222,11 @@ extern void iommu_detach_device(struct iommu_domain *domain,
 extern struct iommu_domain *iommu_get_domain_for_dev(struct device *dev);
 extern int iommu_map(struct iommu_domain *domain, unsigned long iova,
 		     phys_addr_t paddr, size_t size, int prot);
+extern void iommu_map_void(struct iommu_domain *domain, unsigned long iova,
+			   bool write);
 extern size_t iommu_unmap(struct iommu_domain *domain, unsigned long iova,
 		       size_t size);
+extern bool iommu_is_void(struct iommu_domain *domain, phys_addr_t paddr);
 extern size_t default_iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
 				struct scatterlist *sg,unsigned int nents,
 				int prot);

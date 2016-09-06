@@ -1066,6 +1066,8 @@ static struct iommu_domain *__iommu_domain_alloc(struct bus_type *bus,
 						 unsigned type)
 {
 	struct iommu_domain *domain;
+	unsigned int min_page_order;
+	int i;
 
 	if (bus == NULL || bus->iommu_ops == NULL)
 		return NULL;
@@ -1079,7 +1081,31 @@ static struct iommu_domain *__iommu_domain_alloc(struct bus_type *bus,
 	/* Assume all sizes by default; the driver may override this later */
 	domain->pgsize_bitmap  = bus->iommu_ops->pgsize_bitmap;
 
+	min_page_order = __ffs(domain->pgsize_bitmap);
+	if (min_page_order < PAGE_SHIFT)
+		min_page_order = PAGE_SHIFT;
+	min_page_order >>= PAGE_SHIFT;
+
+	for (i = 0; i < NUM_IOMMU_VOID; ++i) {
+		domain->void_pages[i] = alloc_pages(GFP_KERNEL| __GFP_ZERO,
+						    min_page_order);
+		if (!domain->void_pages[i])
+			goto err_free_void;
+	}
+
 	return domain;
+
+err_free_void:
+	for (i = 0; i < NUM_IOMMU_VOID; ++i) {
+		if (!domain->void_pages[i])
+			break;
+
+		__free_pages(domain->void_pages[i], min_page_order);
+	}
+
+	bus->iommu_ops->domain_free(domain);
+
+	return NULL;
 }
 
 struct iommu_domain *iommu_domain_alloc(struct bus_type *bus)
@@ -1090,6 +1116,17 @@ EXPORT_SYMBOL_GPL(iommu_domain_alloc);
 
 void iommu_domain_free(struct iommu_domain *domain)
 {
+	unsigned int min_page_order = __ffs(domain->pgsize_bitmap);
+	int i;
+
+	if (min_page_order < PAGE_SHIFT)
+		min_page_order = PAGE_SHIFT;
+
+	min_page_order >>= PAGE_SHIFT;
+
+	for (i = 0; i < NUM_IOMMU_VOID; ++i)
+		__free_pages(domain->void_pages[i], min_page_order);
+
 	domain->ops->domain_free(domain);
 }
 EXPORT_SYMBOL_GPL(iommu_domain_free);
@@ -1370,6 +1407,22 @@ int iommu_map(struct iommu_domain *domain, unsigned long iova,
 }
 EXPORT_SYMBOL_GPL(iommu_map);
 
+void iommu_map_void(struct iommu_domain *domain, unsigned long iova, bool write)
+{
+	unsigned int min_pagesz;
+	phys_addr_t paddr;
+
+	/* find out the minimum page size supported */
+	min_pagesz = 1 << __ffs(domain->pgsize_bitmap);
+	iova &= ~(min_pagesz - 1);
+
+	/* driver is expected to call iommu_void_init() on the domain */
+	paddr = page_to_phys(domain->void_pages[write]);
+
+	iommu_map(domain, iova, paddr, min_pagesz,
+		  write ? IOMMU_WRITE : IOMMU_READ);
+}
+
 size_t iommu_unmap(struct iommu_domain *domain, unsigned long iova, size_t size)
 {
 	size_t unmapped_page, unmapped = 0;
@@ -1421,6 +1474,22 @@ size_t iommu_unmap(struct iommu_domain *domain, unsigned long iova, size_t size)
 	return unmapped;
 }
 EXPORT_SYMBOL_GPL(iommu_unmap);
+
+bool iommu_is_void(struct iommu_domain *domain, phys_addr_t paddr)
+{
+	unsigned int min_pagesz;
+	int i;
+
+	/* find out the minimum page size supported */
+	min_pagesz = 1 << __ffs(domain->pgsize_bitmap);
+	paddr &= ~(min_pagesz - 1);
+
+	for (i = 0; i < NUM_IOMMU_VOID; ++i)
+		if (paddr == page_to_phys(domain->void_pages[i]))
+			return true;
+
+	return false;
+}
 
 size_t default_iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
 			 struct scatterlist *sg, unsigned int nents, int prot)

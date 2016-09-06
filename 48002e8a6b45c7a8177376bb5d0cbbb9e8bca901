@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "762d8fd5_72800ef9",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-06T22:14:22Z",
+      "side": 1,
+      "message": "How long does this typically take? Also, maybe this should sleep instead of busy looping for the PSR status to change.",
+      "revId": "48002e8a6b45c7a8177376bb5d0cbbb9e8bca901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

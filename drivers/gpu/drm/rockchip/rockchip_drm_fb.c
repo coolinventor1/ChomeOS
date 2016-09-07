@@ -233,11 +233,43 @@ static void wait_for_fences(struct drm_device *dev,
 	}
 }
 
+/* Similar to atomic_dev_and_mutex_lock, but we just test dmc_in_process */
+static int rockchip_test_dmc_and_mutex_lock(struct rockchip_drm_private *priv)
+{
+	mutex_lock(&priv->dmc_mutex);
+	if (!priv->dmc_in_process)
+		return 0;
+
+	mutex_unlock(&priv->dmc_mutex);
+	return 1;
+}
+
 static void
 rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 {
 	struct drm_atomic_state *state = commit->state;
 	struct drm_device *dev = commit->dev;
+	struct rockchip_drm_private *priv = dev->dev_private;
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *crtc_state;
+	int i, num_active_crtcs = 0;
+	bool active_changed = false;
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		if (crtc_state->active)
+			num_active_crtcs++;
+		if (crtc_state->active_changed)
+			active_changed = true;
+	}
+
+	if (active_changed) {
+		/* Note that this will return holding dmc_mutex */
+		wait_event(priv->wait_dmc_queue,
+			   !rockchip_test_dmc_and_mutex_lock(priv));
+
+		if (num_active_crtcs > 1)
+			rockchip_drm_disable_dmc(priv);
+	}
 
 	wait_for_fences(dev, state);
 
@@ -265,6 +297,13 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 
 	drm_atomic_helper_cleanup_planes(dev, state);
+
+	if (active_changed) {
+		if (num_active_crtcs == 1)
+			rockchip_drm_enable_dmc(priv);
+
+		mutex_unlock(&priv->dmc_mutex);
+	}
 
 	drm_atomic_state_free(state);
 }

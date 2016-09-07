@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16045397_a6cc4684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2016-09-07T18:57:30Z",
+      "side": 1,
+      "message": "nit, remove this label as cherry-pick is included below via the \u0027cherry-pick -x\u0027 inclusion.  Fix on the subsequent CLs as well",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "e173fa60fa90065a352fa9d102a0f71196fb0f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

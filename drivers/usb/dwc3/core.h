@@ -860,8 +860,9 @@ struct dwc3 {
 	struct {
 		struct extcon_dev	*edev;
 		bool			connected;
+		bool			initialized;
 		struct notifier_block	nb;
-		struct delayed_work	work;
+		struct work_struct	work;
 	} cable;
 	u8			test_mode;
 	u8			test_mode_nr;

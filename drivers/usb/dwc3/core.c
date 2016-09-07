@@ -36,6 +36,7 @@
 #include <linux/of.h>
 #include <linux/acpi.h>
 #include <linux/pinctrl/consumer.h>
+#include <linux/extcon.h>
 
 #include <linux/usb/ch9.h>
 #include <linux/usb/gadget.h>
@@ -48,7 +49,6 @@
 #include "io.h"
 
 #include "debug.h"
-#include <linux/extcon.h>
 
 /* -------------------------------------------------------------------------- */
 
@@ -814,19 +814,54 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
 	}
 }
 
+static void rockchip_cleanup_dwc3(struct dwc3 *dwc)
+{
+	struct usb_hcd *hcd;
+	u32 reg;
+
+	reg = dwc3_readl(dwc->regs, DWC3_GCTL);
+	if (DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_HOST) {
+		hcd = dev_get_drvdata(&dwc->xhci->dev);
+
+		if (hcd->state != HC_STATE_HALT) {
+			usb_remove_hcd(hcd->shared_hcd);
+			usb_remove_hcd(hcd);
+		}
+	}
+
+	switch (dwc->dr_mode) {
+	case USB_DR_MODE_PERIPHERAL:
+		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
+		break;
+	case USB_DR_MODE_HOST:
+		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
+		break;
+	case USB_DR_MODE_OTG:
+		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_OTG);
+		break;
+	case USB_DR_MODE_UNKNOWN:
+		break;
+	}
+}
+
 static void rockchip_otg_extcon_work(struct work_struct *work)
 {
-	struct dwc3 *dwc = container_of(work, struct dwc3, cable.work.work);
+	struct dwc3 *dwc = container_of(work, struct dwc3, cable.work);
 	struct extcon_dev *edev = dwc->cable.edev;
 	struct usb_hcd *hcd;
 	int ret;
-	u32 reg;
+
+	if (!dwc->cable.initialized) {
+		rockchip_cleanup_dwc3(dwc);
+		reset_control_assert(dwc->otg_rst);
+		dwc->cable.initialized = true;
+	}
 
 	if (extcon_get_cable_state_(edev, EXTCON_USB_HOST) > 0) {
-		dev_info(dwc->dev, "USB HOST connected\n");
-
 		if (dwc->cable.connected)
 			return;
+
+		dev_dbg(dwc->dev, "USB HOST connected\n");
 
 		if (WARN_ON(dwc->dr_mode == USB_DR_MODE_PERIPHERAL))
 			return;
@@ -848,44 +883,21 @@ static void rockchip_otg_extcon_work(struct work_struct *work)
 		}
 
 		dwc->cable.connected = true;
-		dev_info(dwc->dev, "%s : %d ", __func__, __LINE__);
+		dev_dbg(dwc->dev, "%s : %d ", __func__, __LINE__);
 	} else {
-		dev_info(dwc->dev, "USB unconnected\n");
-
 		if (!dwc->cable.connected)
 			return;
 
-		reg = dwc3_readl(dwc->regs, DWC3_GCTL);
+		dev_dbg(dwc->dev, "USB disconnected\n");
 
-		if (DWC3_GCTL_PRTCAP(reg) == DWC3_GCTL_PRTCAP_HOST) {
-			hcd = dev_get_drvdata(&dwc->xhci->dev);
-
-			if (hcd->state != HC_STATE_HALT) {
-				usb_remove_hcd(hcd->shared_hcd);
-				usb_remove_hcd(hcd);
-			}
-		}
-
-		switch (dwc->dr_mode) {
-		case USB_DR_MODE_PERIPHERAL:
-			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
-			break;
-		case USB_DR_MODE_HOST:
-			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
-			break;
-		case USB_DR_MODE_OTG:
-			dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_OTG);
-			break;
-		default:
-			return;
-		}
+		rockchip_cleanup_dwc3(dwc);
 
 		phy_power_off(dwc->usb3_generic_phy);
 
 		reset_control_assert(dwc->otg_rst);
 
 		dwc->cable.connected = false;
-		dev_info(dwc->dev, "%s : %d ", __func__, __LINE__);
+		dev_dbg(dwc->dev, "%s : %d ", __func__, __LINE__);
 	}
 }
 
@@ -894,7 +906,7 @@ static int dwc3_rockchip_otg_notifier(struct notifier_block *nb,
 {
 	struct dwc3 *dwc = container_of(nb, struct dwc3, cable.nb);
 
-	schedule_delayed_work(&dwc->cable.work, 0);
+	schedule_work(&dwc->cable.work);
 
 	return NOTIFY_DONE;
 }
@@ -911,7 +923,7 @@ static int dwc3_probe(struct platform_device *pdev)
 	u8			tx_de_emphasis;
 	u8			hird_threshold;
 	u32			fladj = 0;
-	struct extcon_dev	*edev;
+	struct extcon_dev	*edev = NULL;
 
 	int			ret;
 
@@ -947,6 +959,22 @@ static int dwc3_probe(struct platform_device *pdev)
 					DWC3_XHCI_REGS_END;
 	dwc->xhci_resources[0].flags = res->flags;
 	dwc->xhci_resources[0].name = res->name;
+
+	if (device_property_read_bool(dev, "extcon")) {
+		dwc->otg_rst = devm_reset_control_get(dev, "otg");
+		if (IS_ERR(dwc->otg_rst)) {
+			if (PTR_ERR(dwc->otg_rst) != -EPROBE_DEFER)
+				dev_err(dev, "no usb3 reset control found\n");
+			return PTR_ERR(dwc->otg_rst);
+		}
+
+		edev = extcon_get_edev_by_phandle(dev, 0);
+		if (IS_ERR(edev)) {
+			if (PTR_ERR(edev) != -EPROBE_DEFER)
+				dev_err(dev, "couldn't get extcon device\n");
+			return PTR_ERR(edev);
+		}
+	}
 
 	res->start += DWC3_GLOBALS_REGS_START;
 
@@ -1149,14 +1177,9 @@ static int dwc3_probe(struct platform_device *pdev)
 
 	usb_phy_set_suspend(dwc->usb2_phy, 0);
 	usb_phy_set_suspend(dwc->usb3_phy, 0);
-
 	ret = phy_power_on(dwc->usb2_generic_phy);
 	if (ret < 0)
 		goto err2;
-
-//	ret = phy_power_on(dwc->usb3_generic_phy);
-//	if (ret < 0)
-//		goto err3;
 
 	ret = dwc3_event_buffers_setup(dwc);
 	if (ret) {
@@ -1174,28 +1197,15 @@ static int dwc3_probe(struct platform_device *pdev)
 		goto err6;
 	}
 
-	dwc->otg_rst = devm_reset_control_get(dev, "otg");
-	if (IS_ERR(dwc->otg_rst)) {
-		dev_err(dev, "no usb3 reset control found\n");
-		return PTR_ERR(dwc->otg_rst);
-	}
-
-	if (device_property_read_bool(dev, "extcon")) {
-		edev = extcon_get_edev_by_phandle(dev, 0);
-		if (IS_ERR(edev)) {
-			if (PTR_ERR(edev) != -EPROBE_DEFER)
-				dev_err(dev, "couldn't get extcon device\n");
-			return PTR_ERR(edev);
-		}
-
+	if (edev) {
 		/* Register for extcon notification */
-		INIT_DELAYED_WORK(&dwc->cable.work, rockchip_otg_extcon_work);
+		INIT_WORK(&dwc->cable.work, rockchip_otg_extcon_work);
 		dwc->cable.nb.notifier_call = dwc3_rockchip_otg_notifier;
 		ret = extcon_register_notifier(edev, EXTCON_USB_HOST,
 					       &dwc->cable.nb);
 		if (ret < 0) {
 			dev_err(dev, "failed to register notifier for USB HOST\n");
-			return ret;
+			goto err7;
 		}
 
 		/*
@@ -1208,13 +1218,19 @@ static int dwc3_probe(struct platform_device *pdev)
 		 */
 		dwc->cable.connected = false;
 		dwc->cable.edev = edev;
-		schedule_delayed_work(&dwc->cable.work, 0);
+		schedule_work(&dwc->cable.work);
+	} else {
+		ret = phy_power_on(dwc->usb3_generic_phy);
+		if (ret < 0)
+			goto err7;
 	}
 
 	pm_runtime_allow(dev);
 
 	return 0;
 
+err7:
+	dwc3_debugfs_exit(dwc);
 err6:
 	dwc3_core_exit_mode(dwc);
 
@@ -1222,9 +1238,6 @@ err5:
 	dwc3_event_buffers_cleanup(dwc);
 
 err4:
-//	phy_power_off(dwc->usb3_generic_phy);
-
-//err3:
 	phy_power_off(dwc->usb2_generic_phy);
 
 err2:
@@ -1251,6 +1264,12 @@ static int dwc3_remove(struct platform_device *pdev)
 {
 	struct dwc3	*dwc = platform_get_drvdata(pdev);
 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+
+	if (dwc->cable.edev) {
+		extcon_unregister_notifier(dwc->cable.edev, EXTCON_USB_HOST,
+					   &dwc->cable.nb);
+		cancel_work_sync(&dwc->cable.work);
+	}
 
 	/*
 	 * restore res->start back to its original value so that, in case the

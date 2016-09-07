@@ -51,7 +51,7 @@ static bool hwzram_force_non_coherent = true;
 static bool hwzram_force_4B_reg_access = true;
 static bool hwzram_force_timer = false;
 static bool hwzram_enable_cinterp_ctrl = true;
-/* static bool hwzram_force_atomic_decompress = false; */
+static bool hwzram_force_atomic_decompress = false;
 
 /*
  * TODO:
@@ -2028,8 +2028,12 @@ int hwzram_impl_decompress_page_atomic(struct hwzram_impl *hwz,
 		uint64_t addr = ENCODED_ADDR_TO_PHYS(dma_bufs[i]);
 		uint64_t data;
 
-		if (!dma_bufs[i])
+		/* Set to 0 for representing "no buffer" */
+		if (!dma_bufs[i]) {
+			hwzram_write_register(hwz, ZRAM_DCMD_BUF0(index) +
+					      (0x8 * i), 0);
 			continue;
+		}
 
 		if (hwzram_non_coherent(hwz)) {
 			void *dest = phys_to_virt(addr);
@@ -2125,14 +2129,19 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 	phys_addr_t page_phys = page_to_phys(page);
 	uint16_t compr_size = cmpl->compr_size;
 
-	/* if we have a lot of command sets (or forced) try to do it atomically */
 	/*
-	if (hwzram_force_atomic_decompress || hwz->decompr_cmd_count >= num_present_cpus()) {
+	 * if we have a lot of command sets (or forced) try to do it
+	 * atomically
+	 */
+	if (hwzram_force_atomic_decompress ||
+	    hwz->decompr_cmd_count >= num_present_cpus()) {
 		ret = hwzram_impl_decompress_page_atomic(hwz, page, cmpl);
-		cmpl->callback(cmpl);
-		return ret;
+		if (ret != -EBUSY) {
+			cmpl->callback(cmpl);
+			return ret;
+		}
+		/* If got -EBUSY, then fallback to non-atomic operation */
 	}
-	*/
 
 	index = hwzram_impl_get_decompr_index(hwz, cmpl);
 	if (index < 0)  {

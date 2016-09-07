@@ -2143,11 +2143,13 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 		/* If got -EBUSY, then fallback to non-atomic operation */
 	}
 
-	index = hwzram_impl_get_decompr_index(hwz, cmpl);
-	if (index < 0)  {
-		pr_info("%s: all cmd sets are busy\n", __func__);
-		return -EAGAIN;
-	}
+	do {
+		index = hwzram_impl_get_decompr_index(hwz, cmpl);
+		if (index < 0)  {
+			pr_info("%s: all cmd sets are busy\n", __func__);
+			cpu_relax();
+		}
+	} while (index < 0);
 
 	pr_devel("%s: cmd set [%u] size 0x%x dest %pa\n",
 		 __func__, index, compr_size, &page_phys);
@@ -2175,8 +2177,6 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 	dest_data |= ((uint64_t)HWZRAM_DCMD_PEND) << ZRAM_DCMD_DEST_STATUS_SHIFT;
 	dest_data |= 1ULL << ZRAM_DCMD_DEST_INTR_SHIFT;
 
-	/* spin_lock_irqsave(&hwz->decompr_locks[index], flags); */
-
 	hwzram_write_register(hwz, ZRAM_DCMD_CSIZE(index), csize_data);
 
 	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
@@ -2185,8 +2185,12 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 		uint64_t addr = ENCODED_ADDR_TO_PHYS(cmpl->dma_bufs[i]);
 		uint64_t data;
 
-		if (!cmpl->dma_bufs[i])
+		/* Set to 0 for representing "no buffer" */
+		if (!cmpl->dma_bufs[i]) {
+			hwzram_write_register(hwz, ZRAM_DCMD_BUF0(index) +
+					      (0x8 * i), 0);
 			continue;
+		}
 
 		if (hwzram_non_coherent(hwz)) {
 			void *dest = phys_to_virt(addr);
@@ -2212,11 +2216,11 @@ int hwzram_impl_decompress_page(struct hwzram_impl *hwz,
 				      data);
 	}
 	hwzram_write_register(hwz, ZRAM_DCMD_DEST(index), dest_data);
+	hwzram_impl_rearm_timer(hwz);
 
 	return 0;
-out_dma_unmap:
-	/* spin_unlock_irqrestore(&hwz->decompr_locks[index], flags); */
 
+out_dma_unmap:
 	if (hwzram_non_coherent(hwz)) {
 		for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
 			if (!cmpl->dma_bufs[i])

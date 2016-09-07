@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56edeb05_d0f13c95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-07T16:46:34Z",
+      "side": 1,
+      "message": "nit: it\u0027s missing the upstream git hash.",
+      "revId": "ee8de26a29fbf08d40cb7573a3a338bad82931e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

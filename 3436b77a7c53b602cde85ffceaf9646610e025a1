@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "567a4bf7_48961ff9",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-07T13:20:44Z",
+      "side": 1,
+      "message": "we don\u0027t need to add this config.\nCONFIG_USB_DWC3_ROCKCHIP can be selected automatically",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "3436b77a7c53b602cde85ffceaf9646610e025a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -20,6 +20,8 @@
 #include <drm/drm_flip_work.h>
 #include <drm/drm_plane_helper.h>
 
+#include <linux/devfreq.h>
+#include <linux/devfreq-event.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
@@ -114,6 +116,13 @@ struct vop {
 	struct completion line_flag_completion;
 
 	const struct vop_data *data;
+
+	struct devfreq *devfreq;
+	struct devfreq_event_dev *devfreq_event_dev;
+	struct notifier_block dmc_nb;
+	struct mutex dmc_mutex;
+	wait_queue_head_t wait_dmc_queue;
+	int dmc_in_process;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -492,6 +501,34 @@ static void vop_line_flag_irq_disable(struct vop *vop)
 	spin_unlock_irqrestore(&vop->irq_lock, flags);
 }
 
+static int dmc_notify(struct notifier_block *nb, unsigned long event,
+		      void *data)
+{
+	struct vop *vop = container_of(nb, struct vop, dmc_nb);
+
+	mutex_lock(&vop->dmc_mutex);
+	if (event == DEVFREQ_PRECHANGE) {
+		vop->dmc_in_process = 1;
+	} else if (event == DEVFREQ_POSTCHANGE) {
+		vop->dmc_in_process = 0;
+		wake_up(&vop->wait_dmc_queue);
+	}
+	mutex_unlock(&vop->dmc_mutex);
+
+	return NOTIFY_OK;
+}
+
+/* Similar to atomic_dev_and_mutex_lock, but we just test dmc_in_process */
+static int vop_test_dmc_and_mutex_lock(struct vop *vop)
+{
+	mutex_lock(&vop->dmc_mutex);
+	if (!vop->dmc_in_process)
+		return 0;
+
+	mutex_unlock(&vop->dmc_mutex);
+	return 1;
+}
+
 static int vop_enable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -499,6 +536,9 @@ static int vop_enable(struct drm_crtc *crtc)
 
 	if (vop->is_enabled)
 		return 0;
+
+	/* Note that this will return holding dmc_mutex */
+	wait_event(vop->wait_dmc_queue, !vop_test_dmc_and_mutex_lock(vop));
 
 	ret = pm_runtime_get_sync(vop->dev);
 	if (ret < 0) {
@@ -548,6 +588,7 @@ static int vop_enable(struct drm_crtc *crtc)
 
 	drm_crtc_vblank_on(crtc);
 
+	mutex_unlock(&vop->dmc_mutex);
 	return 0;
 
 err_disable_aclk:
@@ -558,6 +599,7 @@ err_disable_hclk:
 	clk_disable(vop->hclk);
 err_put_pm_runtime:
 	pm_runtime_put_sync(vop->dev);
+	mutex_unlock(&vop->dmc_mutex);
 	return ret;
 }
 
@@ -570,6 +612,9 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 		return;
 
 	rockchip_drm_psr_deactivate(&vop->crtc);
+
+	/* Note that this will return holding dmc_mutex */
+	wait_event(vop->wait_dmc_queue, !vop_test_dmc_and_mutex_lock(vop));
 
 	/*
 	 * We need to make sure that all windows are disabled before we
@@ -622,6 +667,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
 	pm_runtime_put(vop->dev);
+	mutex_unlock(&vop->dmc_mutex);
 }
 
 static void vop_plane_destroy(struct drm_plane *plane)
@@ -1511,6 +1557,46 @@ int rockchip_drm_wait_line_flag(struct drm_crtc *crtc, unsigned int line_num,
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
 
+static int vop_register_devfreq_notifiers(struct vop *vop)
+{
+	int ret;
+
+	vop->devfreq = devfreq_get_devfreq_by_phandle(vop->dev, 0);
+	if (IS_ERR(vop->devfreq)) {
+		ret = PTR_ERR(vop->devfreq);
+		if (ret == -ENODEV) {
+			DRM_DEV_INFO(vop->dev, "devfreq missing, skip\n");
+			vop->devfreq = NULL;
+			return 0;
+		}
+		return ret;
+	}
+
+	vop->dmc_nb.notifier_call = dmc_notify;
+	ret = devm_devfreq_register_notifier(vop->dev, vop->devfreq,
+					     &vop->dmc_nb,
+					     DEVFREQ_TRANSITION_NOTIFIER);
+
+	vop->devfreq_event_dev = devfreq_event_get_edev_by_phandle(
+					vop->devfreq->dev.parent, 0);
+	if (IS_ERR(vop->devfreq_event_dev)) {
+		ret = PTR_ERR(vop->devfreq_event_dev);
+		if (ret == -ENODEV) {
+			DRM_DEV_INFO(vop->dev, "devfreq edev missing, skip\n");
+			ret = 0;
+		}
+		goto err_unregister_notifier;
+	}
+	return 0;
+
+err_unregister_notifier:
+	devm_devfreq_unregister_notifier(vop->dev, vop->devfreq, &vop->dmc_nb,
+					 DEVFREQ_TRANSITION_NOTIFIER);
+	vop->devfreq = NULL;
+	vop->devfreq_event_dev = NULL;
+	return ret;
+}
+
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {
 	struct platform_device *pdev = to_platform_device(dev);
@@ -1572,15 +1658,20 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 	/* IRQ is initially disabled; it gets enabled in power_on */
 	disable_irq(vop->irq);
 
-	ret = vop_create_crtc(vop);
-	if (ret)
-		goto err_enable_irq;
-
 	pm_runtime_enable(&pdev->dev);
 
-	return 0;
+	mutex_init(&vop->dmc_mutex);
+	init_waitqueue_head(&vop->wait_dmc_queue);
+	vop->dmc_in_process = 0;
 
-err_enable_irq:
+	ret = vop_register_devfreq_notifiers(vop);
+	if (ret)
+		goto err_pm_runtime;
+
+	return vop_create_crtc(vop);
+
+err_pm_runtime:
+	pm_runtime_disable(&pdev->dev);
 	enable_irq(vop->irq); /* To balance out the disable_irq above */
 	return ret;
 }

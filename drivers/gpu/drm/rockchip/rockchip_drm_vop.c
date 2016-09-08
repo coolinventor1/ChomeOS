@@ -733,26 +733,6 @@ out_disable:
 	return 0;
 }
 
-static void vop_plane_atomic_disable(struct drm_plane *plane,
-				     struct drm_plane_state *old_state)
-{
-	struct vop_plane_state *vop_plane_state = to_vop_plane_state(old_state);
-	struct vop_win *vop_win = to_vop_win(plane);
-	const struct vop_win_data *win = vop_win->data;
-	struct vop *vop = to_vop(old_state->crtc);
-
-	if (!old_state->crtc)
-		return;
-
-	spin_lock(&vop->reg_lock);
-
-	VOP_WIN_SET(vop, win, enable, 0);
-
-	spin_unlock(&vop->reg_lock);
-
-	vop_plane_state->enable = false;
-}
-
 static void vop_plane_atomic_update(struct drm_plane *plane,
 		struct drm_plane_state *old_state)
 {
@@ -785,7 +765,11 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 		return;
 
 	if (!vop_plane_state->enable) {
-		vop_plane_atomic_disable(plane, old_state);
+		spin_lock(&vop->reg_lock);
+
+		VOP_WIN_SET(vop, win, enable, 0);
+
+		spin_unlock(&vop->reg_lock);
 		return;
 	}
 
@@ -856,7 +840,6 @@ static const struct drm_plane_helper_funcs plane_helper_funcs = {
 	.cleanup_fb = vop_plane_cleanup_fb,
 	.atomic_check = vop_plane_atomic_check,
 	.atomic_update = vop_plane_atomic_update,
-	.atomic_disable = vop_plane_atomic_disable,
 };
 
 void vop_atomic_plane_reset(struct drm_plane *plane)

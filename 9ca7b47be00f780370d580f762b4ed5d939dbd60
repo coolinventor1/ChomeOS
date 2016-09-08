@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_cc646f4c",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-08T18:22:05Z",
+      "side": 1,
+      "message": "To your question: probably not.\n\nof_property_u32() still returns -EINVAL for the common case of missing property. So if both properties are missing, then it\u0027ll be the same behavior.",
+      "parentUuid": "565c0b05_c1a518b7",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 161,
+        "endChar": 14
+      },
+      "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "565c0b05_4192e859",
         "filename": "drivers/video/backlight/pwm_bl.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-08T18:01:25Z",
       "side": 1,
       "message": "We\u0027re still eating up 64K * sizeof(int) \u003d 256K or 512K of RAM for this, right?  Seems like a bit of a waste for a linear mapping.  I know RAM is cheap, but still.  Seems like we could just leave \"levels\" as NULL?\n\nAlso: the \"max\" brightness implies that the \"max\" is a settable level.  It\u0027s not.  This is actually the number of brightness levels, not the max one.  Your code works, but I\u0027d rather a different DT name.",
+      "range": {
+        "startLine": 186,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_cc5e2f47",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-08T18:22:05Z",
+      "side": 1,
+      "message": "\u003e We\u0027re still eating up 64K * sizeof(int) \u003d 256K or 512K of RAM for\n \u003e this, right?  Seems like a bit of a waste for a linear mapping.  I\n \u003e know RAM is cheap, but still.\n\nYeah, thought about that, but decided not to care too much... perhaps you\u0027ve convinced me to care :)\n\n \u003e Seems like we could just leave\n \u003e \"levels\" as NULL?\n\nHmm, maybe. Lemme give that a shot. I actually didn\u0027t notice the driver had code for handling levels \u003d\u003d NULL. Seems a little odd, considering the DT case requires it. But I guess that\u0027s been allowed for the platform data case.\n\n \u003e Also: the \"max\" brightness implies that the \"max\" is a settable\n \u003e level.  It\u0027s not.  This is actually the number of brightness\n \u003e levels, not the max one.  Your code works, but I\u0027d rather a\n \u003e different DT name.\n\nI don\u0027t think I understood you right on first read; you\u0027re pointing out that we\u0027re not allowing \u0027brightness \u003d\u003d max_brightness\u0027, and so we should change the name of the DT prop? Well I actually intended this to be the max, but I seem to have produced a (somewhat harmless) off-by-1 error :)\n\nWould it be fine to keep the name and change the code? Or would it really be better make this \u0027num-brightness-levels\u0027?",
+      "parentUuid": "565c0b05_4192e859",
       "range": {
         "startLine": 186,
         "startChar": 3,

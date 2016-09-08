@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_6cdb630b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-08T18:06:32Z",
+      "side": 1,
+      "message": "Jaiganesh - please use \"repo upload\" WITHOUT --no-verify or it\u0027s equivalent. I\u0027ve noticed similar inconsistencies with other patches that checkpatch would have caught and flagged for you so we don\u0027t have to manually be telling you this.",
+      "parentUuid": "4b08e21b_58f39d99",
+      "revId": "c4d1de8d7cb832c4834d832e51842f869e336d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c7b62d_0ed38bd2",
         "filename": "Documentation/devicetree/bindings/i2c/qcom,i2c-qup.txt",
         "patchSetId": 1

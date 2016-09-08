@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_12ff5cc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-08T22:23:25Z",
+      "side": 1,
+      "message": "This doesn\u0027t really describe it, but it\u0027s not that critical.  I would have said:\n\n CHROMIUM: HACK: vop0 (big) pixel clock owns VPLL, nobody else uses",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "1d30eca6bb2e249ea5e4bff07d3451c76396ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_72eed815",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-08T22:23:25Z",
+      "side": 1,
+      "message": "Little VOP will actually dynamically switch between CPLL and GPLL depending on the requested pixel clock.",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "1d30eca6bb2e249ea5e4bff07d3451c76396ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

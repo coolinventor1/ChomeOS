@@ -1378,6 +1378,7 @@ static int qup_i2c_probe(struct platform_device *pdev)
 	int src_clk_freq;
 	u32 clk_freq = 100000;
 	int blocks;
+	u32 duty_cycle;
 
 	qup = devm_kzalloc(&pdev->dev, sizeof(*qup), GFP_KERNEL);
 	if (!qup)
@@ -1529,10 +1530,18 @@ nodma:
 	size = QUP_INPUT_FIFO_SIZE(io_mode);
 	qup->in_fifo_sz = qup->in_blk_sz * (2 << size);
 
-	src_clk_freq = clk_get_rate(qup->clk);
-	fs_div = ((src_clk_freq / clk_freq) / 2) - 3;
-	hs_div = 3;
-	qup->clk_ctl = (hs_div << 8) | (fs_div & 0xff);
+	if (!of_property_read_u32(node, "duty-cycle", &duty_cycle)) {
+		fs_div = duty_cycle & 0xff;
+		hs_div = (duty_cycle >> 8) & 0xff;
+		qup->clk_ctl = (hs_div << 16) | fs_div;
+		dev_dbg(qup->dev,"fs_div = 0x%x hs_div = 0x%x\n", fs_div, hs_div);
+	}
+	else {
+		src_clk_freq = clk_get_rate(qup->clk);
+		fs_div = ((src_clk_freq / clk_freq) / 2) - 3;
+		hs_div = 3;
+		qup->clk_ctl = (hs_div << 8) | (fs_div & 0xff);
+	}
 
 	/*
 	 * Time it takes for a byte to be clocked out on the bus.

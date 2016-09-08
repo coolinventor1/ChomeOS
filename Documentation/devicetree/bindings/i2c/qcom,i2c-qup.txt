@@ -21,6 +21,9 @@ Optional properties:
  - clock-frequency: Should specify the desired i2c bus clock frequency in Hz,
                     defaults to 100kHz if omitted.
 
+ - duty-cycle: Should specify the desired i2c bus duty-cycle. upper 8 bit should
+               have the hs_div and lower 8 bit should have the fs_div. Also, the
+               clock-frequency property should match the duty-cycle value.
 Child nodes should conform to i2c bus binding.
 
 Example:
@@ -37,4 +40,5 @@ Example:
 
  	#address-cells = <1>;
  	#size-cells = <0>;
+ 	duty-cycle = <0x5edb>
  };

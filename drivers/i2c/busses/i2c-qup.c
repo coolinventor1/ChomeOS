@@ -1374,10 +1374,12 @@ static int qup_i2c_probe(struct platform_device *pdev)
 	unsigned long one_bit_t;
 	struct resource *res;
 	u32 io_mode, hw_ver, size;
-	int ret, fs_div, hs_div;
-	int src_clk_freq;
+	int ret;
+	u32 hs_div;	/* 0 = "legacy" mode OR SCL high time divider value */
+	u32 fs_div;	/* fast/standard divider OR low counter value */
+	u32 duty_cycle;
 	u32 clk_freq = 100000;
-	int blocks;
+	u32 blocks;
 
 	qup = devm_kzalloc(&pdev->dev, sizeof(*qup), GFP_KERNEL);
 	if (!qup)
@@ -1529,10 +1531,27 @@ nodma:
 	size = QUP_INPUT_FIFO_SIZE(io_mode);
 	qup->in_fifo_sz = qup->in_blk_sz * (2 << size);
 
-	src_clk_freq = clk_get_rate(qup->clk);
-	fs_div = ((src_clk_freq / clk_freq) / 2) - 3;
-	hs_div = 3;
-	qup->clk_ctl = (hs_div << 8) | (fs_div & 0xff);
+	if (!of_property_read_u32(node, "duty-cycle", &duty_cycle)) {
+		fs_div = duty_cycle & 0xff;
+		hs_div = (duty_cycle >> 8) & 0xff;
+	} else {
+		int src_clk_freq = clk_get_rate(qup->clk);
+
+		fs_div = (((src_clk_freq / clk_freq) / 2) - 3) & 0xff;
+		hs_div = 0;
+		fs_div |= 3 << 8;  /* UNDOCUMENTED */
+	}
+	dev_dbg(qup->dev, "fs_div = 0x%x hs_div = 0x%x\n", fs_div, hs_div);
+
+	/* 80-NG347-3BX, page 24: min value is 7 */
+	if (fs_div < 7)
+		fs_div = 7;
+
+	/* 80-NG347-3BX, page 24: 0 (legacy) OR min value is 7 */
+	if (hs_div && hs_div < 7)
+		hs_div = 7;
+
+	qup->clk_ctl = (hs_div << 16) | fs_div;
 
 	/*
 	 * Time it takes for a byte to be clocked out on the bus.

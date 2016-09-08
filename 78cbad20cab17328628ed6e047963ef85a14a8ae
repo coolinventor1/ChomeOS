@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_6108cccc",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-08T17:48:05Z",
+      "side": 1,
+      "message": "Jaiganesh, I\u0027ve refactored this code and I\u0027ve left this behavior even though I _think_ it\u0027s wrong.\n\nPlease either document what \"3 \u003c\u003c 8\" does or remove line 1542.\n\nI suspect the correct behavior here is something like this:\n\n   fs_div \u003d ((src_clk_freq / clk_freq) / 2) - 3;\n   hs_div \u003d (fs_div \u003e\u003e 8) \u0026 0xff;\n   fs_div \u0026\u003d 0xff;\n\nIf you agree, I can make this change.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

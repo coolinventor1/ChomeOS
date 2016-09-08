@@ -8,6 +8,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/debugfs.h>
 #include <linux/iommu.h>
 #include <linux/reset.h>
@@ -855,7 +856,12 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 		}
 	}
 
+	disable_irq(dc->irq);
+	dc->irq_disabled = true;
+
 	drm_vblank_off(drm, dc->pipe);
+	reset_control_assert(dc->rst);
+	clk_disable_unprepare(dc->clk);
 	if (dc->emc_clk)
 		clk_set_rate(dc->emc_clk, 0);
 	dc->enabled = false;
@@ -1055,12 +1061,20 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 	struct tegra_dc *dc = to_tegra_dc(crtc);
 	unsigned int syncpt;
 	unsigned long value;
+	int ret;
 
 	tegra_dc_unpowergate_with_check(dc);
 
 	/* hardware initialization */
-	reset_control_deassert(dc->rst);
-	usleep_range(10000, 20000);
+	if (!__clk_is_enabled(dc->clk)) {
+		ret = clk_prepare_enable(dc->clk);
+		if (ret < 0) {
+			WARN(1, "Enable dc clock failed: %d\n", ret);
+			return;
+		}
+		reset_control_deassert(dc->rst);
+		usleep_range(10000, 20000);
+	}
 
 	if (dc->pipe)
 		syncpt = SYNCPT_VBLANK1;
@@ -1092,6 +1106,11 @@ static void tegra_crtc_prepare(struct drm_crtc *crtc)
 
 	value = WIN_A_UF_INT | WIN_B_UF_INT | WIN_C_UF_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
+
+	if (dc->irq_disabled) {
+		enable_irq(dc->irq);
+		dc->irq_disabled = false;
+	}
 }
 
 static void tegra_crtc_commit(struct drm_crtc *crtc)

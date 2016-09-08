@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_c1a518b7",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-08T18:01:25Z",
+      "side": 1,
+      "message": "Old code used to return EINVAL always in this case.  Does anyone care?",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 161,
+        "endChar": 14
+      },
+      "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_4192e859",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-08T18:01:25Z",
+      "side": 1,
+      "message": "We\u0027re still eating up 64K * sizeof(int) \u003d 256K or 512K of RAM for this, right?  Seems like a bit of a waste for a linear mapping.  I know RAM is cheap, but still.  Seems like we could just leave \"levels\" as NULL?\n\nAlso: the \"max\" brightness implies that the \"max\" is a settable level.  It\u0027s not.  This is actually the number of brightness levels, not the max one.  Your code works, but I\u0027d rather a different DT name.",
+      "range": {
+        "startLine": 186,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

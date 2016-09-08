@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_0dc74159",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-08T23:42:42Z",
+      "side": 1,
+      "message": "nit: You seem to be changing the regulator from always-on to being able to suspend. This is different than adding regulator support.",
+      "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

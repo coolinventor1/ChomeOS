@@ -99,6 +99,30 @@
       "revId": "c4d1de8d7cb832c4834d832e51842f869e336d50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_8cfc3706",
+        "filename": "Documentation/devicetree/bindings/i2c/qcom,i2c-qup.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-08T18:36:08Z",
+      "side": 1,
+      "message": "I think it is OK to have three properties. scl/sda can have different threshold and it can be enabled without explicit setting for scl/sda reject value, then default value can be used.",
+      "parentUuid": "4b08e21b_38e8e9a5",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 70
+      },
+      "revId": "c4d1de8d7cb832c4834d832e51842f869e336d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

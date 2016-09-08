@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b08e21b_58f39d99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146304
+      },
+      "writtenOn": "2016-09-08T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c7b62d_6eb56f91",
+      "revId": "c4d1de8d7cb832c4834d832e51842f869e336d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c7b62d_0ed38bd2",
         "filename": "Documentation/devicetree/bindings/i2c/qcom,i2c-qup.txt",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2016-08-25T16:26:06Z",
       "side": 1,
       "message": "I wonder if we really need all 3 properties or if we could infer that we want to enable noise rejection feature from presence of the either one of the other 2 properties.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 70
+      },
+      "revId": "c4d1de8d7cb832c4834d832e51842f869e336d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b08e21b_38e8e9a5",
+        "filename": "Documentation/devicetree/bindings/i2c/qcom,i2c-qup.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146304
+      },
+      "writtenOn": "2016-09-08T07:28:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c7b62d_0ed38bd2",
       "range": {
         "startLine": 24,
         "startChar": 0,

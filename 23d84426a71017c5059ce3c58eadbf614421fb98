@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565c0b05_fefe39c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-09-08T15:14:33Z",
+      "side": 1,
+      "message": "please use the closest ta tag to the commit here. You can get the tag from Takashi\u0027s tree by doing \u0027git describe --contains $COMMIT_ID\u0027 try to use the tags from Takashi\u0027s tree. you can filter those out using --match.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "23d84426a71017c5059ce3c58eadbf614421fb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_3e5fd1e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-09-08T15:14:33Z",
+      "side": 1,
+      "message": "Signed-off-by missing.",
+      "revId": "23d84426a71017c5059ce3c58eadbf614421fb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_9eeffd15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-09-08T15:14:33Z",
+      "side": 1,
+      "message": "this will be the WoV bug (I think chrome-os-partner:48270).",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "23d84426a71017c5059ce3c58eadbf614421fb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_1e620dac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-09-08T15:14:33Z",
+      "side": 1,
+      "message": "this is a single patch and not a series.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "23d84426a71017c5059ce3c58eadbf614421fb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_5e6c859b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-09-08T15:14:33Z",
+      "side": 1,
+      "message": "Here we can use the name of a relevant production board since they are public.",
+      "revId": "23d84426a71017c5059ce3c58eadbf614421fb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,47 @@
       "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_3f3d081c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T00:07:09Z",
+      "side": 1,
+      "message": "I\u0027d say that subject is still fairly accurate...\n\nHow about, \"support powering down digitizer in suspend\"?",
+      "parentUuid": "565c0b05_0dc74159",
+      "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_3f542854",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T00:07:09Z",
+      "side": 1,
+      "message": "Did you actually verify you needed this? \"Maybe\" isn\u0027t a great comment.\n\nWe should check the digitizer datasheet to see if we can get a real value, if we find we actually need a delay.\n\nOh, but then is that a really a \"ramp delay\", or is it a property of the digitizer device?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

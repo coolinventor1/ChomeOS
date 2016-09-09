@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_a25bbf80",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "Unfortunately, running this in probe causes a hangup. I introduced the \u0027initialized\u0027 flag to avoid the hangup.",
+      "parentUuid": "4bd9c20c_90db1409",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 2
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_50112cbc",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-09T01:54:40Z",
       "side": 1,
       "message": "What\u0027s the rationale here, again? I thought I\u0027ve seen this get triggered before when plugging/unplugging things. Is that something that can/should actually be fixed, or is it something we just need to live with? If the latter, then perhaps we could tone this down to a simpler error print, and not a whole stack trace.",
+      "range": {
+        "startLine": 866,
+        "startChar": 2,
+        "endLine": 866,
+        "endChar": 54
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_02438b96",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "My understanding is that the chip should never be in peripheral mode. I don\u0027t know why that would warrant a WARN_ON, though. I\u0027ll be happy to reduce the message to a log message w/o stack trace.",
+      "parentUuid": "4bd9c20c_50112cbc",
       "range": {
         "startLine": 866,
         "startChar": 2,
@@ -94,6 +142,23 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_42fbc340",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "Added note: This is racy; I have seen it crash once when called while insertion was still being processed by the usb code. No idea what to do about it, though.",
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_d0243c22",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39
@@ -117,6 +182,30 @@
     },
     {
       "key": {
+        "uuid": "565c0b05_a2349f36",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "Sure, no problem. I agree it doesn\u0027t add value.",
+      "parentUuid": "4bd9c20c_d0243c22",
+      "range": {
+        "startLine": 886,
+        "startChar": 2,
+        "endLine": 886,
+        "endChar": 52
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_50f84c66",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39
@@ -128,6 +217,30 @@
       "writtenOn": "2016-09-09T01:54:40Z",
       "side": 1,
       "message": "These can both fail. But what do we really want to do with that knowledge? Blaze ahead and hope nothing breaks, or is it really better to return? Also in general throughout this function, it\u0027d be nice to have some error prints for the error cases. It\u0027s hard enough not having a good fallback option (you can\u0027t force the device to be re-plugged in...), but logging the failure is a good start.\n\nAlso, I\u0027d expect this to be in the opposite order of the \"connected\" case, no? Assert OTG reset before powering off the PHY?",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_a2d9ffea",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "No idea what to do on error cases. I\u0027ll be happy to follow your advice. My take so far that neither solution has an advantage, so I figured that doing nothing is just as good as aborting.\n\nI\u0027ll see if asserting reset before powering off makes a difference. I don\u0027t really have an opinion one way or another. The whole sequence, requiring the phy to be reinitialized with each cable insertion and removal, is bad by itself. the rest is just minor adjustments.",
+      "parentUuid": "4bd9c20c_50f84c66",
       "range": {
         "startLine": 895,
         "startChar": 0,
@@ -174,6 +287,30 @@
       "writtenOn": "2016-09-09T01:54:40Z",
       "side": 1,
       "message": "Huh? This isn\u0027t correct?",
+      "range": {
+        "startLine": 1214,
+        "startChar": 26,
+        "endLine": 1215,
+        "endChar": 30
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565c0b05_c2e6f3aa",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T02:24:25Z",
+      "side": 1,
+      "message": "Old comment, will remove from \"however\" (and clean up the rest).",
+      "parentUuid": "4bd9c20c_70fd5055",
       "range": {
         "startLine": 1214,
         "startChar": 26,

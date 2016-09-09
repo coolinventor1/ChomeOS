@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcd7a7b_08b6cbf3",
+        "filename": "drivers/hid/i2c-hid/i2c-hid.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-09T19:33:24Z",
+      "side": 1,
+      "message": "Should probably fall though to disable regulator here.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 17
+      },
+      "revId": "9476fbb068031f8aeb6d523771acf2a6f2c134e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

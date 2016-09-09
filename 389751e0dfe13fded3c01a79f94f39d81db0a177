@@ -46,6 +46,30 @@
       "revId": "389751e0dfe13fded3c01a79f94f39d81db0a177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bcd7a7b_428d128b",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T17:08:58Z",
+      "side": 1,
+      "message": "Removed in line 827, 828.",
+      "parentUuid": "4bd9c20c_f05dc0e6",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 55
+      },
+      "revId": "389751e0dfe13fded3c01a79f94f39d81db0a177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

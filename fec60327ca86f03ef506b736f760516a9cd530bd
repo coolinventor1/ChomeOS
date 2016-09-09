@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bd9c20c_90db1409",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "This can be OK I suppose, but I thought we\u0027d just want to the one-time initialization in probe(), before registering the notifier. Would that work just as well?",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 2
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_50112cbc",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "What\u0027s the rationale here, again? I thought I\u0027ve seen this get triggered before when plugging/unplugging things. Is that something that can/should actually be fixed, or is it something we just need to live with? If the latter, then perhaps we could tone this down to a simpler error print, and not a whole stack trace.",
+      "range": {
+        "startLine": 866,
+        "startChar": 2,
+        "endLine": 866,
+        "endChar": 54
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_7016b0b7",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "This can fail.",
+      "range": {
+        "startLine": 873,
+        "startChar": 2,
+        "endLine": 873,
+        "endChar": 24
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_3020280c",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "This can fail.",
+      "range": {
+        "startLine": 877,
+        "startChar": 2,
+        "endLine": 877,
+        "endChar": 16
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_d0243c22",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "We want to get rid of this.",
+      "range": {
+        "startLine": 886,
+        "startChar": 2,
+        "endLine": 886,
+        "endChar": 52
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_50f84c66",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "These can both fail. But what do we really want to do with that knowledge? Blaze ahead and hope nothing breaks, or is it really better to return? Also in general throughout this function, it\u0027d be nice to have some error prints for the error cases. It\u0027s hard enough not having a good fallback option (you can\u0027t force the device to be re-plugged in...), but logging the failure is a good start.\n\nAlso, I\u0027d expect this to be in the opposite order of the \"connected\" case, no? Assert OTG reset before powering off the PHY?",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_f021400f",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "Kill.",
+      "range": {
+        "startLine": 900,
+        "startChar": 2,
+        "endLine": 900,
+        "endChar": 52
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_70fd5055",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T01:54:40Z",
+      "side": 1,
+      "message": "Huh? This isn\u0027t correct?",
+      "range": {
+        "startLine": 1214,
+        "startChar": 26,
+        "endLine": 1215,
+        "endChar": 30
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

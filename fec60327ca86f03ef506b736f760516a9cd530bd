@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4bd9c20c_b06738b9",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T17:05:10Z",
+      "side": 1,
+      "message": "Possibly when the xhci device isn\u0027t finished probing? XHCI probably doesn\u0027t expect otg_rst to be asserted when it initializes. So this might just be masking over a race then, right? Are we guaranteed that xhci-plat has finished probing by now?",
+      "parentUuid": "565c0b05_a25bbf80",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 2
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_50112cbc",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39
@@ -159,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "4bd9c20c_106e4494",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T17:05:10Z",
+      "side": 1,
+      "message": "Are you sure insertion was processed while you\u0027re *adding* devices here? Or was it during remove, in the \u0027cleanup\u0027 function?",
+      "parentUuid": "565c0b05_42fbc340",
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_d0243c22",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39
@@ -241,6 +283,30 @@
       "side": 1,
       "message": "No idea what to do on error cases. I\u0027ll be happy to follow your advice. My take so far that neither solution has an advantage, so I figured that doing nothing is just as good as aborting.\n\nI\u0027ll see if asserting reset before powering off makes a difference. I don\u0027t really have an opinion one way or another. The whole sequence, requiring the phy to be reinitialized with each cable insertion and removal, is bad by itself. the rest is just minor adjustments.",
       "parentUuid": "4bd9c20c_50f84c66",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_5074cc61",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T17:05:10Z",
+      "side": 1,
+      "message": "\u003e The whole\n \u003e sequence, requiring the phy to be reinitialized with each cable\n \u003e insertion and removal, is bad by itself. the rest is just minor\n \u003e adjustments.\n\nAgreed.",
+      "parentUuid": "565c0b05_a2d9ffea",
       "range": {
         "startLine": 895,
         "startChar": 0,

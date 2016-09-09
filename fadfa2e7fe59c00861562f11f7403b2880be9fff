@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bcd7a7b_2212ce6a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-09T16:56:37Z",
+      "side": 1,
+      "message": "The Apple Dock\u0027s hpd state always \u003d1, so I use the sink_count to check the hpd state.\nAnd the Apple Dock always come the 2nd hotplug event after training, at this case, it need re-training. so I add the below code:\t\t\n\n/*\n\t\t * If HPD interrupt is triggered, and cable states is still\n\t\t * attached, that means something on the Type-C Dock/Dongle\n\t\t * changed, check the sink count by DPCD. If sink count became\n\t\t * 0, this port phy can be powered off; if the sink count does\n\t\t * not change, it means the sink device status has update,\n\t\t * re-training to make it work again.\n\t\t */\n\t\tret \u003d cdn_dp_dpcd_read(dp, DP_SINK_COUNT, \u0026sink_count, 1);\n\t\tif (ret || sink_count) {\n\t\t\tif (dp-\u003edpms_mode \u003d\u003d DRM_MODE_DPMS_ON) {\n\t\t\t\tret \u003d cdn_dp_training_start(dp);\n\t\t\t\tif (!ret)\n\t\t\t\t\tcdn_dp_get_training_status(dp);\n\t\t\t}\n\t\t\treturn;\n\t\t}",
+      "revId": "fadfa2e7fe59c00861562f11f7403b2880be9fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

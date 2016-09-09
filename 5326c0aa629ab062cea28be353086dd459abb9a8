@@ -105,6 +105,30 @@
       "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_501fec1b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T17:21:31Z",
+      "side": 1,
+      "message": "In the interest of landing something (since no response from Wacom), let\u0027s just reword this comment:\n\n/*\n * Need to wait for regulators to ramp and for the digitizer firmware to\n * initialize. Testing shows 10ms is enough, but use a conservative 40ms\n * for now.\n * TODO(crosbug.com/p/56993): get proper numbers.\n */",
+      "parentUuid": "565c0b05_42b823c4",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "5326c0aa629ab062cea28be353086dd459abb9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

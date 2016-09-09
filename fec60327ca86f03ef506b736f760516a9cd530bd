@@ -361,6 +361,30 @@
     },
     {
       "key": {
+        "uuid": "6ba046a6_d18c84e5",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-09T20:23:33Z",
+      "side": 1,
+      "message": "Regarding the reset/power off sequence: Changing it (or changing anything else, for that matter) can destabilize the code to a point where USB3 devices no longer connect. I have not been able to establish a clear failure pattern.",
+      "parentUuid": "4bd9c20c_50f84c66",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 897,
+        "endChar": 37
+      },
+      "revId": "fec60327ca86f03ef506b736f760516a9cd530bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bd9c20c_f021400f",
         "filename": "drivers/usb/dwc3/core.c",
         "patchSetId": 39

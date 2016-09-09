@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b3c8ef1_5f498bb4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-09-09T10:26:22Z",
+      "side": 1,
+      "message": "I think you could use this directly:\n   VOP_INTR_GET_TYPE(vop, status, FS_INTR);\n\nAlso, why do you grab the irq_lock here?",
+      "range": {
+        "startLine": 1113,
+        "startChar": 0,
+        "endLine": 1113,
+        "endChar": 57
+      },
+      "revId": "04166bc0e4a5c4a5e892d7cd511ec8e113fbd0d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       "revId": "389751e0dfe13fded3c01a79f94f39d81db0a177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bd9c20c_30734879",
+        "filename": "drivers/usb/dwc3/core.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-09T17:05:10Z",
+      "side": 1,
+      "message": "Sorry, ignore this. I didn\u0027t read rockchip_cleanup_dwc3() properly.",
+      "parentUuid": "4bd9c20c_f05dc0e6",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 55
+      },
+      "revId": "389751e0dfe13fded3c01a79f94f39d81db0a177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

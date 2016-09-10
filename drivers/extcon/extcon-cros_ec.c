@@ -390,10 +390,10 @@ static int extcon_cros_ec_detect_cable(struct cros_ec_extcon_info *info,
 		extcon_set_property(info->edev, EXTCON_DISP_DP,
 				    EXTCON_PROP_USB_SS,
 				    (union extcon_property_value)(int)mux);
-
-		extcon_set_property(info->edev, EXTCON_DISP_DP,
-				    EXTCON_PROP_DISP_HPD,
-				    (union extcon_property_value)(int)hpd);
+		if (hpd)
+			extcon_set_property(info->edev, EXTCON_DISP_DP,
+					    EXTCON_PROP_DISP_HPD,
+					(union extcon_property_value)(int)hpd);
 
 		extcon_sync(info->edev, EXTCON_USB);
 		extcon_sync(info->edev, EXTCON_USB_HOST);

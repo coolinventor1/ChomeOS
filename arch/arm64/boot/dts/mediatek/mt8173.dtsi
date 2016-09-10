@@ -402,6 +402,12 @@
 					input-enable;
 					bias-pull-down;
 				};
+				pins2 {
+					pinmux = <MT8173_PIN_98_URTS1__FUNC_GPIO98>;
+					slew-rate = <1>;
+					bias-pull-up;
+					output-high;
+				};
 			};
 
 			i2c0_pins_a: i2c0 {

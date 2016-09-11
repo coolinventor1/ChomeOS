@@ -93,6 +93,30 @@
       "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_436a26e6",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-11T23:54:36Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think I understood you right on first read; you\u0027re pointing\n \u003e out that we\u0027re not allowing \u0027brightness \u003d\u003d max_brightness\u0027, and so\n \u003e we should change the name of the DT prop? Well I actually intended\n \u003e this to be the max, but I seem to have produced a (somewhat\n \u003e harmless) off-by-1 error :)\n \u003e \n \u003e Would it be fine to keep the name and change the code? Or would it\n \u003e really be better make this \u0027num-brightness-levels\u0027?\n\nI would have been happy with either--was just looking for it to be consistent.  What you chose was fine and I also would have been fine with the \"max\" for the DT property as long as it was used consistently.  ;)",
+      "parentUuid": "565c0b05_cc5e2f47",
+      "range": {
+        "startLine": 186,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 24
+      },
+      "revId": "9ca7b47be00f780370d580f762b4ed5d939dbd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_636d22fc",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-11T23:54:36Z",
+      "side": 1,
+      "message": "Technically belongs under \"if (prop)\"",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 61
+      },
+      "revId": "a29ad915748eea3ea5cb3bf201bd2fc674d94e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

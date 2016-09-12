@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_63fd229a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "Do we really need this id? Every time it is used in this CL it can be just calculated from plane index.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_43fa26a4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea to write to registers with clocks disabled. We should just write this in vop_initial() and also in vop_disable() together with existing window disables.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_2334ca92",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "Can we do this check on fb-\u003epixel_format instead? With patches I\u0027m working on we could completely eliminate the need for vop_plane_state.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_83f7feba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "As per my comment above about removing vop_plane_state, this can be replaced with pstate-\u003esrc_x and pstate-\u003esrc_y.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_c3edf6f0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "Hmm, this offset should be respected, because it says where inside the GEM the AFBC data starts. x1 and y2 are another story, so should be restricted for AFBC indeed.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 28,
+        "endLine": 1152,
+        "endChar": 42
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_03042eb7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "This should be possible to calculate from \"i\", which is the plane index of current loop iteration.",
+      "range": {
+        "startLine": 1162,
+        "startChar": 20,
+        "endLine": 1162,
+        "endChar": 27
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_23072ac0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure if the order of atomic checks is guaranteed to be crtc after planes (even if current code does so). We probably shouldn\u0027t rely on this. We can easily calculate the address here, just by getting fb pointer and adding fb-\u003eoffsets[0] there.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_e3cfd27b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:15:38Z",
+      "side": 1,
+      "message": "This could be made into a macro helper.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 2,
+        "endLine": 1195,
+        "endChar": 40
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

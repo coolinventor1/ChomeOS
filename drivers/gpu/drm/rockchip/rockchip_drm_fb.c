@@ -324,9 +324,9 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 
 	drm_atomic_helper_commit_planes(dev, state, true);
 
-	rockchip_atomic_wait_for_complete(dev, state);
-
 	drm_atomic_helper_cleanup_planes(dev, state);
+
+	rockchip_atomic_wait_for_complete(dev, state);
 
 	drm_atomic_state_free(state);
 }

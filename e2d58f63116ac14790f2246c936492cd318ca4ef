@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_631f6278",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-12T02:08:07Z",
+      "side": 1,
+      "message": "Either this voltage is too high or the 800 MHz voltage is too low (or both).  If you plot all these on a chart then this operating point doesn\u0027t match the pattern.",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "e2d58f63116ac14790f2246c936492cd318ca4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_a3343a00",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-12T02:08:07Z",
+      "side": 1,
+      "message": "Right now there 100 MHz between all other speeds and a 200 MHz jump from 600 MHz to 800 MHz.\n\nShould we add in something close to 700 MHz?  I think we can parent on PPLL and that is 676 MHz, right?  That would give the kernel an additional speed / voltage point to work with and seems like it should give us better power usage.",
+      "revId": "e2d58f63116ac14790f2246c936492cd318ca4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

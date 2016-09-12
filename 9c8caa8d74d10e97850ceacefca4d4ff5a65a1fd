@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_a328ba47",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-09-12T08:36:07Z",
+      "side": 1,
+      "message": "can you put this in rk3399-gru-kevin.dtsi instead?\n  \u0026pcie0 {\n     ...\n  }",
+      "revId": "9c8caa8d74d10e97850ceacefca4d4ff5a65a1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

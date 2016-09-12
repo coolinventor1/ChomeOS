@@ -22,6 +22,30 @@
       "revId": "a29ad915748eea3ea5cb3bf201bd2fc674d94e8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_e32b528c",
+        "filename": "drivers/video/backlight/pwm_bl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-12T03:02:42Z",
+      "side": 1,
+      "message": "But then I\u0027d have to wrap it at 80 chars! \u003c/whining\u003e",
+      "parentUuid": "abf6bee3_636d22fc",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 61
+      },
+      "revId": "a29ad915748eea3ea5cb3bf201bd2fc674d94e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

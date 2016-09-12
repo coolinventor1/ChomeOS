@@ -46,6 +46,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_953b8e26",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-09-12T23:34:31Z",
+      "side": 1,
+      "message": "True - What do you think of reading the default value from the register instead of hard coding it here?\n\nThat would mean deleting line 1542 and changing line 1554 to:\n\n    qup-\u003eclk_ctl \u003d readl(qup-\u003ebase + QUP_I2C_CLK_CTL);\n    qup-\u003eclk_ctl \u0026\u003d ~0x00ff00ff;\n    qup-\u003eclk_ctl |\u003d (hs_div \u003c\u003c 16) | fs_div;",
+      "parentUuid": "4b3b825a_f4f220fe",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

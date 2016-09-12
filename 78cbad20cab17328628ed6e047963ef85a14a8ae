@@ -22,6 +22,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_f4f220fe",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-12T23:05:00Z",
+      "side": 1,
+      "message": "This code looks correct to me. When \"duty-cycle\" from DT is missing, hs_div should be set to 0.\nBit[8-15] is not documented, it\u0027s better to keep the power on default, which is 3.",
+      "parentUuid": "565c0b05_6108cccc",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

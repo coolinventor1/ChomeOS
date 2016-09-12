@@ -70,6 +70,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_d5103661",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-12T23:51:35Z",
+      "side": 1,
+      "message": "qup-\u003eclk_ctl is set later at 1581, so value in bit[8:15] will lost:\nqup-\u003eclk_ctl \u003d (hs_div \u003c\u003c 16) | fs_div;\n\nJaiganesh:\nDoes bit[15:8] should be count as fs_div in the test at line 1547:if (fs_div \u003c 7)\nif not, then both version are not correct.",
+      "parentUuid": "4b3b825a_953b8e26",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

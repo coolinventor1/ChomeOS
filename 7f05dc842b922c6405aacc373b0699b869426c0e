@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "4b3b825a_49d819e4",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:59:40Z",
+      "side": 1,
+      "message": "rockchip-\u003edwc is set before the notifier is registered, so this check appears to be unnecessary.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_09bbf17b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:59:40Z",
+      "side": 1,
+      "message": "Please replace with dev_warn(). Alternatively, maybe don\u0027t register the notifier in the first place if dr_mode is USB_DR_MODE_PERIPHERAL.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_a6347200",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -47,6 +81,40 @@
       "writtenOn": "2016-09-12T18:04:40Z",
       "side": 1,
       "message": "No phy_power_off() here ?",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_c93989f9",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:59:40Z",
+      "side": 1,
+      "message": "I think this should be clk_disable_unprepare() to match clk_prepare_enable() above.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_6954fd19",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:59:40Z",
+      "side": 1,
+      "message": "Why not clk_disable_unprepare() ? Yes, I know, we had this before, it is supposed to be handled in runtime_suspend(). That still doesn\u0027t really make sense since CONFIG_PM may be disabled and the code still has to work in that case (and, yes, I think dwc3-of-simple may be buggy as well).",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

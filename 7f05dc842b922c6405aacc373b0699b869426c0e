@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b825a_a6347200",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:04:40Z",
+      "side": 1,
+      "message": "Is the usb2 poweroff/poweron sequence necessary ? I don\u0027t see a difference in behavior after commenting it out.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_a6aa32de",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:04:40Z",
+      "side": 1,
+      "message": "This code checks for the actual state in the chip register. The code in the probe function checks for the _expected_ state in dr_mode. Is there a reason for this, or can it be unified ? It would be great if the cleanup here as well as in the probe function could be handled similar and moved into a function.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_0683de70",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-12T18:04:40Z",
+      "side": 1,
+      "message": "No phy_power_off() here ?",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

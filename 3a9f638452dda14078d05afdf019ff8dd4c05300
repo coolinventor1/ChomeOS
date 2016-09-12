@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bd6ea36_19c24f26",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-12T19:50:29Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd6ea36_f9ed53b9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-12T19:50:29Z",
+      "side": 1,
+      "message": "This defeats the purpose of minimizing the worker. We want to do as little work as possible.\n\nDoing the training asynchronously from modeset is going to be prone to bugs.",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

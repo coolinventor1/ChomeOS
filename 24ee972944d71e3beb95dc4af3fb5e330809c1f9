@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_a3c9da78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-12T09:17:08Z",
+      "side": 1,
+      "message": "What is the use case?\n\nI\u0027m actually planning to remove vop_plane_state in my patches, because it\u0027s only redundant with generic state and doesn\u0027t really make things simpler.",
+      "revId": "24ee972944d71e3beb95dc4af3fb5e330809c1f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_5d8d2c34",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "We can\u0027t use plane index, \nplane index is a count for all crtc plane.\nbut for afbdc, need the id for current crtc.",
+      "parentUuid": "abf6bee3_63fd229a",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_43fa26a4",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -30,6 +48,47 @@
       "writtenOn": "2016-09-12T09:15:38Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s a good idea to write to registers with clocks disabled. We should just write this in vop_initial() and also in vop_disable() together with existing window disables.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_0075fb24",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "oops, this write is on vop_crtc disabled.",
+      "parentUuid": "abf6bee3_43fa26a4",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_207a7f17",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "VOP_CTRL_SET(vop, afbdc_en, 0);\n\nshould be here, I will update it on next patch",
+      "range": {
+        "startLine": 593,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 2
+      },
       "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_c06cf334",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "Hmmm, use fb-\u003epixel_format need more format convert check",
+      "parentUuid": "abf6bee3_2334ca92",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_83f7feba",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -64,6 +141,24 @@
       "writtenOn": "2016-09-12T09:15:38Z",
       "side": 1,
       "message": "As per my comment above about removing vop_plane_state, this can be replaced with pstate-\u003esrc_x and pstate-\u003esrc_y.",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_6003a76a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "use pstate-\u003ex1 or pstate-\u003ey1 need backport some patches.",
+      "parentUuid": "abf6bee3_83f7feba",
       "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_4006a37b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "All right, if userspace can control afbc start, we can skip fb-\u003eoffsets check.\n\non our android sdk, afbc buffer start point is zero, so can\u0027t do any offset.",
+      "parentUuid": "abf6bee3_c3edf6f0",
+      "range": {
+        "startLine": 1152,
+        "startChar": 28,
+        "endLine": 1152,
+        "endChar": 42
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_03042eb7",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -104,6 +223,30 @@
       "writtenOn": "2016-09-12T09:15:38Z",
       "side": 1,
       "message": "This should be possible to calculate from \"i\", which is the plane index of current loop iteration.",
+      "range": {
+        "startLine": 1162,
+        "startChar": 20,
+        "endLine": 1162,
+        "endChar": 27
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_0063bb45",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "No, We can\u0027t use i.",
+      "parentUuid": "abf6bee3_03042eb7",
       "range": {
         "startLine": 1162,
         "startChar": 20,
@@ -144,6 +287,30 @@
       "writtenOn": "2016-09-12T09:15:38Z",
       "side": 1,
       "message": "This could be made into a macro helper.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 2,
+        "endLine": 1195,
+        "endChar": 40
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_20683f1f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-09-13T10:57:36Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "abf6bee3_e3cfd27b",
       "range": {
         "startLine": 1194,
         "startChar": 2,

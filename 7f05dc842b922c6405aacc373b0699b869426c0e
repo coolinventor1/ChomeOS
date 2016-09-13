@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_1bb6cc92",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T15:48:12Z",
+      "side": 1,
+      "message": "I would suggest to remove it.",
+      "parentUuid": "abf6bee3_49224515",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_a6aa32de",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -159,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_3bbb907c",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T15:48:12Z",
+      "side": 1,
+      "message": "If any of the pm_runtime functions is supposed to power off the phy for us, this again fails if CONFIG_PM is disabled.",
+      "parentUuid": "abf6bee3_c9fcf55b",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_c93989f9",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -188,6 +224,24 @@
       "side": 1,
       "message": "There are tow case:\ncase1: \nCONFIG_PM and runtime PM is enabled, if we goto err1, and do pm_runtime_put_sync(), it will call dwc3_rockchip_runtime_suspend() to disable clk, so we can\u0027t do clk_disable_unprepare() again. So I add \"if(!pm_runtime_status_suspended(dev))\"  here,\nif it has been in runtime suspend, we only need to do clk unprepare and clk put here.\n\ncase2:\nCONFIG_PM and runtime PM is disabled, if we goto err1, it won\u0027t call dwc3_rockchip_runtime_suspend(), and pm_runtime_status_suspended(dev) will be\nfalse, so it will do clk_disable and clk_unprepare here.\n\nSo I think we can match clk_prepare_enable in both case.",
       "parentUuid": "4b3b825a_c93989f9",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_dbaf0436",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T15:48:12Z",
+      "side": 1,
+      "message": "This does not match the code in dwc3-of-simple.c. Are you saying the code in that file is wrong ?",
+      "parentUuid": "abf6bee3_292f09fd",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -229,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "4b3b825a_9baadc24",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T15:48:12Z",
+      "side": 1,
+      "message": "At the very least, yes. It may actually make sense to move the cleanup code from here and from the error case cleanup above into a single cleanup function. We should also check what actually happens when unbinding the driver, to make sure that it actually works (see the patch just submitted for dwc3-of-simple.c).",
+      "parentUuid": "abf6bee3_092c4d04",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_ea1f98c6",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -258,6 +330,24 @@
       "side": 1,
       "message": "I think dwc3-of-simple.c may not support runtime well.\nIf CONFIG_PM disabled, it may cause \u0027dwc3_of_simple_runtime_suspend\u0027 undeclared\nin dwc3-of-simple.c",
       "parentUuid": "4b3b825a_ea1f98c6",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_3b5e3047",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T15:48:12Z",
+      "side": 1,
+      "message": "No, the point there is that always having dwc3_of_simple_dev_pm_ops around even if PM is disabled is better than #ifdef in the code. I would actually go further, remove the #ifdef CONFIG_PM entirely, and tag the pm functions with __maybe_unused. That ensures compilability even if CONFIG_PM is disabled, and does not create additional code because the compiler will throw it away.",
+      "parentUuid": "abf6bee3_e9f7b174",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

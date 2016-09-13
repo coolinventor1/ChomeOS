@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_66e41000",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T10:00:16Z",
+      "side": 1,
+      "message": "So I think at least 1S is needed.",
+      "parentUuid": "abf6bee3_660c109d",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_e61000bc",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -228,6 +252,24 @@
       "side": 1,
       "message": "Oh, the v3 patch, you do the cdn_dp_enable and cdn_dp_get_sink_capability every times. that make we can update the sink count after un-plugged.",
       "parentUuid": "0bd6ea36_794b8356",
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_46e114ee",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T10:00:16Z",
+      "side": 1,
+      "message": "Even though something happen in main-port(such as AC adapter unplugged/plugged), the sub-port Type-C DP will update the sink count， that is unnecessary.",
+      "parentUuid": "abf6bee3_6672d0a4",
       "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

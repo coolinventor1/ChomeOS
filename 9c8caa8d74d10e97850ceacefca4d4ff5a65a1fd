@@ -16,6 +16,24 @@
       "revId": "9c8caa8d74d10e97850ceacefca4d4ff5a65a1fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_66889059",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-09-13T10:19:58Z",
+      "side": 1,
+      "message": "Ok. I will do this.",
+      "parentUuid": "abf6bee3_a328ba47",
+      "revId": "9c8caa8d74d10e97850ceacefca4d4ff5a65a1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

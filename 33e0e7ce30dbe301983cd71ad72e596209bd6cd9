@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "6be6865b_076d7a2e",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T21:17:40Z",
+      "side": 1,
+      "message": "What if the notifier registration on the first port succeeds and the registration on the second port fails ? Then schedule_work() would have been called for the first port, and you don\u0027t know if it executed or not.",
+      "parentUuid": "0bd6ea36_19b6cff3",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_fb1f68c6",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3

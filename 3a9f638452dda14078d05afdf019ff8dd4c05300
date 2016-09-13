@@ -216,6 +216,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_6672d0a4",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T06:13:42Z",
+      "side": 1,
+      "message": "Oh, the v3 patch, you do the cdn_dp_enable and cdn_dp_get_sink_capability every times. that make we can update the sink count after un-plugged.",
+      "parentUuid": "0bd6ea36_794b8356",
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd6ea36_f9ed53b9",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -275,6 +293,30 @@
       "side": 1,
       "message": "It\u0027s fine if it gives 2 interrupts",
       "parentUuid": "abf6bee3_06d9dc0f",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_e67da077",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T06:13:42Z",
+      "side": 1,
+      "message": "[  226.490602] extcon-cros-ec ff200000.spi:ec@0:extcon@0: connected role 0x40 pwr type 1 dr 1 pr 1 pol 0 mux 1 dp 0 hpd 0\n[  226.504733] extcon-cros-ec ff200000.spi:ec@0:extcon@1: connected role 0x7 pwr type 0 dr 0 pr 0 pol 1 mux 1 dp 1 hpd 0\n[  226.515900] cdn-dp fec00000.dp: [drm:cdn_dp_pd_event_work] Received DP hotplug event\n[  226.552046] usb 5-1: New USB device found, idVendor\u003d05ac, idProduct\u003d100f\n[  226.558773] usb 5-1: New USB device strings: Mfr\u003d1, Product\u003d2, SerialNumber\u003d0\n[  226.565928] usb 5-1: Product: USB2.0 Hub\n[  226.569872] usb 5-1: Manufacturer: Apple Inc.\n[  226.591725] hub 5-1:1.0: USB hub found\n[  226.597077] hub 5-1:1.0: 2 ports detected\n[  226.680138] extcon-cros-ec ff200000.spi:ec@0:extcon@0: connected role 0x40 pwr type 1 dr 1 pr 1 pol 0 mux 1 dp 0 hpd 0\n[  226.695764] extcon-cros-ec ff200000.spi:ec@0:extcon@1: connected role 0x7 pwr type 0 dr 0 pr 0 pol 1 mux 1 dp 1 hpd 1\n[  226.712413] extcon-cros-ec ff200000.spi:ec@0:extcon@0: connected role 0x40 pwr type 1 dr 1 pr 1 pol 0 mux 1 dp 0 hpd 0\n[  226.727300] extcon-cros-ec ff200000.spi:ec@0:extcon@1: connected role 0x7 pwr type 0 dr 0 pr 0 pol 1 mux 1 dp 1 hpd 0\n[  226.744945] cdn-dp fec00000.dp: [drm:cdn_dp_pd_event_work] Received DP hotplug event\n[  226.899607] usb 5-1.2: new low-speed USB device number 3 using xhci-hcd\n[  226.985414] usb 5-1.2: No LPM exit latency info found, disabling LPM.\n[  226.992784] usb 5-1.2: config 1 has no interfaces?\n[  227.001132] usb 5-1.2: New USB device found, idVendor\u003d05ac, idProduct\u003d1460\n[  227.008045] usb 5-1.2: New USB device strings: Mfr\u003d2, Product\u003d3, SerialNumber\u003d1\n[  227.015417] usb 5-1.2: Product: USB-C Digital AV Multiport Adapter\n[  227.022050] usb 5-1.2: Manufacturer: Apple Inc.\n[  227.026629] usb 5-1.2: SerialNumber: DLC542200MHG2KQAM\n[  227.626878] cdn-dp fec00000.dp: [drm:cdn_dp_encoder_enable] rate:0x14, lanes:2\n[  227.841016] extcon-cros-ec ff200000.spi:ec@0:extcon@0: connected role 0x40 pwr type 1 dr 1 pr 1 pol 0 mux 1 dp 0 hpd 0\n[  227.855840] extcon-cros-ec ff200000.spi:ec@0:extcon@1: connected role 0x7 pwr type 0 dr 0 pr 0 pol 1 mux 1 dp 1 hpd 1\n[  227.866763] cdn-dp fec00000.dp: [drm:cdn_dp_pd_event_work] Received DP hotplug event\n[  227.933954] extcon-cros-ec ff200000.spi:ec@0:extcon@0: connected role 0x40 pwr type 1 dr 1 pr 1 pol 0 mux 1 dp 0 hpd 0\n[  227.948935] extcon-cros-ec ff200000.spi:ec@0:extcon@1: connected role 0x7 pwr type 0 dr 0 pr 0 pol 1 mux 1 dp 1 hpd 0\n\nAt this case, the hpd \u003d 1 coming after training, the monitor can not display anything, just black screen.",
+      "parentUuid": "0bd6ea36_5948c757",
       "range": {
         "startLine": 941,
         "startChar": 0,

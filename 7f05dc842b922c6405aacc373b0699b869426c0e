@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_891f1dc8",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "Yes, we can remove it. Thanks~",
+      "parentUuid": "4b3b825a_49d819e4",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_09bbf17b",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_6925011b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "Ah,  the second suggestion seems better, I\u0027ll follow it.\nThanks~",
+      "parentUuid": "4b3b825a_09bbf17b",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_a6347200",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -47,6 +83,24 @@
       "writtenOn": "2016-09-12T18:04:40Z",
       "side": 1,
       "message": "Is the usb2 poweroff/poweron sequence necessary ? I don\u0027t see a difference in behavior after commenting it out.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_49224515",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "Not be necessary for now, because we don\u0027t do any power on/powe off for usb2 phy.\nShall we reserve it for further usb2 phy operation, or remove it ?",
+      "parentUuid": "4b3b825a_a6347200",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_c9fcf55b",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "We don\u0027t need to call phy_power_off() here, because after do pm_runtime as follows,\nit will set DWC3 core dev enter runtime supsend, and  call dwc3_runtime_suspend()--\u003e\ndwc3_suspend_common() --\u003edwc3_core_exit() --\u003ephy_power_off()",
+      "parentUuid": "4b3b825a_0683de70",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_c93989f9",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -98,6 +170,24 @@
       "writtenOn": "2016-09-12T18:59:40Z",
       "side": 1,
       "message": "I think this should be clk_disable_unprepare() to match clk_prepare_enable() above.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_292f09fd",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "There are tow case:\ncase1: \nCONFIG_PM and runtime PM is enabled, if we goto err1, and do pm_runtime_put_sync(), it will call dwc3_rockchip_runtime_suspend() to disable clk, so we can\u0027t do clk_disable_unprepare() again. So I add \"if(!pm_runtime_status_suspended(dev))\"  here,\nif it has been in runtime suspend, we only need to do clk unprepare and clk put here.\n\ncase2:\nCONFIG_PM and runtime PM is disabled, if we goto err1, it won\u0027t call dwc3_rockchip_runtime_suspend(), and pm_runtime_status_suspended(dev) will be\nfalse, so it will do clk_disable and clk_unprepare here.\n\nSo I think we can match clk_prepare_enable in both case.",
+      "parentUuid": "4b3b825a_c93989f9",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_092c4d04",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "Oh, yes, I fogot to handle CONFIG_PM disabled case here.\n\nI think we can fix it with:\n\nif (!pm_runtime_status_suspended(dev))\n\t\t\tclk_disable(rockchip-\u003eclks[i]);",
+      "parentUuid": "4b3b825a_6954fd19",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_ea1f98c6",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -132,6 +240,24 @@
       "writtenOn": "2016-09-13T03:24:40Z",
       "side": 1,
       "message": "The DEV_PM_OPS macro seems unnecessary. See drivers/usb/dwc3/dwc3-of-simple.c how to handle this differently.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_e9f7b174",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-13T14:46:22Z",
+      "side": 1,
+      "message": "I think dwc3-of-simple.c may not support runtime well.\nIf CONFIG_PM disabled, it may cause \u0027dwc3_of_simple_runtime_suspend\u0027 undeclared\nin dwc3-of-simple.c",
+      "parentUuid": "4b3b825a_ea1f98c6",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0bd6ea36_99653fe7",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T00:48:05Z",
+      "side": 1,
+      "message": "Ok, I have one on the way, but it won\u0027t arrive for a few weeks.\n\nI still don\u0027t think the timeout should be so large. Can you play around with it to see if you can get it to respond in a reasonable amount of time?",
+      "parentUuid": "abf6bee3_a61a08d8",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_e61000bc",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -150,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "0bd6ea36_794b8356",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T00:48:05Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "abf6bee3_861f0cc8",
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd6ea36_f9ed53b9",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -185,6 +227,30 @@
       "side": 1,
       "message": "Do you have other idea? I seems the Apple Dock always give DP 2 HPD IRQ, the 2nd is after the training.",
       "parentUuid": "0bd6ea36_f9ed53b9",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd6ea36_5948c757",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T00:48:05Z",
+      "side": 1,
+      "message": "It\u0027s fine if it gives 2 interrupts",
+      "parentUuid": "abf6bee3_06d9dc0f",
       "range": {
         "startLine": 941,
         "startChar": 0,

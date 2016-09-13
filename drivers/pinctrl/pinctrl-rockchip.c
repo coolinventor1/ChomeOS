@@ -2402,6 +2402,8 @@ static int rockchip_pinctrl_probe(struct platform_device *pdev)
 		info->regmap_base = syscon_node_to_regmap(node);
 		if (IS_ERR(info->regmap_base))
 			return PTR_ERR(info->regmap_base);
+
+		ret = regmap_write(info->regmap_base, 0xe21c, 0x0c000800);
 	} else {
 		res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 		base = devm_ioremap_resource(&pdev->dev, res);

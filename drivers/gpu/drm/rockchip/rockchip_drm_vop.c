@@ -138,6 +138,8 @@ struct vop {
 	/* vop dclk reset */
 	struct reset_control *dclk_rst;
 
+	struct drm_plane *afbc_plane;
+
 	struct vop_win win[];
 };
 
@@ -583,6 +585,8 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 		spin_unlock(&vop->reg_lock);
 	}
 
+	VOP_CTRL_SET(vop, afbdc_en, 0);
+
 	vop_cfg_done(vop);
 
 	drm_crtc_vblank_off(crtc);
@@ -694,6 +698,46 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
 	spin_unlock(&vop->reg_lock);
 }
 
+static void set_afbc(struct vop *vop, struct drm_plane *plane)
+{
+	struct drm_plane_state *state;
+	struct drm_framebuffer *fb;
+	struct drm_gem_object *obj;
+	struct rockchip_gem_object *rk_obj;
+	dma_addr_t dma_addr;
+
+	if (plane == NULL || plane->state == NULL)
+		return;
+
+	state = plane->state;
+	fb = state->fb;
+
+	obj = rockchip_fb_get_gem_obj(fb, 0);
+	rk_obj = to_rockchip_obj(obj);
+	dma_addr = rk_obj->dma_addr + fb->offsets[0];
+
+	DRM_DEBUG_KMS("AFBC plane: %p, id %d, %dx%d, mod %llx\n",
+		      plane, fb->base.id,
+		      fb->width, fb->height, fb->modifier[0]);
+
+	if (fb->modifier[0] == DRM_FORMAT_MOD_ARM_AFBC) {
+
+#define AFBDC_FMT_RGB565	0x0
+#define AFBDC_FMT_U8U8U8U8	0x5
+#define AFBDC_FMT_U8U8U8	0x4
+
+		VOP_CTRL_SET(vop, afbdc_format, AFBDC_FMT_U8U8U8U8);
+		VOP_CTRL_SET(vop, afbdc_hreg_block_split, 0);
+		VOP_CTRL_SET(vop, afbdc_sel, 0);
+		VOP_CTRL_SET(vop, afbdc_hdr_ptr, dma_addr);
+		VOP_CTRL_SET(vop, afbdc_pic_width, fb->width - 1);
+		VOP_CTRL_SET(vop, afbdc_pic_height, (fb->height - 1));
+		VOP_CTRL_SET(vop, afbdc_en, 1);
+	} else {
+		VOP_CTRL_SET(vop, afbdc_en, 0);
+	}
+}
+
 static void vop_plane_atomic_update(struct drm_plane *plane,
 		struct drm_plane_state *old_state)
 {
@@ -753,6 +797,10 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 	spin_lock(&vop->reg_lock);
 
 	VOP_WIN_SET(vop, win, format, format);
+
+	if (fb->modifier[0] == DRM_FORMAT_MOD_ARM_AFBC)
+		vop->afbc_plane = plane;
+
 	VOP_WIN_SET(vop, win, yrgb_vir, fb->pitches[0] >> 2);
 	VOP_WIN_SET(vop, win, yrgb_mst, dma_addr);
 	if (is_yuv_support(fb->pixel_format)) {
@@ -953,6 +1001,13 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	pin_pol |= (adjusted_mode->flags & DRM_MODE_FLAG_NVSYNC) ? 0 : (1 << 1);
 	VOP_CTRL_SET(vop, pin_pol, pin_pol);
 
+	s->output_type = DRM_MODE_CONNECTOR_eDP;
+	if (vop->data->win_size == 2) {
+		s->output_mode = ROCKCHIP_OUT_MODE_P888;
+	} else {
+		s->output_mode = ROCKCHIP_OUT_MODE_AAAA;
+	}
+
 	switch (s->output_type) {
 	case DRM_MODE_CONNECTOR_LVDS:
 		VOP_CTRL_SET(vop, rgb_en, 1);
@@ -1037,6 +1092,9 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 
 	spin_lock(&vop->reg_lock);
 
+	set_afbc(vop, vop->afbc_plane);
+	vop->afbc_plane = NULL;
+
 	vop_cfg_done(vop);
 
 	spin_unlock(&vop->reg_lock);
@@ -1047,6 +1105,8 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 	 * signalling flip completion we need to wait for it to finish.
 	 */
 	vop_wait_for_irq_handler(vop);
+
+	vop->afbc_plane = NULL;
 
 	spin_lock_irqsave(&drm->event_lock, flags);
 	if (crtc->state->event) {

@@ -802,11 +802,10 @@ ap_i2c_audio: &i2c8 {
 	 * configured as SDMMC and not JTAG.
 	 */
 	pinctrl-names = "default";
-	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd &sdmmc_cd_gpio
+	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd
 		     &sdmmc_bus4>;
 
 	bus-width = <4>;
-	cd-gpios = <&gpio4 24 GPIO_ACTIVE_LOW>;
 	disable-wp;
 
 	cap-mmc-highspeed;
@@ -924,6 +923,9 @@ ap_i2c_audio: &i2c8 {
 
 &uart2 {
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2c_xfer &sdmmc_cd_gpio>;
+	cd-gpios = <&gpio4 24 GPIO_ACTIVE_LOW>;
 };
 
 &usb_host0_ehci {

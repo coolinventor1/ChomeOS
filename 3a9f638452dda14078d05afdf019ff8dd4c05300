@@ -25,6 +25,47 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_26dcd8ff",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T00:12:33Z",
+      "side": 1,
+      "message": "a Baseus dock, the flip orientation need retry \u003e 500ms",
+      "parentUuid": "0bd6ea36_19c24f26",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_e61000bc",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T00:12:33Z",
+      "side": 1,
+      "message": "For Apple Dock, the HPD states bit is always 1, even though the HDMI cable is unplugged, so the EC can not found the cable is unplugged. I read the DP_SINK_COUNT, if nothing connected, this DPCD register would be 0.",
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bd6ea36_f9ed53b9",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -36,6 +77,30 @@
       "writtenOn": "2016-09-12T19:50:29Z",
       "side": 1,
       "message": "This defeats the purpose of minimizing the worker. We want to do as little work as possible.\n\nDoing the training asynchronously from modeset is going to be prone to bugs.",
+      "range": {
+        "startLine": 941,
+        "startChar": 0,
+        "endLine": 943,
+        "endChar": 38
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_06d9dc0f",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T00:12:33Z",
+      "side": 1,
+      "message": "Do you have other idea? I seems the Apple Dock always give DP 2 HPD IRQ, the 2nd is after the training.",
+      "parentUuid": "0bd6ea36_f9ed53b9",
       "range": {
         "startLine": 941,
         "startChar": 0,

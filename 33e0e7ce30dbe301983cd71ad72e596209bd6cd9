@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b3b825a_5b2f74fb",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "I have been wondering about the value of the lock here. Presumably the status can change immediately after the lock was released, so the returned status can be out of data. If so, what is the value of the lock ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_3b1630b6",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "No pm_runtime_disable() in errors cases ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_db1aa4d9",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Does the worker have to be canceled in error cases ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_bb224012",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Is it possible that the worker was already running, and that request_firmware() has been executed ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_fb1f68c6",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "cancel_work_sync() ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_7b2cb805",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Why not just pass VIF_BYPASS_INTERLACE as argument ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_fbf68876",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Nitpick: Use of ( ) is widely inconsistent. Compare with line 713, for example. Also, ( ) around the complete expression is unnecessary, such as in line 719.",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_3bfdd055",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Those two lines are identical to\n\"val \u003d mode-\u003evdisplay;\"",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_dbf14481",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-13T14:23:09Z",
+      "side": 1,
+      "message": "Just passing 0 as argument seems to be simpler.",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

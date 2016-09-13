@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bd6ea36_b99b5b75",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T14:44:31Z",
+      "side": 1,
+      "message": "It ensures the state is consistent when read.",
+      "parentUuid": "4b3b825a_5b2f74fb",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_3b1630b6",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-13T14:23:09Z",
       "side": 1,
       "message": "No pm_runtime_disable() in errors cases ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd6ea36_99a09fa6",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T14:44:31Z",
+      "side": 1,
+      "message": "Will fix",
+      "parentUuid": "4b3b825a_3b1630b6",
       "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0bd6ea36_f9a1d3ac",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T14:44:31Z",
+      "side": 1,
+      "message": "No, it shouldn\u0027t be running in any of the error cases.",
+      "parentUuid": "4b3b825a_db1aa4d9",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_bb224012",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "0bd6ea36_19b6cff3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T14:44:31Z",
+      "side": 1,
+      "message": "Not if we\u0027re here (unless devm_extcon_register_notifier can return an error and still register the notifier)",
+      "parentUuid": "4b3b825a_bb224012",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_fb1f68c6",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -81,6 +153,24 @@
       "writtenOn": "2016-09-13T14:23:09Z",
       "side": 1,
       "message": "cancel_work_sync() ?",
+      "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd6ea36_7996e34b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-13T14:44:31Z",
+      "side": 1,
+      "message": "Will fix",
+      "parentUuid": "4b3b825a_fb1f68c6",
       "revId": "33e0e7ce30dbe301983cd71ad72e596209bd6cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

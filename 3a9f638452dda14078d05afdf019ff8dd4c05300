@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "abf6bee3_a61a08d8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T00:37:47Z",
+      "side": 1,
+      "message": "http://www.baseus.com/en/product-detail-601.html",
+      "parentUuid": "0bd6ea36_b9259bb7",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_e61000bc",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 2
@@ -102,6 +126,24 @@
       "side": 1,
       "message": "I tried the Apple dock today, it works quite well for me.",
       "parentUuid": "abf6bee3_e61000bc",
+      "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_861f0cc8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-13T00:37:47Z",
+      "side": 1,
+      "message": "connect the Type-C port, and hot-plug the HDMI cable many times?",
+      "parentUuid": "0bd6ea36_992adf85",
       "revId": "3a9f638452dda14078d05afdf019ff8dd4c05300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

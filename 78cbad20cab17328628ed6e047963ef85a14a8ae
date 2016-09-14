@@ -118,6 +118,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b3b825a_4adb24e2",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-14T14:57:51Z",
+      "side": 1,
+      "message": "\u003e\u003equp-\u003eclk_ctl \u003d readl(qup-\u003ebase + QUP_I2C_CLK_CTL);\nThis is actually get the value set by bootloader,\n\nfrom bootloader, bit[8:15] seems to be QUP_DIVIDER_MIN_VAL\n(QUP_DIVIDER_MIN_VAL \u003c\u003c QUP_HS_DIVIDER_SHFT);\n\nJaiganesh: \nCan you help find a answer for the definition of bit[8:15]?",
+      "parentUuid": "4b3b825a_d5103661",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

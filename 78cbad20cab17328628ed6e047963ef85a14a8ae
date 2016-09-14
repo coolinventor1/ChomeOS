@@ -94,6 +94,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_da6525e6",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1146304
+      },
+      "writtenOn": "2016-09-14T07:31:33Z",
+      "side": 1,
+      "message": "kan,\nfs div is bit [7:0], hs_div is bit [10:8], high time is bit [23:16]. For duty cycle change we only use fs_div and high time and can ignore the hs div. \n\nFor hs_div min value is 3 not 7.\n\nFor default 50/50 duty-cycle, we can ignore the high-time setting and should set the fs_div and hs_div. \n\nBeing said these, if we are going for the default duty-cycle setting, the code at line 1554 will not set the right clk values. \n\nclk_ctl can set to the right hs value (hs \u003c\u003c 8) or (hs \u003c\u003c 16) based on the duty-cycle needed (default 50/50 or 30/70). For clarity we can use a new ht_div variable for [23:16] bits and\nhs_div only for [10:8] bits.",
+      "parentUuid": "4b3b825a_953b8e26",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

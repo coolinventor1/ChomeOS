@@ -53,32 +53,35 @@ struct hwzram_impl_allocator {
 struct hwzram_impl_completion {
 	void (*callback)(struct hwzram_impl_completion *);
 
-	/* used for returning status of a compression */
-	enum desc_status compr_status;
-
 	/* shared by compression and decompression */
 	uint16_t compr_size;
 
-	/* a copy of the source dma address, used by type 1 descriptors */
-	dma_addr_t src_copy;
+	union {
+		/* used for returning status of a compression */
+		enum desc_status compr_status;
+		/* used for returning status of a decompression */
+		enum decompr_status decompr_status;
+	};
 
-	/*
-	 * These are the encoded addresses of the buffers used during
-	 * compression. The encoding includes the size.
-	 */
-	phys_addr_t buffers[HWZRAM_MAX_BUFFERS_USED];
+	union {
+		/* a copy of the source dma address, used by type 1 descriptors */
+		dma_addr_t src_copy;
+		/* copy of the destination dma address */
+		dma_addr_t daddr;
+	};
 
-	/*** fields specific to a decompression ***/
+	union {
+		/*
+		 * These are the encoded addresses of the buffers used during
+		 * compression. The encoding includes the size.
+		 */
+		phys_addr_t buffers[HWZRAM_MAX_BUFFERS_USED];
 
-	/* used for returning status of a decompression */
-	enum decompr_status decompr_status;
-
-	/* copy of the destination dma address */
-	dma_addr_t daddr;
-
-	/* copy of dma mapped source buffers */
-	dma_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
+		/* copy of dma mapped source buffers */
+		dma_addr_t dma_bufs[HWZRAM_MAX_BUFFERS_USED];
+	};
 };
+
 
 #define HWZRAM_IMPL_MAX_NAME 8
 #define HWZRAM_IMPL_MAX_DCMD 32

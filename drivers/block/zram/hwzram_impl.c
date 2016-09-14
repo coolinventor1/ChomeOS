@@ -137,6 +137,41 @@ void hwzram_impl_free_buffers(struct hwzram_impl *hwz, phys_addr_t *bufs)
 }
 EXPORT_SYMBOL(hwzram_impl_free_buffers);
 
+static void hwzram_impl_free_fifos(struct hwzram_impl *hwz, phys_addr_t *bufs)
+{
+	int i;
+	phys_addr_t addr;
+	uint16_t size;
+	int index;
+	struct kmem_cache *cache;
+
+	for (i = 0; i < HWZRAM_MAX_BUFFERS_USED; i++) {
+		addr = bufs[i];
+		if (!addr)
+			continue;
+		size = ENCODED_ADDR_TO_SIZE(addr);
+		addr = ENCODED_ADDR_TO_PHYS(addr);
+		BUG_ON(!size);
+		index = ffs(size) - 1 - ZRAM_MIN_SIZE_SHIFT;
+		cache = hwz->allocator->size_allocator[index];
+
+		pr_devel("%s: freeing encoded %pa size %u addr %pa cache %p\n",
+			__func__, &bufs[i], size, &addr, cache);
+
+		/* convert to phys */
+		if (hwzram_non_coherent(hwz)) {
+			dma_addr_t daddr = addr;
+
+			addr = dma_to_phys(hwz->dev, daddr);
+			dma_unmap_single(hwz->dev, daddr, size,
+					DMA_FROM_DEVICE);
+		}
+
+		kmem_cache_free(cache, phys_to_virt(addr));
+		atomic64_dec(&hwz->allocator->size_count[index]);
+	}
+}
+
 /* TODO(sonnyrao) when using non-hacky allocator need to count fragmentation */
 uint64_t hwzram_impl_get_total_used(struct hwzram_impl *hwz)
 {
@@ -318,7 +353,7 @@ static void hwzram_impl_fifo_cleanup(struct hwzram_impl *hwz)
 		} else {
 			desc = p;
 		}
-		hwzram_impl_free_buffers(hwz,
+		hwzram_impl_free_fifos(hwz,
 					 (phys_addr_t *)desc->dst_addr);
 
 		/* clean up descriptor memory just for paranoia */

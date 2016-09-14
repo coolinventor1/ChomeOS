@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_1a22fd13",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-14T03:02:05Z",
+      "side": 1,
+      "message": "Okay, I forgot we can have two CRTCs on this platform. Still, it can be easily calculated like this:\n\n\tstatic int vop_win_id(struct vop *vop, struct vop_win *win)\n\t{\n\t\treturn win - vop-\u003ewin;\n\t}",
+      "parentUuid": "4b3b825a_5d8d2c34",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_43fa26a4",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -130,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_7a2fb9fb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-14T03:02:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure how it is different. Just replace the cases below with their corresponding fourccs (although some might need two cases indeed). Actually I\u0027d even go further and add a helper function like vop_convert_format_afbc() and move the switch there.",
+      "parentUuid": "4b3b825a_c06cf334",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_83f7feba",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -159,6 +195,24 @@
       "side": 1,
       "message": "use pstate-\u003ex1 or pstate-\u003ey1 need backport some patches.",
       "parentUuid": "abf6bee3_83f7feba",
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_baf79175",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-14T03:02:05Z",
+      "side": 1,
+      "message": "I believe they might have landed yesterday. :) Is https://chromium-review.googlesource.com/#/c/384075/ the patch you meant?",
+      "parentUuid": "4b3b825a_6003a76a",
       "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -212,6 +266,30 @@
     },
     {
       "key": {
+        "uuid": "8b0adad0_9afc4d5b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-14T03:02:05Z",
+      "side": 1,
+      "message": "I think it\u0027s just how the fb-\u003eoffsets[] are defined in the KMS API. It\u0027s because userspace can allocate bigger buffers at once and use them for multiple purposes.",
+      "parentUuid": "4b3b825a_4006a37b",
+      "range": {
+        "startLine": 1152,
+        "startChar": 28,
+        "endLine": 1152,
+        "endChar": 42
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abf6bee3_03042eb7",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 1
@@ -247,6 +325,30 @@
       "side": 1,
       "message": "No, We can\u0027t use i.",
       "parentUuid": "abf6bee3_03042eb7",
+      "range": {
+        "startLine": 1162,
+        "startChar": 20,
+        "endLine": 1162,
+        "endChar": 27
+      },
+      "revId": "3c64a173de68be2a033cd5aab3d88d0a153c2a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_daf6c576",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-14T03:02:05Z",
+      "side": 1,
+      "message": "Right, since it\u0027s not per-crtc. We can use the vop_win_id() helper I suggested above, though. :)",
+      "parentUuid": "4b3b825a_0063bb45",
       "range": {
         "startLine": 1162,
         "startChar": 20,

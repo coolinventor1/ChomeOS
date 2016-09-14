@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be6865b_3eab60e5",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T22:12:16Z",
+      "side": 1,
+      "message": "I am a bit wary about those resets. It seems the reset affects more than just the usb core. No idea what to do about it, though.",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be6865b_3e788084",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T22:12:16Z",
+      "side": 1,
+      "message": "I am not sure if this is a safe means to detect if the core is correctly initialized. dwc3_probe keeps running for a while after this pointer is set.",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be6865b_be55b0ed",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T22:12:16Z",
+      "side": 1,
+      "message": "Some feedback if the calls to usb_remove_hcd() and usb_add_hcd() are safe would be great. I don\u0027t see how those calls are synchronized with the USB core.",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

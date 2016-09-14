@@ -142,6 +142,30 @@
       "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be6865b_caf27295",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-14T15:01:55Z",
+      "side": 1,
+      "message": "never mind, post this too late, you already answered: hs_div is bit [10:8]",
+      "parentUuid": "4b3b825a_4adb24e2",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 39
+      },
+      "revId": "78cbad20cab17328628ed6e047963ef85a14a8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -81,6 +81,24 @@
       "revId": "e2d58f63116ac14790f2246c936492cd318ca4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b0adad0_fa810957",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-14T08:44:37Z",
+      "side": 1,
+      "message": "I was suggesting to use 676 in addition to 600.\n\nHow about we land what we have here and I\u0027ll file bugs for the other two?",
+      "parentUuid": "8b0adad0_ba5671fc",
+      "revId": "e2d58f63116ac14790f2246c936492cd318ca4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

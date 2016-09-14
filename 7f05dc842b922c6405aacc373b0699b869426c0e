@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6be6865b_80904b44",
+        "filename": "drivers/usb/dwc3/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T21:34:54Z",
+      "side": 1,
+      "message": "Does not build as module because it requires unexported symbols.\nERROR: \"dwc3_trace\" [drivers/usb/dwc3/dwc3-rockchip.ko] undefined!\nERROR: \"dwc3_set_mode\" [drivers/usb/dwc3/dwc3-rockchip.ko] undefined!\nERROR: \"__tracepoint_dwc3_readl\" [drivers/usb/dwc3/dwc3-rockchip.ko] undefined!",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_49d819e4",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -125,6 +142,23 @@
     },
     {
       "key": {
+        "uuid": "6be6865b_231b49df",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T21:34:54Z",
+      "side": 1,
+      "message": "Local functions may be better to avoid having to export all those functions in the core driver.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b3b825a_a6aa32de",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 8
@@ -136,6 +170,23 @@
       "writtenOn": "2016-09-12T18:04:40Z",
       "side": 1,
       "message": "This code checks for the actual state in the chip register. The code in the probe function checks for the _expected_ state in dr_mode. Is there a reason for this, or can it be unified ? It would be great if the cleanup here as well as in the probe function could be handled similar and moved into a function.",
+      "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be6865b_a3c5992f",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-14T21:34:54Z",
+      "side": 1,
+      "message": "EPROBE_DEFER should not result in an error message.",
       "revId": "7f05dc842b922c6405aacc373b0699b869426c0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

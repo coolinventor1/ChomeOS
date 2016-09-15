@@ -50,6 +50,41 @@
       "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_e5b4d688",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-15T20:30:29Z",
+      "side": 1,
+      "message": "Update: This can be shown to crash the system. To reproduce, build this driver as module and run \"modprobe -r dwc3_rockchip\" with no cable connected to one of the Type-C ports. Crash is in usb_remove_hcd(), called unconditionally from xhci_plat_remove().",
+      "parentUuid": "6be6865b_be55b0ed",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_853fa2e6",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-15T20:30:29Z",
+      "side": 1,
+      "message": "This code is inherently racy with the runtime suspend code. As far as I can see, problem is that runtime suspend code runs asynchronous to this code. To see resulting warnings in clock code, build as module and run \"while true; do modprobe -r dwc3_rockchip; modprobe dwc3_rockchip; done\".",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

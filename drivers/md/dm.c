@@ -2804,7 +2804,7 @@ static int dm_init_request_based_blk_mq_queue(struct mapped_device *md)
 	dm_init_md_queue(md);
 
 	/* backfill 'mq' sysfs registration normally done in blk_register_queue */
-	blk_mq_register_disk(md->disk);
+	blk_mq_register_dev(disk_to_dev(md->disk), q);
 
 	if (md_type == DM_TYPE_REQUEST_BASED)
 		init_rq_based_worker_thread(md);

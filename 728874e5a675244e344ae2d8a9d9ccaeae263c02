@@ -150,6 +150,24 @@
       "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_91319fa5",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-16T19:25:46Z",
+      "side": 1,
+      "message": "Maybe. I\u0027ll try.",
+      "parentUuid": "eb243697_7196e399",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

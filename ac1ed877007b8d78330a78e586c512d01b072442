@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_842cfb06",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-16T20:04:46Z",
+      "side": 1,
+      "message": "Won\u0027t this call rockchip_drm_disable_dmc more than one time?",
+      "revId": "ac1ed877007b8d78330a78e586c512d01b072442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "5a6ac7438a8d325f033dc47c1b3c53417a202ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b09b8f32_fbe12ff0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-16T20:40:16Z",
+      "side": 1,
+      "message": "Aren\u0027t they device managed?",
+      "parentUuid": "eb243697_6429bfa6",
+      "revId": "5a6ac7438a8d325f033dc47c1b3c53417a202ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

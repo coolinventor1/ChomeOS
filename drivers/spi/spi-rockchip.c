@@ -913,7 +913,17 @@ static struct platform_driver rockchip_spi_driver = {
 	.remove = rockchip_spi_remove,
 };
 
-module_platform_driver(rockchip_spi_driver);
+static int __init rockchip_spi_driver_init(void)
+{
+	return platform_driver_register(&rockchip_spi_driver);
+}
+subsys_initcall(rockchip_spi_driver_init);
+
+static void __exit rockchip_spi_driver_exit(void)
+{
+	platform_driver_unregister(&rockchip_spi_driver);
+}
+module_exit(rockchip_spi_driver_exit);
 
 MODULE_AUTHOR("Addy Ke <addy.ke@rock-chips.com>");
 MODULE_DESCRIPTION("ROCKCHIP SPI Controller Driver");

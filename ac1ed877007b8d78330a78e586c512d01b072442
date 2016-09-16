@@ -106,6 +106,24 @@
       "revId": "ac1ed877007b8d78330a78e586c512d01b072442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_e46daf97",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-16T21:18:36Z",
+      "side": 1,
+      "message": "We still need to know how many displays there are. You asked a while ago, and I mentioned that this needs to know how many displays are on and it also needs to properly synchronize with vblank enable/disable.\n\nIf there\u0027s a better place to put this, okay, but we need to get this in soon.",
+      "parentUuid": "b09b8f32_bb8de736",
+      "revId": "ac1ed877007b8d78330a78e586c512d01b072442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

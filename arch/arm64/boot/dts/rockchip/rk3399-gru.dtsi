@@ -544,17 +544,17 @@
  * suspend/resume to be rock solid.
  */
 
-&cluster0_opp {
-	opp05 {
-		opp-suspend;
-	};
-};
-
-&cluster1_opp {
-	opp06 {
-		opp-suspend;
-	};
-};
+// &cluster0_opp {
+// 	opp05 {
+// 		opp-suspend;
+// 	};
+// };
+//
+// &cluster1_opp {
+// 	opp06 {
+// 		opp-suspend;
+// 	};
+// };
 
 &cpu_l0 {
 	cpu-supply = <&ppvar_litcpu>;

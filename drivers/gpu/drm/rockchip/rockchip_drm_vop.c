@@ -137,6 +137,8 @@ struct vop {
 
 	/* vop dclk reset */
 	struct reset_control *dclk_rst;
+	struct reset_control *ahb_rst;
+	struct reset_control *axi_rst;
 
 	struct vop_win win[];
 };
@@ -1344,7 +1346,6 @@ static int vop_initial(struct vop *vop)
 {
 	const struct vop_data *vop_data = vop->data;
 	const struct vop_reg_data *init_table = vop_data->init_table;
-	struct reset_control *ahb_rst, *axi_rst;
 	int i, ret;
 
 	vop->hclk = devm_clk_get(vop->dev, "hclk_vop");
@@ -1385,28 +1386,28 @@ static int vop_initial(struct vop *vop)
 	/*
 	 * do aclk_reset, reset all vop registers.
 	 */
-	axi_rst = devm_reset_control_get(vop->dev, "axi");
-	if (IS_ERR(axi_rst)) {
+	vop->axi_rst = devm_reset_control_get(vop->dev, "axi");
+	if (IS_ERR(vop->axi_rst)) {
 		dev_err(vop->dev, "failed to get axi reset\n");
-		ret = PTR_ERR(axi_rst);
+		ret = PTR_ERR(vop->axi_rst);
 		goto err_disable_aclk;
 	}
-	reset_control_assert(axi_rst);
+	reset_control_assert(vop->axi_rst);
 	usleep_range(10, 20);
-	reset_control_deassert(axi_rst);
+	reset_control_deassert(vop->axi_rst);
 
 	/*
 	 * do hclk_reset, reset all vop registers.
 	 */
-	ahb_rst = devm_reset_control_get(vop->dev, "ahb");
-	if (IS_ERR(ahb_rst)) {
+	vop->ahb_rst = devm_reset_control_get(vop->dev, "ahb");
+	if (IS_ERR(vop->ahb_rst)) {
 		dev_err(vop->dev, "failed to get ahb reset\n");
-		ret = PTR_ERR(ahb_rst);
+		ret = PTR_ERR(vop->ahb_rst);
 		goto err_disable_aclk;
 	}
-	reset_control_assert(ahb_rst);
+	reset_control_assert(vop->ahb_rst);
 	usleep_range(10, 20);
-	reset_control_deassert(ahb_rst);
+	reset_control_deassert(vop->ahb_rst);
 
 	memcpy(vop->regsbak, vop->regs, vop->len);
 

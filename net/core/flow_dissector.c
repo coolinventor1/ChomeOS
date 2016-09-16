@@ -15,6 +15,8 @@
 #include <net/flow_keys.h>
 #include <scsi/fc/fc_fcoe.h>
 
+int queue_mapping_stats[4];
+int queue_mapping_stats_total;
 /* copy saddr & daddr, possibly using 64bit load/store
  * Equivalent to :	flow->src = iph->saddr;
  *			flow->dst = iph->daddr;
@@ -466,6 +468,21 @@ struct netdev_queue *netdev_pick_tx(struct net_device *dev,
 			queue_index = netdev_cap_txqueue(dev, queue_index);
 	}
 
+        /* Hardcode the queue_index to 1 so that TC rules can be applied
+         * only to Core 1. This function is called from dev_queue_xmit
+         * function.
+         */
+        if (dev->real_num_tx_queues == 4) {
+          queue_mapping_stats[queue_index]++;
+          queue_mapping_stats_total++;
+          queue_index = 1;
+          if (strcmp(netdev_name(dev), "wan0") == 0) {
+            if ((queue_mapping_stats_total & 0xFFF) == 0xFFF) {
+              printk(KERN_ERR "%s:%d::%x---%x, %x, %x, %x\n", netdev_name(dev), dev->real_num_tx_queues, queue_mapping_stats_total,
+                     queue_mapping_stats[0], queue_mapping_stats[1], queue_mapping_stats[2], queue_mapping_stats[3]);
+            }
+          }
+        }
 	skb_set_queue_mapping(skb, queue_index);
 	return netdev_get_tx_queue(dev, queue_index);
 }

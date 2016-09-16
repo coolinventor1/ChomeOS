@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "eb243697_1a7229a3",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-16T13:23:56Z",
+      "side": 1,
+      "message": "Removing clk_disable() entirely assumes that PM is always enabled, which is not the case. I _think_ the above is to match the same code in the probe function above (which calls pm_runtime_put_sync(dev) in the \u0027if (edev)\u0027 conditional of the probe function). But I am not familiar enough with runtime pm ops in the first place to understand if this really makes sense. At the very least, the condition here should possibly be \"if (!rockchip-\u003eedev || rockchip-\u003econnected)\" to match the get_sync calls in the probe function and in the worker.\nMaybe I should drop it all for now and revisit after the series has landed.",
+      "parentUuid": "5008931b_7858a159",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_853fa2e6",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 9

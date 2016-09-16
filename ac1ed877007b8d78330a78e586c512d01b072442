@@ -70,6 +70,24 @@
       "revId": "ac1ed877007b8d78330a78e586c512d01b072442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_e4776f92",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-16T20:54:14Z",
+      "side": 1,
+      "message": "No. It\u0027s a global state.",
+      "parentUuid": "b09b8f32_5bbaa3df",
+      "revId": "ac1ed877007b8d78330a78e586c512d01b072442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

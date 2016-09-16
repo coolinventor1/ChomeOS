@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_6edc3e01",
+        "filename": "sound/soc/rockchip/rk3399_gru_sound.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-09-16T16:26:31Z",
+      "side": 1,
+      "message": "create",
+      "range": {
+        "startLine": 270,
+        "startChar": 28,
+        "endLine": 270,
+        "endChar": 31
+      },
+      "revId": "afdcb9fb90ee1813c6466d4a6eacb632ec09952c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

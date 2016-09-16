@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_a787396b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-16T22:38:03Z",
+      "side": 1,
+      "message": "This part is not for phy, it can be moved to dp_enable to keep balance to disable _phy",
+      "revId": "c279a909cbb7c361e72d3ab66d6b725d261fc8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_87bcfd24",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-16T22:38:03Z",
+      "side": 1,
+      "message": "Comments in v3, we might get a wrong port here.",
+      "revId": "c279a909cbb7c361e72d3ab66d6b725d261fc8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

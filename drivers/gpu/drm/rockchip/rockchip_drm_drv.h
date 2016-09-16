@@ -90,4 +90,7 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
 int rockchip_drm_wait_line_flag(struct drm_crtc *crtc, unsigned int line_num,
 				unsigned int mstimeout);
 
+void rockchip_drm_disable_dmc(struct drm_crtc *crtc);
+void rockchip_drm_enable_dmc(struct drm_crtc *crtc);
+
 #endif /* _ROCKCHIP_DRM_DRV_H_ */

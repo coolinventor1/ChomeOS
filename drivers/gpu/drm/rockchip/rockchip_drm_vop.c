@@ -1557,6 +1557,28 @@ int rockchip_drm_wait_line_flag(struct drm_crtc *crtc, unsigned int line_num,
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
 
+void rockchip_drm_enable_dmc(struct drm_crtc *crtc)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (vop->devfreq_event_dev)
+		devfreq_event_enable_edev(vop->devfreq_event_dev);
+	if (vop->devfreq)
+		devfreq_resume_device(vop->devfreq);
+}
+EXPORT_SYMBOL(rockchip_drm_enable_dmc);
+
+void rockchip_drm_disable_dmc(struct drm_crtc *crtc)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (vop->devfreq_event_dev)
+		devfreq_event_disable_edev(vop->devfreq_event_dev);
+	if (vop->devfreq)
+		devfreq_suspend_device(vop->devfreq);
+}
+EXPORT_SYMBOL(rockchip_drm_disable_dmc);
+
 static int vop_register_devfreq_notifiers(struct vop *vop)
 {
 	int ret;

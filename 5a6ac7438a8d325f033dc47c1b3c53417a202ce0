@@ -34,6 +34,24 @@
       "revId": "5a6ac7438a8d325f033dc47c1b3c53417a202ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_c430b3f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1669,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-16T20:42:25Z",
+      "side": 1,
+      "message": "Oops, I missed the devm_*\n\nEverything looks fine in this patch then.",
+      "parentUuid": "b09b8f32_fbe12ff0",
+      "revId": "5a6ac7438a8d325f033dc47c1b3c53417a202ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

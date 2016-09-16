@@ -104,6 +104,24 @@
     },
     {
       "key": {
+        "uuid": "eb243697_4e93025a",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2016-09-16T17:51:32Z",
+      "side": 1,
+      "message": "Discussed with Sameer and decided on going ahead with plumbing shill/chromium fully, running experiments and then picking between the two. Hence both are enabled (along with any others we may to tweak performance, hence, the netem also to add delay).",
+      "parentUuid": "eb243697_ce23726a",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_0e73ca78",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2
@@ -115,6 +133,24 @@
       "writtenOn": "2016-09-16T17:45:24Z",
       "side": 1,
       "message": "Are you using \"tc ... gact \u003cACTION\u003e ...\" in your scripts?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_51864714",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2016-09-16T17:51:32Z",
+      "side": 1,
+      "message": "IIRC, the generic action code is called by other actions. \nThe \u0027police\u0027action doesn\u0027t include code to drop, that comes from gact.",
+      "parentUuid": "eb243697_0e73ca78",
       "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

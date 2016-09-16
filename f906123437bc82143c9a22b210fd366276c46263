@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b09b8f32_5b470306",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-16T20:05:34Z",
+      "side": 1,
+      "message": "Yeah, I had that initially and it resulted in a system hang. \n\nI can give it another shot, perhaps it was a fluke",
+      "parentUuid": "eb243697_c4cb5347",
+      "revId": "f906123437bc82143c9a22b210fd366276c46263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_24bb47c1",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 19
@@ -30,6 +48,24 @@
       "writtenOn": "2016-09-16T19:57:00Z",
       "side": 1,
       "message": "Do you not need to undo the disable_irq anymore on failure?\n\nYou also need to undo registration of the devfreq notifiers. It looks like we don\u0027t do that in unbind either.",
+      "revId": "f906123437bc82143c9a22b210fd366276c46263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b09b8f32_1b417bee",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-16T20:05:34Z",
+      "side": 1,
+      "message": "Ah, yeah, brain cramp.",
+      "parentUuid": "eb243697_24bb47c1",
       "revId": "f906123437bc82143c9a22b210fd366276c46263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

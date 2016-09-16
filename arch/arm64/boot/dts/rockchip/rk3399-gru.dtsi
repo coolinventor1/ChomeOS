@@ -426,13 +426,15 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&sd_io_pwr_en &sd_pwr_1800_sel>;
 
+		regulator-always-on;
+		regulator-boot-on;
 		enable-active-high;
 		enable-gpio = <&gpio2 2 GPIO_ACTIVE_HIGH>;
 		gpios = <&gpio2 28 GPIO_ACTIVE_HIGH>;
 		states = <1800000 0x1
 			  3000000 0x0>;
 
-		regulator-min-microvolt = <1800000>;
+		regulator-min-microvolt = <3000000>;
 		regulator-max-microvolt = <3000000>;
 
 		// TODO: add support in driver for input supplies.
@@ -770,23 +772,19 @@ ap_i2c_audio: &i2c8 {
 	rockchip,sr_mc_gate = <0x3>;
 	rockchip,srpd_lite_idle = <0x4>;
 	rockchip,standby_idle = <0x2000>;
-	rockchip,lpddr3_drv = <LP3_DS_34ohm>;
-	rockchip,lpddr3_odt = <LP3_ODT_120ohm>;
-	rockchip,phy_lpddr3_ca_drv = <PHY_DRV_ODT_48>;
-	rockchip,phy_lpddr3_dq_drv = <PHY_DRV_ODT_34_3>;
-	rockchip,lpddr3_odt_dis_freq = <666>;
-	rockchip,auto_pd_dis_freq = <666>;
+	rockchip,odt_dis_freq = <666000000>;
+	rockchip,auto_pd_dis_freq = <666000000>;
 };
 
 &dmc_opp_table {
 	opp00 {
 		opp-hz = /bits/ 64 <200000000>;
-		opp-microvolt = <850000>;
+		opp-microvolt = <975000>;
 	};
 
 	opp01 {
 		opp-hz = /bits/ 64 <400000000>;
-		opp-microvolt = <875000>;
+		opp-microvolt = <975000>;
 	};
 
 	/*
@@ -796,17 +794,17 @@ ap_i2c_audio: &i2c8 {
 	 */
 	opp02 {
 		opp-hz = /bits/ 64 <666000000>;
-		opp-microvolt = <950000>;
+		opp-microvolt = <975000>;
 	};
 
 	opp03 {
 		opp-hz = /bits/ 64 <800000000>;
-		opp-microvolt = <950000>;
+		opp-microvolt = <975000>;
 	};
 
 	opp04 {
 		opp-hz = /bits/ 64 <933000000>;
-		opp-microvolt = <950000>;
+		opp-microvolt = <975000>;
 	};
 };
 

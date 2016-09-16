@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "5008931b_7858a159",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-16T12:20:19Z",
+      "side": 1,
+      "message": "I think this is backwards. If you\u0027re going to do reference counting at all with this (i.e., get/put), then it might be easiest to just do a pm_runtime_get_sync() (to ensure you have at least a single reference count), then call pm_runtime_disable() (to prevent further auto suspends), and finally pm_runtime_set_suspended() (to *really* suspend/disable clocks).\n\nThen you can remove the clk_disable() from the following loop.",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 21
+      },
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_853fa2e6",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 9

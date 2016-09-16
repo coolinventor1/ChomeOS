@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_6e07debe",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "Why do you need this?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_2ee406ff",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "I do not recall you using \"... basic ...\" syntax in tc invocations.",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_4efa22a4",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "I do not recall you classifying traffic based on flows.",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_6e6c3ec7",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "Are we really going to use fq and not fq_codel?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_cea53210",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "Why do we need network emulator?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_ce23726a",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "So did you settle on policing ingress or mirroring ingress through ibf and using fq_codel?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_0e73ca78",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "Are you using \"tc ... gact \u003cACTION\u003e ...\" in your scripts?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_4e9942c9",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-16T17:45:24Z",
+      "side": 1,
+      "message": "Do we really update checksum of the packets?",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

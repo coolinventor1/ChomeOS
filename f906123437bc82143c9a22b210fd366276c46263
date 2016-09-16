@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "eb243697_24d187c2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-09-16T20:10:24Z",
+      "side": 1,
+      "message": "There were some issues that popped up with the firmware breaking ddrfreq completely. If you have firmware from last week or earlier, then you won\u0027t have the issue.\n\nIf you do, revert \"rockchip: rk3399: improve write leveling flow\" in coreboot. This issue is in the middle of being resolved.",
+      "parentUuid": "b09b8f32_5b470306",
+      "revId": "f906123437bc82143c9a22b210fd366276c46263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_24bb47c1",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 19

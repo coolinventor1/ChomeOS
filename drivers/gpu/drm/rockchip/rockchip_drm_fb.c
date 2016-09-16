@@ -238,6 +238,24 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 {
 	struct drm_atomic_state *state = commit->state;
 	struct drm_device *dev = commit->dev;
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *crtc_state;
+	int i, num_active_crtcs = 0;
+	bool active_changed = false;
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		if (crtc_state->active)
+			num_active_crtcs++;
+		if (crtc_state->active_changed)
+			active_changed = true;
+	}
+
+	if (active_changed && num_active_crtcs > 1) {
+		for_each_crtc_in_state(state, crtc, crtc_state, i) {
+			if (crtc_state->active_changed || crtc_state->active)
+				rockchip_drm_disable_dmc(crtc);
+		}
+	}
 
 	wait_for_fences(dev, state);
 
@@ -265,6 +283,13 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 
 	drm_atomic_helper_cleanup_planes(dev, state);
+
+	if (active_changed && num_active_crtcs == 1) {
+		for_each_crtc_in_state(state, crtc, crtc_state, i) {
+			if (crtc_state->active)
+				rockchip_drm_enable_dmc(crtc);
+		}
+	}
 
 	drm_atomic_state_free(state);
 }

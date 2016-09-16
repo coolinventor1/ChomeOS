@@ -132,6 +132,24 @@
       "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_7196e399",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-09-16T19:04:06Z",
+      "side": 1,
+      "message": "I\u0027m not really familiar with pm_runtime, but maybe pm_runtime_forbid() could help.",
+      "parentUuid": "eb243697_853fa2e6",
+      "revId": "728874e5a675244e344ae2d8a9d9ccaeae263c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

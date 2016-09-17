@@ -22,6 +22,30 @@
       "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_78b960e4",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-17T13:09:58Z",
+      "side": 1,
+      "message": "I have not observed any problem with it, but I\u0027ll check Monday and make that change in a follow-up patch if it works.",
+      "parentUuid": "5008931b_58327dff",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

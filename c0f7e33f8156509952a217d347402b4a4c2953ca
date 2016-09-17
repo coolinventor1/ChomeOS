@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_3d40ba37",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale-v2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-09-17T01:00:22Z",
+      "side": 1,
+      "message": "This is not necessary to rename it to i2c_2_pins.",
+      "revId": "c0f7e33f8156509952a217d347402b4a4c2953ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

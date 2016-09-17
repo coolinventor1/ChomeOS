@@ -597,6 +597,7 @@ extern void vmw_gmr_unbind(struct vmw_private *dev_priv, int gmr_id);
  */
 struct vmw_user_resource_conv;
 
+extern struct vmw_dma_buffer * vmw_dma_buffer_from_prime(struct ttm_prime_object *prime);
 extern void vmw_resource_unreference(struct vmw_resource **p_res);
 extern struct vmw_resource *vmw_resource_reference(struct vmw_resource *res);
 extern struct vmw_resource *

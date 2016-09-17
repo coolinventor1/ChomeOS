@@ -70,6 +70,13 @@ static const struct vmw_res_func vmw_stream_func = {
 	.unbind = NULL
 };
 
+struct vmw_dma_buffer *
+vmw_dma_buffer_from_prime(struct ttm_prime_object *prime)
+{
+	struct vmw_user_dma_buffer *vmw_user_bo = container_of(prime, struct vmw_user_dma_buffer, prime);
+	return &vmw_user_bo->dma;
+}
+
 static inline struct vmw_dma_buffer *
 vmw_dma_buffer(struct ttm_buffer_object *bo)
 {
@@ -1016,7 +1023,7 @@ int vmw_dumb_create(struct drm_file *file_priv,
 		return ret;
 
 	ret = vmw_user_dmabuf_alloc(dev_priv, vmw_fpriv(file_priv)->tfile,
-				    args->size, false, &args->handle,
+				    args->size, true, &args->handle,
 				    &dma_buf, NULL);
 	if (unlikely(ret != 0))
 		goto out_no_dmabuf;

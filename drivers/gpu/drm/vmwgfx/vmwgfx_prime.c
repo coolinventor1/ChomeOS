@@ -98,8 +98,18 @@ static void vmw_prime_dmabuf_kunmap(struct dma_buf *dma_buf,
 static int vmw_prime_dmabuf_mmap(struct dma_buf *dma_buf,
 				 struct vm_area_struct *vma)
 {
-	WARN_ONCE(true, "Attempted use of dmabuf mmap. Bad.\n");
-	return -ENOSYS;
+	int ret;
+	struct ttm_prime_object *prime = dma_buf->priv;
+	struct vmw_dma_buffer *vmw_dma_buf = vmw_dma_buffer_from_prime(prime);
+	struct ttm_buffer_object *ttm_bo = &vmw_dma_buf->base;
+
+	if (prime->size < vma->vm_end - vma->vm_start)
+		return -EINVAL;
+
+	ret = ttm_fbdev_mmap(vma, ttm_bo);
+	vma->vm_pgoff = drm_vma_node_start(&ttm_bo->vma_node);
+
+	return ret;
 }
 
 const struct dma_buf_ops vmw_prime_dmabuf_ops =  {

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5008931b_58327dff",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-17T10:46:49Z",
+      "side": 1,
+      "message": "I think it need to do the remove operation after pm_runtime_get_sync.\nBecause we\u0027ll set DWC3 core enter runtime suspend after probe,\nand disable DWC3 clock, so we need to resume it before we do this operation,\nor else it\u0027ll access XHCI registers without clk enable, and cause system hung.",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

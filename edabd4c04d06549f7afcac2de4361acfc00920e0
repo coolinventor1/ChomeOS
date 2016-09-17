@@ -46,6 +46,30 @@
       "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_d3f23795",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-17T16:43:25Z",
+      "side": 1,
+      "message": "Moving pm_runtime_get_sync() ahead of this code results in -EPROTO (-71) errors after inserting a docking station. Observed with Anker, Avotch, CableMatters and Choetesh docks. This does not happen with pm_runtime_get_sync() at the current location.",
+      "parentUuid": "eb243697_78b960e4",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

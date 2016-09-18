@@ -94,6 +94,30 @@
       "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243697_53bba6bf",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-18T14:41:45Z",
+      "side": 1,
+      "message": "You may have observed chrome-os-partner:57525. I see that sometimes when inserting a docking station. Your proposed change was what I wanted to try to fix that problem. Good to hear that it works! Please feel free to submit a CL with this change and add me as reviewer. If you don\u0027t have time, I\u0027ll do it myself tomorrow.\n\nThanks!\nGuenter",
+      "parentUuid": "5008931b_b86cf9c6",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

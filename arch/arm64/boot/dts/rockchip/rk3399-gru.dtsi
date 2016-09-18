@@ -1159,6 +1159,17 @@ ap_i2c_audio: &i2c8 {
 			rockchip,pins = <1 18 RK_FUNC_GPIO &pcfg_pull_up>;
 		};
 	};
+
+	pcie {
+		pcie_clkreqn: pci-clkreqn {
+			/*
+			 * Since our pcie doesn't support ClockPM(CPM), we want
+			 * to hack this as gpio, so the EP could be able to
+			 * de-assert it along and make ClockPM(CPM) work.
+			 */
+			rockchip,pins = <2 26 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
 };
 
 /* DON'T PUT ANYTHING BELOW HERE.  PUT IT ABOVE PINCTRL */

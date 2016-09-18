@@ -70,6 +70,30 @@
       "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_b86cf9c6",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-09-18T07:03:51Z",
+      "side": 1,
+      "message": "I test on Kevin board, and after system boot (wait about 30s), and plug\nin an USB disk, the system will hung immediately.\n\nI try to fix it like this, and test with USB disk and USB ethernet, it works well\n\ndiff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-rockchip.c\nindex 5df4ab2..3018ef2 100644\n--- a/drivers/usb/dwc3/dwc3-rockchip.c\n+++ b/drivers/usb/dwc3/dwc3-rockchip.c\n@@ -109,11 +109,6 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)\n                 * with the USB code, and if it is safe to remove and add\n                 * HCDs like this.\n                 */\n-               hcd \u003d dev_get_drvdata(\u0026dwc-\u003exhci-\u003edev);\n-               if (hcd-\u003estate !\u003d HC_STATE_HALT) {\n-                       usb_remove_hcd(hcd-\u003eshared_hcd);\n-                       usb_remove_hcd(hcd);\n-               }\n \n                /*\n                 * Revisit: Asserting the otg reset may affect dwc chip\n@@ -150,6 +145,12 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)\n                rockchip_dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);\n                spin_unlock_irqrestore(\u0026dwc-\u003elock, flags);\n \n+               hcd \u003d dev_get_drvdata(\u0026dwc-\u003exhci-\u003edev);\n+               if (hcd-\u003estate !\u003d HC_STATE_HALT) {\n+                       usb_remove_hcd(hcd-\u003eshared_hcd);\n+                       usb_remove_hcd(hcd);\n+               }\n+\n                /*\n                 * The following sleep helps to ensure that inserted USB3\n                 * Ethernet devices are discovered if already inserted",
+      "parentUuid": "eb243697_d3f23795",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "edabd4c04d06549f7afcac2de4361acfc00920e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

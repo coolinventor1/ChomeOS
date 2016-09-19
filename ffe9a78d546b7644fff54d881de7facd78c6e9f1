@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b0dbbd_066cda30",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-19T22:59:56Z",
+      "side": 1,
+      "message": "Normally you want a \"mask\" step before you set new values. Like:\n\n  status \u003d rockchip_pcie_read(...);\n  status \u0026\u003d ~(0xffff \u003c\u003c 8); // Don\u0027t actually use a magic number; use a macro\n  status |\u003d PCIE_CORE_FTS_GEN1 | PCIE_CORE_FTS_GEN2;\n  rockchip_pcie_write(..., status, ...);\n\nIt doesn\u0027t actually matter in this case, since you\u0027re setting all the bits, but still.",
+      "range": {
+        "startLine": 478,
+        "startChar": 1,
+        "endLine": 478,
+        "endChar": 50
+      },
+      "revId": "ffe9a78d546b7644fff54d881de7facd78c6e9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

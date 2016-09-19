@@ -109,11 +109,15 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		 * with the USB code, and if it is safe to remove and add
 		 * HCDs like this.
 		 */
+		pm_runtime_get_sync(dwc->dev);
+
 		hcd = dev_get_drvdata(&dwc->xhci->dev);
 		if (hcd->state != HC_STATE_HALT) {
 			usb_remove_hcd(hcd->shared_hcd);
 			usb_remove_hcd(hcd);
 		}
+
+		pm_runtime_put_sync(dwc->dev);
 
 		phy_power_off(dwc->usb3_generic_phy);
 
@@ -128,6 +132,7 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		 * registers while the reset is asserted, with unknown impact.
 		 */
 		reset_control_assert(rockchip->otg_rst);
+		reset_control_deassert(rockchip->otg_rst);
 
 		/*
 		 * Don't abort on errors. If powering on a phy fails,
@@ -136,8 +141,6 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		 */
 		if (phy_power_on(dwc->usb3_generic_phy) < 0)
 			dev_err(dwc->dev, "Failed to power on usb3 phy\n");
-
-		reset_control_deassert(rockchip->otg_rst);
 
 		pm_runtime_get_sync(dwc->dev);
 

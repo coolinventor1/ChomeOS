@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb243697_f9de315d",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-19T18:21:46Z",
+      "side": 1,
+      "message": "Indentation seems wrong for the second line here.",
+      "range": {
+        "startLine": 932,
+        "startChar": 4,
+        "endLine": 933,
+        "endChar": 22
+      },
+      "revId": "e649f18f1ca1bdd44baac7f3ce7a463d93e59366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

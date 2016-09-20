@@ -22,6 +22,159 @@
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_d5cf461f",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "Return negative error number ...",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_d5f8a643",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "Why not return the reported error code if rc \u003c 0 ?",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_558ef6e1",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "negative error number",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_359d7a0f",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_b5888acd",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "I really don\u0027t like replacing one error with another. Various static code checkers will complain about it as well. Unless there is a good reason, which should be explained, I would suggest to always return the original error.\n[ Not going to comment on this anymore ]",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_15b15e98",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "Ignoring errors is ok here ?",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_d56bc6e6",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "More common would be to use ETIMEDOUT.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_552a76a1",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "Unnecessary and misleading (becaause one expects an error handler) goto.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_7509b235",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-20T18:26:00Z",
+      "side": 1,
+      "message": "if (!i2c_check_functionality(client-\u003eadapter, I2C_FUNC_I2C))",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

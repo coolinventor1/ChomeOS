@@ -119,6 +119,11 @@
 #define EDMA_TX_CPU_START_SHIFT 0x2
 #define EDMA_RX_CPU_START_SHIFT 0x1
 
+#define EDMA_CPU_ID_CORE0 0x0
+#define EDMA_CPU_ID_CORE1 0x1
+#define EDMA_CPU_ID_CORE2 0x2
+#define EDMA_CPU_ID_CORE3 0x3
+
 /* FLags used in transmit direction */
 #define EDMA_HW_CHECKSUM 0x00000001
 #define EDMA_VLAN_TX_TAG_INSERT_FLAG 0x00000002
@@ -435,6 +440,7 @@ void edma_flow_may_expire(unsigned long data);
 void edma_set_ethtool_ops(struct net_device *netdev);
 int edma_change_mtu(struct net_device *netdev, int new_mtu);
 void edma_set_stp_rstp(bool tag);
+void edma_set_static_txq(bool tag);
 void edma_assign_ath_hdr_type(int tag);
 int edma_get_default_vlan_tag(struct net_device *netdev);
 void edma_adjust_link(struct net_device *netdev);

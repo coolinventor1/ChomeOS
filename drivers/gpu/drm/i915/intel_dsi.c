@@ -1040,6 +1040,7 @@ void intel_dsi_init(struct drm_device *dev)
 	intel_connector->get_hw_state = intel_connector_get_hw_state;
 
 	/* Pipe A maps to MIPI DSI port A, pipe B maps to MIPI DSI port C */
+	intel_encoder->port = port;
 	if (dev_priv->vbt.dsi.config->dual_link) {
 		/* XXX: does dual link work on either pipe? */
 		intel_encoder->crtc_mask = (1 << PIPE_A);

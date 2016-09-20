@@ -144,6 +144,40 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_35afbaef",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-20T18:55:33Z",
+      "side": 1,
+      "message": "You are leaking \"chip\" here.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_5589167e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-20T18:55:33Z",
+      "side": 1,
+      "message": "Hmm, if client-\u003eirq is !0 then I expect failure of devm_request_irq() to be fatal to probe. If anything -EPROBE_DEFER should ntot be allowed to continue.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_552a76a1",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -161,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_15839e60",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-20T18:55:33Z",
+      "side": 1,
+      "message": "Once \"chip\" cleanup is added this goto will become useful.",
+      "parentUuid": "10b0dbbd_552a76a1",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_7509b235",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -172,6 +224,23 @@
       "writtenOn": "2016-09-20T18:26:00Z",
       "side": 1,
       "message": "if (!i2c_check_functionality(client-\u003eadapter, I2C_FUNC_I2C))",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_95ef8e12",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-20T18:55:33Z",
+      "side": 1,
+      "message": "This smells as use after free. I am pretty sure tpm_chip_unregister() will result in chip being freed.",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

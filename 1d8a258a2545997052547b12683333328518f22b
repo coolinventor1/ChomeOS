@@ -22,6 +22,30 @@
       "revId": "1d8a258a2545997052547b12683333328518f22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5008931b_5b503759",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-09-20T02:27:50Z",
+      "side": 0,
+      "message": "\u0027analogix_dp_enable_psr\u0027 would call \u0027drm_dp_dpcd_readb()\u0027 helper function to read the Sink state.\n\nAnd kernel would be sched during \u0027drm_dp_dpcd_readb()\u0027, so we can\u0027t call this function under the protection of \u0027spin_lock_irqsave\u0027.\n\nI may want to change code like those(But I don\u0027t think we need this):\n\n        spin_lock_irqsave(\u0026dp-\u003epsr_lock, flags);\n\tif (psr_state \u003d\u003d EDP_VSC_PSR_STATE_ACTIVE) {\n                spin_unlock_irqsave(\u0026dp-\u003epsr_lock, flags);\n\n\t\tret \u003d analogix_dp_enable_psr(dp-\u003edev);\n\t\tif (ret) {\n\t\t\tdev_err(dp-\u003edev, \"failed to enable psr\\n\");\n\t\t\treturn;\n\t\t}\n\n\t\trockchip_drm_vop_set_standby(crtc, true);\n\t} else {\n                spin_unlock_irqsave(\u0026dp-\u003epsr_lock, flags);\n\n\t\trockchip_drm_vop_set_standby(crtc, false);\n\n\t\tret \u003d analogix_dp_disable_psr(dp-\u003edev);\n\t\tif (ret) {\n\t\t\tdev_err(dp-\u003edev, \"failed to disable psr\\n\");\n\t\t\treturn;\n\t\t}\n\t}",
+      "parentUuid": "b61aa755_036e4ef6",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "1d8a258a2545997052547b12683333328518f22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

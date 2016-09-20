@@ -20,6 +20,7 @@
 
 extern struct net_device *edma_netdev[EDMA_MAX_PORTID_SUPPORTED];
 bool edma_stp_rstp;
+bool edma_static_txq;
 u16 edma_ath_eth_type;
 
 /* edma_skb_priority_offset()
@@ -1556,10 +1557,14 @@ int edma_register_rfs_filter(struct net_device *netdev,
 u16 edma_select_xps_queue(struct net_device *dev, struct sk_buff *skb,
 		         void *accel_priv, select_queue_fallback_t fallback)
 {
-	int cpu = get_cpu();
-	put_cpu();
+	if (likely(!edma_static_txq)) {
+		int cpu = get_cpu();
+		put_cpu();
 
-	return cpu;
+		return cpu;
+	} else {
+		return EDMA_CPU_ID_CORE1;
+	}
 }
 
 /* edma_alloc_tx_rings()
@@ -1969,6 +1974,14 @@ int edma_set_mac_addr(struct net_device *netdev, void *p)
 
 	memcpy(netdev->dev_addr, addr->sa_data, netdev->addr_len);
 	return 0;
+}
+
+/* edma_set_static_txq()
+ *	set txq to static.
+ */
+void edma_set_static_txq(bool static_txq)
+{
+	edma_static_txq = static_txq;
 }
 
 /* edma_set_stp_rstp()

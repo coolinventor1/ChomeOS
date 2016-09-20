@@ -53,6 +53,7 @@ static int edma_weight_assigned_to_q __read_mostly;
 static int edma_queue_to_virtual_q __read_mostly;
 static bool edma_enable_rstp  __read_mostly;
 static int edma_athr_hdr_eth_type __read_mostly;
+static bool edma_static_txq __read_mostly;
 
 static int page_mode;
 module_param(page_mode, int, 0);
@@ -163,6 +164,18 @@ static void edma_statistics_timer(unsigned long data)
 	edma_read_append_stats(edma_cinfo);
 
 	mod_timer(&edma_stats_timer, jiffies + 1*HZ);
+}
+
+static int edma_enable_static_txq(struct ctl_table *table, int write,
+				void __user *buffer, size_t *lenp,
+				loff_t *ppos)
+{
+	int ret;
+	ret = proc_dointvec(table, write, buffer, lenp, ppos);
+	if (write)
+		edma_set_static_txq(edma_static_txq);
+
+	return ret;
 }
 
 static int edma_enable_stp_rstp(struct ctl_table *table, int write,
@@ -497,6 +510,13 @@ static struct ctl_table edma_table[] = {
 		.maxlen         = sizeof(int),
 		.mode           = 0644,
 		.proc_handler   = edma_change_group5_vtag
+	},
+	{
+		.procname       = "enable_static_txq",
+		.data           = &edma_static_txq,
+		.maxlen         = sizeof(int),
+		.mode           = 0644,
+		.proc_handler   = edma_enable_static_txq
 	},
 	{}
 };

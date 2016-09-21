@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_15d5de38",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_f51a8284",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_d5cf461f",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-09-20T18:26:00Z",
       "side": 1,
       "message": "Return negative error number ...",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_35da5a68",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_d5cf461f",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_70e53da0",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_d5f8a643",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_558ef6e1",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2016-09-20T18:26:00Z",
       "side": 1,
       "message": "negative error number",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_90ea396e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_558ef6e1",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_30dfc5ca",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_359d7a0f",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_b5888acd",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -104,6 +200,24 @@
       "writtenOn": "2016-09-20T18:26:00Z",
       "side": 1,
       "message": "I really don\u0027t like replacing one error with another. Various static code checkers will complain about it as well. Unless there is a good reason, which should be explained, I would suggest to always return the original error.\n[ Not going to comment on this anymore ]",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_d0d671b8",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Fair enough, this bit of baggage came from the driver that I started from but I will clean it up.",
+      "parentUuid": "10b0dbbd_b5888acd",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -127,6 +241,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_55db566e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Yes in this case it will leave no bits set in the status register so it will just retry.",
+      "parentUuid": "10b0dbbd_15b15e98",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_d56bc6e6",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -138,6 +270,24 @@
       "writtenOn": "2016-09-20T18:26:00Z",
       "side": 1,
       "message": "More common would be to use ETIMEDOUT.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_75e0d21f",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_d56bc6e6",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -161,6 +311,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_1b0d0f4a",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "The allocation from tpmm_chip_alloc() is freed by the tpm dev.release handler so it will be cleaned up by the tpm-chip driver layer if the probe fails.",
+      "parentUuid": "10b0dbbd_35afbaef",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_5589167e",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -172,6 +340,24 @@
       "writtenOn": "2016-09-20T18:55:33Z",
       "side": 1,
       "message": "Hmm, if client-\u003eirq is !0 then I expect failure of devm_request_irq() to be fatal to probe. If anything -EPROBE_DEFER should ntot be allowed to continue.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_1053a96b",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Given how important TPM is to chromeos functionality it seems beneficial to at least try to talk to it in polled mode if the IRQ failed to probe.  However it does likely indicate a HW problem and maybe a hard failure is better...\n\nAre you saying devm_request_irq() can return EPROBE_DEFER?  I thought that was only at the driver level (like platform_get_irq) and I\u0027m not seeing it in the request_irq path.  But regardless if I make it fatal if request_irq fails for any reason this isn\u0027t an issue.",
+      "parentUuid": "10b0dbbd_5589167e",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -213,6 +399,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_55f27600",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_552a76a1",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_7509b235",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -230,6 +434,24 @@
     },
     {
       "key": {
+        "uuid": "10b0dbbd_b5ec0a1e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b0dbbd_7509b235",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_95ef8e12",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 1
@@ -241,6 +463,24 @@
       "writtenOn": "2016-09-20T18:55:33Z",
       "side": 1,
       "message": "This smells as use after free. I am pretty sure tpm_chip_unregister() will result in chip being freed.",
+      "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10b0dbbd_7b2f63b0",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T01:26:11Z",
+      "side": 1,
+      "message": "The chip allocation isn\u0027t freed until tpm_dev_release() so it is safe to still use it after tpm_chip_unregister() which just removes the sysfs/dev interfaces.",
+      "parentUuid": "10b0dbbd_95ef8e12",
       "revId": "4808c622cc5dc60d560e3e0034367ebcfe203ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

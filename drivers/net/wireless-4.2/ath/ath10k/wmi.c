@@ -7938,7 +7938,8 @@ ath10k_wmi_10_4_op_gen_set_coex_param(struct ath10k *ar,
 static struct sk_buff *
 ath10k_wmi_10_4_ext_resource_config(struct ath10k *ar,
 				    enum wmi_host_platform_type type,
-				    u32 fw_feature_bitmap)
+				    u32 fw_feature_bitmap,
+				    u32 wlan_btcoex_gpio)
 {
 	struct wmi_ext_resource_config_10_4_cmd *cmd;
 	struct sk_buff *skb;
@@ -7950,6 +7951,7 @@ ath10k_wmi_10_4_ext_resource_config(struct ath10k *ar,
 	cmd = (struct wmi_ext_resource_config_10_4_cmd *)skb->data;
 	cmd->host_platform_config = __cpu_to_le32(type);
 	cmd->fw_feature_bitmap = __cpu_to_le32(fw_feature_bitmap);
+	cmd->wlan_btcoex_gpio = wlan_btcoex_gpio;
 
 	ath10k_dbg(ar, ATH10K_DBG_WMI,
 		   "host platform type :%d firmware feature bitmap :%08x\n",

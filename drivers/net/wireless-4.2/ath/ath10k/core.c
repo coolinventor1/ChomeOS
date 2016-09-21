@@ -1406,6 +1406,22 @@ done:
 	return 0;
 }
 
+void ath10k_get_btcoex_support(struct ath10k *ar)
+{
+	struct device_node *node;
+	u32 btcoex_support = 0;
+
+	node = ar->dev->of_node;
+	if (!node)
+		goto out;
+
+	if (of_property_read_u32(node, "btcoex_support", &btcoex_support))
+		btcoex_support = 0;
+
+out:
+	ar->btcoex_supported = btcoex_support ? true : false;
+}
+
 static int ath10k_init_uart(struct ath10k *ar)
 {
 	int ret;
@@ -1846,13 +1862,15 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode)
 		if (test_bit(WMI_SERVICE_BSS_CHANNEL_INFO_64, ar->wmi.svc_map))
 			val |= WMI_10_4_BSS_CHANNEL_INFO_64;
 
+		ath10k_get_btcoex_support(ar);
+
 		/* QCA4019 device supports BT-Coex enablement knob via pdev param.
 		 * By default set COEX_GPIO config and disable coex functionality
 		 * via pdev param at driver start.
 		 */
 		if (test_bit(WMI_SERVICE_COEX_GPIO, ar->wmi.svc_map) &&
 		    (test_bit(ATH10K_FLAG_BTCOEX, &ar->dev_flags) ||
-		      QCA_REV_40XX(ar)))
+		      ar->btcoex_supported))
 			val |= WMI_10_4_COEX_GPIO_SUPPORT;
 
 		status = ath10k_wmi_ext_resource_config(ar,

@@ -4524,7 +4524,7 @@ static int ath10k_start(struct ieee80211_hw *hw)
 
 	param = ar->wmi.pdev_param->enable_btcoex;
 	if (test_bit(WMI_SERVICE_COEX_GPIO, ar->wmi.svc_map) &&
-	    QCA_REV_40XX(ar)) {
+	    ar->btcoex_supported) {
 		ret = ath10k_wmi_pdev_set_param(ar, param, 0);
 		if (ret) {
 			ath10k_warn(ar, "failed to disable btcoex by default: %d\n", ret);

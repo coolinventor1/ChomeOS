@@ -1422,6 +1422,21 @@ out:
 	ar->btcoex_supported = btcoex_support ? true : false;
 }
 
+int ath10k_get_wlan_prio_gpio(struct ath10k *ar)
+{
+	struct device_node *node;
+	u32 wlan_btcoex_gpio = 0;
+
+	node = ar->dev->of_node;
+	if (!node)
+		return 0;
+
+	if (of_property_read_u32(node, "wlan_prio_gpio", &wlan_btcoex_gpio))
+		wlan_btcoex_gpio = 0;
+
+	return wlan_btcoex_gpio;
+}
+
 static int ath10k_init_uart(struct ath10k *ar)
 {
 	int ret;
@@ -1734,6 +1749,7 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode)
 {
 	int status;
 	u32 val;
+	u32 wlan_btcoex_gpio;
 
 	lockdep_assert_held(&ar->conf_mutex);
 
@@ -1870,11 +1886,14 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode)
 		 */
 		if (test_bit(WMI_SERVICE_COEX_GPIO, ar->wmi.svc_map) &&
 		    (test_bit(ATH10K_FLAG_BTCOEX, &ar->dev_flags) ||
-		      ar->btcoex_supported))
+		      ar->btcoex_supported)) {
 			val |= WMI_10_4_COEX_GPIO_SUPPORT;
+			wlan_btcoex_gpio = ath10k_get_wlan_prio_gpio(ar);
+		}
 
 		status = ath10k_wmi_ext_resource_config(ar,
-							ar->hw_params.platform_type, val);
+							ar->hw_params.platform_type, val,
+							wlan_btcoex_gpio);
 		if (status) {
 			ath10k_err(ar,
 				   "failed to send ext resource cfg command : %d\n",

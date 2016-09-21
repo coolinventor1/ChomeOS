@@ -193,7 +193,8 @@ struct wmi_ops {
 							u32 detect_margin);
 	struct sk_buff *(*ext_resource_config)(struct ath10k *ar,
 					       enum wmi_host_platform_type type,
-					       u32 fw_feature_bitmap);
+					       u32 fw_feature_bitmap,
+					       u32 wlan_btcoex_gpio);
 	int (*get_vdev_subtype)(struct ath10k *ar,
 				enum wmi_vdev_subtype subtype);
 
@@ -1395,7 +1396,8 @@ ath10k_wmi_pdev_enable_adaptive_cca(struct ath10k *ar, u8 enable,
 static inline int
 ath10k_wmi_ext_resource_config(struct ath10k *ar,
 			       enum wmi_host_platform_type type,
-			       u32 fw_feature_bitmap)
+			       u32 fw_feature_bitmap,
+			       u32 wlan_btcoex_gpio)
 {
 	struct sk_buff *skb;
 
@@ -1403,7 +1405,8 @@ ath10k_wmi_ext_resource_config(struct ath10k *ar,
 		return -EOPNOTSUPP;
 
 	skb = ar->wmi.ops->ext_resource_config(ar, type,
-					       fw_feature_bitmap);
+					       fw_feature_bitmap,
+					       wlan_btcoex_gpio);
 
 	if (IS_ERR(skb))
 		return PTR_ERR(skb);

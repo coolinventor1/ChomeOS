@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30d87f3a_ff887fce",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1155294
+      },
+      "writtenOn": "2016-09-21T08:46:23Z",
+      "side": 1,
+      "message": "yes, it looks fine",
+      "parentUuid": "10b0dbbd_69a5610f",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 26
+      },
+      "revId": "af39a027f2069fd9096a4815b5c29e929792534b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10b0dbbd_e9b0714b",
         "filename": "drivers/phy/phy-rockchip-pcie.c",
         "patchSetId": 4

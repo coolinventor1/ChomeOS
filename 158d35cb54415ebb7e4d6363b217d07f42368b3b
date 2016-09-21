@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50d3331d_60df72c9",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2016-09-21T22:30:29Z",
+      "side": 1,
+      "message": "I think I need to make this \u003dy so it gets loaded early in boot, otherwise it seems mount-encrypted isn\u0027t able to find /dev/tpm0.",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "158d35cb54415ebb7e4d6363b217d07f42368b3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -63,7 +63,10 @@
 #define VPU_DMEM_EXT0_ADDR	0x0014
 #define VPU_DMEM_EXT1_ADDR	0x0018
 #define HOST_TO_VPU		0x0024
+#define VPU_INT_STATUS		0x0034
 #define VPU_PC_REG		0x0060
+#define VPU_SP_REG		0x0064
+#define VPU_RA_REG		0x0068
 #define VPU_WDT_REG		0x0084
 
 /* vpu inter-processor communication interrupt */
@@ -216,6 +219,7 @@ struct mtk_vpu {
 	struct clk *clk;
 	bool fw_loaded;
 	bool enable_4GB;
+	bool suspended;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
 	u32 wdt_refcnt;
 	wait_queue_head_t ack_wq;
@@ -266,6 +270,35 @@ static int vpu_clock_enable(struct mtk_vpu *vpu)
 	mutex_unlock(&vpu->vpu_mutex);
 
 	return ret;
+}
+
+static void dump_hex_buf(unsigned char *prefix, unsigned char *buf,
+			 unsigned int len)
+{
+	print_hex_dump(KERN_INFO, prefix, DUMP_PREFIX_ADDRESS, 16, 1, buf,
+		       SHARE_BUF_SIZE, false);
+}
+
+static void vpu_dump_status(struct mtk_vpu *vpu)
+{
+	unsigned char *send_buf = vpu->send_buf->share_buf;
+	unsigned char *recv_obj = vpu->recv_buf->share_buf;
+
+	dev_info(vpu->dev,
+		 "vpu: running %x, pc = 0x%x, ra = 0x%x, sp = 0x%x\n",
+		 vpu_running(vpu), vpu_cfg_readl(vpu, VPU_PC_REG),
+		 vpu_cfg_readl(vpu, VPU_RA_REG),
+		 vpu_cfg_readl(vpu, VPU_SP_REG));
+
+	dev_info(vpu->dev,
+		 "vpu: int = 0x%x, hv = 0x%x, vh = 0x%x, wdt = 0x%x\n",
+		 vpu_cfg_readl(vpu, VPU_INT_STATUS),
+		 vpu_cfg_readl(vpu, HOST_TO_VPU),
+		 vpu_cfg_readl(vpu, VPU_TO_HOST),
+		 vpu_cfg_readl(vpu, VPU_WDT_REG));
+
+	dump_hex_buf("send buffer: ", send_buf, SHARE_BUF_SIZE);
+	dump_hex_buf("recv buffer: ", recv_obj, SHARE_BUF_SIZE);
 }
 
 int vpu_ipi_register(struct platform_device *pdev,
@@ -322,11 +355,17 @@ int vpu_ipi_send(struct platform_device *pdev,
 
 	mutex_lock(&vpu->vpu_mutex);
 
+	if (vpu->suspended) {
+		dev_err(vpu->dev, "vpu suspended\n");
+		goto mut_unlock;
+	}
+
 	 /* Wait until VPU receives the last command */
 	timeout = jiffies + msecs_to_jiffies(IPI_TIMEOUT_MS);
 	do {
 		if (time_after(jiffies, timeout)) {
 			dev_err(vpu->dev, "vpu_ipi_send: IPI timeout!\n");
+			vpu_dump_status(vpu);
 			ret = -EIO;
 			goto mut_unlock;
 		}
@@ -347,7 +386,9 @@ int vpu_ipi_send(struct platform_device *pdev,
 	ret = wait_event_timeout(vpu->ack_wq, vpu->ipi_id_ack[id], timeout);
 	vpu->ipi_id_ack[id] = false;
 	if (ret == 0) {
-		dev_err(vpu->dev, "vpu ipi %d ack time out !", id);
+		dev_err(vpu->dev, "vpu ipi %d ack time out !\n", id);
+		/* vpu register status */
+		vpu_dump_status(vpu);
 		ret = -EIO;
 		goto clock_disable;
 	}
@@ -700,6 +741,8 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 		return 0;
 	}
 
+	vpu_dump_status(vpu);
+
 	/* vpu register status */
 	running = vpu_running(vpu);
 	pc = vpu_cfg_readl(vpu, VPU_PC_REG);
@@ -961,7 +1004,9 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 		goto free_p_mem;
 	}
 
-	vpu_clock_disable(vpu);
+	/* for debug */
+	/* vpu_clock_disable(vpu); */
+
 	dev_dbg(dev, "initialization completed\n");
 
 	return 0;
@@ -1014,11 +1059,39 @@ static int mtk_vpu_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int mtk_vpu_suspend(struct device *dev)
+{
+	struct mtk_vpu *vpu = dev_get_drvdata(dev);
+
+	mutex_lock(&vpu->vpu_mutex);
+	vpu->suspended = TRUE;
+	mutex_unlock(&vpu->vpu_mutex);
+
+	return 0;
+}
+
+static int mtk_vpu_resume(struct device *dev)
+{
+	struct mtk_vpu *vpu = dev_get_drvdata(dev);
+
+	mutex_lock(&vpu->vpu_mutex);
+	vpu->suspended = FALSE;
+	mutex_unlock(&vpu->vpu_mutex);
+
+	return 0;
+}
+
+static const struct dev_pm_ops mtk_vpu_pm = {
+	.suspend = mtk_vpu_suspend,
+	.resume = mtk_vpu_resume,
+};
+
 static struct platform_driver mtk_vpu_driver = {
 	.probe	= mtk_vpu_probe,
 	.remove	= mtk_vpu_remove,
 	.driver	= {
 		.name	= "mtk_vpu",
+		.pm = &mtk_vpu_pm,
 		.of_match_table = mtk_vpu_match,
 	},
 };

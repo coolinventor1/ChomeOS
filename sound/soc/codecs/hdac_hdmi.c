@@ -1063,7 +1063,7 @@ static void hdac_hdmi_present_sense(struct hdac_hdmi_pin *pin)
 	mutex_lock(&hdmi->pin_mutex);
 	pin->eld.monitor_present = false;
 
-	size = snd_hdac_acomp_get_eld(&edev->hdac, pin->nid,
+	size = snd_hdac_acomp_get_eld(&edev->hdac, pin->nid, -1,
 				&pin->eld.monitor_present, pin->eld.eld_buffer,
 				ELD_MAX_SIZE);
 
@@ -1339,7 +1339,7 @@ static int hdac_hdmi_parse_and_map_nid(struct hdac_ext_device *edev,
 	return hdac_hdmi_init_dai_map(edev);
 }
 
-static void hdac_hdmi_eld_notify_cb(void *aptr, int port)
+static void hdac_hdmi_eld_notify_cb(void *aptr, int port, int pipe)
 {
 	struct hdac_ext_device *edev = aptr;
 	struct hdac_hdmi_priv *hdmi = edev->private_data;

@@ -2277,6 +2277,11 @@ static ssize_t ath10k_write_btcoex(struct file *file,
 		goto exit;
 	}
 
+	if (!ar->btcoex_supported) {
+		ret = -EOPNOTSUPP;
+		goto exit;
+	}
+
 	if (!(test_bit(ATH10K_FLAG_BTCOEX, &ar->dev_flags) ^ val)) {
 		ret = count;
 		goto exit;

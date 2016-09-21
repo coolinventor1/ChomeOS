@@ -1051,6 +1051,7 @@ struct ath10k {
 	u64 last_rx_clear_count;
 	u64 last_bss_rx_cycle_count;
 	u64 last_cycle_count;
+	bool btcoex_supported;
 
 #ifdef CONFIG_ATH10K_SMART_ANTENNA
 	struct completion ratecode_evt;

@@ -217,6 +217,9 @@ struct tegra_output {
 
 	bool enabled;
 
+	struct drm_display_mode saved_mode;
+	bool mode_changed;
+
 	struct drm_encoder encoder;
 	struct drm_connector connector;
 };

@@ -202,14 +202,26 @@ static void tegra_encoder_enable(struct drm_encoder *encoder)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
 
-	if (output->enabled)
+	if (output->enabled && !output->mode_changed)
 		return;
+
+	/*
+	 * For some outputs(like HDMI), userspace may change resolutions
+	 * without disable output first. So introducing output->mode_changed
+	 * to handle this.
+	 * In addition, in order to not break the output enable/disable &
+	 * panel enable/disable refcounting balance, we disable encoder
+	 * first then continue enabling it.
+	 */
+	if (output->mode_changed && output->enabled)
+		tegra_encoder_disable(encoder);
 
 	tegra_output_panel_prepare(output);
 	tegra_output_enable(output);
 	tegra_output_panel_enable(output);
 
 	output->enabled = true;
+	output->mode_changed = false;
 }
 
 static bool tegra_encoder_mode_fixup(struct drm_encoder *encoder,
@@ -227,6 +239,11 @@ static void tegra_encoder_mode_set(struct drm_encoder *encoder,
 				   struct drm_display_mode *mode,
 				   struct drm_display_mode *adjusted)
 {
+	struct tegra_output *output = encoder_to_output(encoder);
+
+	output->mode_changed = !drm_mode_equal(mode, &output->saved_mode);
+	if (output->mode_changed)
+		output->saved_mode = *mode;
 }
 
 static const struct drm_encoder_helper_funcs encoder_helper_funcs = {

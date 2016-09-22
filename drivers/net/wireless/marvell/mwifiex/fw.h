@@ -434,8 +434,8 @@ enum P2P_MODES {
 #define HostCmd_SCAN_RADIO_TYPE_A           1
 
 #define HS_CFG_CANCEL			0xffffffff
-#define HS_CFG_COND_DEF			0x00000000
-#define HS_CFG_GPIO_DEF			0xff
+#define HS_CFG_COND_DEF			0x2
+#define HS_CFG_GPIO_DEF			0xe
 #define HS_CFG_GAP_DEF			0xff
 #define HS_CFG_COND_BROADCAST_DATA	0x00000001
 #define HS_CFG_COND_UNICAST_DATA	0x00000002

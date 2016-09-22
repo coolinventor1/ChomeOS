@@ -34,6 +34,7 @@ struct rockchip_hdmi {
 	struct regmap *regmap;
 	struct drm_encoder encoder;
 	struct dw_hdmi_plat_data plat_data;
+	bool has_hdmi1_4k;
 };
 
 #define CLK_SLOP(clk)		((clk) / 1000)
@@ -84,6 +85,10 @@ static const int dw_hdmi_rates[] = {
 	148500000,
 	154000000,
 	162000000,
+};
+
+static const int dw_hdmi_4k_rates[] = {
+	297000000,
 };
 
 /*
@@ -250,6 +255,10 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		}
 	}
 
+	prop = of_find_property(np, "rockchip,has_hdmi1_4k", NULL);
+	if (prop)
+		hdmi->has_hdmi1_4k = true;
+
 	return 0;
 }
 
@@ -257,8 +266,9 @@ static enum drm_mode_status
 dw_hdmi_rockchip_mode_valid(const struct dw_hdmi_plat_data *plat_data,
 			    struct drm_display_mode *mode)
 {
+	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(plat_data);
 	int pclk = mode->clock * 1000;
-	int num_rates = ARRAY_SIZE(dw_hdmi_rates);
+	int slop = CLK_SLOP(pclk);
 	int i;
 
 	/*
@@ -273,12 +283,18 @@ dw_hdmi_rockchip_mode_valid(const struct dw_hdmi_plat_data *plat_data,
 	if (mode->hdisplay > 3840 || mode->vdisplay > 2160)
 		return MODE_BAD;
 
-	for (i = 0; i < num_rates; i++) {
-		int slop = CLK_SLOP(pclk);
-
+	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
 		if ((pclk >= dw_hdmi_rates[i] - slop) &&
 		    (pclk <= dw_hdmi_rates[i] + slop))
 			return MODE_OK;
+	}
+
+	if (hdmi->has_hdmi1_4k) {
+		for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
+			if ((pclk >= dw_hdmi_4k_rates[i] - slop) &&
+			    (pclk <= dw_hdmi_4k_rates[i] + slop))
+				return MODE_OK;
+		}
 	}
 
 	return MODE_BAD;
@@ -308,8 +324,7 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
 		int diff = dw_hdmi_rates[i] - pclk;
 
-		if (diff < 0)
-			diff = -diff;
+		diff = (diff < 0) ? -diff : diff;
 		if (diff < best_diff) {
 			best_diff = diff;
 			best_clock = dw_hdmi_rates[i];
@@ -317,6 +332,20 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 			/* Bail early if we're exact */
 			if (best_diff == 0)
 				return true;
+		}
+	}
+
+	if (hdmi->has_hdmi1_4k) {
+		for (i = 0; i < ARRAY_SIZE(dw_hdmi_4k_rates); i++) {
+			int diff = dw_hdmi_4k_rates[i] - pclk;
+
+			diff = (diff < 0) ? -diff : diff;
+			if (diff < best_diff) {
+				best_diff = diff;
+				best_clock = dw_hdmi_4k_rates[i];
+				if (best_diff == 0)
+					return true;
+			}
 		}
 	}
 

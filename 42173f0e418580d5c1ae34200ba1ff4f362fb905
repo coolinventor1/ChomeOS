@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30407fd3_a2e8e0a6",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-22T01:27:46Z",
+      "side": 0,
+      "message": "Don\u0027t we want to remove this, if we\u0027re going to disable gen2?\n\nAlso, I think either make this a DT quirk flag, or we kill gen2 entirely upstream.",
+      "range": {
+        "startLine": 427,
+        "startChar": 7,
+        "endLine": 427,
+        "endChar": 28
+      },
+      "revId": "42173f0e418580d5c1ae34200ba1ff4f362fb905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

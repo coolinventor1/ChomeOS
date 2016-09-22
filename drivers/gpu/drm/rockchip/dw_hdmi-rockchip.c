@@ -33,6 +33,7 @@ struct rockchip_hdmi {
 	struct device *dev;
 	struct regmap *regmap;
 	struct drm_encoder encoder;
+	bool support_4k;
 };
 
 #define CLK_SLOP(clk)		((clk) / 1000)
@@ -249,6 +250,10 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		}
 	}
 
+	prop = of_find_property(np, "rockchip,support_4k", NULL);
+	if (prop)
+		hdmi->support_4k = true;
+
 	return 0;
 }
 
@@ -258,6 +263,7 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 {
 	int pclk = mode->clock * 1000;
 	int num_rates = ARRAY_SIZE(dw_hdmi_rates);
+	int slop = CLK_SLOP(pclk);
 	int i;
 
 	/*
@@ -273,10 +279,13 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 		return MODE_BAD;
 
 	for (i = 0; i < num_rates; i++) {
-		int slop = CLK_SLOP(pclk);
-
 		if ((pclk >= dw_hdmi_rates[i] - slop) &&
 		    (pclk <= dw_hdmi_rates[i] + slop))
+			return MODE_OK;
+	}
+
+	if (hdmi->support_4k) {
+		if ((pclk >= 297000000 - slop) && (pclk <= 297000000 + slop))
 			return MODE_OK;
 	}
 

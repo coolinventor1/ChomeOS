@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30679fa1_673c321d",
+        "filename": "drivers/net/wireless/mwifiex/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-09-22T09:43:17Z",
+      "side": 1,
+      "message": "can you fixup the blank line here? I think you need to move the blank line at the end of this section to here.",
+      "range": {
+        "startLine": 927,
+        "startChar": 0,
+        "endLine": 927,
+        "endChar": 1
+      },
+      "revId": "cb82b2946879a400825a5f82d563bc9d14bdca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30679fa1_0739b62b",
+        "filename": "drivers/net/wireless/mwifiex/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-09-22T09:43:17Z",
+      "side": 1,
+      "message": "move this blank line to the top?",
+      "revId": "cb82b2946879a400825a5f82d563bc9d14bdca3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

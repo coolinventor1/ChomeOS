@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90668bcf_6ff35166",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-23T14:52:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be checking the return code? If the \u0027wait_event_interruptible\u0027 ever gets interrupted, we might screw things up, no? (You do the same in usb.c and sdio.c I think.)\n\nTechnically it\u0027s not a problem of this patch, but since we\u0027re looking at it...\n\nI can send a separate patch myself later today if you\u0027d like.",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_8ff0a559",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-23T14:52:23Z",
+      "side": 1,
+      "message": "Will this be useful for usb.c and sdio.c? Not that I care in the short term, but seems like this should be handled consistently.",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

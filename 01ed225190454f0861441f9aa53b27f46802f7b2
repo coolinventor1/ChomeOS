@@ -116,6 +116,30 @@
       "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "853c8bc1_310db045",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-09-23T16:43:13Z",
+      "side": 1,
+      "message": "We don\u0027t need drain_workqueue() \nWe have a flag called more_task_flag. If main work is already running we enable this flag instead of queue_work()",
+      "parentUuid": "90668bcf_4fcccdb2",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 16
+      },
+      "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

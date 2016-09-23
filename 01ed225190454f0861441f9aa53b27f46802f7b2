@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "853c8bc1_91fe9cf9",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-09-23T16:37:10Z",
+      "side": 1,
+      "message": "I just submitted a change for this. 2/3 in this patch series takes care of this",
+      "parentUuid": "90668bcf_6ff35166",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90668bcf_8ff0a559",
         "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-09-23T14:52:23Z",
       "side": 1,
       "message": "Will this be useful for usb.c and sdio.c? Not that I care in the short term, but seems like this should be handled consistently.",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "01ed225190454f0861441f9aa53b27f46802f7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "853c8bc1_7103381b",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-09-23T16:37:10Z",
+      "side": 1,
+      "message": "You are right. It will be useful for usb.c and sdio.c\nI still need to check usb code a bit. I will plan to prepare a patch.",
+      "parentUuid": "90668bcf_8ff0a559",
       "range": {
         "startLine": 137,
         "startChar": 1,

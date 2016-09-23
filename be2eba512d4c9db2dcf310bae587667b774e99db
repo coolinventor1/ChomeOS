@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90668bcf_3588c778",
+        "filename": "net/mac80211-4.2/wifi_diag.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-09-23T23:26:01Z",
+      "side": 1,
+      "message": "is it possible for the (skb-\u003elen \u003c hdr_len + 8)  ?\nLot of places we are not performing the length checks.\nis skb always 4K in size, is it possible to have invalid memory access if the skb size is smaller ?",
+      "range": {
+        "startLine": 636,
+        "startChar": 1,
+        "endLine": 636,
+        "endChar": 49
+      },
+      "revId": "be2eba512d4c9db2dcf310bae587667b774e99db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

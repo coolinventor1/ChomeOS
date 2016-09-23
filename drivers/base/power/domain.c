@@ -1804,6 +1804,106 @@ static int pm_genpd_summary_open(struct inode *inode, struct file *file)
 	return single_open(file, pm_genpd_summary_show, NULL);
 }
 
+static void _rtpm_status_str(struct device *dev)
+{
+	static const char * const status_lookup[] = {
+		[RPM_ACTIVE] = "active",
+		[RPM_RESUMING] = "resuming",
+		[RPM_SUSPENDED] = "suspended",
+		[RPM_SUSPENDING] = "suspending"
+	};
+	const char *p = "";
+
+	if (dev->power.runtime_error)
+		p = "error";
+	else if (dev->power.disable_depth)
+		p = "unsupported";
+	else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
+		p = status_lookup[dev->power.runtime_status];
+	else
+		WARN_ON(1);
+
+	printk(p);
+}
+
+static int _pm_genpd_summary_one(struct generic_pm_domain *genpd)
+{
+	static const char * const status_lookup[] = {
+		[GPD_STATE_ACTIVE] = "on",
+		[GPD_STATE_POWER_OFF] = "off"
+	};
+	struct pm_domain_data *pm_data;
+	const char *kobj_path;
+	struct gpd_link *link;
+	char state[16];
+	int ret;
+
+	ret = mutex_lock_interruptible(&genpd->lock);
+	if (ret)
+		return -ERESTARTSYS;
+
+	if (WARN_ON(genpd->status >= ARRAY_SIZE(status_lookup)))
+		goto exit;
+	if (genpd->status == GPD_STATE_POWER_OFF)
+		snprintf(state, sizeof(state), "%s-%u",
+			 status_lookup[genpd->status], genpd->state_idx);
+	else
+		snprintf(state, sizeof(state), "%s",
+			 status_lookup[genpd->status]);
+	printk("%-30s  %-15s ", genpd->name, state);
+
+	/*
+	 * Modifications on the list require holding locks on both
+	 * master and slave, so we are safe.
+	 * Also genpd->name is immutable.
+	 */
+	list_for_each_entry(link, &genpd->master_links, master_node) {
+		printk("%s", link->slave->name);
+		if (!list_is_last(&link->master_node, &genpd->master_links))
+			printk(", ");
+	}
+
+	list_for_each_entry(pm_data, &genpd->dev_list, list_node) {
+		kobj_path = kobject_get_path(&pm_data->dev->kobj, GFP_KERNEL);
+		if (kobj_path == NULL)
+			continue;
+
+		printk("\n    %-50s  ", kobj_path);
+		_rtpm_status_str(pm_data->dev);
+		kfree(kobj_path);
+	}
+
+	printk("\n");
+exit:
+	mutex_unlock(&genpd->lock);
+
+	return 0;
+}
+
+int pm_genpd_dump(void)
+{
+	struct generic_pm_domain *genpd;
+	int ret = 0;
+
+	printk("domain                          status          slaves\n");
+	printk("    /device                                             runtime status\n");
+	printk("----------------------------------------------------------------------\n");
+
+	ret = mutex_lock_interruptible(&gpd_list_lock);
+	if (ret)
+		return -ERESTARTSYS;
+
+	list_for_each_entry(genpd, &gpd_list, gpd_list_node) {
+		ret = _pm_genpd_summary_one(genpd);
+		if (ret)
+			break;
+	}
+	mutex_unlock(&gpd_list_lock);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(pm_genpd_dump);
+
 static const struct file_operations pm_genpd_summary_fops = {
 	.open = pm_genpd_summary_open,
 	.read = seq_read,

@@ -22,6 +22,30 @@
       "revId": "be2eba512d4c9db2dcf310bae587667b774e99db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_908c41e3",
+        "filename": "net/mac80211-4.2/wifi_diag.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1148838
+      },
+      "writtenOn": "2016-09-23T23:54:16Z",
+      "side": 1,
+      "message": "I thought line#636~639 will be safe as it is not accessing memory beyond hdr_len, only to take pointers and sizeof(). will add hdr_len + 8 check here in check_dhcp() and check_dns(). All other occurrences are already checked for correct length.",
+      "parentUuid": "90668bcf_3588c778",
+      "range": {
+        "startLine": 636,
+        "startChar": 1,
+        "endLine": 636,
+        "endChar": 49
+      },
+      "revId": "be2eba512d4c9db2dcf310bae587667b774e99db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

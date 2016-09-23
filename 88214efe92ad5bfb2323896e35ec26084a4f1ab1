@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "853c8bc1_719a186b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_debugfs.c",
+        "patchSetId": 195
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-09-23T03:44:09Z",
+      "side": 1,
+      "message": "Use \u0027\u0026\u0027?",
+      "range": {
+        "startLine": 243,
+        "startChar": 20,
+        "endLine": 243,
+        "endChar": 32
+      },
+      "revId": "88214efe92ad5bfb2323896e35ec26084a4f1ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

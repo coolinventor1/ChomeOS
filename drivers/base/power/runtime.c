@@ -16,6 +16,8 @@
 
 typedef int (*pm_callback_t)(struct device *);
 
+#define DBG_DEV "xxx"
+
 static pm_callback_t __rpm_get_callback(struct device *dev, size_t cb_offset)
 {
 	pm_callback_t cb;
@@ -892,6 +894,10 @@ int __pm_runtime_idle(struct device *dev, int rpmflags)
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
 	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), DBG_DEV))
+			dev_err(dev, "MKA: %s: decrementing usage count (cur = %d)\n",
+				__func__, atomic_read(&dev->power.usage_count));
+
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
@@ -924,6 +930,10 @@ int __pm_runtime_suspend(struct device *dev, int rpmflags)
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
 	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), DBG_DEV))
+			dev_err(dev, "MKA: %s: decrementing usage count (cur = %d)\n",
+				__func__, atomic_read(&dev->power.usage_count));
+
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
@@ -954,8 +964,12 @@ int __pm_runtime_resume(struct device *dev, int rpmflags)
 
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
-	if (rpmflags & RPM_GET_PUT)
+	if (rpmflags & RPM_GET_PUT) {
+		if (strstr(dev_name(dev), DBG_DEV))
+			dev_err(dev, "MKA: %s: incrementing usage count (cur = %d)\n",
+				__func__, atomic_read(&dev->power.usage_count));
 		atomic_inc(&dev->power.usage_count);
+	}
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_resume(dev, rpmflags);
@@ -979,6 +993,10 @@ int pm_runtime_get_if_in_use(struct device *dev)
 {
 	unsigned long flags;
 	int retval;
+
+	if (strstr(dev_name(dev), DBG_DEV))
+		dev_err(dev, "MKA: %s: might increment usage count (cur = %d)\n",
+			__func__, atomic_read(&dev->power.usage_count));
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = dev->power.disable_depth > 0 ? -EINVAL :
@@ -1234,6 +1252,9 @@ void pm_runtime_forbid(struct device *dev)
 		goto out;
 
 	dev->power.runtime_auto = false;
+	if (strstr(dev_name(dev), DBG_DEV))
+		dev_err(dev, "MKA: %s: incrementing usage count (cur = %d)\n",
+			__func__, atomic_read(&dev->power.usage_count));
 	atomic_inc(&dev->power.usage_count);
 	rpm_resume(dev, 0);
 
@@ -1255,6 +1276,9 @@ void pm_runtime_allow(struct device *dev)
 		goto out;
 
 	dev->power.runtime_auto = true;
+	if (strstr(dev_name(dev), DBG_DEV))
+		dev_err(dev, "MKA: %s: decrementing usage count (cur = %d)\n",
+			__func__, atomic_read(&dev->power.usage_count));
 	if (atomic_dec_and_test(&dev->power.usage_count))
 		rpm_idle(dev, RPM_AUTO);
 
@@ -1322,6 +1346,9 @@ static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 
 		/* If it used to be allowed then prevent it. */
 		if (!old_use || old_delay >= 0) {
+			if (strstr(dev_name(dev), DBG_DEV))
+				dev_err(dev, "MKA: %s: incrementing usage count (cur = %d)\n",
+					__func__, atomic_read(&dev->power.usage_count));
 			atomic_inc(&dev->power.usage_count);
 			rpm_resume(dev, 0);
 		}
@@ -1331,8 +1358,12 @@ static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 	else {
 
 		/* If it used to be prevented then allow it. */
-		if (old_use && old_delay < 0)
+		if (old_use && old_delay < 0) {
+			if (strstr(dev_name(dev), DBG_DEV))
+				dev_err(dev, "MKA: %s: decrementing usage count (cur = %d)\n",
+					__func__, atomic_read(&dev->power.usage_count));
 			atomic_dec(&dev->power.usage_count);
+		}
 
 		/* Maybe we can autosuspend now. */
 		rpm_idle(dev, RPM_AUTO);
@@ -1511,3 +1542,22 @@ out:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(pm_runtime_force_resume);
+
+void pm_runtime_get_noresume(struct device *dev)
+{
+	if (strstr(dev_name(dev), DBG_DEV))
+		dev_err(dev, "MKA: %s: incrementing usage count (cur = %d)\n",
+			__func__, atomic_read(&dev->power.usage_count));
+	atomic_inc(&dev->power.usage_count);
+}
+EXPORT_SYMBOL_GPL(pm_runtime_get_noresume);
+
+void pm_runtime_put_noidle(struct device *dev)
+{
+	if (strstr(dev_name(dev), DBG_DEV))
+		dev_err(dev, "MKA: %s: decrementing usage count (cur = %d)\n",
+			__func__, atomic_read(&dev->power.usage_count));
+	atomic_add_unless(&dev->power.usage_count, -1, 0);
+}
+EXPORT_SYMBOL_GPL(pm_runtime_put_noidle);
+

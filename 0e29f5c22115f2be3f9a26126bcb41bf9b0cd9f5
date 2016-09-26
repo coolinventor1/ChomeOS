@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90668bcf_6ed0a9bf",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-26T01:23:29Z",
+      "side": 1,
+      "message": "The wait function never returns 0. Besides, this goto doesn\u0027t serve a useful purpose.",
+      "revId": "0e29f5c22115f2be3f9a26126bcb41bf9b0cd9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_8ecdfd28",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-26T01:23:29Z",
+      "side": 1,
+      "message": "request_locality() already returns a valid error code.",
+      "revId": "0e29f5c22115f2be3f9a26126bcb41bf9b0cd9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_ced7f5b2",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-26T01:23:29Z",
+      "side": 1,
+      "message": "Is the returned value guaranteed to be in correct byte order ? What if this ever runs on a system with different endianness ?",
+      "revId": "0e29f5c22115f2be3f9a26126bcb41bf9b0cd9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90668bcf_aedac1da",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-26T01:23:29Z",
+      "side": 1,
+      "message": "cr50_i2c_init() returns a valid error code.",
+      "revId": "0e29f5c22115f2be3f9a26126bcb41bf9b0cd9f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

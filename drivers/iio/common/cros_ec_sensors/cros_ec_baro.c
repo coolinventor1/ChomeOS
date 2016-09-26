@@ -30,7 +30,6 @@
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
 #include <linux/slab.h>
-#include <linux/sysfs.h>
 #include <linux/platform_device.h>
 
 #include "cros_ec_sensors_core.h"
@@ -41,7 +40,7 @@
 #define MAX_CHANNELS (1 + 1)
 
 /* State data for ec_sensors iio driver. */
-struct cros_ec_sensors_state {
+struct cros_ec_baro_state {
 	/* Shared by all sensors */
 	struct cros_ec_sensors_core_state core;
 
@@ -52,7 +51,7 @@ static int cros_ec_baro_read(struct iio_dev *indio_dev,
 			  struct iio_chan_spec const *chan,
 			  int *val, int *val2, long mask)
 {
-	struct cros_ec_sensors_state *st = iio_priv(indio_dev);
+	struct cros_ec_baro_state *st = iio_priv(indio_dev);
 	u16 data = 0;
 	int ret = IIO_VAL_INT;
 	int idx = chan->scan_index;
@@ -93,7 +92,7 @@ static int cros_ec_baro_write(struct iio_dev *indio_dev,
 			       struct iio_chan_spec const *chan,
 			       int val, int val2, long mask)
 {
-	struct cros_ec_sensors_state *st = iio_priv(indio_dev);
+	struct cros_ec_baro_state *st = iio_priv(indio_dev);
 	int ret = 0;
 
 	mutex_lock(&st->core.cmd_lock);
@@ -125,13 +124,13 @@ static const struct iio_info ec_sensors_info = {
 	.driver_module = THIS_MODULE,
 };
 
-static int cros_ec_sensors_probe(struct platform_device *pdev)
+static int cros_ec_baro_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
 	struct cros_ec_device *ec_device;
 	struct iio_dev *indio_dev;
-	struct cros_ec_sensors_state *state;
+	struct cros_ec_baro_state *state;
 	struct iio_chan_spec *channel;
 	int ret;
 
@@ -202,23 +201,23 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 	return devm_iio_device_register(dev, indio_dev);
 }
 
-static const struct platform_device_id cros_ec_sensors_ids[] = {
+static const struct platform_device_id cros_ec_baro_ids[] = {
 	{
 		.name = "cros-ec-baro",
 	},
 	{ /* sentinel */ }
 };
-MODULE_DEVICE_TABLE(platform, cros_ec_sensors_ids);
+MODULE_DEVICE_TABLE(platform, cros_ec_baro_ids);
 
-static struct platform_driver cros_ec_sensors_platform_driver = {
+static struct platform_driver cros_ec_baro_platform_driver = {
 	.driver = {
 		.name	= "cros-ec-baro",
 		.pm	= &cros_ec_sensors_pm_ops,
 	},
-	.probe		= cros_ec_sensors_probe,
-	.id_table	= cros_ec_sensors_ids,
+	.probe		= cros_ec_baro_probe,
+	.id_table	= cros_ec_baro_ids,
 };
-module_platform_driver(cros_ec_sensors_platform_driver);
+module_platform_driver(cros_ec_baro_platform_driver);
 
 MODULE_DESCRIPTION("ChromeOS EC barometer sensor driver");
 MODULE_LICENSE("GPL v2");

@@ -91,10 +91,12 @@ static int mtk_mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,
 	int err;
 
 	mutex_lock(&ctx->mdp_dev->vpulock);
+	mtk_mdp_clock_on(ctx->mdp_dev);
 	err = vpu_ipi_send(vpu->pdev, (enum ipi_id)id, msg, len);
 	if (err)
 		dev_err(&ctx->mdp_dev->pdev->dev,
 			"vpu_ipi_send fail status %d\n", err);
+	mtk_mdp_clock_off(ctx->mdp_dev);
 	mutex_unlock(&ctx->mdp_dev->vpulock);
 
 	return err;

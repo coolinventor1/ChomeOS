@@ -409,6 +409,7 @@ static void mtk_mdp_set_frame_size(struct mtk_mdp_frame *frame, int width,
 
 static int mtk_mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 {
+/*
 	struct mtk_mdp_ctx *ctx = q->drv_priv;
 	int ret;
 
@@ -416,6 +417,7 @@ static int mtk_mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ret < 0)
 		mtk_mdp_dbg(1, "[%d] pm_runtime_get_sync failed:%d",
 			    ctx->id, ret);
+*/
 
 	return 0;
 }
@@ -440,7 +442,7 @@ static void mtk_mdp_m2m_stop_streaming(struct vb2_queue *q)
 		vb = mtk_mdp_m2m_buf_remove(ctx, q->type);
 	}
 
-	pm_runtime_put(&ctx->mdp_dev->pdev->dev);
+	/*pm_runtime_put(&ctx->mdp_dev->pdev->dev);*/
 }
 
 static void mtk_mdp_m2m_job_abort(void *priv)

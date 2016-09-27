@@ -601,6 +601,39 @@ static int tcpm_set_current_limit(struct tcpm_port *port, u32 max_ma, u32 mv)
 	return ret;
 }
 
+/*
+ * Determine RP value to set based on maximum current supported
+ * by a port if configured as source.
+ * Returns CC value to report to link partner.
+ */
+static enum typec_cc_status tcpm_rp_cc(struct tcpm_port *port)
+{
+	const u32 *src_pdo = port->tcpc->config->src_pdo;
+	int nr_pdo = port->tcpc->config->nr_src_pdo;
+	int i;
+
+	/*
+	 * Search for first entry with matching voltage.
+	 * It should report the maximum supported current.
+	 */
+	for (i = 0; i < nr_pdo; i++) {
+		const u32 pdo = src_pdo[i];
+
+		if (pdo_type(pdo) == PDO_TYPE_FIXED &&
+		    pdo_fixed_voltage(pdo) == 5000) {
+			unsigned int curr = pdo_max_current(pdo);
+
+			if (curr >= 3000)
+				return TYPEC_CC_RP_3_0;
+			else if (curr >= 1500)
+				return TYPEC_CC_RP_1_5;
+			return TYPEC_CC_RP_DEF;
+		    }
+	}
+
+	return TYPEC_CC_RP_DEF;
+}
+
 static int tcpm_set_roles(struct tcpm_port *port, enum typec_role role,
 			  enum typec_data_role data)
 {
@@ -1740,7 +1773,7 @@ static bool tcpm_start_drp_toggling(struct tcpm_port *port)
 	if (port->tcpc->start_drp_toggling &&
 	    port->typec_caps.type == TYPEC_PORT_DRP) {
 		ret = port->tcpc->start_drp_toggling(port->tcpc,
-						     TYPEC_CC_RP_DEF);
+						     tcpm_rp_cc(port));
 		if (!ret)
 			return true;
 	}
@@ -1996,7 +2029,7 @@ static void run_state_machine(struct tcpm_port *port)
 			tcpm_set_state(port, DRP_TOGGLING, 0);
 			break;
 		}
-		tcpm_set_cc(port, TYPEC_CC_RP_DEF);
+		tcpm_set_cc(port, tcpm_rp_cc(port));
 		if (port->typec_caps.type == TYPEC_PORT_DRP)
 			tcpm_set_state(port, SNK_UNATTACHED, PD_T_DRP_SNK);
 		break;
@@ -2041,7 +2074,7 @@ static void run_state_machine(struct tcpm_port *port)
 		tcpm_set_state(port, SRC_TRYWAIT_UNATTACHED, PD_T_DRP_TRYWAIT);
 		break;
 	case SRC_TRYWAIT:
-		tcpm_set_cc(port, TYPEC_CC_RP_DEF);
+		tcpm_set_cc(port, tcpm_rp_cc(port));
 		if (!port->vbus_present && tcpm_port_is_source(port))
 			tcpm_set_state(port, SRC_ATTACHED, PD_T_CC_DEBOUNCE);
 		else
@@ -2179,7 +2212,7 @@ static void run_state_machine(struct tcpm_port *port)
 
 	case SRC_TRY:
 		port->try_src_count++;
-		tcpm_set_cc(port, TYPEC_CC_RP_DEF);
+		tcpm_set_cc(port, tcpm_rp_cc(port));
 		tcpm_set_state(port, SNK_TRYWAIT, PD_T_DRP_TRY);
 		break;
 	case SRC_TRY_DEBOUNCE:
@@ -2472,7 +2505,7 @@ static void run_state_machine(struct tcpm_port *port)
 			       PD_T_PS_SOURCE_OFF);
 		break;
 	case PR_SWAP_SNK_SRC_SOURCE_ON:
-		tcpm_set_cc(port, TYPEC_CC_RP_DEF);
+		tcpm_set_cc(port, tcpm_rp_cc(port));
 		tcpm_set_vbus(port, true);
 		tcpm_pd_send_control(port, PD_CTRL_PS_RDY);
 		tcpm_set_pwr_role(port, TYPEC_SOURCE);

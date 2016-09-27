@@ -35,6 +35,7 @@
 
 #define FOREACH_STATE(S)			\
 	S(INVALID_STATE),			\
+	S(DRP_TOGGLING),			\
 	S(SRC_UNATTACHED),			\
 	S(SRC_ATTACH_WAIT),			\
 	S(SRC_ATTACHED),			\
@@ -269,12 +270,25 @@ struct pd_rx_event {
 	 (tcpm_cc_is_sink((port)->cc2) && !tcpm_cc_is_sink((port)->cc1)))
 
 #define tcpm_cc_is_source(cc) ((cc) == TYPEC_CC_RD)
+#define tcpm_cc_is_audio(cc) ((cc) == TYPEC_CC_RA)
+#define tcpm_cc_is_open(cc) ((cc) == TYPEC_CC_OPEN)
 
 #define tcpm_port_is_source(port) \
 	((tcpm_cc_is_source((port)->cc1) && \
 	 !tcpm_cc_is_source((port)->cc2)) || \
 	 (tcpm_cc_is_source((port)->cc2) && \
 	  !tcpm_cc_is_source((port)->cc1)))
+
+#define tcpm_port_is_debug(port) \
+	(tcpm_cc_is_source((port)->cc1) && tcpm_cc_is_source((port)->cc2))
+
+#define tcpm_port_is_audio(port) \
+	(tcpm_cc_is_audio((port)->cc1) && tcpm_cc_is_audio((port)->cc2))
+
+#define tcpm_port_is_audio_detached(port) \
+	((tcpm_cc_is_audio((port)->cc1) && tcpm_cc_is_open((port)->cc2)) || \
+	 (tcpm_cc_is_audio((port)->cc2) && tcpm_cc_is_open((port)->cc1)))
+
 
 #define tcpm_try_snk(port) \
 	((port)->try_snk_count == 0 && \
@@ -1717,6 +1731,23 @@ static int tcpm_set_charge(struct tcpm_port *port, bool charge)
 	return 0;
 }
 
+static bool tcpm_start_drp_toggling(struct tcpm_port *port)
+{
+	int ret;
+
+	tcpm_log(port, "Start DRP toggling");
+
+	if (port->tcpc->start_drp_toggling &&
+	    port->typec_caps.type == TYPEC_PORT_DRP) {
+		ret = port->tcpc->start_drp_toggling(port->tcpc,
+						     TYPEC_CC_RP_DEF);
+		if (!ret)
+			return true;
+	}
+
+	return false;
+}
+
 static void tcpm_set_cc(struct tcpm_port *port, enum typec_cc_status cc)
 {
 	tcpm_log(port, "cc:=%d", cc);
@@ -1955,21 +1986,25 @@ static void run_state_machine(struct tcpm_port *port)
 
 	port->enter_state = port->state;
 	switch (port->state) {
+	case DRP_TOGGLING:
+		break;
 	/* SRC states */
 	case SRC_UNATTACHED:
 		tcpm_swap_complete(port, -ENOTCONN);
 		tcpm_src_detach(port);
+		if (tcpm_start_drp_toggling(port)) {
+			tcpm_set_state(port, DRP_TOGGLING, 0);
+			break;
+		}
 		tcpm_set_cc(port, TYPEC_CC_RP_DEF);
 		if (port->typec_caps.type == TYPEC_PORT_DRP)
 			tcpm_set_state(port, SNK_UNATTACHED, PD_T_DRP_SNK);
 		break;
 	case SRC_ATTACH_WAIT:
-		if (port->cc1 == TYPEC_CC_RD &&
-		    port->cc2 == TYPEC_CC_RD)
+		if (tcpm_port_is_debug(port))
 			tcpm_set_state(port, DEBUG_ACC_ATTACHED,
 				       PD_T_CC_DEBOUNCE);
-		else if (port->cc1 == TYPEC_CC_RA &&
-			 port->cc2 == TYPEC_CC_RA)
+		else if (tcpm_port_is_audio(port))
 			tcpm_set_state(port, AUDIO_ACC_ATTACHED,
 				       PD_T_CC_DEBOUNCE);
 		else if (tcpm_port_is_source(port))
@@ -2109,6 +2144,10 @@ static void run_state_machine(struct tcpm_port *port)
 	case SNK_UNATTACHED:
 		tcpm_swap_complete(port, -ENOTCONN);
 		tcpm_snk_detach(port);
+		if (tcpm_start_drp_toggling(port)) {
+			tcpm_set_state(port, DRP_TOGGLING, 0);
+			break;
+		}
 		tcpm_set_cc(port, TYPEC_CC_RD);
 		if (port->typec_caps.type == TYPEC_PORT_DRP)
 			tcpm_set_state(port, SRC_UNATTACHED, PD_T_DRP_SRC);
@@ -2572,23 +2611,23 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 		       tcpm_port_is_disconnected(port) ? "disconnected"
 						       : "connected");
 
-	/*
-	 * TODO:
-	 *  - DRP toggling
-	 *  - Try.SRC and TryWait.SNK states
-	 */
-
 	switch (port->state) {
+	case DRP_TOGGLING:
+		if (tcpm_port_is_debug(port) || tcpm_port_is_audio(port) ||
+		    tcpm_port_is_source(port))
+			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
+		else if (tcpm_port_is_sink(port))
+			tcpm_set_state(port, SNK_ATTACH_WAIT, 0);
+		break;
 	case SRC_UNATTACHED:
 	case ACC_UNATTACHED:
-		if ((cc1 == TYPEC_CC_RD || cc2 == TYPEC_CC_RD) ||
-		    (cc1 == TYPEC_CC_RA && cc2 == TYPEC_CC_RA))
+		if (tcpm_port_is_debug(port) || tcpm_port_is_audio(port) ||
+		    tcpm_port_is_source(port))
 			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
 		break;
 	case SRC_ATTACH_WAIT:
 		if (tcpm_port_is_disconnected(port) ||
-		    (cc1 == TYPEC_CC_OPEN && cc2 == TYPEC_CC_RA) ||
-		    (cc1 == TYPEC_CC_RA && cc2 == TYPEC_CC_OPEN))
+		    tcpm_port_is_audio_detached(port))
 			tcpm_set_state(port, SRC_UNATTACHED, 0);
 		else if (cc1 != old_cc1 || cc2 != old_cc2)
 			tcpm_set_state(port, SRC_ATTACH_WAIT, 0);
@@ -2640,7 +2679,7 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
 			tcpm_set_state(port, AUDIO_ACC_DEBOUNCE, 0);
 		break;
 	case AUDIO_ACC_DEBOUNCE:
-		if (cc1 == TYPEC_CC_RA && cc2 == TYPEC_CC_RA)
+		if (tcpm_port_is_audio(port))
 			tcpm_set_state(port, AUDIO_ACC_ATTACHED, 0);
 		break;
 

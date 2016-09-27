@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5e0e714_2f54a51c",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_baro.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-09-27T00:13:38Z",
+      "side": 1,
+      "message": "Ah, so here is this change. Please squash the changes to the barometer driver into the previous patch that introduced the new driver.",
+      "revId": "2f4d6715e71cd067afa5bdebb456765d7b14df25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

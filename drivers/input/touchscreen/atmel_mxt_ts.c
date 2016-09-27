@@ -3896,6 +3896,22 @@ static int mxt_probe(struct i2c_client *client,
 	return 0;
 }
 
+static void mxt_shutdown(struct i2c_client *client)
+{
+        struct mxt_data *data = i2c_get_clientdata(client);
+        static const u8 T7_config_deepsleep[3] = { 0x00, 0x00, 0x00 };
+        struct device *dev = &data->client->dev;
+        int ret;
+
+        dev_info(dev, "deep sleep!\n");
+        ret = mxt_set_regs(data, MXT_GEN_POWER_T7, 0, 0,
+                           T7_config_deepsleep, 3);
+        if (ret)
+                dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+}
+
+
+
 static void __maybe_unused mxt_suspend_enable_T9(struct mxt_data *data,
 						 u8 current_T9_ctrl)
 {
@@ -4151,6 +4167,7 @@ static struct i2c_driver mxt_driver = {
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.probe		= mxt_probe,
+        .shutdown	= mxt_shutdown,
 	.id_table	= mxt_id,
 };
 

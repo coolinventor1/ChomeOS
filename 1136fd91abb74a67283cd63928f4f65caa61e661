@@ -16,6 +16,24 @@
       "revId": "1136fd91abb74a67283cd63928f4f65caa61e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_6602901a",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_light_prox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-09-27T22:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e0e714_a63e7a74",
+      "revId": "1136fd91abb74a67283cd63928f4f65caa61e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

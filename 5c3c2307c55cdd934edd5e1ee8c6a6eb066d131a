@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5be8336_e9393190",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-28T00:25:06Z",
+      "side": 1,
+      "message": "You couldn\u0027t bother deleting this when we got the answer? (Shawn confirmed it\u0027s correct.)",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 271,
+        "endChar": 57
+      },
+      "revId": "5c3c2307c55cdd934edd5e1ee8c6a6eb066d131a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_4914c5fc",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-28T00:25:06Z",
+      "side": 1,
+      "message": "Seriously? Do you even read your own code? This doesn\u0027t belong here.",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 576,
+        "endChar": 64
+      },
+      "revId": "5c3c2307c55cdd934edd5e1ee8c6a6eb066d131a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

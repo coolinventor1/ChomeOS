@@ -105,6 +105,26 @@ static u8 cdc_ncm_setup(struct cdc_ncm_ctx *ctx)
 		return err; /* GET_NTB_PARAMETERS is required */
 	}
 
+	if (ctx->ether_desc) {
+		err = usbnet_get_ethernet_addr(dev,
+					       ctx->ether_desc->iMACAddress);
+		if (err < 0)
+			return err;
+	} else {
+		err = usbnet_read_cmd(dev, USB_CDC_GET_NET_ADDRESS,
+				      USB_TYPE_CLASS | USB_DIR_IN
+				      | USB_RECIP_INTERFACE,
+				      0, iface_no, dev->net->dev_addr,
+				      dev->net->addr_len);
+		/* GET_NET_ADDRESS may not be implemented, so ignore error */
+		if (err < 0)
+			pr_debug("failed GET_NET_ADDRESS\n");
+	}
+	if (err >= 0) {
+		dev_info(&dev->udev->dev, "MAC-Address: %pM\n",
+			 dev->net->dev_addr);
+	}
+
 	/* read correct set of parameters according to device mode */
 	ctx->rx_max = le32_to_cpu(ctx->ncm_parm.dwNtbInMaxSize);
 	ctx->tx_max = le32_to_cpu(ctx->ncm_parm.dwNtbOutMaxSize);
@@ -500,14 +520,6 @@ advance:
 	usb_set_intfdata(ctx->data, dev);
 	usb_set_intfdata(ctx->control, dev);
 	usb_set_intfdata(ctx->intf, dev);
-
-	if (ctx->ether_desc) {
-		temp = usbnet_get_ethernet_addr(dev, ctx->ether_desc->iMACAddress);
-		if (temp)
-			goto error2;
-		dev_info(&dev->udev->dev, "MAC-Address: %pM\n", dev->net->dev_addr);
-	}
-
 
 	dev->in = usb_rcvbulkpipe(dev->udev,
 		ctx->in_ep->desc.bEndpointAddress & USB_ENDPOINT_NUMBER_MASK);

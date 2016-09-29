@@ -16,6 +16,24 @@
       "revId": "76a4acea71653ef4a83cd6b186ac0b5a52954093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "257aff68_dc934551",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-09-29T13:41:51Z",
+      "side": 1,
+      "message": "Hmm, interesting\n\nSo what happens if you plug a monitor in while suspended? Do we get an extcon event? If that\u0027s the case, perhaps we should just remove this schedule.",
+      "parentUuid": "42f44941_bff05757",
+      "revId": "76a4acea71653ef4a83cd6b186ac0b5a52954093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

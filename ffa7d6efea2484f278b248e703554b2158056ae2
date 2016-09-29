@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_4ab5e738",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-29T23:34:01Z",
+      "side": 1,
+      "message": "doesn\u0027t this run in a worker? i.e. there is a race condition between setting dpms_mode and running this function?",
+      "revId": "ffa7d6efea2484f278b248e703554b2158056ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

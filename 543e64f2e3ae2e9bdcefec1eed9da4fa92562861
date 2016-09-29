@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f44941_7fa52fb2",
+        "filename": "drivers/gpu/drm/vgem/vgem_dma_buf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-29T13:53:40Z",
+      "side": 1,
+      "message": "We removed struct mutex usage in previous CL, but now when I  look at it, we somehow need to synchronize against a map_dumb ioctl calling _get_pages() in parallel...\n\nI think we should just backport the change that makes the driver get the pages at GEM creation time from upstream and be done with it. I don\u0027t think there is really any huge gain in deferring it, to begin with... (unless the userspace is really broken and allocates a lot of unused buffers)",
+      "revId": "543e64f2e3ae2e9bdcefec1eed9da4fa92562861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

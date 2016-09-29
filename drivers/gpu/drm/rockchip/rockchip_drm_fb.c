@@ -227,7 +227,9 @@ static void wait_for_fences(struct drm_device *dev,
 
 		WARN_ON(!plane->state->fb);
 
-		fence_wait(plane->state->fence, false);
+		if(!fence_wait_timeout(plane->state->fence, false,
+					    msecs_to_jiffies(200)))
+			pr_warning("yzq fence\n");
 		fence_put(plane->state->fence);
 		plane->state->fence = NULL;
 	}

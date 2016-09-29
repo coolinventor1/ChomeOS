@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f44941_bff05757",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-09-29T04:47:22Z",
+      "side": 1,
+      "message": "If the firmware is not loaded before this resume, call schedule_work will cause cause a warning.\nWARNING: at /mnt/host/source/src/third_party/kernel/v4.4/drivers/base/firmware_class.c:1149\n\nso I tend to add condition:\n\tif (dp-\u003efw_loaded)\n\t\tschedule_work(\u0026dp-\u003eevent_work);",
+      "revId": "76a4acea71653ef4a83cd6b186ac0b5a52954093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

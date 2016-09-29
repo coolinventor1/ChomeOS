@@ -1504,6 +1504,22 @@ static void __exit cpufreq_interactive_exit(void)
 
 module_exit(cpufreq_interactive_exit);
 
+#include <linux/mfd/syscon.h>
+#include <linux/regmap.h>
+static int __init rockchip_jtag_init(void)
+{
+	struct regmap *grf;
+	printk("test12345\n");
+	grf = syscon_regmap_lookup_by_compatible("rockchip,rk3399-grf");
+	//if (IS_ERR_OR_NULL(grf))
+	//	printk("%d", PTR)
+	regmap_write(grf, 0xe024, 0xf000a0);
+	regmap_write(grf, 0xe21c, 0x10000000);
+
+	return 0;
+}
+
+late_initcall(rockchip_jtag_init);
 MODULE_AUTHOR("Mike Chan <mike@android.com>");
 MODULE_DESCRIPTION("'cpufreq_interactive' - A cpufreq governor for "
 	"Latency sensitive workloads");

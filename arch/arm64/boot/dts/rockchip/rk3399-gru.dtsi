@@ -413,6 +413,8 @@
 		regulator-name = "pp3000_sd_slot";
 		pinctrl-names = "default";
 		pinctrl-0 = <&sd_slot_pwr_en>;
+		regulator-always-on;
+		regulator-boot-on;
 
 		enable-active-high;
 		gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;

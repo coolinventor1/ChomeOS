@@ -43,6 +43,7 @@ struct dwc3_rockchip {
 	struct reset_control	*otg_rst;
 	struct extcon_dev	*edev;
 	struct notifier_block	host_nb;
+	struct workqueue_struct *wq;
 	struct work_struct	otg_work;
 	struct mutex		lock;
 };
@@ -84,7 +85,7 @@ static int dwc3_rockchip_host_notifier(struct notifier_block *nb,
 		container_of(nb, struct dwc3_rockchip, host_nb);
 
 	if (!rockchip->suspended)
-		schedule_work(&rockchip->otg_work);
+		queue_work(rockchip->wq, &rockchip->otg_work);
 
 	return NOTIFY_DONE;
 }
@@ -200,6 +201,10 @@ static int dwc3_rockchip_extcon_register(struct dwc3_rockchip *rockchip)
 			return PTR_ERR(edev);
 		}
 
+		rockchip->wq = create_singlethread_workqueue("dwc3-rockchip");
+		if (!rockchip->wq)
+			return -ENOMEM;
+
 		INIT_WORK(&rockchip->otg_work,
 			  dwc3_rockchip_otg_extcon_evt_work);
 
@@ -226,6 +231,7 @@ static void dwc3_rockchip_extcon_unregister(struct dwc3_rockchip *rockchip)
 	extcon_unregister_notifier(rockchip->edev, EXTCON_USB_HOST,
 				   &rockchip->host_nb);
 	cancel_work_sync(&rockchip->otg_work);
+	destroy_workqueue(rockchip->wq);
 }
 
 static int dwc3_rockchip_probe(struct platform_device *pdev)
@@ -347,7 +353,7 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 
 			if (extcon_get_cable_state_(rockchip->edev,
 						    EXTCON_USB_HOST) > 0)
-				schedule_work(&rockchip->otg_work);
+				queue_work(rockchip->wq, &rockchip->otg_work);
 		}
 	}
 
@@ -459,7 +465,7 @@ static int dwc3_rockchip_resume(struct device *dev)
 	rockchip->suspended = false;
 
 	if (rockchip->edev)
-		schedule_work(&rockchip->otg_work);
+		queue_work(rockchip->wq, &rockchip->otg_work);
 
 	return 0;
 }

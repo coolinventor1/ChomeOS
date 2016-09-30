@@ -16,6 +16,24 @@
       "revId": "09d6fd1d7f15c7e83facda335f3e96880edceae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a2f97b_a3a5ba9d",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2016-09-30T08:13:04Z",
+      "side": 1,
+      "message": "OK, I\u0027m out of my depth on that one. I\u0027ll let you create that separate patch if you don\u0027t mind :)",
+      "parentUuid": "42f44941_42ca9445",
+      "revId": "09d6fd1d7f15c7e83facda335f3e96880edceae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

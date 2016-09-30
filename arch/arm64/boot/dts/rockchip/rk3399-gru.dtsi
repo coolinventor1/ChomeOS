@@ -789,6 +789,7 @@ ap_i2c_audio: &i2c8 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_cd &sdmmc_cd_gpio
 		     &sdmmc_bus4>;
+	resets = <&cru SRST_SDMMC>;
 
 	bus-width = <4>;
 	cd-gpios = <&gpio4 24 GPIO_ACTIVE_LOW>;

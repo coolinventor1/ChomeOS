@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42f44941_42ca9445",
+        "filename": "drivers/gpu/drm/vgem/vgem_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-09-30T00:49:57Z",
+      "side": 1,
+      "message": "Actually this assumption is a bit problematic for prime mmap, since the offset there is not fake. I guess we can fix in a separate patch, though. See https://chromium-review.googlesource.com/#/c/381332/.",
+      "revId": "09d6fd1d7f15c7e83facda335f3e96880edceae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

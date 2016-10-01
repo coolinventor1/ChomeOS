@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_2fb188db",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-10-01T22:48:10Z",
+      "side": 1,
+      "message": "it seem a ugly way to register notify to dmc, have somebody have a good suggestion?",
+      "revId": "44e318023ae878c1efe578d45df8dc870f8a1203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

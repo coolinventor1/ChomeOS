@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_de1534fc",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-10-01T00:17:11Z",
+      "side": 1,
+      "message": "two things:\n- I don\u0027t see hdmi_event_connect anywhere ?\n- in the error case, do we still want to report hdmi as connected? I wouldn\u0027t think so....",
+      "range": {
+        "startLine": 646,
+        "startChar": 27,
+        "endLine": 646,
+        "endChar": 29
+      },
+      "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_fe127811",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-10-01T00:17:11Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

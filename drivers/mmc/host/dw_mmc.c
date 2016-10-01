@@ -2402,9 +2402,21 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		}
 
 		if (pending & DW_MCI_DATA_ERROR_FLAGS) {
+			if (!(pending & SDMMC_INT_CMD_DONE) &&
+			    !test_bit(EVENT_CMD_COMPLETE,
+				     &host->pending_events) &&
+			    !test_bit(EVENT_CMD_COMPLETE,
+				     &host->completed_events)) {
+				host->cmd_status |= SDMMC_INT_CMD_DONE;
+				smp_wmb(); /* drain writebuffer */
+				set_bit(EVENT_CMD_COMPLETE,
+				       &host->pending_events);
+			}
+
 			/* if there is an error report DATA_ERROR */
 			mci_writel(host, RINTSTS, DW_MCI_DATA_ERROR_FLAGS);
 			host->data_status = pending;
+
 			smp_wmb(); /* drain writebuffer */
 			set_bit(EVENT_DATA_ERROR, &host->pending_events);
 			tasklet_schedule(&host->tasklet);

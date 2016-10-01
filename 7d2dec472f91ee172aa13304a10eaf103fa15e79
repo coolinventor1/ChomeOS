@@ -22,6 +22,30 @@
       "revId": "7d2dec472f91ee172aa13304a10eaf103fa15e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22c7552e_ae9b5714",
+        "filename": "drivers/video/tegra/nvmap/nvmap_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2016-10-01T03:17:15Z",
+      "side": 1,
+      "message": "Done. Thanks for review.",
+      "parentUuid": "828ac1d9_19a5f64e",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 31
+      },
+      "revId": "7d2dec472f91ee172aa13304a10eaf103fa15e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

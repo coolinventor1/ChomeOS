@@ -27,41 +27,7 @@
 #include <linux/suspend.h>
 
 #include <soc/rockchip/rockchip_sip.h>
-
-struct rk3399_dmcfreq {
-	struct device *dev;
-	struct devfreq *devfreq;
-	struct devfreq_simple_ondemand_data ondemand_data;
-	struct clk *dmc_clk;
-	struct devfreq_event_dev *edev;
-	struct mutex lock;
-	unsigned int pd_idle;
-	unsigned int sr_idle;
-	unsigned int sr_mc_gate_idle;
-	unsigned int srpd_lite_idle;
-	unsigned int standby_idle;
-	unsigned int pd_idle_dis_freq;
-	unsigned int sr_idle_dis_freq;
-	unsigned int sr_mc_gate_idle_dis_freq;
-	unsigned int srpd_lite_idle_dis_freq;
-	unsigned int standby_idle_dis_freq;
-	unsigned int odt_dis_freq;
-	unsigned int odt_pd_arg0;
-	unsigned int odt_pd_arg1;
-
-	/*
-	 * DDR Converser of Frequency (DCF) is used to implement DDR frequency
-	 * conversion without the participation of CPU, we will implement and
-	 * control it in arm trust firmware.
-	 */
-	wait_queue_head_t	wait_dcf_queue;
-	int irq;
-	int wait_dcf_flag;
-	struct regulator *vdd_center;
-	unsigned long rate, target_rate;
-	unsigned long volt, target_volt;
-	struct dev_pm_opp *curr_opp;
-};
+#include <soc/rockchip/rk3399_dmc.h>
 
 static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 				 u32 flags)
@@ -82,10 +48,8 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 
 	target_rate = dev_pm_opp_get_freq(opp);
 	target_volt = dev_pm_opp_get_voltage(opp);
-
 	dmcfreq->rate = dev_pm_opp_get_freq(dmcfreq->curr_opp);
 	dmcfreq->volt = dev_pm_opp_get_voltage(dmcfreq->curr_opp);
-
 	rcu_read_unlock();
 
 	if (dmcfreq->rate == target_rate)
@@ -180,6 +144,8 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 		dev_err(dev, "Cannot to set vol %lu uV\n", target_volt);
 
 	dmcfreq->curr_opp = opp;
+
+	devfreq_event_set_event(dmcfreq->edev);
 out:
 	mutex_unlock(&dmcfreq->lock);
 	return err;
@@ -213,7 +179,7 @@ static int rk3399_dmcfreq_get_cur_freq(struct device *dev, unsigned long *freq)
 }
 
 static struct devfreq_dev_profile rk3399_devfreq_dmc_profile = {
-	.polling_ms	= 200,
+	.polling_ms	= 0,
 	.target		= rk3399_dmcfreq_target,
 	.get_dev_status	= rk3399_dmcfreq_get_dev_status,
 	.get_cur_freq	= rk3399_dmcfreq_get_cur_freq,
@@ -282,6 +248,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *np = pdev->dev.of_node;
 	struct rk3399_dmcfreq *data;
+	struct devfreq_event_dev *edev;
 	int ret, irq;
 	struct dev_pm_opp *opp;
 
@@ -307,6 +274,7 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		dev_err(dev, "Cannot get the clk dmc_clk\n");
 		return PTR_ERR(data->dmc_clk);
 	};
+	data->rate = clk_get_rate(data->dmc_clk);
 
 	data->irq = irq;
 	ret = devm_request_irq(dev, irq, rk3399_dmc_irq, 0,
@@ -319,15 +287,18 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	init_waitqueue_head(&data->wait_dcf_queue);
 	data->wait_dcf_flag = 0;
 
-	data->edev = devfreq_event_get_edev_by_phandle(dev, 0);
-	if (IS_ERR(data->edev))
+	edev = devfreq_event_get_edev_by_phandle(dev, 0);
+	if (IS_ERR(edev))
 		return -EPROBE_DEFER;
 
+	data->edev = edev;
 	ret = devfreq_event_enable_edev(data->edev);
 	if (ret < 0) {
 		dev_err(dev, "failed to enable devfreq-event devices\n");
 		return ret;
 	}
+
+	dev_set_drvdata(&edev->dev, data);
 
 	of_property_read_u32(np, "rockchip,pd_idle", &data->pd_idle);
 	of_property_read_u32(np, "rockchip,sr_idle", &data->sr_idle);
@@ -376,8 +347,6 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 			     &data->ondemand_data.upthreshold);
 	of_property_read_u32(np, "downdifferential",
 			     &data->ondemand_data.downdifferential);
-
-	data->rate = clk_get_rate(data->dmc_clk);
 
 	rcu_read_lock();
 	opp = devfreq_recommended_opp(dev, &data->rate, 0);

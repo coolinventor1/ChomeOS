@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_19a5f64e",
+        "filename": "drivers/video/tegra/nvmap/nvmap_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-10-01T01:06:31Z",
+      "side": 1,
+      "message": "Code style: Please enclose the above 3 lines inside a { ... } block. In general, multi-line statements immediately following an \"if\" should be in a { ... } block.",
+      "range": {
+        "startLine": 452,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 31
+      },
+      "revId": "7d2dec472f91ee172aa13304a10eaf103fa15e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

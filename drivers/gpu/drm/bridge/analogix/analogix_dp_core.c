@@ -34,6 +34,7 @@
 #include "analogix_dp_reg.h"
 
 #define to_dp(nm)	container_of(nm, struct analogix_dp_device, nm)
+#define FAST_LINK_VERIFICATION
 
 struct bridge_init {
 	struct i2c_client *client;
@@ -438,6 +439,9 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	pr_info("[%s : %d] adjust_request %x %x\n",
+		__func__, __LINE__, adjust_request[0], adjust_request[1]);
+
 	if (analogix_dp_clock_recovery_ok(link_status, lane_count) == 0) {
 		/* set training pattern 2 for EQ */
 		analogix_dp_set_training_pattern(dp, TRAINING_PTN2);
@@ -448,6 +452,7 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 		if (retval < 0)
 			return retval;
 
+		pr_info("[%s:%d] PASS_TPS1_TRAINING\n", __func__, __LINE__);
 		dev_info(dp->dev, "Link Training Clock Recovery success\n");
 		dp->link_train.lt_state = EQUALIZER_TRAINING;
 	} else {
@@ -488,6 +493,13 @@ static int analogix_dp_process_clock_recovery(struct analogix_dp_device *dp)
 	if (retval < 0)
 		return retval;
 
+	pr_info("[%s : %d] set training_lane %x %x %x %x\n",
+		__func__, __LINE__,
+		dp->link_train.training_lane[0],
+		dp->link_train.training_lane[1],
+		dp->link_train.training_lane[2],
+		dp->link_train.training_lane[3]);
+
 	return 0;
 }
 
@@ -495,7 +507,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 {
 	int lane, lane_count, retval;
 	u32 reg;
-	u8 link_align, link_status[2], adjust_request[2];
+	u8 link_align, link_status[2], adjust_request[2], spread;
 
 	usleep_range(400, 401);
 
@@ -514,6 +526,9 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 				  adjust_request, 2);
 	if (retval < 0)
 		return retval;
+
+	pr_info("[%s : %d] adjust_request %x %x\n",
+		__func__, __LINE__, adjust_request[0], adjust_request[1]);
 
 	retval = drm_dp_dpcd_readb(&dp->aux, DP_LANE_ALIGN_STATUS_UPDATED,
 				   &link_align);
@@ -538,6 +553,12 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		dev_dbg(dp->dev, "final lane count = %.2x\n",
 			dp->link_train.lane_count);
 
+		drm_dp_dpcd_readb(&dp->aux, DP_MAX_DOWNSPREAD, &spread);
+		dp->fast_train_support = (spread &
+			DP_NO_AUX_HANDSHAKE_LINK_TRAINING) ? true : false;
+		dev_dbg(dp->dev, "fast link training %s\n",
+			dp->fast_train_support ? "supported" : "unsupported");
+
 		/* set enhanced mode if available */
 		analogix_dp_set_enhanced_mode(dp);
 		dp->link_train.lt_state = FINISHED;
@@ -554,15 +575,22 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		return -EIO;
 	}
 
-	for (lane = 0; lane < lane_count; lane++)
+	for (lane = 0; lane < lane_count; lane++) {
 		analogix_dp_set_lane_link_training(dp,
 			dp->link_train.training_lane[lane], lane);
+	}
 
 	retval = drm_dp_dpcd_write(&dp->aux, DP_TRAINING_LANE0_SET,
 				   dp->link_train.training_lane, lane_count);
 	if (retval < 0)
 		return retval;
 
+	pr_info("[%s : %d] set training_lane %x %x %x %x\n",
+		__func__, __LINE__,
+		dp->link_train.training_lane[0],
+		dp->link_train.training_lane[1],
+		dp->link_train.training_lane[2],
+		dp->link_train.training_lane[3]);
 	return 0;
 }
 
@@ -577,6 +605,7 @@ static void analogix_dp_get_max_rx_bandwidth(struct analogix_dp_device *dp,
 	 * For DP rev.1.2, Maximum link rate of Main Link lanes
 	 * 0x06 = 1.62 Gbps, 0x0a = 2.7 Gbps, 0x14 = 5.4Gbps
 	 */
+
 	drm_dp_dpcd_readb(&dp->aux, DP_MAX_LINK_RATE, &data);
 	*bandwidth = data;
 }
@@ -669,6 +698,82 @@ static int analogix_dp_sw_link_training(struct analogix_dp_device *dp)
 	return retval;
 }
 
+static int analogix_dp_full_time_link_train(struct analogix_dp_device *dp,
+					    u32 count, u32 bwtype)
+{
+	analogix_dp_init_training(dp, count, bwtype);
+	return analogix_dp_sw_link_training(dp);
+}
+
+static int analogix_dp_fast_link_train(struct analogix_dp_device *dp)
+{
+	int lane;
+	int pll_tries;
+#ifdef FAST_LINK_VERIFICATION
+	u8 link_align, link_status[2];
+	int retval;
+#endif
+
+	pr_info("[%s : %d] fast training\n", __func__, __LINE__);
+
+	analogix_dp_reset_macro(dp);
+
+	analogix_dp_set_link_bandwidth(dp, dp->link_train.link_rate);
+	analogix_dp_set_lane_count(dp, dp->link_train.lane_count);
+
+	for (lane = 0; lane < dp->link_train.lane_count; lane++) {
+		analogix_dp_set_lane_link_training(dp,
+			dp->link_train.training_lane[lane], lane);
+	}
+
+	pll_tries = 0;
+	while (analogix_dp_get_pll_lock_status(dp) == PLL_UNLOCKED) {
+		if (pll_tries == DP_TIMEOUT_LOOP_COUNT) {
+			dev_err(dp->dev, "Wait for PLL lock timed out\n");
+			return -ETIMEDOUT;
+		}
+
+		pll_tries++;
+		usleep_range(90, 120);
+	}
+
+	/* source Set training pattern 1 */
+	analogix_dp_set_training_pattern(dp, TRAINING_PTN1);
+	usleep_range(600, 700);
+
+	analogix_dp_set_training_pattern(dp, TRAINING_PTN2);
+	usleep_range(600, 700);
+
+	/* TODO: enhanced_mode?*/
+	analogix_dp_set_training_pattern(dp, DP_NONE);
+
+#ifdef FAST_LINK_VERIFICATION
+	retval = drm_dp_dpcd_readb(&dp->aux, DP_LANE_ALIGN_STATUS_UPDATED,
+				   &link_align);
+	if (retval < 0)
+		return retval;
+
+	retval = drm_dp_dpcd_read(&dp->aux, DP_LANE0_1_STATUS, link_status, 2);
+	if (retval < 0)
+		return retval;
+
+	if (analogix_dp_clock_recovery_ok(link_status, dp->link_train.lane_count)) {
+		pr_info("[%s: %d] link_status %x %x\n",
+			__func__, __LINE__, link_status[0], link_status[1]);
+		analogix_dp_reduce_link_rate(dp);
+		return -EIO;
+	}
+
+	if (analogix_dp_channel_eq_ok(link_status, link_align, dp->link_train.lane_count)) {
+		pr_info("[%s: %d] link_align =%d\n", __func__, __LINE__, link_align);
+		analogix_dp_reduce_link_rate(dp);
+		return -EIO;
+	}
+#endif
+
+	return 0;
+}
+
 static int analogix_dp_set_link_train(struct analogix_dp_device *dp,
 				      u32 count, u32 bwtype)
 {
@@ -676,12 +781,15 @@ static int analogix_dp_set_link_train(struct analogix_dp_device *dp,
 	int retval;
 
 	for (i = 0; i < DP_TIMEOUT_LOOP_COUNT; i++) {
-		analogix_dp_init_training(dp, count, bwtype);
-		retval = analogix_dp_sw_link_training(dp);
-		if (retval == 0)
+		if (dp->fast_train_support)
+			retval = analogix_dp_fast_link_train(dp);
+		else
+			retval = analogix_dp_full_time_link_train(dp, count,
+								  bwtype);
+		if (retval == 0) {
 			break;
-
-		usleep_range(100, 110);
+		}
+		usleep_range(1000, 1100);
 	}
 
 	return retval;
@@ -777,6 +885,7 @@ static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
 	irqreturn_t ret = IRQ_NONE;
 	enum dp_irq_type irq_type;
 
+	pr_info("[%s : %d]\n", __func__, __LINE__);
 	irq_type = analogix_dp_get_irq_type(dp);
 	if (irq_type != DP_IRQ_TYPE_UNKNOWN) {
 		analogix_dp_mute_hpd_interrupt(dp);
@@ -791,6 +900,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
 	struct analogix_dp_device *dp = arg;
 	enum dp_irq_type irq_type;
 
+	pr_info("[%s : %d]\n", __func__, __LINE__);
 	irq_type = analogix_dp_get_irq_type(dp);
 	if (irq_type & DP_IRQ_TYPE_HP_CABLE_IN ||
 	    irq_type & DP_IRQ_TYPE_HP_CABLE_OUT) {
@@ -816,6 +926,8 @@ static void analogix_dp_commit(struct analogix_dp_device *dp)
 		if (drm_panel_disable(dp->plat_data->panel))
 			DRM_ERROR("failed to disable the panel\n");
 	}
+
+	pr_info("[%s : %d] call set_link_train();\n", __func__, __LINE__);
 
 	ret = analogix_dp_set_link_train(dp, dp->video_info.max_lane_count,
 					 dp->video_info.max_link_rate);
@@ -858,6 +970,8 @@ int analogix_dp_enable_psr(struct device *dev)
 	if (analogix_dp_get_dpms_mode(dp) != DRM_MODE_DPMS_ON)
 		return -EBUSY;
 
+	pr_info("[%s : %d] enable psr\n", __func__, __LINE__);
+
 	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
 	memset(&psr_vsc, 0, sizeof(psr_vsc));
 	psr_vsc.sdp_header.HB0 = 0;
@@ -889,14 +1003,14 @@ int analogix_dp_disable_psr(struct device *dev)
 	if (analogix_dp_get_dpms_mode(dp) != DRM_MODE_DPMS_ON)
 		return -EBUSY;
 
+	pr_info("[%s : %d] disable psr\n", __func__, __LINE__);
+
 	/* Power up the eDP PHY */
 	analogix_dp_set_analog_power_down(dp, POWER_ALL, false);
 
 	ret = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
-	if (ret < 0) {
+	if (ret < 0)
 		dev_err(dp->dev, "Failed to set DP Power0\n");
-	
-	}
 
 	analogix_dp_set_link_train(dp, dp->video_info.max_lane_count,
 				   dp->video_info.max_link_rate);

@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "828ac1d9_0f9cc30b",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-03T04:23:10Z",
+      "side": 1,
+      "message": "Please add vendor information to the match as well.",
+      "revId": "3738dae3f3cc8d198d04965787770fe58b96955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_4fa2cb47",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3425,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-03T04:23:10Z",
+      "side": 1,
+      "message": "The space goes after keyword, before \u0027(\u0027.",
+      "revId": "3738dae3f3cc8d198d04965787770fe58b96955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_2fa5074f",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3426,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-03T04:23:10Z",
+      "side": 1,
+      "message": "Please drop.",
+      "revId": "3738dae3f3cc8d198d04965787770fe58b96955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "828ac1d9_ef9e3f06",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3431,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-03T04:23:10Z",
+      "side": 1,
+      "message": "Please factor out so that we can call it from here and also from mxt_inhibit().",
+      "range": {
+        "startLine": 3427,
+        "startChar": 0,
+        "endLine": 3431,
+        "endChar": 1
+      },
+      "revId": "3738dae3f3cc8d198d04965787770fe58b96955b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

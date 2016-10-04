@@ -104,6 +104,7 @@ struct vop {
 	struct device *dev;
 	struct drm_device *drm_dev;
 	bool is_enabled;
+	bool is_standby;
 
 	struct completion dsp_hold_completion;
 
@@ -550,6 +551,7 @@ static int vop_enable(struct drm_crtc *crtc)
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 0);
+	vop->is_standby = false;
 
 	spin_unlock(&vop->reg_lock);
 
@@ -586,6 +588,9 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 		return;
 
 	rockchip_drm_vop_lock(crtc, true);
+	if (vop->is_standby)
+		rockchip_drm_vop_set_standby(crtc, false);
+
 	/*
 	 * We need to make sure that all windows are disabled before we
 	 * disable that crtc. Otherwise we might try to scan from a destroyed
@@ -617,6 +622,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 1);
+	vop->is_standby = true;
 
 	spin_unlock(&vop->reg_lock);
 
@@ -1097,6 +1103,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 		spin_lock(&vop->reg_lock);
 
 		VOP_CTRL_SET(vop, standby, 1);
+		vop->is_standby = true;
 
 		spin_unlock(&vop->reg_lock);
 
@@ -1155,6 +1162,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
 	VOP_CTRL_SET(vop, standby, 0);
+	vop->is_standby = false;
 	rockchip_drm_vop_lock(crtc, false);
 }
 
@@ -1657,6 +1665,26 @@ out:
 	return ret;
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
+
+void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool enabled)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (!crtc || !vop->is_enabled)
+		return;
+
+	spin_lock(&vop->reg_lock);
+
+	vop->is_standby = enabled;
+	if (enabled)
+		VOP_CTRL_SET(vop, standby, 1);
+	else
+		VOP_CTRL_SET(vop, standby, 0);
+
+	spin_unlock(&vop->reg_lock);
+
+}
+EXPORT_SYMBOL(rockchip_drm_vop_set_standby);
 
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {

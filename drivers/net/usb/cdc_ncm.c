@@ -455,6 +455,30 @@ static int cdc_ncm_init(struct usbnet *dev)
 		return err; /* GET_NTB_PARAMETERS is required */
 	}
 
+	if (ctx->ether_desc) {
+		err = usbnet_get_ethernet_addr(dev,
+					       ctx->ether_desc->iMACAddress);
+		if (err < 0) {
+			dev_dbg(&dev->intf->dev, "invalid iMACAddress\n");
+			return err;
+		}
+		dev_info(&dev->intf->dev, "iMACAddress: %pM\n",
+			 dev->net->dev_addr);
+	} else {
+		err = usbnet_read_cmd(dev, USB_CDC_GET_NET_ADDRESS,
+				      USB_TYPE_CLASS | USB_DIR_IN
+				      | USB_RECIP_INTERFACE,
+				      0, iface_no, dev->net->dev_addr,
+				      dev->net->addr_len);
+		if (err < 0) {
+			dev_dbg(&dev->intf->dev, "GET_NET_ADDRESS failed\n");
+			/* GET_NET_ADDRESS may not be supported; ignore error */
+		} else {
+			dev_info(&dev->intf->dev, "GET_NET_ADDRESS: %pM\n",
+				 dev->net->dev_addr);
+		}
+	}
+
 	/* set CRC Mode */
 	if (cdc_ncm_flags(dev) & USB_CDC_NCM_NCAP_CRC_MODE) {
 		dev_dbg(&dev->intf->dev, "Setting CRC mode off\n");
@@ -825,15 +849,6 @@ int cdc_ncm_bind_common(struct usbnet *dev, struct usb_interface *intf, u8 data_
 
 	usb_set_intfdata(ctx->data, dev);
 	usb_set_intfdata(ctx->control, dev);
-
-	if (ctx->ether_desc) {
-		temp = usbnet_get_ethernet_addr(dev, ctx->ether_desc->iMACAddress);
-		if (temp) {
-			dev_dbg(&intf->dev, "failed to get mac address\n");
-			goto error2;
-		}
-		dev_info(&intf->dev, "MAC-Address: %pM\n", dev->net->dev_addr);
-	}
 
 	/* finish setting up the device specific data */
 	cdc_ncm_setup(dev);

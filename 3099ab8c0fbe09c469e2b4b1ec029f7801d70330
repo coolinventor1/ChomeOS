@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c2c8399b_13bb4cbb",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-04T05:04:41Z",
+      "side": 1,
+      "message": "We get the \"port\" from cdn_dp_connected_port(dp); this function will check lanes from port_0 to port_1. so If port_0 has a Apple Dock(without HDMI cable connected), the DP in port_1 always has no chance to work. is it expected?",
+      "range": {
+        "startLine": 517,
+        "startChar": 30,
+        "endLine": 517,
+        "endChar": 34
+      },
+      "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22c7552e_ee839f3c",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 10

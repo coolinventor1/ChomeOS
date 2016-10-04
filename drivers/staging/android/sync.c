@@ -183,6 +183,9 @@ static void fence_check_cb_func(struct fence *f, struct fence_cb *cb)
 	check = container_of(cb, struct sync_fence_cb, cb);
 	fence = check->fence;
 
+	if (WARN_ON(!fence))
+		return;
+
 	if (atomic_dec_and_test(&fence->status))
 		wake_up_all(&fence->wq);
 }
@@ -531,6 +534,7 @@ static void sync_fence_free(struct kref *kref)
 
 	for (i = 0; i < fence->num_fences; ++i) {
 		fence_remove_callback(fence->cbs[i].sync_pt, &fence->cbs[i].cb);
+		fence->cbs[i].fence = NULL;
 		fence_put(fence->cbs[i].sync_pt);
 	}
 

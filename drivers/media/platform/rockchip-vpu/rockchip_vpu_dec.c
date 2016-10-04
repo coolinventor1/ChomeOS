@@ -703,9 +703,6 @@ static void rockchip_vpu_dec_set_dpb(struct rockchip_vpu_ctx *ctx,
 	DECLARE_BITMAP(new, ARRAY_SIZE(dec_param->dpb)) = { 0, };
 	int i, j;
 
-	BUILD_BUG_ON(ARRAY_SIZE(ctx->run.h264d.dpb) !=
-						ARRAY_SIZE(dec_param->dpb));
-
 	/* Disable all entries by default. */
 	for (j = 0; j < ARRAY_SIZE(ctx->run.h264d.dpb); ++j) {
 		cur_dpb_entry = &ctx->run.h264d.dpb[j];
@@ -810,7 +807,8 @@ static int rockchip_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 		if (ctrl->store)
 			break;
-		rockchip_vpu_dec_set_dpb(ctx, ctrl);
+		if (dev->variant->needs_dpb_map)
+			rockchip_vpu_dec_set_dpb(ctx, ctrl);
 		break;
 
 	default:

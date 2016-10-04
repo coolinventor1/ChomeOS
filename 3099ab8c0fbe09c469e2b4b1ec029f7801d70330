@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "22c7552e_ee839f3c",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-04T00:50:43Z",
+      "side": 1,
+      "message": "need check the lanes count of sink.\nu8 lanes \u003d port-\u003elanes;\nu8 sink_lanes \u003d drm_dp_max_lane_count(dp-\u003edpcd);\n\nlanes \u003d min(lanes, sink_lanes);\n\n\t/* if link training is requested we should perform it always */\n\treturn drm_dp_channel_eq_ok(link_status, lanes);",
+      "range": {
+        "startLine": 607,
+        "startChar": 42,
+        "endLine": 607,
+        "endChar": 54
+      },
+      "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_de1534fc",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 10

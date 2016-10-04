@@ -104,6 +104,29 @@
       "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2c8399b_73860019",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-04T03:11:35Z",
+      "side": 1,
+      "message": "If Apple Dock connect the Type-C to DUT, and then un-plug the HDMI cable, at this case, we should do go to re-training. So I tend to do get sink_count before link status checking.\n\n\n\t} else if (cdn_dp_get_sink_capability(dp, port, \u0026sink_count)){\n\t\tdp-\u003econnected \u003d false;\n\t\tgoto out;\n\t} else if (!cdn_dp_check_link_status(dp)) {\n\t\tret \u003d cdn_dp_train_link(dp);\n\t\tif (ret) {\n\t\t\tDRM_DEV_ERROR(dp-\u003edev, \"Train link failed %d\\n\", ret);\n\t\t\tdp-\u003econnected \u003d false;\n\t\t}\n\t\tgoto out;\n\t}",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 940,
+        "endChar": 2
+      },
+      "revId": "3099ab8c0fbe09c469e2b4b1ec029f7801d70330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

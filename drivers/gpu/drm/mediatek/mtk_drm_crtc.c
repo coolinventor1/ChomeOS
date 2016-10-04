@@ -245,6 +245,9 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
         DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	if (mtk_crtc->pending_needs_vblank) {
+		/* cmdq_vblank_event must be read after cmdq_needs_event */
+		smp_rmb();
+
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->pending_needs_vblank = false;
 	}
@@ -557,10 +560,12 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
 
 		mtk_crtc->event = state->base.event;
-		if (IS_ERR(mtk_crtc->cmdq_client))
+		if (IS_ERR(mtk_crtc->cmdq_client)) {
 			state->base.event = NULL;
-		else
+		} else {
+			smp_wmb();
 			mtk_crtc->pending_needs_vblank = true;
+		}
 	}
 	if (!IS_ERR(mtk_crtc->cmdq_client)) {
 		state->cmdq_handle = cmdq_pkt_create(mtk_crtc->cmdq_client,

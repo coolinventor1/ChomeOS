@@ -104,6 +104,7 @@ struct vop {
 	struct device *dev;
 	struct drm_device *drm_dev;
 	bool is_enabled;
+	bool is_standby;
 
 	struct completion dsp_hold_completion;
 
@@ -127,6 +128,7 @@ struct vop {
 	spinlock_t reg_lock;
 	/* lock vop irq reg */
 	spinlock_t irq_lock;
+	struct mutex vop_lock;
 
 	unsigned int irq;
 
@@ -541,6 +543,7 @@ static int vop_enable(struct drm_crtc *crtc)
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 0);
+	vop->is_standby = false;
 
 	spin_unlock(&vop->reg_lock);
 
@@ -561,6 +564,14 @@ err_put_pm_runtime:
 	return ret;
 }
 
+void rockchip_drm_vop_lock(struct drm_crtc *crtc, bool enable)
+{
+	struct vop *vop = to_vop(crtc);
+
+	enable ? mutex_lock(&vop->vop_lock) : mutex_unlock(&vop->vop_lock);
+}
+EXPORT_SYMBOL(rockchip_drm_vop_lock);
+
 static void vop_crtc_disable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -568,6 +579,10 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 
 	if (!vop->is_enabled)
 		return;
+
+	rockchip_drm_vop_lock(crtc, true);
+	if (vop->is_standby)
+		rockchip_drm_vop_set_standby(crtc, false);
 
 	/*
 	 * We need to make sure that all windows are disabled before we
@@ -600,6 +615,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	spin_lock(&vop->reg_lock);
 
 	VOP_CTRL_SET(vop, standby, 1);
+	vop->is_standby = true;
 
 	spin_unlock(&vop->reg_lock);
 
@@ -620,6 +636,8 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
 	pm_runtime_put(vop->dev);
+
+	rockchip_drm_vop_lock(crtc, false);
 }
 
 static void vop_plane_destroy(struct drm_plane *plane)
@@ -1070,6 +1088,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 		spin_lock(&vop->reg_lock);
 
 		VOP_CTRL_SET(vop, standby, 1);
+		vop->is_standby = true;
 
 		spin_unlock(&vop->reg_lock);
 
@@ -1128,6 +1147,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
 	VOP_CTRL_SET(vop, standby, 0);
+	vop->is_standby = false;
 }
 
 static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
@@ -1620,6 +1640,26 @@ int rockchip_drm_wait_line_flag(struct drm_crtc *crtc, unsigned int line_num,
 }
 EXPORT_SYMBOL(rockchip_drm_wait_line_flag);
 
+void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool enabled)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (!crtc || !vop->is_enabled)
+		return;
+
+	spin_lock(&vop->reg_lock);
+
+	vop->is_standby = enabled;
+	if (enabled)
+		VOP_CTRL_SET(vop, standby, 1);
+	else
+		VOP_CTRL_SET(vop, standby, 0);
+
+	spin_unlock(&vop->reg_lock);
+
+}
+EXPORT_SYMBOL(rockchip_drm_vop_set_standby);
+
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {
 	struct platform_device *pdev = to_platform_device(dev);
@@ -1672,6 +1712,7 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	spin_lock_init(&vop->reg_lock);
 	spin_lock_init(&vop->irq_lock);
+	mutex_init(&vop->vop_lock);
 
 	ret = devm_request_irq(dev, vop->irq, vop_isr,
 			       IRQF_SHARED, dev_name(dev), vop);

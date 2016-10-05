@@ -191,6 +191,30 @@
       "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_7b9a3fc3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T22:17:07Z",
+      "side": 1,
+      "message": "Yesterday, we tested apple dock and Samsung dock, plug/unplug several times, both of these 2 docks can reproduce it.",
+      "parentUuid": "425609ef_0ff74552",
+      "range": {
+        "startLine": 958,
+        "startChar": 2,
+        "endLine": 958,
+        "endChar": 6
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

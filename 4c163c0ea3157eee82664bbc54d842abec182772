@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a5991c_7416be08",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-10-05T02:36:12Z",
+      "side": 1,
+      "message": "do we need to send an event to user space in that case?",
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

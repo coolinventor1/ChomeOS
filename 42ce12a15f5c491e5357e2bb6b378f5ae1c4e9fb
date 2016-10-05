@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f8ac8dc_c43250f3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-10-05T23:31:04Z",
+      "side": 1,
+      "message": "I think this can race with unplug. if cdn_dp_pd_event_work runs before this loop, we have no enabled port, after we exit the loop source_max \u003d 0 and then we will say that any mode is above the max pixel clock.",
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

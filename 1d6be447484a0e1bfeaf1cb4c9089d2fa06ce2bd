@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7f8ac8dc_44d2c0fc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-10-05T22:35:55Z",
+      "side": 1,
+      "message": "We will probably want to change the frequency during disable.\n\nAlso, this is a deadlock, you should never have those by design. You won\u0027t perform scaling, but this thread won\u0027t be doing much else either.",
+      "parentUuid": "425609ef_cf91bd04",
+      "revId": "1d6be447484a0e1bfeaf1cb4c9089d2fa06ce2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828ac1d9_b469711e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 24

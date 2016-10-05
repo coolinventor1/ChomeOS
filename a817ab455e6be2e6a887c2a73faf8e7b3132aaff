@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f3d04bc_1062a4d9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-10-05T18:17:09Z",
+      "side": 1,
+      "message": "for problem 2, i think we also need to modify here:\n\tmutex_lock(\u0026priv-\u003edmc_mutex);\n\tif (event \u003d\u003d DEVFREQ_PRECHANGE) {\n\t\tpriv-\u003edmc_in_process \u003d 1;\n\t} else if (event \u003d\u003d DEVFREQ_POSTCHANGE) {\n\t\tpriv-\u003edmc_in_process \u003d 0;\n\t}\n\tmutex_unlock(\u0026priv-\u003edmc_mutex);\n\tif (event \u003d\u003d DEVFREQ_POSTCHANGE)\n\t\twake_up(\u0026priv-\u003ewait_dmc_queue);",
+      "revId": "a817ab455e6be2e6a887c2a73faf8e7b3132aaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_50582c2d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-10-05T18:17:09Z",
+      "side": 1,
+      "message": "and about the problem 2, i think we can modify it to:\n{\n\tif (!mutex_trylock(\u0026priv-\u003edmc_mutex))\n\t\treturn 1;\n\n\tif (!priv-\u003edmc_in_process)\n\t\treturn 0;\n\n\tmutex_unlock(\u0026priv-\u003edmc_mutex);\n\treturn 1;\n}\nwhat do you think about it?",
+      "revId": "a817ab455e6be2e6a887c2a73faf8e7b3132aaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f3d04bc_302248ab",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 25

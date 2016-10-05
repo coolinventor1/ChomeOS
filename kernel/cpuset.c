@@ -2076,19 +2076,7 @@ static void cpuset_bind(struct cgroup_subsys_state *root_css)
 
 static int cpuset_allow_attach(struct cgroup_taskset *tset)
 {
-	const struct cred *cred = current_cred(), *tcred;
-	struct task_struct *task;
-	struct cgroup_subsys_state *css;
-
-	cgroup_taskset_for_each(task, css, tset) {
-		tcred = __task_cred(task);
-
-		if ((current != task) && !capable(CAP_SYS_ADMIN) &&
-		     cred->euid.val != tcred->uid.val && cred->euid.val != tcred->suid.val)
-			return -EACCES;
-	}
-
-	return 0;
+	return subsys_cgroup_allow_attach(tset);
 }
 
 struct cgroup_subsys cpuset_cgrp_subsys = {

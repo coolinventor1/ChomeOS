@@ -242,6 +242,29 @@
 					bias-disable;
 				};
 			};
+
+			wifi1_0_pins: wifi1_pinmux {
+				mux_1 {
+					pins = "gpio37";
+					output-high;
+					function = "wcss0_dbg16";
+					bias-pull-up;
+					drive-strength = <6>;
+				};
+				mux_2 {
+					pins = "gpio43";
+					function = "wifi_wci1";
+					bias-pull-up;
+					drive-strength = <6>;
+				};
+				mux_3 {
+					pins = "gpio52";
+					output-high;
+					function = "gpio";
+					bias-pull-up;
+					drive-strength = <6>;
+				};
+			};
 		};
 
 		blsp_dma: dma@7884000 {
@@ -438,6 +461,17 @@
 
 		watchdog@b017000 {
 			status = "ok";
+		};
+
+		wifi1: wifi@a800000 {
+			btcoex_support = <0x0>;
+		};
+
+		wifi0: wifi@a000000 {
+			pinctrl-0 = <&wifi1_0_pins>;
+			pinctrl-names = "default";
+			btcoex_support = <0x1>;
+			wlan_btcoex_gpio = <0x34>;
 		};
 
 	};

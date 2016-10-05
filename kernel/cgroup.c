@@ -2758,18 +2758,28 @@ static int cgroup_attach_task(struct cgroup *dst_cgrp,
 
 int subsys_cgroup_allow_attach(struct cgroup_taskset *tset)
 {
-	const struct cred *cred = current_cred(), *tcred;
+	const struct cred *tcred;
 	struct task_struct *task;
 	struct cgroup_subsys_state *css;
+	kuid_t euid;
+	bool may_attach;
 
 	if (capable(CAP_SYS_NICE))
 		return 0;
 
-	cgroup_taskset_for_each(task, css, tset) {
-		tcred = __task_cred(task);
+	euid = current_euid();
 
-		if (current != task && !uid_eq(cred->euid, tcred->uid) &&
-		    !uid_eq(cred->euid, tcred->suid))
+	cgroup_taskset_for_each(task, css, tset) {
+		if (task == current)
+			continue;
+
+		rcu_read_lock();
+		tcred = __task_cred(task);
+		may_attach = uid_eq(euid, tcred->uid) ||
+			     uid_eq(euid, tcred->suid);
+		rcu_read_unlock();
+
+		if (!may_attach)
 			return -EACCES;
 	}
 

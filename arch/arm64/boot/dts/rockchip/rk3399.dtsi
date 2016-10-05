@@ -633,6 +633,8 @@
 		interrupts = <GIC_SPI 68 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi0_clk &spi0_tx &spi0_rx &spi0_cs0>;
+		resets = <&cru SRST_SPI0>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";
@@ -646,6 +648,8 @@
 		interrupts = <GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi1_clk &spi1_tx &spi1_rx &spi1_cs0>;
+		resets = <&cru SRST_SPI1>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";
@@ -659,6 +663,8 @@
 		interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi2_clk &spi2_tx &spi2_rx &spi2_cs0>;
+		resets = <&cru SRST_SPI2>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";
@@ -672,6 +678,8 @@
 		interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi4_clk &spi4_tx &spi4_rx &spi4_cs0>;
+		resets = <&cru SRST_SPI4>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";
@@ -685,6 +693,8 @@
 		interrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi5_clk &spi5_tx &spi5_rx &spi5_cs0>;
+		resets = <&cru SRST_SPI5>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		power-domains = <&power RK3399_PD_SDIOAUDIO>;
@@ -1028,6 +1038,8 @@
 		interrupts = <GIC_SPI 60 IRQ_TYPE_LEVEL_HIGH 0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&spi3_clk &spi3_tx &spi3_rx &spi3_cs0>;
+		resets = <&cru SRST_SPI3>;
+		reset-names = "spi";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";

@@ -1136,6 +1136,45 @@ static void elants_i2c_power_off(void *_data)
 	}
 }
 
+static void elants_regulator_probe(struct device *dev, const char *id)
+{
+	struct regulator_desc *desc;
+	struct regulator_config cfg = { };
+	struct gpio_desc *gpio;
+
+	gpio = devm_gpiod_get(dev, id, GPIOD_OUT_LOW);
+	if (IS_ERR(gpio)) {
+		printk(BIOS_ERR, "Could not find GPIO id %s.\n", id);
+		return;
+	}
+
+	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
+	if (desc == NULL) {
+		dev_err(dev, "Failed to allocate memory for regulator desc.\n");
+		return;
+	}
+
+	desc.name = kstrdup(id, GFP_KERNEL);
+	if (desc.name == NULL) {
+		dev_err(dev, "Failed to allocate supply name.\n");
+		kfree(desc);
+		return;
+	}
+
+	desc.owner = THIS_MODULE;
+	desc.type = REGULATOR_VOLTAGE;
+
+	cfg.dev = dev;
+	cfg.ena_gpio = gpio_offset;
+	cfg.ena_gpio_flags = HIGH/LOW;
+
+	rdev = regulator_register(&desc, &cfg);
+	if (IS_ERR(rdev)) {
+		dev_err(dev, "Failed to register regulator for %s\n", id);
+	} else
+		dev_err(dev, "Regulator register done for %s\n", id);
+}
+
 static int elants_i2c_probe(struct i2c_client *client,
 			    const struct i2c_device_id *id)
 {
@@ -1159,6 +1198,9 @@ static int elants_i2c_probe(struct i2c_client *client,
 
 	ts->client = client;
 	i2c_set_clientdata(client, ts);
+
+	elants_regulator_probe(&client->dev, "vcc33");
+	elants_regulator_probe(&client->dev, "vccio");
 
 	ts->vcc33 = devm_regulator_get(&client->dev, "vcc33");
 	if (IS_ERR(ts->vcc33)) {

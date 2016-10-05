@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3d04bc_d06d3cf9",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-05T18:05:38Z",
+      "side": 1,
+      "message": "Why are you adding braces here? That\u0027s unnecessary patch noise.",
+      "range": {
+        "startLine": 564,
+        "startChar": 42,
+        "endLine": 564,
+        "endChar": 44
+      },
+      "revId": "7cea054464a2ad023724f221e8df2c6b47f6f98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_9077b4c3",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-05T18:05:38Z",
+      "side": 1,
+      "message": "Same; this new blank line is unnecessary noise.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 0
+      },
+      "revId": "7cea054464a2ad023724f221e8df2c6b47f6f98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

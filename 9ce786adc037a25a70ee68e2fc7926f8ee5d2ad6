@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a5991c_dffd0b52",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-05T06:25:06Z",
+      "side": 1,
+      "message": "It looks like the only diff between this and subsys_cgroup_allow_attach is that this adds an exception for  CAP_SYS_ADMIN while subsys_cgroup_allow_attach adds an exception for CAP_SYS_NICE. Is this an intentional difference?",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a5991c_3f2a4fe7",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-05T06:25:06Z",
+      "side": 1,
+      "message": "The docs for __task_cred state:\n\nThe caller must hold the RCU readlock.\n\nThis doesn\u0027t appear to be the case for either this or subsys_cgroup_allow_attach.",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a5991c_bffe3f4e",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-05T06:25:06Z",
+      "side": 1,
+      "message": "This check can be hoisted up (no need to even do the loop in that case).",
+      "range": {
+        "startLine": 2086,
+        "startChar": 27,
+        "endLine": 2086,
+        "endChar": 50
+      },
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a5991c_f4210e5e",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-05T06:25:06Z",
+      "side": 1,
+      "message": "nit: use uid_eq",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

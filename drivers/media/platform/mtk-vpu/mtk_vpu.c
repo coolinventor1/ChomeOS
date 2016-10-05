@@ -347,16 +347,17 @@ int vpu_ipi_send(struct platform_device *pdev,
 		dev_err(vpu->dev, "failed to enable vpu clock\n");
 		return ret;
 	}
-	if (!vpu_running(vpu)) {
-		dev_err(vpu->dev, "vpu_ipi_send: VPU is not running\n");
-		ret = -EINVAL;
-		goto clock_disable;
-	}
 
 	mutex_lock(&vpu->vpu_mutex);
 
 	if (vpu->suspended) {
 		dev_err(vpu->dev, "vpu suspended\n");
+		goto mut_unlock;
+	}
+
+	if (!vpu_running(vpu)) {
+		dev_err(vpu->dev, "vpu_ipi_send: VPU is not running\n");
+		ret = -EINVAL;
 		goto mut_unlock;
 	}
 
@@ -379,8 +380,6 @@ int vpu_ipi_send(struct platform_device *pdev,
 	/* send the command to VPU */
 	vpu_cfg_writel(vpu, 0x1, HOST_TO_VPU);
 
-	mutex_unlock(&vpu->vpu_mutex);
-
 	/* wait for VPU's ACK */
 	timeout = msecs_to_jiffies(IPI_TIMEOUT_MS);
 	ret = wait_event_timeout(vpu->ack_wq, vpu->ipi_id_ack[id], timeout);
@@ -390,15 +389,15 @@ int vpu_ipi_send(struct platform_device *pdev,
 		/* vpu register status */
 		vpu_dump_status(vpu);
 		ret = -EIO;
-		goto clock_disable;
+		goto mut_unlock;
 	}
+	mutex_unlock(&vpu->vpu_mutex);
 	vpu_clock_disable(vpu);
 
 	return 0;
 
 mut_unlock:
 	mutex_unlock(&vpu->vpu_mutex);
-clock_disable:
 	vpu_clock_disable(vpu);
 
 	return ret;

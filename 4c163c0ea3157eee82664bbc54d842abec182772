@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "c293d9d8_db7273a3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T11:35:03Z",
+      "side": 1,
+      "message": "if we include the header, we do not need CL:381200\n#include \u003clinux/hdmi-notifier.h\u003e\n\nhttps://chromium-review.googlesource.com/#/c/381200/",
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_3b419736",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T11:35:03Z",
+      "side": 1,
+      "message": "if with audio playing, and plug or un-plug DP, the system will crash. I think use dp-\u003eactive is better. and add a mutex_lock here.\n-       if (!dp-\u003eencoder.crtc)\n-               return -ENODEV;\n+       mutex_lock(\u0026dp-\u003elock);\n+\n+       if (!dp-\u003eactive)\n+               goto out;",
+      "range": {
+        "startLine": 780,
+        "startChar": 1,
+        "endLine": 781,
+        "endChar": 17
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_5b4e6365",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T11:35:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 807,
+        "startChar": 1,
+        "endLine": 808,
+        "endChar": 9
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_7b4b1f54",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T11:35:03Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 820,
+        "startChar": 1,
+        "endLine": 821,
+        "endChar": 17
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a5991c_7416be08",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 11
@@ -31,6 +117,29 @@
       "side": 1,
       "message": "Yeah, I think we do since this is a transition from connected-\u003edisconnected",
       "parentUuid": "c2a5991c_7416be08",
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_1b44db45",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-05T11:35:03Z",
+      "side": 1,
+      "message": "many warning message, can we just use dev_dbg or dev_warn?",
+      "range": {
+        "startLine": 958,
+        "startChar": 2,
+        "endLine": 958,
+        "endChar": 6
+      },
       "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

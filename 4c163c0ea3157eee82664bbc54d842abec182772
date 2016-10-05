@@ -16,6 +16,24 @@
       "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425609ef_2f3ec913",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-05T11:13:03Z",
+      "side": 1,
+      "message": "Yeah, I think we do since this is a transition from connected-\u003edisconnected",
+      "parentUuid": "c2a5991c_7416be08",
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5f3d04bc_106f448c",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T18:35:49Z",
+      "side": 1,
+      "message": "It looks like Android folks would prefer single CAP_SYS_NICE capability check (you are CCed), I\u0027ll have a followup CL switching to subsys_cgroup_allow_attach().",
+      "parentUuid": "c2a5991c_dffd0b52",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a5991c_3f2a4fe7",
         "filename": "kernel/cpuset.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-05T06:25:06Z",
       "side": 1,
       "message": "The docs for __task_cred state:\n\nThe caller must hold the RCU readlock.\n\nThis doesn\u0027t appear to be the case for either this or subsys_cgroup_allow_attach.",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_b07d183f",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T18:35:49Z",
+      "side": 1,
+      "message": "Right, another CL coming up.",
+      "parentUuid": "c2a5991c_3f2a4fe7",
       "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,24 @@
     },
     {
       "key": {
+        "uuid": "5f3d04bc_3025a86a",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T18:35:49Z",
+      "side": 1,
+      "message": "N/A since we switching to subsys_cgroup_allow_attach()",
+      "parentUuid": "c2a5991c_bffe3f4e",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2a5991c_f4210e5e",
         "filename": "kernel/cpuset.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
       "writtenOn": "2016-10-05T06:25:06Z",
       "side": 1,
       "message": "nit: use uid_eq",
+      "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3d04bc_d00bfcde",
+        "filename": "kernel/cpuset.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-05T18:35:49Z",
+      "side": 1,
+      "message": "N/A since we switching to subsys_cgroup_allow_attach()",
+      "parentUuid": "c2a5991c_f4210e5e",
       "revId": "9ce786adc037a25a70ee68e2fc7926f8ee5d2ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "425609ef_4ff14d5a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-05T15:49:25Z",
+      "side": 1,
+      "message": "I couldn\u0027t actually get audio working. I made the change you suggested, hopefully it works!",
+      "parentUuid": "c293d9d8_3b419736",
+      "range": {
+        "startLine": 780,
+        "startChar": 1,
+        "endLine": 781,
+        "endChar": 17
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_5b4e6365",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 11
@@ -134,6 +158,30 @@
       "writtenOn": "2016-10-05T11:35:03Z",
       "side": 1,
       "message": "many warning message, can we just use dev_dbg or dev_warn?",
+      "range": {
+        "startLine": 958,
+        "startChar": 2,
+        "endLine": 958,
+        "endChar": 6
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425609ef_0ff74552",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-05T15:49:25Z",
+      "side": 1,
+      "message": "Hmm, you shouldn\u0027t be seeing these warning messages. How do you reproduce?",
+      "parentUuid": "c293d9d8_1b44db45",
       "range": {
         "startLine": 958,
         "startChar": 2,

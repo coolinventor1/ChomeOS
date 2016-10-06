@@ -1081,6 +1081,9 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 	if (dp->plat_data->power_on)
 		dp->plat_data->power_on(dp->plat_data);
 
+	if (dp->plat_data->psr_activate)
+		dp->plat_data->psr_activate(bridge);
+
 	phy_power_on(dp->phy);
 	analogix_dp_init_dp(dp);
 	enable_irq(dp->irq);
@@ -1109,6 +1112,9 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 
 	if (dp->plat_data->power_off)
 		dp->plat_data->power_off(dp->plat_data);
+
+	if (dp->plat_data->psr_deactivate)
+		dp->plat_data->psr_deactivate(bridge);
 
 	pm_runtime_put_sync(dp->dev);
 

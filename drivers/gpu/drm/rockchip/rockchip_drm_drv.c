@@ -80,7 +80,6 @@ void rockchip_drm_dma_detach_device(struct drm_device *drm_dev,
 
 void rockchip_drm_enable_dmc(struct rockchip_drm_private *priv)
 {
-	WARN_ON(!mutex_is_locked(&priv->dmc_mutex));
 	if (priv->devfreq_event_dev)
 		devfreq_event_enable_edev(priv->devfreq_event_dev);
 	if (priv->devfreq)
@@ -90,7 +89,6 @@ EXPORT_SYMBOL(rockchip_drm_enable_dmc);
 
 void rockchip_drm_disable_dmc(struct rockchip_drm_private *priv)
 {
-	WARN_ON(!mutex_is_locked(&priv->dmc_mutex));
 	if (priv->devfreq_event_dev)
 		devfreq_event_disable_edev(priv->devfreq_event_dev);
 	if (priv->devfreq)
@@ -106,13 +104,14 @@ static int dmc_notify(struct notifier_block *nb, unsigned long event,
 	priv = container_of(nb, struct rockchip_drm_private, dmc_nb);
 
 	mutex_lock(&priv->dmc_mutex);
-	if (event == DEVFREQ_PRECHANGE) {
+	if (event == DEVFREQ_PRECHANGE)
 		priv->dmc_in_process = 1;
-	} else if (event == DEVFREQ_POSTCHANGE) {
+	else if (event == DEVFREQ_POSTCHANGE)
 		priv->dmc_in_process = 0;
-		wake_up(&priv->wait_dmc_queue);
-	}
+
 	mutex_unlock(&priv->dmc_mutex);
+	if (event == DEVFREQ_POSTCHANGE)
+		wake_up(&priv->wait_dmc_queue);
 
 	return NOTIFY_OK;
 }
@@ -149,6 +148,7 @@ static int rockchip_initialize_devfreq(struct device *dev,
 	}
 
 	priv->dmc_nb.notifier_call = dmc_notify;
+	priv->dmc_nb.priority = 1;
 	ret = devm_devfreq_register_notifier(dev, devfreq, &priv->dmc_nb,
 					     DEVFREQ_TRANSITION_NOTIFIER);
 	if (ret)

@@ -236,7 +236,9 @@ static void wait_for_fences(struct drm_device *dev,
 /* Similar to atomic_dev_and_mutex_lock, but we just test dmc_in_process */
 static int rockchip_test_dmc_and_mutex_lock(struct rockchip_drm_private *priv)
 {
-	mutex_lock(&priv->dmc_mutex);
+	if (!mutex_trylock(&priv->dmc_mutex))
+		return 1;
+
 	if (!priv->dmc_in_process)
 		return 0;
 
@@ -262,16 +264,13 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 			active_changed = true;
 	}
 
+	wait_for_fences(dev, state);
+
 	if (active_changed) {
 		/* Note that this will return holding dmc_mutex */
 		wait_event(priv->wait_dmc_queue,
 			   !rockchip_test_dmc_and_mutex_lock(priv));
-
-		if (num_active_crtcs > 1)
-			rockchip_drm_disable_dmc(priv);
 	}
-
-	wait_for_fences(dev, state);
 
 	/*
 	 * Rockchip crtc support runtime PM, can't update display planes
@@ -304,10 +303,11 @@ rockchip_atomic_commit_complete(struct rockchip_atomic_commit *commit)
 	drm_atomic_helper_cleanup_planes(dev, state);
 
 	if (active_changed) {
+		mutex_unlock(&priv->dmc_mutex);
 		if (num_active_crtcs == 1)
 			rockchip_drm_enable_dmc(priv);
-
-		mutex_unlock(&priv->dmc_mutex);
+		else if (num_active_crtcs > 1)
+			rockchip_drm_disable_dmc(priv);
 	}
 
 	drm_atomic_state_free(state);

@@ -215,6 +215,30 @@
       "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffacf86f_c570facf",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-06T14:52:30Z",
+      "side": 1,
+      "message": "I still can\u0027t reproduce the warning, I\u0027ve tried plugging/unplugging my Apple dongle a bunch of times. Can you please be more specific as to how/why this is happening? I don\u0027t think we should ever get in this state, so I want to get to the bottom of it instead of papering over it",
+      "parentUuid": "c293d9d8_7b9a3fc3",
+      "range": {
+        "startLine": 958,
+        "startChar": 2,
+        "endLine": 958,
+        "endChar": 6
+      },
+      "revId": "4c163c0ea3157eee82664bbc54d842abec182772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

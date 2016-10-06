@@ -50,6 +50,46 @@
       "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_9bdc6b6d",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-06T01:47:49Z",
+      "side": 1,
+      "message": "msg[1] \u003d lanes | SCRAMBLER_EN;",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 16
+      },
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_7bef9f0b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-06T01:47:49Z",
+      "side": 1,
+      "message": "#define SCRAMBLER_EN BIT(4)",
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

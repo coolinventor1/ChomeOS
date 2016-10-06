@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "bf7440be_f6593efe",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_drv.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-10-06T01:35:15Z",
+      "side": 1,
+      "message": "it seems if i add \"priv-\u003edmc_nb.priority \u003d 1;\" here, we can workaround the problem 3. Since the deadlock casue by the devfreq got the pd_lock and try to get the dmc_lock, but vop got the dmc_lock first, and try to get the pd_lock, so dead lock happen. with this change, the devfreq and vop will alway to get the dmc lock first, so can avoid it. But this may be a workaround way, hope somebody can figure out a better way to fix it.",
+      "revId": "a817ab455e6be2e6a887c2a73faf8e7b3132aaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f3d04bc_50582c2d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 25

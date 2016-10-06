@@ -145,7 +145,7 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
 		return ret;
 	}
 
-	return 0;
+	return rockchip_drm_psr_activate(&dp->encoder);
 }
 
 static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
@@ -155,7 +155,7 @@ static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
 	cancel_work_sync(&dp->psr_work);
 	clk_disable_unprepare(dp->pclk);
 
-	return 0;
+	return rockchip_drm_psr_deactivate(&dp->encoder);
 }
 
 static int rockchip_dp_get_modes(struct analogix_dp_plat_data *plat_data,

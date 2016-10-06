@@ -76,6 +76,23 @@
     },
     {
       "key": {
+        "uuid": "bf60c01c_b341f891",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-06T10:52:30Z",
+      "side": 1,
+      "message": "we should add a condition to avoid deadlock here:\n\t\tif (tu_size_reg \u003e 64) {\n\t\t\tret \u003d -EINVAL;\n\t\t\tgoto err_config_video;\n\t\t}",
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c293d9d8_7bef9f0b",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-reg.h",
         "patchSetId": 12

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7440be_734ea03e",
+        "filename": "net/socket.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1117355
+      },
+      "writtenOn": "2016-10-06T00:01:42Z",
+      "side": 1,
+      "message": "Won\u0027t this now return 0 instead of err now?",
+      "revId": "f821946e86d750f7f2ff81e9d5b1ffa07392f555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

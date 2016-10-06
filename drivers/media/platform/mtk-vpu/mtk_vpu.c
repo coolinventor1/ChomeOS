@@ -21,6 +21,7 @@
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
 #include <linux/of_reserved_mem.h>
+#include <linux/uaccess.h>
 #include <linux/sched.h>
 #include <linux/sizes.h>
 
@@ -94,6 +95,7 @@ enum vpu_fw_type {
 struct vpu_mem {
 	void *va;
 	dma_addr_t pa;
+	size_t ext_mem_size;
 };
 
 /**
@@ -225,6 +227,33 @@ struct mtk_vpu {
 	wait_queue_head_t ack_wq;
 	bool ipi_id_ack[IPI_MAX];
 };
+
+static void write_dump_file(char *file_name, void *va, unsigned int sz)
+{
+	mm_segment_t oldfs;
+	struct file *dump_file;
+
+	dump_file = filp_open(file_name, O_RDWR | O_CREAT, 0);
+	if (dump_file == NULL || IS_ERR(dump_file)) {
+		pr_emerg("cannot open dump file %s\n", file_name);
+		return;
+	}
+
+	oldfs = get_fs();
+	set_fs(KERNEL_DS);
+	if (dump_file)
+		dump_file->f_op->write(dump_file, va, sz, &dump_file->f_pos);
+	set_fs(oldfs);
+	filp_close(dump_file, 0);
+}
+
+void vpu_dump_pm(struct mtk_vpu *vpu)
+{
+	write_dump_file("/tmp/mtk_vpu_ptcm_dump",
+			vpu->reg.tcm, VPU_PTCM_SIZE);
+	write_dump_file("/tmp/mtk_vpu_p_ext_mem_dump",
+			vpu->extmem[P_FW].va, vpu->extmem[P_FW].ext_mem_size);
+}
 
 static inline void vpu_cfg_writel(struct mtk_vpu *vpu, u32 val, u32 offset)
 {
@@ -562,6 +591,7 @@ static int load_requested_vpu(struct mtk_vpu *vpu,
 	memcpy(dest, vpu_fw->data, dl_size);
 	/* download to extended memory if need */
 	if (extra_fw_size > 0) {
+		vpu->extmem[fw_type].ext_mem_size = extra_fw_size;
 		dest = vpu->extmem[fw_type].va;
 		dev_dbg(vpu->dev, "download extended memory type %x\n",
 			fw_type);
@@ -729,7 +759,7 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 {
 	char buf[256];
 	unsigned int len;
-	unsigned int running, pc, vpu_to_host, host_to_vpu, wdt;
+	unsigned int running, pc, vpu_to_host, host_to_vpu, wdt, vpu_int;
 	int ret;
 	struct device *dev = file->private_data;
 	struct mtk_vpu *vpu = dev_get_drvdata(dev);
@@ -748,6 +778,11 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 	wdt = vpu_cfg_readl(vpu, VPU_WDT_REG);
 	host_to_vpu = vpu_cfg_readl(vpu, HOST_TO_VPU);
 	vpu_to_host = vpu_cfg_readl(vpu, VPU_TO_HOST);
+	vpu_int = vpu_cfg_readl(vpu, VPU_INT_STATUS);
+
+	/* dump vpu ptcm */
+	vpu_dump_pm(vpu);
+
 	vpu_clock_disable(vpu);
 
 	if (running) {
@@ -756,9 +791,10 @@ static ssize_t vpu_debug_read(struct file *file, char __user *user_buf,
 		"PC: 0x%x\n"
 		"WDT: 0x%x\n"
 		"Host to VPU: 0x%x\n"
-		"VPU to Host: 0x%x\n",
+		"VPU to Host: 0x%x\n"
+		"VPU int: 0x%x\n",
 		vpu->run.fw_ver, pc, wdt,
-		host_to_vpu, vpu_to_host);
+		host_to_vpu, vpu_to_host, vpu_int);
 	} else {
 		len = snprintf(buf, sizeof(buf), "VPU not running\n");
 	}

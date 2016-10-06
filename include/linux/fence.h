@@ -73,6 +73,8 @@ struct fence {
 	struct kref refcount;
 	const struct fence_ops *ops;
 	struct rcu_head rcu;
+	struct work_struct work;
+	struct list_head tmp_cb_list;
 	struct list_head cb_list;
 	spinlock_t *lock;
 	unsigned context, seqno;

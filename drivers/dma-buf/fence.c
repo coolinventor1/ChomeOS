@@ -22,6 +22,7 @@
 #include <linux/export.h>
 #include <linux/atomic.h>
 #include <linux/fence.h>
+#include <linux/delay.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/fence.h>
@@ -52,23 +53,25 @@ unsigned fence_context_alloc(unsigned num)
 EXPORT_SYMBOL(fence_context_alloc);
 
 struct signal_work {
-	struct work_struct work;
-	struct list_head cb_list;
 	struct fence *fence;
 };
 
 static void signal_worker(struct work_struct *work)
 {
-	struct signal_work *sw = container_of(work,
-					      struct signal_work, work);
+	struct fence *fence = container_of(work,
+					      struct fence, work);
 	struct fence_cb *cur, *tmp;
 
-	list_for_each_entry_safe(cur, tmp, &sw->cb_list, node) {
+	/*
+	 * if add some delay here, seems use-after-free error more easy
+	 * to reproduce.
+	 */
+	//udelay(2000);
+	list_for_each_entry_safe(cur, tmp, &fence->tmp_cb_list, node) {
 		list_del_init(&cur->node);
-		cur->func(sw->fence, cur);
+		cur->func(fence, cur);
 	}
-	fence_put(sw->fence);
-	kfree(sw);
+	fence_put(fence);
 }
 
 /**
@@ -85,7 +88,7 @@ static void signal_worker(struct work_struct *work)
  */
 int fence_signal_locked(struct fence *fence)
 {
-	struct signal_work *sw;
+//	struct signal_work *sw;
 	int ret = 0;
 
 	if (WARN_ON(!fence))
@@ -106,13 +109,9 @@ int fence_signal_locked(struct fence *fence)
 	} else
 		trace_fence_signaled(fence);
 
-	sw = kzalloc(sizeof(struct signal_work), GFP_ATOMIC);
-	if (!sw)
-		return -ENOMEM;
-	INIT_WORK(&sw->work, signal_worker);
-	sw->fence = fence_get(fence);
-	list_replace_init(&fence->cb_list, &sw->cb_list);
-	schedule_work(&sw->work);
+	fence_get(fence);
+	list_replace_init(&fence->cb_list, &fence->tmp_cb_list);
+	schedule_work(&fence->work);
 	return ret;
 }
 EXPORT_SYMBOL(fence_signal_locked);
@@ -327,6 +326,20 @@ fence_remove_callback(struct fence *fence, struct fence_cb *cb)
 	unsigned long flags;
 	bool ret;
 
+	/*
+	 * we would get many warn here if we check the fence work pending.
+	 *
+	 * [  268.600137] [<ffffffc00078453c>] fence_remove_callback+0x3c/0x118
+	 * [  268.606243] [<ffffffc00097b4f8>] sync_fence_free+0x70/0xd4
+	 * [  268.611742] [<ffffffc00097b5ac>] sync_fence_release+0x50/0x60
+	 * [  268.617501] [<ffffffc0003bf0cc>] __fput+0x188/0x2b0
+	 * [  268.622389] [<ffffffc0003bf274>] ____fput+0x20/0x2c
+	 * [  268.627285] [<ffffffc00024e114>] task_work_run+0xec/0x120
+	 * [  268.632699] [<ffffffc000209f00>] do_notify_resume+0x68/0x7c
+	 * [  268.638283] [<ffffffc0002043a8>] work_pending+0x1c/0x20
+	 */
+	//WARN_ON(work_pending(&fence->work));
+	flush_work(&fence->work);
 	spin_lock_irqsave(fence->lock, flags);
 
 	ret = !list_empty(&cb->node);
@@ -557,6 +570,7 @@ fence_init(struct fence *fence, const struct fence_ops *ops,
 	fence->seqno = seqno;
 	fence->flags = 0UL;
 
+	INIT_WORK(&fence->work, signal_worker);
 	trace_fence_init(fence);
 }
 EXPORT_SYMBOL(fence_init);

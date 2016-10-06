@@ -93,7 +93,7 @@ static int smart_ant_get_rf_chains(struct ath10k *ar)
 	case ATH10K_HW_QCA988X:
 		return 3;
 	case ATH10K_HW_QCA4019:
-		return 2;
+		return 1;
 	default:
 		ath10k_warn(ar, "SA is not supported for this chip yet!\n");
 		return 0;

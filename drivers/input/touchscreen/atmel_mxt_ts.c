@@ -459,6 +459,8 @@ struct mxt_data {
 
 	u8 T100_ctrl;
 	bool T100_ctrl_valid;
+	/* Need to enable/disable report on T100 */
+	bool T100_ctrl_report;
 
 	u8 T101_ctrl;
 	bool T101_ctrl_valid;
@@ -3376,7 +3378,7 @@ static void mxt_start(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OPERATIONAL);
-	else
+	else if(data->T100_ctrl_report)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OPERATIONAL);
 }
@@ -3387,7 +3389,7 @@ static void mxt_stop(struct mxt_data *data)
 	if (data->has_T9)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OFF);
-	else
+	else if(data->T100_ctrl_report)
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OFF);
 }
@@ -3717,6 +3719,16 @@ static int mxt_probe(struct i2c_client *client,
 	struct mxt_data *data;
 	unsigned long irqflags;
 	int error;
+	static const struct dmi_system_id dmi_need_deep_sleep[] = {
+		{
+			.ident = "ChromeOS Celes",
+			.matches = {
+				DMI_MATCH(DMI_SYS_VENDOR, "GOOGLE"),
+				DMI_MATCH(DMI_PRODUCT_NAME, "Celes"),
+			},
+		},
+		{ }
+	};
 
 	data = devm_kzalloc(&client->dev, sizeof(struct mxt_data), GFP_KERNEL);
 	if (!data) {
@@ -3800,6 +3812,11 @@ static int mxt_probe(struct i2c_client *client,
 			return error;
 		}
 	}
+
+	if (dmi_check_system(dmi_need_deep_sleep))
+		data->T100_ctrl_report = false;
+	else
+		data->T100_ctrl_report = true;
 
 	error = mxt_power_on(data);
 	if (error)

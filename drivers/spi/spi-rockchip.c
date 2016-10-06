@@ -14,10 +14,12 @@
  */
 
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/dmaengine.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
+#include <linux/reset.h>
 #include <linux/spi/spi.h>
 #include <linux/pm_runtime.h>
 #include <linux/scatterlist.h>
@@ -160,6 +162,7 @@ struct rockchip_spi {
 
 	struct clk *spiclk;
 	struct clk *apb_pclk;
+	struct reset_control *reset;
 
 	void __iomem *regs;
 	/*depth of the FIFO buffer */
@@ -646,6 +649,16 @@ static bool rockchip_spi_can_dma(struct spi_master *master,
 	return (xfer->len > rs->fifo_len);
 }
 
+/**
+ * Reset SPI Controller, reset all spi registers.
+ */
+static void rockchip_spi_reset_controller(struct reset_control *reset)
+{
+	reset_control_assert(reset);
+	usleep_range(10, 20);
+	reset_control_deassert(reset);
+}
+
 static int rockchip_spi_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -667,6 +680,13 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 	rs->regs = devm_ioremap_resource(&pdev->dev, mem);
 	if (IS_ERR(rs->regs)) {
 		ret =  PTR_ERR(rs->regs);
+		goto err_ioremap_resource;
+	}
+
+	rs->reset = devm_reset_control_get(&pdev->dev, "spi");
+	if (IS_ERR(rs->reset)) {
+		ret = PTR_ERR(rs->reset);
+		dev_err(&pdev->dev, "failed to get spi reset: %d\n", ret);
 		goto err_ioremap_resource;
 	}
 
@@ -718,6 +738,8 @@ static int rockchip_spi_probe(struct platform_device *pdev)
 
 	pm_runtime_set_active(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
+
+	rockchip_spi_reset_controller(rs->reset);
 
 	master->auto_runtime_pm = true;
 	master->bus_num = pdev->id;

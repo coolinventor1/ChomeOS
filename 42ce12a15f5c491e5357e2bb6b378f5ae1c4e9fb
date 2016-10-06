@@ -16,6 +16,40 @@
       "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_fb02cfe3",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-06T01:18:43Z",
+      "side": 1,
+      "message": "should reset the dp-\u003elink.rate \u003d 0;\ndp-\u003elink.num_lanes \u003d 0;",
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c293d9d8_1be85b05",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-06T01:18:43Z",
+      "side": 1,
+      "message": "These LANEs_status registers should be reset to 0 once a DP cable is plugged in, but some monitor does not do it, it save the last link training result in the these DPCD register. At this case, drm_dp_channel_eq_ok is not trusty. if we do not do training, we might use num_lanes \u003d 0, system will hang on cdn_dp_set_video_status.\nif (!port || !dp-\u003elink.rate || !dp-\u003elink.num_lanes)\nreturn false;",
+      "revId": "42ce12a15f5c491e5357e2bb6b378f5ae1c4e9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

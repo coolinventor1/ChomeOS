@@ -3039,6 +3039,7 @@ static void mwifiex_unregister_dev(struct mwifiex_adapter *adapter)
 		mwifiex_pcie_delete_txbd_ring(adapter);
 		card->cmdrsp_buf = NULL;
 	}
+	card->adapter = NULL;
 }
 
 static struct mwifiex_if_ops pcie_ops = {

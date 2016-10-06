@@ -1108,9 +1108,12 @@ int xhci_setup_addressable_virt_dev(struct xhci_hcd *xhci, struct usb_device *ud
 	slot_ctx->dev_info |= cpu_to_le32(LAST_CTX(1) | udev->route);
 	switch (udev->speed) {
 	case USB_SPEED_SUPER_PLUS:
+<<<<<<< HEAD   (30792b CHROMIUM: bluetooth: reset advertising intervals)
 		slot_ctx->dev_info |= cpu_to_le32(SLOT_SPEED_SSP);
 		max_packets = MAX_PACKET(512);
 		break;
+=======
+>>>>>>> BRANCH (ed927f CHROMIUM: Revert "proc: revert /proc/<pid>/maps [stack:TID] )
 	case USB_SPEED_SUPER:
 		slot_ctx->dev_info |= cpu_to_le32(SLOT_SPEED_SS);
 		max_packets = MAX_PACKET(512);

@@ -25,7 +25,10 @@
 #include <linux/slab.h>
 #include <linux/wait.h>
 #include <linux/mount.h>
+<<<<<<< HEAD   (30792b CHROMIUM: bluetooth: reset advertising intervals)
 #include <linux/selinux.h>
+=======
+>>>>>>> BRANCH (ed927f CHROMIUM: Revert "proc: revert /proc/<pid>/maps [stack:TID] )
 #include "ecryptfs_kernel.h"
 
 struct ecryptfs_open_req {
@@ -142,6 +145,7 @@ int ecryptfs_privileged_open(struct file **lower_file,
 	req.path.dentry = lower_dentry;
 	req.path.mnt = lower_mnt;
 
+<<<<<<< HEAD   (30792b CHROMIUM: bluetooth: reset advertising intervals)
 	/*
 	 * When SELinux is enabled, force the lower file to be opened by the
 	 * kernel thread.  Otherwise, the lower file will be associated with the
@@ -164,6 +168,18 @@ int ecryptfs_privileged_open(struct file **lower_file,
 			rc = PTR_ERR((*lower_file));
 			goto out;
 		}
+=======
+	/* Corresponding dput() and mntput() are done when the
+	 * lower file is fput() when all eCryptfs files for the inode are
+	 * released. */
+	flags |= IS_RDONLY(d_inode(lower_dentry)) ? O_RDONLY : O_RDWR;
+	(*lower_file) = dentry_open(&req.path, flags, cred);
+	if (!IS_ERR(*lower_file))
+		goto out;
+	if ((flags & O_ACCMODE) == O_RDONLY) {
+		rc = PTR_ERR((*lower_file));
+		goto out;
+>>>>>>> BRANCH (ed927f CHROMIUM: Revert "proc: revert /proc/<pid>/maps [stack:TID] )
 	}
 
 	mutex_lock(&ecryptfs_kthread_ctl.mux);

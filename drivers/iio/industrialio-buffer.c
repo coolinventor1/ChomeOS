@@ -153,7 +153,11 @@ ssize_t iio_buffer_read_first_n_outer(struct file *filp, char __user *buf,
 		ret = rb->access->read_first_n(rb, n, buf);
 		if (ret == 0 && (filp->f_flags & O_NONBLOCK))
 			ret = -EAGAIN;
+<<<<<<< HEAD   (30792b CHROMIUM: bluetooth: reset advertising intervals)
 	} while (ret == 0);
+=======
+	 } while (ret == 0);
+>>>>>>> BRANCH (ed927f CHROMIUM: Revert "proc: revert /proc/<pid>/maps [stack:TID] )
 	remove_wait_queue(&rb->pollq, &wait);
 
 	return ret;

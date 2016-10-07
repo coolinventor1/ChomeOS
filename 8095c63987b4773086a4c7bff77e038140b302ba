@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa690c4_927e7ab2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T17:30:11Z",
+      "side": 1,
+      "message": "Instead of calling these separately, just roll them into power_on and power_off.",
+      "range": {
+        "startLine": 1084,
+        "startChar": 1,
+        "endLine": 1085,
+        "endChar": 38
+      },
+      "revId": "8095c63987b4773086a4c7bff77e038140b302ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -403,6 +403,7 @@ struct mxt_data {
 
 	bool has_T9;
 	bool has_T100;
+	u16 T100_address;
 
 	/* Cached parameters from object table */
 	u16 T5_address;
@@ -499,6 +500,9 @@ struct mxt_data {
 	bool sysfs_group_created;
 	bool power_sysfs_group_merged;
 	bool debugfs_initialized;
+
+//XXX
+bool in_deep_sleep;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -990,6 +994,13 @@ static int __mxt_write_reg(struct i2c_client *client, u16 reg, u16 len,
 	size_t count;
 	int ret;
 
+{
+	// XXX
+	struct mxt_data *data = i2c_get_clientdata(client);
+	if (reg == data->T100_address + MXT_T100_CTRL)
+		dev_err(&client->dev, "XXX %s: writing to T100 ctrl: %d\n",
+			__func__, *(u8 *)val);
+}
 	count = len + 2;
 	buf = kmalloc(count, GFP_KERNEL);
 	if (!buf)
@@ -1055,6 +1066,11 @@ static int mxt_write_obj_instance(struct mxt_data *data, u8 type, u8 instance,
 
 static int mxt_write_object(struct mxt_data *data, u8 type, u8 offset, u8 val)
 {
+
+//XXX
+if (type == MXT_TOUCH_MULTITOUCHSCREEN_T100 && offset == MXT_T100_CTRL)
+dev_err(&data->client->dev, "XXX %s: writing T100 ctrl: %d\n", __func__, val);
+
 	return mxt_write_obj_instance(data, type, 0, offset, val);
 }
 
@@ -1857,6 +1873,7 @@ static int mxt_get_object_table(struct mxt_data *data)
 			data->T100_reportid_max = max_id;
 			data->num_touchids = object->num_report_ids - 2;
 			data->has_T100 = true;
+			data->T100_address = object->start_address; 
 			break;
 		}
 	}
@@ -3372,6 +3389,9 @@ static void mxt_restore_all_regs(struct mxt_data *data)
 			dev_err(dev, "Set T7 to fallbacks failed, %d\n", ret);
 	}
 
+//XXX
+data->in_deep_sleep = false;
+
 	/* Restore the T42 ctrl to before-suspend value */
 	if (data->T42_ctrl_valid) {
 		ret = mxt_set_regs(data, MXT_PROCI_TOUCHSUPPRESSION_T42, 0, 0,
@@ -3403,8 +3423,11 @@ static void mxt_start(struct mxt_data *data)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OPERATIONAL);
 	else
+{
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OPERATIONAL);
+dev_err(&data->client->dev, "XXX %s: T100 is enabled, in deep sleep: %d\n", __func__, data->in_deep_sleep);
+}
 }
 
 static void mxt_stop(struct mxt_data *data)
@@ -3414,8 +3437,12 @@ static void mxt_stop(struct mxt_data *data)
 		mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_CTRL,
 				 MXT_TOUCH_CTRL_OFF);
 	else
+{
 		mxt_write_object(data, MXT_TOUCH_MULTITOUCHSCREEN_T100,
 				 MXT_T100_CTRL, MXT_TOUCH_CTRL_OFF);
+dev_err(&data->client->dev, "XXX %s: T100 is disabled, in deep sleep: %d\n", __func__, data->in_deep_sleep);
+WARN_ON(1);
+}
 }
 
 static int mxt_input_open(struct input_dev *dev)
@@ -3451,6 +3478,9 @@ static int mxt_input_inhibit(struct input_dev *input)
 			   T7_config_deepsleep, 3);
 	if (ret)
 		dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+
+// XXX
+data->in_deep_sleep = true;
 
 	mxt_stop(data);
 
@@ -4002,6 +4032,10 @@ static int __maybe_unused mxt_suspend(struct device *dev)
 			   power_config, 3);
 	if (ret)
 		dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+
+//XXX
+data->in_deep_sleep = !device_may_wakeup(dev);
+
 	/*
 	 *  For tpads, save T42 and T19 ctrl registers if may wakeup,
 	 *  enable large object suppression, and disable button wake.

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf60c01c_b37e18b2",
+        "filename": "drivers/dma-buf/fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-10-07T00:36:07Z",
+      "side": 0,
+      "message": "the fence_get protect the struct fence.\n\nbut cb_list member\u0027s data is on struct sync_fence, they are difference struct",
+      "range": {
+        "startLine": 113,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "bb144ed5a2c4c1ae05bbede2e04bbab68d0badbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf60c01c_937b1cc2",
+        "filename": "drivers/dma-buf/fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-10-07T00:36:07Z",
+      "side": 1,
+      "message": "cur is on struct sync_fence.\nso if we free the struct sync fence, then the cur-\u003efunc is address access, then would get bad address report",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "3d8ffc6a47b71676fc7a3c19b6f7f1e249c0c12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa690c4_3234eefc",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "s/full_time/full/",
+      "range": {
+        "startLine": 657,
+        "startChar": 23,
+        "endLine": 657,
+        "endChar": 32
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_7243d669",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "This type of code is very susceptible to bitrot since it\u0027s not necessarily compiled all of the time (even though you have the #define above).\n\nHow long does the verification take? If it takes long enough that we don\u0027t want to do it, consider using a static const to gate it, so everything is always compiled.",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 29
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_d21e426d",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "ret \u003d readx_poll_timeout(analogix_dp_get_pll_lock_status, dp, status, status \u003d\u003d PLL_UNLOCKED, 120, 120 * DP_TIMEOUT_LOOP_COUNT);",
+      "range": {
+        "startLine": 683,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 2
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_b2545e1e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "Spec says minimum 500us, so can you update to 500, 600?",
+      "range": {
+        "startLine": 696,
+        "startChar": 14,
+        "endLine": 696,
+        "endChar": 17
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_d251e22c",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 699,
+        "startChar": 14,
+        "endLine": 699,
+        "endChar": 17
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_b2437e3e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "How is this related to fast link training?",
+      "range": {
+        "startLine": 917,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 11
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa690c4_127a8a7b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T18:04:40Z",
+      "side": 1,
+      "message": "Also seems unrelated",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 958,
+        "endChar": 11
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

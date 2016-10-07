@@ -22,6 +22,30 @@
       "revId": "da8f1da16ef23443d2e9bc04ee3d99fb1f2a11bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf60c01c_56d212fc",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-10-07T10:49:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fa13f2_1c415547",
+      "range": {
+        "startLine": 850,
+        "startChar": 9,
+        "endLine": 850,
+        "endChar": 30
+      },
+      "revId": "da8f1da16ef23443d2e9bc04ee3d99fb1f2a11bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

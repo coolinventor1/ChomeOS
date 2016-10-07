@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5fed0406_04eae69d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-07T17:48:28Z",
+      "side": 1,
+      "message": "The debug_mask here is just a pointer reference to the module parameter ath10k_debug_mask. Type pointer to constant just make it \"read only\" for ath10k_log_dgb(). As Dmitry pointed out earlier, the permission of ath10k_debug_mask is set to \"0644\", so it can be set on the fly.",
+      "parentUuid": "bf60c01c_36fcb656",
+      "range": {
+        "startLine": 1063,
+        "startChar": 31,
+        "endLine": 1063,
+        "endChar": 32
+      },
+      "revId": "78c9fbe660ebb4d8bbe994387b140fe43012a74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf60c01c_5624d21c",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

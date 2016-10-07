@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa690c4_12b28a9a",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-07T17:32:15Z",
+      "side": 1,
+      "message": "Why do we need any of this here? It\u0027s all called in bridge_enable anyways",
+      "range": {
+        "startLine": 1388,
+        "startChar": 1,
+        "endLine": 1393,
+        "endChar": 26
+      },
+      "revId": "5858829efe5e98debc098d3c36fb9fa77f509c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

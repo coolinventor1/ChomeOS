@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa4d0ca_224f108c",
+        "filename": "kernel/cgroup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1145839
+      },
+      "writtenOn": "2016-10-07T00:28:12Z",
+      "side": 1,
+      "message": "Should this be the cred? (current_cred) not the cred of the task being moved? Or do I have that switched around?",
+      "range": {
+        "startLine": 2774,
+        "startChar": 17,
+        "endLine": 2774,
+        "endChar": 22
+      },
+      "revId": "bd6e8bebebf6b64e3b9906f14aa85874f9fb7a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

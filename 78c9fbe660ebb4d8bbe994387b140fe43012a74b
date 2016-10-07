@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf60c01c_36fcb656",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2016-10-07T15:23:37Z",
+      "side": 1,
+      "message": "Sorry, I think moving debug_mask to struct ar may not be a good idea because debug_mask should also be changed on  the fly. May be we can go back to your export symbol thing?",
+      "parentUuid": "bf60c01c_761f4ece",
+      "range": {
+        "startLine": 1063,
+        "startChar": 31,
+        "endLine": 1063,
+        "endChar": 32
+      },
+      "revId": "78c9fbe660ebb4d8bbe994387b140fe43012a74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf60c01c_5624d21c",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1

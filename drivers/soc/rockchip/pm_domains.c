@@ -109,6 +109,7 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
 					 bool idle)
 {
 	const struct rockchip_domain_info *pd_info = pd->info;
+	struct generic_pm_domain *genpd = &pd->genpd;
 	struct rockchip_pmu *pmu = pd->pmu;
 	unsigned int val;
 
@@ -122,6 +123,11 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
 
 	do {
 		regmap_read(pmu->regmap, pmu->info->ack_offset, &val);
+		if ((val & pd_info->ack_mask) == 0) {
+			dev_dbg(pmu->dev, "failed get ack on domain: '%s'\n",
+				genpd->name);
+			break;
+		}
 	} while ((val & pd_info->ack_mask) != (idle ? pd_info->ack_mask : 0));
 
 	while (rockchip_pmu_domain_is_idle(pd) != idle)

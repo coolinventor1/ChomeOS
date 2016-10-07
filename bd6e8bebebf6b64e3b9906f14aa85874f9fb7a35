@@ -46,6 +46,30 @@
       "revId": "bd6e8bebebf6b64e3b9906f14aa85874f9fb7a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa4d0ca_e24da840",
+        "filename": "kernel/cgroup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1145839
+      },
+      "writtenOn": "2016-10-07T00:57:17Z",
+      "side": 1,
+      "message": "Ok. Thanks for the clarification!",
+      "parentUuid": "3fa4d0ca_82d25c51",
+      "range": {
+        "startLine": 2774,
+        "startChar": 17,
+        "endLine": 2774,
+        "endChar": 22
+      },
+      "revId": "bd6e8bebebf6b64e3b9906f14aa85874f9fb7a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

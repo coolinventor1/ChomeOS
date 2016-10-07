@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3b445a_e3dd8c67",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-07T20:53:09Z",
+      "side": 1,
+      "message": "Why do we need the cast?",
+      "revId": "a1b82426ae80e553e308d17e6373043cade1359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

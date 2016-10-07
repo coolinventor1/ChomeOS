@@ -87,6 +87,24 @@
       "revId": "78c9fbe660ebb4d8bbe994387b140fe43012a74b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fed0406_64f1b258",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2616,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-07T17:58:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf60c01c_5624d21c",
+      "revId": "78c9fbe660ebb4d8bbe994387b140fe43012a74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

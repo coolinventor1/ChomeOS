@@ -457,6 +457,7 @@ static int dwc3_rockchip_resume(struct device *dev)
 	struct dwc3_rockchip *rockchip = dev_get_drvdata(dev);
 
 	rockchip->suspended = false;
+	schedule_work(&rockchip->otg_work);
 
 	return 0;
 }

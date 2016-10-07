@@ -22,6 +22,30 @@
       "revId": "bd6e8bebebf6b64e3b9906f14aa85874f9fb7a35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fa4d0ca_82d25c51",
+        "filename": "kernel/cgroup.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-07T00:55:49Z",
+      "side": 1,
+      "message": "ns_capable(tcred-\u003euser_ns, CAP_SYS_NICE) means that current task has CAP_SYS_NICE in the user namespace of the task we are trying to move. IOW from the point of view of the task that we are trying to move we have enough privileges.",
+      "parentUuid": "3fa4d0ca_224f108c",
+      "range": {
+        "startLine": 2774,
+        "startChar": 17,
+        "endLine": 2774,
+        "endChar": 22
+      },
+      "revId": "bd6e8bebebf6b64e3b9906f14aa85874f9fb7a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5cf8d9_65dbc60f",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T04:10:53Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m afraid this code is completely incorrect.\n\nIt doesn\u0027t have any timeout handling and will just stop the loop in first iteration, if the ACK was not immediately received for (!idle) or print a failure message for first iteration when the ACK was received for (idle).\n\nThe correct way to do this is to replace the whole do {} while loop with a readx_poll_timeout_atomic() and a simple helper that returns a register value.\n\nstatic u32 rockchip_pmu_read_ack(struct rockchip_pmu *pmu)\n{\n\tu32 val \u003d 0;\n\n\tregmap_read(pmu-\u003eregmap, pmu-\u003einfo-\u003eack_offset, \u0026val);\n\treturn val;\n}\n\nstatic int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,\n\t\t\t\t\t bool idle)\n{\n\t/* ... */\n\n\ttarget_ack \u003d idle ? pd_info-\u003eack_mask : 0;\n\tret \u003d readx_poll_timeout_atomic(rockchip_pmu_read_ack, pmu, val,\n\t\t(val \u0026 pd_info-\u003eack_mask) \u003d\u003d target_ack, 0, 10000);\n\tif (ret) {\n\t\tdev_err(pmu-\u003edev, \"failed to get ack on domain \u0027%s\u0027\\n\", genpd-\u003ename);\n\t\treturn ret;\n\t}\n\n\t/* Similar thing for rockchip_pmu_domain_is_idle() here. */\n}",
+      "revId": "7af87201c219aa26509247d995fb1bae86cb98eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fb50443_90753423",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T23:55:35Z",
+      "side": 1,
+      "message": "u32, since we are reading and returning 32-bit registers here, right?",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 10
+      },
+      "revId": "62b5090424b4e1c114adf3d0357f6b2fee849c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb50443_f07ac010",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T23:55:35Z",
+      "side": 1,
+      "message": "Again u32, since we are using this to compare with register value we read.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "62b5090424b4e1c114adf3d0357f6b2fee849c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb50443_d07fbcfe",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T23:55:35Z",
+      "side": 1,
+      "message": "I think we should return an error here. Possibly also undoing the register write before that, if necessary.",
+      "revId": "62b5090424b4e1c114adf3d0357f6b2fee849c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb50443_3085680c",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T23:55:35Z",
+      "side": 1,
+      "message": "We need a timeout handling here too.",
+      "revId": "62b5090424b4e1c114adf3d0357f6b2fee849c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb50443_1082e403",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-08T23:55:35Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "62b5090424b4e1c114adf3d0357f6b2fee849c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "7af87201c219aa26509247d995fb1bae86cb98eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f3b445a_1a01ed6a",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-08T18:32:12Z",
+      "side": 1,
+      "message": "Look like the readx_poll_timeout_atomic() is well used here. thanks.\n\nI got the lots of domains have the error message.\n[    4.233148] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_vopl\u0027\n[    4.253383] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_vopb\u0027\n[    4.263410] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_isp1\u0027\n[    4.273431] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_isp0\u0027\n[    4.283446] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_hdcp\u0027\n[    4.293466] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_gmac\u0027\n[    4.303490] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_rga\u0027\n[    4.313508] rockchip-pm-domain ff310000.power-management:power-controller: failed to get ack on domain \u0027pd_iep\u0027",
+      "parentUuid": "ff5cf8d9_65dbc60f",
+      "revId": "7af87201c219aa26509247d995fb1bae86cb98eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

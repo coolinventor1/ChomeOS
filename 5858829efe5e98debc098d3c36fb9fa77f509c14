@@ -22,6 +22,30 @@
       "revId": "5858829efe5e98debc098d3c36fb9fa77f509c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5cf8d9_05c1b225",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T02:11:49Z",
+      "side": 1,
+      "message": "I have got crash due to operate dp registers without power here, so I added get/put PM here, like other drivers do. But now, I am not enable to reproduce it. I have no idea about what happened to it.\n\nI think we can\u0027t ensure power always on here, so get/put PM here could make it safer.",
+      "parentUuid": "3fa690c4_12b28a9a",
+      "range": {
+        "startLine": 1388,
+        "startChar": 1,
+        "endLine": 1393,
+        "endChar": 26
+      },
+      "revId": "5858829efe5e98debc098d3c36fb9fa77f509c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

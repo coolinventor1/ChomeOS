@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff5cf8d9_a523fe14",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa690c4_3234eefc",
+      "range": {
+        "startLine": 657,
+        "startChar": 23,
+        "endLine": 657,
+        "endChar": 32
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa690c4_7243d669",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2016-10-07T18:04:40Z",
       "side": 1,
       "message": "This type of code is very susceptible to bitrot since it\u0027s not necessarily compiled all of the time (even though you have the #define above).\n\nHow long does the verification take? If it takes long enough that we don\u0027t want to do it, consider using a static const to gate it, so everything is always compiled.",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 668,
+        "endChar": 29
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5cf8d9_e5001669",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "Verification takes about 400us, and it takes 1240us to fast train without verification.\n\nI think it\u0027s long enough, I would remain these verification code, and short-circuits it using static const.",
+      "parentUuid": "3fa690c4_7243d669",
       "range": {
         "startLine": 668,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ff5cf8d9_85f5a269",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa690c4_d21e426d",
+      "range": {
+        "startLine": 683,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 2
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa690c4_b2545e1e",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2016-10-07T18:04:40Z",
       "side": 1,
       "message": "Spec says minimum 500us, so can you update to 500, 600?",
+      "range": {
+        "startLine": 696,
+        "startChar": 14,
+        "endLine": 696,
+        "endChar": 17
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5cf8d9_a5fa1e57",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa690c4_b2545e1e",
       "range": {
         "startLine": 696,
         "startChar": 14,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ff5cf8d9_45100ab2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa690c4_d251e22c",
+      "range": {
+        "startLine": 699,
+        "startChar": 14,
+        "endLine": 699,
+        "endChar": 17
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa690c4_b2437e3e",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ff5cf8d9_650d069b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "It seams no closely related to fast link training.\nIt should move to \ndrm: bridge/analogix: switch Main-link and eDP PHY when enable/disable psr\n\nI have find this log:\n[  156.770179] end operate PSR\n[  157.216722] Exit PSR...\n[  157.235880] start operate PSR (disable psr)\n[  157.337208] end operate PSR\n[  159.720988] Entry PSR...   (set enable psr, but enable work has not arrived yet)\n[  159.723569] Exit PSR...    (it set disable psr before enable work arrived.)\n[  159.735298] start operate PSR   (this work is called by enable psr, but now dp-\u003epsr_state have been overwritten to disable. So it would run disable psr again)\n[  159.743975] end operate PSR\n[  160.722987] Entry PSR...\n[  160.735064] start operate PSR\n[  160.768591] end operate PSR\n\nThe second disable psr would call fast training when Main-Link was working, and it would make display abnormal.\n\nI try to ignore the case that raw psr_state equal to dp-\u003epsr_state to avoid abnormal training.",
+      "parentUuid": "3fa690c4_b2437e3e",
+      "range": {
+        "startLine": 917,
+        "startChar": 0,
+        "endLine": 920,
+        "endChar": 11
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa690c4_127a8a7b",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -151,6 +295,30 @@
       "writtenOn": "2016-10-07T18:04:40Z",
       "side": 1,
       "message": "Also seems unrelated",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 958,
+        "endChar": 11
+      },
+      "revId": "c825b9b0890f9e02ef3bbac582f065db2d3e898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5cf8d9_050a1284",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-08T09:51:44Z",
+      "side": 1,
+      "message": "the same to above.",
+      "parentUuid": "3fa690c4_127a8a7b",
       "range": {
         "startLine": 956,
         "startChar": 0,

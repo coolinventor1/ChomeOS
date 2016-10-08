@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f3b445a_d4b35c52",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-10-08T00:12:32Z",
+      "side": 1,
+      "message": "Is this correct? Can there be able delay between writing the request to the register and the ack?",
+      "revId": "72f0d6124aa8b8295ab0fd66493c745e87fc6b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

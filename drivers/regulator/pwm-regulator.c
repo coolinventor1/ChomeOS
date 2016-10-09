@@ -260,6 +260,8 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	int orig_uV = pwm_regulator_get_voltage(rdev);
 	int uV = orig_uV;
 	int ret;
+	ktime_t start_time, finish_time;
+	u64 start_clock, finish_clock;
 
 	/* If we're rising or we're falling but don't need to slow; easy */
 	if (req_min_uV >= uV || !safe_fall_percent)
@@ -284,7 +286,21 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 			return ret;
 		}
 
+		start_time = ktime_get();
+		start_clock = sched_clock();
 		usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+		finish_time = ktime_get();
+		finish_clock = sched_clock();
+
+		pr_info("%s: delay range=%d~%d, actul(ktime)=%llu, actul(sched)=%llu,\n",
+			 __func__, delay, delay+DIV_ROUND_UP(delay, 10),
+			(ktime_to_ns(finish_time)-ktime_to_ns(start_time)) / 1000,
+			(finish_clock-start_clock)/1000);
+		if ((ktime_to_ns(finish_time)-ktime_to_ns(start_time) / 1000) < delay)
+			pr_info("wxt:usleep_range has the issue with ktime!!!!!!\n");
+		if ((finish_clock-start_clock)/1000 < delay)
+			pr_info("wxt:usleep_range has the issue with sched!!!!!!\n");
+
 		uV = next_uV;
 	}
 

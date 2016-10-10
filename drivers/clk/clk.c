@@ -2019,10 +2019,47 @@ static void clk_summary_show_subtree(struct seq_file *s, struct clk_core *c,
 		clk_summary_show_subtree(s, child, level + 1);
 }
 
+#include <linux/delay.h>
+#include <linux/kthread.h>
+#include <linux/sched.h>
+static int usleep_test_task(void *data)
+{
+	atomic_t *done = data;
+	ktime_t start, end;
+
+	start = ktime_get();
+	usleep_range(50000, 100000);
+	end = ktime_get();
+	pr_info("Requested 50000 - 100000 us.  Actually slept for %llu us\n",
+		(unsigned long long)ktime_to_us(ktime_sub(end, start)));
+	atomic_set(done, 1);
+
+	return 0;
+}
+
+static void run_usleep_test(void)
+{
+	struct task_struct *t;
+	atomic_t done;
+
+	atomic_set(&done, 0);
+
+	t = kthread_run(usleep_test_task, &done, "usleep_test_task");
+	while (!atomic_read(&done)) {
+		wake_up_process(t);
+		udelay(1000);
+	}
+	kthread_stop(t);
+	pr_info("All done with test\n");
+}
+
 static int clk_summary_show(struct seq_file *s, void *data)
 {
 	struct clk_core *c;
 	struct hlist_head **lists = (struct hlist_head **)s->private;
+
+	/* Why here?  No good reason; just was a place to put it */
+	run_usleep_test();
 
 	seq_puts(s, "   clock                         enable_cnt  prepare_cnt        rate   accuracy   phase\n");
 	seq_puts(s, "----------------------------------------------------------------------------------------\n");

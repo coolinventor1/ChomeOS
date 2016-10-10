@@ -16,6 +16,24 @@
       "revId": "be75d9573ed84bf31e443328a01b40b3f10bc956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fd3f097_4d2a0d98",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-10T21:55:08Z",
+      "side": 0,
+      "message": "Well, this will make the warning go away, but I think we should also think about user. If I am configuring my kernel and presented with an option \"ChromeOS EC Sensors Core\" my reaction is ¯\\_(ツ)_/¯ and if I say \"No\" then I will not be even presented with prompt for say light and proximity sensor (which makes much more sense to me and which I will better idea how to answer).\n\nSo I think either \"if\" or adding \"depends on SYSFS \u0026\u0026 MFD_CROS_EC\" to \"real\" drivers and continue \"select\"ing core is better option.",
+      "parentUuid": "3fd3f097_679a92c3",
+      "revId": "be75d9573ed84bf31e443328a01b40b3f10bc956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

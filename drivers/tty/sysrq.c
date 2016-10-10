@@ -19,6 +19,7 @@
 #include <linux/interrupt.h>
 #include <linux/mm.h>
 #include <linux/fs.h>
+#include <linux/irqflags.h>
 #include <linux/mount.h>
 #include <linux/kdev_t.h>
 #include <linux/major.h>
@@ -133,6 +134,10 @@ static struct sysrq_key_op sysrq_unraw_op = {
 static void sysrq_handle_crash(int key)
 {
 	char *killer = NULL;
+
+	local_irq_disable();
+	while (1)
+		;
 
 	panic_on_oops = 1;	/* force panic */
 	wmb();

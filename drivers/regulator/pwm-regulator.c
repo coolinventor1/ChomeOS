@@ -14,6 +14,7 @@
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/err.h>
+#include <linux/delay.h>
 #include <linux/regulator/driver.h>
 #include <linux/regulator/machine.h>
 #include <linux/regulator/of_regulator.h>
@@ -245,7 +246,7 @@ static int _pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	if ((delay == 0) || !pwm_regulator_is_enabled(rdev))
 		return 0;
 
-	usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+	udelay(delay);
 
 	return 0;
 }
@@ -284,7 +285,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 			return ret;
 		}
 
-		usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+		udelay(delay);
 		uV = next_uV;
 	}
 

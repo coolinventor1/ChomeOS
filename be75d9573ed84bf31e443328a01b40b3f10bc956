@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fd3f097_679a92c3",
+        "filename": "drivers/iio/common/cros_ec_sensors/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-10-10T19:12:23Z",
+      "side": 0,
+      "message": "Instead of submenu, if we change \n\u0027select IIO_CROS_EC_SENSORS_CORE\u0027 into\n\u0027depends on IIO_CROS_EC_SENSORS_CORE\u0027, won\u0027t the  warning go away?",
+      "revId": "be75d9573ed84bf31e443328a01b40b3f10bc956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -58,11 +58,21 @@ int rockchip_panic_notify(struct notifier_block *nb, unsigned long event,
 		/* Try to read a bunch of times if CPU is actually running */
 		for (j = 0; j < NUM_CPU_SAMPLES &&
 			    printed < NUM_SAMPLES_TO_PRINT; j++) {
+			u32 lo = readl_relaxed(rockchip_cpu_debug[i] +
+					       CPU_EDPCSR_LO);
+			u32 hi = readl_relaxed(rockchip_cpu_debug[i] +
+					       CPU_EDPCSR_HI);
 
-			dbgpcsr = ((u64)readl_relaxed(rockchip_cpu_debug[i] +
-						      CPU_EDPCSR_LO)) |
-				  ((u64)readl_relaxed(rockchip_cpu_debug[i] +
-						      CPU_EDPCSR_HI) << 32);
+			/*
+			 * Spoof the upper half if the hardware isn't providing
+			 * anything useful.  So if the CPU is stuck in kernel
+			 * code, we will have a better chance of getting
+			 * symbols below.
+			 */
+			if (!hi)
+				hi = (u64)&rockchip_panic_notify >> 32;
+
+			dbgpcsr = ((u64)hi << 32) | lo;
 
 			/* NOTE: no offset on ARMv8; see DBGDEVID1.PCSROffset */
 			pc = (void *)(dbgpcsr & ~1);

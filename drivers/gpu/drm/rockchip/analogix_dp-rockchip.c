@@ -225,6 +225,31 @@ static void rockchip_dp_drm_encoder_nop(struct drm_encoder *encoder)
 	/* do nothing */
 }
 
+static int crtc_endpoint_id(struct device_node *node,
+			    struct drm_crtc *crtc)
+{
+	struct device_node *ep;
+	struct device_node *port;
+	struct of_endpoint endpoint;
+	int ret;
+
+	if (!node || !crtc)
+		return -EINVAL;
+
+	for_each_endpoint_of_node(node, ep) {
+		port = of_graph_get_remote_port(ep);
+		of_node_put(port);
+		if (port == crtc->port) {
+			ret = of_graph_parse_endpoint(ep, &endpoint);
+			of_node_put(ep);
+			return endpoint.id;
+		}
+	}
+
+	return -EINVAL;
+}
+
+
 static int
 rockchip_dp_drm_encoder_atomic_check(struct drm_encoder *encoder,
 				      struct drm_crtc_state *crtc_state,
@@ -235,17 +260,21 @@ rockchip_dp_drm_encoder_atomic_check(struct drm_encoder *encoder,
 	int ret;
 
 	/*
+	 * The encoder isn't active at atomic_check time so we can't use
+	 * drm_of_encoder_active_endpoint_id here. Instead we have to look at
+	 * the crtc in crtc_state to determine the endpoint.
+	 */
+	ret = crtc_endpoint_id(dp->dev->of_node, crtc_state->crtc);
+	if (ret < 0)
+		return 0;
+
+	/*
 	 * The hardware IC designed that VOP must output the RGB10 video
 	 * format to eDP contoller, and if eDP panel only support RGB8,
 	 * then eDP contoller should cut down the video data, not via VOP
 	 * contoller, that's why we need to hardcode the VOP output mode
 	 * to RGA10 here.
 	 */
-
-	ret = drm_of_encoder_active_endpoint_id(dp->dev->of_node, encoder);
-	if (ret < 0)
-		return 0;
-
 	switch (dp->data->chip_type) {
 	case RK3399_EDP:
 		/*

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f1e2c18_59be47a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-11T09:34:27Z",
+      "side": 1,
+      "message": "recover ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "64cf2343fdea283366151e78d00ad6fa2efe5729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f1e2c18_b9e95bab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-11T09:34:27Z",
+      "side": 1,
+      "message": "likely not to \"contain\", maybe \"read\" ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "64cf2343fdea283366151e78d00ad6fa2efe5729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f1e2c18_99ee1faf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-11T09:34:27Z",
+      "side": 1,
+      "message": "you are missing the BUG\u003d / TEST\u003d\n(and thus likely skipped the pre-submit check, please don\u0027t)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "64cf2343fdea283366151e78d00ad6fa2efe5729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f1e2c18_f9e3d3c4",
+        "filename": "drivers/gpu/drm/imx/dw_hdmi-imx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-11T09:34:27Z",
+      "side": 1,
+      "message": "that\u0027s an implicit memcpy ?\nPlease do a real memcpy() if that\u0027s what you want to do.",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 65
+      },
+      "revId": "64cf2343fdea283366151e78d00ad6fa2efe5729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

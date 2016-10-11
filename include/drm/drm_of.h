@@ -15,6 +15,9 @@ extern uint32_t drm_of_find_possible_crtcs(struct drm_device *dev,
 extern int drm_of_component_probe(struct device *dev,
 				  int (*compare_of)(struct device *, void *),
 				  const struct component_master_ops *m_ops);
+extern int drm_of_crtc_endpoint(struct device_node *node,
+				struct drm_crtc *crtc,
+				struct of_endpoint *endpoint);
 extern int drm_of_encoder_active_endpoint(struct device_node *node,
 					  struct drm_encoder *encoder,
 					  struct of_endpoint *endpoint);
@@ -29,6 +32,13 @@ static inline int
 drm_of_component_probe(struct device *dev,
 		       int (*compare_of)(struct device *, void *),
 		       const struct component_master_ops *m_ops)
+{
+	return -EINVAL;
+}
+
+static inline int drm_of_crtc_endpoint(struct device_node *node,
+				       struct drm_crtc *crtc,
+				       struct of_endpoint *endpoint)
 {
 	return -EINVAL;
 }

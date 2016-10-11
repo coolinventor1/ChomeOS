@@ -22,6 +22,30 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff76b882_aa8b937c",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2016-10-11T21:14:51Z",
+      "side": 0,
+      "message": "There\u0027s a \u0027best_encoder\u0027 field, which refers to the same object as the \u0027encoder\u0027 argument. The problem isn\u0027t that we have the wrong encoder, it\u0027s that the atomic state change hasn\u0027t been applied yet. We\u0027re looking at the current config to try to find out which crtc the encoder will be connected to after the atomic update.\n\nIf we want to avoid duplicating drm_of_encoder_active_endpoint() we could add a drm_of_crtc_endpoint() and make drm_of_encoder_active_endpoint() a wrapper that calls it with encoder-\u003ecrtc. Then use drm_of_crtc_endpoint(crtc_state-\u003ecrtc) here.",
+      "parentUuid": "9f34dcbf_6dc0d191",
+      "range": {
+        "startLine": 245,
+        "startChar": 59,
+        "endLine": 245,
+        "endChar": 66
+      },
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

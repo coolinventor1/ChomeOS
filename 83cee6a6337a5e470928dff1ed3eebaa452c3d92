@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c2d76d5_efd89511",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-12T18:32:05Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7cd81609_317590f0",
+      "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cd81609_d159a48e",
         "filename": "drivers/soc/rockchip/pm_domains.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-12T05:52:47Z",
       "side": 1,
       "message": "This is a bit confusing. We are reading the actual register value to \"target_idle\", while the real target idle value is in \"idle\". Could you rename \"target_idle\" to \"is_idle\"?",
+      "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_2f146db2",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-12T18:32:05Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7cd81609_d159a48e",
       "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

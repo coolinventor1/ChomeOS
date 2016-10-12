@@ -100,6 +100,24 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c693ee5_1a75f988",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-12T17:48:44Z",
+      "side": 0,
+      "message": "I think the least hacky way would be to introduce a enum vop_type to vop_data which we could assign RK3399_VOP_BIG and RK3399_VOP_LITTLE to (along with the appropriate values for other versions). Then add a helper to vop_reg which returns this for a crtc.",
+      "parentUuid": "7c2d76d5_6c115368",
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

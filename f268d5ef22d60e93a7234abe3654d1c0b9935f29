@@ -82,6 +82,24 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_6c115368",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2016-10-12T17:38:00Z",
+      "side": 0,
+      "message": "Or maybe just a helper in rockchip_vop_reg.c that compares vop-\u003edata to \u0026rk3399_vop_big.",
+      "parentUuid": "7c2d76d5_6c94b3f1",
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

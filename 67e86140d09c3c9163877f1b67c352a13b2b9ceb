@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7c2d76d5_afde9dfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-12T18:32:05Z",
+      "side": 1,
+      "message": "Due to will update after sending for upstream.\nAnyware, done now.",
+      "parentUuid": "7cd81609_514ff4c0",
+      "revId": "67e86140d09c3c9163877f1b67c352a13b2b9ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cd81609_91631c3b",
         "filename": "drivers/soc/rockchip/pm_domains.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-12T05:56:47Z",
       "side": 1,
       "message": "This is again confusing. \"target\" means that it\u0027s something we are expecting as the final value, but the code is reading current hardware value to it. Could you rename \"target_on\" to \"is_on\"?",
+      "revId": "67e86140d09c3c9163877f1b67c352a13b2b9ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_8fb2b9dc",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-12T18:32:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7cd81609_91631c3b",
       "revId": "67e86140d09c3c9163877f1b67c352a13b2b9ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

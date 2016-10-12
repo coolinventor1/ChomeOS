@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2d76d5_49fba1a3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-12T16:45:36Z",
+      "side": 1,
+      "message": "This is all bogus, isn\u0027t it? Anyway, I\u0027d suggest you hook into the existing DTS nodes created here:\n\nhttps://chromium-review.googlesource.com/#/c/388809/ [1]\n\nSo, maybe just rebase this change on top of Rajat\u0027s WoWLAN additions? You\u0027re less likely to get things wrong that way, I suppose.\n\n[1] Now that you mention it, I think there\u0027s some more refactoring that should go on in that CL, so we can still share this stuff for Gru/Kevin.",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

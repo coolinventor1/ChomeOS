@@ -94,6 +94,30 @@
       "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_4c28cf88",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-12T17:44:07Z",
+      "side": 1,
+      "message": "Rajat, I was confused. No (immediately actionable) additional comment. We should be landing that soon then.\n\nAmit / Wei-Ning, please just rebase on CL:388809 (which is probably in ToT by the time you wake up tomorrow).",
+      "parentUuid": "7c2d76d5_cc9ddf08",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

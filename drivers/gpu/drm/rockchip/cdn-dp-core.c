@@ -233,10 +233,7 @@ static int cdn_dp_connector_get_modes(struct drm_connector *connector)
 	int ret = 0;
 
 	mutex_lock(&dp->lock);
-	if (WARN_ON(!dp->fw_loaded))
-		goto out;
-
-	edid = drm_do_get_edid(connector, cdn_dp_get_edid_block, dp);
+	edid = dp->edid;
 	if (edid) {
 		DRM_DEV_DEBUG_KMS(dp->dev, "got edid: width[%d] x height[%d]\n",
 				  edid->width_cm, edid->height_cm);
@@ -248,11 +245,9 @@ static int cdn_dp_connector_get_modes(struct drm_connector *connector)
 								edid);
 			drm_edid_to_eld(connector, edid);
 		}
-		kfree(edid);
 	}
-
-out:
 	mutex_unlock(&dp->lock);
+
 	return ret;
 }
 
@@ -386,6 +381,12 @@ static int cdn_dp_get_sink_capability(struct cdn_dp_device *dp,
 			DRM_DEV_ERROR(dp->dev, "Failed to get caps %d\n", ret);
 			return ret;
 		}
+
+		if (dp->edid)
+			kfree(dp->edid);
+		dp->edid = NULL;
+		dp->edid = drm_do_get_edid(&dp->connector,
+					   cdn_dp_get_edid_block, dp);
 		return 0;
 	}
 

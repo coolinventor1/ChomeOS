@@ -46,6 +46,24 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_71bd5880",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-12T06:51:46Z",
+      "side": 0,
+      "message": "Do we even need to use this endpoint ID at all? Couldn\u0027t we just identify the VOP as little or big based on crtc_state-\u003ecrtc directly? I mean, the only place we need \"ret\" is the if below (line 255), so it can be modified to use anything else.",
+      "parentUuid": "ff76b882_aa8b937c",
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

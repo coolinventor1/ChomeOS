@@ -136,6 +136,24 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_4c056fed",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2016-10-12T17:56:27Z",
+      "side": 0,
+      "message": "It depends on both the crtc and the encoder though - inno_hdmi.c always outputs P888, dw_hdmi always outputs AAAA, for example. It looks like this particular quirk is specific to analogix_dp, and it just needs a better way to determine big or little vop.",
+      "parentUuid": "3c693ee5_da6ea1bc",
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

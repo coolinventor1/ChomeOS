@@ -46,6 +46,30 @@
       "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_0c6b7718",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-12T17:19:05Z",
+      "side": 1,
+      "message": "Rajat,\n\nActually, I don\u0027t know what I\u0027m talking about (about the refactoring). Sorry, ignore that.\n\nI meant to comment on your CL, but then I got distracted...I thought you had some of the 8997 node as specific to kevin.dtsi, but most of it\u0027s in -gru.dtsi. So that leaves Amit the flexibility to either assign this to kevin-only or to kevin+gru.",
+      "parentUuid": "7c2d76d5_8997594a",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

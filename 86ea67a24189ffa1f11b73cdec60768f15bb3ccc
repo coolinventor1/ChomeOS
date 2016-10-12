@@ -70,6 +70,30 @@
       "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_cc9ddf08",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-10-12T17:30:42Z",
+      "side": 1,
+      "message": "OK, can you post any comments you have on that CL and I can take care of them. We can submit it so that it makes easy for Amit to take it and add any changes on top of it.\n\nAmit: If these new properties hold good for both kevin and Gru, Then you\u0027d want to add it under \"mvl_wifi: wifi@0,0\" node in rk3399-gru.dtsi. Or if they are only for kevin, add them under mv_wifi node in rk3399-gru.kevin.dtsi.",
+      "parentUuid": "7c2d76d5_0c6b7718",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 46
+      },
+      "revId": "86ea67a24189ffa1f11b73cdec60768f15bb3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -64,6 +64,24 @@
       "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_6c94b3f1",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2016-10-12T17:26:24Z",
+      "side": 0,
+      "message": "Yes, it seems like we could just look at the crtc. We\u0027d have to add something there to distinguish big and little vop - or maybe look at vop-\u003edata-\u003ewin_size (2 for little, 4 for big). I had a hack before that did this, but it felt a bit... hacky.\n\nThere are a few other places where the driver uses drm_of_encoder_active_endpoint_id(), which seem like they could also just look at encoder-\u003ecrtc.\n\nI wasn\u0027t sure if there was some kind of device tree subtlety going on, so I went with a change close to how it worked before.  I can add a vop_is_big() helper that looks at the win_size and rewrite it to use that?",
+      "parentUuid": "7cd81609_71bd5880",
+      "revId": "f268d5ef22d60e93a7234abe3654d1c0b9935f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

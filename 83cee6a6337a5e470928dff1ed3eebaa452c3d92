@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "7cd81609_317590f0",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-12T05:52:47Z",
+      "side": 1,
+      "message": "I looked at this source file a bit more and it looks like we should actually stick to unsigned int instead of u32, as it seems to be the convention in this file. Sorry for earlier confusion.",
+      "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_d159a48e",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-12T05:52:47Z",
+      "side": 1,
+      "message": "This is a bit confusing. We are reading the actual register value to \"target_idle\", while the real target idle value is in \"idle\". Could you rename \"target_idle\" to \"is_idle\"?",
+      "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c547a0d_e63cfecb",
         "filename": "drivers/soc/rockchip/pm_domains.c",
         "patchSetId": 6
@@ -31,6 +65,24 @@
       "side": 1,
       "message": "Sorry, thanks pointing it out.\n\nI\u0027m no sure if this patch will break the rk3288 power domain?",
       "parentUuid": "1c547a0d_e63cfecb",
+      "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_11708cff",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-10-12T05:52:47Z",
+      "side": 1,
+      "message": "I don\u0027t think adding a timeout that is longer than the guaranteed maximum wait time can ever break something (assuming no implementation bugs).",
+      "parentUuid": "ff76b882_326c59fd",
       "revId": "83cee6a6337a5e470928dff1ed3eebaa452c3d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

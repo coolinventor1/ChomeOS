@@ -62,7 +62,6 @@ struct mtk_video_dec_buf {
 	bool	ready_to_display;
 	bool	queued_in_vb2;
 	bool	queued_in_v4l2;
-	bool	lastframe;
 	struct vdec_fb	frame_buffer;
 };
 

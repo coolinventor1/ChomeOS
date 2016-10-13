@@ -36,6 +36,8 @@ const char *pci_power_names[] = {
 };
 EXPORT_SYMBOL_GPL(pci_power_names);
 
+int rockchip_pcie_resume(struct device *dev);
+int rockchip_pcie_suspend(struct device *dev);
 int isa_dma_bridge_buggy;
 EXPORT_SYMBOL(isa_dma_bridge_buggy);
 
@@ -729,6 +731,13 @@ void pci_update_current_state(struct pci_dev *dev, pci_power_t state)
  */
 void pci_power_up(struct pci_dev *dev)
 {
+	/*
+	 * TODO: maybe use platform_pci_set_power_state callback
+	 * to call our suspend/resume func
+	 */
+	if (dev->vendor == 0x17cd)
+		rockchip_pcie_resume(&dev->dev);
+
 	if (platform_pci_power_manageable(dev))
 		platform_pci_set_power_state(dev, PCI_D0);
 
@@ -1994,6 +2003,13 @@ int pci_prepare_to_sleep(struct pci_dev *dev)
 
 	if (error)
 		pci_enable_wake(dev, target_state, false);
+
+	/*
+	 * TODO: maybe use platform_pci_set_power_state callback
+	 * to call our suspend/resume func
+	 */
+	if (dev->vendor == 0x17cd)
+		rockchip_pcie_suspend(&dev->dev);
 
 	return error;
 }

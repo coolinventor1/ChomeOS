@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c1eaaf2_1a8edd2e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-13T20:38:17Z",
+      "side": 1,
+      "message": "Can you just remove all of this code?",
+      "range": {
+        "startLine": 1382,
+        "startChar": 1,
+        "endLine": 1387,
+        "endChar": 26
+      },
+      "revId": "1a27dd88be65a67599b3eae650dcaab79124e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

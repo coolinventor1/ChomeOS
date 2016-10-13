@@ -974,7 +974,6 @@ static void cdn_dp_pd_event_work(struct work_struct *work)
 		}
 		dp->connected = true;
 	} else {
-		WARN(1, "CDN DP in unknown state\n");
 		hpd_event = false;
 	}
 

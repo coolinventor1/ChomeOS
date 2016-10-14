@@ -649,6 +649,10 @@ ap_i2c_mic: &i2c1 {
 
 		interrupt-parent = <&gpio1>;
 		interrupts = <13 IRQ_TYPE_LEVEL_HIGH>;
+
+		clocks = <&cru SCLK_I2S_8CH_OUT>;
+		clock-names = "mclk";
+
 		wakeup-source;
 	};
 };

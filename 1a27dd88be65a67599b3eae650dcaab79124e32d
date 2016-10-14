@@ -22,6 +22,30 @@
       "revId": "1a27dd88be65a67599b3eae650dcaab79124e32d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_f11da8d4",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-10-14T03:07:52Z",
+      "side": 1,
+      "message": "I will try it and test it, phy_power_on() and analogix_dp_init_dp() would be called in bridge_enable().\n\nThanks for you comment.",
+      "parentUuid": "9c1eaaf2_1a8edd2e",
+      "range": {
+        "startLine": 1382,
+        "startChar": 1,
+        "endLine": 1387,
+        "endChar": 26
+      },
+      "revId": "1a27dd88be65a67599b3eae650dcaab79124e32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

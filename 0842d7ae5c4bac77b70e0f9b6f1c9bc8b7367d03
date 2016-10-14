@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb49647_312290c2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-14T10:32:19Z",
+      "side": 1,
+      "message": "Is this debugging or dead code? If it is dead code, please just delete.",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_11114c5e",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-14T10:32:19Z",
+      "side": 1,
+      "message": "Although get_display_buffer do locking. I\u0027m worry that they are not in the same lock section. In order words, they are not atomic.\n\nIs it possible that other clients also call get_display_buffer(), so we set LAST flag to wrong buffer here?\n\nMoreover, is it possible predstbuf become invalid during the release of lock?",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_313d70c6",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-14T10:32:19Z",
+      "side": 1,
+      "message": "|\u003d V4L2_BUF_FLAG_LAST;",
+      "range": {
+        "startLine": 260,
+        "startChar": 24,
+        "endLine": 260,
+        "endChar": 45
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_f122c8aa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-14T10:32:19Z",
+      "side": 1,
+      "message": "IIUC, |flag| is a bit mask, how about test only V4L2_BUF_FLAG_LAST bit?",
+      "range": {
+        "startLine": 473,
+        "startChar": 53,
+        "endLine": 473,
+        "endChar": 74
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_513474df",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-14T10:32:19Z",
+      "side": 1,
+      "message": "how about move this block to line 551?",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

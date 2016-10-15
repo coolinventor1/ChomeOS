@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c821fce_bc6f2918",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-15T02:16:57Z",
+      "side": 1,
+      "message": "I forgive you :)\n\nBut we\u0027ll need to clean this up eventually of course, if we want to use it.",
+      "range": {
+        "startLine": 1130,
+        "startChar": 0,
+        "endLine": 1133,
+        "endChar": 4
+      },
+      "revId": "a6a662a0cdcde209a5a54327cbec09ca4efe32fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c821fce_3c8479a2",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-15T02:16:57Z",
+      "side": 1,
+      "message": "Did you actually need to do this in a set_power_state() hook? Can you just do this all in the platform driver .suspend()/.resume() hooks, or is that too late?",
+      "range": {
+        "startLine": 1267,
+        "startChar": 0,
+        "endLine": 1276,
+        "endChar": 1
+      },
+      "revId": "a6a662a0cdcde209a5a54327cbec09ca4efe32fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

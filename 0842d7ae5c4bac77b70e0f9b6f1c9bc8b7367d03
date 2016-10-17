@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bcf7ee08_ef6f8987",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-17T10:04:40Z",
+      "side": 1,
+      "message": "add BUG\u003dchrome-os-partner:47833 and TEST\u003d",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_f492b64c",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5

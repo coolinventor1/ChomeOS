@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cad5b6a_2e4beb25",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-17T19:57:50Z",
+      "side": 1,
+      "message": "Can you confirm that pinctrl here takes effect?  Last I checked it didn\u0027t.",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 33
+      },
+      "revId": "47300b8313eba19664b9de4a6e5253cc4a57795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

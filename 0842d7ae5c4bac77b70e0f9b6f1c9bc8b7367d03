@@ -300,6 +300,23 @@
     },
     {
       "key": {
+        "uuid": "bcf7ee08_0f24756d",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-17T11:21:54Z",
+      "side": 1,
+      "message": "wrong indentation?",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_74c08623",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5

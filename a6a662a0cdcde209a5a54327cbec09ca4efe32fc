@@ -69,6 +69,30 @@
       "revId": "a6a662a0cdcde209a5a54327cbec09ca4efe32fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_7166d8bc",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-10-17T00:26:10Z",
+      "side": 1,
+      "message": "hi brian, we need to enter l2 after pci-driver.c\u0027s suspend_noirq and exit before pci-driver.c\u0027s resume_noirq...i\u0027ll try it.",
+      "parentUuid": "1cad5b6a_a5a05e77",
+      "range": {
+        "startLine": 1267,
+        "startChar": 0,
+        "endLine": 1276,
+        "endChar": 1
+      },
+      "revId": "a6a662a0cdcde209a5a54327cbec09ca4efe32fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

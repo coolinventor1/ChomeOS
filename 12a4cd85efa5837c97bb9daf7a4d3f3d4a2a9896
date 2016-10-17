@@ -22,6 +22,30 @@
       "revId": "12a4cd85efa5837c97bb9daf7a4d3f3d4a2a9896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cb49647_5408e288",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-17T16:01:40Z",
+      "side": 1,
+      "message": "Sometimes, the DRM will call this mode valid check when connecter is disabled, at this case, DP phy is all disabled, that cause every mode is invalid. So the external panel  will \"disappear\"",
+      "parentUuid": "dcc90346_ebb151e7",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 24
+      },
+      "revId": "12a4cd85efa5837c97bb9daf7a4d3f3d4a2a9896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

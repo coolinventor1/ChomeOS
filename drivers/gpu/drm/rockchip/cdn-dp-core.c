@@ -888,7 +888,7 @@ static int cdn_dp_request_firmware(struct cdn_dp_device *dp)
 
 	while (time_before(jiffies, timeout)) {
 		ret = request_firmware(&dp->fw, CDN_DP_FIRMWARE, dp->dev);
-		if (ret == -ENOENT) {
+		if (ret == -ENOENT || ret == -EAGAIN) {
 			msleep(sleep);
 			sleep *= 2;
 			continue;

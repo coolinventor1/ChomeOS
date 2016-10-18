@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_39c20f22",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_d497b23a",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_312290c2",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -88,6 +106,42 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_79cc8754",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_34ad5e88",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_59c7c330",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_312290c2",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_54a462a1",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_99b07bc5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_54a462a1",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_11114c5e",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -116,6 +188,24 @@
       "writtenOn": "2016-10-14T10:32:19Z",
       "side": 1,
       "message": "Although get_display_buffer do locking. I\u0027m worry that they are not in the same lock section. In order words, they are not atomic.\n\nIs it possible that other clients also call get_display_buffer(), so we set LAST flag to wrong buffer here?\n\nMoreover, is it possible predstbuf become invalid during the release of lock?",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_d92833fb",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "get_display_buffer can be called from work thread and v4l2 kernel thread, but only one of them can be called at the same time",
+      "parentUuid": "7cb49647_11114c5e",
       "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -169,6 +259,54 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_b9ad3f6c",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_313d70c6",
+      "range": {
+        "startLine": 260,
+        "startChar": 24,
+        "endLine": 260,
+        "endChar": 45
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_d9baf3a2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_14aada6f",
+      "range": {
+        "startLine": 260,
+        "startChar": 24,
+        "endLine": 260,
+        "endChar": 45
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_f122c8aa",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -180,6 +318,30 @@
       "writtenOn": "2016-10-14T10:32:19Z",
       "side": 1,
       "message": "IIUC, |flag| is a bit mask, how about test only V4L2_BUF_FLAG_LAST bit?",
+      "range": {
+        "startLine": 473,
+        "startChar": 53,
+        "endLine": 473,
+        "endChar": 74
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_f9b7b7b7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_f122c8aa",
       "range": {
         "startLine": 473,
         "startChar": 53,
@@ -209,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_19e46bc9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_54bd82a9",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_94efeaaa",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -220,6 +400,24 @@
       "writtenOn": "2016-10-17T10:03:24Z",
       "side": 1,
       "message": "remove this. this should succeed",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_39e92fa2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_94efeaaa",
       "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -243,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_39104fc2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "keep this. CMD_START will clear last_buffer_dequeued",
+      "parentUuid": "7cb49647_b4eaee9a",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_513474df",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -260,6 +476,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_59dee3f8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_513474df",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_f4cbd648",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -271,6 +505,24 @@
       "writtenOn": "2016-10-17T10:03:24Z",
       "side": 1,
       "message": "This should succeed.\n\nhttps://linuxtv.org/downloads/v4l-dvb-apis/vidioc-decoder-cmd.html\nWhen the decoder is already stopped, this command does nothing.",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_79e3a7bf",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_f4cbd648",
       "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -300,6 +552,30 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_99d79bd8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_34b6fed3",
+      "range": {
+        "startLine": 578,
+        "startChar": 25,
+        "endLine": 578,
+        "endChar": 26
+      },
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcf7ee08_0f24756d",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -317,6 +593,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_d9d113e3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf7ee08_0f24756d",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_74c08623",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5
@@ -328,6 +622,24 @@
       "writtenOn": "2016-10-17T10:03:24Z",
       "side": 1,
       "message": "The old way of flush can be removed.",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_f9ced73f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-18T03:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb49647_74c08623",
       "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

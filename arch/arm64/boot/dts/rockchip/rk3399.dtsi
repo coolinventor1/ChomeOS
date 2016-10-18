@@ -391,6 +391,8 @@
 			snps,dis_u2_freeclk_exists_quirk;
 			snps,dis_del_phy_power_chg_quirk;
 			snps,usb3-slow-suspend-quirk;
+			snps,dis_u2_susphy_quirk;
+			snps,dis_u3_susphy_quirk;
 			power-domains = <&power RK3399_PD_USB3>;
 			status = "disabled";
 		};
@@ -425,6 +427,8 @@
 			snps,dis_u2_freeclk_exists_quirk;
 			snps,dis_del_phy_power_chg_quirk;
 			snps,usb3-slow-suspend-quirk;
+			snps,dis_u2_susphy_quirk;
+			snps,dis_u3_susphy_quirk;
 			power-domains = <&power RK3399_PD_USB3>;
 			status = "disabled";
 		};

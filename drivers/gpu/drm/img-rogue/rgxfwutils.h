@@ -48,12 +48,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "rgxccb.h"
 #include "devicemem.h"
 #include "device.h"
+#include "pvr_notifier.h"
 #include "pvrsrv.h"
 #include "connection_server.h"
 #include "rgxta3d.h"
 
 #if defined(SUPPORT_TRUSTED_DEVICE)
-#include "physmem_tdmetacode.h"
+#include "physmem_tdfwcode.h"
 #endif
 
 
@@ -73,6 +74,11 @@ static INLINE PVRSRV_ERROR DevmemFwAllocate(PVRSRV_RGXDEV_INFO *psDevInfo,
 	PVRSRV_ERROR eError;
 
 	PVR_DPF_ENTERED;
+
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	uiFlags |= PVRSRV_MEMALLOCFLAG_UNCACHED;
+	uiFlags &= ~PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED);
+#endif
 
 	/* Ensure all RI labels begin 'Fw' for the FW heap. */
 	PVR_ASSERT((pszText != NULL) && (pszText[0] == 'F') && (pszText[1] == 'w'));
@@ -106,6 +112,7 @@ static INLINE PVRSRV_ERROR DevmemFwAllocate(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 static INLINE PVRSRV_ERROR DevmemFwAllocateExportable(PVRSRV_DEVICE_NODE *psDeviceNode,
 													  IMG_DEVMEM_SIZE_T uiSize,
+													  IMG_DEVMEM_ALIGN_T uiAlign,
 													  DEVMEM_FLAGS_T uiFlags,
 									                  IMG_PCHAR pszText,
 													  DEVMEM_MEMDESC **ppsMemDescPtr)
@@ -113,6 +120,11 @@ static INLINE PVRSRV_ERROR DevmemFwAllocateExportable(PVRSRV_DEVICE_NODE *psDevi
 	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *) psDeviceNode->pvDevice;
 	IMG_DEV_VIRTADDR sTmpDevVAddr;
 	PVRSRV_ERROR eError;
+
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	uiFlags |= PVRSRV_MEMALLOCFLAG_UNCACHED;
+	uiFlags &= ~PVRSRV_MEMALLOCFLAG_DEVICE_FLAG(FIRMWARE_CACHED);
+#endif
 
 	PVR_DPF_ENTERED;
 
@@ -122,7 +134,7 @@ static INLINE PVRSRV_ERROR DevmemFwAllocateExportable(PVRSRV_DEVICE_NODE *psDevi
 
 	eError = DevmemAllocateExportable(psDeviceNode,
 									  uiSize,
-									  ROGUE_CACHE_LINE_SIZE,
+									  uiAlign,
 									  uiFlags | PVRSRV_MEMALLOCFLAG_FW_LOCAL,
 									  pszText,
 									  ppsMemDescPtr);
@@ -158,31 +170,36 @@ static INLINE void DevmemFwFree(DEVMEM_MEMDESC *psMemDesc)
 
 #if defined(SUPPORT_TRUSTED_DEVICE)
 static INLINE
-PVRSRV_ERROR DevmemImportTDMetaCode(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                    IMG_UINT32 uiMemAllocFlags,
-                                    DEVMEM_MEMDESC **ppsMemDescPtr)
+PVRSRV_ERROR DevmemImportTDFWCode(PVRSRV_DEVICE_NODE *psDeviceNode,
+                                  IMG_DEVMEM_SIZE_T uiSize,
+                                  PMR_LOG2ALIGN_T uiLog2Align,
+                                  IMG_UINT32 uiMemAllocFlags,
+                                  DEVMEM_MEMDESC **ppsMemDescPtr)
 {
 	PVRSRV_RGXDEV_INFO *psDevInfo = (PVRSRV_RGXDEV_INFO *) psDeviceNode->pvDevice;
-	PMR *psTDMetaCodePMR;
+	PMR *psTDFWCodePMR;
 	IMG_DEV_VIRTADDR sTmpDevVAddr;
 	IMG_DEVMEM_SIZE_T uiMemDescSize;
 	PVRSRV_ERROR eError;
 
-	eError = PhysmemNewTDMetaCodePMR(psDeviceNode,
-	                                 uiMemAllocFlags,
-	                                 &psTDMetaCodePMR);
+	eError = PhysmemNewTDFWCodePMR(psDeviceNode,
+	                               uiSize,
+	                               uiLog2Align,
+	                               uiMemAllocFlags,
+	                               &psTDFWCodePMR);
 	if (eError != PVRSRV_OK)
 	{
-		PVR_DPF((PVR_DBG_ERROR, "PhysmemNewTDMetaCodePMR failed (%u)", eError));
+		PVR_DPF((PVR_DBG_ERROR, "PhysmemNewTDFWCodePMR failed (%u)", eError));
 		goto PMRCreateError;
 	}
 
-	/* NB: TDMetaCodePMR refcount: 1 -> 2 */
+	/* NB: TDFWCodePMR refcount: 1 -> 2 */
 	eError = DevmemLocalImport(psDeviceNode,
-	                           psTDMetaCodePMR,
+	                           psTDFWCodePMR,
 	                           uiMemAllocFlags,
 	                           ppsMemDescPtr,
-	                           &uiMemDescSize);
+	                           &uiMemDescSize,
+				   "TDFWCode");
 	if(eError != PVRSRV_OK)
 	{
 		goto ImportError;
@@ -197,11 +214,11 @@ PVRSRV_ERROR DevmemImportTDMetaCode(PVRSRV_DEVICE_NODE *psDeviceNode,
 		goto MapError;
 	}
 
-	/* NB: TDMetaCodePMR refcount: 2 -> 1
+	/* NB: TDFWCodePMR refcount: 2 -> 1
 	 * The PMR will be unreferenced again (and destroyed) when
 	 * the memdesc tracking it is cleaned up
 	 */
-	PMRUnrefPMR(psTDMetaCodePMR);
+	PMRUnrefPMR(psTDFWCodePMR);
 
 	return PVRSRV_OK;
 
@@ -210,7 +227,7 @@ MapError:
 	psDevInfo->psRGXFWCodeMemDesc = NULL;
 ImportError:
 	/* Unref and destroy the PMR */
-	PMRUnrefPMR(psTDMetaCodePMR);
+	PMRUnrefPMR(psTDFWCodePMR);
 PMRCreateError:
 
 	return eError;
@@ -273,10 +290,11 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE       *psDeviceNode,
                               IMG_UINT32               ui32SignatureChecksBufSize,
                               IMG_UINT32               ui32HWPerfFWBufSizeKB,
                               IMG_UINT64               ui64HWPerfFilter,
-                              IMG_UINT32               ui32RGXFWAlignChecksSize,
+                              IMG_UINT32               ui32RGXFWAlignChecksArrLength,
                               IMG_UINT32               *pui32RGXFWAlignChecks,
                               IMG_UINT32               ui32ConfigFlags,
                               IMG_UINT32               ui32LogType,
+                              RGXFWIF_BIFTILINGMODE    eBifTilingMode,
                               IMG_UINT32               ui32NumTilingCfgs,
                               IMG_UINT32               *pui32BIFTilingXStrides,
                               IMG_UINT32               ui32FilterFlags,
@@ -342,7 +360,7 @@ void RGXUnsetFirmwareAddress(DEVMEM_MEMDESC			*psSrc);
 /*************************************************************************/ /*!
 @Function       FWCommonContextAllocate
 
-@Description    Allocate a FW common coontext. This allocates the HW memory
+@Description    Allocate a FW common context. This allocates the HW memory
                 for the context, the CCB and wires it all together.
 
 @Input          psConnection            Connection this context is being created on
@@ -445,8 +463,7 @@ PVRSRV_ERROR RGXSendCommandWithPowLock(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 
 @Description    Sends a command to a particular DM without honouring
 				pending cache operations or the power lock. 
-                                The function flushes any
-				deferred KCCB commands first.
+                The function flushes any deferred KCCB commands first.
 
 @Input          psDevInfo			Device Info
 @Input          eDM					To which DM the cmd is sent.
@@ -472,6 +489,7 @@ PVRSRV_ERROR RGXSendCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 @Input          eDM					To which DM the cmd is sent.
 @Input          psKCCBCmd			The cmd to send.
 @Input          ui32CmdSize			The cmd size.
+@Input          ui32CacheOpFence	Pending cache op. fence value.
 @Input          bPDumpContinuous
 
 @Return			PVRSRV_ERROR
@@ -480,6 +498,7 @@ PVRSRV_ERROR RGXScheduleCommand(PVRSRV_RGXDEV_INFO 	*psDevInfo,
 								RGXFWIF_DM			eKCCBType,
 								RGXFWIF_KCCB_CMD	*psKCCBCmd,
 								IMG_UINT32			ui32CmdSize,
+								IMG_UINT32			ui32CacheOpFence,
 								IMG_BOOL			bPDumpContinuous);
 
 /*************************************************************************/ /*!
@@ -559,6 +578,34 @@ PVRSRV_ERROR RGXWaitForFWOp(PVRSRV_RGXDEV_INFO	*psDevInfo,
 									PVRSRV_CLIENT_SYNC_PRIM *psSyncPrim,
 									IMG_BOOL	bPDumpContinuous);
 
+/*************************************************************************/ /*!
+@Function       RGXSetPdumpPanicEnable
+
+@Description    Set device PDump Panic enable flag
+
+@Input          psDevInfo       Device Info
+@Input          bEnable         Value to set the flag to
+
+@Return         PVRSRV_ERROR
+*/ /**************************************************************************/
+PVRSRV_ERROR RGXSetPdumpPanicEnable(PVRSRV_RGXDEV_INFO *psDevInfo,
+				IMG_BOOL bEnable);
+
+/*************************************************************************/ /*!
+@Function       RGXSetStateFlags
+
+@Description    Set FW internal state flags.
+
+@Input          psDevInfo       Device Info
+@Input          ui32Config      AppHint config flags
+@Input          bSetNotClear    Set or clear the provided config flags
+
+@Return         PVRSRV_ERROR
+*/ /**************************************************************************/
+PVRSRV_ERROR RGXSetStateFlags(PVRSRV_RGXDEV_INFO *psDevInfo,
+				IMG_UINT32 ui32Config,
+				IMG_BOOL bSetNotClear);
+
 /*!
 ******************************************************************************
 
@@ -574,11 +621,14 @@ PVRSRV_ERROR RGXWaitForFWOp(PVRSRV_RGXDEV_INFO	*psDevInfo,
 
  @Input eDM - Data master, to which the cleanup command should be send
 
+ @Input bPDumpContinuous - PDump continuous flag
+
 ******************************************************************************/
 PVRSRV_ERROR RGXFWRequestCommonContextCleanUp(PVRSRV_DEVICE_NODE *psDeviceNode,
 											  RGX_SERVER_COMMON_CONTEXT *psServerCommonContext,
 											  PVRSRV_CLIENT_SYNC_PRIM *psSyncPrim,
-											  RGXFWIF_DM eDM);
+											  RGXFWIF_DM eDM,
+											  IMG_BOOL bPDumpContinuous);
 
 /*!
 ******************************************************************************
@@ -675,6 +725,82 @@ PVRSRV_ERROR ContextSetPriority(RGX_SERVER_COMMON_CONTEXT *psContext,
 								PVRSRV_RGXDEV_INFO *psDevInfo,
 								IMG_UINT32 ui32Priority,
 								RGXFWIF_DM eDM);
+
+/*!
+******************************************************************************
+
+ @Function				RGXFWSetHCSDeadline
+
+ @Description			Requests the Firmware to set a new Hard Context
+						Switch timeout deadline. Context switches that
+						surpass that deadline cause the system to kill
+						the currently running workloads.
+
+ @Input psDeviceNode	pointer to device node
+
+ @Input ui32HCSDeadlineMs	The deadline in milliseconds.
+ ******************************************************************************/
+PVRSRV_ERROR RGXFWSetHCSDeadline(PVRSRV_RGXDEV_INFO *psDevInfo,
+								IMG_UINT32 ui32HCSDeadlineMs);
+
+/*!
+******************************************************************************
+
+ @Function				RGXFWChangeOSidPriority
+
+ @Description			Requests the Firmware to change the priority of an
+						operating system. Higher priority number equals
+						higher priority on the scheduling system.
+
+ @Input psDeviceNode	pointer to device node
+
+ @Input ui32OSid		The OSid whose priority is to be altered
+
+ @Input ui32Priority	The new priority number for the specified OSid
+ ******************************************************************************/
+PVRSRV_ERROR RGXFWChangeOSidPriority(PVRSRV_RGXDEV_INFO *psDevInfo,
+								IMG_UINT32 ui32OSid,
+								IMG_UINT32 ui32Priority);
+
+/*!
+****************************************************************************
+
+ @Function				RGXFWSetOSIsolationThreshold
+
+ @Description			Requests the Firmware to change the priority
+						threshold of the OS Isolation group. Any OS with a
+						priority higher or equal than the threshold is
+						considered to be belonging to the isolation group.
+
+ @Input psDeviceNode	pointer to device node
+
+ @Input ui32IsolationPriorityThreshold	The new priority threshold
+ ***************************************************************************/
+PVRSRV_ERROR RGXFWSetOSIsolationThreshold(PVRSRV_RGXDEV_INFO *psDevInfo,
+								IMG_UINT32 ui32IsolationPriorityThreshold);
+
+/*!
+****************************************************************************
+
+ @Function				RGXFWSetVMOnlineState
+
+ @Description			Requests the Firmware to change the guest OS Online
+						states. This should be initiated by the VMM when a
+						guest VM comes online or goes offline. If offline,
+						the FW offloads any current resource from that OSID.
+						The request is repeated until the FW has had time to
+						free all the resources or has waited for workloads
+						to finish.
+
+ @Input psDeviceNode	pointer to device node
+
+ @Input ui32OSid		The Guest OSid whose state is being altered
+
+ @Input eOSOnlineState	The new state (Online or Offline)
+ ***************************************************************************/
+PVRSRV_ERROR RGXFWSetVMOnlineState(PVRSRV_RGXDEV_INFO *psDevInfo,
+								IMG_UINT32 ui32OSid,
+								RGXFWIF_OS_STATE_CHANGE eOSOnlineState);
 
 /*!
 ******************************************************************************

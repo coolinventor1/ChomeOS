@@ -293,21 +293,21 @@ static void mtk_mfg_unbind_device_resource(struct mtk_mfg *mfg)
 	pm_runtime_disable(dev);
 }
 
-int MTKMFGBaseInit(struct device *dev)
+struct mtk_mfg *mtk_mfg_create(struct device *dev)
 {
 	int err;
 	struct mtk_mfg *mfg;
 
-	mtk_mfg_debug("MTKMFGBaseInit Begin\n");
+	mtk_mfg_debug("mtk_mfg_create Begin\n");
 
 	mfg = devm_kzalloc(dev, sizeof(*mfg), GFP_KERNEL);
 	if (!mfg)
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 	mfg->dev = dev;
 
 	err = mtk_mfg_bind_device_resource(mfg);
 	if (err != 0)
-		return err;
+		return ERR_PTR(err);
 
 	mutex_init(&mfg->set_power_state);
 
@@ -315,21 +315,17 @@ int MTKMFGBaseInit(struct device *dev)
 	if (err)
 		goto err_unbind_resource;
 
-	dev->platform_data = mfg;
+	mtk_mfg_debug("mtk_mfg_create End\n");
 
-	mtk_mfg_debug("MTKMFGBaseInit End\n");
-
-	return 0;
+	return mfg;
 err_unbind_resource:
 	mtk_mfg_unbind_device_resource(mfg);
 
-	return err;
+	return ERR_PTR(err);
 }
 
-void MTKMFGBaseDeInit(struct device *dev)
+void mtk_mfg_destroy(struct mtk_mfg *mfg)
 {
-	struct mtk_mfg *mfg = dev_get_platdata(dev);
-
 	mtk_mfg_unprepare_clock(mfg);
 
 	mtk_mfg_unbind_device_resource(mfg);

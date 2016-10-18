@@ -68,11 +68,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "tlclient.h"
 #include "client_pvrtl_bridge.h"
+#include "pvrsrv_tlcommon.h"
 
 /* Defines/Constants
  */
 
-#define PVR_CONNECT_NO_FLAGS   0x00U
 #define NO_ACQUIRE             0xffffffffU
 
 /* User-side stream descriptor structure.
@@ -150,7 +150,8 @@ PVRSRV_ERROR TLClientOpenStream(IMG_HANDLE hSrvHandle,
 	                           hTLImportHandle,
 	                           PVRSRV_MEMALLOCFLAG_CPU_READABLE,
 	                           &psSD->psUMmemDesc,
-	                           &uiImportSize);
+	                           &uiImportSize,
+	                           "TLBuffer");
 	PVR_LOGG_IF_ERROR(eError, "DevmemImport", e3);
 
 	/* Now map the memory into the virtual address space of this process. */
@@ -232,6 +233,22 @@ PVRSRV_ERROR TLClientCloseStream(IMG_HANDLE hSrvHandle,
 	return eError;
 }
 
+IMG_INTERNAL
+PVRSRV_ERROR TLClientDiscoverStreams(IMG_HANDLE hSrvHandle,
+		IMG_CHAR *pszNamePattern,
+		IMG_UINT32 *pui32Streams,
+		IMG_UINT32 *pui32NumFound)
+{
+	PVR_ASSERT(hSrvHandle);
+	PVR_ASSERT(pszNamePattern);
+	PVR_ASSERT(pui32NumFound);
+
+	return BridgeTLDiscoverStreams(hSrvHandle,
+	                               pszNamePattern,
+	                               *pui32NumFound,
+	                               pui32Streams,
+	                               pui32NumFound);
+}
 
 IMG_INTERNAL
 PVRSRV_ERROR TLClientAcquireData(IMG_HANDLE hSrvHandle,

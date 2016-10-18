@@ -74,7 +74,7 @@ extern "C" {
  */
 
 #include "rgx_fwif_shared.h"
-/* Required because of RGXFWIF_DEV_VIRTADDR but this header
+/* FIXME required because of RGXFWIF_DEV_VIRTADDR but this header
  * includes a lot of other headers..  RGXFWIF_DEV_VIRTADDR must be moved
  * somewhere else (either img_types.h or a new header) */
 
@@ -138,7 +138,7 @@ void RGXMemSet(const void *hPrivate,
 IMG_INTERNAL
 void RGXCommentLogInit(const void *hPrivate,
                        IMG_CHAR *pszString,
-                       ...) IMG_FORMAT_PRINTF(2, 3);
+                       ...) __printf(2, 3);
 
 /*!
 *******************************************************************************
@@ -157,7 +157,7 @@ void RGXCommentLogInit(const void *hPrivate,
 IMG_INTERNAL
 void RGXErrorLogInit(const void *hPrivate,
                      IMG_CHAR *pszString,
-                     ...) IMG_FORMAT_PRINTF(2, 3);
+                     ...) __printf(2, 3);
 
 
 #if defined (__cplusplus)

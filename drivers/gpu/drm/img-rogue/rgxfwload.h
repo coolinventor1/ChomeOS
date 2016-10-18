@@ -46,6 +46,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "img_defs.h"
 #include "rgxdefs_km.h"
+#include "device_connection.h"
 
 #if defined (__cplusplus)
 extern "C" {
@@ -53,7 +54,7 @@ extern "C" {
 
 struct RGXFW;
 
-IMG_INTERNAL struct RGXFW *RGXLoadFirmware(void);
+IMG_INTERNAL struct RGXFW *RGXLoadFirmware(SHARED_DEV_CONNECTION hServices);
 
 IMG_INTERNAL void RGXUnloadFirmware(struct RGXFW *psRGXFW);
 

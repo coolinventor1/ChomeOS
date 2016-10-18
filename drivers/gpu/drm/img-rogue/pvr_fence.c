@@ -3,6 +3,7 @@
 /*************************************************************************/ /*!
 @File
 @Title          PowerVR Linux fence interface
+@Codingstyle    LinuxKernel
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
 @License        Dual MIT/GPLv2
 
@@ -73,7 +74,7 @@ static inline void
 pvr_fence_sync_value_set(struct pvr_fence *pvr_fence,
 			 enum pvr_fence_sync_val value)
 {
-	*pvr_fence->sync->pui32LinAddr = value;
+	SyncPrimSet(pvr_fence->sync, value);
 }
 
 static void
@@ -89,9 +90,11 @@ pvr_fence_context_fences_dump(struct pvr_fence_context *fctx,
 {
 	struct pvr_fence *pvr_fence;
 	unsigned long flags;
+	u32 sync_addr;
 
 	spin_lock_irqsave(&fctx->list_lock, flags);
 	list_for_each_entry(pvr_fence, &fctx->fence_list, fence_head) {
+		(void)SyncPrimGetFirmwareAddr(pvr_fence->sync, &sync_addr);
 		PVR_DUMPDEBUG_LOG(pfnDumpDebugPrintf, pvDumpDebugFile,
 				  "f %u#%u: (%s%s) Refs = %u, FWAddr = %#08x, Current = %#08x, Next = %#08x, %s %s",
 				  pvr_fence->fence->context,
@@ -99,7 +102,7 @@ pvr_fence_context_fences_dump(struct pvr_fence_context *fctx,
 				  test_bit(FENCE_FLAG_ENABLE_SIGNAL_BIT, &pvr_fence->fence->flags) ? "+" : "-",
 				  test_bit(FENCE_FLAG_SIGNALED_BIT, &pvr_fence->fence->flags) ? "+" : "-",
 				  atomic_read(&pvr_fence->fence->refcount.refcount),
-				  SyncPrimGetFirmwareAddr(pvr_fence->sync),
+				  sync_addr,
 				  pvr_fence_sync_value_get(pvr_fence),
 				  PVR_FENCE_SYNC_VAL_SIGNALED,
 				  pvr_fence->name,
@@ -260,6 +263,7 @@ pvr_fence_context_create(void *dev_cookie,
 	}
 
 	srv_err = PVRSRVRegisterDbgRequestNotify(&fctx->dbg_request_handle,
+						 dev_cookie,
 						 pvr_fence_context_debug_request,
 						 DEBUG_REQUEST_LINUXFENCE,
 						 fctx);

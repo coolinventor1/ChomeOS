@@ -107,6 +107,13 @@ static PVRSRV_ERROR _MetaDumpTraceBufferKM(CONNECTION_DATA * psConnection,
 	IMG_UINT32 		ui32ThreadNum, ui32Size, ui32OutFileOffset;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
+
+#if defined(PVRSRV_GPUVIRT_GUESTDRV)
+	PVR_UNREFERENCED_PARAMETER(ui32Size);
+	PVR_UNREFERENCED_PARAMETER(psDevInfo);
+	PVR_UNREFERENCED_PARAMETER(ui32ThreadNum);
+	PVR_UNREFERENCED_PARAMETER(ui32OutFileOffset);
+#else
 	/* Dump trace buffers */
 	PDumpCommentWithFlags(ui32PDumpFlags, "** Dump trace buffers");
 	for(ui32ThreadNum = 0, ui32OutFileOffset = 0; ui32ThreadNum < RGXFW_THREAD_NUM; ui32ThreadNum++)
@@ -137,7 +144,9 @@ static PVRSRV_ERROR _MetaDumpTraceBufferKM(CONNECTION_DATA * psConnection,
 				+ RGXFW_TRACE_BUFFER_ASSERT_SIZE * sizeof(IMG_CHAR)
 				+ sizeof(IMG_UINT32);
 		DevmemPDumpSaveToFileVirtual(psDevInfo->psRGXFWIfTraceBufCtlMemDesc,
-								offsetof(RGXFWIF_TRACEBUF, sTraceBuf[ui32ThreadNum]) + offsetof(RGXFWIF_TRACEBUF_SPACE, sAssertBuf),
+								offsetof(RGXFWIF_TRACEBUF, sTraceBuf) /* move to first element of sTraceBuf */
+									+ ui32ThreadNum * sizeof(RGXFWIF_TRACEBUF_SPACE) /* skip required number of sTraceBuf elements */
+									+ offsetof(RGXFWIF_TRACEBUF_SPACE, sAssertBuf), /* offset into its sAssertBuf, to be pdumped */
 								ui32Size,
 								"out.trace",
 								ui32OutFileOffset,
@@ -156,6 +165,8 @@ static PVRSRV_ERROR _MetaDumpTraceBufferKM(CONNECTION_DATA * psConnection,
 								 "out.hwperf",
 								 0,
 								 ui32PDumpFlags);
+#endif
+
 	return PVRSRV_OK;
 
 }
@@ -272,19 +283,15 @@ PVRSRV_ERROR PVRSRVPDumpSignatureBufferKM(CONNECTION_DATA * psConnection,
                                           PVRSRV_DEVICE_NODE	*psDeviceNode,
                                           IMG_UINT32			ui32PDumpFlags)
 {	
-	if (psDeviceNode->sDevId.eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
-	{
 #if defined(RGX_FEATURE_META)
-		return _MetaDumpSignatureBufferKM(psConnection,
-        	                                  psDeviceNode,
-                	                          ui32PDumpFlags);
+	return _MetaDumpSignatureBufferKM(psConnection,
+									  psDeviceNode,
+									  ui32PDumpFlags);
 #else
-		return _MipsDumpSignatureBufferKM(psConnection,
-                        	                  psDeviceNode,
-                                	          ui32PDumpFlags);
+	return _MipsDumpSignatureBufferKM(psConnection,
+									  psDeviceNode,
+									  ui32PDumpFlags);
 #endif
-	}
-	return PVRSRV_OK;
 }
 
 
@@ -293,15 +300,11 @@ PVRSRV_ERROR PVRSRVPDumpTraceBufferKM(CONNECTION_DATA *psConnection,
                                       PVRSRV_DEVICE_NODE *psDeviceNode,
                                       IMG_UINT32 ui32PDumpFlags)
 {	
-	if (psDeviceNode->sDevId.eDeviceType == PVRSRV_DEVICE_TYPE_RGX)
-	{	
 #if defined(RGX_FEATURE_META)
-		return _MetaDumpTraceBufferKM(psConnection, psDeviceNode, ui32PDumpFlags);
+	return _MetaDumpTraceBufferKM(psConnection, psDeviceNode, ui32PDumpFlags);
 #else
-		return _MipsDumpTraceBufferKM(psConnection, psDeviceNode, ui32PDumpFlags);
+	return _MipsDumpTraceBufferKM(psConnection, psDeviceNode, ui32PDumpFlags);
 #endif
-	}
-	return PVRSRV_OK;
 }
 
 #endif /* PDUMP */

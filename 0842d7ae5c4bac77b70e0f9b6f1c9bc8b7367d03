@@ -212,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_b9de1fc3",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-18T06:29:22Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand this well. What is current thread?\n Is the locking at line 251 necessary?",
+      "parentUuid": "9cbb0bd1_d92833fb",
+      "revId": "0842d7ae5c4bac77b70e0f9b6f1c9bc8b7367d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cb49647_313d70c6",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 5

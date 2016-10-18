@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cbb0bd1_d9c4b3fa",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-18T06:29:22Z",
+      "side": 1,
+      "message": "Looks like your editor\u0027s tab size is not 8? Please use 8 and fix other indents.\n\nAnd this line is need to break.",
+      "revId": "84320e69c2f0f09df47181b1508df47c0f6775f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_59c8a308",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-18T06:29:22Z",
+      "side": 1,
+      "message": "Move this line to line 520, just before needed?",
+      "range": {
+        "startLine": 510,
+        "startChar": 3,
+        "endLine": 510,
+        "endChar": 10
+      },
+      "revId": "84320e69c2f0f09df47181b1508df47c0f6775f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_f9c177e7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-18T06:29:22Z",
+      "side": 1,
+      "message": "No need to break this line?",
+      "revId": "84320e69c2f0f09df47181b1508df47c0f6775f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_79cd6717",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-18T06:29:22Z",
+      "side": 1,
+      "message": "delete one space, to make \"*\" aligned.",
+      "range": {
+        "startLine": 527,
+        "startChar": 5,
+        "endLine": 527,
+        "endChar": 6
+      },
+      "revId": "84320e69c2f0f09df47181b1508df47c0f6775f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

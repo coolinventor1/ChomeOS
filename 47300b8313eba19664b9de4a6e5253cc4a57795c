@@ -22,6 +22,30 @@
       "revId": "47300b8313eba19664b9de4a6e5253cc4a57795c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_d339feee",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-10-18T00:37:25Z",
+      "side": 1,
+      "message": "Thanks for catching this! It was not indeed not taking effect. I\u0027ve now verified that both bt_host_wake_l and pen_eject_l pull ups are taking effect. (Earlier I was not sure that if I split the pinctrl-0 in this fashion betwene the 2 files, will the kevin one overwrite",
+      "parentUuid": "1cad5b6a_2e4beb25",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 33
+      },
+      "revId": "47300b8313eba19664b9de4a6e5253cc4a57795c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

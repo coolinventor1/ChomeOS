@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cbb0bd1_19462b6f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T02:42:10Z",
+      "side": 1,
+      "message": "How about cmd-\u003eflags!\u003d0 ?",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_394bef77",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T02:42:10Z",
+      "side": 1,
+      "message": "several fields are not used in this CL?",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -397,6 +397,7 @@ static int rockchip_sound_probe(struct platform_device *pdev)
 	struct snd_soc_card *card = &rockchip_sound_card;
 	int i, ret;
 
+	PK(0,"");
 	for (i = 0; i < DAILINK_SIZE; i++) {
 		ret = rockchip_sound_dailink_init(pdev, i);
 		if (ret)

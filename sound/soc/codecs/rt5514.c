@@ -31,6 +31,100 @@
 #include "rl6231.h"
 #include "rt5514.h"
 
+static const struct {
+	const char *name;
+	u32 address;
+} reg_info[]= {
+#define R(reg) {#reg, reg | RT5514_DSP_MAPPING}
+	R(RT5514_RESET),
+	R(RT5514_PWR_ANA1),
+	R(RT5514_PWR_ANA2),
+	R(RT5514_I2S_CTRL1),
+	R(RT5514_I2S_CTRL2),
+	R(RT5514_VAD_CTRL6),
+	R(RT5514_EXT_VAD_CTRL),
+	R(RT5514_DIG_IO_CTRL),
+	R(RT5514_PAD_CTRL1),
+	R(RT5514_DMIC_DATA_CTRL),
+	R(RT5514_DIG_SOURCE_CTRL),
+	R(RT5514_SRC_CTRL),
+	R(RT5514_DOWNFILTER2_CTRL1),
+	R(RT5514_PLL_SOURCE_CTRL),
+	R(RT5514_CLK_CTRL1),
+	R(RT5514_CLK_CTRL2),
+	R(RT5514_PLL3_CALIB_CTRL1),
+	R(RT5514_PLL3_CALIB_CTRL5),
+	R(RT5514_DELAY_BUF_CTRL1),
+	R(RT5514_DELAY_BUF_CTRL3),
+	R(RT5514_DOWNFILTER0_CTRL1),
+	R(RT5514_DOWNFILTER0_CTRL2),
+	R(RT5514_DOWNFILTER0_CTRL3),
+	R(RT5514_DOWNFILTER1_CTRL1),
+	R(RT5514_DOWNFILTER1_CTRL2),
+	R(RT5514_DOWNFILTER1_CTRL3),
+	R(RT5514_ANA_CTRL_LDO10),
+	R(RT5514_ANA_CTRL_LDO18_16),
+	R(RT5514_ANA_CTRL_ADC12),
+	R(RT5514_ANA_CTRL_ADC21),
+	R(RT5514_ANA_CTRL_ADC22),
+	R(RT5514_ANA_CTRL_ADC23),
+	R(RT5514_ANA_CTRL_MICBST),
+	R(RT5514_ANA_CTRL_ADCFED),
+	R(RT5514_ANA_CTRL_INBUF),
+	R(RT5514_ANA_CTRL_VREF),
+	R(RT5514_ANA_CTRL_PLL3),
+	R(RT5514_ANA_CTRL_PLL1_1),
+	R(RT5514_ANA_CTRL_PLL1_2),
+	R(RT5514_DMIC_LP_CTRL),
+	R(RT5514_MISC_CTRL_DSP),
+	R(RT5514_DSP_CTRL1),
+	R(RT5514_DSP_CTRL3),
+	R(RT5514_DSP_CTRL4),
+	R(RT5514_VENDOR_ID1),
+	R(RT5514_VENDOR_ID2),
+#undef R
+};
+
+static void rt5514_regmap_dump(struct regmap *regmap)
+{
+	u32 i;
+
+	pr_info("----regmap dump----\n");
+	for (i = 0; i < ARRAY_SIZE(reg_info); i++) {
+		u32 value = 0;
+		int ret;
+
+		ret = regmap_read(regmap, reg_info[i].address, &value);
+		if (ret) {
+			pr_info("0x%08x: 0x???????? %s\n", reg_info[i].address,
+					reg_info[i].name);
+		} else {
+			pr_info("0x%08x: 0x%08x %s\n", reg_info[i].address,
+					value, reg_info[i].name);
+		}
+	}
+	pr_info("-------------------\n");
+}
+
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+static struct regmap *my_regmap = 0;
+
+ssize_t dddd_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	rt5514_regmap_dump(my_regmap);
+	return 0;
+}
+
+ssize_t dddd_store(struct device *dev, struct device_attribute *attr,
+		const char *buf, size_t count)
+{
+	return count;
+}
+DEVICE_ATTR_RW(dddd);
+///////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////
+
 static const struct reg_sequence rt5514_i2c_patch[] = {
 	{0x1800101c, 0x00000000},
 	{0x18001100, 0x0000031f},
@@ -341,6 +435,7 @@ static int rt5514_set_dmic_clk(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = snd_soc_dapm_to_codec(w->dapm);
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 	int idx;
+	PK(1,"");
 
 	idx = rt5514_calc_dmic_clk(codec, rt5514->sysclk);
 	if (idx < 0)
@@ -353,6 +448,7 @@ static int rt5514_set_dmic_clk(struct snd_soc_dapm_widget *w,
 	if (rt5514->pdata.dmic_init_delay)
 		msleep(rt5514->pdata.dmic_init_delay);
 
+	PK(2,"");
 	return idx;
 }
 
@@ -564,6 +660,7 @@ static int rt5514_hw_params(struct snd_pcm_substream *substream,
 	int pre_div, bclk_ms, frame_size;
 	unsigned int val_len = 0;
 
+	PK(1,"");
 	rt5514->lrck = params_rate(params);
 	pre_div = rl6231_get_clk_info(rt5514->sysclk, rt5514->lrck);
 	if (pre_div < 0) {
@@ -608,6 +705,7 @@ static int rt5514_hw_params(struct snd_pcm_substream *substream,
 		pre_div << RT5514_CLK_SYS_DIV_OUT_SFT |
 		pre_div << RT5514_SEL_ADC_OSR_SFT);
 
+	PK(2,"");
 	return 0;
 }
 
@@ -617,6 +715,7 @@ static int rt5514_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 	unsigned int reg_val = 0;
 
+	PK(1,"");
 	switch (fmt & SND_SOC_DAIFMT_INV_MASK) {
 	case SND_SOC_DAIFMT_NB_NF:
 		break;
@@ -661,6 +760,7 @@ static int rt5514_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 		RT5514_I2S_DF_MASK | RT5514_I2S_BP_MASK | RT5514_I2S_LR_MASK,
 		reg_val);
 
+	PK(2,"");
 	return 0;
 }
 
@@ -674,6 +774,7 @@ static int rt5514_set_dai_sysclk(struct snd_soc_dai *dai,
 	if (freq == rt5514->sysclk && clk_id == rt5514->sysclk_src)
 		return 0;
 
+	PK(1,"");
 	switch (clk_id) {
 	case RT5514_SCLK_S_MCLK:
 		reg_val |= RT5514_CLK_SYS_PRE_SEL_MCLK;
@@ -696,6 +797,7 @@ static int rt5514_set_dai_sysclk(struct snd_soc_dai *dai,
 
 	dev_dbg(dai->dev, "Sysclk is %dHz and clock id is %d\n", freq, clk_id);
 
+	PK(2,"");
 	return 0;
 }
 
@@ -706,6 +808,8 @@ static int rt5514_set_dai_pll(struct snd_soc_dai *dai, int pll_id, int source,
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 	struct rl6231_pll_code pll_code;
 	int ret;
+
+	PK(1,"");
 
 	if (!freq_in || !freq_out) {
 		dev_dbg(codec->dev, "PLL disabled\n");
@@ -760,6 +864,7 @@ static int rt5514_set_dai_pll(struct snd_soc_dai *dai, int pll_id, int source,
 	rt5514->pll_out = freq_out;
 	rt5514->pll_src = source;
 
+	PK(2,"");
 	return 0;
 }
 
@@ -770,6 +875,7 @@ static int rt5514_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 	unsigned int val = 0;
 
+	PK(1,"");
 	if (rx_mask || tx_mask)
 		val |= RT5514_TDM_MODE;
 
@@ -799,6 +905,7 @@ static int rt5514_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 		RT5514_TDMSLOT_SEL_RX_MASK | RT5514_TDMSLOT_SEL_TX_MASK |
 		RT5514_CH_LEN_RX_MASK | RT5514_CH_LEN_TX_MASK, val);
 
+	PK(2,"");
 	return 0;
 }
 
@@ -809,6 +916,8 @@ static int rt5514_dai_aif1_startup(struct snd_pcm_substream *substream,
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 
 	mutex_lock(&rt5514->dsp_lock);
+	PK(0,"state=%d", rt5514->state);
+
 	switch (rt5514->state) {
 	case RT5514_IDLE:
 		rt5514->state = RT5514_AIF1_ON;
@@ -823,6 +932,7 @@ static int rt5514_dai_aif1_startup(struct snd_pcm_substream *substream,
 		 * The DSP was running, so reset the codec to prepare for
 		 * normal I2S recording.
 		 */
+		PK(0,"DSP was running, so reset for AIF1");
 		regmap_multi_reg_write(rt5514->i2c_regmap,
 			rt5514_i2c_patch, ARRAY_SIZE(rt5514_i2c_patch));
 		regcache_mark_dirty(rt5514->regmap);
@@ -842,6 +952,7 @@ static void rt5514_dai_aif1_shutdown(struct snd_pcm_substream *substream,
 {
 	struct snd_soc_codec *codec = dai->codec;
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
+	PK(0,"");
 
 	mutex_lock(&rt5514->dsp_lock);
 	switch (rt5514->state) {
@@ -867,7 +978,9 @@ static int rt5514_dai_dsp_startup(struct snd_pcm_substream *substream,
 	struct snd_soc_codec *codec = dai->codec;
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 
+	PK(0,"");
 	rt5514->dsp = dsp;
+
 	return 0;
 }
 
@@ -878,6 +991,8 @@ static void rt5514_dai_dsp_shutdown(struct snd_pcm_substream *substream,
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 
 	mutex_lock(&rt5514->dsp_lock);
+	PK(0,"state=%d", rt5514->state);
+
 	switch (rt5514->state) {
 	case RT5514_AIF1_ON_DSP_PENDING:
 		rt5514->state = RT5514_AIF1_ON;
@@ -888,6 +1003,7 @@ static void rt5514_dai_dsp_shutdown(struct snd_pcm_substream *substream,
 	case RT5514_DSP_ARMED:
 	case RT5514_DSP_TRIGGERED:
 	case RT5514_DSP_STREAM:
+		PK(0,"DSP was running, so reset to idle");
 		regmap_multi_reg_write(rt5514->i2c_regmap,
 			rt5514_i2c_patch, ARRAY_SIZE(rt5514_i2c_patch));
 		regcache_mark_dirty(rt5514->regmap);
@@ -905,6 +1021,8 @@ static int rt5514_set_bias_level(struct snd_soc_codec *codec,
 {
 	struct rt5514_priv *rt5514 = snd_soc_codec_get_drvdata(codec);
 	int ret;
+
+	PK(0,"level=%d", level);
 
 	switch (level) {
 	case SND_SOC_BIAS_PREPARE:
@@ -954,7 +1072,16 @@ static int rt5514_i2c_write(void *context, unsigned int reg, unsigned int val)
 {
 	struct i2c_client *client = context;
 	struct rt5514_priv *rt5514 = i2c_get_clientdata(client);
+	const char *name = 0;
+	u32 i;
 
+	for (i = 0; i < ARRAY_SIZE(reg_info); i++) {
+		if (reg_info[i].address == (reg | RT5514_DSP_MAPPING)) {
+			name = reg_info[i].name;
+			break;
+		}
+	}
+	PK(0,"0x%08x: 0x%08x %s", reg | RT5514_DSP_MAPPING, val, name);
 	regmap_write(rt5514->i2c_regmap, reg | RT5514_DSP_MAPPING, val);
 
 	return 0;
@@ -1075,6 +1202,7 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 	struct rt5514_priv *rt5514;
 	int ret;
 	unsigned int val;
+	PK(0,"");
 
 	rt5514 = devm_kzalloc(&i2c->dev, sizeof(struct rt5514_priv),
 				GFP_KERNEL);
@@ -1096,6 +1224,9 @@ static int rt5514_i2c_probe(struct i2c_client *i2c,
 			ret);
 		return ret;
 	}
+
+	device_create_file(&i2c->dev, &dev_attr_dddd);
+	my_regmap = rt5514->i2c_regmap;
 
 	rt5514->regmap = devm_regmap_init(&i2c->dev, NULL, i2c, &rt5514_regmap);
 	if (IS_ERR(rt5514->regmap)) {

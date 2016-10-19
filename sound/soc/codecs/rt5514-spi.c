@@ -38,7 +38,82 @@
 #include "rt5514.h"
 #include "rt5514-spi.h"
 
+static const struct {
+	const char *name;
+	u32 address;
+} reg_info[]= {
+#define R(reg) {#reg, reg | RT5514_DSP_MAPPING}
+	R(RT5514_RESET),
+	R(RT5514_PWR_ANA1),
+	R(RT5514_PWR_ANA2),
+	R(RT5514_I2S_CTRL1),
+	R(RT5514_I2S_CTRL2),
+	R(RT5514_VAD_CTRL6),
+	R(RT5514_EXT_VAD_CTRL),
+	R(RT5514_DIG_IO_CTRL),
+	R(RT5514_PAD_CTRL1),
+	R(RT5514_DMIC_DATA_CTRL),
+	R(RT5514_DIG_SOURCE_CTRL),
+	R(RT5514_SRC_CTRL),
+	R(RT5514_DOWNFILTER2_CTRL1),
+	R(RT5514_PLL_SOURCE_CTRL),
+	R(RT5514_CLK_CTRL1),
+	R(RT5514_CLK_CTRL2),
+	R(RT5514_PLL3_CALIB_CTRL1),
+	R(RT5514_PLL3_CALIB_CTRL5),
+	R(RT5514_DELAY_BUF_CTRL1),
+	R(RT5514_DELAY_BUF_CTRL3),
+	R(RT5514_DOWNFILTER0_CTRL1),
+	R(RT5514_DOWNFILTER0_CTRL2),
+	R(RT5514_DOWNFILTER0_CTRL3),
+	R(RT5514_DOWNFILTER1_CTRL1),
+	R(RT5514_DOWNFILTER1_CTRL2),
+	R(RT5514_DOWNFILTER1_CTRL3),
+	R(RT5514_ANA_CTRL_LDO10),
+	R(RT5514_ANA_CTRL_LDO18_16),
+	R(RT5514_ANA_CTRL_ADC12),
+	R(RT5514_ANA_CTRL_ADC21),
+	R(RT5514_ANA_CTRL_ADC22),
+	R(RT5514_ANA_CTRL_ADC23),
+	R(RT5514_ANA_CTRL_MICBST),
+	R(RT5514_ANA_CTRL_ADCFED),
+	R(RT5514_ANA_CTRL_INBUF),
+	R(RT5514_ANA_CTRL_VREF),
+	R(RT5514_ANA_CTRL_PLL3),
+	R(RT5514_ANA_CTRL_PLL1_1),
+	R(RT5514_ANA_CTRL_PLL1_2),
+	R(RT5514_DMIC_LP_CTRL),
+	R(RT5514_MISC_CTRL_DSP),
+	R(RT5514_DSP_CTRL1),
+	R(RT5514_DSP_CTRL3),
+	R(RT5514_DSP_CTRL4),
+	R(RT5514_VENDOR_ID1),
+	R(RT5514_VENDOR_ID2),
+#undef R
+};
 
+#if 0
+static void rt5514_regmap_dump(struct regmap *regmap)
+{
+	u32 i;
+
+	pr_info("----regmap dump----\n");
+	for (i = 0; i < ARRAY_SIZE(reg_info); i++) {
+		u32 value = 0;
+		int ret;
+
+		ret = regmap_read(regmap, reg_info[i].address, &value);
+		if (ret) {
+			pr_info("0x%08x: 0x???????? %s\n", reg_info[i].address,
+					reg_info[i].name);
+		} else {
+			pr_info("0x%08x: 0x%08x %s\n", reg_info[i].address,
+					value, reg_info[i].name);
+		}
+	}
+	pr_info("-------------------\n");
+}
+#endif
 
 static int rt5514_spi_burst_read(struct rt5514_dsp *dsp, unsigned int addr,
 		u8 *rxbuf, size_t len);
@@ -126,6 +201,7 @@ static void rt5514_spi_start(struct rt5514_dsp *dsp)
 
 	/* DSP run */
 	regmap_write(regmap, 0x18002f00, 0x00055148);
+	PK(0,"DSP run!");
 
 	dsp->priv->state = RT5514_DSP_ARMED;
 }
@@ -154,6 +230,10 @@ static int rt5514_spi_prepare_to_stream(struct rt5514_dsp *dsp)
 	rt5514_spi_burst_read(dsp, RT5514_BUFFER_VOICE_SIZE, (u8 *)&buf,
 		sizeof(buf));
 	dsp->buf_size = buf[0] | buf[1] << 8 | buf[2] << 16 | buf[3] << 24;
+
+	PK(0,"buf_base=0x%x, buf_limit=0x%x, buf_rp=0x%x, buf_size=%zu",
+			dsp->buf_base, dsp->buf_limit, dsp->buf_rp,
+			dsp->buf_size);
 
 	if (dsp->buf_base && dsp->buf_limit && dsp->buf_rp && dsp->buf_size) {
 		dsp->dsp_offset = 0;
@@ -226,6 +306,21 @@ static void rt5514_spi_stream(struct rt5514_dsp *dsp)
 	runtime = dsp->substream->runtime;
 	period_bytes = snd_pcm_lib_period_bytes(dsp->substream);
 
+	PK(0,"hw_ptr_base=%zu, hw_ptr_interrupt=%zu",
+			runtime->hw_ptr_base,
+			runtime->hw_ptr_interrupt);
+	PK(0,"E period_size=%zu, dma_bytes=%zu, buffer_size=%zu [--%zu--| %zu ], [%zu->%zu], dma_area=%p, dma_offset=%zu, dsp_offset=%zu",
+			runtime->period_size,
+			runtime->dma_bytes,
+			runtime->buffer_size,
+			snd_pcm_capture_avail(runtime),
+			snd_pcm_capture_hw_avail(runtime),
+			runtime->control->appl_ptr,
+			runtime->status->hw_ptr,
+			runtime->dma_area,
+			dsp->dma_offset,
+			dsp->dsp_offset);
+
 	if (frames_to_bytes(runtime, snd_pcm_capture_hw_avail(runtime)) <
 			period_bytes)
 		goto done;
@@ -266,6 +361,21 @@ static void rt5514_spi_stream(struct rt5514_dsp *dsp)
 done:
 	queue_delayed_work(system_freezable_wq, &dsp->work,
 			msecs_to_jiffies(delay_ms));
+
+	PK(0,"hw_ptr_base=%zu, hw_ptr_interrupt=%zu",
+			runtime->hw_ptr_base,
+			runtime->hw_ptr_interrupt);
+	PK(0,"X period_size=%zu, dma_bytes=%zu, buffer_size=%zu [--%zu--| %zu ], [%zu->%zu], dma_area=%p, dma_offset=%zu, dsp_offset=%zu\n",
+			runtime->period_size,
+			runtime->dma_bytes,
+			runtime->buffer_size,
+			snd_pcm_capture_avail(runtime),
+			snd_pcm_capture_hw_avail(runtime),
+			runtime->control->appl_ptr,
+			runtime->status->hw_ptr,
+			runtime->dma_area,
+			dsp->dma_offset,
+			dsp->dsp_offset);
 }
 
 /*
@@ -279,6 +389,7 @@ static void rt5514_spi_work(struct work_struct *work)
 			work.work);
 
 	mutex_lock(&dsp->priv->dsp_lock);
+	PK(0,"state=%d", dsp->priv->state);
 	switch (dsp->priv->state) {
 	case RT5514_DSP_START:
 		rt5514_spi_start(dsp);
@@ -300,8 +411,15 @@ static void rt5514_spi_work(struct work_struct *work)
 /* PCM for streaming audio from the DSP buffer */
 static int rt5514_spi_pcm_open(struct snd_pcm_substream *substream)
 {
+	PK(0,"");
 	snd_soc_set_runtime_hwparams(substream, &rt5514_spi_pcm_hardware);
 
+	return 0;
+}
+
+static int rt5514_spi_pcm_close(struct snd_pcm_substream *substream)
+{
+	PK(0,"");
 	return 0;
 }
 
@@ -321,6 +439,7 @@ static int rt5514_spi_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 
 	mutex_lock(&dsp->priv->dsp_lock);
+	PK(0,"state=%d", dsp->priv->state);
 	switch (dsp->priv->state) {
 	case RT5514_IDLE:
 		dsp->priv->state = RT5514_DSP_START;
@@ -343,6 +462,7 @@ static int rt5514_spi_hw_free(struct snd_pcm_substream *substream)
 	cancel_delayed_work_sync(&dsp->work);
 
 	mutex_lock(&dsp->priv->dsp_lock);
+	PK(0,"");
 	dsp->substream = NULL;
 	mutex_unlock(&dsp->priv->dsp_lock);
 
@@ -355,6 +475,7 @@ static int rt5514_spi_prepare(struct snd_pcm_substream *substream)
 	struct rt5514_dsp *dsp = snd_soc_platform_get_drvdata(rtd->platform);
 
 	mutex_lock(&dsp->priv->dsp_lock);
+	PK(0,"");
 	dsp->dma_offset = 0;
 	dsp->dsp_offset = 0;
 	mutex_unlock(&dsp->priv->dsp_lock);
@@ -367,9 +488,11 @@ static int rt5514_spi_trigger(struct snd_pcm_substream *substream, int cmd)
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct rt5514_dsp *dsp = snd_soc_platform_get_drvdata(rtd->platform);
 
-	if (cmd == SNDRV_PCM_TRIGGER_START)
-		queue_delayed_work(system_freezable_wq, &dsp->work, 0);
+	PK(0,"cmd=%d", cmd);
 
+	if (cmd == SNDRV_PCM_TRIGGER_START) {
+		queue_delayed_work(system_freezable_wq, &dsp->work, 0);
+	}
 	return 0;
 }
 
@@ -386,6 +509,7 @@ static snd_pcm_uframes_t rt5514_spi_pcm_pointer(
 
 static const struct snd_pcm_ops rt5514_spi_pcm_ops = {
 	.open		= rt5514_spi_pcm_open,
+	.close		= rt5514_spi_pcm_close,
 	.hw_params	= rt5514_spi_hw_params,
 	.hw_free	= rt5514_spi_hw_free,
 	.trigger	= rt5514_spi_trigger,
@@ -399,12 +523,14 @@ static irqreturn_t rt5514_spi_irq(int irq, void *data)
 {
 	struct rt5514_dsp *dsp = data;
 
+	PK(0,"IRQ!");
 	if (!dsp->priv)
 		return IRQ_NONE;
 
 	mutex_lock(&dsp->priv->dsp_lock);
 	if (dsp->priv->state == RT5514_DSP_ARMED) {
 		dsp->priv->state = RT5514_DSP_TRIGGERED;
+		PK(0,"dsp state -> FIRED");
 		queue_delayed_work(system_freezable_wq, &dsp->work, 0);
 	}
 	mutex_unlock(&dsp->priv->dsp_lock);
@@ -415,6 +541,8 @@ static int rt5514_spi_pcm_probe(struct snd_soc_platform *platform)
 {
 	int irq, ret;
 	struct rt5514_dsp *dsp;
+
+	PK(0,"");
 
 	dsp = devm_kzalloc(platform->dev, sizeof(*dsp), GFP_KERNEL);
 	if (!dsp)
@@ -466,6 +594,8 @@ static int rt5514_spi_burst_read(struct rt5514_dsp *dsp, unsigned int addr,
 
 	struct spi_message message;
 	struct spi_transfer x[3];
+
+	PK(0,"0x%x %d", addr, len);
 
 	while (offset < len) {
 		if (offset + RT5514_SPI_BUF_LEN <= len)

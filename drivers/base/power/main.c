@@ -384,6 +384,9 @@ static int dpm_run_callback(pm_callback_t cb, struct device *dev,
 	if (!cb)
 		return 0;
 
+	if (async_error)
+		return async_error;
+
 	calltime = initcall_debug_start(dev);
 
 	pm_dev_dbg(dev, state, info);
@@ -551,6 +554,7 @@ void dpm_resume_noirq(pm_message_t state)
 	trace_suspend_resume(TPS("dpm_resume_noirq"), state.event, true);
 	mutex_lock(&dpm_list_mtx);
 	pm_transition = state;
+	async_error = 0;
 
 	/*
 	 * Advanced the async threads upfront,
@@ -674,6 +678,7 @@ void dpm_resume_early(pm_message_t state)
 	trace_suspend_resume(TPS("dpm_resume_early"), state.event, true);
 	mutex_lock(&dpm_list_mtx);
 	pm_transition = state;
+	async_error = 0;
 
 	/*
 	 * Advanced the async threads upfront,

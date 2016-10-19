@@ -17,6 +17,9 @@
  * battery charging and regulator control, firmware update.
  */
 
+#ifdef CONFIG_ACPI
+#include <linux/acpi.h>
+#endif
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/mfd/core.h>
@@ -29,6 +32,37 @@
 
 #define CROS_EC_DEV_EC_INDEX 0
 #define CROS_EC_DEV_PD_INDEX 1
+
+
+#ifdef CONFIG_ACPI
+#define GPE_LID_OPEN            0x70
+/*
+ * Installing a GPE handler to indicate to ACPI core
+ * that this GPE should stay enabled for lid to work in
+ * suspend to idle path
+ */
+
+static u32 cros_ec_gpe_handler(acpi_handle gpe_device,
+			       u32 gpe_number, void *data)
+{
+	return ACPI_INTERRUPT_HANDLED | ACPI_REENABLE_GPE;
+}
+
+static int cros_ec_install_handler(struct device *dev)
+{
+	acpi_status status;
+
+	status = acpi_install_gpe_handler(NULL, GPE_LID_OPEN,
+				  ACPI_GPE_EDGE_TRIGGERED,
+				  &cros_ec_gpe_handler, NULL);
+	if (ACPI_FAILURE(status))
+		return -ENODEV;
+
+	dev_info(dev, "Initialized, GPE = 0x%x\n", GPE_LID_OPEN);
+
+	return 0;
+}
+#endif
 
 static struct cros_ec_dev_platform ec_p = {
 	.ec_name = CROS_EC_DEV_NAME,
@@ -253,6 +287,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 
 	dev_info(dev, "Chrome EC device registered\n");
 
+#ifdef CONFIG_ACPI
+	cros_ec_install_handler(dev);
+#endif
 	return 0;
 
 mfd_err:
@@ -276,18 +313,31 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	struct device *dev = ec_dev->dev;
 	int ret;
 
-	ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_SUSPEND);
-	if (ret < 0)
-		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
-			ret);
+	if (!pm_suspend_via_firmware()) {
+#ifdef CONFIG_ACPI
+		/* Clearing the GPE status for any pending event */
+		acpi_clear_gpe(NULL, GPE_LID_OPEN);
+#endif
+		ret = cros_ec_sleep_event(ec_dev,
+					  HOST_SLEEP_EVENT_S0IX_SUSPEND);
+		if (ret < 0) {
+			dev_err(ec_dev->dev,
+				"error in S0ix host command to ec");
+			return ret;
+		}
+	} else {
+		ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_SUSPEND);
+		if (ret < 0)
+			dev_dbg(ec_dev->dev,
+				"Error %d sending suspend event to ec", ret);
 
-	if (device_may_wakeup(dev))
-		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
+		if (device_may_wakeup(dev))
+			ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
 
-	disable_irq(ec_dev->irq);
-	ec_dev->was_wake_device = ec_dev->wake_enabled;
-	ec_dev->suspended = true;
-
+		disable_irq(ec_dev->irq);
+		ec_dev->was_wake_device = ec_dev->wake_enabled;
+		ec_dev->suspended = true;
+	}
 	return 0;
 }
 EXPORT_SYMBOL(cros_ec_suspend);
@@ -305,11 +355,19 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
-
-	ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_RESUME);
-	if (ret < 0)
-		dev_dbg(ec_dev->dev, "Error %d sending resume event to ec",
-			ret);
+	if (!pm_suspend_via_firmware()) {
+		ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S0IX_RESUME);
+		if (ret < 0) {
+			dev_err(ec_dev->dev,
+				"error in S0ix host command to ec");
+			return ret;
+		}
+	} else {
+		ret = cros_ec_sleep_event(ec_dev, HOST_SLEEP_EVENT_S3_RESUME);
+		if (ret < 0)
+			dev_dbg(ec_dev->dev,
+				"Error %d sending resume event to ec", ret);
+	}
 
 	/*
 	 * In some case, we need to distinguish events that occur during

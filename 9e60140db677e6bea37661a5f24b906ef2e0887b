@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_8720cec3",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-19T21:46:40Z",
+      "side": 1,
+      "message": "No, I agree, upper layers should figure out if we should invoke callback or not, and it needs to be done on per-device basis, not using global flag.",
+      "parentUuid": "bc28cfc6_8ccab5a6",
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_4cc6fd56",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_c78c86c4",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-19T21:46:40Z",
+      "side": 1,
+      "message": "If we decide to do this for async path we should also skip resuming children of failed to resume parents in synchronous path of dpm_resume().",
+      "parentUuid": "bc28cfc6_4cc6fd56",
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_acfdf998",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 1
@@ -65,6 +101,24 @@
         "endLine": 1042,
         "endChar": 35
       },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_07705ef7",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-19T21:46:40Z",
+      "side": 1,
+      "message": "Sounds reasonable as we will be aborting the suspend anyway.",
+      "parentUuid": "bc28cfc6_acfdf998",
       "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

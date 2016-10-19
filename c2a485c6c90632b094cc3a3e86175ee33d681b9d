@@ -39,6 +39,24 @@
       "revId": "c2a485c6c90632b094cc3a3e86175ee33d681b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_60966b2a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-10-19T00:57:55Z",
+      "side": 1,
+      "message": "You mean have \u0026bt_host_wake_l in both rk3399-gru.dtsi and rk3399-gru-kevin.dtsi?\n\n(I found that pinctrl-0 for a node cannot be split across dtsi files. So the one in kevin file will overwrite whatever I write in the common file).",
+      "parentUuid": "bc28cfc6_c5eac9c1",
+      "revId": "c2a485c6c90632b094cc3a3e86175ee33d681b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

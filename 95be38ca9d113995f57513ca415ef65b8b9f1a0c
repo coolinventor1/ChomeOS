@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc28cfc6_ac633957",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1000369
+      },
+      "writtenOn": "2016-10-19T20:20:33Z",
+      "side": 1,
+      "message": "We don\u0027t want the adv duration to be exactly the same as the max interval. I believe the reason why BlueZ authors picked 2s versus 1.28s (the default max interval) is because there is a possibility that with exactly the max interval, we will miss an advertisement.\n\nFor example, we have 2 advertisements,\n\nThe flow is,\nSetInterval(M ms)\n\n\u003c0M ms\u003e SetAdvData(adv1)\n\u003c1M ms\u003e SetAdvData(adv2)\n\u003c2M ms\u003e SetAdvData(adv1)\n\u003c3M ms\u003e SetAdvData(adv2)\n\u003c4M ms\u003e SetAdvData(adv1)\n\n\nSince max interval is not a guaranteed value, it is possible that we\u0027ll see this sequence,\n\u003c0 ms\u003e      adv1 advertised\n\u003c1M - 3 ms\u003e adv1 advertised\n\u003c2M ms\u003e     adv1 advertised\n\u003c3M - 3ms\u003e  adv1 advertised\n\u003c4M\u003e        adv1 advertised\n\nor, we could have,\n\u003c0M ms\u003e     adv1 advertised\n\u003c1M ms\u003e     adv2 advertised\n\u003c2M - 3 ms\u003e adv2 advertised\n\u003c3M ms\u003e     adv2 advertised\n\u003c4M - 5 ms\u003e adv2 advertised\n\n\nSo with enough bad luck, we could advertise one advertisement over and over again without switching to the other one. Changing our interval to something like M + xM (where x is anywhere between 0.05 to 0.2), with let\u0027s say x \u003d 0.1 and M as 100ms, we\u0027ll end up at,\n\n\u003c0 ms\u003e    SetAdvData(adv1)\n\u003c110M ms\u003e SetAdvData(adv2)\n\u003c220M ms\u003e SetAdvData(adv1)\n\u003c330M ms\u003e SetAdvData(adv2)\n\u003c440M ms\u003e SetAdvData(adv1)\n\nso worst case scenario,\n\u003c0 ms\u003e         adv1 advertised\n\u003c100 +/- 9 ms\u003e adv1 advertised\n\u003c200 +/- 9 ms\u003e adv2 advertised\n\u003c300 +/- 9 ms\u003e adv1 advertised\n\u003c400 +/- 9 ms\u003e adv2 advertised\n\u003c500 +/- 9 ms\u003e adv1 advertised\n\n\nThere will be an occasional repeat, but that is completely fine, since it will preclude the situation where we can end up at several repeats even if the adv interval varies by 2% (which it most definitely will).\n\n\n\nBlueZ took a fudge of almost 1.56x, which I think is excessive. Just having a slight fudge of about 5-20% should be enough (I\u0027ll leave that up to you, since you can test it and see what works best).",
+      "range": {
+        "startLine": 4227,
+        "startChar": 32,
+        "endLine": 4227,
+        "endChar": 57
+      },
+      "revId": "95be38ca9d113995f57513ca415ef65b8b9f1a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

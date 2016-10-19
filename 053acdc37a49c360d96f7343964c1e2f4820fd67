@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_596183be",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-19T14:54:06Z",
+      "side": 1,
+      "message": "Added the lock.",
+      "parentUuid": "9cbb0bd1_39720fc8",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbb0bd1_19462b6f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "9cbb0bd1_796647d9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-19T14:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cbb0bd1_19462b6f",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbb0bd1_394bef77",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
         "patchSetId": 9
@@ -47,6 +83,24 @@
       "writtenOn": "2016-10-19T02:42:10Z",
       "side": 1,
       "message": "several fields are not used in this CL?",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_996a3b9a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-19T14:54:06Z",
+      "side": 1,
+      "message": "The struct was moved. I reverted it back because mtk_vcodec_drv.h should not reference decoder specific structs.",
+      "parentUuid": "9cbb0bd1_394bef77",
       "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

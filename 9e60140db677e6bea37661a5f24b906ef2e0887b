@@ -61,6 +61,52 @@
     },
     {
       "key": {
+        "uuid": "9c894b41_fdd86fd7",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T22:57:03Z",
+      "side": 1,
+      "message": "I don\u0027t think we\u0027ll need this either. The resume path shouldn\u0027t be checking for async_error anyway. (You do in this patch, but we should be removing that.)",
+      "range": {
+        "startLine": 557,
+        "startChar": 1,
+        "endLine": 557,
+        "endChar": 17
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c894b41_7d847fa3",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T22:57:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 681,
+        "startChar": 1,
+        "endLine": 681,
+        "endChar": 17
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_4cc6fd56",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 1

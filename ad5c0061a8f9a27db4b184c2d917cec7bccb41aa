@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c894b41_3245d6b1",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T16:51:08Z",
+      "side": 1,
+      "message": "Put START case before STOP case.",
+      "range": {
+        "startLine": 470,
+        "startChar": 6,
+        "endLine": 470,
+        "endChar": 24
+      },
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_f9e417f5",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T16:51:08Z",
+      "side": 1,
+      "message": "Put START case before STOP case.",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cbb0bd1_d9e753f7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T16:51:08Z",
+      "side": 1,
+      "message": "Not related to this CL. I\u0027m just curious, have we validated the value range of buf-\u003etype and buf-\u003eindex somewhere?",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c894b41_b2b7068b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-19T16:51:08Z",
+      "side": 1,
+      "message": "I\u0027m confused. Fake buffer is queued into OUTPUT queue. Why do you check it in CAPTURE queue? Did I miss something?",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

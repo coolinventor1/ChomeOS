@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc28cfc6_8ccab5a6",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T21:13:45Z",
+      "side": 1,
+      "message": "Is this really the right place for it? I don\u0027t think we want *any* suspend callback to fail like this; we just want to check the error status once a parent has finished waiting for children.\n\nAlso, this gets called on the resume path as well as the suspend path; on the resume path, I don\u0027t think we want to just start arbitrarily failing to resume devices, do we? We should just be checking specifically for failures with our own children/parent (depending on whether we\u0027re in suspend or resume).\n\nAnd finally, I don\u0027t think we want previous \u0027async_error\u0027s to get blamed on the device that\u0027s currently in dpm_run_callback(). It might be OK to terminate early with \u0027return 0\u0027 (or is it?), but I don\u0027t think it\u0027s fair to say *this* device had an error.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 21
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_4cc6fd56",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T21:13:45Z",
+      "side": 1,
+      "message": "It feels like there should have been some error handling on the parent here -- if the parent async-resumed, but failed, do we just continue on?\n\nAnd this would then affect the same story for device_resume_noirq() and device_resume_early() functions.",
+      "range": {
+        "startLine": 758,
+        "startChar": 1,
+        "endLine": 758,
+        "endChar": 30
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_acfdf998",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T21:13:45Z",
+      "side": 1,
+      "message": "I think rather than messing with the dpm_run_callback() function, we might need to add (after this wait-for-children):\n\n    if (async_error)\n        goto Complete;\n\nAnd similar in other places.\n\nThis pattern also matches the existing code in __device_suspend().",
+      "range": {
+        "startLine": 1042,
+        "startChar": 1,
+        "endLine": 1042,
+        "endChar": 35
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_2c110902",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T21:13:45Z",
+      "side": 1,
+      "message": "Same here?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 35
+      },
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

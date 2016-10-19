@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "9cbb0bd1_39720fc8",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2016-10-19T06:19:48Z",
+      "side": 1,
+      "message": "lock protect? or no need to set false here, since it should be false in this stage",
+      "revId": "053acdc37a49c360d96f7343964c1e2f4820fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbb0bd1_19462b6f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 9

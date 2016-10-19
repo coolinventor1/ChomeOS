@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_12cffe3d",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T22:39:05Z",
+      "side": 1,
+      "message": "Well, the global flag thing is existing. I think it works OK for the suspend case (since we\u0027re just aborting the entire process), but not for the resume case, no?\n\nAlso, are there races on this global flag? For most cases, we\u0027re waiting for async children to complete before doing reading the flag, but I think there are some cases where we write the flag without waiting.",
+      "parentUuid": "bc28cfc6_8720cec3",
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_4cc6fd56",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 1
@@ -84,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_921acee0",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T22:39:05Z",
+      "side": 1,
+      "message": "Right. I guess I was confused that this wasn\u0027t handled at all. I guess we can call it \"WontFix\" for now that resume failures don\u0027t block child-resume?",
+      "parentUuid": "bc28cfc6_c78c86c4",
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_acfdf998",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 1
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Sounds reasonable as we will be aborting the suspend anyway.",
       "parentUuid": "bc28cfc6_acfdf998",
+      "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_f21eaad4",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-19T22:39:05Z",
+      "side": 1,
+      "message": "OK, I think I\u0027ll write up and test the patch to do this. That would be the most symmetric solution and would be straightforward for fixing the current problem I think.",
+      "parentUuid": "bc28cfc6_07705ef7",
       "revId": "9e60140db677e6bea37661a5f24b906ef2e0887b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

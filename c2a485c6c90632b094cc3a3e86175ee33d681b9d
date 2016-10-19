@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc28cfc6_a5cb555c",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-19T00:50:37Z",
+      "side": 1,
+      "message": "Should be:\n\n pinctrl-0 \u003d \u003c\u0026bt_host_wake_l \u0026cpu1_pen_eject\u003e;",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "c2a485c6c90632b094cc3a3e86175ee33d681b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_c5eac9c1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-19T00:50:37Z",
+      "side": 1,
+      "message": "Really should have \u003c\u0026bt_host_wake_l\u003e here, not down in WiFi.\n\nThen in the kevin dts file you need to copy it and add the new one.\n\nIt\u0027s ugly, but that\u0027s just the best you can do in device tree.\n\n pinctrl-names \u003d \"default\";\n pinctrl-0 \u003d \u003c\u0026bt_host_wake_l\u003e;",
+      "revId": "c2a485c6c90632b094cc3a3e86175ee33d681b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc28cfc6_a0c5039a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-10-19T02:13:53Z",
+      "side": 1,
+      "message": "Will do, thanks!",
+      "parentUuid": "bc28cfc6_e0609beb",
+      "revId": "e5cb735d40251daf735ebf3160b58970edf62232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc28cfc6_c05d9731",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-19T02:04:39Z",
       "side": 1,
       "message": "Nice to leave a blank line between properties and sub-nodes.",
+      "revId": "e5cb735d40251daf735ebf3160b58970edf62232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc28cfc6_80ca7fa6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-10-19T02:13:53Z",
+      "side": 1,
+      "message": "will do, thanks!",
+      "parentUuid": "bc28cfc6_c05d9731",
       "revId": "e5cb735d40251daf735ebf3160b58970edf62232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

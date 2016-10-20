@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcfa47f1_3c1ff1d2",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T06:43:58Z",
+      "side": 1,
+      "message": "STOP first is more clear. The userspace should send STOP to flush first and then START to continue.",
+      "parentUuid": "9c894b41_3245d6b1",
+      "range": {
+        "startLine": 470,
+        "startChar": 6,
+        "endLine": 470,
+        "endChar": 24
+      },
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbb0bd1_f9e417f5",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 10
@@ -36,6 +60,24 @@
       "writtenOn": "2016-10-19T16:51:08Z",
       "side": 1,
       "message": "Put START case before STOP case.",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_1c1cb5da",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T06:43:58Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "9cbb0bd1_f9e417f5",
       "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "fcfa47f1_7c2979fc",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T06:43:58Z",
+      "side": 1,
+      "message": "No. v4l2 core or driver do not validate the range. v4l2 core will use buf-\u003eindex to index the buffer first. It there\u0027s a range check, it should be added in v4l2 core. Adding in the driver is not enough.\n\nFAKE_FLUSH_BUF_INDEX will be removed later next week in M56. I want to merge this back to M55 first. To do that, I don\u0027t want the driver patch to depend on chromium patch.",
+      "parentUuid": "9cbb0bd1_d9e753f7",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c894b41_b2b7068b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 10
@@ -70,6 +130,24 @@
       "writtenOn": "2016-10-19T16:51:08Z",
       "side": 1,
       "message": "I\u0027m confused. Fake buffer is queued into OUTPUT queue. Why do you check it in CAPTURE queue? Did I miss something?",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc836f54_d25844a7",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T06:43:58Z",
+      "side": 1,
+      "message": "It\u0027s a bug. Fixed.",
+      "parentUuid": "9c894b41_b2b7068b",
       "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

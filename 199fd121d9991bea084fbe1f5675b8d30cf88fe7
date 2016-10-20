@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6c4f82_add8c93a",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-20T01:20:02Z",
+      "side": 1,
+      "message": "Did you get this fixed on R55 kernel-3.18 branch?\n\nhttps://code.google.com/p/chrome-os-partner/issues/detail?id\u003d58431",
+      "range": {
+        "startLine": 854,
+        "startChar": 4,
+        "endLine": 854,
+        "endChar": 16
+      },
+      "revId": "199fd121d9991bea084fbe1f5675b8d30cf88fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

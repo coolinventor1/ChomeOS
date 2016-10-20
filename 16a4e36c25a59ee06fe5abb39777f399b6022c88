@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc836f54_f2ab0829",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-10-20T07:29:12Z",
+      "side": 1,
+      "message": "one blank line",
+      "revId": "16a4e36c25a59ee06fe5abb39777f399b6022c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc836f54_5234543f",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 11

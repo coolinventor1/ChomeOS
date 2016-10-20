@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc836f54_5234543f",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T06:44:36Z",
+      "side": 1,
+      "message": "It\u0027s safer to check the both queues here.",
+      "revId": "16a4e36c25a59ee06fe5abb39777f399b6022c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

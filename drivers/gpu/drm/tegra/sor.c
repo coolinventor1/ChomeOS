@@ -54,6 +54,8 @@ struct tegra_sor_config {
 
 	u32 hblank_symbols;
 	u32 vblank_symbols;
+
+	u8 dpcd[DP_RECEIVER_CAP_SIZE];
 };
 
 static inline struct tegra_sor *
@@ -77,6 +79,32 @@ static inline void tegra_sor_writel(struct tegra_sor *sor, unsigned long value,
 				    unsigned long offset)
 {
 	writel(value, sor->regs + (offset << 2));
+}
+
+static inline void tegra_sor_write_field(struct tegra_sor *sor,
+					 u32 reg, u32 mask, u32 val)
+{
+	u32 reg_val = tegra_sor_readl(sor, reg);
+	reg_val &= ~mask;
+	reg_val |= val;
+	tegra_sor_writel(sor, reg, reg_val);
+}
+
+static void tegra_sor_precharge_lanes(struct tegra_sor *sor)
+{
+	unsigned long value;
+
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL_0);
+	value |= SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
+		 SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0;
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL_0);
+
+	usleep_range(10, 100);
+
+	value = tegra_sor_readl(sor, SOR_DP_PADCTL_0);
+	value &= ~(SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
+		   SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0);
+	tegra_sor_writel(sor, value, SOR_DP_PADCTL_0);
 }
 
 static int tegra_sor_dp_train_fast(struct tegra_sor *sor,
@@ -115,17 +143,7 @@ static int tegra_sor_dp_train_fast(struct tegra_sor *sor,
 	value |= SOR_DP_PADCTL_TX_PU(2); /* XXX: don't hardcode? */
 	tegra_sor_writel(sor, value, SOR_DP_PADCTL_0);
 
-	value = tegra_sor_readl(sor, SOR_DP_PADCTL_0);
-	value |= SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
-		 SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0;
-	tegra_sor_writel(sor, value, SOR_DP_PADCTL_0);
-
-	usleep_range(10, 100);
-
-	value = tegra_sor_readl(sor, SOR_DP_PADCTL_0);
-	value &= ~(SOR_DP_PADCTL_CM_TXD_3 | SOR_DP_PADCTL_CM_TXD_2 |
-		   SOR_DP_PADCTL_CM_TXD_1 | SOR_DP_PADCTL_CM_TXD_0);
-	tegra_sor_writel(sor, value, SOR_DP_PADCTL_0);
+	tegra_sor_precharge_lanes(sor);
 
 	err = tegra_dpaux_prepare(sor->dpaux, DP_SET_ANSI_8B10B);
 	if (err < 0)
@@ -183,6 +201,450 @@ static int tegra_sor_dp_train_fast(struct tegra_sor *sor,
 		return err;
 
 	return 0;
+}
+
+static void tegra_sor_dp_set_linkctl(struct tegra_sor *sor,
+				     struct drm_dp_link *link,
+				     struct tegra_sor_config *config,
+				     u32 tp)
+{
+	u32 reg_val;
+
+	reg_val = tegra_sor_readl(sor, SOR_DP_LINKCTL_0);
+	reg_val |= SOR_DP_LINKCTL_ENABLE;
+	reg_val &= ~SOR_DP_LINKCTL_TU_SIZE_MASK;
+	reg_val |= SOR_DP_LINKCTL_TU_SIZE(config->tu_size);
+
+	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
+		reg_val |= SOR_DP_LINKCTL_ENHANCED_FRAME;
+
+	tegra_sor_writel(sor, SOR_DP_LINKCTL_0, reg_val);
+
+	switch (tp) {
+	case DP_TRAINING_PATTERN_1:
+		tegra_sor_writel(sor, SOR_DP_TPG, 0x41414141);
+		break;
+	case DP_TRAINING_PATTERN_2:
+	case DP_TRAINING_PATTERN_3:
+		reg_val = (drm_dp_link_rate_to_bw_code(link->rate) ==
+				DP_LINK_BW_5_4) ? 0x43434343 : 0x42424242;
+		tegra_sor_writel(sor, SOR_DP_TPG, reg_val);
+		break;
+	default:
+		tegra_sor_writel(sor, SOR_DP_TPG, 0x50505050);
+		break;
+	}
+}
+
+static void tegra_sor_dp_tpg(struct tegra_sor *sor, struct drm_dp_link *link,
+			struct tegra_sor_config *config, u32 tp)
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+
+	tegra_sor_dp_set_linkctl(sor, link, config, tp);
+
+	if (tp == DP_TRAINING_PATTERN_DISABLE)
+		drm_dp_dpcd_writeb(aux, DP_TRAINING_PATTERN_SET, tp);
+	else
+		drm_dp_dpcd_writeb(aux, DP_TRAINING_PATTERN_SET,
+			tp | DP_LINK_SCRAMBLING_DISABLE);
+}
+
+static void tegra_sor_dp_lt_config(struct tegra_sor *sor,
+				struct drm_dp_link *link,
+				u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+	u32 n_lanes = link->num_lanes;
+	bool pc_supported = link->capabilities & DP_LINK_CAP_TPS3_SUPPORT;
+	u32 cnt;
+	u32 val;
+
+	for (cnt = 0; cnt < n_lanes; cnt++) {
+		u32 mask = 0;
+		u32 pe_reg, vs_reg, pc_reg;
+		u32 shift = 0;
+
+		switch (cnt) {
+		case 0:
+			mask = 0xff << 16;
+			shift = 16;
+			break;
+		case 1:
+			mask = 0xff << 8;
+			shift = 8;
+			break;
+		case 2:
+			mask = 0xff;
+			shift = 0;
+			break;
+		case 3:
+			mask = 0xff << 24;
+			shift = 24;
+			break;
+		default:
+			dev_err(sor->dev, "lt config: incorrect lane cnt.\n");
+		}
+
+		pe_reg = tegra_sor_dp_pe_regs[pc[cnt]][vs[cnt]][pe[cnt]];
+		vs_reg = tegra_sor_dp_vs_regs[pc[cnt]][vs[cnt]][pe[cnt]];
+		pc_reg = tegra_sor_dp_pc_regs[pc[cnt]][vs[cnt]][pe[cnt]];
+		tegra_sor_write_field(sor, SOR_LANE_PREEMPHASIS_0,
+						mask, (pe_reg << shift));
+		tegra_sor_write_field(sor, SOR_LANE_DRIVE_CURRENT_0,
+						mask, (vs_reg << shift));
+		if (pc_supported)
+			tegra_sor_write_field(sor, SOR_LANE_POST_CURSOR_0,
+						mask, (pc_reg << shift));
+	}
+
+	val = tegra_sor_readl(sor, SOR_DP_PADCTL_0);
+	val &= ~SOR_DP_PADCTL_TX_PU_ENABLE;
+	tegra_sor_writel(sor, SOR_DP_PADCTL_0, val);
+	usleep_range(15, 20);
+
+	for (cnt = 0; cnt < n_lanes; cnt++) {
+		u32 max_vs_flag = tegra_sor_dp_is_max_vs(pe[cnt], vs[cnt]);
+		u32 max_pe_flag = tegra_sor_dp_is_max_pe(pe[cnt], vs[cnt]);
+
+		val = (vs[cnt] << DP_TRAIN_VOLTAGE_SWING_SHIFT) |
+			(max_vs_flag ? DP_TRAIN_MAX_SWING_REACHED : 0) |
+			(pe[cnt] << DP_TRAIN_PRE_EMPHASIS_SHIFT) |
+			(max_pe_flag ? DP_TRAIN_MAX_PRE_EMPHASIS_REACHED: 0);
+		drm_dp_dpcd_writeb(aux, DP_TRAINING_LANE0_SET + cnt, val);
+	}
+
+	if (pc_supported) {
+		for (cnt = 0; cnt < n_lanes / 2; cnt++) {
+			u32 max_pc_flag0 = tegra_sor_dp_is_max_pc(pc[cnt]);
+			u32 max_pc_flag1 = tegra_sor_dp_is_max_pc(pc[cnt + 1]);
+			val = (pc[cnt] << 0) |
+			      (max_pc_flag0 ?
+			       DP_LANE02_MAX_POST_CURSOR2_REACHED : 0) |
+			      (pc[cnt + 1] << 4) |
+			      (max_pc_flag1 ?
+			       DP_LANE13_MAX_POST_CURSOR2_REACHED : 0);
+			drm_dp_dpcd_writeb(aux,
+				DP_TRAINING_LANE0_1_SET2 + cnt, val);
+		}
+	}
+}
+
+static void tegra_sor_dp_lt_adjust(struct tegra_sor *sor,
+				   struct drm_dp_link *link,
+				   u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+	size_t cnt;
+	u8 data_ptr;
+	u32 n_lanes = link->num_lanes;
+	bool pc_supported = link->capabilities & DP_LINK_CAP_TPS3_SUPPORT;
+
+	for (cnt = 0; cnt < n_lanes / 2; cnt++) {
+		drm_dp_dpcd_readb(aux, DP_ADJUST_REQUEST_LANE0_1 + cnt,
+					&data_ptr);
+		pe[2 * cnt] = (data_ptr & DP_ADJUST_PRE_EMPHASIS_LANE0_MASK) >>
+					DP_ADJUST_PRE_EMPHASIS_LANE0_SHIFT;
+		vs[2 * cnt] = (data_ptr & DP_ADJUST_VOLTAGE_SWING_LANE0_MASK) >>
+					DP_ADJUST_VOLTAGE_SWING_LANE0_SHIFT;
+		pe[1 + 2 * cnt] =
+			(data_ptr & DP_ADJUST_PRE_EMPHASIS_LANE1_MASK) >>
+					DP_ADJUST_PRE_EMPHASIS_LANE1_SHIFT;
+		vs[1 + 2 * cnt] =
+			(data_ptr & DP_ADJUST_VOLTAGE_SWING_LANE1_MASK) >>
+					DP_ADJUST_VOLTAGE_SWING_LANE1_SHIFT;
+	}
+
+/* FIXME: upstream drm is missing these defs */
+#define NV_DPCD_ADJUST_REQ_POST_CURSOR2			(0x0000020C)
+#define NV_DPCD_ADJUST_REQ_POST_CURSOR2_LANE_MASK	0x3
+#define NV_DPCD_ADJUST_REQ_POST_CURSOR2_LANE_SHIFT(i)	(i * 2)
+	if (pc_supported) {
+		drm_dp_dpcd_readb(aux,
+				NV_DPCD_ADJUST_REQ_POST_CURSOR2, &data_ptr);
+		for (cnt = 0; cnt < n_lanes; cnt++) {
+			pc[cnt] = (data_ptr >>
+			NV_DPCD_ADJUST_REQ_POST_CURSOR2_LANE_SHIFT(cnt)) &
+			NV_DPCD_ADJUST_REQ_POST_CURSOR2_LANE_MASK;
+		}
+	}
+}
+
+static int _tegra_sor_dp_clk_recovery(struct tegra_sor *sor,
+				      struct drm_dp_link *link,
+				      struct tegra_sor_config *config,
+				      u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+	bool cr_done = true;
+	u32 vs_temp[4];
+	u32 retry_cnt = 1;
+	u8 link_status[DP_LINK_STATUS_SIZE];
+	int err;
+
+retry:
+	tegra_sor_dp_lt_config(sor, link, pe, vs, pc);
+	drm_dp_link_train_clock_recovery_delay(config->dpcd);
+
+	memset(link_status, 0, DP_LINK_STATUS_SIZE);
+	err = drm_dp_dpcd_read_link_status(aux, link_status);
+	if (err < 0) {
+		dev_err(sor->dev, "read link status failed: %d\n", err);
+		return err;
+	}
+
+	cr_done = drm_dp_clock_recovery_ok(link_status, link->num_lanes);
+	if (cr_done)
+		return 0;
+
+	memcpy(vs_temp, vs, sizeof(vs_temp));
+	tegra_sor_dp_lt_adjust(sor, link, pe, vs, pc);
+
+	if (!memcmp(vs_temp, vs, sizeof(vs_temp))) {
+		if (retry_cnt++ >= 5)
+			return -EBUSY;
+		goto retry;
+	}
+
+	return _tegra_sor_dp_clk_recovery(sor, link, config, pe, vs, pc);
+}
+
+static int tegra_sor_dp_clk_recovery(struct tegra_sor *sor,
+		struct drm_dp_link *link, struct tegra_sor_config *config,
+		u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	int err;
+
+	tegra_sor_dp_tpg(sor, link, config, DP_TRAINING_PATTERN_1);
+
+	err = _tegra_sor_dp_clk_recovery(sor, link, config, pe, vs, pc);
+	if (err < 0)
+		tegra_sor_dp_tpg(sor, link, config,
+					DP_TRAINING_PATTERN_DISABLE);
+
+	return err;
+}
+
+static bool _tegra_sor_dp_lower_link_config(struct tegra_sor *sor,
+					    struct drm_dp_link *link)
+{
+	if (drm_dp_link_rate_to_bw_code(link->rate) == DP_LINK_BW_1_62) {
+		link->num_lanes /= 2;
+	} else if (drm_dp_link_rate_to_bw_code(link->rate) == DP_LINK_BW_2_7) {
+		link->rate = drm_dp_bw_code_to_link_rate(DP_LINK_BW_1_62);
+	} else if (drm_dp_link_rate_to_bw_code(link->rate) == DP_LINK_BW_5_4) {
+		if (link->num_lanes == 1)
+			link->rate =
+				drm_dp_bw_code_to_link_rate(DP_LINK_BW_2_7);
+		else
+			link->num_lanes /= 2;
+	} else {
+		dev_err(sor->dev, "dp: Error link rate %d\n", link->rate);
+		return false;
+	}
+	return (link->num_lanes > 0);
+}
+
+static int tegra_sor_dp_link_config(struct tegra_sor *sor,
+				    struct drm_dp_link *link,
+				    struct tegra_sor_config *config)
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+	int ret;
+	unsigned int value;
+	unsigned int rate;
+
+	if (link->num_lanes == 0) {
+		dev_err(sor->dev, "lane count is 0. Can't set link config.\n");
+		return -ENOLINK;
+	}
+
+	ret = drm_dp_link_power_up(aux, link);
+	if (ret < 0) {
+		dev_err(sor->dev, "failed to power up eDP link: %d\n", ret);
+		goto out;
+	}
+
+	ret = drm_dp_link_configure(aux, link);
+	if (ret < 0) {
+		dev_err(sor->dev, "failed to configure eDP link: %d\n", ret);
+		goto out;
+	}
+
+	/* Enable ASSR if possible */
+	if (config->dpcd[DP_EDP_CONFIGURATION_CAP] &
+			DP_ALTERNATE_SCRAMBLER_RESET_CAP) {
+		drm_dp_dpcd_writeb(aux, DP_EDP_CONFIGURATION_SET,
+			DP_ALTERNATE_SCRAMBLER_RESET_ENABLE);
+
+		/* Also reset the scrambler to 0xfffe */
+		value = tegra_sor_readl(sor, SOR_DP_SPARE_0);
+		value |= SOR_DP_SPARE_SEQ_ENABLE | SOR_DP_SPARE_PANEL_INTERNAL |
+			 SOR_DP_SPARE_MACRO_SOR_CLK;
+		tegra_sor_writel(sor, value, SOR_DP_SPARE_0);
+	}
+
+	rate = drm_dp_link_rate_to_bw_code(link->rate);
+	value = tegra_sor_readl(sor, SOR_CLK_CNTRL);
+	value &= ~SOR_CLK_CNTRL_DP_LINK_SPEED_MASK;
+	value |= SOR_CLK_CNTRL_DP_LINK_SPEED(rate);
+	tegra_sor_writel(sor, value, SOR_CLK_CNTRL);
+
+	value = tegra_sor_readl(sor, SOR_DP_LINKCTL_0);
+	value &= ~SOR_DP_LINKCTL_LANE_COUNT_MASK;
+	value |= SOR_DP_LINKCTL_LANE_COUNT(link->num_lanes);
+	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
+		value |= SOR_DP_LINKCTL_ENHANCED_FRAME;
+	tegra_sor_writel(sor, value, SOR_DP_LINKCTL_0);
+
+	tegra_sor_dp_set_linkctl(sor, link, config,
+					DP_TRAINING_PATTERN_DISABLE);
+	return 0;
+
+out:
+	return ret;
+}
+
+static int tegra_sor_calc_config(struct tegra_sor *,
+			struct drm_display_mode *, struct tegra_sor_config *,
+			struct drm_dp_link *);
+
+static bool tegra_sor_dp_lower_link_config(struct tegra_sor *sor,
+					   struct drm_dp_link *link,
+					   struct tegra_sor_config *config)
+{
+	struct tegra_dc *dc = to_tegra_dc(sor->output.encoder.crtc);
+	struct drm_display_mode *mode = &dc->base.mode;
+	struct drm_dp_link link_backup;
+	struct tegra_sor_config config_backup;
+	int err;
+	bool redo_dp_link_config = false;
+
+	link_backup = *link;
+	config_backup = *config;
+
+	if (!_tegra_sor_dp_lower_link_config(sor, link))
+		goto fail;
+
+	err = tegra_sor_calc_config(sor, mode, config, link);
+	if (err < 0) {
+		dev_err(sor->dev, "sor calc config failed: %d\n", err);
+		goto fail;
+	}
+
+	err = tegra_sor_dp_link_config(sor, link, config);
+	if (err < 0) {
+		dev_err(sor->dev, "sor dp link config failed: %d\n", err);
+		redo_dp_link_config = true;
+		goto fail;
+	}
+	return true;
+
+fail:
+	*link = link_backup;
+	*config = config_backup;
+	if (redo_dp_link_config)
+		tegra_sor_dp_link_config(sor, link, config);
+	return false;
+}
+
+static int _tegra_sor_dp_channel_eq(struct tegra_sor *sor,
+				    struct drm_dp_link *link,
+				    struct tegra_sor_config *config,
+				    u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	struct drm_dp_aux *aux = (struct drm_dp_aux *)sor->dpaux;
+	bool cr_done = true;
+	bool ce_done = true;
+	u32 retry_cnt = 1;
+	u8 link_status[DP_LINK_STATUS_SIZE];
+	int err;
+
+retry:
+	drm_dp_link_train_channel_eq_delay(config->dpcd);
+
+	memset(link_status, 0, DP_LINK_STATUS_SIZE);
+	err = drm_dp_dpcd_read_link_status(aux, link_status);
+	if (err < 0) {
+		dev_err(sor->dev, "read link status failed: %d\n", err);
+		return err;
+	}
+
+	cr_done = drm_dp_clock_recovery_ok(link_status, link->num_lanes);
+	ce_done = drm_dp_channel_eq_ok(link_status, link->num_lanes);
+	if (!cr_done) {
+		dev_err(sor->dev, "CR failed in channel EQ sequence!\n");
+		goto fail;
+	}
+	if (ce_done)
+		return 0;
+
+	if (++retry_cnt > 5)
+		goto fail;
+
+	tegra_sor_dp_lt_adjust(sor, link, pe, vs, pc);
+	tegra_sor_dp_lt_config(sor, link, pe, vs, pc);
+	goto retry;
+
+fail:
+	if (tegra_sor_dp_lower_link_config(sor, link, config))
+		return -EAGAIN;
+
+	return -EBUSY;
+}
+
+static int tegra_sor_dp_channel_eq(struct tegra_sor *sor,
+				   struct drm_dp_link *link,
+				   struct tegra_sor_config *config,
+				   u32 pe[4], u32 vs[4], u32 pc[4])
+{
+	int err;
+	u32 tp_src = DP_TRAINING_PATTERN_2;
+
+	if (link->capabilities & DP_LINK_CAP_TPS3_SUPPORT)
+		tp_src = DP_TRAINING_PATTERN_3;
+
+	tegra_sor_dp_tpg(sor, link, config, tp_src);
+	err = _tegra_sor_dp_channel_eq(sor, link, config, pe, vs, pc);
+	tegra_sor_dp_tpg(sor, link, config, DP_TRAINING_PATTERN_DISABLE);
+
+	return err;
+}
+
+static int tegra_sor_dp_train_full(struct tegra_sor *sor,
+		struct drm_dp_link *link, struct tegra_sor_config *config)
+{
+	int err;
+	u32 pe[4], vs[4], pc[4];
+
+	tegra_sor_precharge_lanes(sor);
+
+retry_cr:
+	memset(pe, preemphasis_disabled, sizeof(pe));
+	memset(vs, drive_current_Level0, sizeof(vs));
+	memset(pc, post_cursor2_Level0, sizeof(pc));
+
+	err = tegra_sor_dp_clk_recovery(sor, link, config, pe, vs, pc);
+	if (err < 0) {
+		if (tegra_sor_dp_lower_link_config(sor, link, config))
+			goto retry_cr;
+
+		dev_err(sor->dev, "clk recovery failed: %d\n", err);
+		goto fail;
+	}
+
+	err = tegra_sor_dp_channel_eq(sor, link, config, pe, vs, pc);
+	if (err < 0) {
+		if (err == -EAGAIN)
+			goto retry_cr;
+
+		dev_err(sor->dev, "channel equalization failed: %d\n", err);
+		goto fail;
+	}
+	return 0;
+
+fail:
+	return err;
 }
 
 static void tegra_sor_super_update(struct tegra_sor *sor)
@@ -747,6 +1209,14 @@ static int tegra_output_sor_enable(struct tegra_output *output)
 			goto unlock;
 		}
 
+		err = drm_dp_dpcd_read(aux, DP_DPCD_REV,
+				       config.dpcd, sizeof(config.dpcd));
+		if (err < 0) {
+			dev_err(sor->dev, "failed to get dpcd data(0xf): %d\n",
+				err);
+			goto unlock;
+		}
+
 		err = drm_dp_link_power_up(aux, &link);
 		if (err < 0) {
 			dev_err(sor->dev, "failed to power up eDP link: %d\n",
@@ -793,10 +1263,17 @@ static int tegra_output_sor_enable(struct tegra_output *output)
 		if (err < 0) {
 			dev_err(sor->dev, "DP fast link training failed: %d\n",
 				err);
-			goto unlock;
-		}
 
-		dev_dbg(sor->dev, "fast link training succeeded\n");
+			/* Try full link training then */
+			err = tegra_sor_dp_train_full(sor, &link, &config);
+			if (err < 0) {
+				dev_err(sor->dev,
+					"DP full link training failed: %d\n",
+					err);
+				goto unlock;
+			}
+		}
+		dev_dbg(sor->dev, "DP link training succeeded\n");
 	}
 
 	err = tegra_sor_power_up(sor, 250);

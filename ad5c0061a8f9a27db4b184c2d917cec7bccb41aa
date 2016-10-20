@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "bc836f54_322bd0de",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-10-20T07:12:41Z",
+      "side": 1,
+      "message": "We found v4l2 core checked the index range in vb2_queue_or_prepare_buf in drivers/media/v4l2-core/videobuf2-core.c.",
+      "parentUuid": "fcfa47f1_7c2979fc",
+      "revId": "ad5c0061a8f9a27db4b184c2d917cec7bccb41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c894b41_b2b7068b",
         "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
         "patchSetId": 10

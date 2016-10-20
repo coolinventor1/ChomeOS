@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc6c4f82_3e516121",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-10-20T16:50:10Z",
+      "side": 1,
+      "message": "865mv？ AFAIK, the 25mv is the minimum step by step for rockchip cpu voltage table. e.g.:800mv, 825mv, 850mv, 875mv....",
+      "range": {
+        "startLine": 65,
+        "startChar": 26,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "953bad64bfb922bf133a1083ac48bbfe1b2dc57c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

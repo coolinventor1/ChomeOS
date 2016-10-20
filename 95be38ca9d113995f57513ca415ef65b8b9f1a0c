@@ -22,6 +22,30 @@
       "revId": "95be38ca9d113995f57513ca415ef65b8b9f1a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc836f54_52bbf479",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4227,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2016-10-20T08:02:10Z",
+      "side": 1,
+      "message": "Done.\n\nThank you very much for the detailed illustration! Fixed it by adding a grace period to duration. There is a minimal grace period, i.e., ADV_DURATION_MIN_GRACE_PERIOD, so that the grace period would not be too small.",
+      "parentUuid": "bc28cfc6_ac633957",
+      "range": {
+        "startLine": 4227,
+        "startChar": 32,
+        "endLine": 4227,
+        "endChar": 57
+      },
+      "revId": "95be38ca9d113995f57513ca415ef65b8b9f1a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

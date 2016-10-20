@@ -16,6 +16,24 @@
       "revId": "a1b82426ae80e553e308d17e6373043cade1359c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6c4f82_70a70892",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-10-20T01:43:34Z",
+      "side": 1,
+      "message": "Sorry for the late reply. Just back from a trip.\nThe cast is needed for some function has \"ar\" as a pointer to void. Like this one:\n\nath10k_htc_build_tx_ctrl_skb(void *ar)\n{\n...\nath10k_dbg(ar, ATH10K_DBG_HTC, \"%s: skb %p\\n\", __func__, skb);\n...\n}",
+      "parentUuid": "5f3b445a_e3dd8c67",
+      "revId": "a1b82426ae80e553e308d17e6373043cade1359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

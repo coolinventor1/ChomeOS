@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0f8be2_28021326",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Probably not needed anymore.",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_2254f639",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "I\u0027d rather we read the interrupt and finger status here in interrupt routine instead of waiting for the other thread to do that. That would also allow us to use level-triggered interrupts instead of edge.",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_8596a830",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Extra space between \"int\" and function name.",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c1b9b2a_1e6831a1",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "You also need fpc-\u003exfer_buf \u003d NULL or the kernel will get unhappy in fpc1000_free().",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c1b9b2a_7ede8554",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c1e9f18_9fbf1f08",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Please add space between \"if\" and opening parenthesis.\n\nWhat will wake up the sensor? Does it wake up any time a command is sent to it?",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca3ff16_e2ccae1d",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "return error?",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc13270f_9dde0727",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Please do not remove __maybe_unused. If one were to compile the dirver with !CONFIG_PM this function would be unused.",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_d0950c1d",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Please add space between \"if\" and opening parenthesis.\n\nWhat about having this sensor as wakeup source. I think you need to have something:\n\nif (device_may_wakeup(dev)) {\n    error \u003d enable_irq_wake(fpc-\u003eclient-\u003eirq);\n    ...\n} else {\n    error \u003d fpc1000_sleep(fpc);\n    ...\n}",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcfa47f1_d0bceca6",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "Please keep __maybe_unused",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0f8be2_683a4be4",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-21T21:23:33Z",
+      "side": 1,
+      "message": "It is probably time to use the correct device number. What is the earliest part number this driver would be compatible with?",
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

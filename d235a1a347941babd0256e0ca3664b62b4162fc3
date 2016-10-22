@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dcf663e5_a6620853",
+        "filename": "drivers/misc/fpc1000.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1166354
+      },
+      "writtenOn": "2016-10-22T00:46:27Z",
+      "side": 1,
+      "message": "Should we use FPC_CMD_DEEP_SLEEP here ? datasheet seems to describe 0x2C command for Deep sleep and 0x28 for Sleep mode. I think you intended deep sleep?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "d235a1a347941babd0256e0ca3664b62b4162fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c0f8be2_28021326",
         "filename": "drivers/misc/fpc1000.c",
         "patchSetId": 11

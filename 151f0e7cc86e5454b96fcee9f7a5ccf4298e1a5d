@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d9e40f_53db7638",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-10-24T23:02:42Z",
+      "side": 1,
+      "message": "aren\u0027t you racing with the worker in the psr code? At this point you have already disabled the clock...\n\nAlso rockchip_drm_psr_deactivate doesn\u0027t synchronously wait for the PSR worker (in analogix for example) to finish. It just removes the timer, but the worker will still run. So that\u0027s probably a second race.",
+      "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -48,7 +48,7 @@ struct drm_device;
 struct drm_mode_set;
 struct drm_file;
 struct device_node;
-struct fence;
+struct dma_fence;
 struct edid;
 
 static inline int64_t U642I64(uint64_t val)

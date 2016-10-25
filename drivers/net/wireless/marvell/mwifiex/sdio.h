@@ -26,6 +26,7 @@
 #include <linux/mmc/sdio_func.h>
 #include <linux/mmc/card.h>
 #include <linux/mmc/host.h>
+#include <linux/mutex.h>
 
 #include "main.h"
 
@@ -245,6 +246,7 @@ struct sdio_mmc_card {
 	struct mwifiex_adapter *adapter;
 	struct device_node *plt_of_node;
 	struct mwifiex_plt_wake_cfg *plt_wake_cfg;
+	struct mutex lock;
 
 	const char *firmware;
 	const struct mwifiex_sdio_card_reg *reg;

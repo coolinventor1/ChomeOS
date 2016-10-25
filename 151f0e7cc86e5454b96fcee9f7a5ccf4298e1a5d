@@ -16,6 +16,24 @@
       "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "214678f2_9d774347",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-25T19:35:16Z",
+      "side": 1,
+      "message": "i don\u0027t think this patch _introduces_ any new races, but yeah, the proliferation of workers is very confusing (and I think i see the race you\u0027re talking about in your second paragraph)\n\ni\u0027ll post a new patch to get rid of the analogix worker such that the only thread we have in flight is the flush worker.",
+      "parentUuid": "81d9e40f_53db7638",
+      "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -331,8 +331,8 @@ static int mwifiex_sdio_suspend(struct device *dev)
 		}
 
 		card = sdio_get_drvdata(func);
-		if (!card || !card->adapter) {
-			pr_err("suspend: invalid card or adapter\n");
+		if (!card) {
+			dev_err(dev, "suspend: invalid card\n");
 			return 0;
 		}
 	} else {
@@ -340,7 +340,17 @@ static int mwifiex_sdio_suspend(struct device *dev)
 		return 0;
 	}
 
+	/* Might still be loading firmware */
+	if (!mutex_trylock(&card->lock)) {
+		dev_err(dev, "couldn't lock card\n");
+		return -EBUSY;
+	}
+
 	adapter = card->adapter;
+	if (!adapter) {
+		dev_err(dev, "card is not valid\n");
+		goto out;
+	}
 
 	/* Enable platform specific wakeup interrupt */
 	if (card->plt_wake_cfg && card->plt_wake_cfg->irq_wifi >= 0) {
@@ -354,7 +364,8 @@ static int mwifiex_sdio_suspend(struct device *dev)
 		mwifiex_dbg(adapter, ERROR,
 			    "cmd: failed to suspend\n");
 		adapter->hs_enabling = false;
-		return -EFAULT;
+		ret = -EFAULT;
+		goto out;
 	}
 
 	mwifiex_dbg(adapter, INFO,
@@ -365,6 +376,8 @@ static int mwifiex_sdio_suspend(struct device *dev)
 	adapter->is_suspended = true;
 	adapter->hs_enabling = false;
 
+out:
+	mutex_unlock(&card->lock);
 	return ret;
 }
 

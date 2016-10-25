@@ -116,21 +116,33 @@ static int mwifiex_pcie_suspend(struct device *dev)
 	struct mwifiex_adapter *adapter;
 	struct pcie_service_card *card;
 	struct pci_dev *pdev = to_pci_dev(dev);
+	int ret = 0;
 
 	card = pci_get_drvdata(pdev);
-	if (!card || !card->adapter) {
-		pr_err("Card or adapter structure is not valid\n");
+	if (!card) {
+		dev_err(dev, "adapter structure is not valid\n");
 		return 0;
 	}
 
+	/* Might still be loading firmware */
+	if (!mutex_trylock(&card->lock)) {
+		dev_err(dev, "couldn't lock card\n");
+		return -EBUSY;
+	}
+
 	adapter = card->adapter;
+	if (!adapter) {
+		dev_err(dev, "card is not valid\n");
+		goto out;
+	}
 
 	/* Enable the Host Sleep */
 	if (!mwifiex_enable_hs(adapter)) {
 		mwifiex_dbg(adapter, ERROR,
 			    "cmd: failed to suspend\n");
 		adapter->hs_enabling = false;
-		return -EFAULT;
+		ret = -EFAULT;
+		goto out;
 	}
 
 	flush_workqueue(adapter->workqueue);
@@ -139,7 +151,9 @@ static int mwifiex_pcie_suspend(struct device *dev)
 	adapter->is_suspended = true;
 	adapter->hs_enabling = false;
 
-	return 0;
+out:
+	mutex_unlock(&card->lock);
+	return ret;
 }
 
 /*

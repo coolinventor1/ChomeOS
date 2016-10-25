@@ -501,12 +501,24 @@ static int mwifiex_usb_suspend(struct usb_interface *intf, pm_message_t message)
 	struct mwifiex_adapter *adapter;
 	struct usb_tx_data_port *port;
 	int i, j;
+	int ret = 0;
 
-	if (!card || !card->adapter) {
-		pr_err("%s: card or card->adapter is NULL\n", __func__);
+	if (!card) {
+		dev_err(&intf->dev, "%s: card is NULL\n", __func__);
 		return 0;
 	}
+
+	/* Might still be loading firmware */
+	if (!mutex_trylock(&card->lock)) {
+		dev_err(&intf->dev, "couldn't lock card\n");
+		return -EBUSY;
+	}
+
 	adapter = card->adapter;
+	if (!adapter) {
+		dev_err(&intf->dev, "card is not valid\n");
+		goto out;
+	}
 
 	if (unlikely(adapter->is_suspended))
 		mwifiex_dbg(adapter, WARN,
@@ -542,7 +554,9 @@ static int mwifiex_usb_suspend(struct usb_interface *intf, pm_message_t message)
 	if (card->tx_cmd.urb)
 		usb_kill_urb(card->tx_cmd.urb);
 
-	return 0;
+out:
+	mutex_unlock(&card->lock);
+	return ret;
 }
 
 /* Kernel needs to suspend all functions separately. Therefore all

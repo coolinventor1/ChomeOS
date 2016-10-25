@@ -1963,6 +1963,10 @@ static int ar40xx_probe(struct platform_device *pdev)
 		goto err_unregister_switch;
 	}
 
+	/* Get PHY chip ID from PHY indentifier register. MII Reg offset 3 */
+	dev_info(&pdev->dev, "QCA PHY chip 0x%x detected.\n",
+		 mdiobus_read(priv->mii_bus, 0, 0x3));
+
 	ar40xx_start(priv);
 
 	return 0;

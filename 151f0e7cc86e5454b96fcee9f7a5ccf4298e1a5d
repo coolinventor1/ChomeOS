@@ -34,6 +34,24 @@
       "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "214678f2_5db0dbc4",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-25T20:12:54Z",
+      "side": 1,
+      "message": "Alright, added https://chromium-review.googlesource.com/#/c/403348 to the set",
+      "parentUuid": "214678f2_9d774347",
+      "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

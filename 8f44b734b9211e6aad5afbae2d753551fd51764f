@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41f36cab_57cb463b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-25T17:51:35Z",
+      "side": 1,
+      "message": "\"snps,dis_u3_susphy_quirk;\" interfers with \"UPSTREAM: usb: dwc3: core: Move the mode setting to the right place\" and does not seem to be needed in the fist place.",
+      "revId": "8f44b734b9211e6aad5afbae2d753551fd51764f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

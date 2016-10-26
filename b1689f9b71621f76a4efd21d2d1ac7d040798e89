@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_c62ff8bb",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T18:52:57Z",
+      "side": 1,
+      "message": "I wonder why we need to do this here. I\u0027d let remove() take care of freeing it, just note somewhere that firmware load failed. This way we\u0027d run less chance of trying to access freed memory somewhere. Could even embed the adapter structure into bus-specific data that we allocate at probes and not need to pass around completion but have it right there in adapter structure.\n\nThought for later though.",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 32
+      },
+      "revId": "b1689f9b71621f76a4efd21d2d1ac7d040798e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -31,6 +31,9 @@ Required properties:
 
 - #sound-dai-cells = it must be 1 if your system is using 2 DAIs: I2S, SPDIF
 
+- nvmem-cells: A phandle to the cpu-id data provided by nvmem device.
+- nvmem-cell-names: Should be "cpu-id"
+
 -------------------------------------------------------------------------------
 
 Example:

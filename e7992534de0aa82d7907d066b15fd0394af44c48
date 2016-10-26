@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "218e78b3_668b84a9",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T18:45:54Z",
+      "side": 1,
+      "message": "Another candidate for removal: dev_to_sdio_func is container_of().",
+      "revId": "e7992534de0aa82d7907d066b15fd0394af44c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_a6410c81",
+        "filename": "drivers/net/wireless/marvell/mwifiex/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T18:45:54Z",
+      "side": 1,
+      "message": "Does not ever happen as far as I can see...",
+      "revId": "e7992534de0aa82d7907d066b15fd0394af44c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218e78b3_26689c11",
         "filename": "drivers/net/wireless/marvell/mwifiex/usb.c",
         "patchSetId": 2

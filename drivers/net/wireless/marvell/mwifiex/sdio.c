@@ -298,6 +298,7 @@ mwifiex_sdio_remove(struct sdio_func *func)
 	}
 
 	mwifiex_remove_card(card->adapter, &add_remove_card_sem);
+	kfree(card);
 }
 
 /*
@@ -2223,8 +2224,6 @@ static void mwifiex_cleanup_sdio(struct mwifiex_adapter *adapter)
 	kfree(card->mpa_rx.len_arr);
 	kfree(card->mpa_tx.buf);
 	kfree(card->mpa_rx.buf);
-	sdio_set_drvdata(card->func, NULL);
-	kfree(card);
 }
 
 /*
@@ -2273,6 +2272,8 @@ static void mwifiex_recreate_adapter(struct sdio_mmc_card *card)
 	 */
 
 	mwifiex_sdio_remove(func);
+
+	sdio_set_drvdata(card->func, NULL);
 
 	/* power cycle the adapter */
 	sdio_claim_host(func);

@@ -534,6 +534,8 @@
 	status = "okay";
 	extcon = <&usbc_extcon0>, <&usbc_extcon1>;
 
+	nvmem-cells = <&cpu_id>;
+	nvmem-cell-names = "cpu-id";
 	ports {
 		/* Don't use vopl for dp, save it for edp */
 		dp_in: port {

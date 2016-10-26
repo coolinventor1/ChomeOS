@@ -34,6 +34,24 @@
       "revId": "a1b82426ae80e553e308d17e6373043cade1359c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_d1bed40a",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T21:30:23Z",
+      "side": 1,
+      "message": "Ah, I see. I\u0027d probably fixed call sites, but I won\u0027t insist.",
+      "parentUuid": "bc6c4f82_70a70892",
+      "revId": "a1b82426ae80e553e308d17e6373043cade1359c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -69,6 +69,24 @@
       "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_43011a21",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T18:36:36Z",
+      "side": 1,
+      "message": "No, that is the rule for mutexes, otherwise you need to use semaphore. From Documentation/locking/mutex-design.txt:\n\n\"\nSemantics\n---------\n\nThe mutex subsystem checks and enforces the following rules:\n\n    - Only one task can hold the mutex at a time.\n    - Only the owner can unlock the mutex.\n...\n    - A task may not exit with a mutex held.\n...\n\"\n\ni.e. you can\u0027t pass the mutex to another thread and unlock it.\n\nThis is enforced with CONFIG_DEBUG_MUTEXES.",
+      "parentUuid": "218e78b3_7d679700",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

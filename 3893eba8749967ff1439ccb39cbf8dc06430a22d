@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "218e78b3_5d6adbc9",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-26T03:55:46Z",
+      "side": 1,
+      "message": "I still don\u0027t think a completion will get us everything we need. Particularly, what about PCIe function-level reset? That\u0027s upstream now, so I\u0027d have to rebase on that. But this would create another type of completion event.\n\n(Or, if I use a mutex, then we can just grab the mutex again during the reset.)\n\nSDIO has a similar reset I think.\n\nOr I guess, maybe we would expect the PCI or SDIO layers to synchronize those for us? I haven\u0027t looked at their implementations.",
+      "parentUuid": "218e78b3_dd27cbcb",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218e78b3_9df8e311",
         "filename": "drivers/net/wireless/marvell/mwifiex/main.h",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-10-26T03:32:33Z",
       "side": 1,
       "message": "Mutex is not suitable when you take it in one thread and release in another. IIRC it confuses lockdep.",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_7d679700",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-26T03:55:46Z",
+      "side": 1,
+      "message": "Hmm, well that seems more like a problem with lockdep than with my code.",
+      "parentUuid": "218e78b3_9df8e311",
       "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -87,6 +87,24 @@
       "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_43eafa32",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-26T18:38:13Z",
+      "side": 1,
+      "message": "OK, thanks for the doc pointer. I switched to a completion anyway.",
+      "parentUuid": "218e78b3_43011a21",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

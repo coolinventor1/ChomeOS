@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "218e78b3_8c034fe8",
+        "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-26T23:51:57Z",
+      "side": 1,
+      "message": "Good point since a failure to init debugfs is non-fatal.  I also need \u0027if (debug_info-\u003elog_buffer.buf)\u0027 like cros_ec_cleanup_console_log() does since \"device does not support reading the console log\\n\" is non-fatal...",
+      "parentUuid": "218e78b3_2c607bea",
+      "revId": "564fc436dfb6d6d629a2320aba8ad4b1d78bfa67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218e78b3_4c5dc72d",
         "filename": "drivers/platform/chrome/cros_ec_debugfs.c",
         "patchSetId": 1

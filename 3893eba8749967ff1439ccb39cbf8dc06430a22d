@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "218e78b3_dd27cbcb",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T03:32:33Z",
+      "side": 1,
+      "message": "lockdep_assert_held()?\n\nBut I really think completion here would be better. If the issue with counting is real we\u0027ll fix it in completion code.",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_9df8e311",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-26T03:32:33Z",
+      "side": 1,
+      "message": "Mutex is not suitable when you take it in one thread and release in another. IIRC it confuses lockdep.",
+      "revId": "3893eba8749967ff1439ccb39cbf8dc06430a22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

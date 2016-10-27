@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "417a8c69_99571f75",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-27T15:18:53Z",
+      "side": 1,
+      "message": "If you want to do this, remove the hpd_event variable and always call drm_helper_hpd_irq_event.",
+      "range": {
+        "startLine": 993,
+        "startChar": 2,
+        "endLine": 993,
+        "endChar": 26
+      },
+      "revId": "6f3b4792b86b00e91649cd458d3bd13f59fd03b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

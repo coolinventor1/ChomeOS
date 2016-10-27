@@ -58,7 +58,6 @@ static int i2s_runtime_suspend(struct device *dev)
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 
 	regcache_cache_only(i2s->regmap, true);
-	clk_disable_unprepare(i2s->mclk);
 
 	return 0;
 }
@@ -67,12 +66,6 @@ static int i2s_runtime_resume(struct device *dev)
 {
 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
 	int ret;
-
-	ret = clk_prepare_enable(i2s->mclk);
-	if (ret) {
-		dev_err(i2s->dev, "clock enable failed %d\n", ret);
-		return ret;
-	}
 
 	regcache_cache_only(i2s->regmap, false);
 	regcache_mark_dirty(i2s->regmap);
@@ -93,8 +86,16 @@ static void rockchip_snd_txctrl(struct rk_i2s_dev *i2s, int on)
 {
 	unsigned int val = 0;
 	int retry = 10;
+	int ret;
 
 	if (on) {
+
+		ret = clk_prepare_enable(i2s->mclk);
+		if (ret) {
+			dev_err(i2s->dev, "clock enable failed %d\n", ret);
+			return;
+		}
+
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_TDE_ENABLE, I2S_DMACR_TDE_ENABLE);
 
@@ -115,6 +116,8 @@ static void rockchip_snd_txctrl(struct rk_i2s_dev *i2s, int on)
 					   I2S_XFER_RXS_START,
 					   I2S_XFER_TXS_STOP |
 					   I2S_XFER_RXS_STOP);
+
+			clk_disable_unprepare(i2s->mclk);
 
 			regmap_update_bits(i2s->regmap, I2S_CLR,
 					   I2S_CLR_TXC | I2S_CLR_RXC,
@@ -139,8 +142,16 @@ static void rockchip_snd_rxctrl(struct rk_i2s_dev *i2s, int on)
 {
 	unsigned int val = 0;
 	int retry = 10;
+	int ret;
 
 	if (on) {
+
+		ret = clk_prepare_enable(i2s->mclk);
+		if (ret) {
+			dev_err(i2s->dev, "clock enable failed %d\n", ret);
+			return;
+		}
+
 		regmap_update_bits(i2s->regmap, I2S_DMACR,
 				   I2S_DMACR_RDE_ENABLE, I2S_DMACR_RDE_ENABLE);
 
@@ -161,6 +172,8 @@ static void rockchip_snd_rxctrl(struct rk_i2s_dev *i2s, int on)
 					   I2S_XFER_RXS_START,
 					   I2S_XFER_TXS_STOP |
 					   I2S_XFER_RXS_STOP);
+
+			clk_disable_unprepare(i2s->mclk);
 
 			regmap_update_bits(i2s->regmap, I2S_CLR,
 					   I2S_CLR_TXC | I2S_CLR_RXC,

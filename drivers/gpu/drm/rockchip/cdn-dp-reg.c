@@ -12,6 +12,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/arm-smccc.h>
 #include <linux/clk.h>
 #include <linux/device.h>
 #include <linux/delay.h>
@@ -974,5 +975,172 @@ int cdn_dp_audio_config(struct cdn_dp_device *dp, struct audio_info *audio)
 err_audio_config:
 	if (ret)
 		DRM_DEV_ERROR(dp->dev, "audio config failed: %d\n", ret);
+	return ret;
+}
+
+static int cdn_dp_hdcp_tx_configuration(struct cdn_dp_device *dp, int tx_mode,
+							bool active)
+{
+	u8 msg;
+
+	msg = tx_mode;
+	msg |= active ? 0x04 : 0;
+
+	return cdn_dp_mailbox_send(dp, MB_MODULE_ID_HDCP_TX,
+				   HDCP_TX_CONFIGURATION, sizeof(msg), &msg);
+}
+
+
+static int cdn_dp_wait_event(struct cdn_dp_device *dp, int event,
+				      unsigned long timeout_ms)
+{
+	unsigned long timeout;
+	u32 ev;
+
+	timeout = jiffies + msecs_to_jiffies(timeout_ms);
+
+	do {
+		ev = cdn_dp_get_event(dp);
+		if (ev & event)
+			return 0;
+	} while (time_before(jiffies, timeout));
+
+	return -ETIMEDOUT;
+}
+
+static int cdn_dp_hdcp_tx_status_req(struct cdn_dp_device *dp)
+{
+	u8 status[5];
+	int ret;
+
+	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_HDCP_TX,
+				  HDCP_TX_STATUS_CHANGE, 0, NULL);
+	if (ret)
+		goto err_hdcp_tx_status_rq;
+
+	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_HDCP_TX,
+					      HDCP_TX_STATUS_CHANGE,
+					      sizeof(status));
+	if (ret)
+		goto err_hdcp_tx_status_rq;
+
+	ret = cdn_dp_mailbox_read_receive(dp, status, sizeof(status));
+	if (ret)
+		goto err_hdcp_tx_status_rq;
+
+	return status[1];
+err_hdcp_tx_status_rq:
+	return ret;
+}
+
+static int cdn_dp_hdcp_tx_is_receiver_id_valid_req(struct cdn_dp_device *dp)
+{
+	int ret;
+	u8 resp[7];
+
+	ret = cdn_dp_mailbox_send(dp, MB_MODULE_ID_HDCP_TX,
+				  HDCP_TX_IS_RECEIVER_ID_VALID,
+				  0, NULL);
+	if (ret)
+		goto err_hdcp_tx_is_receiver_id_valid_req;
+
+	ret = cdn_dp_mailbox_validate_receive(dp, MB_MODULE_ID_HDCP_TX,
+					      HDCP_TX_IS_RECEIVER_ID_VALID,
+					      sizeof(resp));
+	if (ret)
+		goto err_hdcp_tx_is_receiver_id_valid_req;
+
+	ret = cdn_dp_mailbox_read_receive(dp, resp, sizeof(resp));
+
+err_hdcp_tx_is_receiver_id_valid_req:
+	return ret;
+}
+
+static int cdn_dp_hdcp_tx_respond_id_valid(struct cdn_dp_device *dp, bool valid)
+{
+	u8 msg;
+
+	msg = valid ? 0x01 : 0;
+	return cdn_dp_mailbox_send(dp, MB_MODULE_ID_HDCP_TX,
+				   HDCP_TX_RESPOND_RECEIVER_ID_VALID,
+				   sizeof(msg), &msg);
+}
+
+static int cdn_dp_set_hdcp_drm_property(struct cdn_dp_device *dp, uint64_t val)
+{
+	struct drm_connector *connector = &dp->connector;
+	struct drm_mode_config *mc = &connector->dev->mode_config;
+
+	return drm_object_property_set_value(&connector->base,
+					     mc->content_protection_property,
+					     val);
+}
+
+#define RK_SIP_HDCP_SEND_KEYS	0x8200000A
+
+int cdn_dp_start_hdcp1x_auth(struct cdn_dp_device *dp)
+{
+	int ret;
+	struct arm_smccc_res res;
+
+	mutex_lock(&dp->lock);
+	if (!dp->active) {
+		dev_dbg(dp->dev, "firmware is not active\n");
+		goto err_hdcp1x_auth;
+	}
+
+	if (!dp->hdcp_mem)
+		goto err_hdcp1x_auth;
+
+	memcpy(dp->hdcp_mem, &dp->key, sizeof(dp->key));
+	arm_smccc_smc(RK_SIP_HDCP_SEND_KEYS, 0, 0, 0, 0, 0, 0, 0, &res);
+	if (res.a0) {
+		ret = -EIO;
+		goto err_hdcp1x_auth;
+	}
+
+	ret = cdn_dp_hdcp_tx_configuration(dp, HDCP_TX_1, true);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_wait_event(dp, HDCP_TX_STATUS_EVENT,
+				HDCP_TX_STATUS_RESP_TIMEOUT_MS);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_hdcp_tx_status_req(dp);
+	if (ret <= 0)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_wait_event(dp, HDCP_TX_IS_RECEIVER_ID_VALID_EVENT,
+				HDCP_TX_IS_RECEIVER_ID_VALID_RESP_TIMEOUT_MS);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_hdcp_tx_is_receiver_id_valid_req(dp);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_hdcp_tx_respond_id_valid(dp, true);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_wait_event(dp, HDCP_TX_STATUS_EVENT,
+				HDCP_TX_STATUS_RESP_TIMEOUT_MS);
+	if (ret)
+		goto err_hdcp1x_auth;
+
+	ret = cdn_dp_hdcp_tx_status_req(dp);
+	if (ret <= 0)
+		goto err_hdcp1x_auth;
+
+	if (ret & HDCP_TX_STATUS_AUTHENTIVATED) {
+		cdn_dp_set_hdcp_drm_property(dp,
+					DRM_MODE_CONTENT_PROTECTION_ENABLED);
+		dev_info(dp->dev, "HDCP 1.4 authenticated okay.\n");
+	}
+
+err_hdcp1x_auth:
+	mutex_unlock(&dp->lock);
 	return ret;
 }

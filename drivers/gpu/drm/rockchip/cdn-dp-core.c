@@ -990,7 +990,7 @@ out:
 	mutex_unlock(&dp->lock);
 
 	if (hpd_event)
-		drm_kms_helper_hotplug_event(dp->drm_dev);
+		drm_helper_hpd_irq_event(dp->drm_dev);
 }
 
 static int cdn_dp_pd_event(struct notifier_block *nb,

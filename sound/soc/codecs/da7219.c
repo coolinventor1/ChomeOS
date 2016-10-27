@@ -506,6 +506,9 @@ static const struct snd_kcontrol_new da7219_snd_controls[] = {
 	SOC_SINGLE("Capture Digital Gain Ramp Switch", DA7219_ADC_L_CTRL,
 		   DA7219_ADC_L_RAMP_EN_SHIFT, DA7219_SWITCH_EN_MAX,
 		   DA7219_NO_INVERT),
+	SOC_SINGLE("Capture Output Switch", DA7219_DAI_TDM_CTRL,
+		   DA7219_DAI_OE_SHIFT, DA7219_SWITCH_EN_MAX,
+		   DA7219_NO_INVERT),
 
 	/* ALC */
 	SOC_ENUM("ALC Attack Rate", da7219_alc_attack_rate),

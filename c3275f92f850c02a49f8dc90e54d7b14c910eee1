@@ -22,6 +22,30 @@
       "revId": "c3275f92f850c02a49f8dc90e54d7b14c910eee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c685b2c9_a52f08eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-10-27T22:10:06Z",
+      "side": 1,
+      "message": "This is unfortunately the original commit: https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003d451dfb5f82c\nIt makes this commit easier to google *ahem*",
+      "parentUuid": "c685b2c9_85ebe49b",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "c3275f92f850c02a49f8dc90e54d7b14c910eee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

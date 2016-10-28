@@ -3458,9 +3458,10 @@ static int mxt_input_uninhibit(struct input_dev *input)
 	mxt_release_all_fingers(data);
 
 	data->T9_ctrl_valid = false;
-	mxt_restore_all_regs(data);
 
 	mxt_start(data);
+
+	mxt_restore_all_regs(data);
 
 	/*
 	 * As hovering is supported in mXT33xT series, an extra calibration is

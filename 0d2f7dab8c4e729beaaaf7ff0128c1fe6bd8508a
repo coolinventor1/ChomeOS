@@ -34,6 +34,24 @@
       "revId": "0d2f7dab8c4e729beaaaf7ff0128c1fe6bd8508a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_d228924f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-28T14:02:06Z",
+      "side": 1,
+      "message": "Different bug. Created chrome-os-partner:59103.",
+      "parentUuid": "218e78b3_d2bed20a",
+      "revId": "0d2f7dab8c4e729beaaaf7ff0128c1fe6bd8508a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

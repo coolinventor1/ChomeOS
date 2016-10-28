@@ -205,3 +205,9 @@ drm_atomic_plane_disabling(struct drm_plane *plane,
 }
 
 #endif /* DRM_ATOMIC_HELPER_H_ */
+
+static inline bool
+drm_atomic_crtc_needs_modeset(struct drm_crtc_state *state)
+{
+       return state->mode_changed || state->active_changed;
+}

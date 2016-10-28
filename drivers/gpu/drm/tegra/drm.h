@@ -122,7 +122,7 @@ struct tegra_dc {
 
 	struct list_head list;
 	struct list_head dirty_fbs;
-	struct mutex dirty_fbs_lock;
+	spinlock_t dirty_fbs_lock;
 	struct work_struct dirty_fbs_work;
 
 	struct drm_info_list *debugfs_files;

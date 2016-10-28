@@ -482,9 +482,9 @@ static void tegra_dc_retain_fb(struct tegra_dc *dc,
 	current_fb->bo = bo;
 	current_fb->offset = offset;
 
-	mutex_lock(&dc->dirty_fbs_lock);
+	spin_lock(&dc->dirty_fbs_lock);
 	list_add_tail(&current_fb->list, &dc->dirty_fbs);
-	mutex_unlock(&dc->dirty_fbs_lock);
+	spin_unlock(&dc->dirty_fbs_lock);
 
 	drm_gem_object_reference(&bo->gem);
 }
@@ -498,14 +498,14 @@ static void tegra_dc_cleanup_dirty_fbs(struct work_struct *work)
 	struct dirty_fb *fb_to_release = NULL;
 	unsigned long winbuf_addr;
 
-	mutex_lock(&dc->dirty_fbs_lock);
+	spin_lock(&dc->dirty_fbs_lock);
 	if (!dc->enabled) {
-		mutex_unlock(&dc->dirty_fbs_lock);
+		spin_unlock(&dc->dirty_fbs_lock);
 		return;
 	}
 
 	if (list_empty(&dc->dirty_fbs)) {
-		mutex_unlock(&dc->dirty_fbs_lock);
+		spin_unlock(&dc->dirty_fbs_lock);
 		return;
 	}
 
@@ -520,7 +520,7 @@ static void tegra_dc_cleanup_dirty_fbs(struct work_struct *work)
 			break;
 		}
 	}
-	mutex_unlock(&dc->dirty_fbs_lock);
+	spin_unlock(&dc->dirty_fbs_lock);
 
 	if (fb_to_release) {
 		drm_gem_object_unreference_unlocked(&fb_to_release->bo->gem);
@@ -913,7 +913,7 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 	disable_irq(dc->irq);
 	drm_vblank_off(drm, dc->pipe);
 
-	mutex_lock(&dc->dirty_fbs_lock);
+	cancel_work_sync(&dc->dirty_fbs_work);
 	list_for_each_entry_safe(loop_fb, temp_fb, &dc->dirty_fbs, list) {
 		drm_gem_object_unreference_unlocked(&loop_fb->bo->gem);
 		list_del(&loop_fb->list);
@@ -926,7 +926,6 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 		clk_set_rate(dc->emc_clk, 0);
 	tegra_dc_powergate_locked(dc);
 	dc->enabled = false;
-	mutex_unlock(&dc->dirty_fbs_lock);
 }
 
 static bool tegra_crtc_mode_fixup(struct drm_crtc *crtc,
@@ -1727,7 +1726,7 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	spin_lock_init(&dc->lock);
 	INIT_LIST_HEAD(&dc->list);
 	INIT_LIST_HEAD(&dc->dirty_fbs);
-	mutex_init(&dc->dirty_fbs_lock);
+	spin_lock_init(&dc->dirty_fbs_lock);
 	INIT_WORK(&dc->dirty_fbs_work, tegra_dc_cleanup_dirty_fbs);
 	dc->dev = &pdev->dev;
 	dc->soc = id->data;

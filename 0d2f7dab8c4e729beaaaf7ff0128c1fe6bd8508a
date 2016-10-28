@@ -16,6 +16,24 @@
       "revId": "0d2f7dab8c4e729beaaaf7ff0128c1fe6bd8508a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a974f7_cc6d6477",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-10-28T03:45:54Z",
+      "side": 1,
+      "message": "This patch is also helpful for 58705, but it can\u0027t fix 58705 completely. For 58705, I still working on it.",
+      "parentUuid": "218e78b3_d2bed20a",
+      "revId": "0d2f7dab8c4e729beaaaf7ff0128c1fe6bd8508a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

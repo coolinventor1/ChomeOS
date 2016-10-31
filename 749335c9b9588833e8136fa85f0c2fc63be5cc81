@@ -122,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "466e220f_45aa5472",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-10-31T17:35:33Z",
+      "side": 1,
+      "message": "Why do we have to enable it in kernels that we ship to customers if we haven\u0027t decided what we will use and have not plumbed it?\n\nI\u0027d prefer you kept it locally for now and run the experiments and submit only after you committed to what you will be using.",
+      "parentUuid": "eb243697_4e93025a",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_0e73ca78",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2

@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "466e220f_e5944029",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1158909
+      },
+      "writtenOn": "2016-10-31T17:38:50Z",
+      "side": 1,
+      "message": "That was an old comment that I did not revisit. \nWe are going with policing, not ifb - do not want to create one virtual interface per real interface on the device.\nCopying from an email that I added you to -\n\n1. Mirroring required a kernel module \u0027ifb\u0027 (intermediate functional block) which adds a fake interface ifb0 to received the inbound traffic, and then redirects the incoming traffic to wlan0. This requires \u0027modprobe ifb\u0027 and \u0027ifconfig ifb0 up\u0027 is done at shill init time. \n2. Each interface that we throttle (wlan0, eth0) requires a separate ifb device. \n3. There could be side-effects e.g. I found shill trying to get a DHCP lease for ifb0/ifb1 (two are installed by default with modprobe ifb), and I\u0027d have to add code to disable that. \n4. Discussing with Sameer, it was not clear to us how this functioned and whether it was \"true\" throttling at the NIC level. In contrast, we understand policing very well.",
+      "parentUuid": "466e220f_45aa5472",
+      "revId": "749335c9b9588833e8136fa85f0c2fc63be5cc81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb243697_0e73ca78",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2

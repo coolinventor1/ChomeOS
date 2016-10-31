@@ -34,6 +34,24 @@
       "revId": "2e8e9abd01b2547403b2170e912559a6d3b85616",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "466e220f_b08c4855",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-10-31T19:12:16Z",
+      "side": 1,
+      "message": "https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003d8ef8561f2c8a5e3c8cfd84a1a755dcabc1440235",
+      "parentUuid": "466e220f_70f110e6",
+      "revId": "2e8e9abd01b2547403b2170e912559a6d3b85616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

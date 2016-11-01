@@ -16,6 +16,24 @@
       "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c76e67_f5dc185a",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2016-11-01T07:50:04Z",
+      "side": 1,
+      "message": "If you mean the \"pcm_avail returned frames larger than buf_size\" CRAS error, I don\u0027t see that after applied this change.",
+      "parentUuid": "e6dd565f_110c6ce8",
+      "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

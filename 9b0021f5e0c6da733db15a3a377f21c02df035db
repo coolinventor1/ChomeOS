@@ -40,6 +40,24 @@
       "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_d1f6e4e0",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-01T05:10:51Z",
+      "side": 1,
+      "message": "\u003e Unfortunately, yes.\n\n:(\n\n \u003e The runtime PM code is so convoluted that it actually distinguishes\n \u003e between no callbacks and power.no_callback flag set. \n\nI was suggesting no callbacks *and* not setting that flag. (That flag is clearly wrong here.)\n\n \u003e Moreover, it\n \u003e will actually vary depending on whether the device is under a\n \u003e subsystem controlling runtime PM or even inside a power domain.\n\n:((\n\n \u003e There are explicit checks for presence of the callbacks if\n \u003e power.no_callback is not set leading to -ENOSYS if one is not\n \u003e present.\n\nThat seems bad. I thought \"supporting {runtime,system} PM\" was supposed to be orthogonal to \"implementing {runtime,system} PM callbacks.\" I did notice that there were checks for NULL callback that returned ENOSYS, but I hoped those were being avoided...\n\nI wonder if that\u0027s something that should be fixed upstream? I expect somebody might holler if this patch gets submitted upstream.",
+      "parentUuid": "26c76e67_15b99422",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

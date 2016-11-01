@@ -34,6 +34,42 @@
       "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_b42106d4",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-11-01T16:20:29Z",
+      "side": 1,
+      "message": "That\u0027s the message I was worried about.  Are you testing with apprtc and some more system load.  If so, and you\u0027re not seeing this or hearing audio artifacts, then this is good to go.\n\nWould it be even safer if the check was \"val \u003c\u003d addr\"?",
+      "parentUuid": "26c76e67_f5dc185a",
+      "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_d42c92cd",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-11-01T16:20:29Z",
+      "side": 1,
+      "message": "That\u0027s the message I was worried about.  Are you testing with apprtc and some more system load.  If so, and you\u0027re not seeing this or hearing audio artifacts, then this is good to go.\n\nWould it be even safer if the check was \"val \u003c\u003d addr\"?",
+      "parentUuid": "26c76e67_f5dc185a",
+      "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

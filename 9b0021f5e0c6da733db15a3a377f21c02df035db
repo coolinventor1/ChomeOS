@@ -58,6 +58,24 @@
       "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_91f05ce4",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-01T05:15:56Z",
+      "side": 1,
+      "message": "LOL, that\u0027s what I started looking at too when I got distracted last time.\n\nSince two of us got confused by this, I guess maybe your warning above isn\u0027t explicit enough?  Could you make it even more dire, like: \"removing these no-op\" functions will lead to -ENOSYS getting returned by pm_runtime_force_xxx() (if that\u0027s indeed where it was).  From simple code inspection I couldn\u0027t actually figure out why you needed these until I saw your note about ENOSYS and then (I think) I found it.",
+      "parentUuid": "26c76e67_15b99422",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

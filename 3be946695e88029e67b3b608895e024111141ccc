@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_851b7633",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-01T23:03:48Z",
+      "side": 1,
+      "message": "try to alphabetize headers, I know it\u0027s ooo right now, but we could put it with the other i*.h?",
+      "revId": "3be946695e88029e67b3b608895e024111141ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6dd565f_45258e70",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-01T23:03:48Z",
+      "side": 1,
+      "message": "this should be exposed in debugfs and live in the dev struct",
+      "revId": "3be946695e88029e67b3b608895e024111141ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -22,6 +22,24 @@
       "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c76e67_15b99422",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-01T04:55:14Z",
+      "side": 1,
+      "message": "Unfortunately, yes.\n\nThe runtime PM code is so convoluted that it actually distinguishes between no callbacks and power.no_callback flag set. Moreover, it will actually vary depending on whether the device is under a subsystem controlling runtime PM or even inside a power domain. There are explicit checks for presence of the callbacks if power.no_callback is not set leading to -ENOSYS if one is not present.",
+      "parentUuid": "e6dd565f_5139d404",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

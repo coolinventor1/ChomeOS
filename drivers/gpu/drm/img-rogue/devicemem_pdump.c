@@ -48,9 +48,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "img_types.h"
 #include "pvrsrv_error.h"
 #include "pdump.h"
+#include "devicemem.h"
 #include "devicemem_utils.h"
 #include "devicemem_pdump.h"
 #include "client_pdumpmm_bridge.h"
+#if defined(LINUX) && !defined(__KERNEL__)
+#include <stdio.h>
+#if defined(SUPPORT_ANDROID_PLATFORM)
+#include "android_utils.h"
+#endif
+#endif
 
 IMG_INTERNAL void
 DevmemPDumpLoadMem(DEVMEM_MEMDESC *psMemDesc,
@@ -149,6 +156,7 @@ DevmemPDumpLoadMemValue64(DEVMEM_MEMDESC *psMemDesc,
     PVR_ASSERT(eError == PVRSRV_OK);
 }
 
+
 IMG_INTERNAL PVRSRV_ERROR
 DevmemPDumpPageCatBaseToSAddr(DEVMEM_MEMDESC		*psMemDesc,
 							  IMG_DEVMEM_OFFSET_T	*puiMemOffset,
@@ -223,6 +231,36 @@ DevmemPDumpSaveToFileVirtual(DEVMEM_MEMDESC *psMemDesc,
     PVRSRV_ERROR eError;
     IMG_DEV_VIRTADDR sDevAddrStart;
 
+    if(ui32PdumpFlags & PVRSRV_PDUMP_FLAGS_DUMP_LIVE)
+    {
+#if defined(LINUX) && !defined(__KERNEL__)
+    	IMG_CHAR szLiveFileName[128];
+    	FILE* foutp;
+    	void* pvLiveData;
+    	if(uiSize == 0)
+    	{
+    		uiSize = psMemDesc->uiAllocSize - uiOffset;
+    	}
+
+    	if(DevmemAcquireCpuVirtAddr(psMemDesc, &pvLiveData) == PVRSRV_OK)
+    	{
+
+			snprintf(szLiveFileName, sizeof(szLiveFileName), "%s.bin", pszFilename);
+#if defined(SUPPORT_ANDROID_PLATFORM)
+		    foutp = AndroidOpenAppDataFile(szLiveFileName, "wb");
+#else
+			foutp = fopen(szLiveFileName, "wb");
+#endif
+			if(foutp)
+			{
+				fwrite((IMG_UINT8*)pvLiveData + uiOffset, 1, uiSize, foutp);
+				fclose(foutp);
+			}
+			DevmemReleaseCpuVirtAddr(psMemDesc);
+    	}
+#endif
+    }
+
     sDevAddrStart = psMemDesc->psImport->sDeviceImport.sDevVAddr;
     sDevAddrStart.uiAddr += psMemDesc->uiOffset;
     sDevAddrStart.uiAddr += uiOffset;
@@ -234,7 +272,7 @@ DevmemPDumpSaveToFileVirtual(DEVMEM_MEMDESC *psMemDesc,
                                                    OSStringLength(pszFilename) + 1,
                                                    pszFilename,
 												   ui32FileOffset,
-												   ui32PdumpFlags);
+												   ui32PdumpFlags & ~PVRSRV_PDUMP_FLAGS_DUMP_LIVE);
 
 	if (eError != PVRSRV_OK)
 	{

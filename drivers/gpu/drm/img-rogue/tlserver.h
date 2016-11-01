@@ -66,6 +66,11 @@ PVRSRV_ERROR TLServerOpenStreamKM(IMG_PCHAR pszName,
 
 PVRSRV_ERROR TLServerCloseStreamKM(PTL_STREAM_DESC psSD);
 
+PVRSRV_ERROR TLServerDiscoverStreamsKM(IMG_CHAR *pszNamePattern,
+                                       IMG_UINT32 ui32Max,
+                                       IMG_UINT32 *pui32Streams,
+                                       IMG_UINT32 *pui32NumFound);
+
 PVRSRV_ERROR TLServerAcquireDataKM(PTL_STREAM_DESC psSD,
 			   IMG_UINT32* puiReadOffset,
 			   IMG_UINT32* puiReadLen);

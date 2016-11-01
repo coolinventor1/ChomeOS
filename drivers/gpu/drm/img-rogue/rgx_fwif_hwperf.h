@@ -87,11 +87,11 @@ typedef struct _RGXFW_HWPERF_CNTBLK_TYPE_MODEL_
  * and the IRQ context when applying a configuration request. */
 typedef struct _RGXFWIF_HWPERF_CTL_BLK_
 {
-	IMG_BOOL				bValid;
+	IMG_BOOL                bValid;
 	IMG_BOOL                bEnabled;
 	IMG_UINT32              eBlockID;
 	IMG_UINT32              uiCounterMask;
-	IMG_UINT64  RGXFW_ALIGN aui64CounterCfg[RGX_HWPERF_CNTRS_IN_BLK];
+	IMG_UINT64  RGXFW_ALIGN aui64CounterCfg[RGX_CNTBLK_COUNTERS_MAX];
 }  RGXFWIF_HWPERF_CTL_BLK;
 
 /* Structure used to hold the configuration of the non-mux counters blocks */
@@ -101,17 +101,17 @@ typedef struct _RGXFW_HWPERF_SELECT_
 	IMG_UINT32            aui32SelectedCountersIDs[RGX_HWPERF_MAX_CUSTOM_CNTRS];
 } RGXFW_HWPERF_SELECT;
 
-/* Structure to hold the whole configuration request details for all blocks */
-#define RGXFWIF_HWPERF_CTL_MAX_BLK_CFGS (RGX_CNTBLK_ID_DIRECT_LAST+RGX_HWPERF_MAX_INDIRECT_ADDR_BLKS)
+/* Structure to hold the whole configuration request details for all blocks
+ * The block masks and counts are used to optimise reading of this data. */
 typedef struct _RGXFWIF_HWPERF_CTL_
 {
-	IMG_BOOL             bResetOrdinal;
-	IMG_UINT32           ui32EnabledBlksCount; /* Number of blocks enabled in the proceeding array.
-	                                            * Used to optimise the no counters HW event function. */
-	RGXFWIF_HWPERF_CTL_BLK sBlkCfg[RGXFWIF_HWPERF_CTL_MAX_BLK_CFGS];
-	IMG_UINT32           ui32SelectedCountersBlockMask; /* Provide an optimisation for the checking of the configured
-	                                                       blocks for non-mutex counters */
-	RGXFW_HWPERF_SELECT RGXFW_ALIGN SelCntr[RGX_HWPERF_MAX_CUSTOM_BLKS];
+	IMG_BOOL                           bResetOrdinal;
+
+	IMG_UINT32                         ui32SelectedCountersBlockMask;
+	RGXFW_HWPERF_SELECT RGXFW_ALIGN    SelCntr[RGX_HWPERF_MAX_CUSTOM_BLKS];
+
+	IMG_UINT32                         ui32EnabledBlksCount;
+	RGXFWIF_HWPERF_CTL_BLK RGXFW_ALIGN sBlkCfg[RGX_HWPERF_MAX_DEFINED_BLKS];
 } UNCACHED_ALIGN RGXFWIF_HWPERF_CTL;
 
 /* NOTE: The switch statement in this function must be kept in alignment with
@@ -139,7 +139,6 @@ static INLINE RGXFWIF_HWPERF_CTL_BLK* rgxfw_hwperf_get_block_ctl(
 		case RGX_CNTBLK_ID_BF:
 		case RGX_CNTBLK_ID_BT:
 		case RGX_CNTBLK_ID_RT:
-		case RGX_CNTBLK_ID_BX_TU:
 		case RGX_CNTBLK_ID_SH:
 		{
 			i32Idx = eBlockID;
@@ -154,7 +153,8 @@ static INLINE RGXFWIF_HWPERF_CTL_BLK* rgxfw_hwperf_get_block_ctl(
 		case RGX_CNTBLK_ID_TPU_MCU6:
 		case RGX_CNTBLK_ID_TPU_MCU7:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + (eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
 			break;
 		}
 		case RGX_CNTBLK_ID_USC0:
@@ -165,72 +165,99 @@ static INLINE RGXFWIF_HWPERF_CTL_BLK* rgxfw_hwperf_get_block_ctl(
 		case RGX_CNTBLK_ID_USC5:
 		case RGX_CNTBLK_ID_USC6:
 		case RGX_CNTBLK_ID_USC7:
-        case RGX_CNTBLK_ID_USC8:
-        case RGX_CNTBLK_ID_USC9:
-        case RGX_CNTBLK_ID_USC10:
-        case RGX_CNTBLK_ID_USC11:
-        case RGX_CNTBLK_ID_USC12:
-        case RGX_CNTBLK_ID_USC13:
-        case RGX_CNTBLK_ID_USC14:
-        case RGX_CNTBLK_ID_USC15:
+		case RGX_CNTBLK_ID_USC8:
+		case RGX_CNTBLK_ID_USC9:
+		case RGX_CNTBLK_ID_USC10:
+		case RGX_CNTBLK_ID_USC11:
+		case RGX_CNTBLK_ID_USC12:
+		case RGX_CNTBLK_ID_USC13:
+		case RGX_CNTBLK_ID_USC14:
+		case RGX_CNTBLK_ID_USC15:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST +
-					(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
 			break;
 		}
 		case RGX_CNTBLK_ID_TEXAS0:
 		case RGX_CNTBLK_ID_TEXAS1:
-        case RGX_CNTBLK_ID_TEXAS2:
-        case RGX_CNTBLK_ID_TEXAS3:
+		case RGX_CNTBLK_ID_TEXAS2:
+		case RGX_CNTBLK_ID_TEXAS3:
 		case RGX_CNTBLK_ID_TEXAS4:
 		case RGX_CNTBLK_ID_TEXAS5:
 		case RGX_CNTBLK_ID_TEXAS6:
 		case RGX_CNTBLK_ID_TEXAS7:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST +
-					RGX_HWPERF_PHANTOM_INDIRECT_BY_CLUSTER + (eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(USC, 15) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
 			break;
 		}
 		case RGX_CNTBLK_ID_RASTER0:
 		case RGX_CNTBLK_ID_RASTER1:
-        case RGX_CNTBLK_ID_RASTER2:
-        case RGX_CNTBLK_ID_RASTER3:
+		case RGX_CNTBLK_ID_RASTER2:
+		case RGX_CNTBLK_ID_RASTER3:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + RGX_HWPERF_PHANTOM_DUST_BLKS * RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST +
-			    RGX_HWPERF_PHANTOM_INDIRECT_BY_CLUSTER + (RGX_HWPERF_PHANTOM_NONDUST_BLKS-1) * RGX_HWPERF_INDIRECT_BY_PHANTOM
-			    + (eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(USC, 15) +
+						RGX_CNTBLK_INDIRECT_COUNT(TEXAS, 7) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
 			break;
 		}
 		case RGX_CNTBLK_ID_BLACKPEARL0:
-        case RGX_CNTBLK_ID_BLACKPEARL1:
-        case RGX_CNTBLK_ID_BLACKPEARL2:
-        case RGX_CNTBLK_ID_BLACKPEARL3:
+		case RGX_CNTBLK_ID_BLACKPEARL1:
+		case RGX_CNTBLK_ID_BLACKPEARL2:
+		case RGX_CNTBLK_ID_BLACKPEARL3:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + RGX_HWPERF_PHANTOM_DUST_BLKS * RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST +
-                RGX_HWPERF_PHANTOM_INDIRECT_BY_CLUSTER + (RGX_HWPERF_PHANTOM_NONDUST_BLKS-1) * RGX_HWPERF_INDIRECT_BY_PHANTOM
-                + (eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
-            break;
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(USC, 15) +
+						RGX_CNTBLK_INDIRECT_COUNT(TEXAS, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(RASTER, 3) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			break;
 		}
 		case RGX_CNTBLK_ID_PBE0:
-        case RGX_CNTBLK_ID_PBE1:
-        case RGX_CNTBLK_ID_PBE2:
-        case RGX_CNTBLK_ID_PBE3:
-        case RGX_CNTBLK_ID_PBE4:
-        case RGX_CNTBLK_ID_PBE5:
-        case RGX_CNTBLK_ID_PBE6:
-        case RGX_CNTBLK_ID_PBE7:
-        case RGX_CNTBLK_ID_PBE8:
-        case RGX_CNTBLK_ID_PBE9:
-        case RGX_CNTBLK_ID_PBE10:
-        case RGX_CNTBLK_ID_PBE11:
-        case RGX_CNTBLK_ID_PBE12:
-        case RGX_CNTBLK_ID_PBE13:
-        case RGX_CNTBLK_ID_PBE14:
-        case RGX_CNTBLK_ID_PBE15:
+		case RGX_CNTBLK_ID_PBE1:
+		case RGX_CNTBLK_ID_PBE2:
+		case RGX_CNTBLK_ID_PBE3:
+		case RGX_CNTBLK_ID_PBE4:
+		case RGX_CNTBLK_ID_PBE5:
+		case RGX_CNTBLK_ID_PBE6:
+		case RGX_CNTBLK_ID_PBE7:
+		case RGX_CNTBLK_ID_PBE8:
+		case RGX_CNTBLK_ID_PBE9:
+		case RGX_CNTBLK_ID_PBE10:
+		case RGX_CNTBLK_ID_PBE11:
+		case RGX_CNTBLK_ID_PBE12:
+		case RGX_CNTBLK_ID_PBE13:
+		case RGX_CNTBLK_ID_PBE14:
+		case RGX_CNTBLK_ID_PBE15:
 		{
-			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST + RGX_HWPERF_PHANTOM_DUST_BLKS * RGX_HWPERF_PHANTOM_INDIRECT_BY_DUST +
-                RGX_HWPERF_PHANTOM_INDIRECT_BY_CLUSTER + RGX_HWPERF_PHANTOM_NONDUST_BLKS * RGX_HWPERF_INDIRECT_BY_PHANTOM
-                + (eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(USC, 15) +
+						RGX_CNTBLK_INDIRECT_COUNT(TEXAS, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(RASTER, 3) +
+						RGX_CNTBLK_INDIRECT_COUNT(BLACKPEARL, 3) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
+			break;
+		}
+		case RGX_CNTBLK_ID_BX_TU0:
+		case RGX_CNTBLK_ID_BX_TU1:
+		case RGX_CNTBLK_ID_BX_TU2:
+		case RGX_CNTBLK_ID_BX_TU3:
+		{
+			i32Idx = RGX_CNTBLK_ID_DIRECT_LAST +
+						RGX_CNTBLK_INDIRECT_COUNT(TPU_MCU, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(USC, 15) +
+						RGX_CNTBLK_INDIRECT_COUNT(TEXAS, 7) +
+						RGX_CNTBLK_INDIRECT_COUNT(RASTER, 3) +
+						RGX_CNTBLK_INDIRECT_COUNT(BLACKPEARL, 3) +
+						RGX_CNTBLK_INDIRECT_COUNT(PBE, 15) +
+						(eBlockID & RGX_CNTBLK_ID_UNIT_MASK);
 			break;
 		}
 		default:
@@ -238,7 +265,7 @@ static INLINE RGXFWIF_HWPERF_CTL_BLK* rgxfw_hwperf_get_block_ctl(
 			return NULL;
 		}
 	}
-	if ((i32Idx < 0) || (i32Idx >= RGXFWIF_HWPERF_CTL_MAX_BLK_CFGS))
+	if ((i32Idx < 0) || (i32Idx >= RGX_HWPERF_MAX_DEFINED_BLKS))
 	{
 		return NULL;
 	}

@@ -175,18 +175,8 @@ DevmemIntCtxCreate(CONNECTION_DATA *psConnection,
                    /* devnode / perproc etc */
                    IMG_BOOL bKernelMemoryCtx,
                    DEVMEMINT_CTX **ppsDevmemCtxPtr,
-                   IMG_HANDLE *hPrivData);
-
-/* Same as DevmemIntCtxCreate but additionally carries the
- * CPU cache line size back to the user */
-extern PVRSRV_ERROR
-DevmemIntCtxCreateCLS(CONNECTION_DATA *psConnection,
-                      PVRSRV_DEVICE_NODE *psDeviceNode,
-                      IMG_BOOL bKernelMemoryCtx,
-                      DEVMEMINT_CTX **ppsDevmemCtxPtr,
-                      IMG_HANDLE *hPrivData,
-                      IMG_UINT32 *pui32CPUCacheLineSize);
-
+                   IMG_HANDLE *hPrivData,
+				   IMG_UINT32 *pui32CPUCacheLineSize);
 /*
  * DevmemIntCtxDestroy()
  *
@@ -372,16 +362,6 @@ DeviceMemChangeSparseServer(DEVMEMINT_HEAP *psDevmemHeap,
 					IMG_UINT64 sCpuVAddrBase,
 					IMG_UINT32 *pui32Status);
 
-/*
- * SLCFlushInvalRequest()
- *
- * Schedules an SLC Flush & Invalidate on the firmware if required.
- * If the request is performed depends on the caching attributes
- * of the allocation and hence depends on the underlying PMR
- */
-extern PVRSRV_ERROR
-DevmemSLCFlushInvalRequest(PVRSRV_DEVICE_NODE *psDeviceNode, PMR *psPmr);
-
 extern PVRSRV_ERROR
 DevmemIntIsVDevAddrValid(DEVMEMINT_CTX *psDevMemContext,
                          IMG_DEV_VIRTADDR sDevAddr);
@@ -393,6 +373,8 @@ DevmemIntIsVDevAddrValid(DEVMEMINT_CTX *psDevMemContext,
  * Writes out PDump "SAB" commands with the data found in memory at
  * the given virtual address.
  */
+/* FIXME: uiArraySize shouldn't be here, and is an
+   artefact of the bridging */
 extern PVRSRV_ERROR
 DevmemIntPDumpSaveToFileVirtual(DEVMEMINT_CTX *psDevmemCtx,
                                 IMG_DEV_VIRTADDR sDevAddrStart,

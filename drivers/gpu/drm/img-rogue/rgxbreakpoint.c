@@ -59,13 +59,14 @@ PVRSRV_ERROR PVRSRVRGXSetBreakpointKM(CONNECTION_DATA    * psConnection,
                                       IMG_UINT32           ui32HandlerAddr,
                                       IMG_UINT32           ui32DataMaster)
 {
+	PVRSRV_RGXDEV_INFO	*psDevInfo = psDeviceNode->pvDevice;
 	DEVMEM_MEMDESC		*psFWMemContextMemDesc = RGXGetFWMemDescFromMemoryContextHandle(hMemCtxPrivData);
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sBPCmd;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 	
-	if (psDeviceNode->psDevConfig->bBPSet == IMG_TRUE)
+	if (psDevInfo->bBPSet == IMG_TRUE)
 		return PVRSRV_ERROR_BP_ALREADY_SET;
 	
 	sBPCmd.eCmdType = RGXFWIF_KCCB_CMD_BP;
@@ -80,10 +81,11 @@ PVRSRV_ERROR PVRSRVRGXSetBreakpointKM(CONNECTION_DATA    * psConnection,
 				0 , 
 				RFW_FWADDR_NOREF_FLAG);
 		
-	eError = RGXScheduleCommand(psDeviceNode->pvDevice,
+	eError = RGXScheduleCommand(psDevInfo,
 				eFWDataMaster,
 				&sBPCmd,
 				sizeof(sBPCmd),
+				0,
 				IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
@@ -92,15 +94,15 @@ PVRSRV_ERROR PVRSRVRGXSetBreakpointKM(CONNECTION_DATA    * psConnection,
 	}
 
 	/* Wait for FW to complete */
-	eError = RGXWaitForFWOp(psDeviceNode->pvDevice, eFWDataMaster, psDeviceNode->psSyncPrim, IMG_TRUE);
+	eError = RGXWaitForFWOp(psDevInfo, eFWDataMaster, psDeviceNode->psSyncPrim, IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVRGXSetBreakpointKM: Wait for completion aborted with error (%u)", eError));
 		return eError;
 	}
 
-	psDeviceNode->psDevConfig->eBPDM = eFWDataMaster;
-	psDeviceNode->psDevConfig->bBPSet = IMG_TRUE;
+	psDevInfo->eBPDM = eFWDataMaster;
+	psDevInfo->bBPSet = IMG_TRUE;
 	
 	return eError;
 }
@@ -109,10 +111,10 @@ PVRSRV_ERROR PVRSRVRGXClearBreakpointKM(CONNECTION_DATA    * psConnection,
                                         PVRSRV_DEVICE_NODE * psDeviceNode,
                                         IMG_HANDLE           hMemCtxPrivData)
 {
+	PVRSRV_RGXDEV_INFO	*psDevInfo = psDeviceNode->pvDevice;
 	DEVMEM_MEMDESC		*psFWMemContextMemDesc = RGXGetFWMemDescFromMemoryContextHandle(hMemCtxPrivData);
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sBPCmd;
-	RGXFWIF_DM			eDataMaster = psDeviceNode->psDevConfig->eBPDM;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 	
@@ -127,10 +129,11 @@ PVRSRV_ERROR PVRSRVRGXClearBreakpointKM(CONNECTION_DATA    * psConnection,
 				0 , 
 				RFW_FWADDR_NOREF_FLAG);
 
-	eError = RGXScheduleCommand(psDeviceNode->pvDevice,
-				eDataMaster,
+	eError = RGXScheduleCommand(psDevInfo,
+				psDevInfo->eBPDM,
 				&sBPCmd,
 				sizeof(sBPCmd),
+				0,
 				IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
@@ -139,14 +142,14 @@ PVRSRV_ERROR PVRSRVRGXClearBreakpointKM(CONNECTION_DATA    * psConnection,
 	}
 
 	/* Wait for FW to complete */
-	eError = RGXWaitForFWOp(psDeviceNode->pvDevice, eDataMaster, psDeviceNode->psSyncPrim, IMG_TRUE);
+	eError = RGXWaitForFWOp(psDevInfo, psDevInfo->eBPDM, psDeviceNode->psSyncPrim, IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVRGXClearBreakpointKM: Wait for completion aborted with error (%u)", eError));
 		return eError;
 	}
 
-	psDeviceNode->psDevConfig->bBPSet = IMG_FALSE;
+	psDevInfo->bBPSet = IMG_FALSE;
 	
 	return eError;
 }
@@ -155,14 +158,14 @@ PVRSRV_ERROR PVRSRVRGXEnableBreakpointKM(CONNECTION_DATA    * psConnection,
                                          PVRSRV_DEVICE_NODE * psDeviceNode,
                                          IMG_HANDLE           hMemCtxPrivData)
 {
+	PVRSRV_RGXDEV_INFO	*psDevInfo = psDeviceNode->pvDevice;
 	DEVMEM_MEMDESC		*psFWMemContextMemDesc = RGXGetFWMemDescFromMemoryContextHandle(hMemCtxPrivData);
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sBPCmd;
-	RGXFWIF_DM			eDataMaster = psDeviceNode->psDevConfig->eBPDM;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 
-	if (psDeviceNode->psDevConfig->bBPSet == IMG_FALSE)
+	if (psDevInfo->bBPSet == IMG_FALSE)
 		return PVRSRV_ERROR_BP_NOT_SET;
 	
 	sBPCmd.eCmdType = RGXFWIF_KCCB_CMD_BP;
@@ -174,10 +177,11 @@ PVRSRV_ERROR PVRSRVRGXEnableBreakpointKM(CONNECTION_DATA    * psConnection,
 				0 , 
 				RFW_FWADDR_NOREF_FLAG);
 
-	eError = RGXScheduleCommand(psDeviceNode->pvDevice,
-				eDataMaster,
+	eError = RGXScheduleCommand(psDevInfo,
+				psDevInfo->eBPDM,
 				&sBPCmd,
 				sizeof(sBPCmd),
+				0,
 				IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
@@ -186,7 +190,7 @@ PVRSRV_ERROR PVRSRVRGXEnableBreakpointKM(CONNECTION_DATA    * psConnection,
 	}
 
 	/* Wait for FW to complete */
-	eError = RGXWaitForFWOp(psDeviceNode->pvDevice, eDataMaster, psDeviceNode->psSyncPrim, IMG_TRUE);
+	eError = RGXWaitForFWOp(psDevInfo, psDevInfo->eBPDM, psDeviceNode->psSyncPrim, IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVRGXEnableBreakpointKM: Wait for completion aborted with error (%u)", eError));
@@ -200,14 +204,14 @@ PVRSRV_ERROR PVRSRVRGXDisableBreakpointKM(CONNECTION_DATA    * psConnection,
                                           PVRSRV_DEVICE_NODE * psDeviceNode,
                                           IMG_HANDLE           hMemCtxPrivData)
 {
+	PVRSRV_RGXDEV_INFO	*psDevInfo = psDeviceNode->pvDevice;
 	DEVMEM_MEMDESC		*psFWMemContextMemDesc = RGXGetFWMemDescFromMemoryContextHandle(hMemCtxPrivData);
 	PVRSRV_ERROR 		eError = PVRSRV_OK;
 	RGXFWIF_KCCB_CMD 	sBPCmd;
-	RGXFWIF_DM			eDataMaster = psDeviceNode->psDevConfig->eBPDM;
 
 	PVR_UNREFERENCED_PARAMETER(psConnection);
 	
-	if (psDeviceNode->psDevConfig->bBPSet == IMG_FALSE)
+	if (psDevInfo->bBPSet == IMG_FALSE)
 		return PVRSRV_ERROR_BP_NOT_SET;
 	
 	sBPCmd.eCmdType = RGXFWIF_KCCB_CMD_BP;
@@ -219,10 +223,11 @@ PVRSRV_ERROR PVRSRVRGXDisableBreakpointKM(CONNECTION_DATA    * psConnection,
 				0 , 
 				RFW_FWADDR_NOREF_FLAG);
 	
-	eError = RGXScheduleCommand(psDeviceNode->pvDevice,
-				eDataMaster,
+	eError = RGXScheduleCommand(psDevInfo,
+				psDevInfo->eBPDM,
 				&sBPCmd,
 				sizeof(sBPCmd),
+				0,
 				IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
@@ -231,7 +236,7 @@ PVRSRV_ERROR PVRSRVRGXDisableBreakpointKM(CONNECTION_DATA    * psConnection,
 	}
 
 	/* Wait for FW to complete */
-	eError = RGXWaitForFWOp(psDeviceNode->pvDevice, eDataMaster, psDeviceNode->psSyncPrim, IMG_TRUE);
+	eError = RGXWaitForFWOp(psDevInfo, psDevInfo->eBPDM, psDeviceNode->psSyncPrim, IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{
 		PVR_DPF((PVR_DBG_ERROR,"PVRSRVRGXDisableBreakpointKM: Wait for completion aborted with error (%u)", eError));
@@ -260,6 +265,7 @@ PVRSRV_ERROR PVRSRVRGXOverallocateBPRegistersKM(CONNECTION_DATA    * psConnectio
 				RGXFWIF_DM_GP,
 				&sBPCmd,
 				sizeof(sBPCmd),
+				0,
 				IMG_TRUE);
 	if (eError != PVRSRV_OK)
 	{

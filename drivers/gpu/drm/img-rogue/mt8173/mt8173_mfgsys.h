@@ -51,10 +51,8 @@ struct mtk_mfg {
 	struct thermal_zone_device *tz;
 };
 
-
-/* used in mtk_module.c  */
-int MTKMFGBaseInit(struct device *dev);
-void MTKMFGBaseDeInit(struct device *dev);
+struct mtk_mfg *mtk_mfg_create(struct device *dev);
+void mtk_mfg_destroy(struct mtk_mfg *mfg);
 
 int mtk_mfg_enable(struct mtk_mfg *mfg);
 void mtk_mfg_disable(struct mtk_mfg *mfg);

@@ -68,22 +68,25 @@ extern "C" {
 				  "Offset of " #_a "." #_b " is not properly aligned")
 
 
-/*! The number of performance counters in each layout block */
-#if defined(RGX_FEATURE_CLUSTER_GROUPING)
-#define RGX_HWPERF_CNTRS_IN_BLK 6
-#define RGX_HWPERF_CNTRS_IN_BLK_MIN 4
-#else
-#define RGX_HWPERF_CNTRS_IN_BLK 4
-#define RGX_HWPERF_CNTRS_IN_BLK_MIN 4
+/* The following enum assumes only one of RGX_FEATURE_TLA or RGX_FEATURE_FASTRENDER_DM feature
+ * is present. In case this is no more true, fail build to fix code */
+#if defined (RGX_FEATURE_TLA) && defined (RGX_FEATURE_FASTRENDER_DM)
+#error "Both RGX_FEATURE_TLA and RGX_FEATURE_FASTRENDER_DM defined. Fix code to handle this!"
 #endif
 
-
 /*! The master definition for data masters known to the firmware of RGX.
+ * When a new DM is added to this enum, relevant entry should be added to
+ * RGX_HWPERF_DM enum list.
  * The DM in a V1 HWPerf packet uses this definition. */
 typedef enum _RGXFWIF_DM_
 {
 	RGXFWIF_DM_GP			= 0,
+#if defined(RGX_FEATURE_TLA)
 	RGXFWIF_DM_2D			= 1,
+#endif
+#if defined(RGX_FEATURE_FASTRENDER_DM)
+	RGXFWIF_DM_TDM			= 1,
+#endif
 	RGXFWIF_DM_TA			= 2,
 	RGXFWIF_DM_3D			= 3,
 	RGXFWIF_DM_CDM			= 4,
@@ -91,6 +94,7 @@ typedef enum _RGXFWIF_DM_
 	RGXFWIF_DM_RTU			= 5,
 	RGXFWIF_DM_SHG			= 6,
 #endif
+
 	RGXFWIF_DM_LAST,
 
 	RGXFWIF_DM_FORCE_I32  = 0x7fffffff   /*!< Force enum to be at least 32-bits wide */
@@ -103,7 +107,7 @@ typedef enum _RGXFWIF_DM_
 #endif
 
 #if defined(RGX_FEATURE_RAY_TRACING)
-/* Maximum number of DM in use: GP, 2D, TA, 3D, CDM, SHG, RTU */
+/* Maximum number of DM in use: GP, 2D/TDM, TA, 3D, CDM, SHG, RTU */
 #define RGXFWIF_DM_MAX			(7)
 #else
 #define RGXFWIF_DM_MAX			(5)
@@ -113,7 +117,11 @@ typedef enum _RGXFWIF_DM_
 #if defined(RGX_FEATURE_TLA)
 #define RGXFWIF_HWDM_MIN		(1)
 #else
+#if defined(RGX_FEATURE_FASTRENDER_DM)
+#define RGXFWIF_HWDM_MIN		(1)
+#else
 #define RGXFWIF_HWDM_MIN		(2)
+#endif
 #endif
 #define RGXFWIF_HWDM_MAX		(RGXFWIF_DM_MAX)
 
@@ -121,7 +129,7 @@ typedef enum _RGXFWIF_DM_
  ******************************************************************************
  * RGXFW Compiler alignment definitions
  *****************************************************************************/
-#if defined(__GNUC__)
+#if defined(__GNUC__) || defined(HAS_GNUC_ATTRIBUTES)
 #define RGXFW_ALIGN			__attribute__ ((aligned (8)))
 #elif defined(_MSC_VER)
 #define RGXFW_ALIGN			__declspec(align(8))

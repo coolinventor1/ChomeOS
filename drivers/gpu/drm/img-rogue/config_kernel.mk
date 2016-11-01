@@ -5,17 +5,17 @@ override PVR_HANDLE_BACKEND := idr
 override PVR_SYSTEM := mt8173
 override SUPPORT_BUFFER_SYNC := 1
 override SUPPORT_COMPUTE := 1
-override SUPPORT_DRM := 1
 override SUPPORT_ES32 := 1
 override SUPPORT_GPUTRACE_EVENTS := 1
 override SUPPORT_KERNEL_SRVINIT := 1
-override SUPPORT_SECURE_EXPORT := 1
 override SUPPORT_SERVER_SYNC := 1
 override SUPPORT_TLA := 1
 ifeq ($(CONFIG_DRM_POWERVR_ROGUE_DEBUG),y)
 override BUILD := debug
 override PVR_BUILD_TYPE := debug
 override PVR_RI_DEBUG := 1
+override PVR_SERVICES_DEBUG := 1
+override SUPPORT_DEVICEMEMHISTORY_BRIDGE := 1
 override SUPPORT_PAGE_FAULT_DEBUG := 1
 else
 override BUILD := release

@@ -1,7 +1,7 @@
 pvrsrvkm-y += \
  server_breakpoint_bridge.o \
- client_cachegeneric_direct_bridge.o \
- server_cachegeneric_bridge.o \
+ client_cacherangebased_direct_bridge.o \
+ server_cacherangebased_bridge.o \
  server_cmm_bridge.o \
  server_debugmisc_bridge.o \
  server_dmabuf_bridge.o \
@@ -15,19 +15,19 @@ pvrsrvkm-y += \
  server_rgxcmp_bridge.o \
  server_rgxhwperf_bridge.o \
  client_rgxinit_direct_bridge.o \
- server_rgxinit_bridge.o \
  server_rgxkicksync_bridge.o \
  server_rgxta3d_bridge.o \
+ server_rgxtq2_bridge.o \
  server_rgxtq_bridge.o \
- server_smm_bridge.o \
  server_srvcore_bridge.o \
  client_sync_direct_bridge.o \
  server_sync_bridge.o \
- server_syncsexport_bridge.o \
  server_timerquery_bridge.o \
  pvr_buffer_sync.o \
+ pvr_drm.o \
  pvr_fence.o \
- cache_generic.o \
+ pvr_platform_drv.o \
+ cache_rangebased.o \
  connection_server.o \
  devicemem_heapcfg.o \
  devicemem_server.o \
@@ -42,8 +42,10 @@ pvrsrvkm-y += \
  pmr.o \
  power.o \
  process_stats.o \
+ pvr_notifier.o \
  pvrsrv.o \
  srvcore.o \
+ sync_checkpoint.o \
  sync_server.o \
  tlintern.o \
  tlserver.o \
@@ -65,19 +67,19 @@ pvrsrvkm-y += \
  rgxstartstop.o \
  rgxsync.o \
  rgxta3d.o \
+ rgxtdmtransfer.o \
  rgxtimecorr.o \
  rgxtimerquery.o \
  rgxtransfer.o \
  rgxutils.o \
  allocmem.o \
- devicemem_mmap_stub.o \
  event.o \
  handle_idr.o \
- mm.o \
+ km_apphint.o \
  module_common.o \
  osconnection_server.o \
  osfunc.o \
- ossecure_export.o \
+ osmmap_stub.o \
  pdump.o \
  physmem_dmabuf.o \
  physmem_osmem_linux.o \
@@ -85,10 +87,8 @@ pvrsrvkm-y += \
  pvr_bridge_k.o \
  pvr_debug.o \
  pvr_debugfs.o \
- pvr_drm.o \
  pvr_dvfs_device.o \
  pvr_gputrace.o \
- pvr_hwperf.o \
  devicemem.o \
  devicemem_utils.o \
  hash.o \
@@ -100,15 +100,12 @@ pvrsrvkm-y += \
  uniq_key_splay_tree.o \
  rgx_compat_bvnc.o \
  rgx_hwperf_table.o \
- htbinit.o \
  srvinit_pdump.o \
  rgxfwload.o \
  rgxfwimageutils.o \
  rgxlayer_impl.o \
  rgxsrvinit.o \
- rgxsrvinit_script.o \
- os_srvinit_param.o \
- srvinit_km.o
+ rgxsrvinit_script.o
 pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DEBUG) += \
  client_devicememhistory_direct_bridge.o \
  server_devicememhistory_bridge.o \
@@ -130,7 +127,14 @@ pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_PDUMP) += \
  pdump_physmem.o \
  rgxpdump.o \
  devicemem_pdump.o \
- devicememx_pdump.o
+ devicememx_pdump.o \
+ dbgdriv.o \
+ dbgdriv_handle.o \
+ ioctl.o \
+ hostfunc.o \
+ main.o
+pvrsrvkm-$(CONFIG_ARM)   += osfunc_arm.o
 pvrsrvkm-$(CONFIG_ARM64) += osfunc_arm64.o
 pvrsrvkm-$(CONFIG_EVENT_TRACING) += trace_events.o
-pvrsrvkm-$(CONFIG_X86) += osfunc_x86.o
+pvrsrvkm-$(CONFIG_MIPS)  += osfunc_mips.o
+pvrsrvkm-$(CONFIG_X86)   += osfunc_x86.o

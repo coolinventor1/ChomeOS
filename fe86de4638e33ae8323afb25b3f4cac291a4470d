@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6dd565f_110c6ce8",
+        "filename": "drivers/dma/pl330.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-11-01T06:57:21Z",
+      "side": 1,
+      "message": "does this work?  I had trouble when I tried this because it seemed to be reading a zero after the transfer was done but before it was labelled as DONE.  I think, although I might have had other changes in there at that time.\n\nDo you still see cras level error in syslog after this change?",
+      "revId": "fe86de4638e33ae8323afb25b3f4cac291a4470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

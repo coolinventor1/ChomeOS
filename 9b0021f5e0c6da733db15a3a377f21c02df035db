@@ -94,6 +94,42 @@
       "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c76e67_95fe84be",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-01T06:14:59Z",
+      "side": 1,
+      "message": "oops...the rpm_callback() will not return ENOSYS too, it would also get pm_domain\u0027s pm ops callbacks...(in our iommu cases)",
+      "parentUuid": "26c76e67_b5b0e029",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c76e67_751ac851",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-01T06:14:59Z",
+      "side": 1,
+      "message": "must of the callers will avoid this err, and there\u0027s another unexpected thing is the runtime PM will not update runtime_status...",
+      "parentUuid": "e6dd565f_d1f6e4e0",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

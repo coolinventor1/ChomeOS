@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a63a7e53_21d4cece",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-01T16:47:33Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 900,
+        "startChar": 9,
+        "endLine": 900,
+        "endChar": 11
+      },
+      "revId": "d9097e4b62304e3ac12625ecd402ea2238f3c32d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

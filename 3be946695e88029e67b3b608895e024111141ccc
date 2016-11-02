@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "067d0a29_2c561370",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-02T01:02:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6dd565f_851b7633",
+      "revId": "3be946695e88029e67b3b608895e024111141ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6dd565f_45258e70",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-01T23:03:48Z",
       "side": 1,
       "message": "this should be exposed in debugfs and live in the dev struct",
+      "revId": "3be946695e88029e67b3b608895e024111141ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "067d0a29_cc418fa9",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-02T01:02:33Z",
+      "side": 1,
+      "message": "I will try it",
+      "parentUuid": "e6dd565f_45258e70",
       "revId": "3be946695e88029e67b3b608895e024111141ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

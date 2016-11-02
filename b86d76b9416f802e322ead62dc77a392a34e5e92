@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a650bef0_b1ea2097",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-02T06:20:55Z",
+      "side": 1,
+      "message": "i cherry-pick this patch, and found even i connect a dp monitor，　the num_active_crtcs still 1, so use this flow, can not check wether we connect two monitor or not.",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

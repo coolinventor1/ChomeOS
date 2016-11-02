@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46cc62f9_e6ccbe78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-02T00:51:09Z",
+      "side": 1,
+      "message": "Wrong bug. That one is closed. I think the regression we\u0027re tracking is in chrome-os-partner:58931, and maybe also chrome-os-partner:59249.",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "469702f50e44d2d873a0d1d5e09548ddc02e03cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

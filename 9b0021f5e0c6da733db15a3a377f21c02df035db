@@ -166,6 +166,24 @@
       "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a650bef0_f192e82e",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-02T05:51:26Z",
+      "side": 1,
+      "message": "Ah, we\u0027ve been indeed looking at different code. Both pm_runtime_force_{suspend,resume}() and rpm_{suspend,resume,idle} would fail with -ENOSYS if RPM_GET_CALLBACK() returns NULL (i.e. there is no callback), while the power.no_callbacks flag is not set.",
+      "parentUuid": "a650bef0_11812ce4",
+      "revId": "9b0021f5e0c6da733db15a3a377f21c02df035db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

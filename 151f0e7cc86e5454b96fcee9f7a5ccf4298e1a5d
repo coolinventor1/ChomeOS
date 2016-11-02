@@ -70,6 +70,24 @@
       "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "067d0a29_ac69a33b",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-02T00:59:44Z",
+      "side": 1,
+      "message": "I will put it before clk_disable.",
+      "parentUuid": "e6dd565f_258962b2",
+      "revId": "151f0e7cc86e5454b96fcee9f7a5ccf4298e1a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

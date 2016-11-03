@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a650bef0_71e51860",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-11-03T09:17:38Z",
+      "side": 1,
+      "message": "if only one crtc status change, use for_each_crtc_in_state only can found one crtc state.\n\n\nrockchip_atomic_commit_complete is after drm_atomic_helper_swap_state, so crtc-\u003estate is new state.\nSo I think we can change like that:\ndrm_for_each_crtc(crtc,dev) {\n   if (crtc-\u003estate-\u003eactive)\n         num_active_crtcs++;\n   if (crtc-\u003estate-\u003eactive_changed)\n         active_changed \u003d true;\n}",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 263,
+        "endChar": 2
+      },
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_b1ea2097",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

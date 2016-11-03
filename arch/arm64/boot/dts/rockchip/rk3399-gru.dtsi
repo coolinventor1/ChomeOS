@@ -555,6 +555,12 @@
 	};
 };
 
+&dmc_opp_table {
+	opp03 {
+		opp-suspend;
+	};
+};
+
 /*
  * Set some suspend operating points to avoid OVP in suspend
  *

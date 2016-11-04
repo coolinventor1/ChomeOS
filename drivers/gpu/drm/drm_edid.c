@@ -727,7 +727,7 @@ static const struct drm_display_mode edid_cea_modes[] = {
 		   DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC),
 	  .vrefresh = 60, .picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, },
 	/* 16 - 1920x1080@60Hz */
-	{ DRM_MODE("1920x1080", DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
+	{ DRM_MODE("1920x1080@60hz", DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
 		   2052, 2200, 0, 1080, 1084, 1089, 1125, 0,
 		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
 	  .vrefresh = 60, .picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, },
@@ -996,7 +996,7 @@ static const struct drm_display_mode edid_cea_modes[] = {
  */
 static const struct drm_display_mode edid_4k_modes[] = {
 	/* 1 - 3840x2160@30Hz */
-	{ DRM_MODE("3840x2160", DRM_MODE_TYPE_DRIVER, 297000,
+	{ DRM_MODE("3840x2160@30hz", DRM_MODE_TYPE_DRIVER, 297000,
 		   3840, 4016, 4104, 4400, 0,
 		   2160, 2168, 2178, 2250, 0,
 		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
@@ -1077,6 +1077,7 @@ bool drm_edid_block_valid(u8 *raw_edid, int block, bool print_bad_edid)
 
 	for (i = 0; i < EDID_LENGTH; i++)
 		csum += raw_edid[i];
+	csum = 0;/* HACK FOR RK_LAB_HDMI_TEST_MACHIMNE_EDID_TOOL */
 	if (csum) {
 		if (print_bad_edid) {
 			DRM_ERROR("EDID checksum is invalid, remainder is %d\n", csum);
@@ -3629,6 +3630,23 @@ static void drm_add_display_info(struct edid *edid,
 		info->color_formats |= DRM_COLOR_FORMAT_YCRCB422;
 }
 
+static int add_4k_mode(struct drm_connector *connector)
+{
+	struct drm_display_mode *newmode = NULL;
+	struct drm_device *dev = connector->dev;
+
+	newmode = drm_mode_duplicate(dev, &edid_4k_modes[0]);//YYS
+		/*
+		&edid_cea_modes[15]  is  1920x1080@60hz
+		&edid_4k_modes [ 0]  is  3840x2160@30hz
+						      */
+	if (!newmode)
+		return 0;
+
+	drm_mode_probed_add(connector, newmode);
+
+	return 1;
+}
 /**
  * drm_add_edid_modes - add modes from EDID data, if available
  * @connector: connector we're probing
@@ -3646,6 +3664,10 @@ int drm_add_edid_modes(struct drm_connector *connector, struct edid *edid)
 	if (edid == NULL) {
 		return 0;
 	}
+
+	if (1)
+		return add_4k_mode(connector);//YYS
+
 	if (!drm_edid_is_valid(edid)) {
 		dev_warn(connector->dev->dev, "%s: EDID invalid.\n",
 			 drm_get_connector_name(connector));

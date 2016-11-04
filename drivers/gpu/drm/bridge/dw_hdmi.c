@@ -1181,6 +1181,72 @@ static void dw_hdmi_phy_sel_interface_control(struct dw_hdmi *hdmi, u8 enable)
 			 HDMI_PHY_CONF0_SELDIPIF_MASK);
 }
 
+#include <linux/fs.h>
+#include <linux/debugfs.h>
+#include <linux/seq_file.h>
+
+struct phytest {
+	u32 sym_ctr;
+	u32 term;
+	u32 vlev_ctr;
+};
+
+static bool is_phytest = false;
+static struct phytest phy;
+static void dw_hdmi_poweron(struct dw_hdmi *hdmi);
+
+static int dw_hdmi_phytest_show(struct seq_file *s, void *v)
+{
+	printk("write --> struct phytest {\n");
+	printk("  sym_ctr  = %x\n", phy.sym_ctr);
+	printk("  term     = %x\n", phy.term);
+	printk("  vlev_ctr = %x\n", phy.vlev_ctr);
+	printk("}\n");
+
+	return 0;
+}
+
+static ssize_t dw_hdmi_phytest_write(struct file *file, const char __user *buf,
+				 size_t count, loff_t *ppos)
+{
+	struct dw_hdmi *hdmi = ((struct seq_file *)file->private_data)->private;
+	char kbuf[25];
+
+	if (copy_from_user(kbuf, buf, count))
+		return -EFAULT;
+
+	if (sscanf(kbuf, "%x%x%x", &phy.sym_ctr, &phy.term, &phy.vlev_ctr) != 3)
+		return -EINVAL;
+
+	printk("write --> struct phytest {\n");
+	printk("  sym_ctr  = %x\n", phy.sym_ctr);
+	printk("  term     = %x\n", phy.term);
+	printk("  vlev_ctr = %x\n", phy.vlev_ctr);
+	printk("}\n");
+
+	is_phytest = true;
+
+	dw_hdmi_poweron(hdmi);
+
+	return count;
+}
+
+static int dw_hdmi_phytest_open(struct inode *inode, struct file *file)
+{
+	struct dw_hdmi *hdmi = inode->i_private;
+
+	return single_open(file, dw_hdmi_phytest_show, hdmi);
+}
+
+static const struct file_operations dw_hdmi_phytest_fops = {
+	.owner = THIS_MODULE,
+	.open = dw_hdmi_phytest_open,
+	.read = seq_read,
+	.write = dw_hdmi_phytest_write,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+
 static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 			      unsigned char res, int cscon)
 {
@@ -1265,12 +1331,25 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 		    phy_config[i].mpixelclock)
 			break;
 
-	/* RESISTANCE TERM 133Ohm Cfg */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].term, 0x19);  /* TXTERM */
-	/* PREEMP Cgf 0.00 */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].sym_ctr, 0x09); /* CKSYMTXCTRL */
-	/* TX/CK LVL 10 */
-	hdmi_phy_i2c_write(hdmi, phy_config[i].vlev_ctr, 0x0E); /* VLEVCTRL */
+	printk("---YYS--- phy->mpixelclock  = %ld\n", phy_config[i].mpixelclock);
+	if (is_phytest) {
+		hdmi_phy_i2c_write(hdmi, phy.term, 0x19);  /* TXTERM */
+		hdmi_phy_i2c_write(hdmi, phy.sym_ctr, 0x09); /* CKSYMTXCTRL */
+		hdmi_phy_i2c_write(hdmi, phy.vlev_ctr, 0x0E); /* VLEVCTRL */
+		printk("-- YYS -- test -- sym_ctr   = 0x%x\n", phy.sym_ctr);
+		printk("-- YYS -- test -- term      = 0x%x\n", phy.term);
+		printk("-- YYS -- test -- vlev_str  = 0x%x\n", phy.vlev_ctr);
+	} else {
+		/* RESISTANCE TERM 133Ohm Cfg */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].term, 0x19);  /* TXTERM */
+		/* PREEMP Cgf 0.00 */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].sym_ctr, 0x09); /* CKSYMTXCTRL */
+		/* TX/CK LVL 10 */
+		hdmi_phy_i2c_write(hdmi, phy_config[i].vlev_ctr, 0x0E); /* VLEVCTRL */
+		printk("-- YYS -- base -- sym_ctr   = 0x%x\n", phy_config[i].sym_ctr);
+		printk("-- YYS -- base -- term      = 0x%x\n", phy_config[i].term);
+		printk("-- YYS -- base -- vlev_str  = 0x%x\n", phy_config[i].vlev_ctr);
+	}
 
 	/* REMOVE CLK TERM */
 	hdmi_phy_i2c_write(hdmi, 0x8000, 0x05);  /* CKCALCTRL */
@@ -2777,6 +2856,16 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 	pdevinfo.dma_mask = DMA_BIT_MASK(32);
 	hdmi->audio_pdev = platform_device_register_full(&pdevinfo);
 
+{
+	struct dentry *debugfs_dir;
+
+	debugfs_dir = debugfs_create_dir("dw-hdmi", NULL);
+	if (IS_ERR(debugfs_dir))
+		dev_err(dev, "failed to create debugfs dir!\n");
+
+	debugfs_create_file("phytest", S_IRUSR, debugfs_dir,
+			    hdmi, &dw_hdmi_phytest_fops);
+}
 	return 0;
 
 err_iahb:

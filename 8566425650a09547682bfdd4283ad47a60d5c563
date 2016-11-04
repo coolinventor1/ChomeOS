@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_df22ab19",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-04T23:34:29Z",
+      "side": 1,
+      "message": "Can property_enabled() be called in atomic context or could we use usleep_range() here?",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_5f94fb1b",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-04T23:34:29Z",
+      "side": 1,
+      "message": "\"invalid or missing extcon property\\n\"?",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_ff8cc7c3",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-04T23:34:29Z",
+      "side": 1,
+      "message": "Why is a delay of 2s needed here? That seems like an eternity.",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_da81194b",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-04T23:34:29Z",
+      "side": 1,
+      "message": "Acquire a mutex in an ISR???",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_1abd610d",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-04T23:34:29Z",
+      "side": 1,
+      "message": "This could potentially run concurrently to rockchip_usb2phy_otg_sm_work() in a work queue.",
+      "range": {
+        "startLine": 917,
+        "startChar": 1,
+        "endLine": 917,
+        "endChar": 29
+      },
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

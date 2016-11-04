@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_71d3f01d",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-04T20:38:05Z",
+      "side": 1,
+      "message": "why are you changing this allocation? As far as I can see, this isn\u0027t in atomic context",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

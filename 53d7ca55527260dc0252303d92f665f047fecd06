@@ -16,6 +16,24 @@
       "revId": "53d7ca55527260dc0252303d92f665f047fecd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_f45d0e5d",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2016-11-04T21:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46cc62f9_9c5f1255",
+      "revId": "53d7ca55527260dc0252303d92f665f047fecd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

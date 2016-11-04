@@ -1086,6 +1086,19 @@ ap_i2c_audio: &i2c8 {
 		 * we can help ourselves too.
 		 */
 		&wlan_module_reset_l
+
+		/*
+		 * The BIOS might leave the SD powered up when it boots us.
+		 * When the kernel probes it will shut down the regulators
+		 * but it might do it in arbitrary order.  That can back-power
+		 * the SD card (since we may shut off power before we shut down
+		 * the IO lines).
+		 *
+		 * Let's shut down the SD card ourselves.  We'll need to probe
+		 * the card ourselves anyway.
+		 */
+		&sd_io_pwr_off
+		&sd_slot_pwr_off
 	>;
 
 	pcfg_output_low: pcfg-output-low {
@@ -1133,6 +1146,11 @@ ap_i2c_audio: &i2c8 {
 					 &pcfg_pull_none>;
 		};
 
+		sd_io_pwr_off: sd-io-pwr-off {
+			rockchip,pins = <RK_GPIO2 2 RK_FUNC_GPIO
+					 &pcfg_output_low>;
+		};
+
 		sd_pwr_1800_sel: sd-pwr-1800-sel {
 			rockchip,pins = <RK_GPIO2 28 RK_FUNC_GPIO
 					 &pcfg_pull_none>;
@@ -1141,6 +1159,11 @@ ap_i2c_audio: &i2c8 {
 		sd_slot_pwr_en: sd-slot-pwr-en {
 			rockchip,pins = <RK_GPIO4 29 RK_FUNC_GPIO
 					 &pcfg_pull_none>;
+		};
+
+		sd_slot_pwr_off: sd-slot-pwr-off {
+			rockchip,pins = <RK_GPIO4 29 RK_FUNC_GPIO
+					 &pcfg_output_low>;
 		};
 
 		wlan_module_pd_l: wlan-module-pd-l {

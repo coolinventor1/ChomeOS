@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd90310_b06898d1",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3307,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-05T02:34:55Z",
+      "side": 1,
+      "message": "Macro ?. adb is definitely an Android thing. So better to have a literal for it.",
+      "revId": "81f73862bd471143c362c9dd539f43cd5bd1327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_709c70b5",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3319,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-05T02:34:55Z",
+      "side": 1,
+      "message": "Can we cache this above as \"socket_family \u003d sk-\u003esk_family\", It makes the code easier to understand and possibly faster (only when there is a cache flush for some reason).",
+      "revId": "81f73862bd471143c362c9dd539f43cd5bd1327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_5097ec93",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-05T02:34:55Z",
+      "side": 1,
+      "message": "This family should really be qualified and be \"source_addr_family\".",
+      "revId": "81f73862bd471143c362c9dd539f43cd5bd1327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_1091649c",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-05T02:34:55Z",
+      "side": 1,
+      "message": "Possibly mention we are treating v4 and mapped sockets consistently ? Even though this may not be the original intended behavior. As discussed, the onus must fall on userspace sending v4 wildcard and v6 wildcard.",
+      "revId": "81f73862bd471143c362c9dd539f43cd5bd1327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

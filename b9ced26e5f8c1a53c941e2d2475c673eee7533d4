@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd90310_d08afc67",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-05T07:17:52Z",
+      "side": 1,
+      "message": "I have met a gray screen due to failed training, so I think this is necessary to retry training when it failed, like before do. I will add it later.",
+      "range": {
+        "startLine": 807,
+        "startChar": 8,
+        "endLine": 807,
+        "endChar": 35
+      },
+      "revId": "b9ced26e5f8c1a53c941e2d2475c673eee7533d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

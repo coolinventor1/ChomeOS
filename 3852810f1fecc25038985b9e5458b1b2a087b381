@@ -16,6 +16,24 @@
       "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0ebbe_00191ae8",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-11-06T20:08:59Z",
+      "side": 1,
+      "message": "If I treat a dual mode socket as an IPv6 socket, the address matching will be wrong because the IPv6 logic doesn\u0027t consider |s4| at all.",
+      "parentUuid": "8bd90310_90d55447",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd90310_90d55447",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-06T20:04:52Z",
+      "side": 1,
+      "message": "is this check even required ? Treating dual mode as an IPV6 socket case should just work. I am assuming this is done to make readers know we have considered dual mode sockets as well.",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

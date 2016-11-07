@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "4bb0ebbe_f07fed18",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-11-07T18:25:29Z",
+      "side": 1,
+      "message": "\u003e tcp_nuke(mapped-IP-of-192.168.254.2)\n\nThe SIOCKILLADDR API should be invoked with one of the following:\n\n - an IPv4 address that is/was assigned to a non-loopback interface, to nuke connections that use the doomed IPv4 address\n - an IPv6 address that is/was assigned to a non-loopback interface, to nuke connections that use the doomed IPv6 address\n - 0.0.0.0, to nuke all IPv4 connections in the netns\n - ::, to nuke all IPv6 connections in the netns\n\nNothing is *stopping* you from passing in arbitrary IPv6 addresses, but that is not the intended use of the ioctl and it is not guaranteed to match anything.\n\n\u003e tcp_nuke(any-IPV6-address)\n\nGood catch, I\u0027m missing a check to make sure source_addr_family is an IPv4 address.  Fixed.",
+      "parentUuid": "8bd90310_f37cea26",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90310_b38662f9",
         "filename": "net/ipv4/tcp.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2016-11-07T07:50:50Z",
       "side": 1,
       "message": "Can we switch the order of INADDR_ANY and s4 check. This will fasten the common case of nuking all sockets.",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0ebbe_0d4072fe",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3332,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-11-07T18:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd90310_b38662f9",
       "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

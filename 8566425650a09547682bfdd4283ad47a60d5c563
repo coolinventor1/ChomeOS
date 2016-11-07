@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4bb0ebbe_4dfaea04",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-07T17:38:59Z",
+      "side": 1,
+      "message": "clk_enable() can be called from atomic context, so the answer would be yes. Still, a 1.2 ms delay in atomic context is highly undesirable.",
+      "parentUuid": "ebf51f92_df22ab19",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_5f94fb1b",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -104,6 +122,24 @@
     },
     {
       "key": {
+        "uuid": "4bb0ebbe_0decf24d",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-07T17:38:59Z",
+      "side": 1,
+      "message": "It is a threaded irq, so should be ok.",
+      "parentUuid": "ebf51f92_da81194b",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_1abd610d",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -115,6 +151,30 @@
       "writtenOn": "2016-11-04T23:34:29Z",
       "side": 1,
       "message": "This could potentially run concurrently to rockchip_usb2phy_otg_sm_work() in a work queue.",
+      "range": {
+        "startLine": 917,
+        "startChar": 1,
+        "endLine": 917,
+        "endChar": 29
+      },
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bb0ebbe_ade83e3a",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-07T17:38:59Z",
+      "side": 1,
+      "message": "This should probably schedule the worker with 0 delay, not call it directly.",
+      "parentUuid": "ebf51f92_1abd610d",
       "range": {
         "startLine": 917,
         "startChar": 1,

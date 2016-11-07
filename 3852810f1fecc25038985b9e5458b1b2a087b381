@@ -34,6 +34,41 @@
       "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_f37cea26",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3322,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-07T07:50:50Z",
+      "side": 1,
+      "message": "Okay, so tcp_nuke(192.168.254.2) will nuke dual mode sockets associated with 192.168.254.2 as well. However, tcp_nuke(mapped-IP-of-192.168.254.2) or tcp_nuke(any-IPV6-address) will enter the first if case and you will end up nuking the dual mode socket without any check, since source_addr_family will be \u003d to AF_INET6.",
+      "parentUuid": "4bb0ebbe_00191ae8",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_b38662f9",
+        "filename": "net/ipv4/tcp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3332,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-11-07T07:50:50Z",
+      "side": 1,
+      "message": "Can we switch the order of INADDR_ANY and s4 check. This will fasten the common case of nuking all sockets.",
+      "revId": "3852810f1fecc25038985b9e5458b1b2a087b381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

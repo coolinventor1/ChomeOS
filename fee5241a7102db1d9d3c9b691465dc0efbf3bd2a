@@ -22,6 +22,30 @@
       "revId": "fee5241a7102db1d9d3c9b691465dc0efbf3bd2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_13e16eba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-11-07T10:08:55Z",
+      "side": 1,
+      "message": "Right, I\u0027ll check WOL and run s2r tonight.",
+      "parentUuid": "2bf0179f_ed23856d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fee5241a7102db1d9d3c9b691465dc0efbf3bd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

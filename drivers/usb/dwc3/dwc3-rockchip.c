@@ -99,6 +99,7 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 	struct usb_hcd		*hcd = dev_get_drvdata(&dwc->xhci->dev);
 	struct xhci_hcd		*xhci = hcd_to_xhci(hcd);
 	unsigned long		flags;
+	u32			is_suspended_count;
 
 	mutex_lock(&rockchip->lock);
 
@@ -178,6 +179,18 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		 */
 		if (hcd->state != HC_STATE_HALT) {
 			xhci->xhc_state |= XHCI_STATE_REMOVING;
+			is_suspended_count = 0;
+
+			/* Wait until XHCI controller resume from PM suspend */
+			while (dwc->xhci->dev.power.is_suspended) {
+				if (++is_suspended_count > 20) {
+					dev_err(rockchip->dev,
+						"wait for XHCI resume 10s timeout!\n");
+					goto out;
+				}
+				msleep(500);
+			}
+
 			usb_remove_hcd(hcd->shared_hcd);
 			usb_remove_hcd(hcd);
 		}

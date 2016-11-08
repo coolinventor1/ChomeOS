@@ -33,6 +33,24 @@
       "revId": "43bb5b2f3ec08b05530ea64e9253efd9e7d8e0a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd3c31c_1108ab04",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-08T22:30:24Z",
+      "side": 1,
+      "message": "I don\u0027t really see why this matters much at this point, but, sure, we can play with it.",
+      "parentUuid": "8baca39c_a94ec233",
+      "revId": "43bb5b2f3ec08b05530ea64e9253efd9e7d8e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca39c_2934720b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-08T21:32:35Z",
+      "side": 1,
+      "message": "Nitpick: It is no longer necessary to set active to false.",
+      "revId": "74ecd3d93332d428beb2c3ce422b9924b6e8ac04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

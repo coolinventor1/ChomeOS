@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baca39c_04d5d3cc",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-08T22:21:03Z",
+      "side": 1,
+      "message": "The name suggests that we count how often the controller has been suspended. I think a name like \u0027count\u0027 would be better here than the verbose and somewhat misleading name.",
+      "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8baca39c_64d20fbc",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-08T22:21:03Z",
+      "side": 1,
+      "message": "Half a second is an eternity. I would say we want to keep the delay as low as possible (within a reasonable margin). A value of 10ms would result in neglectable overhead and avoids unnecessary long delays.",
+      "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

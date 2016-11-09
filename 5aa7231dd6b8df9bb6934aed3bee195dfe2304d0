@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb799f3f_146c7ae4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-09T22:24:23Z",
+      "side": 1,
+      "message": "Technically this should be sorted alphabetically.  \"mvl_wifi\" is higher than \"u2phy1_host\".",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 2
+      },
+      "revId": "5aa7231dd6b8df9bb6934aed3bee195dfe2304d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_3482d64f",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-09T22:24:23Z",
+      "side": 1,
+      "message": "Leave the pinctrl reference here, I think.  Then if a variant doesn\u0027t provide a definition you\u0027ll get a compile-time error, which is probably better than just skipping the pin configuration...",
+      "revId": "5aa7231dd6b8df9bb6934aed3bee195dfe2304d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

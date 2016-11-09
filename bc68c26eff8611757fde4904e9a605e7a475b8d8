@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_3617c0ba",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-09T03:06:54Z",
+      "side": 1,
+      "message": "Thanks, I will fix it.",
+      "parentUuid": "8baca39c_04d5d3cc",
+      "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_64d20fbc",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-08T22:21:03Z",
       "side": 1,
       "message": "Half a second is an eternity. I would say we want to keep the delay as low as possible (within a reasonable margin). A value of 10ms would result in neglectable overhead and avoids unnecessary long delays.",
+      "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_56cda41a",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-09T03:06:54Z",
+      "side": 1,
+      "message": "I test the PM resume time on Kevin board, generally，if both\nType-C ports connect none， the whole PM resume time is about 400～500ms. \n\nBut if we plug in USB-C hub and USB2/3 flash drive, the PM \nresume time may take more than 2500ms. And if we use \n\"powerd_dbus_suspend\" to add console suspend debug log, it\nwill need much more time (\u003e 4000ms) for the whole PM resume. \n\nAnd we may need to wait at least 2000ms for xhci resume if system is in heavy load. If we set msleep 10, it may need \nschedule many times. So I choose msleep 500 here. And this\ncase only happen in PM resume, as far as I am concerned,\nmsleep 500 should not result in much overhead.",
+      "parentUuid": "8baca39c_64d20fbc",
       "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

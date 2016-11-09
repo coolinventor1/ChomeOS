@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbdafe5_8b1a7d2d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027re using these.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_ab20a1c6",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "You\u0027re duplicating definitions. Remove this.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_c048542c",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "What is this?",
+      "range": {
+        "startLine": 1089,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 3
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_80437c0d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "What is this 0x44? Please don\u0027t use magic numbers. At least a macro or a comment.",
+      "range": {
+        "startLine": 1158,
+        "startChar": 34,
+        "endLine": 1158,
+        "endChar": 38
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_2b88113c",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Can you get by with rockchip_pcie_wr_conf() here instead? You\u0027d need to stash the \u0027bus\u0027 from probe(), but otherwise looks the same...\n\nAlso, this should technically be a tree walk for all child buses, right? Seems like that wouldn\u0027t work in the general case, necessarily, would it?",
+      "range": {
+        "startLine": 1161,
+        "startChar": 1,
+        "endLine": 1161,
+        "endChar": 43
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_eb0e9916",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Magic number.",
+      "range": {
+        "startLine": 1161,
+        "startChar": 8,
+        "endLine": 1161,
+        "endChar": 13
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_4bffc540",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Really? You can\u0027t get this from a proper resource? You could at least derive it from the axi-base range, if not from the BAR.",
+      "range": {
+        "startLine": 1177,
+        "startChar": 22,
+        "endLine": 1177,
+        "endChar": 32
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_abcc2155",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "magic number",
+      "range": {
+        "startLine": 1178,
+        "startChar": 26,
+        "endLine": 1178,
+        "endChar": 33
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_6bc969b2",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Do you really need to do this here? Is this just a safety check, to make sure no one initiates memory access? If this is needed at all, seems like it should be in the PCI core, not here.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 1,
+        "endLine": 1210,
+        "endChar": 28
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_6b34c93d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Kill the blank line.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 28,
+        "endLine": 1210,
+        "endChar": 28
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_2b2ed1ed",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1222,
+        "startChar": 27,
+        "endLine": 1222,
+        "endChar": 27
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_eba8d930",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "not true any more",
+      "range": {
+        "startLine": 1237,
+        "startChar": 28,
+        "endLine": 1237,
+        "endChar": 64
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_cbad153f",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "return the actual error code returned",
+      "range": {
+        "startLine": 1239,
+        "startChar": 2,
+        "endLine": 1239,
+        "endChar": 20
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_cbf4f51a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you just use power off the PHY instead? (phy_power_off()?)",
+      "range": {
+        "startLine": 1241,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 45
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_8bef1d44",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Do you need this? What if you power off the PHY in suspend?",
+      "range": {
+        "startLine": 1264,
+        "startChar": 0,
+        "endLine": 1265,
+        "endChar": 47
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_0b1c2d7c",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "This seems quite wrong. It should be already reset during the suspend_noirq() phase, no?",
+      "range": {
+        "startLine": 1266,
+        "startChar": 0,
+        "endLine": 1267,
+        "endChar": 25
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_0b454d64",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Way too much copy/paste going on here. Please factor out.",
+      "range": {
+        "startLine": 1269,
+        "startChar": 0,
+        "endLine": 1294,
+        "endChar": 20
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_2b5b7169",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Magic number again",
+      "range": {
+        "startLine": 1298,
+        "startChar": 34,
+        "endLine": 1298,
+        "endChar": 38
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_eb2d79c7",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "Magic number.",
+      "range": {
+        "startLine": 1300,
+        "startChar": 8,
+        "endLine": 1300,
+        "endChar": 13
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_6b03a92d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-09T18:37:33Z",
+      "side": 1,
+      "message": "assign?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 4,
+        "endLine": 1459,
+        "endChar": 11
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

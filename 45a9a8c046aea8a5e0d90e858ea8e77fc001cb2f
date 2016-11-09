@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_96da2ccb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-09T03:18:47Z",
+      "side": 1,
+      "message": "My comment was mostly formal, since the subject is \"FIXUP: FROMLIST: arm64: dts: rockchip: add pd_edp node for rk3399\" and there is \"\t\n(am https://patchwork.kernel.org/patch/9322555/)\" in the commit message. If the upstream patch is ready and not going to be modified, then it should be just cherry picked as a FROMLIST and any non-upstream changes added in separate CLs.",
+      "parentUuid": "8bd90310_b62df0f2",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90310_96578c6d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Yup, it\u0027s.\n\nThe same the tcpc* without QOS.\npd_tcpc0@RK3399_PD_TCPC0 {\n....\n};\npd_tcpc1@RK3399_PD_TCPC1 {\n...\n};",
       "parentUuid": "8bd90310_96578c6d",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_b6d730a4",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-09T03:18:47Z",
+      "side": 1,
+      "message": "Okay, thanks. Sorry for the noise.",
+      "parentUuid": "8bd90310_d6367447",
       "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

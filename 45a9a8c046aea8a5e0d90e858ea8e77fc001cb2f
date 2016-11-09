@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_b62df0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-11-09T02:45:29Z",
+      "side": 1,
+      "message": "That should be a series patches. Maybe we should ready the device driver firstly (tcpc \u0026 drm patches..) if upstream want to merge them.\n\nI can do all if we should do this way.",
+      "parentUuid": "8bd90310_163ddc23",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90310_96578c6d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-09T02:34:31Z",
       "side": 1,
       "message": "Is it allowed for a domain to have no \"pm_qos\" property?",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_d6367447",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-11-09T02:45:29Z",
+      "side": 1,
+      "message": "Yup, it\u0027s.\n\nThe same the tcpc* without QOS.\npd_tcpc0@RK3399_PD_TCPC0 {\n....\n};\npd_tcpc1@RK3399_PD_TCPC1 {\n...\n};",
+      "parentUuid": "8bd90310_96578c6d",
       "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8bd90310_163ddc23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-09T02:37:11Z",
+      "side": 1,
+      "message": "The patch there is significantly different from this CL. Is this CL going to be sent to mailing lists as a v2 of https://patchwork.kernel.org/patch/9322555/?",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90310_96578c6d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 6

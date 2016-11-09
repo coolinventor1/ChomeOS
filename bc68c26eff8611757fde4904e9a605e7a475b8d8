@@ -69,6 +69,24 @@
       "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbdafe5_e0afd87d",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-11-09T18:01:48Z",
+      "side": 1,
+      "message": "I agree that a sleep of 500ms causes less overhead than shorter sleeps in a loop. Still the overhead is relatively small and not incurred often, on the other side an extra delay of up to 500ms is perceptible by a user (who might be plugging a device after removing it) so we want to minimize it.\n\nAnother question is if something can be done about these delays in PM resume, I\u0027m not an expert in this area but multiple seconds does not sound right.",
+      "parentUuid": "8bd90310_56cda41a",
+      "revId": "bc68c26eff8611757fde4904e9a605e7a475b8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

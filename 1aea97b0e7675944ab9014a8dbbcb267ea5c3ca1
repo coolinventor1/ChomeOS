@@ -16,6 +16,24 @@
       "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_d64d14e1",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-11-09T02:29:19Z",
+      "side": 1,
+      "message": "because this function is called when a spinlock is acquired. I.E, we can\u0027t sleep so using GFP_ATOMIC makes sure of that.",
+      "parentUuid": "ebf51f92_71d3f01d",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

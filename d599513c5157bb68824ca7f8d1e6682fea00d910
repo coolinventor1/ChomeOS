@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bd3b749_957bc467",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2016-11-09T04:31:45Z",
+      "side": 1,
+      "message": "I\u0027m not an expert in hdmi.\nCan you tell me why you don\u0027t need hdmi-phy-config anymore?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 2
+      },
+      "revId": "d599513c5157bb68824ca7f8d1e6682fea00d910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

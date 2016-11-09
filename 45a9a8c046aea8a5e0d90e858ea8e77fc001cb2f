@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_968c6cc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-11-09T04:02:30Z",
+      "side": 1,
+      "message": "Well, maybe the FROMLIST: or CHROMIUM: is better.\nI will update the pd patches for upstream firstly.",
+      "parentUuid": "8bd90310_96da2ccb",
+      "revId": "45a9a8c046aea8a5e0d90e858ea8e77fc001cb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bd90310_96578c6d",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 6

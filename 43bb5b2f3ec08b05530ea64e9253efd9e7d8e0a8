@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_16e15cba",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-09T01:50:16Z",
+      "side": 1,
+      "message": "Yes, it\u0027s better to remove the comment within the #ifdef",
+      "parentUuid": "8baca39c_6954aac6",
+      "revId": "43bb5b2f3ec08b05530ea64e9253efd9e7d8e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8baca39c_a94ec233",
         "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "I don\u0027t really see why this matters much at this point, but, sure, we can play with it.",
       "parentUuid": "8baca39c_a94ec233",
+      "revId": "43bb5b2f3ec08b05530ea64e9253efd9e7d8e0a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_36e6e0d3",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-09T01:50:16Z",
+      "side": 1,
+      "message": "Thanks Matthias and Guenter.\nI think 10ms is good, just like the commit 85fbd722ad0f (\"libata, freezer: avoid block device removal while system is frozen\").\n\nBut I see the patch is in Commit-Queue now, can I modify it?",
+      "parentUuid": "8bd3c31c_1108ab04",
       "revId": "43bb5b2f3ec08b05530ea64e9253efd9e7d8e0a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

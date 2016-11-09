@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_f6c858b0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-09T07:11:56Z",
+      "side": 1,
+      "message": "sorry miss your comment before, \nin your before comment, you said \"why not simply put all this in the caller?\", i am sorry not got what you mean, can you explain in detail?",
+      "parentUuid": "46cc62f9_9c3b92e5",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

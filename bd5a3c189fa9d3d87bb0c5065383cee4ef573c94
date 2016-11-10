@@ -22,6 +22,30 @@
       "revId": "bd5a3c189fa9d3d87bb0c5065383cee4ef573c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bb58346_50d2ace5",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-10T03:09:17Z",
+      "side": 1,
+      "message": "Yes, the psr_disable may run when we enable bridge if you restart ui. It would cause we training failed.",
+      "parentUuid": "8bb58346_70bc109c",
+      "range": {
+        "startLine": 1119,
+        "startChar": 1,
+        "endLine": 1119,
+        "endChar": 25
+      },
+      "revId": "bd5a3c189fa9d3d87bb0c5065383cee4ef573c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -70,6 +70,24 @@
       "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_39652bcc",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-10T20:46:36Z",
+      "side": 1,
+      "message": "why is tegra_dc_set_base called with the event lock held? It looks like it\u0027s not needed",
+      "parentUuid": "8bb58346_90d1b4b8",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

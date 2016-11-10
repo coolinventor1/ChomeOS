@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bb58346_70bc109c",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1113144
+      },
+      "writtenOn": "2016-11-10T02:46:59Z",
+      "side": 1,
+      "message": "Does the psr_support possible race to psr_enable/disable?",
+      "range": {
+        "startLine": 1119,
+        "startChar": 1,
+        "endLine": 1119,
+        "endChar": 25
+      },
+      "revId": "bd5a3c189fa9d3d87bb0c5065383cee4ef573c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

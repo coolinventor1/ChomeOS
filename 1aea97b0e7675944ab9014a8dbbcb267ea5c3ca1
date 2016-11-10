@@ -34,6 +34,24 @@
       "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb799f3f_b42241d6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-10T04:04:11Z",
+      "side": 1,
+      "message": "Which spinlock is acquired while calling this?",
+      "parentUuid": "8bd90310_d64d14e1",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

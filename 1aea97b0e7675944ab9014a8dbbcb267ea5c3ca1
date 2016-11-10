@@ -52,6 +52,24 @@
       "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bb58346_90d1b4b8",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-11-10T07:17:13Z",
+      "side": 1,
+      "message": "\"tegra_dc_page_flip\" acquires spinlock \"drm-\u003eevent_lock\" then calls \"tegra_dc_set_base\", and \"tegra_dc_set_base\" calls this function.",
+      "parentUuid": "eb799f3f_b42241d6",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

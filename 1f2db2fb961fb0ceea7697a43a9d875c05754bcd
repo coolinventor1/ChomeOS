@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "8bb58346_30dba804",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-10T03:03:49Z",
+      "side": 1,
+      "message": "hmm, there\u0027re some different kinds of msg type, seems like shawnn is hacked to use this func to send other kind of msg when suspend.",
+      "parentUuid": "6bbdafe5_c048542c",
+      "range": {
+        "startLine": 1089,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 3
+      },
+      "revId": "1f2db2fb961fb0ceea7697a43a9d875c05754bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bbdafe5_80437c0d",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 14

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_0078e7a2",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1169,
+      "author": {
+        "id": 1174570
+      },
+      "writtenOn": "2016-11-11T18:04:11Z",
+      "side": 1,
+      "message": "Why is this part of the patch?",
+      "range": {
+        "startLine": 1169,
+        "startChar": 0,
+        "endLine": 1169,
+        "endChar": 40
+      },
+      "revId": "cadd1af7fe2e82f1462a104a181cd0c3185f3bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

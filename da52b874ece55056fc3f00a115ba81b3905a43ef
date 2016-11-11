@@ -22,6 +22,30 @@
       "revId": "da52b874ece55056fc3f00a115ba81b3905a43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_69828550",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-11T13:25:15Z",
+      "side": 0,
+      "message": "shawnn put it here, but it would cause hang at resume sometimes.\n\nafter move it, the S2R seems to be stable.\ni\u0027ll ask shawnn and IC guys about it.",
+      "parentUuid": "6bbdafe5_4bc225f1",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 2
+      },
+      "revId": "da52b874ece55056fc3f00a115ba81b3905a43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

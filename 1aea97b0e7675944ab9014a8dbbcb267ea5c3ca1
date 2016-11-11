@@ -88,6 +88,24 @@
       "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_e993d532",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-11-11T00:51:49Z",
+      "side": 1,
+      "message": "Because we have \"tegra_dc_finish_page_flip\" races with \"tetgra_dc_page_flip\". And \"tegra_dc_finish_page_flip\" is called in IRQ context so we have to use spinlock.",
+      "parentUuid": "4b7aab69_39652bcc",
+      "revId": "1aea97b0e7675944ab9014a8dbbcb267ea5c3ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "da52b874ece55056fc3f00a115ba81b3905a43ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_29e40d27",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-12T01:07:34Z",
+      "side": 0,
+      "message": "confirmed with other people, these original sequence is wrong, will update in other upstream patch",
+      "parentUuid": "6bbdafe5_4bc225f1",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 472,
+        "endChar": 2
+      },
+      "revId": "da52b874ece55056fc3f00a115ba81b3905a43ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

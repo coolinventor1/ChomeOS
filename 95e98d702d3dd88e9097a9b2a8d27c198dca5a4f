@@ -22,6 +22,213 @@
       "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_e0639ced",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "I thought you were planning to submit a separate upstream patch for reordering these?",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 50
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_60ddcc2d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Don\u0027t add this new line",
+      "range": {
+        "startLine": 1085,
+        "startChar": 17,
+        "endLine": 1085,
+        "endChar": 17
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_c0f140b5",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 1090,
+        "startChar": 17,
+        "endLine": 1090,
+        "endChar": 17
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_000b2806",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Is this a question, or a statement? Did you determine that Windows treats this in some specific way? If not, then we should probably just say that we think 5 seconds is plenty.",
+      "range": {
+        "startLine": 1225,
+        "startChar": 4,
+        "endLine": 1225,
+        "endChar": 46
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_60302cb1",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "don\u0027t need to initialize this",
+      "range": {
+        "startLine": 1249,
+        "startChar": 9,
+        "endLine": 1249,
+        "endChar": 12
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_e0327cac",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Would it make more sense to configure this before re-enabling interrupts? I know we\u0027re still in the noirq stage, but that still seems to make more sense.",
+      "range": {
+        "startLine": 1286,
+        "startChar": 1,
+        "endLine": 1286,
+        "endChar": 30
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_c08dc054",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Do we not receive the expected link-change interrupt, where this is normally configured?",
+      "range": {
+        "startLine": 1288,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 45
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_60ab0c6d",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "This seems like an arbitrary place to put this. Maybe just right after you allocate \u0027rockchip\u0027?",
+      "range": {
+        "startLine": 1354,
+        "startChar": 1,
+        "endLine": 1354,
+        "endChar": 38
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_a37b5e2b",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:15:33Z",
+      "side": 1,
+      "message": "Check for errors? You used to do that in the original code.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 1,
+        "endLine": 1399,
+        "endChar": 19
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

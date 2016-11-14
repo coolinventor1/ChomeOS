@@ -763,6 +763,7 @@ ap_i2c_audio: &i2c8 {
 	ep-gpios = <&gpio2 27 GPIO_ACTIVE_HIGH>;
 
 	rockchip,disable-gen2;
+	quirk,apsm-no-l0s;
 
 	vpcie3v3-supply = <&pp3300_wifi_bt>;
 	vpcie1v8-supply = <&wlan_pd_n>; /* HACK: see &wlan_pd_n */

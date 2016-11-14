@@ -94,6 +94,52 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_c314aa0a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:58:20Z",
+      "side": 1,
+      "message": "Do you really need to wait for L1? See my comments on chrome-os-partner:59197, but the Wifi module may never even enter L1... You\u0027re relying on ASPM to do this I suppose? But that\u0027s not guaranteed.",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1216,
+        "endChar": 2
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_430d3a1e",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T22:58:20Z",
+      "side": 1,
+      "message": "You never iounmap() this, so you\u0027re leaking virtual address space every time this is called.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 14,
+        "endLine": 1219,
+        "endChar": 21
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_000b2806",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16

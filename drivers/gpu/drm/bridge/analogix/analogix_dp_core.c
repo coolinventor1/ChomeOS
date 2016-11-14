@@ -37,6 +37,7 @@
 #define to_dp(nm)	container_of(nm, struct analogix_dp_device, nm)
 
 static const bool verify_fast_training;
+u8 debug_flag_for_psr;
 
 struct bridge_init {
 	struct i2c_client *client;
@@ -956,6 +957,8 @@ int analogix_dp_enable_psr(struct device *dev)
 }
 EXPORT_SYMBOL_GPL(analogix_dp_enable_psr);
 
+extern int analogix_dp_send_psr_spd_without_check(struct analogix_dp_device *dp,
+						  struct edp_vsc_psr *vsc);
 int analogix_dp_disable_psr(struct device *dev)
 {
 	struct analogix_dp_device *dp = dev_get_drvdata(dev);
@@ -984,7 +987,8 @@ int analogix_dp_disable_psr(struct device *dev)
 	ret = analogix_dp_train_link(dp);
 	if (ret)
 		dev_err(dp->dev, "failed to train from disable_psr %d\n", ret);
-	analogix_dp_enable_sink_psr(dp);
+	if (!(debug_flag_for_psr & 0x02))
+		analogix_dp_enable_sink_psr(dp);
 
 	/* Prepare VSC packet as per EDP 1.4 spec, Table 6.9 */
 	memset(&psr_vsc, 0, sizeof(psr_vsc));
@@ -995,7 +999,13 @@ int analogix_dp_disable_psr(struct device *dev)
 
 	psr_vsc.DB0 = 0;
 	psr_vsc.DB1 = 0;
-	return analogix_dp_send_psr_spd(dp, &psr_vsc);
+
+	if (debug_flag_for_psr & 0x01)
+		ret = analogix_dp_send_psr_spd_without_check(dp, &psr_vsc);
+	else
+		ret = analogix_dp_send_psr_spd(dp, &psr_vsc);
+
+	return ret;
 }
 EXPORT_SYMBOL_GPL(analogix_dp_disable_psr);
 
@@ -1404,6 +1414,49 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
 	return analogix_dp_transfer(dp, msg);
 }
 
+static ssize_t psr_debug_show(struct device *dev, struct device_attribute *attr,
+			      char *buf)
+{
+	printk("debug_flag_for_psr = %x\n", debug_flag_for_psr);
+	return 0;
+}
+
+static ssize_t psr_debug_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	int ret;
+	u8 val, psr_status;
+	struct analogix_dp_device *dp = dev_get_drvdata(dev);
+
+	ret = hex2bin(&val, buf, 1);
+	if (ret) {
+		dev_err(dev, "failed to parse psr_debug\n");
+		return -EINVAL;
+	}
+
+	if (!(val & 0x04)) {
+		debug_flag_for_psr = val;
+		return count;
+	}
+
+	usleep_range(40000, 40050);
+	ret = drm_dp_dpcd_readb(&dp->aux, DP_PSR_STATUS, &psr_status);
+	if (ret < 0) {
+		dev_err(dev, "failed to get psr status\n");
+		return -EINVAL;
+	}
+
+	if (psr_status == DP_PSR_SINK_INACTIVE)
+		debug_flag_for_psr = val;
+	else {
+		dev_err(dev, "can't set val dut to psr active\n");
+	}
+
+	dev_info(dev, "Set debug_flag_for_psr = %x\n", debug_flag_for_psr);
+	return count;
+}
+static DEVICE_ATTR_RW(psr_debug);
+
 int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		     struct analogix_dp_plat_data *plat_data)
 {
@@ -1417,6 +1470,8 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		dev_err(dev, "Invalided input plat_data\n");
 		return -EINVAL;
 	}
+
+	debug_flag_for_psr = 0;
 
 	dp = devm_kzalloc(dev, sizeof(struct analogix_dp_device), GFP_KERNEL);
 	if (!dp)
@@ -1535,6 +1590,7 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		goto err_disable_pm_runtime;
 	}
 
+	device_create_file(dev, &dev_attr_psr_debug);
 	return 0;
 
 err_disable_pm_runtime:

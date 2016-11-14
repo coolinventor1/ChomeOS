@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b7aab69_4bc754fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T19:01:17Z",
+      "side": 1,
+      "message": "For the record: the original introduction of this patch was modified by me along the way. I guess I didn\u0027t add my signoff? But in the end it was reverted because (without the disable-L0s quirk) it caused problems.\n\nFWIW, I think we\u0027d more or less agreed on what this patch actually does, so this comment could be reworded a bit. I won\u0027t fuss over it though.",
+      "parentUuid": "4b7aab69_b905a5ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "a662bccf2dcf74ae758efe84c735da0d545ab383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b7aab69_79fb0dce",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-11-14T18:31:44Z",
       "side": 1,
       "message": "Since you\u0027re changing it here, it sorta seems like you should add the quirk here.  AKA: the default state of this bus is to use 24 MHz, right?  ...which means that the default state should have the quirk?",
+      "revId": "a662bccf2dcf74ae758efe84c735da0d545ab383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_6b85f0a0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T19:01:17Z",
+      "side": 1,
+      "message": "Agreed, as I see it.\n\nSo IOW, \u0027quirk,apsm-no-l0s\u0027 should be in rk3399.dtsi (previous CL), not rk3399-gru.dtsi.\n\nAlso, I\u0027d personally merge the two CLs. They are interdependent and really serve as a single action.",
+      "parentUuid": "4b7aab69_79fb0dce",
       "revId": "a662bccf2dcf74ae758efe84c735da0d545ab383",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_b905a5ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-14T18:31:44Z",
+      "side": 1,
+      "message": "This sounds like something Brian would have written, but path author is Jeffy.  ...or did you just copy something he wrote from email?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "a662bccf2dcf74ae758efe84c735da0d545ab383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_79fb0dce",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-14T18:31:44Z",
+      "side": 1,
+      "message": "Since you\u0027re changing it here, it sorta seems like you should add the quirk here.  AKA: the default state of this bus is to use 24 MHz, right?  ...which means that the default state should have the quirk?",
+      "revId": "a662bccf2dcf74ae758efe84c735da0d545ab383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_8ccc2721",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Thanks, I have separated a patch to fix the 480MHz clock issue,\nand upload it to upstream.",
+      "parentUuid": "ebf51f92_2545a28c",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_a5507246",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-05T00:45:29Z",
       "side": 1,
       "message": "The above suggests that there is a problem with the code which is fixed by this patch.",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_cc7fffca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. This patch aims to support otg mode and set phy suspend manually.\nHowever, Chrome-os don\u0027t need otg mode for the time being, and\nwe set phy suspend signals from usb controller, so I think this  \npatch isn\u0027t needed so far.",
+      "parentUuid": "ebf51f92_a5507246",
       "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_0c54b739",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Thanks Matthias and Guenter. \nIt\u0027s really is big bug here, clk_enable() will disable irq, so add ~1ms delay in clk enable callback will cause big interrupt latency.\n\nI have upload a new patch to correct the clk_ops callbacks, \nmove the clk ops to prepare callback which can support gate clk\nif the operation may sleep.\n\nThe upstream patch：\nhttps://patchwork.kernel.org/patch/9426919/\nhttps://patchwork.kernel.org/patch/9426921/",
+      "parentUuid": "4bb0ebbe_4dfaea04",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_5f94fb1b",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2016-11-04T23:34:29Z",
       "side": 1,
       "message": "\"invalid or missing extcon property\\n\"?",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_2c517b4a",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Thanks very much. I\u0027ll fix it.",
+      "parentUuid": "ebf51f92_5f94fb1b",
       "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -140,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "ab3967ba_2c909bd5",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Yes, agree with Guenter",
+      "parentUuid": "4bb0ebbe_0decf24d",
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_1abd610d",
         "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
         "patchSetId": 1
@@ -175,6 +265,54 @@
       "side": 1,
       "message": "This should probably schedule the worker with 0 delay, not call it directly.",
       "parentUuid": "ebf51f92_1abd610d",
+      "range": {
+        "startLine": 917,
+        "startChar": 1,
+        "endLine": 917,
+        "endChar": 29
+      },
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_8c3fc7f5",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Yes, the current patch has concurrency issues. I tested on\nrk3399 EVB board, and found that the concurrency issues may\ncause charger detection error when plug/unplug usb charger\nquickly(\u003c 2s).\n\nI will try to fix the concurrency issues.",
+      "parentUuid": "ebf51f92_1abd610d",
+      "range": {
+        "startLine": 917,
+        "startChar": 1,
+        "endLine": 917,
+        "endChar": 29
+      },
+      "revId": "8566425650a09547682bfdd4283ad47a60d5c563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab3967ba_4c8dcfbc",
+        "filename": "drivers/phy/phy-rockchip-inno-usb2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2016-11-14T13:16:50Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll fix it.",
+      "parentUuid": "4bb0ebbe_ade83e3a",
       "range": {
         "startLine": 917,
         "startChar": 1,

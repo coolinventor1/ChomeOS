@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3967ba_cc49bfa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-11-14T13:01:16Z",
+      "side": 1,
+      "message": "Also, that shoud fix the BUG\u003dchrome-os-partner:57785\nwhat somehow, 20 percent can hit the bug#57785 from the machines on my table, I can repro it easily and quickly.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

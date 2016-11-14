@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7aab69_6bf09074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-14T18:53:15Z",
+      "side": 1,
+      "message": "FYI, Doug was asking about why we really need to go with option 2. This is the explanation.\n\nSeems reasonable to me. Will try to stress this patchset out to be sure it doesn\u0027t introduce any other major issues.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "93854af8d6840b7723db9b04c90b38132dee815b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

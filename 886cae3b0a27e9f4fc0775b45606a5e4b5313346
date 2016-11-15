@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_da0764c8",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-15T20:30:02Z",
+      "side": 1,
+      "message": "Why do you have to quit here? I don\u0027t see where the spec says this is a requirement. You just need to have the devices in D3 (which the PCI framework does). That\u0027s *supposed* to get you to L1 link state, but it\u0027s not our problem if the EndPoint doesn\u0027t behave, is it?",
+      "range": {
+        "startLine": 1214,
+        "startChar": 0,
+        "endLine": 1215,
+        "endChar": 12
+      },
+      "revId": "886cae3b0a27e9f4fc0775b45606a5e4b5313346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_4b70a44a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-15T20:30:02Z",
+      "side": 1,
+      "message": "I don\u0027t like ignoring all failures here. (I think the approach of skipping L2 just because something went wrong is flawed.)",
+      "range": {
+        "startLine": 1249,
+        "startChar": 0,
+        "endLine": 1250,
+        "endChar": 11
+      },
+      "revId": "886cae3b0a27e9f4fc0775b45606a5e4b5313346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_0b9dfc41",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-15T20:30:02Z",
+      "side": 1,
+      "message": "This will only work once, since you never clear it. What if we skip L2 on the 2nd, 3rd, etc., suspend attempt, due to the above? suspend_l2 will still be 1, and then you\u0027ll do the wrong resume procedure in resume_noirq().\n\nAnyway, I think you should scrap this variable entirely, and just return failure (rather than faking success).",
+      "range": {
+        "startLine": 1252,
+        "startChar": 1,
+        "endLine": 1252,
+        "endChar": 26
+      },
+      "revId": "886cae3b0a27e9f4fc0775b45606a5e4b5313346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_0bb4dcaf",
+        "filename": "drivers/phy/phy-rockchip-pcie.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-15T20:30:02Z",
+      "side": 1,
+      "message": "You said you were dropping these changes.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 50
+      },
+      "revId": "886cae3b0a27e9f4fc0775b45606a5e4b5313346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

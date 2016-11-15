@@ -113,7 +113,6 @@
 
 /* RX/TX per CPU based mask/shift */
 #define EDMA_TX_PER_CPU_MASK 0xF
-#define EDMA_RX_PER_CPU_MASK 0x3
 #define EDMA_TX_PER_CPU_MASK_SHIFT 0x2
 #define EDMA_RX_PER_CPU_MASK_SHIFT 0x1
 #define EDMA_TX_CPU_START_SHIFT 0x2
@@ -170,6 +169,7 @@
 #define EDMA_RFD_AVAIL_THR 80
 
 #define EDMA_GMAC_NO_MDIO_PHY	PHY_MAX_ADDR
+#define EDMA_REPLINISH_TIMER 1
 
 extern int ssdk_rfs_ipct_rule_set(__be32 ip_src, __be32 ip_dst,
 				  __be16 sport, __be16 dport,
@@ -302,6 +302,7 @@ struct edma_per_cpu_queues_info {
 	u32 rx_status; /* rx interrupt status */
 	u32 tx_start; /* tx queue start */
 	u32 rx_start; /* rx queue start */
+	struct timer_list edma_kick_timer; /* per cpu timer to retry allocation */
 	struct edma_common_info *edma_cinfo; /* edma common info */
 };
 
@@ -357,6 +358,7 @@ struct edma_rfd_desc_ring {
 	dma_addr_t dma; /* descriptor ring physical address */
 	u16 sw_next_to_fill; /* next descriptor to fill */
 	u16 sw_next_to_clean; /* next descriptor to clean */
+	u16 pending_fill; /* fill pending from previous iteration */
 };
 
 /* edma_rfs_flter_node - rfs filter node in hash table */
@@ -444,4 +446,6 @@ void edma_change_tx_coalesce(int usecs);
 void edma_change_rx_coalesce(int usecs);
 void edma_get_tx_rx_coalesce(u32 *reg_val);
 void edma_clear_irq_status(void);
+void edma_timer_rx_fill(unsigned long data);
+
 #endif /* _EDMA_H_ */

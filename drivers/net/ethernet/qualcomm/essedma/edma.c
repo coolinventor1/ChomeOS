@@ -103,6 +103,9 @@ static int edma_alloc_rx_ring(struct edma_common_info *edma_cinfo,
 		return -ENOMEM;
 	}
 
+	/* Initialize pending fill */
+	erxd->pending_fill = 0;
+
 	return 0;
 }
 
@@ -528,14 +531,14 @@ static int edma_rx_complete_paged(struct sk_buff *skb, u16 num_rfds, u16 length,
 	return sw_next_to_clean;
 }
 
-/*
- * edma_rx_complete()
+/* edma_rx_complete()
  *	Main api called from the poll function to process rx packets.
  */
-static void edma_rx_complete(struct edma_common_info *edma_cinfo,
+static void edma_rx_complete(struct edma_per_cpu_queues_info *edma_percpu_info,
 			    int *work_done, int work_to_do, int queue_id,
 			    struct napi_struct *napi)
 {
+	struct edma_common_info *edma_cinfo = edma_percpu_info->edma_cinfo;
 	struct platform_device *pdev = edma_cinfo->pdev;
 	struct edma_rfd_desc_ring *erdr = edma_cinfo->rfd_ring[queue_id];
 	struct net_device *netdev;
@@ -552,6 +555,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 	u16 count = erdr->count, rfd_avail;
 	u8 queue_to_rxid[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 
+	cleaned_count = erdr->pending_fill;
 	sw_next_to_clean = erdr->sw_next_to_clean;
 
 	edma_read_reg(EDMA_REG_RFD_IDX_Q(queue_id), &data);
@@ -645,6 +649,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 						edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
 							      sw_next_to_clean);
 						cleaned_count = ret_count;
+						erdr->pending_fill = ret_count;
 					}
 					continue;
 				}
@@ -722,6 +727,7 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 				edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
 					      sw_next_to_clean);
 				cleaned_count = ret_count;
+				erdr->pending_fill = ret_count;
 			}
 
 			/* At this point skb should go to stack */
@@ -743,8 +749,19 @@ static void edma_rx_complete(struct edma_common_info *edma_cinfo,
 	/* Refill here in case refill threshold wasn't reached */
 	if (likely(cleaned_count)) {
 		ret_count = edma_alloc_rx_buf(edma_cinfo, erdr, cleaned_count, queue_id);
-		if (ret_count)
-			dev_dbg(&pdev->dev, "Not all buffers was reallocated");
+		erdr->pending_fill = ret_count;
+		if (ret_count) {
+			if (ret_count == ((erdr->count) - 1)) {
+				/*
+				 * Ring doesnt have any free buffer. Retry after timeout
+				 * Get the timeout on this cpu
+				 */
+				WARN_ONCE(1,"EDMA not getting memory for descriptors");
+				mod_timer_pinned(&edma_percpu_info->edma_kick_timer,
+						jiffies + EDMA_REPLINISH_TIMER*HZ);
+			}
+		}
+
 		edma_write_reg(EDMA_REG_RX_SW_CONS_IDX_Q(queue_id),
 			      erdr->sw_next_to_clean);
 	}
@@ -1777,12 +1794,54 @@ int edma_configure(struct edma_common_info *edma_cinfo)
 		if (ret_count) {
 			dev_dbg(&edma_cinfo->pdev->dev, "not all rx buffers allocated\n");
 		}
+		ring->pending_fill = ret_count;
 		j += ((edma_cinfo->num_rx_queues == 4) ? 2 : 1);
 	}
 
 	/* Configure descriptor Ring */
 	edma_init_desc(edma_cinfo);
 	return 0;
+}
+
+
+/* edma_timer_rxfill()
+ *	Fill in rxbuffers in rfd
+ *	cpu on which this executues is same as the one which
+ *	started the timer.
+ */
+void edma_timer_rx_fill(unsigned long data)
+{
+	int ret_count;
+	int queue_id;
+	struct edma_per_cpu_queues_info *q_cinfo = (struct edma_per_cpu_queues_info*)data;
+	struct edma_common_info *edma_cinfo = q_cinfo->edma_cinfo;
+	struct edma_rfd_desc_ring *ring;
+	u32 rfd_index = q_cinfo->rx_mask;
+
+	/* Get the rings on which to operate */
+	while (rfd_index) {
+		queue_id = ffs(rfd_index) - 1;
+		ring = edma_cinfo->rfd_ring[queue_id];
+		rfd_index &= ~(1 << queue_id);
+		if (ring->pending_fill < ((ring->count) - 1))
+			continue;
+
+		/*
+		 * Attempt an allocation and if it fails, start the timer to
+		 * try again
+		 */
+		ret_count = edma_alloc_rx_buf(edma_cinfo, ring, 1, queue_id);
+		if (!ret_count) {
+			ring->pending_fill--;
+		} else  {
+			/*
+			 * Get the timeout on this cpu
+			 */
+			dev_dbg(&edma_cinfo->pdev->dev, "requested rx buffer not allocated\n");
+			mod_timer_pinned(&q_cinfo->edma_kick_timer, jiffies + EDMA_REPLINISH_TIMER*HZ);
+			break;
+		}
+	}
 }
 
 /* edma_irq_enable()
@@ -2094,7 +2153,7 @@ int edma_poll(struct napi_struct *napi, int budget)
 	 */
 	while (edma_percpu_info->rx_status) {
 		queue_id = ffs(edma_percpu_info->rx_status) - 1;
-		edma_rx_complete(edma_cinfo, &work_done,
+		edma_rx_complete(edma_percpu_info, &work_done,
 			        budget, queue_id, napi);
 
 		if (likely(work_done < budget))

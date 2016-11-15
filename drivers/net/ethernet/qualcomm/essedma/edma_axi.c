@@ -595,6 +595,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 	int i, j, k, err = 0;
 	int portid_bmp;
 	int idx = 0, idx_mac = 0;
+	u8 rx_mask;
 
 	if (CONFIG_NR_CPUS != EDMA_CPU_CORES_SUPPORTED) {
 		dev_err(&pdev->dev, "Invalid CPU Cores\n");
@@ -650,6 +651,8 @@ static int edma_axi_probe(struct platform_device *pdev)
 	/* Update num rx queues based on module parameter */
 	edma_cinfo->num_rx_queues = num_rxq;
 	edma_cinfo->num_rxq_per_core = ((num_rxq == 4) ? 1 : 2);
+
+	rx_mask = ((num_rxq == 4) ? 0x1 : 0x3);
 
 	edma_cinfo->rx_ring_count = EDMA_RX_RING_SIZE;
 
@@ -983,7 +986,7 @@ static int edma_axi_probe(struct platform_device *pdev)
 			       edma_poll, 64);
 		napi_enable(&edma_cinfo->edma_percpu_info[i].napi);
 		edma_cinfo->edma_percpu_info[i].tx_mask = tx_mask[i];
-		edma_cinfo->edma_percpu_info[i].rx_mask = EDMA_RX_PER_CPU_MASK
+		edma_cinfo->edma_percpu_info[i].rx_mask = rx_mask
 				<< (i << EDMA_RX_PER_CPU_MASK_SHIFT);
 		edma_cinfo->edma_percpu_info[i].tx_start = tx_start[i];
 		edma_cinfo->edma_percpu_info[i].rx_start =
@@ -1029,6 +1032,12 @@ static int edma_axi_probe(struct platform_device *pdev)
 				goto err_rmap_add_fail;
 		}
 #endif
+
+		init_timer(&edma_cinfo->edma_percpu_info[i].edma_kick_timer);
+		edma_cinfo->edma_percpu_info[i].edma_kick_timer.expires = jiffies + EDMA_REPLINISH_TIMER*HZ;
+		edma_cinfo->edma_percpu_info[i].edma_kick_timer.data =
+					(unsigned long)&edma_cinfo->edma_percpu_info[i];
+		edma_cinfo->edma_percpu_info[i].edma_kick_timer.function = edma_timer_rx_fill;
 	}
 
 	/* Used to clear interrupt status, allocate rx buffer,
@@ -1161,8 +1170,10 @@ static int edma_axi_remove(struct platform_device *pdev)
 		unregister_netdev(edma_netdev[i]);
 
 	edma_stop_rx_tx(hw);
-	for (i = 0; i < CONFIG_NR_CPUS; i++)
+	for (i = 0; i < CONFIG_NR_CPUS; i++) {
 		napi_disable(&edma_cinfo->edma_percpu_info[i].napi);
+		del_timer_sync(&edma_cinfo->edma_percpu_info[i].edma_kick_timer);
+	}
 
 	edma_irq_disable(edma_cinfo);
 	edma_write_reg(EDMA_REG_RX_ISR, 0xff);

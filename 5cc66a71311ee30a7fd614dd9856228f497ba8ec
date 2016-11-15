@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0600c1e_13338c28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-11-15T08:55:46Z",
+      "side": 1,
+      "message": "It should be an instruction on how to verify the issue has been fix.",
+      "revId": "5cc66a71311ee30a7fd614dd9856228f497ba8ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

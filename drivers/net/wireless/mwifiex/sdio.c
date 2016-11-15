@@ -196,7 +196,7 @@ mwifiex_sdio_probe(struct sdio_func *func, const struct sdio_device_id *id)
 	mwifiex_sdio_probe_of(&func->dev, card);
 
 	ret = mwifiex_add_card(card, &add_remove_card_sem, &sdio_ops,
-			       MWIFIEX_SDIO);
+			       MWIFIEX_SDIO, &func->dev);
 	if (ret) {
 		pr_err("%s: add card failed\n", __func__);
 		goto err_disable;
@@ -2070,9 +2070,6 @@ static int mwifiex_register_dev(struct mwifiex_adapter *adapter)
 			    "cannot set SDIO block size\n");
 		return ret;
 	}
-
-
-	adapter->dev = &func->dev;
 
 	strcpy(adapter->fw_name, card->firmware);
 	adapter->mem_type_mapping_tbl = mem_type_mapping_tbl;

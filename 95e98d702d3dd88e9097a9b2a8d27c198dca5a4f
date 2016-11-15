@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_538fc47c",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "still confirming the correct sequence of these resets.\ni\u0027ll upload a wip for now.",
+      "parentUuid": "1042a47e_e0639ced",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 50
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_60ddcc2d",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_331b288f",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_60ddcc2d",
+      "range": {
+        "startLine": 1085,
+        "startChar": 17,
+        "endLine": 1085,
+        "endChar": 17
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_c0f140b5",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -82,6 +130,30 @@
       "writtenOn": "2016-11-14T22:15:33Z",
       "side": 1,
       "message": "Same",
+      "range": {
+        "startLine": 1090,
+        "startChar": 17,
+        "endLine": 1090,
+        "endChar": 17
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_7325a0bf",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_c0f140b5",
       "range": {
         "startLine": 1090,
         "startChar": 17,
@@ -164,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_733c80d7",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_430d3a1e",
+      "range": {
+        "startLine": 1219,
+        "startChar": 14,
+        "endLine": 1219,
+        "endChar": 21
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_000b2806",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_b35c583a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_000b2806",
+      "range": {
+        "startLine": 1225,
+        "startChar": 4,
+        "endLine": 1225,
+        "endChar": 46
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_60302cb1",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -198,6 +318,30 @@
       "writtenOn": "2016-11-14T22:15:33Z",
       "side": 1,
       "message": "don\u0027t need to initialize this",
+      "range": {
+        "startLine": 1249,
+        "startChar": 9,
+        "endLine": 1249,
+        "endChar": 12
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_738ac06e",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_60302cb1",
       "range": {
         "startLine": 1249,
         "startChar": 9,
@@ -257,6 +401,54 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_f366d0ff",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_e0327cac",
+      "range": {
+        "startLine": 1286,
+        "startChar": 1,
+        "endLine": 1286,
+        "endChar": 30
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_d363d4ed",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_a3d07ee3",
+      "range": {
+        "startLine": 1286,
+        "startChar": 1,
+        "endLine": 1286,
+        "endChar": 30
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_c08dc054",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -268,6 +460,30 @@
       "writtenOn": "2016-11-14T22:15:33Z",
       "side": 1,
       "message": "Do we not receive the expected link-change interrupt, where this is normally configured?",
+      "range": {
+        "startLine": 1288,
+        "startChar": 0,
+        "endLine": 1289,
+        "endChar": 45
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_3390489f",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "no, i didn\u0027t see the irq, i\u0027ll ask shawnn to confirm.",
+      "parentUuid": "1042a47e_c08dc054",
       "range": {
         "startLine": 1288,
         "startChar": 0,
@@ -303,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_93595c4a",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_60ab0c6d",
+      "range": {
+        "startLine": 1354,
+        "startChar": 1,
+        "endLine": 1354,
+        "endChar": 38
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_a37b5e2b",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16
@@ -314,6 +554,30 @@
       "writtenOn": "2016-11-14T22:15:33Z",
       "side": 1,
       "message": "Check for errors? You used to do that in the original code.",
+      "range": {
+        "startLine": 1399,
+        "startChar": 1,
+        "endLine": 1399,
+        "endChar": 19
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_13954c8f",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-15T12:08:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042a47e_a37b5e2b",
       "range": {
         "startLine": 1399,
         "startChar": 1,

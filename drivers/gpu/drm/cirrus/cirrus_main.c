@@ -100,7 +100,8 @@ static int cirrus_vram_init(struct cirrus_device *cdev)
 {
 	/* BAR 0 is VRAM */
 	cdev->mc.vram_base = pci_resource_start(cdev->dev->pdev, 0);
-	cdev->mc.vram_size = pci_resource_len(cdev->dev->pdev, 0);
+	/* QEMU always gives 4MB for the GD5446 device */
+	cdev->mc.vram_size = 4 * 1024 * 1024;
 	/* The last 16K of VRAM is for cursor */
 	cdev->cursor_ram_size = 16 * 1024;
 

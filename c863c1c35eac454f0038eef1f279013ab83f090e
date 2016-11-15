@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_690f70a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-11-15T13:30:32Z",
+      "side": 1,
+      "message": "Again, please generate a Signed-off-by: for yourself using git cherry-pick -s",
+      "revId": "c863c1c35eac454f0038eef1f279013ab83f090e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

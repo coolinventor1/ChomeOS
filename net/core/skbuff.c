@@ -423,6 +423,8 @@ struct sk_buff *__netdev_alloc_skb(struct net_device *dev,
 				   unsigned int length, gfp_t gfp_mask)
 {
 	struct sk_buff *skb = NULL;
+
+#if !IS_ENABLED(CONFIG_NETDEV_ALLOC_SKB_FROM_SLAB)
 	unsigned int fragsz = SKB_DATA_ALIGN(length + NET_SKB_PAD) +
 			      SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
 
@@ -439,7 +441,9 @@ struct sk_buff *__netdev_alloc_skb(struct net_device *dev,
 			if (unlikely(!skb))
 				put_page(virt_to_head_page(data));
 		}
-	} else {
+	} else
+#endif
+	{
 		skb = __alloc_skb(length + NET_SKB_PAD, gfp_mask,
 				  SKB_ALLOC_RX, NUMA_NO_NODE);
 	}

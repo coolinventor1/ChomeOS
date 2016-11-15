@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_fc96a034",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-15T16:58:50Z",
+      "side": 1,
+      "message": "I don\u0027t understand what the significance of 22ms is and why you\u0027re using DP_TIMEOUT_LOOP_COUNT here.\n\nI think it\u0027d be much cleaner to just put a loop in analogix_dp_train_link to retry 5 times",
+      "range": {
+        "startLine": 942,
+        "startChar": 5,
+        "endLine": 942,
+        "endChar": 34
+      },
+      "revId": "7646f774c2bce13e26e10c6843ae277be388f454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_fad340ee",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-15T17:50:30Z",
+      "side": 1,
+      "message": "\u003e but we may wanna check L1 state here, if it not entered L1, maybe\n \u003e just return 0 and do normal suspend with L0(also need to keep 24M)\n\nWhy? What\u0027s wrong with trying L2 unconditionally? AFAICT, that works just fine, and it doesn\u0027t appear to violate the spec.",
+      "parentUuid": "d0600c1e_b341f877",
+      "range": {
+        "startLine": 1204,
+        "startChar": 0,
+        "endLine": 1216,
+        "endChar": 2
+      },
+      "revId": "95e98d702d3dd88e9097a9b2a8d27c198dca5a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_430d3a1e",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 16

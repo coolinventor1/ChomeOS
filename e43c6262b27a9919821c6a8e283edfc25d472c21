@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_b415436a",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-16T07:49:54Z",
+      "side": 1,
+      "message": "This seems to delay for \u003e30ms, so it is probably better for this code to use something backed by msleep instead of usleep_range. If we don\u0027t use this wait when disabling PSR, this should be fine since we\u0027re not exactly in a rush when enabling it.\n\nIt may actually be better power-wise this way, though, since we wait on this to complete to suspend the vop. We should test it to see what happens.",
+      "revId": "e43c6262b27a9919821c6a8e283edfc25d472c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

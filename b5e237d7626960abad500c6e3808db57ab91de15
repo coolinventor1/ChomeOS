@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_4a4d3487",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T18:35:34Z",
+      "side": 1,
+      "message": "I would agree that it shouldn\u0027t be necessary here, but not grabbing the lock seemed (to me) to make the code harder to reason about.  It also ensures that if we later ever want to update these counts _without_ holding the main bufio lock then the code would always be right.\n\nI\u0027m not sure that\u0027s a good argument.\n\nActually, I have a good idea that might make this easier to reason about and cleaner for the current need.",
+      "parentUuid": "1042a47e_54e95fc6",
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_f4cfcb6b",
         "filename": "drivers/md/dm-bufio.c",
         "patchSetId": 1
@@ -106,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_ea17e02c",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T18:35:34Z",
+      "side": 1,
+      "message": "* I considered Sonny\u0027s suggestion but I don\u0027t know enough about the shrinker to know if it\u0027s a good idea or not.  If we do that then we can just kill this whole change and always do a trylock here.  I can give that a shot if we think it\u0027s a good idea.\n* I also considered Guenter\u0027s suggestion but wondered if there was any case where the gfp_mask would indicate that sleeping was not OK and thus we shouldn\u0027t do a mutex_lock.  Again, I don\u0027t know the shrinker code well enough and so I decided keeping the trylock option was the safest thing to do.  Right that doing a spinlock would work, but I guess then I\u0027d want to do a spinlock_irqsave unless I was very certain that this was never called in IRQ context.\n\nI actually have an idea for another version of this patch that you might like better though.  Let me give that a shot.\n\nOne other note to address Guenter\u0027s comment about the entire context changing: right that it will no longer wait until all current buffer functions are complete.  I\u0027m fairly certain that this is OK.  Why?\n* Previously there was nothing stopping new buffer functions from starting the moment we drop the mutex.  Thus it seems likely that it\u0027s OK if buffer functions are still going on when the function is done.\n* The dm_bufio lock is often released and re-locked within a function which implies that getting the mutex doesn\u0027t imply that all buffer functions are complete.  Said another way: while partway through a bufio function we may release and re-grab the lock.  That means someone could get the lock _without_ the bufio function being complete.\n\nI added an argument like this to the description of the next patch.",
+      "parentUuid": "1042a47e_9770094c",
+      "range": {
+        "startLine": 1590,
+        "startChar": 0,
+        "endLine": 1593,
+        "endChar": 11
+      },
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_34f2d3b8",
         "filename": "drivers/md/dm-bufio.c",
         "patchSetId": 1
@@ -117,6 +159,24 @@
       "writtenOn": "2016-11-16T12:46:41Z",
       "side": 1,
       "message": "The context suggests that n_buffers is not expected to change at this point. As such, I don\u0027t think this lock is necessary here.",
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_eaeec004",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T18:35:34Z",
+      "side": 1,
+      "message": "Yes, it does seem incredibly unlikely that the lock is necessary.  However, it also doesn\u0027t seem like it ought to hurt...\n\nI can remove it, though.",
+      "parentUuid": "1042a47e_34f2d3b8",
       "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -70,6 +70,42 @@
       "revId": "31fedcc81c7f15c377669c549e015777100b620f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_c1fbe656",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T20:32:59Z",
+      "side": 1,
+      "message": "Funny, I didn\u0027t see atomic_long_t.  :(  I swear I looked for it.\n\nOK, I\u0027ll use unsigned long.  Thanks for the pointers!  :)",
+      "parentUuid": "1042a47e_7e339227",
+      "revId": "31fedcc81c7f15c377669c549e015777100b620f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_a1ce9a43",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T20:32:59Z",
+      "side": 1,
+      "message": "OK.  I guess I was remembering things wrong.  I swear there was at least one architecture out there that could split up an \"unsigned long\".",
+      "parentUuid": "1042a47e_83fba757",
+      "revId": "31fedcc81c7f15c377669c549e015777100b620f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

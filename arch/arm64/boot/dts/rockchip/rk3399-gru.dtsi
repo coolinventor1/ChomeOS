@@ -823,12 +823,20 @@ ap_i2c_audio: &i2c8 {
 	center-supply = <&ppvar_centerlogic>;
 	upthreshold = <45>;
 	downdifferential = <30>;
-	rockchip,pd_idle = <0x40>;
-	rockchip,sr_idle = <0x2>;
-	rockchip,sr_mc_gate_idle = <0x3>;
-	rockchip,srpd_lite_idle = <0x4>;
-	rockchip,standby_idle = <0x2000>;
 	rockchip,odt_dis_freq = <666000000>;
+
+	/* idle time measure in ns */
+	rockchip,pd_idle = <160>;
+	rockchip,sr_idle = <10240>;
+	rockchip,sr_mc_gate_idle = <20480>;
+	rockchip,srpd_lite_idle = <30720>;
+	rockchip,standby_idle = <40960>;
+
+	rockchip,pd_idle_dis_freq = <800000000>;
+	rockchip,sr_idle_dis_freq = <800000000>;
+	rockchip,sr_mc_gate_idle_dis_freq = <800000000>;
+	rockchip,srpd_lite_idle_dis_freq = <800000000>;
+	rockchip,standby_idle_dis_freq = <800000000>;
 };
 
 &sdhci {

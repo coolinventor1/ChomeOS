@@ -22,6 +22,29 @@
       "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_b4ca6305",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-11-16T06:56:50Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we shouldn\u0027t just bail out if someone is already holding the buffers lock regardless of GFP flags since this function is only called by the shrinker and the shrinker will just keep calling it over and over and over again (which is not very effective and IMO a whole different can of worms)",
+      "range": {
+        "startLine": 1590,
+        "startChar": 0,
+        "endLine": 1593,
+        "endChar": 11
+      },
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

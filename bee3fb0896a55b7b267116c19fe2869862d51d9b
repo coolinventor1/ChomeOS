@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_a115faf3",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T21:20:58Z",
+      "side": 1,
+      "message": "Are you somehow avoiding this function?\n\nIt sure seems like this should be returning MODE_BAD.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 1
+      },
+      "revId": "bee3fb0896a55b7b267116c19fe2869862d51d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

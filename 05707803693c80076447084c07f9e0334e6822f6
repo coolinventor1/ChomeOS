@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_772d7d04",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-16T14:52:51Z",
+      "side": 1,
+      "message": "You should probably unmap if dp-\u003ehdcp_mem !\u003d NULL",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1197,
+        "endChar": 13
+      },
+      "revId": "05707803693c80076447084c07f9e0334e6822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

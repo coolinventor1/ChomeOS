@@ -88,6 +88,7 @@ struct dm_bufio_client {
 
 	struct list_head lru[LIST_SIZE];
 	unsigned long n_buffers[LIST_SIZE];
+	struct mutex n_buffers_lock;
 
 	struct block_device *bdev;
 	unsigned block_size;
@@ -477,7 +478,10 @@ static void __link_buffer(struct dm_buffer *b, sector_t block, int dirty)
 {
 	struct dm_bufio_client *c = b->c;
 
+	mutex_lock(&c->n_buffers_lock);
 	c->n_buffers[dirty]++;
+	mutex_unlock(&c->n_buffers_lock);
+
 	b->block = block;
 	b->list_mode = dirty;
 	list_add(&b->lru_list, &c->lru[dirty]);
@@ -492,9 +496,11 @@ static void __unlink_buffer(struct dm_buffer *b)
 {
 	struct dm_bufio_client *c = b->c;
 
+	mutex_lock(&c->n_buffers_lock);
 	BUG_ON(!c->n_buffers[b->list_mode]);
-
 	c->n_buffers[b->list_mode]--;
+	mutex_unlock(&c->n_buffers_lock);
+
 	__remove(b->c, b);
 	list_del(&b->lru_list);
 }
@@ -506,10 +512,12 @@ static void __relink_lru(struct dm_buffer *b, int dirty)
 {
 	struct dm_bufio_client *c = b->c;
 
+	mutex_lock(&c->n_buffers_lock);
 	BUG_ON(!c->n_buffers[b->list_mode]);
-
 	c->n_buffers[b->list_mode]--;
 	c->n_buffers[dirty]++;
+	mutex_unlock(&c->n_buffers_lock);
+
 	b->list_mode = dirty;
 	list_move(&b->lru_list, &c->lru[dirty]);
 	b->last_accessed = jiffies;
@@ -939,22 +947,31 @@ static void __check_watermark(struct dm_bufio_client *c,
 			      struct list_head *write_list)
 {
 	unsigned long threshold_buffers, limit_buffers;
+	bool want_write_dirty;
 
 	__get_memory_limit(c, &threshold_buffers, &limit_buffers);
 
+	mutex_lock(&c->n_buffers_lock);
 	while (c->n_buffers[LIST_CLEAN] + c->n_buffers[LIST_DIRTY] >
 	       limit_buffers) {
 
-		struct dm_buffer *b = __get_unclaimed_buffer(c);
+		struct dm_buffer *b;
+
+		mutex_unlock(&c->n_buffers_lock);
+		b = __get_unclaimed_buffer(c);
 
 		if (!b)
 			return;
 
 		__free_buffer_wake(b);
 		dm_bufio_cond_resched();
+		mutex_lock(&c->n_buffers_lock);
 	}
 
-	if (c->n_buffers[LIST_DIRTY] > threshold_buffers)
+	want_write_dirty = c->n_buffers[LIST_DIRTY] > threshold_buffers;
+	mutex_unlock(&c->n_buffers_lock);
+
+	if (want_write_dirty)
 		__write_dirty_buffers_async(c, 1, write_list);
 }
 
@@ -1242,13 +1259,17 @@ again:
 	list_for_each_entry_safe_reverse(b, tmp, &c->lru[LIST_DIRTY], lru_list) {
 		int dropped_lock = 0;
 
+		mutex_lock(&c->n_buffers_lock);
 		if (buffers_processed < c->n_buffers[LIST_DIRTY])
 			buffers_processed++;
+		mutex_unlock(&c->n_buffers_lock);
 
 		BUG_ON(test_bit(B_READING, &b->state));
 
 		if (test_bit(B_WRITING, &b->state)) {
+			mutex_lock(&c->n_buffers_lock);
 			if (buffers_processed < c->n_buffers[LIST_DIRTY]) {
+				mutex_unlock(&c->n_buffers_lock);
 				dropped_lock = 1;
 				b->hold_count++;
 				dm_bufio_unlock(c);
@@ -1256,9 +1277,11 @@ again:
 					       TASK_UNINTERRUPTIBLE);
 				dm_bufio_lock(c);
 				b->hold_count--;
-			} else
+			} else {
+				mutex_unlock(&c->n_buffers_lock);
 				wait_on_bit_io(&b->state, B_WRITING,
 					       TASK_UNINTERRUPTIBLE);
+			}
 		}
 
 		if (!test_bit(B_DIRTY, &b->state) &&
@@ -1565,12 +1588,13 @@ dm_bufio_shrink_count(struct shrinker *shrink, struct shrink_control *sc)
 
 	c = container_of(shrink, struct dm_bufio_client, shrinker);
 	if (sc->gfp_mask & __GFP_FS)
-		dm_bufio_lock(c);
-	else if (!dm_bufio_trylock(c))
+		mutex_lock(&c->n_buffers_lock);
+	else if (!mutex_trylock(&c->n_buffers_lock))
 		return 0;
 
 	count = c->n_buffers[LIST_CLEAN] + c->n_buffers[LIST_DIRTY];
-	dm_bufio_unlock(c);
+	mutex_unlock(&c->n_buffers_lock);
+
 	return count;
 }
 
@@ -1608,6 +1632,7 @@ struct dm_bufio_client *dm_bufio_client_create(struct block_device *bdev, unsign
 	c->alloc_callback = alloc_callback;
 	c->write_callback = write_callback;
 
+	mutex_init(&c->n_buffers_lock);
 	for (i = 0; i < LIST_SIZE; i++) {
 		INIT_LIST_HEAD(&c->lru[i]);
 		c->n_buffers[i] = 0;
@@ -1722,12 +1747,14 @@ void dm_bufio_client_destroy(struct dm_bufio_client *c)
 		free_buffer(b);
 	}
 
+	mutex_lock(&c->n_buffers_lock);
 	for (i = 0; i < LIST_SIZE; i++)
 		if (c->n_buffers[i])
 			DMERR("leaked buffer count %d: %ld", i, c->n_buffers[i]);
 
 	for (i = 0; i < LIST_SIZE; i++)
 		BUG_ON(c->n_buffers[i]);
+	mutex_unlock(&c->n_buffers_lock);
 
 	dm_io_client_destroy(c->dm_io);
 	kfree(c);
@@ -1757,7 +1784,10 @@ static void __evict_old_buffers(struct dm_bufio_client *c, unsigned long age_hz)
 
 	dm_bufio_lock(c);
 
+	mutex_lock(&c->n_buffers_lock);
 	count = c->n_buffers[LIST_CLEAN] + c->n_buffers[LIST_DIRTY];
+	mutex_unlock(&c->n_buffers_lock);
+
 	list_for_each_entry_safe_reverse(b, tmp, &c->lru[LIST_CLEAN], lru_list) {
 		if (count <= retain_target)
 			break;

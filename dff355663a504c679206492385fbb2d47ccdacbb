@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_64d4a0d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T21:20:58Z",
+      "side": 1,
+      "message": "The \"pre-upload.py\" hook is supposed to detect this.",
+      "parentUuid": "1042a47e_d128e6b2",
+      "revId": "dff355663a504c679206492385fbb2d47ccdacbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46cc62f9_61638df9",
         "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
         "patchSetId": 1

@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_54e95fc6",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-16T12:46:41Z",
+      "side": 1,
+      "message": "Maybe my understanding of the code is wrong, but I think n_buffers[] is only changed if the bufio lock is held. Since that lock is held here, n_buffers should not change, and acquiring n_buffers_lock should not be necessary.",
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_f4cfcb6b",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-16T12:46:41Z",
+      "side": 1,
+      "message": "Same as above. The bufio lock is held here, n_buffers therefore can not change, and it should be unnecessary to acquire n_buffers_lock.\nOf course, I may be wrong, and n_buffers could change while the bufio lock is held. If so, I did not find the code path where this would occur. I consider that unlikely, though, since the functions changing n_buffers[] did not previously explicitly acquire the bufio lock.",
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_b4ca6305",
         "filename": "drivers/md/dm-bufio.c",
         "patchSetId": 1
@@ -42,6 +76,47 @@
         "endLine": 1593,
         "endChar": 11
       },
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_9770094c",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-16T12:46:41Z",
+      "side": 1,
+      "message": "The entire context has changed from \"wait until all buffer functions are complete\" to \"wait until changes in n_buffers are complete\". For example, previously this code would wait until __bufio_new() is complete. This is no longer the case. The code now only waits until an update to n_buffers[] is complete. Given that, I don\u0027t think that anything besides a direct mutex_lock() here really makes sense. It might even make sense to replace the mutex with a spinlock.",
+      "parentUuid": "1042a47e_b4ca6305",
+      "range": {
+        "startLine": 1590,
+        "startChar": 0,
+        "endLine": 1593,
+        "endChar": 11
+      },
+      "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_34f2d3b8",
+        "filename": "drivers/md/dm-bufio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-16T12:46:41Z",
+      "side": 1,
+      "message": "The context suggests that n_buffers is not expected to change at this point. As such, I don\u0027t think this lock is necessary here.",
       "revId": "b5e237d7626960abad500c6e3808db57ab91de15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_d7d45103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T17:05:44Z",
+      "side": 1,
+      "message": "The upstream commit shows Author:\n\n Elaine Zhang \u003czhangqing@rock-chips.com\u003e",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 48
+      },
+      "revId": "f64600dd00d35370469ea03cad0c6e4b1d272226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_57e961c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T17:05:44Z",
+      "side": 1,
+      "message": "This still needs to be updated to point to the upstream commit.  See \u003chttps://chromium-review.googlesource.com/407076\u003e as an example.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "f64600dd00d35370469ea03cad0c6e4b1d272226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_97cac95c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-16T17:05:44Z",
+      "side": 1,
+      "message": "If this was truly an upstream pick, you\u0027d have Heiko\u0027s signed-off-by.",
+      "revId": "f64600dd00d35370469ea03cad0c6e4b1d272226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

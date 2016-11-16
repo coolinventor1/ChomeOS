@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_f31ed026",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-16T00:46:33Z",
+      "side": 1,
+      "message": "we are hitting a wifi hang issue, before wifi driver loaded, the framework would not put it into d3, so it would not be in l1. if we force it enter l2, it will hang after resume and access it\u0027s registers. i don\u0027t know why, but we can workaround it by this check.",
+      "parentUuid": "1042a47e_da0764c8",
+      "range": {
+        "startLine": 1214,
+        "startChar": 0,
+        "endLine": 1215,
+        "endChar": 12
+      },
+      "revId": "886cae3b0a27e9f4fc0775b45606a5e4b5313346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1042a47e_4b70a44a",
         "filename": "drivers/pci/host/pcie-rockchip.c",
         "patchSetId": 19

@@ -22,6 +22,30 @@
       "revId": "7646f774c2bce13e26e10c6843ae277be388f454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_7342c00d",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-16T01:06:37Z",
+      "side": 1,
+      "message": "It takes about 22ms to a bad training if aux ch command reply failed.\nIn this case, it will not retry training or only once retry with 500 * 5. So, I takes 22ms a bad training time to it.\nAnd I use DP_TIMEOUT_LOOP_COUNT here is following origin. I will try 5 times here.",
+      "parentUuid": "1042a47e_fc96a034",
+      "range": {
+        "startLine": 942,
+        "startChar": 5,
+        "endLine": 942,
+        "endChar": 34
+      },
+      "revId": "7646f774c2bce13e26e10c6843ae277be388f454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

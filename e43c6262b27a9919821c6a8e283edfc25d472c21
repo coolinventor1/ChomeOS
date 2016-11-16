@@ -16,6 +16,24 @@
       "revId": "e43c6262b27a9919821c6a8e283edfc25d472c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_36a31650",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-16T09:50:24Z",
+      "side": 1,
+      "message": "You are right, it may be better to use msleep instead of usleep. \nBut I want to know how do you test the time for readx_poll_timeout(), I have tested it using ktime_get(), but I can\u0027t get 30ms, I get about 90ms here.",
+      "parentUuid": "1042a47e_b415436a",
+      "revId": "e43c6262b27a9919821c6a8e283edfc25d472c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

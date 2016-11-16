@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_e552782a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-16T03:07:06Z",
+      "side": 1,
+      "message": "Drop this. I really don\u0027t want to take that CL, and I don\u0027t think we need to.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "00e350f01a3bd1b6c14f33c1f62c9118e9ed7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_45508c21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-16T03:07:06Z",
+      "side": 1,
+      "message": "That\u0027s wrong, as Caesar already noted. You want chrome-os-partner:57785 and chrome-os-partner:57928.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "00e350f01a3bd1b6c14f33c1f62c9118e9ed7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_256460f6",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-16T03:07:06Z",
+      "side": 1,
+      "message": "I\u0027m still interested in knowing why this is such a problem. I\u0027ll see what I can figure out tomorrow.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 11
+      },
+      "revId": "00e350f01a3bd1b6c14f33c1f62c9118e9ed7bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

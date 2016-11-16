@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_9762c94f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-16T15:03:47Z",
+      "side": 1,
+      "message": "Ok, so pull this out into a #define and add a comment explaining why you\u0027re using 22ms",
+      "range": {
+        "startLine": 942,
+        "startChar": 5,
+        "endLine": 942,
+        "endChar": 10
+      },
+      "revId": "e4e8ee8fbf84bd7ec339ca46fc64af5815f33415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

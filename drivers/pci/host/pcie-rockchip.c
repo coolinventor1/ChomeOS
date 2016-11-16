@@ -1217,7 +1217,7 @@ static int rockchip_pcie_enter_l2(struct rockchip_pcie *rockchip, int reg_no)
 		 * L1(for example mrvl 8997), so just return error here to
 		 * avoid that.
 		 */
-		return -ENOTSUPP;
+		//return -ENOTSUPP;
 	}
 
 	/* send PME_TURN_OFF message */

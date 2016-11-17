@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_b6889a41",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-17T01:54:46Z",
+      "side": 1,
+      "message": "Put all this code in the only caller. That way, the locking/unlocking happens in the same function which is much easier to read/understand.",
+      "parentUuid": "8bd90310_f6c858b0",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

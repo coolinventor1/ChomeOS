@@ -42,6 +42,7 @@
 	phy-supply = <&vcc_lan>;
 
 	phy-mode = "rgmii";
+	phy-addr-mask = <0x1>;
 	clock_in_out = "input";
 
 	assigned-clocks = <&cru SCLK_MAC>;

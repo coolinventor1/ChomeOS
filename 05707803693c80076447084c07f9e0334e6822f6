@@ -22,6 +22,30 @@
       "revId": "05707803693c80076447084c07f9e0334e6822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_16fc1a97",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1128374
+      },
+      "writtenOn": "2016-11-17T14:04:28Z",
+      "side": 1,
+      "message": "IMHO, user space would only trigger \u0027hdcp_key\u0027 sysfs node once, and the resource will be unmapped since the device was destructed. \nhmm, I can\u0027t find a suitable space to unmap it.",
+      "parentUuid": "1042a47e_772d7d04",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1197,
+        "endChar": 13
+      },
+      "revId": "05707803693c80076447084c07f9e0334e6822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

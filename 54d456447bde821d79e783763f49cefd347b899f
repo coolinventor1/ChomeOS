@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_2ded5446",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-17T05:17:10Z",
+      "side": 1,
+      "message": "This clock rate should only be enabled on boards where it has been tested to be low jitter enough.  AKA: not any old veyron boards.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "54d456447bde821d79e783763f49cefd347b899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_4df0a01f",
+        "filename": "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-17T05:17:10Z",
+      "side": 1,
+      "message": "Please see earlier comments that still haven\u0027t been addressed.  This change is not necessary and also slightly wrong I think.  This table is automatically generated.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 6
+      },
+      "revId": "54d456447bde821d79e783763f49cefd347b899f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

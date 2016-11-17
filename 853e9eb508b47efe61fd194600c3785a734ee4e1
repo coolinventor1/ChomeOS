@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0600c1e_1649bad1",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T01:37:31Z",
+      "side": 1,
+      "message": "use spaces for consistency.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_763e2e21",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T01:37:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this is used?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

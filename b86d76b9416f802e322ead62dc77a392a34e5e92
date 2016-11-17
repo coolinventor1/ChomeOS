@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_9652ea29",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-17T02:53:37Z",
+      "side": 1,
+      "message": "it very early versions, and Sean have refactor it, it hard to go back now.",
+      "parentUuid": "1042a47e_ea6cf245",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

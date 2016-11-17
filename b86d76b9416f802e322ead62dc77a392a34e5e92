@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "1042a47e_ea6cf245",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-17T02:24:19Z",
+      "side": 1,
+      "message": "You can technically do this with a code block, but that\u0027s a non-standard C extension. The other option is to rewrite the code to something like it was in the earlier versions.",
+      "parentUuid": "d0600c1e_b62e06a2",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

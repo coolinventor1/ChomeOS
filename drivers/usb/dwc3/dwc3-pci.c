@@ -51,12 +51,14 @@ static const struct acpi_gpio_mapping acpi_dwc3_byt_gpios[] = {
 
 static int dwc3_pci_quirks(struct pci_dev *pdev)
 {
+	struct dwc3_platform_data pdata;
+
+	memset(&pdata, 0, sizeof(pdata));
+
+	pdata.sysdev_is_parent = true;
+
 	if (pdev->vendor == PCI_VENDOR_ID_AMD &&
 	    pdev->device == PCI_DEVICE_ID_AMD_NL_USB) {
-		struct dwc3_platform_data pdata;
-
-		memset(&pdata, 0, sizeof(pdata));
-
 		pdata.has_lpm_erratum = true;
 		pdata.lpm_nyet_threshold = 0xf;
 
@@ -129,7 +131,8 @@ static int dwc3_pci_quirks(struct pci_dev *pdev)
 						sizeof(pdata));
 	}
 
-	return 0;
+	return platform_device_add_data(pci_get_drvdata(pdev), &pdata,
+					sizeof(pdata));
 }
 
 static int dwc3_pci_probe(struct pci_dev *pci,

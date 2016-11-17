@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0600c1e_161a5a98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "Please look at all of the other DT params.\nThey all use \u0027-\u0027 not \u0027_\u0027.",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 20
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_f6e99e39",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "We also need a separate patch in Documentation adding these new device-tree fields.",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 48
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0600c1e_1649bad1",
         "filename": "drivers/mmc/host/mtk-sd.c",
         "patchSetId": 4
@@ -41,6 +87,328 @@
         "startChar": 0,
         "endLine": 215,
         "endChar": 54
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_b641e677",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "I think this should be:\n\nPAD_CMD_TUNE_RX_DLY3",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_761f4e88",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "No need for this variable, just use MSDC_PAD_TUNE directly on line 635.",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 30
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_5624d2d2",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "Please adhere to the 80-col limit.\nPlease run checkpatch.pl and fix any errors.",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 72
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_d6e62267",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "why this change?",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 30
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_76f62e20",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "what is this 12?  Better to #define a named constant macro.",
+      "range": {
+        "startLine": 1398,
+        "startChar": 13,
+        "endLine": 1398,
+        "endChar": 15
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_b608c64b",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "same comment as above.  Just use MSDC_PAD_TUNE directly where needed.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 0,
+        "endLine": 1424,
+        "endChar": 30
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_9605ca33",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "this does not look like an error.",
+      "range": {
+        "startLine": 1490,
+        "startChar": 0,
+        "endLine": 1490,
+        "endChar": 68
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_f6123e79",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "this does not look like an error message either.",
+      "range": {
+        "startLine": 1495,
+        "startChar": 0,
+        "endLine": 1495,
+        "endChar": 62
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_1601ba20",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "not an error",
+      "range": {
+        "startLine": 1532,
+        "startChar": 0,
+        "endLine": 1532,
+        "endChar": 62
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_d60f424f",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "don\u0027t change this in this patch.",
+      "range": {
+        "startLine": 1539,
+        "startChar": 0,
+        "endLine": 1539,
+        "endChar": 69
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_36fcb600",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "see above.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 0,
+        "endLine": 1541,
+        "endChar": 30
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_56fb3206",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "This looks like an unrelated change.  If this get_sync was missing and needs to be added, it is better to post as a separate preliminary patch.",
+      "range": {
+        "startLine": 1593,
+        "startChar": 0,
+        "endLine": 1593,
+        "endChar": 32
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_b6ef263f",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "These two functions are very similar.  I think you can just add a few lines to msdc_tune_response() to handle the hs400_mode case.\n\nAlso, I don\u0027t understand how you can assume \"emmc\" just because hs400_mode \u003d\u003d false.",
+      "range": {
+        "startLine": 1595,
+        "startChar": 0,
+        "endLine": 1597,
+        "endChar": 40
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0600c1e_96ecaa4b",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-11-17T02:02:20Z",
+      "side": 1,
+      "message": "why this change? it doesn\u0027t look like it does anything.",
+      "range": {
+        "startLine": 1621,
+        "startChar": 0,
+        "endLine": 1622,
+        "endChar": 25
       },
       "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

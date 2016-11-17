@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d0600c1e_b62e06a2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-17T02:13:22Z",
+      "side": 1,
+      "message": "but the caller is a wait_event condition check, and we need to check the lock, it seem hard to put then into the caller.",
+      "parentUuid": "1042a47e_b6889a41",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1042a47e_302c925c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-17T00:36:46Z",
+      "side": 1,
+      "message": "Need to mention backlight controller config here or split into two commits.\n\nWithout that I\u0027d skip right over this commit as a no-op when searching through the git logs.",
+      "revId": "27869efc0e1c2ec549aaca452710e9f5101eb54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1042a47e_906e46a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-17T00:36:46Z",
+      "side": 1,
+      "message": "It\u0027s usually nice to do this in two steps to make it more obvious what you\u0027re doing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "27869efc0e1c2ec549aaca452710e9f5101eb54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

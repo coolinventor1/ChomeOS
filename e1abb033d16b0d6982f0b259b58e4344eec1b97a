@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "308fa83f_0b5892a0",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-18T02:49:41Z",
+      "side": 1,
+      "message": "I\u0027m still not sure this is the right check. It *happens* to catch 8997, but I\u0027m not sure if that\u0027s the root cause. Really, I think we need an answer from Marvell on chrome-os-partner:59197.\n\nIn the meantime, I\u0027m not sure if we should just land this as-is, land it without the hack, or just wait.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 35
+      },
+      "revId": "e1abb033d16b0d6982f0b259b58e4344eec1b97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

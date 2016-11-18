@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "308fa83f_8b8f227c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2016-11-18T03:29:59Z",
+      "side": 1,
+      "message": "Add Link:\nTag:",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "47552eadcba1cc1f626d12428f6c4d43ac125f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "308fa83f_ab5cde39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2016-11-18T03:29:59Z",
+      "side": 1,
+      "message": "Create a crosbug for Reef.\nReplace internal Jira ID with some thing like: \nBUG\u003dchrome-os-partner:",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "47552eadcba1cc1f626d12428f6c4d43ac125f31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

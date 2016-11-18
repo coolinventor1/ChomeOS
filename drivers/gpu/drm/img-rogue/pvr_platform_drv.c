@@ -181,8 +181,6 @@ static const struct of_device_id pvr_of_ids[] = {
 #endif
 	{},
 };
-
-MODULE_DEVICE_TABLE(of, pvr_of_ids);
 #endif
 
 static struct platform_device_id pvr_platform_ids[] = {
@@ -191,7 +189,6 @@ static struct platform_device_id pvr_platform_ids[] = {
 #endif
 	{ }
 };
-MODULE_DEVICE_TABLE(platform, pvr_platform_ids);
 
 static struct platform_driver pvr_platform_driver = {
 	.driver = {

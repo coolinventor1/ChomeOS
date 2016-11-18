@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10754407_e500d668",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Since we can avoid the need for swab32(), as I described below, we could just directly store to tbl-\u003escaling_list.",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_c503da72",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "before should be const and no need to initialize with NULL.",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_055df298",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "This is casting from a const type to non-const. Not a good practice.",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_a506de83",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Can we define the magic numbers somehow? I think 6 would be ARRAY_SIZE(scaling-\u003escaling_list_4x4) and 16 would be ARRAY_SIZE(scaling-\u003escaling_list_4x4[0]). These are long, so could use macros:\n\n#define NUM_SCL_LIST_4X4 ARRAY_SIZE(scaling-\u003escaling_list_4x4)\n#define SCL_LIST_4X4_LEN ARRAY_SIZE(scaling-\u003escaling_list_4x4[0])\n\nSimilarly for 8x8.\n\nAlso we can use SCL_LIST_4X4/8X8_LEN defined like the above for zig_zag array sizes.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 55
+      },
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_2562ee51",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Instead of base, can we just add this to the after pointer here? (If original value needs to be preserved, a separate variable could be used. But with my other comments there shouldn\u0027t be such need.)",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_656ce644",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Again this cast removes the const modifier...",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_8550027d",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Macros for magic numbers as above, please.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 23
+      },
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_a54dfee3",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "After addressing my other comments this line won\u0027t be here anymore, however it\u0027s generally not a good practice to cast from a pointer of lower alignment (u8 *) to a pointer type with bigger alignment (u32 *), because the storage allocated for the array of u8 might not be sufficiently aligned.",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_8509e298",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T03:30:46Z",
+      "side": 1,
+      "message": "Hmm, wouldn\u0027t we get exactly the same effect if we just shuffled properly the zig_zag_4x4 and 8x8 array contents? I mean, take each subsequent set of 4 values and put them backwards.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 34
+      },
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

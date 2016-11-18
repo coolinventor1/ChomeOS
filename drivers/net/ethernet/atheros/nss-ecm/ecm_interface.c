@@ -1155,7 +1155,8 @@ static void ecm_interface_list_stats_update(int iface_list_first, struct ecm_db_
 		 * Note: A bridge port can be of different interface type, e.g VLAN, ethernet.
 		 * This check, therefore, should be performed for all interface types.
 		 */
-		if (is_valid_ether_addr(mac_addr) && ecm_front_end_is_bridge_port(dev) && rx_packets) {
+		if (is_valid_ether_addr(mac_addr) && ecm_front_end_is_bridge_port(dev) &&
+		   (rx_packets || tx_packets)) {
 			DEBUG_TRACE("Update bridge fdb entry for mac: %pM\n", mac_addr);
 			br_refresh_fdb_entry(dev, mac_addr);
 		}

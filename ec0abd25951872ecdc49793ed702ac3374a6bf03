@@ -194,6 +194,24 @@
       "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10754407_05a3324f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_h264d.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-18T05:00:50Z",
+      "side": 1,
+      "message": "Well, it will be still the same table as defined by the spec, just with entries swapped. I could use a macro for this, like below, but I\u0027m not sure this is really necessary. Just a comment is enough IMHO.\n\nThe macro that could be used:\n\n#define _SWAB4(a, b, c, d) (d), (c), (b), (a)\n\narray[] \u003d {\n_SWAB4(0, 1, 4, 8), _SWAB4(5, 2, 3, 6), // etc...\n// ...\n};\n\nBut as I said, I don\u0027t think it\u0027s necessary, since it can be just explained with a simple comment.",
+      "parentUuid": "10754407_453e0a21",
+      "revId": "ec0abd25951872ecdc49793ed702ac3374a6bf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1323,6 +1323,8 @@ struct mesh_config {
 	enum nl80211_mesh_power_mode power_mode;
 	u16 dot11MeshAwakeWindowDuration;
 	u32 plink_timeout;
+	u32 vht_capa;
+	u32 vht_capa_mask;
 };
 
 /**

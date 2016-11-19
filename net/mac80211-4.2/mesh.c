@@ -808,6 +808,13 @@ ieee80211_mesh_build_beacon(struct ieee80211_if_mesh *ifmsh)
 	skb_trim(skb, 0);
 	bcn->tail = bcn->head + bcn->head_len;
 
+	if (ifmsh->mshcfg.vht_capa_mask) {
+		sdata->local->hw.wiphy->bands[band]->vht_cap.cap &=
+			~ifmsh->mshcfg.vht_capa_mask;
+		sdata->local->hw.wiphy->bands[band]->vht_cap.cap |=
+			(ifmsh->mshcfg.vht_capa & ifmsh->mshcfg.vht_capa_mask);
+	}
+
 	if (ieee80211_add_ext_srates_ie(sdata, skb, true, band) ||
 	    mesh_add_rsn_ie(sdata, skb) ||
 	    mesh_add_ht_cap_ie(sdata, skb) ||

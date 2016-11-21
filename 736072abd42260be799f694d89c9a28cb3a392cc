@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_b0ad7a68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-11-21T20:10:30Z",
+      "side": 1,
+      "message": "As you found out, 4.2 is used by jetstream. This commit message isn\u0027t easy follow - in particular the list of \"unused variants\" isn\u0027t helping.\n\nI\u0027d prefer to first see (a) what ChromeOS/Jetstream use (currently last sentence) and (b) list of top level directories are being removed from chromeos-3.14 branch by this change.\n\nThe justification (\"creates confusion\", etc) should be a new paragraph after the change overview.",
+      "revId": "736072abd42260be799f694d89c9a28cb3a392cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

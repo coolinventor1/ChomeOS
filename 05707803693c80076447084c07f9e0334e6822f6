@@ -46,6 +46,30 @@
       "revId": "05707803693c80076447084c07f9e0334e6822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_2e4cacb8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:18:07Z",
+      "side": 1,
+      "message": "Relying on userspace to act in a certain manner is usually a bad idea.",
+      "parentUuid": "d0600c1e_16fc1a97",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1197,
+        "endChar": 13
+      },
+      "revId": "05707803693c80076447084c07f9e0334e6822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

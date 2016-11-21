@@ -27,6 +27,7 @@
 
 #define RTL8211E_EPAGSR		0x1e
 #define RTL8211E_EPAGSR_EXT44	0x2c
+#define RTL8211E_EPAGSR_EXT160	0xa0
 #define RTL8211E_PAGSEL		0x1f
 #define RTL8211E_PAGSEL_P0	0x0
 #define RTL8211E_PAGSEL_P5	0x5
@@ -39,6 +40,8 @@
 #define RTL8211E_LCR_LED0_ACTIVE_SPEED_ALL	(BIT(0) | BIT(1) | BIT(2))
 #define RTL8211E_LCR_LED1_ACTIVE_SPEED_100M	BIT(5)
 #define RTL8211E_LCR_LED2_ACTIVE_SPEED_1000M	BIT(10)
+#define RTL8211E_RXC		0x1a
+#define RTL8211E_RXC_SSC_DISABLED		BIT(2)
 #define RTL8211E_P05_R05	0x5  /* EEE LED control Reg.5 in Page 5 */
 #define RTL8211E_P05_R05_EEE_LED_DISABLED	0x8b82
 #define RTL8211E_P05_R06	0x6  /* EEE LED control Reg.6 in Page 5 */
@@ -67,6 +70,19 @@ static void rtl8211e_setup_led(struct phy_device *phydev)
 	/* The LED0 blinking, the other two are in steady mode */
 	phy_write(phydev, RTL8211E_LACR, RTL8211E_LACR_LED0_BLINKING);
 	/* restore to default page 0 */
+	phy_write(phydev, RTL8211E_PAGSEL, RTL8211E_PAGSEL_P0);
+}
+
+static void rtl8211e_enable_spreed_spectrum_clock(struct phy_device *phydev)
+{
+	int val;
+
+	phy_write(phydev, RTL8211E_PAGSEL, RTL8211E_PAGSEL_EXTPAGE);
+	phy_write(phydev, RTL8211E_EPAGSR, RTL8211E_EPAGSR_EXT160);
+
+	val = phy_read(phydev, RTL8211E_RXC);
+	phy_write(phydev, RTL8211E_RXC, val & ~RTL8211E_RXC_SSC_DISABLED);
+
 	phy_write(phydev, RTL8211E_PAGSEL, RTL8211E_PAGSEL_P0);
 }
 
@@ -114,6 +130,7 @@ static int rtl8211e_config_init(struct phy_device *phydev)
 		return ret;
 
 	rtl8211e_setup_led(phydev);
+	rtl8211e_enable_spreed_spectrum_clock(phydev);
 
 	return 0;
 }

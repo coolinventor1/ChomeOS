@@ -1,11 +1,7 @@
 img_basedir := drivers/gpu/drm/img-rogue/
 include $(img_basedir)/config_kernel.mk
 
-# The order matters here so list the old driver first to ensure it gets
-# loaded in preference to the new driver
-obj-$(CONFIG_DRM_POWERVR_ROGUE) += \
- 1.6/ \
- pvrsrvkm.o
+obj-$(CONFIG_DRM_POWERVR_ROGUE) += pvrsrvkm.o
 
 ccflags-y += \
  -include config_kernel.h \

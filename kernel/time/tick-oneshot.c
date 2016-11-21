@@ -130,3 +130,33 @@ int tick_init_highres(void)
 	return tick_switch_to_oneshot(hrtimer_interrupt);
 }
 #endif
+
+/**
+ * tick_program_freeze_event - enter freeze fro a timed duration
+ * @expires:	               time to freeze for
+ * @force: 		       program minimum delay if expires can not be set
+ */
+int tick_program_freeze_event(ktime_t expires, int force)
+{
+	struct clock_event_device *dev = __this_cpu_read(tick_cpu_device.evtdev);
+	/**
+	 * Freeze event can be programmed only if the device is not power state affected.
+	 */
+	if ((dev->features & CLOCK_EVT_FEAT_C3STOP))
+		return -ENOSYS;
+
+	return tick_program_event(expires, force);
+}
+
+/**
+ * tick_clear_freeze_event - clear freeze event
+ */
+bool tick_clear_freeze_event(void)
+{
+	 struct clock_event_device *dev = __this_cpu_read(tick_cpu_device.evtdev);
+
+	clockevents_switch_state(dev, CLOCK_EVT_STATE_ONESHOT_STOPPED);
+	if (dev->event_expired)
+		return dev->event_expired(dev);
+	return false;
+}

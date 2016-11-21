@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50409cd3_1f04837a",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2016-11-21T01:31:28Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50409cd3_3f01476b",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2016-11-21T01:31:28Z",
+      "side": 1,
+      "message": "check dmc_pmu is valid or not first ?\n\n+       if (!dmc_pmu)\n+               return -EINVAL;",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 32
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50409cd3_df5cdb9e",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1114565
+      },
+      "writtenOn": "2016-11-21T01:31:28Z",
+      "side": 1,
+      "message": "+       if (!dmc_pmu)\n+               return -EINVAL;",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 35
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

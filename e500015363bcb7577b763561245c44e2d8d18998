@@ -16,6 +16,24 @@
       "revId": "e500015363bcb7577b763561245c44e2d8d18998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50409cd3_5f23eb1a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-11-21T00:05:42Z",
+      "side": 1,
+      "message": "If there is a pending job, that means the dirty fb has been added into the fb list, so the next \"for\" loop will drop it.",
+      "parentUuid": "b0355864_9c5add3b",
+      "revId": "e500015363bcb7577b763561245c44e2d8d18998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_2ecfcc17",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:15:10Z",
+      "side": 1,
+      "message": "Just call mutex_lock/mutex_unlock directly where applicable.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 1
+      },
+      "revId": "c83f66e746acf406963c283e880d2854d595a81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_eec8040e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-21T19:15:10Z",
+      "side": 1,
+      "message": "Leaking lock here",
+      "range": {
+        "startLine": 1069,
+        "startChar": 2,
+        "endLine": 1069,
+        "endChar": 8
+      },
+      "revId": "c83f66e746acf406963c283e880d2854d595a81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

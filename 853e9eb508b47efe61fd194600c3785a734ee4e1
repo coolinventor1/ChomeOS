@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "50409cd3_ff48bfcf",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1133324
+      },
+      "writtenOn": "2016-11-21T07:21:27Z",
+      "side": 1,
+      "message": "This line is less than 80-col",
+      "parentUuid": "d0600c1e_5624d2d2",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 72
+      },
+      "revId": "853e9eb508b47efe61fd194600c3785a734ee4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0600c1e_d6e62267",
         "filename": "drivers/mmc/host/mtk-sd.c",
         "patchSetId": 4

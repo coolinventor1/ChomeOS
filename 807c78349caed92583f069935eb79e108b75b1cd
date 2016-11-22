@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50409cd3_ff119f3b",
+        "filename": "drivers/media/platform/rockchip-vpu/rk3399_vdec_hw_h264d.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1002450
+      },
+      "writtenOn": "2016-11-22T05:19:38Z",
+      "side": 1,
+      "message": "variable not used.\n\nHow about replacing assemble_scaling_list with reorder_scaling_list?",
+      "revId": "807c78349caed92583f069935eb79e108b75b1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

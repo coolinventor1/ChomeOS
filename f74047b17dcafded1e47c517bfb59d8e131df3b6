@@ -16,6 +16,24 @@
       "revId": "f74047b17dcafded1e47c517bfb59d8e131df3b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0c80c9b_79513f7f",
+        "filename": "drivers/gpu/drm/img-rogue/srvinit_km.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1126166
+      },
+      "writtenOn": "2016-11-22T09:01:49Z",
+      "side": 1,
+      "message": "It\u0027s used on lines 108 and 112.",
+      "parentUuid": "50409cd3_9f2ad340",
+      "revId": "f74047b17dcafded1e47c517bfb59d8e131df3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

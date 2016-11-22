@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9023f439_8206003c",
+        "filename": "net/netfilter/nfnetlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2016-11-22T22:03:46Z",
+      "side": 1,
+      "message": "This is based on https://github.com/CyanogenMod/android_kernel_xiaomi_msm8996/commit/165a1df0f18cc808e633bbdf0930e47904bc4fb5",
+      "range": {
+        "startLine": 328,
+        "startChar": 3,
+        "endLine": 328,
+        "endChar": 19
+      },
+      "revId": "b5eb27074e5b6612f5860d474ab303e209fdb63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

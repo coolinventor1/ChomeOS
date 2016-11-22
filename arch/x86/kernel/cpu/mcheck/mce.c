@@ -253,6 +253,8 @@ static void print_mce(struct mce *m)
 
 	pr_emerg(HW_ERR "CPU %d: Machine Check Exception: %Lx Bank %d: %016Lx\n",
 	       m->extcpu, m->mcgstatus, m->bank, m->status);
+	printk(KERN_ERR "CPU %d: Machine Check Exception: %Lx Bank %d: %016Lx\n",
+	       m->extcpu, m->mcgstatus, m->bank, m->status);
 
 	if (m->ip) {
 		pr_emerg(HW_ERR "RIP%s %02x:<%016Lx> ",
@@ -767,8 +769,12 @@ static void mce_reign(void)
 	 * This dumps all the mces in the log buffer and stops the
 	 * other CPUs.
 	 */
-	if (m && global_worst >= MCE_PANIC_SEVERITY && mca_cfg.tolerant < 3)
+	if (m && global_worst >= MCE_PANIC_SEVERITY && mca_cfg.tolerant < 3) {
 		mce_panic("Fatal Machine check", m, msg);
+
+		printk(KERN_ERR "2-Samsung Caroline device encountered MCE \n");
+		while(1);
+	}
 
 	/*
 	 * For UC somewhere we let the CPU who detects it handle it.
@@ -1050,6 +1056,11 @@ void do_machine_check(struct pt_regs *regs, long error_code)
 
 	memset(valid_banks, 0, sizeof(valid_banks));
 	no_way_out = mce_no_way_out(&m, &msg, valid_banks, regs);
+
+	if(no_way_out > 0) {
+		printk(KERN_ERR "1-Samsung Caroline device encountered MCE \n");
+		while(1);
+	}
 
 	barrier();
 

@@ -40,6 +40,24 @@
       "revId": "b5eb27074e5b6612f5860d474ab303e209fdb63c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9023f439_e2681cd5",
+        "filename": "net/netfilter/nfnetlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2016-11-22T22:16:22Z",
+      "side": 1,
+      "message": "That does not apply cleanly either, so I am not sure how far back up the log we want to go on this file.\n\nThe 3.14 version is even worse since we don\u0027t seem to have nfnl_err_reset() there either :(.",
+      "parentUuid": "9023f439_c229589d",
+      "revId": "b5eb27074e5b6612f5860d474ab303e209fdb63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

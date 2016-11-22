@@ -46,6 +46,76 @@
       "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_25fcc2ff",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-22T03:30:26Z",
+      "side": 1,
+      "message": "Wow, ok... so I was staring at those bit definitions, but didn\u0027t map them properly in my head. Thanks.\n\nI wonder whether this is something we should integrate into the core PCI framework then, and just enable it with a flag. Future work maybe.",
+      "parentUuid": "50409cd3_dfbe1b09",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_05fbbe07",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-22T03:30:26Z",
+      "side": 1,
+      "message": "BTW, Marvell folks are looking at this issue now, and they can reproduce it. This seems like a fine solution for now then.",
+      "range": {
+        "startLine": 1211,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 19
+      },
+      "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_65eaca2f",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-22T03:30:26Z",
+      "side": 1,
+      "message": "Technically, this can fail. We should check for NULL.",
+      "range": {
+        "startLine": 1224,
+        "startChar": 14,
+        "endLine": 1224,
+        "endChar": 21
+      },
+      "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,24 @@
       "revId": "b5eb27074e5b6612f5860d474ab303e209fdb63c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9023f439_c229589d",
+        "filename": "net/netfilter/nfnetlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2016-11-22T22:09:06Z",
+      "side": 1,
+      "message": "Can you add a comment about why this differs from the upstream patch in the commit message?\nOr should we pull back the change of the success variable too?  That would make future cherry picks to this file easier.",
+      "parentUuid": "9023f439_8206003c",
+      "revId": "b5eb27074e5b6612f5860d474ab303e209fdb63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

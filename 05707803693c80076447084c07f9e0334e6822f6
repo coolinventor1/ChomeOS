@@ -94,6 +94,30 @@
       "revId": "05707803693c80076447084c07f9e0334e6822f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0355864_9ab72cb6",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-22T16:01:34Z",
+      "side": 1,
+      "message": "Yes, that sounds fine to me",
+      "parentUuid": "50409cd3_9f73b38e",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1197,
+        "endChar": 13
+      },
+      "revId": "05707803693c80076447084c07f9e0334e6822f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

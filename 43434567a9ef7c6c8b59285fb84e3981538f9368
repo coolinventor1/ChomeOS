@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_57c5fd4b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-22T15:34:24Z",
+      "side": 1,
+      "message": "From v16 \u0026 v17:\n\nPlease add a comment describing why 22ms",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "43434567a9ef7c6c8b59285fb84e3981538f9368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

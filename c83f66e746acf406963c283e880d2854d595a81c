@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50409cd3_1f39e3ea",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-22T01:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0355864_2ecfcc17",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 1
+      },
+      "revId": "c83f66e746acf406963c283e880d2854d595a81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0355864_eec8040e",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2016-11-21T19:15:10Z",
       "side": 1,
       "message": "Leaking lock here",
+      "range": {
+        "startLine": 1069,
+        "startChar": 2,
+        "endLine": 1069,
+        "endChar": 8
+      },
+      "revId": "c83f66e746acf406963c283e880d2854d595a81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50409cd3_9f3bb3df",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2016-11-22T01:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0355864_eec8040e",
       "range": {
         "startLine": 1069,
         "startChar": 2,

@@ -22,6 +22,30 @@
       "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50409cd3_dfbe1b09",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2016-11-22T03:21:34Z",
+      "side": 1,
+      "message": "Hi brian,\nthis value is defined in the pcie spec, not TRM.\n\nhttps://doc.xdevs.com/doc/Standards/PCI/PCI_Express_Base_4.0_Rev0.3_February19-2014.pdf, \"2.2.8.2.\nPower Management Messages\"\n\n|    1    |     19    |    60\n|    1    | 0001 1001 | 011[0 0000]\n| no data |   code    | routing",
+      "parentUuid": "b0355864_8a335db1",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

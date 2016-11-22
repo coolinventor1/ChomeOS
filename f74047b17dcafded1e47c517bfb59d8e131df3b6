@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50409cd3_9f2ad340",
+        "filename": "drivers/gpu/drm/img-rogue/srvinit_km.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-11-22T09:00:11Z",
+      "side": 1,
+      "message": "You don\u0027t need this variable anymore, right?",
+      "revId": "f74047b17dcafded1e47c517bfb59d8e131df3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

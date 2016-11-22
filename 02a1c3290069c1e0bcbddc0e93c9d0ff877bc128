@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0355864_8a335db1",
+        "filename": "drivers/pci/host/pcie-rockchip.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-22T02:06:20Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused; where did you determine this value? Is this documented in the TRM? I see plenty of language in the spec about sending the PME_OFF message request, but I can\u0027t find the TRM documentation for it.",
+      "range": {
+        "startLine": 185,
+        "startChar": 31,
+        "endLine": 185,
+        "endChar": 38
+      },
+      "revId": "02a1c3290069c1e0bcbddc0e93c9d0ff877bc128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

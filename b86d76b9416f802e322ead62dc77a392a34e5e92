@@ -127,6 +127,24 @@
     },
     {
       "key": {
+        "uuid": "7083e087_00f54660",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-23T05:32:19Z",
+      "side": 1,
+      "message": "Okay, I did what I suggested. This might cause a race condition later on, but that will have to be fixed separately. See other comment about race condition.",
+      "parentUuid": "1042a47e_6ab10228",
+      "revId": "b86d76b9416f802e322ead62dc77a392a34e5e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a650bef0_71e51860",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 27

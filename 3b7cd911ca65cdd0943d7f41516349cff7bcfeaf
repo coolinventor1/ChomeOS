@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f013500f_148934b6",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-23T12:40:04Z",
+      "side": 1,
+      "message": "if pd_register_notify_to_dmc() can register success, the dmc_pmu shoud have value.",
+      "parentUuid": "50409cd3_3f01476b",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 32
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50409cd3_df5cdb9e",
         "filename": "drivers/soc/rockchip/pm_domains.c",
         "patchSetId": 11
@@ -83,6 +107,30 @@
       "side": 1,
       "message": "I think that the dmc_pmu should always be setup, so -EPROBE would probably be a better return value. Then make the dmc devfreq driver handle it correctly.",
       "parentUuid": "50409cd3_df5cdb9e",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 35
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f013500f_348c30c6",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2016-11-23T12:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7083e087_40b4ae82",
       "range": {
         "startLine": 596,
         "startChar": 0,

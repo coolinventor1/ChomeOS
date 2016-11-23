@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7083e087_6004527c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-23T05:32:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if these have race conditions. Is this function protected by a mutex (or something) that will prevent multiple threads from accessing these values?",
+      "revId": "9a959b4678f9656c8fb14782bd9c4b9a8d0d22e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

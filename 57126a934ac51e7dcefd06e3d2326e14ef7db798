@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7083e087_a0dd7a32",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-23T15:41:46Z",
+      "side": 1,
+      "message": "Personally I find the combined or version\n    if (!cros_acpi_dev || !...)\nmuch easier to read.",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_80123608",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-23T15:41:46Z",
+      "side": 1,
+      "message": "I am not a friend of empty lines between an assignment and its check. May be personal preference, but it diminishes the association between assignment and check.",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_c0e27ee9",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-23T15:41:46Z",
+      "side": 1,
+      "message": "FWIW, since the negative cases generate warnings, this is just noise (and I am not sure I understand the value for the user to know the GPE number). Is this possibly a leftover debug message ?",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_80e956ca",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-23T15:41:46Z",
+      "side": 1,
+      "message": "A more customary error handling would look more like\n\nif (ec_wake_gpe \u003c 0) {\n        dev_warn(...);\n        return ec_wake_gpe;\n}\n\nand continue with the non-error code. At the very least, this saves an indentation level, and at least in my opinion makes the code easier to read. Either case, the returned error should not be overwritten.",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_60ec52d9",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-23T15:41:46Z",
+      "side": 1,
+      "message": "Other drivers call acpi_remove_gpe_handler(). Is this not needed here ?",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1136,6 +1136,24 @@ static void elants_i2c_power_off(void *_data)
 	}
 }
 
+static bool elants_i2c_has_power_resources(struct device *dev)
+{
+	struct acpi_device *adev = ACPI_COMPANION(dev);
+
+	/*
+	 * Returns false if:
+	 * 1. There is no ACPI device node, or
+	 * 2. ACPI device node does not define any power resources.
+	 */
+	if (!adev)
+		return false;
+
+	if (!adev->power.flags.power_resources)
+		return false;
+
+	return true;
+}
+
 static int elants_i2c_probe(struct i2c_client *client,
 			    const struct i2c_device_id *id)
 {
@@ -1194,7 +1212,8 @@ static int elants_i2c_probe(struct i2c_client *client,
 			return error;
 		}
 
-		ts->keep_power_in_suspend = true;
+		ts->keep_power_in_suspend = !elants_i2c_has_power_resources(
+								&client->dev);
 	}
 
 	error = elants_i2c_power_on(ts);

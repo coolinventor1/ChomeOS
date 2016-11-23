@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_03ad6e66",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-23T18:40:57Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL?",
+      "range": {
+        "startLine": 1190,
+        "startChar": 5,
+        "endLine": 1190,
+        "endChar": 11
+      },
+      "revId": "1539a61e6941ca4cb893f5db52f745377890df15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

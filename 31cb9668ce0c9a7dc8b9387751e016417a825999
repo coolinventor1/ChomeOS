@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7083e087_60329250",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-23T05:55:00Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason to have this lock. Unless there\u0027s actually a good reason for this, please remove.",
+      "revId": "31cb9668ce0c9a7dc8b9387751e016417a825999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

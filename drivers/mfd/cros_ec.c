@@ -58,28 +58,27 @@ static int cros_ec_get_ec_wake_gpe(struct device *dev)
 	 * LID0 device includes the EC_WAKE_GPE in PRW
 	 * This code goes looks for LID0 acpi device.
 	 */
-	acpi_handle parent_handle = ACPI_COMPANION(dev)->parent->handle;
+	struct acpi_device *cros_acpi_dev = ACPI_COMPANION(dev);
 	struct acpi_device *adev = NULL;
 	acpi_handle handle;
 	acpi_status status;
 
-	status = acpi_get_handle(parent_handle, ACPI_LID_DEVICE, &handle);
-
-	if (ACPI_FAILURE(status)) {
-		dev_err(dev, "Unable to find ACPI device %s: %d\n",
-			ACPI_LID_DEVICE, status);
+	if (!(cros_acpi_dev && cros_acpi_dev->parent &&
+	   cros_acpi_dev->parent->handle))
 		return -ENXIO;
-	}
+
+	status = acpi_get_handle(cros_acpi_dev->parent->handle,
+			ACPI_LID_DEVICE, &handle);
+
+	if (ACPI_FAILURE(status))
+		return -ENXIO;
 
 	acpi_bus_get_device(handle, &adev);
 
-	if (adev)
-		return adev->wakeup.gpe_number;
-	else {
-		dev_err(dev, "Unable to get ACPI device handle %s\n",
-			ACPI_LID_DEVICE);
+	if (!adev)
 		return -ENXIO;
-	}
+
+	return adev->wakeup.gpe_number;
 }
 
 static int cros_ec_install_handler(struct device *dev)
@@ -94,7 +93,7 @@ static int cros_ec_install_handler(struct device *dev)
 				&cros_ec_gpe_handler, NULL);
 
 		if (ACPI_FAILURE(status)) {
-			dev_err(dev,
+			dev_warn(dev,
 				"Failed to install GPE handler with GPE "
 				"number 0x%x\n", ec_wake_gpe);
 			return -ENODEV;
@@ -102,7 +101,7 @@ static int cros_ec_install_handler(struct device *dev)
 
 		dev_info(dev, "Initialized, GPE = 0x%x\n", ec_wake_gpe);
 	} else {
-		dev_err(dev, "EC Wake GPE not found \n");
+		dev_warn(dev, "EC Wake GPE not found \n");
 		return -ENODEV;
 	}
 	return 0;

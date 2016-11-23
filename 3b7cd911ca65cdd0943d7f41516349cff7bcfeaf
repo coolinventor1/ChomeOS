@@ -68,6 +68,30 @@
       "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7083e087_40b4ae82",
+        "filename": "drivers/soc/rockchip/pm_domains.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-11-23T06:01:50Z",
+      "side": 1,
+      "message": "I think that the dmc_pmu should always be setup, so -EPROBE would probably be a better return value. Then make the dmc devfreq driver handle it correctly.",
+      "parentUuid": "50409cd3_df5cdb9e",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 601,
+        "endChar": 35
+      },
+      "revId": "3b7cd911ca65cdd0943d7f41516349cff7bcfeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

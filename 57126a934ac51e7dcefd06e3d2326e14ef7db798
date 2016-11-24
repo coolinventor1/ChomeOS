@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_f4639831",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-24T06:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7083e087_a0dd7a32",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7083e087_80123608",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-23T15:41:46Z",
       "side": 1,
       "message": "I am not a friend of empty lines between an assignment and its check. May be personal preference, but it diminishes the association between assignment and check.",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_d4609c27",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-24T06:28:29Z",
+      "side": 1,
+      "message": "Removed empty line.",
+      "parentUuid": "7083e087_80123608",
       "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_b46d201e",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-24T06:28:29Z",
+      "side": 1,
+      "message": "Removed warning.",
+      "parentUuid": "7083e087_c0e27ee9",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7083e087_80e956ca",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_946a2402",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-24T06:28:29Z",
+      "side": 1,
+      "message": "Yes.Fixed it.Changed it to this style.",
+      "parentUuid": "7083e087_80e956ca",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7083e087_60ec52d9",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-11-23T15:41:46Z",
       "side": 1,
       "message": "Other drivers call acpi_remove_gpe_handler(). Is this not needed here ?",
+      "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_7499c80a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-24T06:28:29Z",
+      "side": 1,
+      "message": "Yes. Added acpi_remove_gpe_handler.",
+      "parentUuid": "7083e087_60ec52d9",
       "revId": "57126a934ac51e7dcefd06e3d2326e14ef7db798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

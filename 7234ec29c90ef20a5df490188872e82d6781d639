@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1b7768_b4eac02a",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-24T09:34:26Z",
+      "side": 1,
+      "message": "don\u0027t reuse the variables vb2_v4l2 and buf.",
+      "revId": "7234ec29c90ef20a5df490188872e82d6781d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_94e7c464",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-24T09:34:26Z",
+      "side": 1,
+      "message": "move to line 1177.",
+      "revId": "7234ec29c90ef20a5df490188872e82d6781d639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1b7768_f4f03822",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-24T09:34:26Z",
+      "side": 0,
+      "message": "Should we give warning for old usage?\n\nSomething like\nif ((buf-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) \u0026\u0026\n\t    (buf-\u003em.planes[0].bytesused \u003d\u003d 0)) {\n  mtk_v4l2_debug(1, \"bytesused \u003d\u003d 0 is not supported\");\n}",
+      "revId": "c264b5c814914f8a867f642381096c068f1c6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

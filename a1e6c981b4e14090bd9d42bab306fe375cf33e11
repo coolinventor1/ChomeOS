@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_cbec75da",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-11-24T00:04:29Z",
+      "side": 1,
+      "message": "Interestingly enough this wasn\u0027t set before.\n\n  localhost ~ # modprobe configs\n  localhost ~ # zgrep MROUTE /proc/config.gz \n  CONFIG_IP_MROUTE\u003dy\n  # CONFIG_IP_MROUTE_MULTIPLE_TABLES is not set\n  # CONFIG_IPV6_MROUTE is not set",
+      "range": {
+        "startLine": 987,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 20
+      },
+      "revId": "a1e6c981b4e14090bd9d42bab306fe375cf33e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

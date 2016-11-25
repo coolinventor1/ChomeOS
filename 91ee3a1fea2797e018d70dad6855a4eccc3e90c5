@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed1b7768_d4b41cd6",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-25T08:19:21Z",
+      "side": 1,
+      "message": "shouldn\u0027t your check be inside try_fmt?",
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_94bea4b0",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-25T08:19:21Z",
+      "side": 1,
+      "message": "i\u0027m not sure, move this line to line 595 (after 586)?\nOtherwise it may return fail but ctx has been modified.",
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_34ceb071",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-25T08:19:21Z",
+      "side": 1,
+      "message": "dma_align \u003d dma_get_cache_alignment();\nhere",
+      "range": {
+        "startLine": 583,
+        "startChar": 17,
+        "endLine": 583,
+        "endChar": 18
+      },
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1b7768_f4b718d8",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
         "patchSetId": 3
@@ -18,6 +75,29 @@
         "startChar": 42,
         "endLine": 584,
         "endChar": 53
+      },
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_14d3b41b",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1001849
+      },
+      "writtenOn": "2016-11-25T08:19:21Z",
+      "side": 1,
+      "message": "!\u003d 0",
+      "range": {
+        "startLine": 584,
+        "startChar": 53,
+        "endLine": 584,
+        "endChar": 54
       },
       "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

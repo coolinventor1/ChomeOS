@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_34a7d0a3",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2016-11-25T08:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1b7768_d4b41cd6",
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed1b7768_94bea4b0",
         "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
         "patchSetId": 3
@@ -47,6 +65,30 @@
       "writtenOn": "2016-11-25T08:19:21Z",
       "side": 1,
       "message": "dma_align \u003d dma_get_cache_alignment();\nhere",
+      "range": {
+        "startLine": 583,
+        "startChar": 17,
+        "endLine": 583,
+        "endChar": 18
+      },
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_d49d3c54",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2016-11-25T08:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1b7768_34ceb071",
       "range": {
         "startLine": 583,
         "startChar": 17,
@@ -98,6 +140,30 @@
         "startChar": 53,
         "endLine": 584,
         "endChar": 54
+      },
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_f4a03888",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2016-11-25T08:44:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed1b7768_f4b718d8",
+      "range": {
+        "startLine": 584,
+        "startChar": 42,
+        "endLine": 584,
+        "endChar": 53
       },
       "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

@@ -49,14 +49,18 @@ EXPORT_SYMBOL_GPL(unregister_syscore_ops);
 int syscore_suspend(void)
 {
 	struct syscore_ops *ops;
+	char suspend_abort[MAX_SUSPEND_ABORT_LEN];
 	int ret = 0;
 
 	trace_suspend_resume(TPS("syscore_suspend"), 0, true);
 	pr_debug("Checking wakeup interrupts\n");
 
 	/* Return error code if there are any wakeup interrupts pending. */
-	if (pm_wakeup_pending())
+	if (pm_wakeup_pending()) {
+		pm_get_active_wakeup_sources(suspend_abort,
+			MAX_SUSPEND_ABORT_LEN);
 		return -EBUSY;
+	}
 
 	WARN_ONCE(!irqs_disabled(),
 		"Interrupts enabled before system core suspend.\n");

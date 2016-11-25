@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed1b7768_f4b718d8",
+        "filename": "drivers/media/platform/rockchip-vpu/rockchip_vpu_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-11-25T08:14:17Z",
+      "side": 1,
+      "message": "I\u0027d avoid the modulo operator, since it\u0027s basically a division. AFAIK dma_align is guaranteed to be a power of two, so we can just check like this:\n\nif (!IS_ALIGNED(pix_fmt_mp-\u003eplane_fmt[i].sizeimage, dma_align))",
+      "range": {
+        "startLine": 584,
+        "startChar": 42,
+        "endLine": 584,
+        "endChar": 53
+      },
+      "revId": "91ee3a1fea2797e018d70dad6855a4eccc3e90c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

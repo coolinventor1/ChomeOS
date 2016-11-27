@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_00e6c72a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-27T16:33:07Z",
+      "side": 1,
+      "message": "I suggest you set this to something matching the errnos used below. Something like -ENODEV.",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0d632b_c0dfaf50",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-27T16:33:07Z",
+      "side": 1,
+      "message": "What if ec_wake_gpe is not valid?",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d0d632b_e0e2b314",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-11-27T16:33:07Z",
+      "side": 1,
+      "message": "same line?",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

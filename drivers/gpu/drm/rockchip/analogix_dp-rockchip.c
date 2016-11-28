@@ -68,6 +68,8 @@ struct rockchip_dp_device {
 	struct analogix_dp_plat_data plat_data;
 };
 
+extern u8 debug_flag_for_vop;
+
 static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 {
 	struct rockchip_dp_device *dp = to_dp(encoder);
@@ -96,7 +98,8 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 			dev_err(dp->dev, "failed to enable psr %d\n", ret);
 			return;
 		}
-		rockchip_drm_vop_set_standby(crtc, true);
+		if (!(debug_flag_for_vop & 4))
+			rockchip_drm_vop_set_standby(crtc, true);
 	} else {
 		rockchip_drm_vop_set_standby(crtc, false);
 		ret = analogix_dp_disable_psr(dp->dev);

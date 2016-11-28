@@ -150,6 +150,8 @@ struct vop {
 	struct vop_win win[];
 };
 
+u8 debug_flag_for_vop = 0;
+
 enum vop_id vop_get_crtc_vop_id(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
@@ -913,6 +915,22 @@ static void vop_wait_for_irq_handler(struct vop *vop)
 	synchronize_irq(vop->irq);
 }
 
+static ssize_t psr_debug_store(struct device *dev, struct device_attribute *attr,
+			      const char *buf, size_t count)
+{
+	int retval;
+
+	retval = hex2bin(&debug_flag_for_vop, buf, 1);
+	if (retval) {
+		dev_err(dev, "failed to parse powerd state\n");
+		return -EINVAL;
+	}
+	pr_info("set debug_flag_for_vop = %x\n", debug_flag_for_vop);
+
+	return count;
+}
+static DEVICE_ATTR_WO(psr_debug);
+
 static int vop_cursor_update(struct drm_plane *plane,
 			     struct drm_crtc *crtc,
 			     struct drm_framebuffer *fb,
@@ -932,7 +950,8 @@ static int vop_cursor_update(struct drm_plane *plane,
 	funcs = plane->helper_private;
 
 	mutex_lock(&commit->lock);
-
+	if (debug_flag_for_vop & 2)
+		rockchip_drm_vop_set_standby(crtc, false);
 	/*
 	 * We need to wait for any commits that perform a modeset or update
 	 * the cursor plane using the atomic API directly.
@@ -964,8 +983,8 @@ static int vop_cursor_update(struct drm_plane *plane,
 	if (vop->is_enabled) {
 		mutex_lock(&commit->hw_lock);
 
-		rockchip_drm_psr_flush(crtc);
-
+		if (!(debug_flag_for_vop & 1))
+			rockchip_drm_psr_flush(crtc);
 		if (fb)
 			funcs->atomic_update(plane, plane_state);
 		else
@@ -984,6 +1003,8 @@ static int vop_cursor_update(struct drm_plane *plane,
 					    plane_state->fb);
 			set_bit(VOP_PENDING_FB_UNREF, &vop->pending);
 		}
+		if (debug_flag_for_vop & 1)
+			rockchip_drm_psr_flush(crtc);
 
 		mutex_unlock(&commit->hw_lock);
 	}
@@ -1267,6 +1288,8 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 static void vop_crtc_atomic_begin(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
+	if (debug_flag_for_vop & 2)
+		rockchip_drm_vop_set_standby(crtc, false);
 	rockchip_drm_psr_flush(crtc);
 }
 
@@ -1803,6 +1826,7 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	pm_runtime_enable(&pdev->dev);
 
+	device_create_file(dev, &dev_attr_psr_debug);
 	return 0;
 
 err_enable_irq:

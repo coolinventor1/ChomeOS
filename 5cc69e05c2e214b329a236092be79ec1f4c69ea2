@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d0d632b_0aeede41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-11-28T23:01:04Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem to exist anywhere. Maybe that\u0027s a typo for CONFIG_IPV6_MROUTE, and therefore the source of all our confusion? Anyway, it was determined we didn\u0027t want this anyway, so no problem.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "5cc69e05c2e214b329a236092be79ec1f4c69ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

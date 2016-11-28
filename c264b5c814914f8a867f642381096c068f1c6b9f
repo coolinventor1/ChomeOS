@@ -16,6 +16,24 @@
       "revId": "c264b5c814914f8a867f642381096c068f1c6b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_37ac723b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2016-11-28T13:03:11Z",
+      "side": 0,
+      "message": "No. bytesused 0 is actually valid. Also, I plan to upstream this patch so I don\u0027t want to have any unused code.",
+      "parentUuid": "ed1b7768_f4f03822",
+      "revId": "c264b5c814914f8a867f642381096c068f1c6b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -2888,9 +2888,14 @@ __alloc_pages_direct_reclaim(gfp_t gfp_mask, unsigned int order,
 	struct page *page = NULL;
 	bool drained = false;
 
-	*did_some_progress = __perform_reclaim(gfp_mask, order, ac);
-	if (unlikely(!(*did_some_progress)))
-		return NULL;
+	/* Avoid recursion of direct reclaim */
+	if (!(current->flags & PF_MEMALLOC)) {
+		*did_some_progress = __perform_reclaim(gfp_mask, order, ac);
+		if (unlikely(!(*did_some_progress)))
+			return NULL;
+	} else {
+		*did_some_progress = false;
+	}
 
 retry:
 	page = get_page_from_freelist(gfp_mask, order,
@@ -3095,10 +3100,6 @@ retry:
 		WARN_ON_ONCE(gfp_mask & __GFP_NOFAIL);
 		goto nopage;
 	}
-
-	/* Avoid recursion of direct reclaim */
-	if (current->flags & PF_MEMALLOC)
-		goto nopage;
 
 	/* Avoid allocations with no watermarks from looping endlessly */
 	if (test_thread_flag(TIF_MEMDIE) && !(gfp_mask & __GFP_NOFAIL))

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_b7508223",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-28T12:34:56Z",
+      "side": 1,
+      "message": "Done. Added -ENXIO.",
+      "parentUuid": "4d0d632b_00e6c72a",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d0d632b_c0dfaf50",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ed1b7768_974d8689",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-28T12:34:56Z",
+      "side": 1,
+      "message": "Yes. Added ec_wake_gpe check.",
+      "parentUuid": "4d0d632b_c0dfaf50",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d0d632b_e0e2b314",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2016-11-27T16:33:07Z",
       "side": 1,
       "message": "same line?",
+      "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1b7768_7768aad1",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-11-28T12:34:56Z",
+      "side": 1,
+      "message": "Due to new error handling, it needs to be in the next line now.",
+      "parentUuid": "4d0d632b_e0e2b314",
       "revId": "0273a6ea4fe7efe6427a7dfa79cf71e31d4a5dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

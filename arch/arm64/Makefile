@@ -17,7 +17,11 @@ GZFLAGS		:=-9
 
 KBUILD_DEFCONFIG := defconfig
 
+ifeq ($(COMPILER),clang)
+KBUILD_CFLAGS	+= -mno-implicit-float
+else
 KBUILD_CFLAGS	+= -mgeneral-regs-only
+endif
 KBUILD_CFLAGS	+= -fno-pic
 ifeq ($(CONFIG_CPU_BIG_ENDIAN), y)
 KBUILD_CPPFLAGS	+= -mbig-endian

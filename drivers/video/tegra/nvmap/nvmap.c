@@ -275,6 +275,9 @@ void *__nvmap_mmap(struct nvmap_handle *h)
 	if (!h)
 		return NULL;
 
+	if (!h->alloc)
+		return NULL;
+
 	prot = nvmap_pgprot(h, pgprot_kernel);
 
 	if (h->heap_pgalloc)

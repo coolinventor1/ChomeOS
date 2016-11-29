@@ -513,6 +513,8 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8887 = {
 
 #define MAX_NAME_LEN			8
 #define MAX_FULL_NAME_LEN		32
+
+#ifdef SDIO_VERSION
 u8 *name_prefix = "/data/file_";
 
 struct memory_type_mapping mem_type_mapping_tbl[] = {
@@ -532,6 +534,7 @@ struct memory_type_mapping mem_type_mapping_tbl[] = {
 	{"EXT13", NULL, NULL, 0, 0xFD},
 	{"EXTLAST", NULL, NULL, 0, 0xFE},
 };
+#endif
 
 enum sdio_status {
 	SDIO_STATUS_SUCCESS = 0,

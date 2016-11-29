@@ -17,6 +17,8 @@
  * this warranty disclaimer.
  */
 
+#define SDIO_VERSION	"1.0"
+
 #include <linux/bug.h>
 #include <linux/firmware.h>
 #include <linux/vmalloc.h>
@@ -29,9 +31,6 @@
 #include "wmm.h"
 #include "11n.h"
 #include "sdio.h"
-
-
-#define SDIO_VERSION	"1.0"
 
 /* The mwifiex_sdio_remove() callback function is called when
  * user removes this module from kernel space or ejects

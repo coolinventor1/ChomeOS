@@ -34,6 +34,24 @@
       "revId": "e500015363bcb7577b763561245c44e2d8d18998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01acc56_d5f3faee",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-11-29T23:16:58Z",
+      "side": 1,
+      "message": "But if you are exiting the driver, the loop won\u0027t run and nothing will ever free the buffer?",
+      "parentUuid": "50409cd3_5f23eb1a",
+      "revId": "e500015363bcb7577b763561245c44e2d8d18998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -57,6 +57,21 @@ TRACE_EVENT(drm_vblank_event_delivered,
 		      __entry->seq)
 );
 
+TRACE_EVENT(drm_atomic_helper_page_flip,
+	    TP_PROTO(int crtc, u32 flags),
+	    TP_ARGS(crtc, flags),
+	    TP_STRUCT__entry(
+		    __field(int, crtc)
+		    __field(u32, flags)
+		    ),
+	    TP_fast_assign(
+		    __entry->crtc = crtc;
+		    __entry->flags = flags;
+		    ),
+	    TP_printk("crtc=%d, seq=%u", __entry->crtc, \
+		      __entry->flags)
+);
+
 #endif /* _DRM_TRACE_H_ */
 
 /* This part must be outside protection */

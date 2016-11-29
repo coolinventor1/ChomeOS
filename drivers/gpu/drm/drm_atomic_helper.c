@@ -34,6 +34,7 @@
 #include <linux/fence.h>
 #include <linux/fence-array.h>
 
+#include "drm_trace.h"
 /**
  * DOC: overview
  *
@@ -2356,6 +2357,8 @@ int drm_atomic_helper_page_flip(struct drm_crtc *crtc,
 	struct drm_plane_state *plane_state;
 	struct drm_crtc_state *crtc_state;
 	int ret = 0;
+
+	trace_drm_atomic_helper_page_flip(drm_crtc_index(crtc), flags);
 
 	if (flags & DRM_MODE_PAGE_FLIP_ASYNC)
 		return -EINVAL;

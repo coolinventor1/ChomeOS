@@ -416,7 +416,7 @@ static const struct v4l2_ioctl_ops mtk_jpeg_ioctl_ops = {
 };
 
 static int mtk_jpeg_queue_setup(struct vb2_queue *q,
-				const struct v4l2_format *fmt,
+				const void *arg,
 				unsigned int *num_buffers,
 				unsigned int *num_planes,
 				unsigned int sizes[],
@@ -509,7 +509,8 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 	}
 
 err_header:
-	v4l2_m2m_buf_queue(ctx->fh.m2m_ctx, vb);
+	v4l2_m2m_buf_queue(ctx->fh.m2m_ctx,
+			   container_of(vb, struct vb2_v4l2_buffer, vb2_buf));
 }
 
 static void *mtk_jpeg_buf_remove(struct mtk_jpeg_ctx *ctx,
@@ -534,7 +535,7 @@ static int mtk_jpeg_start_streaming(struct vb2_queue *q, unsigned int count)
 static void mtk_jpeg_stop_streaming(struct vb2_queue *q)
 {
 	struct mtk_jpeg_ctx *ctx = vb2_get_drv_priv(q);
-	struct vb2_buffer *vb;
+	struct vb2_v4l2_buffer *vb;
 
 	/*
 	 * STREAMOFF is an acknowledgment for source change event.
@@ -679,7 +680,7 @@ static void mtk_jpeg_worker(struct work_struct *work)
 	struct mtk_jpeg_ctx *ctx =
 				container_of(work, struct mtk_jpeg_ctx, work);
 	struct mtk_jpeg_dev *jpeg = ctx->jpeg;
-	struct vb2_buffer *src_buf, *dst_buf;
+	struct vb2_v4l2_buffer *src_buf, *dst_buf;
 	enum vb2_buffer_state buf_state = VB2_BUF_STATE_ERROR;
 	unsigned long flags;
 
@@ -692,8 +693,8 @@ static void mtk_jpeg_worker(struct work_struct *work)
 		goto worker_end;
 
 	spin_lock_irqsave(&jpeg->irq_lock, flags);
-	mtk_jpeg_set_dec_src(ctx, src_buf);
-	if (mtk_jpeg_set_dec_dst(ctx, dst_buf)) {
+	mtk_jpeg_set_dec_src(ctx, &src_buf->vb2_buf);
+	if (mtk_jpeg_set_dec_dst(ctx, &dst_buf->vb2_buf)) {
 		spin_unlock_irqrestore(&jpeg->irq_lock, flags);
 		dev_err(jpeg->dev, "Invalid parameter\n");
 		goto worker_end;
@@ -719,7 +720,7 @@ static void mtk_jpeg_worker(struct work_struct *work)
 		goto worker_end;
 	}
 
-	vb2_set_plane_payload(dst_buf, 0, ctx->dec_param->y_size +
+	vb2_set_plane_payload(&dst_buf->vb2_buf, 0, ctx->dec_param->y_size +
 			      (ctx->dec_param->uv_size << 1));
 	buf_state = VB2_BUF_STATE_DONE;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d69e3e3_d70afc89",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-30T17:33:50Z",
+      "side": 1,
+      "message": "don\u0027t delete this code, please.\n\n/* NOTE: PSR is explicitly disabled here */ \ndp-\u003epsr_support \u003d false \u0026\u0026 analogix_dp_detect_sink_psr(dp);\nif (dp-\u003epsr_support)\n        analogix_dp_enable_sink_psr(dp);",
+      "range": {
+        "startLine": 870,
+        "startChar": 1,
+        "endLine": 870,
+        "endChar": 25
+      },
+      "revId": "2e45d6c8439e40a6285d567cb9c336c30f8ee820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -58,6 +58,7 @@ static int max98357a_daiops_trigger(struct snd_pcm_substream *substream,
 		queue_delayed_work(system_power_efficient_wq,
 				&max98357a->enable_sdmode_work,
 				msecs_to_jiffies(max98357a->sdmode_delay));
+		gpiod_set_value(max98357a->sdmode, 1);
 		break;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:

@@ -16,6 +16,24 @@
       "revId": "c4a116b24f2438db32fc4ebe56021dc628e2c04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d428b7e_1da7135c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-01T04:38:45Z",
+      "side": 1,
+      "message": "Also new BUG and TEST should be added, i.e. the final structure should be:\n\n\u003cold tags\u003e\n(cherry picked from ##original-hash##)\n\nBUG\u003dnew-bug-that-required-the-cherry-pick\nTEST\u003dhow-the-cherry-pick-was-tested\n\nSigned-off-by: Cherry Picker \u003ccherry@picker.org\u003e",
+      "parentUuid": "0d428b7e_dd2f6be2",
+      "revId": "c4a116b24f2438db32fc4ebe56021dc628e2c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

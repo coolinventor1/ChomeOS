@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d428b7e_dd2f6be2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-01T04:36:22Z",
+      "side": 1,
+      "message": "FYI, git cherry-pick -sxe should be used to add (cherry picked from ####) and your sign-off lines.",
+      "revId": "c4a116b24f2438db32fc4ebe56021dc628e2c04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

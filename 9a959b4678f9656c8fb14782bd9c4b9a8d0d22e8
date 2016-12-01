@@ -34,6 +34,24 @@
       "revId": "9a959b4678f9656c8fb14782bd9c4b9a8d0d22e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_f6887e41",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T00:26:54Z",
+      "side": 1,
+      "message": "Is that lock shared by all of the displays? Also, is priv shared by all of the displays?",
+      "parentUuid": "f013500f_34655036",
+      "revId": "9a959b4678f9656c8fb14782bd9c4b9a8d0d22e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

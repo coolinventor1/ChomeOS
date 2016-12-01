@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_dc4da188",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T02:20:49Z",
+      "side": 1,
+      "message": "nit: S0ix is an Intel specific term. I would call this low power freeze validation.",
+      "revId": "f03dfd440242c96129e6bc8c1cce05d923f211a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_5ca6b1f5",
+        "filename": "drivers/acpi/processor_idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T02:20:49Z",
+      "side": 1,
+      "message": "Add a default off module param for low power freeze validation.",
+      "revId": "f03dfd440242c96129e6bc8c1cce05d923f211a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_3c6815d1",
+        "filename": "drivers/acpi/processor_idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T02:20:49Z",
+      "side": 1,
+      "message": "timekeeping is suspended, so you shouldn\u0027t use regular timers.",
+      "revId": "f03dfd440242c96129e6bc8c1cce05d923f211a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_9c532930",
+        "filename": "drivers/acpi/processor_idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T02:20:49Z",
+      "side": 1,
+      "message": "Make this a generic validation function. ACPI doesn\u0027t have any freeze residency counters, so a CPU might have something else.",
+      "revId": "f03dfd440242c96129e6bc8c1cce05d923f211a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_9cb7a920",
+        "filename": "drivers/cpuidle/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-01T02:20:49Z",
+      "side": 1,
+      "message": "I don\u0027t think these are needed. It at least doesn\u0027t need to be part of this patch.",
+      "revId": "f03dfd440242c96129e6bc8c1cce05d923f211a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

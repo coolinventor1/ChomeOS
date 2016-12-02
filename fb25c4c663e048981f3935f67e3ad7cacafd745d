@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cd60731e_48a1c177",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-02T18:22:03Z",
+      "side": 1,
+      "message": "You keep saying asynchronous but it does not mean what you think. There is not an ounce of asynchronous behavior here.\n\nWithout seeing where telemetry_read_s0ix_residency() is called from I do not know if usage in syspend-to-idle is safe, but I doubt it. Can you ensure that no _other_ callers are in a middle of this call? You are also making the API unsafe for others.\n\nYou need to come up with better locking story.",
+      "parentUuid": "8d9e7b7b_c173c256",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 0
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_250750fa",
         "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
         "patchSetId": 2

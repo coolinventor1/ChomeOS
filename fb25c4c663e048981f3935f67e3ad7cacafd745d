@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_a51d20df",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-02T17:00:36Z",
+      "side": 1,
+      "message": "I do not quite understand what exactly is asynchronous here and why it is safe to call telemetry_plt_raw_read_eventlog() here without holding the telem_lock mutex.",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 0
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

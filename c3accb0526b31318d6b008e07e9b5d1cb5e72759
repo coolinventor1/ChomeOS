@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_667b1369",
+        "filename": "drivers/platform/x86/intel_telemetry_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-12-02T04:26:31Z",
+      "side": 1,
+      "message": "s/indicacte/indicate",
+      "range": {
+        "startLine": 390,
+        "startChar": 19,
+        "endLine": 390,
+        "endChar": 28
+      },
+      "revId": "c3accb0526b31318d6b008e07e9b5d1cb5e72759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_867aaf5f",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-12-02T04:26:31Z",
+      "side": 1,
+      "message": "Can you explain why this has changed to a break?",
+      "range": {
+        "startLine": 997,
+        "startChar": 3,
+        "endLine": 997,
+        "endChar": 8
+      },
+      "revId": "c3accb0526b31318d6b008e07e9b5d1cb5e72759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

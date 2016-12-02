@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d06a7a0_4840ff71",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-02T19:16:19Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure we want a 3rd level of indirection here.  I\u0027d personally rather just inherit from \"rk3399-gru.dtsi\".",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

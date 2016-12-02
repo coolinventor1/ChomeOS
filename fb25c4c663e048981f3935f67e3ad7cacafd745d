@@ -22,6 +22,30 @@
       "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_c173c256",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-12-02T17:16:14Z",
+      "side": 1,
+      "message": "telemetry_read_eventlog uses mutex internally, and hence it cannot be called from suspend_to_idle path (Kernel throws warning if called from suspend_to_idle path).\nBy adding asynchronous option (non blocking option), this API can be safely called from suspend_to_idle context. \nThere is no mutex protection in asynchronous option, and hence caller needs to be careful while using this option. This should not be an issue when used with suspend_to_idle path since everything else is suspended.",
+      "parentUuid": "cd60731e_a51d20df",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 0
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

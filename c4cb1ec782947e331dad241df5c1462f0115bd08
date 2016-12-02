@@ -22,6 +22,99 @@
       "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_c84d0f3e",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-02T19:48:52Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not so sure either. You have to undo some stuff (backlight) but you\u0027d then have to copy/paste a few others. Let me take a closer look.",
+      "parentUuid": "6d06a7a0_4840ff71",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_483a3f89",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-02T19:48:52Z",
+      "side": 1,
+      "message": "For Kevin, we have the base \"google,kevin\" but also the \"google,gru\" (since we\u0027re mostly compatible). So to follow that pattern, we\u0027d be:\n\n\"google,bob\", \"google,gru\", \"rockchip,rk3399\"\n\nNot sure how accurate that is to be \"compatible\" with Gru though.",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_28edcbd3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-02T19:48:52Z",
+      "side": 1,
+      "message": "Space?",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_48f0ffaf",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-02T19:48:52Z",
+      "side": 1,
+      "message": "1 too many tabs",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -138,6 +138,30 @@
       "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_ae92e3e5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-02T21:50:18Z",
+      "side": 1,
+      "message": "Philip was presumably asking Dexter to confirm this. (i.e., what panel is used?)",
+      "parentUuid": "6d06a7a0_ab3c15d6",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

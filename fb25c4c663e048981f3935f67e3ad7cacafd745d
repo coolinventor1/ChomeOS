@@ -46,6 +46,29 @@
       "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60731e_250750fa",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2016-12-02T17:52:02Z",
+      "side": 1,
+      "message": "Still waiting on an explanation of this change. Was this intentional? If so, can you explain the different behavior that we want here?",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 997,
+        "endChar": 9
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -93,6 +93,30 @@
       "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_015c0a9a",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1129676
+      },
+      "writtenOn": "2016-12-05T04:49:21Z",
+      "side": 1,
+      "message": "we don\u0027t have to continue the loop for next events once we get the s0ix residency. We are interested only in S0ix residency. Hence, replaced \"continue\" with \"break\".",
+      "parentUuid": "cd60731e_250750fa",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 997,
+        "endChar": 9
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -46,6 +46,30 @@
       "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_a12d5ec0",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T09:39:08Z",
+      "side": 1,
+      "message": "I think the code here is: \"If we allocated the buffer without a kernel mapping, and it is non-consistent, then let\u0027s create dma_sgt now during alloc...\"\n\nBut, if we allocated without a kernel mapping, then this means the kernel won\u0027t use the buffer, it will only be used by hardware (via dma) and potentially by user-space (but only after mmap).\n\nTherefore, there should be no need to create the dma_sgt here in alloc, and instead we can do it later in mmap when we actually know we will need it.",
+      "parentUuid": "8d9e7b7b_e17486f1",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

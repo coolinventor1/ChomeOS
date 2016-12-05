@@ -22,6 +22,76 @@
       "revId": "a5b22c036740bcbd4293a2341955a3c3e072700c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_920bb98e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-05T17:53:52Z",
+      "side": 1,
+      "message": "Yes, use that bug please.",
+      "parentUuid": "8d9e7b7b_210f0e51",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 8
+      },
+      "revId": "a5b22c036740bcbd4293a2341955a3c3e072700c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_f27435f1",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-05T17:53:52Z",
+      "side": 1,
+      "message": "OK, I\u0027ve taken a closer look, and this definitely not what we want. There are many things on Gru that are not on Bob, and you haven\u0027t reflected them all here. Among them: GPS pin configuration, NFC, fingerprint, pp5000_usb_a_vbus.\n\nPlease inherit rk3399-gru.dtsi and only add the things you need.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "a5b22c036740bcbd4293a2341955a3c3e072700c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_3202cd71",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-05T17:53:52Z",
+      "side": 1,
+      "message": "You still don\u0027t have the spacing right.\n\nI also still don\u0027t think anyone answered the question: what panel is *supposed* to be here?\n\nIf we have to leave some hack here for the time being, then at least put a comment above it to describe what and why you\u0027re doing.",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "a5b22c036740bcbd4293a2341955a3c3e072700c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

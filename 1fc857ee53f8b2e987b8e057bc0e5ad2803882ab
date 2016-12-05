@@ -22,6 +22,30 @@
       "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_e17486f1",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-05T07:57:28Z",
+      "side": 1,
+      "message": "I think the code here is: If kernel can map this buffer and non-consistent is set then let\u0027s create the dma_sgt.",
+      "parentUuid": "8d9e7b7b_41d9f2dc",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

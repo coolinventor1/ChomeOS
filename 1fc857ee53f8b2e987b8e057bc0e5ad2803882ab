@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9e7b7b_41d9f2dc",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T07:52:06Z",
+      "side": 1,
+      "message": "Hmm.  Why would you need to do this?  If there is no kernel mapping, then nobody will use dma_sgt until after mmap, right?\n\nSo, can we just defer this until mmap time, which would unify the paths?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

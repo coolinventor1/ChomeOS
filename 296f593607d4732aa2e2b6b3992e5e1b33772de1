@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8d9e7b7b_e1336627",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T09:31:02Z",
+      "side": 1,
+      "message": "I think you should not base this patch on 722c1106f, since it is not upstream.\n\nInstead, write a patch that is based on upstream and solves the same problem, and is upstreamable.",
+      "parentUuid": "8d9e7b7b_818dbac3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9e7b7b_41c0d2e8",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 4
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "I follow coding style in line 1366-1367. In this case, do I need to use 2 tabs or 3 tabs?? Thanks.",
       "parentUuid": "8d9e7b7b_81b6da8b",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 3
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_012f6abb",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T09:31:02Z",
+      "side": 1,
+      "message": "Lines 1366-1367 are from a non-upstream patch, which does not follow proper style.  Please use 3 tabs.",
+      "parentUuid": "8d9e7b7b_01464a9b",
       "range": {
         "startLine": 1029,
         "startChar": 2,

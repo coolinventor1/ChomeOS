@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d9e7b7b_818dbac3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2016-12-05T09:05:20Z",
+      "side": 1,
+      "message": "No, this patch isn\u0027t upstream yet. I just use the API we have to add debug message. If we need to upstream this patch, we have to upload pm_get_active_wakeup_sources() first and it stems from Change-Id 722c1106f in chromeos-3.18.\n\nAlso, I check and get that Linux mainline 4.9-rc1 doesn\u0027t have  API pm_get_active_wakeup_sources().",
+      "parentUuid": "8d9e7b7b_a1b0be92",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9e7b7b_41c0d2e8",
         "filename": "drivers/base/power/main.c",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8d9e7b7b_01464a9b",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2016-12-05T09:05:20Z",
+      "side": 1,
+      "message": "I follow coding style in line 1366-1367. In this case, do I need to use 2 tabs or 3 tabs?? Thanks.",
+      "parentUuid": "8d9e7b7b_81b6da8b",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 3
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d9e7b7b_61b3d69d",
         "filename": "kernel/power/suspend.c",
         "patchSetId": 4
@@ -82,6 +130,30 @@
       "writtenOn": "2016-12-05T07:17:54Z",
       "side": 1,
       "message": "Do not break literal strings.  It is ok if this is \u003e 80-cols.\n\n(Check out lines 434 \u0026 435, below).\n\nAlso, use pr_err()... although, this is actually more of a warning, not an error, so use pr_warning().",
+      "range": {
+        "startLine": 379,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_e14a469d",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2016-12-05T09:05:20Z",
+      "side": 1,
+      "message": "Ok. No problem. Thanks.",
+      "parentUuid": "8d9e7b7b_61b3d69d",
       "range": {
         "startLine": 379,
         "startChar": 20,

@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8d9e7b7b_21ccae49",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-05T03:04:52Z",
+      "side": 1,
+      "message": "As I known, almost the same except:\n - backlight\n - edp\n - sd card, vmmc is low atcive while gru is high active. For rev0(I\u0027m not sure is rev1 or later would make it high active or not), this CL still miss SD config.",
+      "parentUuid": "6d06a7a0_483a3f89",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d06a7a0_28edcbd3",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
         "patchSetId": 2
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "Philip was presumably asking Dexter to confirm this. (i.e., what panel is used?)",
       "parentUuid": "6d06a7a0_ab3c15d6",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "c4cb1ec782947e331dad241df5c1462f0115bd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_21294ef7",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-05T03:04:52Z",
+      "side": 1,
+      "message": "We used a old panel(from minnie) for testing, while it is also available for bob\u0027s panel(auo,NV101WXM-N51).\nActually, I read the edid from bob\u0027s panel as below:\nEDID MODE DETAILS\n                name \u003d \u003cNULL\u003e\n                pixel_clock \u003d 71900\n                lvds_dual_channel \u003d 0\n                refresh \u003d 0\n                ha \u003d 1280\n                hbl \u003d 160\n                hso \u003d 48\n                hspw \u003d 32\n                hborder \u003d 0\n                va \u003d 800\n                vbl \u003d 32\n                vso \u003d 3\n                vspw \u003d 5\n                vborder \u003d 0\n                phsync \u003d +\n                pvsync \u003d -\n                x_mm \u003d 0\n                y_mm \u003d 0\ndrm_display_mode\n                .hdisplay \u003d 1280\n                .hsync_start \u003d 1328\n                .hsync_end \u003d 1360\n                .htotal \u003d 1440\n                .vdisplay \u003d 800\n                .vsync_start \u003d 803\n                .vsync_end \u003d 808\n                .vtotal \u003d 832\n\nI think we\u0027d better add a new panel_desc_dsi to panel-simple.c for bob though the auo_b101ean01_mode one is workable.",
+      "parentUuid": "6d06a7a0_ae92e3e5",
       "range": {
         "startLine": 74,
         "startChar": 15,

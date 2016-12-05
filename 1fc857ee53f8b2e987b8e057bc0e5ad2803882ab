@@ -70,6 +70,24 @@
       "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_413d72ec",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-05T10:30:10Z",
+      "side": 1,
+      "message": "The code here is: \"If we _didn\u0027t_ allocate the buffer without a kernel mapping, and it is non-consistent, then let\u0027s create...\". Note the double negation: ![...]NO_KERNEL_MAPPING. Not very fortunate, but that\u0027s how the API is.",
+      "parentUuid": "8d9e7b7b_a12d5ec0",
+      "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

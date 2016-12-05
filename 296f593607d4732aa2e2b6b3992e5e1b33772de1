@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d9e7b7b_a1b0be92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T07:17:54Z",
+      "side": 1,
+      "message": "Is this upstream yet?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_41c0d2e8",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T07:17:54Z",
+      "side": 1,
+      "message": "Hmm, it seems a bit silly to allocate the array and call this, and then just ignore the result.\n\nLooks like we can get a better solution with some refactoring and a new API in drivers/base/power/wakeup.c.",
+      "range": {
+        "startLine": 1028,
+        "startChar": 0,
+        "endLine": 1029,
+        "endChar": 26
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_81b6da8b",
+        "filename": "drivers/base/power/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T07:17:54Z",
+      "side": 1,
+      "message": "nit: need 2 tabs on continued line, here and line 1174.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 2,
+        "endLine": 1029,
+        "endChar": 3
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_61b3d69d",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T07:17:54Z",
+      "side": 1,
+      "message": "Do not break literal strings.  It is ok if this is \u003e 80-cols.\n\n(Check out lines 434 \u0026 435, below).\n\nAlso, use pr_err()... although, this is actually more of a warning, not an error, so use pr_warning().",
+      "range": {
+        "startLine": 379,
+        "startChar": 20,
+        "endLine": 380,
+        "endChar": 30
+      },
+      "revId": "296f593607d4732aa2e2b6b3992e5e1b33772de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

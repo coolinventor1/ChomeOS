@@ -88,6 +88,24 @@
       "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_a122fec6",
+        "filename": "drivers/media/v4l2-core/videobuf2-dma-contig.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-05T11:09:05Z",
+      "side": 1,
+      "message": "oh right...  so that\u0027s why we split it, b/c we only map the \"NO_KERNEL_MAPPING\" case in mmap.",
+      "parentUuid": "8d9e7b7b_413d72ec",
+      "revId": "1fc857ee53f8b2e987b8e057bc0e5ad2803882ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

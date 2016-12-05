@@ -56,6 +56,30 @@
       "revId": "0eddff8893a3a47d82e0682188ac1e0248b74f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9e7b7b_e1a6c65d",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2016-12-05T07:04:27Z",
+      "side": 1,
+      "message": "I copy the maintainer\u0027s comment on mdp\u0027s querycap() for your reference.\n\n\u003e \u003e +static int mtk_mdp_m2m_querycap(struct file *file, void *fh,\n\u003e \u003e +\t\t\t\tstruct v4l2_capability *cap)\n\u003e \u003e +{\n\u003e \u003e +\tstruct mtk_mdp_ctx *ctx \u003d fh_to_ctx(fh);\n\u003e \u003e +\tstruct mtk_mdp_dev *mdp \u003d ctx-\u003emdp_dev;\n\u003e \u003e +\n\u003e \u003e +\tstrlcpy(cap-\u003edriver, MTK_MDP_MODULE_NAME, sizeof(cap-\u003edriver));\n\u003e \u003e +\tstrlcpy(cap-\u003ecard, mdp-\u003epdev-\u003ename, sizeof(cap-\u003ecard));\n\u003e \u003e +\tstrlcpy(cap-\u003ebus_info, \"platform:mt8173\", sizeof(cap-\u003ebus_info));\n\u003e \u003e +\tcap-\u003edevice_caps \u003d V4L2_CAP_STREAMING | V4L2_CAP_VIDEO_M2M_MPLANE;\n\u003e \u003e +\tcap-\u003ecapabilities \u003d cap-\u003edevice_caps | V4L2_CAP_DEVICE_CAPS;\n\u003e \n\u003e Fill in the new device_caps field of struct video_device instead. Once done\n\u003e you can drop these two lines as the core will fill them in for you.\n\u003e",
+      "parentUuid": "8d9e7b7b_a1431eb0",
+      "range": {
+        "startLine": 91,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 28
+      },
+      "revId": "0eddff8893a3a47d82e0682188ac1e0248b74f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

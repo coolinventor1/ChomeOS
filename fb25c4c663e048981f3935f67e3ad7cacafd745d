@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8d9e7b7b_01140a6b",
+        "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-12-05T10:50:57Z",
+      "side": 1,
+      "message": "yes, I agree that async is not the appropriate term in this context. \nHowever I still feel s0ix residency w/o Mutex is safe to be called from suspend-to-idle (aka freeze) context given that no other process/threads are active at this time. \nWe are exploring following options to address this\n1. Create a separate API (like  telemetry_read_s0ix_residency_raw) which reads s0ix residency w/o using mutex. This API needs to be used only in freeze kind of scenarios since it its not protected.\n2. Replace Mutex with spinlock in telemetry code so that API can be used in any context w/o issues. Evaluation of this in Progress.",
+      "parentUuid": "cd60731e_48a1c177",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 0
+      },
+      "revId": "fb25c4c663e048981f3935f67e3ad7cacafd745d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd60731e_250750fa",
         "filename": "drivers/platform/x86/intel_telemetry_pltdrv.c",
         "patchSetId": 2

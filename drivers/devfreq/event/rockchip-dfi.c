@@ -16,18 +16,19 @@
 #include <linux/delay.h>
 #include <linux/devfreq.h>
 #include <linux/devfreq-event.h>
-#include <linux/kernel.h>
 #include <linux/err.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
+#include <linux/kernel.h>
+#include <linux/list.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/slab.h>
-#include <linux/list.h>
-#include <linux/of.h>
+#include <linux/workqueue.h>
 #include <soc/rockchip/rk3399_dmc.h>
 
 #include "../governor.h"
@@ -70,10 +71,12 @@
 
 /* DDRMON_TIMER_COUNT count base on 24M, 119047 * (1 / 24000000) = 50ms */
 #define TIMER_MS		50
-#define TOP_PERCENTAGE		45
-#define FLOOR_PERCENTAGE	20
 
 #define CLK1M_CYCLE_TO_1MS	1000
+
+#define DFI_DEFAULT_TARGET_LOAD		15
+#define DFI_DEFAULT_DOWN_THROTTLE_MS	200
+#define DFI_DEFAULT_HYSTERESIS		5
 
 enum {
 	DDR3 = 3,
@@ -100,68 +103,86 @@ struct rockchip_dfi {
 	void __iomem *regs;
 	struct regmap *regmap_pmu;
 	struct clk *clk;
+	struct delayed_work throttle_work;
+	unsigned long rate;
 	int irq;
+	u32 top;
+	u32 floor;
+	unsigned int target_load;
+	unsigned int down_throttle_ms;
+	unsigned int hysteresis;
 };
 
-static int rockchip_dfi_threshold_value(struct devfreq_event_dev *edev)
+static int rockchip_dfi_calc_ceil(struct devfreq_event_dev *edev)
 {
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&edev->dev);
-	void __iomem *dfi_regs = info->regs;
-	struct dev_pm_opp *opp;
-	int floor_num, top_num, top_percentage, floor_percentage;
+	u32 top_num;
 	u64 total_num;
-	unsigned long next_lower_freq;
 
 	if (!dmcfreq)
 		return 0;
 
-	top_percentage = dmcfreq->ondemand_data.upthreshold;
-	floor_percentage = dmcfreq->ondemand_data.downdifferential;
-
-	/*
-	 * the threshold should be define base on ddr frequency,
-	 * since different ddr frequency have different total access,
-	 */
 	total_num = TIMER_MS * (dmcfreq->rate / 1000 / 1000) *
 		    CLK1M_CYCLE_TO_1MS;
-	top_num = div_u64((u64) (total_num * top_percentage), 100);
+	top_num = div_u64((u64)((info->target_load + info->hysteresis) *
+				total_num), 100);
 
-	/* cycle is burst4, so need to div 4 */
+	/* Cycle is burst4, so divide by 4 */
 	do_div(top_num, 4);
-	writel_relaxed(top_num, dfi_regs + DDRMON_TOP_NUM);
+	if (dmcfreq->rate == dmcfreq->max_freq)
+		info->top = 0;
+	else
+		info->top = top_num;
 
-	/* To get the next lower frequency */
+	return 0;
+}
+
+static int rockchip_dfi_calc_floor(struct devfreq_event_dev *edev)
+{
+	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&edev->dev);
+	struct dev_pm_opp *opp;
+	unsigned long next_lower_freq;
+	u32 floor_num, load_percent;
+	u64 total_num;
+
+	if (!dmcfreq)
+		return 0;
+
 	rcu_read_lock();
 	next_lower_freq = dmcfreq->rate - 1;
-	opp = devfreq_recommended_opp(dmcfreq->dev,
-				      &next_lower_freq,
+	opp = devfreq_recommended_opp(dmcfreq->dev, &next_lower_freq,
 				      DEVFREQ_FLAG_LEAST_UPPER_BOUND);
 	if (IS_ERR(opp)) {
 		rcu_read_unlock();
+		info->floor = 0;
 		return PTR_ERR(opp);
 	}
 	next_lower_freq = dev_pm_opp_get_freq(opp);
 	rcu_read_unlock();
 
-	/*
-	 * use formular:
-	 * (upthreshold - downdifferential / 2) * next_lower_freq_total_num
-	 * to get the floor_num
-	 */
 	total_num = TIMER_MS * (next_lower_freq / 1000 / 1000) *
 		    CLK1M_CYCLE_TO_1MS;
-	floor_num = div_u64((u64) ((top_percentage - floor_percentage / 2) *
-				    total_num), 100);
+	load_percent = info->target_load >= info->hysteresis ?
+		       info->target_load - info->hysteresis : 0;
+	floor_num = div_u64((u64) (load_percent * total_num), 100);
 	do_div(floor_num, 4);
-
-	/* if dmc_rate == min_freq, do not trigger floor irq */
 	if (dmcfreq->rate == dmcfreq->min_freq)
-		writel_relaxed(0, dfi_regs + DDRMON_FLOOR_NUM);
+		info->floor = 0;
 	else
-		writel_relaxed(floor_num, dfi_regs + DDRMON_FLOOR_NUM);
+		info->floor = floor_num;
 
 	return 0;
+}
+
+static void rockchip_dfi_set_threshold(struct devfreq_event_dev *edev)
+{
+	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
+	void __iomem *dfi_regs = info->regs;
+
+	writel_relaxed(info->top, dfi_regs + DDRMON_TOP_NUM);
+	writel_relaxed(info->floor, dfi_regs + DDRMON_FLOOR_NUM);
 }
 
 static void rockchip_dfi_start_hardware_counter(struct devfreq_event_dev *edev)
@@ -196,8 +217,6 @@ static void rockchip_dfi_start_hardware_counter(struct devfreq_event_dev *edev)
 
 	/* clear irq status */
 	writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
-
-	rockchip_dfi_threshold_value(edev);
 
 	/* enable time count */
 	writel_relaxed(TIME_CNT_EN, dfi_regs + DDRMON_CTRL);
@@ -268,11 +287,23 @@ static int rockchip_dfi_enable(struct devfreq_event_dev *edev)
 
 static int rockchip_dfi_set_event(struct devfreq_event_dev *edev)
 {
+	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&edev->dev);
+
+	if (info->rate < dmcfreq->rate) {
+		cancel_delayed_work_sync(&info->throttle_work);
+		info->floor = 0;
+		schedule_delayed_work(&info->throttle_work,
+				      msecs_to_jiffies(info->down_throttle_ms));
+	}
+
+	info->rate = dmcfreq->rate;
 	/*
-	 * after ddr dvfs, need to reconfig floor/top
-	 * number base on new ddr frequency
+	 * After DDR dvfs, reconfig the floor/top number based on the new ddr
+	 * frequency.
 	 */
-	rockchip_dfi_threshold_value(edev);
+	rockchip_dfi_calc_ceil(edev);
+	rockchip_dfi_set_threshold(edev);
 
 	return 0;
 }
@@ -301,6 +332,7 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 
 	mutex_lock(&dmcfreq->devfreq->lock);
 	update_devfreq(dmcfreq->devfreq);
+	info->floor = 0;
 	mutex_unlock(&dmcfreq->devfreq->lock);
 
 	return IRQ_HANDLED;
@@ -337,6 +369,208 @@ static const struct devfreq_event_ops rockchip_dfi_ops = {
 static const struct of_device_id rockchip_dfi_id_match[] = {
 	{ .compatible = "rockchip,rk3399-dfi" },
 	{ },
+};
+
+static void rockchip_dfi_throttle_work(struct work_struct *work)
+{
+	struct delayed_work *dwork = container_of(work, struct delayed_work,
+						  work);
+	struct rockchip_dfi *info = container_of(dwork, struct rockchip_dfi,
+						 throttle_work);
+
+	rockchip_dfi_calc_floor(info->edev);
+	rockchip_dfi_set_threshold(info->edev);
+}
+
+static int rockchip_dfi_get_target(struct devfreq *devfreq, unsigned long *freq)
+{
+	struct rockchip_dfi *info = devfreq->data;
+	int err;
+	struct devfreq_dev_status *stat;
+	unsigned long long a;
+	unsigned long max = (devfreq->max_freq) ? devfreq->max_freq : UINT_MAX;
+
+	if (devfreq->stop_polling) {
+		*freq = devfreq->suspend_freq;
+		return 0;
+	}
+
+	err = devfreq_update_stats(devfreq);
+	if (err)
+		return err;
+
+	stat = &devfreq->last_status;
+
+	if (stat->total_time == 0) {
+		*freq = max;
+		return 0;
+	}
+
+	if (stat->busy_time >= (1 << 24) || stat->total_time >= (1 << 24)) {
+		stat->busy_time >>= 7;
+		stat->total_time >>= 7;
+	}
+
+	a = stat->busy_time * stat->current_frequency;
+	a = div_u64(a, stat->total_time);
+	a *= 100;
+	a = div_u64(a, info->target_load);
+	*freq = (unsigned long)a;
+
+	if (devfreq->min_freq && *freq < devfreq->min_freq)
+		*freq = devfreq->min_freq;
+	if (devfreq->max_freq && *freq > devfreq->max_freq)
+		*freq = devfreq->max_freq;
+
+	return 0;
+}
+
+static ssize_t show_target_load(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+
+	if (!info)
+		return -ENODEV;
+
+	return sprintf(buf, "%u\n", info->target_load);
+}
+
+static ssize_t store_target_load(struct device *dev,
+				 struct device_attribute *attr, const char *buf,
+				 size_t count)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+	unsigned int wanted;
+	int err;
+
+	if (!info)
+		return -ENODEV;
+
+	err = kstrtouint_from_user(buf, count, 10, &wanted);
+	if (err)
+		return err;
+
+	if (wanted == 0 || wanted >= 100)
+		return -EINVAL;
+
+	info->target_load = wanted;
+	return count;
+}
+
+static ssize_t show_down_throttle_ms(struct device *dev,
+				     struct device_attribute *attr, char *buf)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+
+	if (!info)
+		return -ENODEV;
+
+	return sprintf(buf, "%u\n", info->down_throttle_ms);
+}
+
+static ssize_t store_down_throttle_ms(struct device *dev,
+				      struct device_attribute *attr,
+				      const char *buf, size_t count)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+	int err;
+
+	if (!info)
+		return -ENODEV;
+
+	err = kstrtouint_from_user(buf, count, 10, &info->down_throttle_ms);
+	if (err)
+		return err;
+
+	return count;
+}
+
+static ssize_t show_hysteresis(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+
+	if (!info)
+		return -ENODEV;
+
+	return sprintf(buf, "%u\n", info->hysteresis);
+}
+
+static ssize_t store_hysteresis(struct device *dev,
+				struct device_attribute *attr, const char *buf,
+				size_t count)
+{
+	struct devfreq *devfreq = to_devfreq(dev);
+	struct rockchip_dfi *info = devfreq->data;
+	int err;
+
+	if (!info)
+		return -ENODEV;
+
+	err = kstrtouint_from_user(buf, count, 10, &info->hysteresis);
+	if (err)
+		return err;
+
+	return count;
+}
+
+/* TODO: Add attribute for setting sample time? */
+static DEVICE_ATTR(target_load, 0644, show_target_load, store_target_load);
+static DEVICE_ATTR(down_throttle_ms, 0644, show_down_throttle_ms,
+		   store_down_throttle_ms);
+static DEVICE_ATTR(hysteresis, 0644, show_hysteresis, store_hysteresis);
+static struct attribute *dev_entries[] = {
+	&dev_attr_target_load.attr,
+	&dev_attr_down_throttle_ms.attr,
+	&dev_attr_hysteresis.attr,
+	NULL,
+};
+static struct attribute_group dev_attr_group = {
+	.name = "rockchip-dfi",
+	.attrs = dev_entries,
+};
+
+static int rockchip_dfi_event_handler(struct devfreq *devfreq,
+				      unsigned int event, void *data)
+{
+	struct rk3399_dmcfreq *dmcfreq;
+
+	switch (event) {
+	case DEVFREQ_GOV_START:
+		dmcfreq = dev_get_drvdata(devfreq->dev.parent);
+		devfreq->data = devfreq_event_get_drvdata(dmcfreq->edev);
+		devfreq_monitor_start(devfreq);
+		return sysfs_create_group(&devfreq->dev.kobj, &dev_attr_group);
+	case DEVFREQ_GOV_STOP:
+		devfreq_monitor_stop(devfreq);
+		sysfs_remove_group(&devfreq->dev.kobj, &dev_attr_group);
+		break;
+	case DEVFREQ_GOV_INTERVAL:
+		devfreq_interval_update(devfreq, (unsigned int *)data);
+		break;
+	case DEVFREQ_GOV_SUSPEND:
+		devfreq_monitor_suspend(devfreq);
+		break;
+	case DEVFREQ_GOV_RESUME:
+		devfreq_monitor_resume(devfreq);
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
+static struct devfreq_governor rk_dfi_governor = {
+	.name = "rockchip-dfi",
+	.get_target_freq = rockchip_dfi_get_target,
+	.event_handler = rockchip_dfi_event_handler,
 };
 
 static int rockchip_dfi_probe(struct platform_device *pdev)
@@ -380,6 +614,10 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 	desc->driver_data = data;
 	desc->name = np->name;
 	data->desc = desc;
+	data->target_load = DFI_DEFAULT_TARGET_LOAD;
+	data->down_throttle_ms = DFI_DEFAULT_DOWN_THROTTLE_MS;
+	data->hysteresis = DFI_DEFAULT_HYSTERESIS;
+	INIT_DELAYED_WORK(&data->throttle_work, rockchip_dfi_throttle_work);
 
 	data->edev = devm_devfreq_event_add_edev(&pdev->dev, desc);
 	if (IS_ERR(data->edev)) {
@@ -405,11 +643,26 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 		return err;
 	}
 
-	return 0;
+	err = devfreq_add_governor(&rk_dfi_governor);
+	if (err)
+		dev_err(&pdev->dev, "Failed to add dfi governor\n");
+
+	return err;
+}
+
+static int rockchip_dfi_remove(struct platform_device *pdev)
+{
+	int ret = devfreq_remove_governor(&rk_dfi_governor);
+
+	if (ret)
+		dev_err(&pdev->dev, "Failed to remove dfi governor\n");
+
+	return ret;
 }
 
 static struct platform_driver rockchip_dfi_driver = {
 	.probe	= rockchip_dfi_probe,
+	.remove = rockchip_dfi_remove,
 	.driver = {
 		.name	= "rockchip-dfi",
 		.of_match_table = rockchip_dfi_id_match,

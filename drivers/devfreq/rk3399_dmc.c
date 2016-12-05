@@ -333,12 +333,13 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 
 	rcu_read_lock();
 	freq = UINT_MAX;
-	opp = devfreq_recommended_opp(dev, &freq, 0);
+	opp = devfreq_recommended_opp(dev, &freq,
+				      DEVFREQ_FLAG_LEAST_UPPER_BOUND);
 	if (IS_ERR(opp)) {
 		rcu_read_unlock();
 		return PTR_ERR(opp);
 	}
-	data->max_freq	= dev_pm_opp_get_freq(opp);
+	data->max_freq = dev_pm_opp_get_freq(opp);
 
 	freq = 0;
 	opp = devfreq_recommended_opp(dev, &freq, 0);
@@ -346,22 +347,23 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		rcu_read_unlock();
 		return PTR_ERR(opp);
 	}
-	data->min_freq	= dev_pm_opp_get_freq(opp);
+	data->min_freq = dev_pm_opp_get_freq(opp);
 
 	rcu_read_unlock();
 
 	rk3399_devfreq_dmc_profile.initial_freq = data->rate;
 
+	platform_set_drvdata(pdev, data);
+	data->dev = dev;
+
 	data->devfreq = devfreq_add_device(dev,
 					   &rk3399_devfreq_dmc_profile,
-					   "simple_ondemand",
+					   "rockchip-dfi",
 					   &data->ondemand_data);
 	if (IS_ERR(data->devfreq))
 		return PTR_ERR(data->devfreq);
 	devm_devfreq_register_opp_notifier(dev, data->devfreq);
 
-	data->dev = dev;
-	platform_set_drvdata(pdev, data);
 	pd_register_notify_to_dmc(data->devfreq);
 
 	return 0;

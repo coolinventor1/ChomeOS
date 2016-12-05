@@ -104,6 +104,7 @@
 
 #define USB_VENDOR_ID_WACOM	0x056a
 #define USB_VENDOR_ID_LENOVO	0x17ef
+#define USB_VENDOR_ID_WACOM_2	0x2d1f
 
 struct wacom {
 	struct usb_device *usbdev;

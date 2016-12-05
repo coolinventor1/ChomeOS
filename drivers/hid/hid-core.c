@@ -821,6 +821,7 @@ static int hid_scan_report(struct hid_device *hid)
 	 */
 	switch (hid->vendor) {
 	case USB_VENDOR_ID_WACOM:
+	case USB_VENDOR_ID_WACOM_2:
 		hid->group = HID_GROUP_WACOM;
 		break;
 	case USB_VENDOR_ID_SYNAPTICS:

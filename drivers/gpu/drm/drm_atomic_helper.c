@@ -1047,6 +1047,7 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 	}
 
 	for_each_crtc_in_state(old_state, crtc, old_crtc_state, i) {
+		unsigned int ms;
 		if (!old_crtc_state->enable)
 			continue;
 
@@ -1054,8 +1055,12 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
 				old_crtc_state->last_vblank_count !=
 					drm_crtc_vblank_count(crtc),
 				msecs_to_jiffies(50));
+		crtc->wake_jiffies = jiffies;
+		ms = jiffies_to_msecs(crtc->wake_jiffies - crtc->fire_jiffies);
 
 		drm_crtc_vblank_put(crtc);
+		if (ms > 1)
+			DRM_ERROR("Vblank wake took %dms\n", ms);
 	}
 }
 EXPORT_SYMBOL(drm_atomic_helper_wait_for_vblanks);

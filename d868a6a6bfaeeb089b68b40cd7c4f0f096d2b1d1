@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d06a7a0_5de0ad0b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2016-12-06T07:49:06Z",
+      "side": 1,
+      "message": "Get rid of the if/else statement and just have:\nVOP_CTRL_SET(vop, dma_en, enable);",
+      "revId": "d868a6a6bfaeeb089b68b40cd7c4f0f096d2b1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d06a7a0_7de3711a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_vop_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2016-12-06T07:49:06Z",
+      "side": 1,
+      "message": "I would name this dma_stop instead.",
+      "revId": "d868a6a6bfaeeb089b68b40cd7c4f0f096d2b1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

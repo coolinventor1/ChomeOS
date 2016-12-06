@@ -1739,6 +1739,22 @@ void rockchip_drm_vop_set_standby(struct drm_crtc *crtc, bool standby)
 }
 EXPORT_SYMBOL(rockchip_drm_vop_set_standby);
 
+void rockchip_drm_vop_stop_dma(struct drm_crtc *crtc, bool enable)
+{
+	struct vop *vop = to_vop(crtc);
+
+	if (!crtc || !vop->is_enabled)
+		return;
+
+	spin_lock(&vop->reg_lock);
+	if (enable) {
+		VOP_CTRL_SET(vop, dma_en, true);
+	} else {
+		VOP_CTRL_SET(vop, dma_en, false);
+	}
+	spin_unlock(&vop->reg_lock);
+}
+
 static int vop_bind(struct device *dev, struct device *master, void *data)
 {
 	struct platform_device *pdev = to_platform_device(dev);

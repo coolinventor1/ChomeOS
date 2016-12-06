@@ -96,9 +96,9 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 			dev_err(dp->dev, "failed to enable psr %d\n", ret);
 			return;
 		}
-		rockchip_drm_vop_set_standby(crtc, true);
+		rockchip_drm_vop_stop_dma(crtc, true);
 	} else {
-		rockchip_drm_vop_set_standby(crtc, false);
+		rockchip_drm_vop_stop_dma(crtc, false);
 		ret = analogix_dp_disable_psr(dp->dev);
 		if (ret) {
 			dev_err(dp->dev, "failed to disable psr %d\n", ret);

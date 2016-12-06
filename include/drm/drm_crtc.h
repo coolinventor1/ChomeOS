@@ -504,6 +504,9 @@ struct drm_crtc {
 	 * acquire context.
 	 */
 	struct drm_modeset_acquire_ctx *acquire_ctx;
+
+	unsigned long fire_jiffies;
+	unsigned long wake_jiffies;
 };
 
 /**

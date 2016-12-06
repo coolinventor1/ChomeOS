@@ -71,7 +71,6 @@
 #include <linux/ftrace.h>
 #include <linux/slab.h>
 #include <linux/init_task.h>
-#include <linux/stacktrace.h>
 #include <linux/binfmts.h>
 #include <linux/context_tracking.h>
 #include <linux/compiler.h>
@@ -4931,12 +4930,11 @@ out_unlock:
 
 static const char stat_nam[] = TASK_STATE_TO_CHAR_STR;
 
-void _sched_show_task(struct task_struct *p, int dedup)
+void sched_show_task(struct task_struct *p)
 {
 	unsigned long free = 0;
 	int ppid;
 	unsigned long state = p->state;
-	pid_t dup_stack_pid = 0;
 
 	if (state)
 		state = __ffs(state) + 1;
@@ -4966,36 +4964,12 @@ void _sched_show_task(struct task_struct *p, int dedup)
 		(unsigned long)task_thread_info(p)->flags);
 
 	print_worker_info(KERN_INFO, p);
-	if (dedup) {
-		dup_stack_pid = save_dup_stack_trace(p);
-		show_stack_dedup(p, NULL, dup_stack_pid);
-	} else
-		show_stack(p, NULL);
-}
-
-void sched_show_task(struct task_struct *p)
-{
-	_sched_show_task(p, 0);
-}
-
-/*
- * Eliminate task stack trace duplication in multi-task stackdump.
- * Note only x86-specific code now implements the feature.
- */
-void sched_show_task_dedup(struct task_struct *p)
-{
-	_sched_show_task(p, 1);
+	show_stack(p, NULL);
 }
 
 void show_state_filter(unsigned long state_filter)
 {
 	struct task_struct *g, *p;
-
-	/*
-	 * Prevent below printed stack traces from referring to previously
-	 * printed ones.
-	 */
-	clear_dup_stack_traces();
 
 #if BITS_PER_LONG == 32
 	printk(KERN_INFO
@@ -5016,7 +4990,7 @@ void show_state_filter(unsigned long state_filter)
 		touch_nmi_watchdog();
 		touch_all_softlockup_watchdogs();
 		if (!state_filter || (p->state & state_filter))
-			sched_show_task_dedup(p);
+			sched_show_task(p);
 	}
 
 #ifdef CONFIG_SCHED_DEBUG

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_657c0989",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T22:52:40Z",
+      "side": 1,
+      "message": "Why did we need this? You should be able to include the header unconditionally.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "6fc7ae2b94445404b4aa3c20193e460e6dd3311b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_65d96984",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T22:52:40Z",
+      "side": 1,
+      "message": "If you fix the conditional #include, then you only need the #ifdef to wrap acpi_clear_gpe(). (i.e., you won\u0027t need to move it.)",
+      "range": {
+        "startLine": 359,
+        "startChar": 7,
+        "endLine": 359,
+        "endChar": 18
+      },
+      "revId": "6fc7ae2b94445404b4aa3c20193e460e6dd3311b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_050c3520",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-07T22:52:40Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed.",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 18
+      },
+      "revId": "6fc7ae2b94445404b4aa3c20193e460e6dd3311b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

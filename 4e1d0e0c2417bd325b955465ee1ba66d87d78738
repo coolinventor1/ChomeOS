@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_e0c6c737",
+        "filename": "lib/string.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1165460
+      },
+      "writtenOn": "2016-12-07T23:10:43Z",
+      "side": 1,
+      "message": "sysfs_streq returns true when item is equal to str, so here shouldn\u0027t be a NOT.",
+      "range": {
+        "startLine": 677,
+        "startChar": 6,
+        "endLine": 677,
+        "endChar": 7
+      },
+      "revId": "4e1d0e0c2417bd325b955465ee1ba66d87d78738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

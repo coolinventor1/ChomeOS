@@ -924,7 +924,9 @@ static int spi_transfer_one_message(struct spi_master *master,
 	unsigned long ms = 1;
 	struct spi_statistics *statm = &master->statistics;
 	struct spi_statistics *stats = &msg->spi->statistics;
+	unsigned long flags;
 
+	local_irq_save(flags);
 	spi_set_cs(msg->spi, true);
 
 	SPI_STATISTICS_INCREMENT_FIELD(statm, messages);
@@ -998,6 +1000,7 @@ static int spi_transfer_one_message(struct spi_master *master,
 	}
 
 out:
+	local_irq_restore(flags);
 	if (ret != 0 || !keep_cs)
 		spi_set_cs(msg->spi, false);
 

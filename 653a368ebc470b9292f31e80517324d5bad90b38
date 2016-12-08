@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_31145008",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-08T07:44:12Z",
+      "side": 1,
+      "message": "Oops, I was wrong and the schematics is right. From the silk-screen of the touch screen IC, it\u0027s the ekth3910AY.\nWhen I asked OEM, they confirmed bob uses the same tp and ts as minnie.\nThe rk3288-veyron-minnie.dts also use ekth3500, so I *thought* bob use ekth3500 too.\n\nWhile as the issue https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d39123#c8, minnie uses ekth3900 actually.\nBut the drivers/input/touchscreen/elants_i2c.c driver compatible only has \"elan,ekth3500\". So I think ekth3500 and ekth3900, ekth3910 share the same driver.",
+      "parentUuid": "ed27f748_af22fb15",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_d454b143",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
         "patchSetId": 5

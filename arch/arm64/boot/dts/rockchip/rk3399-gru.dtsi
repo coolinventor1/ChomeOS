@@ -976,10 +976,26 @@ ap_i2c_audio: &i2c8 {
 
 &usb_host1_ehci {
 	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	mvl_bt2: bt@1 {
+		compatible = "usb1286,204e";
+		reg = <1>;
+		marvell,wakeup-pin = <13>;
+	};
 };
 
 &usb_host1_ohci {
 	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	mvl_bt1: bt@1 {
+		compatible = "usb1286,204e";
+		reg = <1>;
+		marvell,wakeup-pin = <13>;
+	};
 };
 
 &usbdrd3_0 {

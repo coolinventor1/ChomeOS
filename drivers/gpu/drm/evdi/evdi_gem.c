@@ -117,6 +117,12 @@ static int evdi_gem_get_pages(struct evdi_gem_object *obj, gfp_t gfpmask)
 
 	obj->pages = pages;
 
+#if defined(CONFIG_X86)
+	int page_count;
+	page_count = obj->base.size / PAGE_SIZE;
+	drm_clflush_pages(obj->pages, page_count);
+#endif
+
 	return 0;
 }
 

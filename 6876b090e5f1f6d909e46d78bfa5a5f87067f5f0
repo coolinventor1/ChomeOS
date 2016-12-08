@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_0c6bfd2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T02:47:26Z",
+      "side": 1,
+      "message": "\"flush physical pages after allocating\"\n\nThis is not just a problem at suspend/resume, but for any allocation. However it\u0027s more likely to show during suspend/resume.",
+      "revId": "6876b090e5f1f6d909e46d78bfa5a5f87067f5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_cc4d05e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-08T02:47:26Z",
+      "side": 1,
+      "message": "\"udl_gem_get_pages gets pages which are potentially in CPU cache with stale contents. This memory incoherency causes corruption... \"",
+      "revId": "6876b090e5f1f6d909e46d78bfa5a5f87067f5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

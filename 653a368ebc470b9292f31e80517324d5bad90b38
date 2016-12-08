@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_b15160f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-08T08:20:31Z",
+      "side": 1,
+      "message": "That\u0027s caused by the hardware MOS chip issue.",
+      "parentUuid": "ed27f748_2c99190c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_ec9241e7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
         "patchSetId": 5

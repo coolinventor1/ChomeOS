@@ -307,6 +307,7 @@ static const struct usb_device_id blacklist_table[] = {
 	/* Marvell Bluetooth devices */
 	{ USB_DEVICE(0x1286, 0x2044), .driver_info = BTUSB_MARVELL },
 	{ USB_DEVICE(0x1286, 0x2046), .driver_info = BTUSB_MARVELL },
+	{ USB_DEVICE(0x1286, 0x204e), .driver_info = BTUSB_MARVELL },
 
 	/* Intel Bluetooth devices */
 	{ USB_DEVICE(0x8087, 0x07da), .driver_info = BTUSB_CSR },
@@ -2715,6 +2716,51 @@ static int btusb_bcm_set_diag(struct hci_dev *hdev, bool enable)
 }
 #endif
 
+/* Configure an out-of-band gpio as wake-up pin, if specified in device tree */
+static void marvell_config_oob_wake(struct hci_dev *hdev)
+{
+	struct sk_buff *skb;
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	struct device *dev = &data->udev->dev;
+	int ret;
+	u32 pin;
+
+	/*
+	 * Vendor specific debug command to configure a GPIO as wake-up pin.
+	 * Here is the composition (AFAIU):
+	 * cmd[0..1] is opcode [cpu_to_le16(hci_opcode_pack(0x3F, 0x59)]
+	 * cmd[2] is parameter length [for parameters that follow]
+	 * cmd[3] is the GPIO pin number for wake (platform specific property)
+	 * cmd[4] is the time period (1 ms here) to assert the wake pin
+	 */
+	u8 cmd[] = {0x59, 0xFC, 0x02, 0x00, 0x01};
+
+	if (!of_device_is_compatible(dev->of_node, "usb1286,204e") ||
+	    of_property_read_u32(dev->of_node, "marvell,wakeup-pin", &pin))
+		return;
+
+	if (pin > 27) {
+		bt_dev_err(hdev, "No oob wake-on-bt (invalid wake-up pin)\n");
+		return;
+	}
+	cmd[3] = pin;
+
+	skb = bt_skb_alloc(sizeof(cmd), GFP_KERNEL);
+	if (!skb) {
+		bt_dev_err(hdev, "No oob wake-on-bt (no memory)\n");
+		return;
+	}
+
+	memcpy(skb_put(skb, sizeof(cmd)), cmd, sizeof(cmd));
+	hci_skb_pkt_type(skb) = HCI_COMMAND_PKT;
+
+	ret = btusb_send_frame(hdev, skb);
+	if (ret) {
+		kfree_skb(skb);
+		bt_dev_err(hdev, "No oob wake-on-bt (configuration failed)\n");
+	}
+}
+
 static int btusb_probe(struct usb_interface *intf,
 		       const struct usb_device_id *id)
 {
@@ -2885,8 +2931,10 @@ static int btusb_probe(struct usb_interface *intf,
 		set_bit(HCI_QUIRK_NON_PERSISTENT_DIAG, &hdev->quirks);
 	}
 
-	if (id->driver_info & BTUSB_MARVELL)
+	if (id->driver_info & BTUSB_MARVELL) {
 		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
+		marvell_config_oob_wake(hdev);
+	}
 
 	if (id->driver_info & BTUSB_SWAVE) {
 		set_bit(HCI_QUIRK_FIXUP_INQUIRY_MODE, &hdev->quirks);

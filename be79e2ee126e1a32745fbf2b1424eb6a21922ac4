@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_8c02ad6f",
+        "filename": "drivers/gpu/drm/evdi/evdi_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2016-12-08T02:44:39Z",
+      "side": 1,
+      "message": "does this not raise a compiler warning? I thought it still needs to be declared at the beginning of the function",
+      "revId": "be79e2ee126e1a32745fbf2b1424eb6a21922ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

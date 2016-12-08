@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_265298fa",
+        "filename": "drivers/net/phy/ar40xx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2016-12-08T00:44:48Z",
+      "side": 1,
+      "message": "We just remove it in:\nhttps://chromium-review.googlesource.com/#/c/417131/2/drivers/net/phy/ar40xx.c\nPlease rebase",
+      "revId": "93f5c6ab9e49b23bdc4d6bfde710665f18bbbee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

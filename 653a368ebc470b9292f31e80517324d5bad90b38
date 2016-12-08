@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_91f9bcd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-08T03:31:16Z",
+      "side": 1,
+      "message": "The next build will change to high active. So only rev0 is low active.",
+      "parentUuid": "ed27f748_2c99190c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_ec9241e7",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2016-12-08T03:09:55Z",
       "side": 1,
       "message": "Do we know this is supposed to change on a future rev? Otherwise, it should be in the main -gru-bob.dtsi.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db4bb48_91109c39",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-08T03:31:16Z",
+      "side": 1,
+      "message": "Yes, I think this is a mistake. So this is not in -gru-bob.dtsi",
+      "parentUuid": "ed27f748_ec9241e7",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8db4bb48_710a5802",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-08T03:31:16Z",
+      "side": 1,
+      "message": "As from OEM, the ts is the same as minnie, that is ekth3500.",
+      "parentUuid": "ed27f748_345ac59b",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_d454b143",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2016-12-08T03:09:55Z",
       "side": 1,
       "message": "I couldn\u0027t find this anywhere. I\u0027ll presume you know what you\u0027re doing.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "653a368ebc470b9292f31e80517324d5bad90b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db4bb48_510754f8",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1111429
+      },
+      "writtenOn": "2016-12-08T03:31:16Z",
+      "side": 1,
+      "message": "As from OEM, the tp is the same as minnie too, that is ekth3000",
+      "parentUuid": "ed27f748_d454b143",
       "range": {
         "startLine": 90,
         "startChar": 21,

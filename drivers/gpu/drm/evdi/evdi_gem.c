@@ -107,6 +107,7 @@ int evdi_gem_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 static int evdi_gem_get_pages(struct evdi_gem_object *obj, gfp_t gfpmask)
 {
 	struct page **pages;
+	int page_count;
 
 	if (obj->pages)
 		return 0;
@@ -116,6 +117,9 @@ static int evdi_gem_get_pages(struct evdi_gem_object *obj, gfp_t gfpmask)
 		return PTR_ERR(pages);
 
 	obj->pages = pages;
+
+	page_count = obj->base.size / PAGE_SIZE;
+	drm_clflush_pages(obj->pages, page_count);
 
 	return 0;
 }

@@ -134,6 +134,8 @@ static int cros_ec_rtc_set_time(struct device *dev, struct rtc_time *tm)
 		return ret;
 	}
 
+	dev_info(dev, "RTC: Set to 0x%x (%d.00 s).\n", (u32)time, (u32)time);
+
 	return 0;
 }
 
@@ -216,6 +218,13 @@ static int cros_ec_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 		return ret;
 	}
 
+	if (alarm_offset != EC_RTC_ALARM_CLEAR) {
+		dev_info(dev, "RTC: 0x%x (%d.00 s).\n", current_time,
+			 current_time);
+		dev_info(dev, "Alarm set to go off in %d secs.\n",
+			 alarm_offset);
+	}
+
 	return 0;
 }
 
@@ -277,6 +286,13 @@ static int cros_ec_rtc_alarm_irq_enable(struct device *dev,
 			dev_err(dev, "error disabling alarm: %d\n", ret);
 			return ret;
 		}
+	}
+
+	if (alarm_offset != EC_RTC_ALARM_CLEAR) {
+		dev_info(dev, "RTC: 0x%x (%d.00 s).\n", current_time,
+			 current_time);
+		dev_info(dev, "Alarm set to go off in %d secs.\n",
+			 alarm_offset);
 	}
 
 	return 0;

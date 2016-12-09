@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd6cf3ba_f32d90bf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "why the \u0027!\u0027 ?",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 7
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_733500ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "This is overkill - we really only need to ensure that there is no active modeset *on cursor\u0027s CRTC*.",
+      "range": {
+        "startLine": 251,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_332b8893",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "Need to get the crtcs first before setting priv globals.",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 40
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_f3fbd003",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "This is redundant w/ private.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_d3f6d41e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "state \u003d drm_atomic_state_alloc(plane-\u003edev);\n\tif (!state)\n\t\treturn -ENOMEM;",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_13f12c25",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "Move this check to a helper in mtk_drm_drv.c.\nMaybe something like:\n\nvoid mtk_atomic_state_flush_for_cursor(\n    struct drm_atomic_state *state);",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_33ee2842",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary.\nThese will always be mtk [cursor] planes, and they will always have atomic_check() defined.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_73e8a033",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "Move this lock outside the if (enabled).",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 32
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_9319bc96",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "Where do we free the old framebuffer when disabling/changing the cursor?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 52
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_135a0c6d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-09T16:44:22Z",
+      "side": 1,
+      "message": "Please move all of this stuff back into mtk_drm_crtc.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "ced85fa72b32ce7f248523970abcc7dc88c8bb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

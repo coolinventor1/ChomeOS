@@ -14,6 +14,7 @@
 
 #include <drm/drmP.h>
 #include <drm/drm_crtc_helper.h>
+#include <linux/debugfs.h>
 
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_psr.h"
@@ -35,6 +36,10 @@ struct psr_drv {
 	enum psr_state		state;
 
 	struct delayed_work	flush_work;
+
+	char			debugfs_name[64];
+	bool			debugfs_switch;
+	struct dentry		*debugfs;
 
 	void (*set)(struct drm_encoder *encoder, bool enable);
 };
@@ -92,6 +97,10 @@ static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 		psr->state = state;
 		return;
 	}
+
+	/* If we've disabled psr via debugfs, never enable it */
+	if (!psr->debugfs_switch && state == PSR_ENABLE)
+		return;
 
 	psr->state = state;
 
@@ -245,6 +254,7 @@ int rockchip_drm_psr_register(struct drm_encoder *encoder,
 	mutex_init(&psr->lock);
 
 	psr->active = true;
+	psr->debugfs_switch = true;
 	psr->state = PSR_DISABLE;
 	psr->encoder = encoder;
 	psr->set = psr_set;
@@ -252,6 +262,11 @@ int rockchip_drm_psr_register(struct drm_encoder *encoder,
 	mutex_lock(&drm_drv->psr_list_lock);
 	list_add_tail(&psr->list, &drm_drv->psr_list);
 	mutex_unlock(&drm_drv->psr_list_lock);
+
+	snprintf(psr->debugfs_name, sizeof(psr->debugfs_name), "%s_psr_enable",
+		 encoder->name);
+	psr->debugfs = debugfs_create_bool(psr->debugfs_name, S_IRUGO | S_IWUSR,
+					   NULL, &psr->debugfs_switch);
 
 	return 0;
 }
@@ -272,6 +287,9 @@ void rockchip_drm_psr_unregister(struct drm_encoder *encoder)
 
 	mutex_lock(&drm_drv->psr_list_lock);
 	list_for_each_entry_safe(psr, n, &drm_drv->psr_list, list) {
+		debugfs_remove(psr->debugfs); /* safe with NULL arg */
+		psr->debugfs = NULL;
+
 		if (psr->encoder == encoder) {
 			cancel_delayed_work_sync(&psr->flush_work);
 			list_del(&psr->list);

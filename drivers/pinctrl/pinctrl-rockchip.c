@@ -2523,9 +2523,16 @@ static void rockchip_irq_resume(struct irq_data *d)
 {
 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
 	struct rockchip_pin_bank *bank = gc->private;
+	unsigned long pend;
+	int bit;
 
 	clk_enable(bank->clk);
 	irq_reg_writel(gc, bank->saved_masks, GPIO_INTMASK);
+
+	pend = readl_relaxed(bank->reg_base + GPIO_INT_STATUS);
+	for_each_set_bit(bit, &pend, sizeof(pend) * 8)
+		pr_info("pending wakeup irq: %s %d\n", bank->name, bit);
+
 	clk_disable(bank->clk);
 }
 

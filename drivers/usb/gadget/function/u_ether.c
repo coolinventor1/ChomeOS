@@ -741,6 +741,7 @@ static netdev_tx_t eth_start_xmit(struct sk_buff *skb,
 
 	req->length = length;
 
+<<<<<<< HEAD   (6f9fac Revert "FROMLIST: PM / sleep: don't suspend parent when asyn)
 	/* throttle highspeed IRQ rate back slightly */
 	if (gadget_is_dualspeed(dev->gadget) &&
 			 (dev->gadget->speed == USB_SPEED_HIGH)) {
@@ -755,6 +756,8 @@ static netdev_tx_t eth_start_xmit(struct sk_buff *skb,
 		req->no_interrupt = 0;
 	}
 
+=======
+>>>>>>> BRANCH (90a6dd CHROMIUM: Revert "ASoC: Intel: Skylake: Fix error return cod)
 	retval = usb_ep_queue(in, req, GFP_ATOMIC);
 	switch (retval) {
 	default:

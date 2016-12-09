@@ -147,7 +147,11 @@ static int crb_send(struct tpm_chip *chip, u8 *buf, size_t len)
 	 */
 	iowrite32(0, &priv->cca->cancel);
 
+<<<<<<< HEAD   (6f9fac Revert "FROMLIST: PM / sleep: don't suspend parent when asyn)
 	if (len > ioread32(&priv->cca->cmd_size)) {
+=======
+	if (len > le32_to_cpu(ioread32(&priv->cca->cmd_size))) {
+>>>>>>> BRANCH (90a6dd CHROMIUM: Revert "ASoC: Intel: Skylake: Fix error return cod)
 		dev_err(&chip->dev,
 			"invalid command count value %x %zx\n",
 			(unsigned int) len,

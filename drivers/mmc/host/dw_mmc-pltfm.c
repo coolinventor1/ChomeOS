@@ -46,11 +46,17 @@ int dw_mci_pltfm_register(struct platform_device *pdev,
 	host->pdata = pdev->dev.platform_data;
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+<<<<<<< HEAD   (6f9fac Revert "FROMLIST: PM / sleep: don't suspend parent when asyn)
 	/* Get registers' physical base address */
 	host->phy_regs = regs->start;
+=======
+>>>>>>> BRANCH (90a6dd CHROMIUM: Revert "ASoC: Intel: Skylake: Fix error return cod)
 	host->regs = devm_ioremap_resource(&pdev->dev, regs);
 	if (IS_ERR(host->regs))
 		return PTR_ERR(host->regs);
+
+	/* Get registers' physical base address */
+	host->phy_regs = regs->start;
 
 	platform_set_drvdata(pdev, host);
 	return dw_mci_probe(host);

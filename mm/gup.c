@@ -362,7 +362,11 @@ static int faultin_page(struct task_struct *tsk, struct vm_area_struct *vma,
 	 * reCOWed by userspace write).
 	 */
 	if ((ret & VM_FAULT_WRITE) && !(vma->vm_flags & VM_WRITE))
+<<<<<<< HEAD   (6f9fac Revert "FROMLIST: PM / sleep: don't suspend parent when asyn)
 		*flags |= FOLL_COW;
+=======
+	        *flags |= FOLL_COW;
+>>>>>>> BRANCH (90a6dd CHROMIUM: Revert "ASoC: Intel: Skylake: Fix error return cod)
 	return 0;
 }
 

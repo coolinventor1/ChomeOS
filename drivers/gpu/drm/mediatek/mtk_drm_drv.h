@@ -64,7 +64,8 @@ struct mtk_drm_private {
 		/* lock for unreference list */
 		spinlock_t		lock;
 	} unreference;
-
+	/* lock for display hw access */
+	struct mutex hw_lock;
 	bool dma_parms_allocated;
 };
 

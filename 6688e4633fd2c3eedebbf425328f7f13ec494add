@@ -124,6 +124,24 @@
       "revId": "6688e4633fd2c3eedebbf425328f7f13ec494add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_96ae92c9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-09T08:49:10Z",
+      "side": 1,
+      "message": "Okay, I think that everything is addressed in the latest patch.",
+      "parentUuid": "ed27f748_eeca4306",
+      "revId": "6688e4633fd2c3eedebbf425328f7f13ec494add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

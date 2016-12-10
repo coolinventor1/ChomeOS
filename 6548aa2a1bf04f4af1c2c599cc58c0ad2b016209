@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_a50f0919",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-10T05:37:05Z",
+      "side": 1,
+      "message": "if you\u0027re operating on crtcs, you need to own modeset locks I think",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_85140d2a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-10T05:37:05Z",
+      "side": 1,
+      "message": "why do you lock this mutex even for cases where you don\u0027t need it (for example if the vblank is too short)?",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

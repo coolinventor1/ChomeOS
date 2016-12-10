@@ -22,6 +22,30 @@
       "revId": "c3bb7fa1cf1859f0fa6889a637e0862e27767e4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_efd850db",
+        "filename": "drivers/usb/typec/tcpm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-10T00:26:52Z",
+      "side": 1,
+      "message": "Agreed, makes sense.",
+      "parentUuid": "1a280382_cc200260",
+      "range": {
+        "startLine": 1792,
+        "startChar": 2,
+        "endLine": 1792,
+        "endChar": 10
+      },
+      "revId": "c3bb7fa1cf1859f0fa6889a637e0862e27767e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

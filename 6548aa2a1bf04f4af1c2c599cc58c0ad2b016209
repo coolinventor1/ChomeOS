@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a280382_4532a5b8",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-10T10:46:58Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll fix this tomorrow. I\u0027ll be locking the drm_crtc:mutex (which is a struct drm_modeset_lock). If that\u0027s the wrong lock, please say so.",
+      "parentUuid": "1a280382_a50f0919",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_85140d2a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 36
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-10T05:37:05Z",
       "side": 1,
       "message": "why do you lock this mutex even for cases where you don\u0027t need it (for example if the vblank is too short)?",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_652da15a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-10T10:46:58Z",
+      "side": 1,
+      "message": "We might not need to lock the mutex at all, either. I need to think about it. Disabling dmc should force us into the suspend frequency (the higher frequency). At this point, it\u0027s either fine for the dmc to change frequency, or we won\u0027t be changing frequency at all until another display state change happens.",
+      "parentUuid": "1a280382_85140d2a",
       "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

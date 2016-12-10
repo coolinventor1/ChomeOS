@@ -22,6 +22,30 @@
       "revId": "aba508594cbd4e36fe43327bc4bce2472c4421c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_85e76dcb",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-10T02:58:59Z",
+      "side": 1,
+      "message": "The I2C framework doesn\u0027t actually like you using multiple compatible strings, at least if you want to use the driver as a module. (Works fine built-in.)\n\nSo I could be fine either way, but if we add both, we\u0027d want to patch the I2C core framework and module loader.",
+      "parentUuid": "cd6cf3ba_93429c5e",
+      "range": {
+        "startLine": 75,
+        "startChar": 29,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "aba508594cbd4e36fe43327bc4bce2472c4421c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

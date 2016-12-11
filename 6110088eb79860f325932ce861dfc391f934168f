@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_c0332306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-11T18:06:12Z",
+      "side": 1,
+      "message": "gerrit specifies that comma _and_ space must separate multiple values. No idea if that is mandatory, though.",
+      "revId": "6110088eb79860f325932ce861dfc391f934168f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

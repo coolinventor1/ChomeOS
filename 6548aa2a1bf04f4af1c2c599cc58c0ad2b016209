@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "1a280382_c190c42f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-12T20:39:12Z",
+      "side": 1,
+      "message": "The drm_atomic_commit function make have the modeset locks acquired. We could make it such that the async functionality will have the modeset locks, though.",
+      "parentUuid": "1a280382_00080b4a",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_85140d2a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 36

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_e06e1fab",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-12T04:31:12Z",
+      "side": 1,
+      "message": "This only detects source change if multiple OUPUT buffers are queued. It does not catch the source change in the following scenario:\n\n  - OUPUT buffers for jpeg1 queued\n  - OUTPUT queue STREAMON\n  - userspace creates CAPTURE buffers \n  - CAPTURE buffers queues\n  - CAPTURE queue STREAMON\n  - decode\n  - OUTPUT queue STREAMOFF\n  - userspace recreates OUTPUT buffers for jpeg2\n  - OUTPUT buffers for jpeg2 queued\n  - OUTPUT queue STREAMON\n\nIn the above sequence if jpeg2\u0027s decoded size is larger than jpeg1 the function fails to detect that the existing CAPTURE buffers are not big enough to hold the decoded data.\n\nA possible fix is to pass *dst_buf to mtk_jpeg_check_resolution_change(), and check in the function that all the dst_buf planes are large enough to hold the decoded data.",
+      "range": {
+        "startLine": 826,
+        "startChar": 1,
+        "endLine": 826,
+        "endChar": 69
+      },
+      "revId": "02a6d28c35ecdd7d0de7633b0aa554fedf2378d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

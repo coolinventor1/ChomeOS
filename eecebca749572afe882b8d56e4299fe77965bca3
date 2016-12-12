@@ -16,6 +16,24 @@
       "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_562c7207",
+        "filename": "drivers/regulator/acpi_regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-12-12T17:46:05Z",
+      "side": 1,
+      "message": "My initial plan was to collapse OF and ACPI parsing into a single function, but I did not go with that for two reasons:\n1. There are lot more constraints that are currently being processed under OF - https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.4/drivers/regulator/of_regulator.c\n\nregulator_states, active discharge, system load, etc. which I was not very sure about how they would be mapped to ACPI regulators. Basically, at the moment, ACPI regulators are limited to only one single type of fixed-voltage GPIO regulator. If we are pretty sure that the parameters would be exactly the same and parsing would remain the same, I can work on moving of_regulator.c to device_regulator.c with generic parsing for ACPI as well as OF.\n\n2. Original author of fixed regulators went down this path of keeping separate parsing for ACPI and so I did not deviate much. :)\n\nThoughts?",
+      "parentUuid": "1a280382_9b234e70",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

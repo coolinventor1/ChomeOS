@@ -46,6 +46,30 @@
       "revId": "02a6d28c35ecdd7d0de7633b0aa554fedf2378d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_9348dc2f",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1129504
+      },
+      "writtenOn": "2016-12-12T05:42:13Z",
+      "side": 1,
+      "message": "According to your patch, the root cause is that the resolution change check is not sufficient. The decoded size may be different even the picture width and height are the same. Please let me know if my understanding is incorrect.",
+      "parentUuid": "cd6cf3ba_f32e7052",
+      "range": {
+        "startLine": 826,
+        "startChar": 1,
+        "endLine": 826,
+        "endChar": 69
+      },
+      "revId": "02a6d28c35ecdd7d0de7633b0aa554fedf2378d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

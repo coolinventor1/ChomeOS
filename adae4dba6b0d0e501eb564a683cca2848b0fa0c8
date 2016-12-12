@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd6cf3ba_b3b158e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-12T07:36:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this flush the current pending work, not the one that was given as argument (and which was just allocated by the caller)?",
+      "revId": "adae4dba6b0d0e501eb564a683cca2848b0fa0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_93ac5c87",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-12T07:36:07Z",
+      "side": 1,
+      "message": "Why do we need this state?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "adae4dba6b0d0e501eb564a683cca2848b0fa0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

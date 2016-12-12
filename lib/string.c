@@ -630,6 +630,7 @@ bool sysfs_streq(const char *s1, const char *s2)
 }
 EXPORT_SYMBOL(sysfs_streq);
 
+<<<<<<< HEAD   (10c02d Revert "FROMLIST: PM / sleep: don't suspend parent when asyn)
 /**
  * match_string - matches given string in an array
  * @array:	array of strings
@@ -656,6 +657,8 @@ int match_string(const char * const *array, size_t n, const char *string)
 }
 EXPORT_SYMBOL(match_string);
 
+=======
+>>>>>>> BRANCH (90a6dd CHROMIUM: Revert "ASoC: Intel: Skylake: Fix error return cod)
 #ifndef __HAVE_ARCH_MEMSET
 /**
  * memset - Fill a region of memory with the given value

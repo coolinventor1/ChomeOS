@@ -34,6 +34,80 @@
       "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_814f5caf",
+        "filename": "drivers/regulator/acpi_regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-12T21:20:37Z",
+      "side": 1,
+      "message": "ERR_PTR(-ENOMEM)",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_01ec8c49",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-12T21:20:37Z",
+      "side": 1,
+      "message": "Assign this to the local variable first and check for errors on that.",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_6154703f",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-12T21:20:37Z",
+      "side": 1,
+      "message": "IS_ERR(config-\u003einit_data)",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a280382_21566846",
+        "filename": "include/linux/regulator/acpi_regulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-12T21:20:37Z",
+      "side": 1,
+      "message": "ERR_PTR(-ENOMEM)",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

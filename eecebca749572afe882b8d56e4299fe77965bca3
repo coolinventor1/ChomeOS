@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1a280382_04e49a20",
+        "filename": "drivers/regulator/acpi_regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-12T22:19:34Z",
+      "side": 1,
+      "message": "According to the binding docs (Documentation/devicetree/bindings/regulator/regulator.txt) pretty much all properties that are parsed by of_regulator.c are optional, which means that it is up to the driver to decided which ones are applicable to it. So I think it is fine if ACPI ignores some of them.\n\nAs far as original author path - I think we could do better ;) We might want to change of_get_fixed_voltage_config() to use generic device properties as well, rename it to fixed_voltage_config_from_properties(), and then in reg_fixed_voltage_probe() do:\n\nconfig \u003d dev_get_platdata(dev);\nif (!config)\n        config \u003d fixed_voltage_config_from_properties(dev);\nif (IS_ERR(config))\n        return PTR_ERR(config);",
+      "parentUuid": "cd6cf3ba_562c7207",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_814f5caf",
         "filename": "drivers/regulator/acpi_regulator.c",
         "patchSetId": 2

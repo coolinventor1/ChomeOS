@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_9b234e70",
+        "filename": "drivers/regulator/acpi_regulator.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-12-12T17:32:17Z",
+      "side": 1,
+      "message": "These are generic device properties, i.e. they should work the same for both OF and ACPI cases. Do you think we could collapse OF and ACPI together so that we do not have to maintain property parsing in 2 places?",
+      "revId": "eecebca749572afe882b8d56e4299fe77965bca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -691,9 +691,13 @@ static void mtk_jpeg_buf_queue(struct vb2_buffer *vb)
 	}
 
 	if (ctx->state == MTK_JPEG_INIT) {
+		struct vb2_queue *dst_vq = v4l2_m2m_get_vq(
+			ctx->fh.m2m_ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+
 		mtk_jpeg_queue_src_chg_event(ctx);
 		mtk_jpeg_set_queue_data(ctx, param);
-		ctx->state = MTK_JPEG_RUNNING;
+		ctx->state = vb2_is_streaming(dst_vq) ?
+				MTK_JPEG_SOURCE_CHANGE : MTK_JPEG_RUNNING;
 	}
 end:
 	v4l2_m2m_buf_queue(ctx->fh.m2m_ctx, to_vb2_v4l2_buffer(vb));

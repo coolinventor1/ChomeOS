@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cd6cf3ba_7398a061",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-12T08:31:41Z",
+      "side": 1,
+      "message": "Yes, good catch.  It was like this in Bibby\u0027s original patch, it was this part that used the mtk_atomic_state that was just allocated.\n\nThat would be equivalent to line 864 in https://chromium-review.googlesource.com/#/c/394492/2/drivers/gpu/drm/rockchip/rockchip_drm_vop.c\n\nHowever, mtk does not currently use a single global state, so it isn\u0027t so easy to just flush the current work.  Instead of a bool here, we could keep track of the pending work that should be flushed in this case.\n\nOr maybe, instead of flushing in this case, we can just abort the special handling and go back to plain old drm_atomic_helper_update_plane().",
+      "parentUuid": "cd6cf3ba_b3b158e2",
+      "revId": "adae4dba6b0d0e501eb564a683cca2848b0fa0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd6cf3ba_93ac5c87",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2016-12-12T07:36:07Z",
       "side": 1,
       "message": "Why do we need this state?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "adae4dba6b0d0e501eb564a683cca2848b0fa0c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6cf3ba_539ba45e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-12-12T08:31:41Z",
+      "side": 1,
+      "message": "Good catch.  It was there in Bibby\u0027s original patch, but afaict, it isn\u0027t actually used.",
+      "parentUuid": "cd6cf3ba_93ac5c87",
       "range": {
         "startLine": 46,
         "startChar": 0,

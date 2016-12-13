@@ -51,4 +51,8 @@ regulator_of_get_init_data(struct device *dev,
 }
 #endif
 
+void device_get_regulation_constraints(struct device *dev,
+				struct regulator_init_data *init_data,
+				const struct regulator_desc *desc,
+				struct fwnode_handle *fwnode);
 #endif

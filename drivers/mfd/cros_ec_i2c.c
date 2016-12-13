@@ -117,7 +117,7 @@ static int cros_ec_pkt_xfer_i2c(struct cros_ec_device *ec_dev,
 	case EC_RES_SUCCESS:
 		break;
 	case EC_RES_IN_PROGRESS:
-		ret = -EAGAIN;
+		ret = -EINPROGRESS;
 		dev_dbg(ec_dev->dev, "command 0x%02x in progress\n",
 			msg->command);
 		goto done;

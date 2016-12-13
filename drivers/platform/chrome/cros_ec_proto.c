@@ -142,7 +142,7 @@ int cros_ec_check_result(struct cros_ec_device *ec_dev,
 	case EC_RES_IN_PROGRESS:
 		dev_dbg(ec_dev->dev, "command 0x%02x in progress\n",
 			msg->command);
-		return -EAGAIN;
+		return -EINPROGRESS;
 	default:
 		dev_dbg(ec_dev->dev, "command 0x%02x returned %d\n",
 			msg->command, msg->result);

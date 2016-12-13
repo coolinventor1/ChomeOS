@@ -24,13 +24,16 @@ extern struct regulator_init_data
 extern int of_regulator_match(struct device *dev, struct device_node *node,
 			      struct of_regulator_match *matches,
 			      unsigned int num_matches);
+extern void of_get_regulation_constraints(struct device_node *np,
+				struct regulator_init_data *init_data,
+				const struct regulator_desc *desc);
 #else
 static inline struct regulator_init_data
 	*of_get_regulator_init_data(struct device *dev,
 				    struct device_node *node,
 				    const struct regulator_desc *desc)
 {
-	return NULL;
+	return ERR_PTR(-ENOMEM);
 }
 
 static inline int of_regulator_match(struct device *dev,
@@ -39,6 +42,12 @@ static inline int of_regulator_match(struct device *dev,
 				     unsigned int num_matches)
 {
 	return 0;
+}
+
+void of_get_regulation_constraints(struct device_node *np,
+				struct regulator_init_data *init_data,
+				const struct regulator_desc *desc)
+{
 }
 #endif /* CONFIG_OF */
 

@@ -21,6 +21,9 @@ Optional properties:
 		 platform out of band. During system resume, the irq will be
 		 disabled to make sure unnecessary interrupt is not received.
 
+Also, vendors that use btusb may have additional properties, e.g:
+Documentation/devicetree/bindings/net/marvell-bt-8xxx.txt
+
 Example:
 
 Following example uses irq pin number 3 of gpio0 for out of band wake-on-bt:

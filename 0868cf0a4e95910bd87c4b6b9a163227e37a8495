@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a280382_5d86f069",
+        "filename": "kernel/time/timer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-12-13T19:02:35Z",
+      "side": 1,
+      "message": "One note is that on 3.18 this is actually still \"unsigned long\", so technically the backport should have this.  I doubt it really matters, though...",
+      "range": {
+        "startLine": 1732,
+        "startChar": 1,
+        "endLine": 1732,
+        "endChar": 4
+      },
+      "revId": "0868cf0a4e95910bd87c4b6b9a163227e37a8495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

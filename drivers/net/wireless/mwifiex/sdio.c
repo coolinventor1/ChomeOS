@@ -420,7 +420,7 @@ static int mwifiex_check_winner_status(struct mwifiex_adapter *adapter)
  * This function removes the interface and frees up the card structure.
  */
 static void
-__mwifiex_sdio_remove(struct sdio_func *func)
+mwifiex_sdio_remove(struct sdio_func *func)
 {
 	struct sdio_mmc_card *card;
 	struct mwifiex_adapter *adapter;
@@ -440,6 +440,8 @@ __mwifiex_sdio_remove(struct sdio_func *func)
 	if (!adapter || !adapter->priv_num)
 		return;
 
+	cancel_work_sync(&sdio_work);
+
 	ret = mwifiex_sdio_read_fw_status(adapter, &firmware_stat);
 	if (firmware_stat == FIRMWARE_READY_SDIO && !adapter->mfg_mode) {
 		if (adapter->is_suspended)
@@ -453,13 +455,6 @@ __mwifiex_sdio_remove(struct sdio_func *func)
 	}
 
 	mwifiex_remove_card(adapter);
-}
-
-static void
-mwifiex_sdio_remove(struct sdio_func *func)
-{
-	cancel_work_sync(&sdio_work);
-	__mwifiex_sdio_remove(func);
 }
 
 /*

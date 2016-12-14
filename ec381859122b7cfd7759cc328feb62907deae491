@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba99b795_1fdc5c31",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-14T21:03:31Z",
+      "side": 1,
+      "message": "how do you detect issues if you don\u0027t run that part? Is the answer to make it asynchronous instead?",
+      "revId": "ec381859122b7cfd7759cc328feb62907deae491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "ba99b795_334f543a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-15T01:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a280382_8a4f7138",
+      "revId": "6548aa2a1bf04f4af1c2c599cc58c0ad2b016209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a280382_85140d2a",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 36

@@ -918,6 +918,25 @@ static void vop_wait_for_irq_handler(struct vop *vop)
 	synchronize_irq(vop->irq);
 }
 
+#define PSR_NAG_INTERVAL	(30 * HZ)
+#define PSR_NAG_BURST		10
+
+static void vop_flush_psr(struct vop *vop)
+{
+	static DEFINE_RATELIMIT_STATE(_rs, PSR_NAG_INTERVAL, PSR_NAG_BURST);
+	struct drm_crtc *crtc = &vop->crtc;
+	unsigned long start, delta;
+
+	start = jiffies;
+
+	rockchip_drm_psr_flush(crtc);
+
+	delta = jiffies_to_msecs(jiffies - start);
+	if (delta > 30 && __ratelimit(&_rs))
+		DRM_DEV_INFO(vop->dev, "Detected a slow PSR exit, %ldms\n",
+			     delta);
+}
+
 static int vop_cursor_update(struct drm_plane *plane,
 			     struct drm_crtc *crtc,
 			     struct drm_framebuffer *fb,
@@ -969,7 +988,7 @@ static int vop_cursor_update(struct drm_plane *plane,
 	if (vop->is_enabled) {
 		mutex_lock(&commit->hw_lock);
 
-		rockchip_drm_psr_flush(crtc);
+		vop_flush_psr(vop);
 
 		if (fb)
 			funcs->atomic_update(plane, plane_state);
@@ -1280,7 +1299,7 @@ static void vop_crtc_atomic_flush(struct drm_crtc *crtc,
 static void vop_crtc_atomic_begin(struct drm_crtc *crtc,
 				  struct drm_crtc_state *old_crtc_state)
 {
-	rockchip_drm_psr_flush(crtc);
+	vop_flush_psr(to_vop(crtc));
 }
 
 static const struct drm_crtc_helper_funcs vop_crtc_helper_funcs = {

@@ -34,6 +34,24 @@
       "revId": "7ae858419af784d2970f2913752d94ddb940cfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a3f8799_54d644ad",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-16T04:57:01Z",
+      "side": 1,
+      "message": "as long as you keep dmc out of the fast path (where there are no mode changes)",
+      "parentUuid": "3a3f8799_ee1bdfe6",
+      "revId": "7ae858419af784d2970f2913752d94ddb940cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

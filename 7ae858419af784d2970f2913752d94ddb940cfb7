@@ -16,6 +16,24 @@
       "revId": "7ae858419af784d2970f2913752d94ddb940cfb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a3f8799_ee1bdfe6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-16T02:20:58Z",
+      "side": 1,
+      "message": "I guess we should get rid of active_changed.",
+      "parentUuid": "ba99b795_a1bf7f5c",
+      "revId": "7ae858419af784d2970f2913752d94ddb940cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

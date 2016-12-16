@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba99b795_a1bf7f5c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-16T00:46:07Z",
+      "side": 1,
+      "message": "what about the following scenario:\n- we have 1 monitor total\n- initially we run with a video mode where vblank is large enough to enable dmc\n- enable dmc\n- we reconfigure the monitor to another mode where the vblank isn\u0027t large enough for dmc\n- since the # of monitors didn\u0027t change, active_changed is false and we are not touching dmc\n- we end up in a case where dmc is enabled but shouldn\u0027t be",
+      "revId": "7ae858419af784d2970f2913752d94ddb940cfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -174,6 +174,7 @@ struct s5p_jpeg_q_data {
 	u32			w;
 	u32			h;
 	u32			size;
+	u32			type;
 };
 
 /**

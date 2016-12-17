@@ -16,6 +16,23 @@
       "revId": "0c0a5674638ebce8dcad4ef234d5d2d5eff979ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a3f8799_4eb5c813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-17T09:19:33Z",
+      "side": 1,
+      "message": "Can you pick it directly from upstream and use the common tags ?",
+      "revId": "0c0a5674638ebce8dcad4ef234d5d2d5eff979ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

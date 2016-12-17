@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a3f8799_0ea3c0e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-12-17T09:18:37Z",
+      "side": 1,
+      "message": "Should add UPSTREAM: here.",
+      "revId": "0c0a5674638ebce8dcad4ef234d5d2d5eff979ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

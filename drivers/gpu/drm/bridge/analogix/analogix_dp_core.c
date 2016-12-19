@@ -956,7 +956,6 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 		dev_err(dp->dev, "unable to do link train, ret=%d\n", ret);
 		return ret;
 	}
-
 	analogix_dp_enable_scramble(dp, 1);
 	analogix_dp_enable_rx_to_enhanced_mode(dp, 1);
 	analogix_dp_enable_enhanced_mode(dp, 1);
@@ -1411,7 +1410,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
 				       struct drm_dp_aux_msg *msg)
 {
 	struct analogix_dp_device *dp = to_dp(aux);
-
 	return analogix_dp_transfer(dp, msg);
 }
 

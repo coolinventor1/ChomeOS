@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_5b18638d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "We can\u0027t let the conversion function convert the type. This is mainly because we have to pass the actual buf type to s5p_jpeg_s_fmt so that it can assign the actual buf type to struct vb2_queue and struct s5p_queue_data around line 1471 below. If we don\u0027t do this then subsequent REQBUF ioctl will fail because it\u0027ll find that the requested mplane buf type does not match the type set in the vb2_queue (which is splane if we convert the type in the conversion function).",
+      "parentUuid": "d79ba631_5b44e394",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_fb8b6fad",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-20T09:12:23Z",
       "side": 1,
       "message": "Since these are called directly with userspace-provided arguments, we should verify that.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_bb37270c",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "Actually I should remove this comment. It\u0027s totally valid for userspace to ask for a mplane pixel format. The driver should be able to handle that and reply that it only uses splane pixel format.\n\nIf userspace asks for a mplane pixel format and fills in data for multiple planes, v4l2_format_pixmp_to_pix will copy the |pixelformat| and the data of the first plane. This is fine because the driver returns error whenever s5p_jpeg_find_format finds that the |pixelformat| is not supported by the driver, and the partial plane data are never used. s5p_jpeg_find_format is called in try_fmt and s_fmt callbacks to block invalid pixel formats. \n\n(However, I believe try_fmt and s_fmt callbacks should not return error when the requested pixel format is not supported. It should instead return the pixel format that the driver supports.)\n\nAlso, at the places these two functions are called the v4l2 framework has already verified the buffer type for us. So I believe it\u0027s pretty safe to do blind copy in these functions.",
+      "parentUuid": "d79ba631_fb8b6fad",
       "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_5b162375",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "As above, it\u0027s valid for userspace to ask for a mplane pixel format.",
+      "parentUuid": "d79ba631_1b4e5bb3",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_7b499fa9",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2016-12-20T09:12:23Z",
       "side": 1,
       "message": "We should check/set num_planes as well.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_7b1bdf99",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "d79ba631_7b499fa9",
       "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_1b209bc1",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_3b53175a",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_db8eb3c0",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.h",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2016-12-20T09:12:23Z",
       "side": 1,
       "message": "Please update documentation as well.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_fb3dafed",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T12:50:54Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d79ba631_db8eb3c0",
       "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

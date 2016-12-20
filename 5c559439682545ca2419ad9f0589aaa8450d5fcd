@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d79ba631_7b4c3fe3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T07:05:12Z",
+      "side": 1,
+      "message": "Using 1-plane (i.e. non -M suffix) formats in MPLANE API is perfectly fine and a normal use case (https://kernel.org/doc/html/latest/media/uapi/v4l/planar-apis.html#multi-planar-formats). New drivers should be using MPLANE API, even if they don\u0027t support more than 1-plane formats.",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_1b417baa",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T07:05:12Z",
+      "side": 1,
+      "message": "if (V4L2_TYPE_IS_OUTPUT(type)) should cover both cases.",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_3b46b7c3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T07:05:12Z",
+      "side": 1,
+      "message": "s/if (...)/else/",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_db3a3326",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T07:05:12Z",
+      "side": 1,
+      "message": "Should this be CAPTURE_MPLANE?",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_fbb04f8f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T07:05:12Z",
+      "side": 1,
+      "message": "Could we unify implementations of *_mplane functions with splane ones please? The only difference should be how we handle ioctl structures, otherwise all calculations and logic should be the same code.\n\nOne idea could be to have a common function that takes mplane structures, and from the splane version convert splane structures to mplane and back, while calling the mplane version to do the actual work.",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

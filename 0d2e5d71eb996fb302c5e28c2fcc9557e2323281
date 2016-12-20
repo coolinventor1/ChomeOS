@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b731d218_099a2a57",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-12-20T20:35:15Z",
+      "side": 1,
+      "message": "check for zero?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "0d2e5d71eb996fb302c5e28c2fcc9557e2323281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_69af767d",
+        "filename": "drivers/cpufreq/cpu-boost.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2016-12-20T20:35:15Z",
+      "side": 1,
+      "message": "nit: typo -- should be \"short\" I think?",
+      "range": {
+        "startLine": 254,
+        "startChar": 38,
+        "endLine": 254,
+        "endChar": 42
+      },
+      "revId": "0d2e5d71eb996fb302c5e28c2fcc9557e2323281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

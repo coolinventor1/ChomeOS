@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b731d218_eca4348f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-12-20T20:38:57Z",
+      "side": 1,
+      "message": "Really? You\u0027re working hard to invalidate my verification scripts :)\n\nYou know, git cherry-pick has a -x option that will generate this line for you.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "f8d13d8b5bae9a34b2d9a6405f622797b1c50f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

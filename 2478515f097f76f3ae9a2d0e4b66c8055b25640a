@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d79ba631_5b44e394",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "Nit: perhaps for consistency, types could also be converted (and checked) in the conversion functions?",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_fb8b6fad",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "Since these are called directly with userspace-provided arguments, we should verify that.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_1b4e5bb3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "We should check/set num_planes as well.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_7b499fa9",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "We should check/set num_planes as well.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_3b53175a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2509,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "We could !V4L2_TYPE_IS_OUTPUT here also perhaps.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_db8eb3c0",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-20T09:12:23Z",
+      "side": 1,
+      "message": "Please update documentation as well.",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b731d218_cc78502f",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-20T20:41:59Z",
+      "side": 1,
+      "message": "Why would we try this first unconditionally? Should we maintain the ordering that this was the last thing tried?",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_4950b2d5",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-20T20:41:59Z",
+      "side": 1,
+      "message": "-ENODEV ? We\u0027re not out of memory in this case, right?",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b731d218_ccaa104f",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-20T20:41:59Z",
+      "side": 1,
+      "message": "So what does of_get_regulation_contraints support that device_get_regulation_constrains() doesn\u0027t? shouldn\u0027t the logic in of_get_regulation_constraints be generic? It seems weird that there\u0027s a whole bunch of functionality when of_ is used.",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_5bc94312",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T08:31:26Z",
+      "side": 1,
+      "message": "Rephrased a bit.",
+      "parentUuid": "d79ba631_7b4c3fe3",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_1b417baa",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-12-20T07:05:12Z",
       "side": 1,
       "message": "if (V4L2_TYPE_IS_OUTPUT(type)) should cover both cases.",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_3b81d799",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T08:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_1b417baa",
       "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_db65533a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T08:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_3b46b7c3",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_db3a3326",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_bbbac769",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T08:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_db3a3326",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_fbb04f8f",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
@@ -81,6 +153,24 @@
       "writtenOn": "2016-12-20T07:05:12Z",
       "side": 1,
       "message": "Could we unify implementations of *_mplane functions with splane ones please? The only difference should be how we handle ioctl structures, otherwise all calculations and logic should be the same code.\n\nOne idea could be to have a common function that takes mplane structures, and from the splane version convert splane structures to mplane and back, while calling the mplane version to do the actual work.",
+      "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_7b775ff3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-20T08:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79ba631_fbb04f8f",
       "revId": "5c559439682545ca2419ad9f0589aaa8450d5fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

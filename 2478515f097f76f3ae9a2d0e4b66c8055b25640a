@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "d79ba631_3bf6b7dd",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2016-12-21T06:25:21Z",
+      "side": 1,
+      "message": "True, setting num_planes \u003d 1 when converting back to fmt_pix and relying on find_format should be sufficient. Thanks.",
+      "parentUuid": "d79ba631_bb37270c",
+      "revId": "2478515f097f76f3ae9a2d0e4b66c8055b25640a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d79ba631_1b4e5bb3",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2

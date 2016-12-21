@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f74a6a97_ab5a1537",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-21T15:40:28Z",
+      "side": 1,
+      "message": "OK. I\u0027m not sure why. Just seemed odd.",
+      "parentUuid": "d79ba631_3bcb17b3",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b731d218_4950b2d5",
         "filename": "drivers/regulator/of_regulator.c",
         "patchSetId": 5
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "of_get_regulation_constraints handles two things:\n1. of_map_node callback: I am not sure why but the regulator  descriptor (struct regulator_desc) has an OF specific callback. I thought it wouldn\u0027t make sense to have this in device_get_regulation_constraints since it is independent of OF/ACPI.\n\n2. Suspend state: For the suspend state, the logic seems to read child node of the current OF node. I don\u0027t think such a concept of child node exists on the ACPI side. Since, we are not using this right away, I put it in of_get_regulation_constraints handling and if there is a need on ACPI side then it can be added as a helper in acpi_get_regulation_constraints later.\n\nThoughts?",
       "parentUuid": "b731d218_ccaa104f",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_4b9391ab",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2016-12-21T15:40:28Z",
+      "side": 1,
+      "message": "This is super messy and ugly, but that\u0027s just my opinion. I don\u0027t understand why we\u0027d have that sorta logic baked into of_ specific routines. I would think we\u0027d gather the data and then make decisions. I don\u0027t have many thoughts aside from that it looks/feels bad. But I\u0027m not an expert in this area.",
+      "parentUuid": "d79ba631_9bd90b86",
       "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

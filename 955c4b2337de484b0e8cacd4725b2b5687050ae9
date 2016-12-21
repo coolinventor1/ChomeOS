@@ -140,6 +140,24 @@
       "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d79ba631_1b45fb16",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-12-21T18:10:57Z",
+      "side": 1,
+      "message": "I agree it looks really bad. But there seem to be various assumptions around the parsing part. e.g. of_get_regulation_constraints needs a node parameter, which is passed in from the caller. Now, this node is not necessarily dev-\u003eof_node. Some invocations call into of_get_regulator_init_data with a different node altogether.\n\nOne of the possible ways to handle this could be: add a new parameter in regulator_init_data called \"regulator_initial_mode\" and that would be filled in by device_get_regulation_constraints. Later of_get_regulator_init_data can do the required callback desc-\u003eof_node_map(init_data-\u003eregulator_initial_mode);\n\nFor the second part, I am honestly not sure what the best way to handle is. It seems to be looking up child node, which I believe is very specific to OF. Maybe we could have a device_get_child_by_name, which calls of_get_child_by_name in case of OF, but returns ACPI node in case of ACPI. Will have to chalk out more details if we need to go down that path i.e. how to handle passing of device_node, etc. Thoughts?",
+      "parentUuid": "f74a6a97_4b9391ab",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -41,6 +41,8 @@
 #define SCHEDULE_DELAY		(60 * HZ)
 #define OTG_SCHEDULE_DELAY	(2 * HZ)
 
+struct rockchip_usb2phy;
+
 enum rockchip_usb2phy_port_id {
 	USB2PHY_PORT_OTG,
 	USB2PHY_PORT_HOST,
@@ -153,6 +155,7 @@ struct rockchip_usb2phy_port_cfg {
  * @num_ports: specify how many ports that the phy has.
  * @clkout_ctl: keep on/turn off output clk of phy.
  * @chg_det: charger detection registers.
+ * @phy_tuning: phy default parameters tunning.
  */
 struct rockchip_usb2phy_cfg {
 	unsigned int	reg;
@@ -160,6 +163,7 @@ struct rockchip_usb2phy_cfg {
 	struct usb2phy_reg	clkout_ctl;
 	const struct rockchip_usb2phy_port_cfg	port_cfgs[USB2PHY_NUM_PORTS];
 	const struct rockchip_chg_det_reg	chg_det;
+	int (*phy_tuning)(struct rockchip_usb2phy *);
 };
 
 /**
@@ -1084,6 +1088,12 @@ static int rockchip_usb2phy_probe(struct platform_device *pdev)
 		goto disable_clks;
 	}
 
+	if (rphy->phy_cfg->phy_tuning) {
+		ret = rphy->phy_cfg->phy_tuning(rphy);
+		if (ret)
+			dev_warn(dev, "failed to tuning u2phy\n");
+	}
+
 	index = 0;
 	for_each_available_child_of_node(np, child_np) {
 		struct rockchip_usb2phy_port *rport = &rphy->ports[index];
@@ -1133,6 +1143,41 @@ disable_clks:
 		clk_disable_unprepare(rphy->clk);
 		clk_put(rphy->clk);
 	}
+	return ret;
+}
+
+static int rk3399_usb2phy_tuning(struct rockchip_usb2phy *rphy)
+{
+	int ret = 0;
+
+	if (rphy->phy_cfg->reg == 0xe450) {
+		/*
+		 * Disable u2phy0 bypass ODT compensation,
+		 * and set default driver strength.
+		 */
+		ret |= regmap_write(rphy->grf, 0x4488,
+				    GENMASK(26, 21) | (0x17 << 5));
+		/* Set u2phy0 default bias current tuning reference */
+		ret |= regmap_write(rphy->grf, 0x448c,
+				    GENMASK(20, 18) | 0x0);
+		/* Disable u2phy0 ODT auto refresh bypass */
+		ret |= regmap_write(rphy->grf, 0x448c,
+				    GENMASK(25, 25) | (1 << 9));
+	} else {
+		/*
+		 * Disable u2phy1 bypass ODT compensation,
+		 * and set default driver strength.
+		 */
+		ret |= regmap_write(rphy->grf, 0x4508,
+				    GENMASK(26, 21) | (0x17 << 5));
+		/* Set u2phy1 default bias current tuning reference */
+		ret |= regmap_write(rphy->grf, 0x450c,
+				    GENMASK(20, 18) | 0x0);
+		/* Disable u2phy1 ODT auto refresh bypass */
+		ret |= regmap_write(rphy->grf, 0x450c,
+				    GENMASK(25, 25) | (1 << 9));
+	}
+
 	return ret;
 }
 
@@ -1190,6 +1235,7 @@ static const struct rockchip_usb2phy_cfg rk3399_phy_cfgs[] = {
 			.vdm_src_en	= { 0xe450, 12, 12, 0, 1 },
 			.vdp_src_en	= { 0xe450, 11, 11, 0, 1 },
 		},
+		.phy_tuning	= rk3399_usb2phy_tuning,
 	},
 	{
 		.reg		= 0xe460,
@@ -1213,6 +1259,7 @@ static const struct rockchip_usb2phy_cfg rk3399_phy_cfgs[] = {
 				.utmi_hstdet	= { 0xe2ac, 27, 27, 0, 1 }
 			}
 		},
+		.phy_tuning	= rk3399_usb2phy_tuning,
 	},
 	{ /* sentinel */ }
 };

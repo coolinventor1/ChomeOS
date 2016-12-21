@@ -176,6 +176,24 @@
       "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_b1a1e27d",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-12-21T18:40:39Z",
+      "side": 1,
+      "message": "Do you mean passing fwnode_handle into of_get_regulator_init_data? Or derive fwnode_handle here and pass it into device_get_regulation_constraints?",
+      "parentUuid": "f74a6a97_b63b9888",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "3a3fb5c1fb443e1d61bce92dbb91ba13da242db7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_31bf9293",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3193,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2016-12-21T18:47:37Z",
+      "side": 1,
+      "message": "Oh wow, good catch, I need to move the call to clear_bit(BTUSB_OOB_WAKE_DISABLED) to the top of the btusb_config_oob_wake() function. I\u0027ll send a v4 upstream.",
+      "parentUuid": "d7c9e645_a322806b",
+      "range": {
+        "startLine": 3193,
+        "startChar": 1,
+        "endLine": 3193,
+        "endChar": 64
+      },
+      "revId": "3a3fb5c1fb443e1d61bce92dbb91ba13da242db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

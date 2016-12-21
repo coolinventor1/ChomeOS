@@ -654,6 +654,39 @@ static int analogix_dp_get_max_rx_lane_count(struct analogix_dp_device *dp,
 	return ret;
 }
 
+static int dp_link_power_up(struct analogix_dp_device *dp)
+{
+	u8 value;
+	int err;
+	u8 version;
+
+	drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
+
+	/* DP_SET_POWER register is only available on DPCD v1.1 and later */
+	if (version < 0x11)
+		return 0;
+
+	err = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
+	if (err < 0)
+		return err;
+
+	value &= ~DP_SET_POWER_MASK;
+	value |= DP_SET_POWER_D0;
+
+	err = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
+	if (err < 0)
+		return err;
+
+	/*
+	 * According to the DP 1.1 specification, a "Sink Device must exit the
+	 * power saving state within 1 ms" (Section 2.5.3.1, Table 5-52, "Sink
+	 * Control Field" (register 0x600).
+	 */
+	usleep_range(1000, 2000);
+
+	return 0;
+}
+
 static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 				       u32 max_lanes, u32 max_rate)
 {
@@ -666,6 +699,8 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	 */
 	analogix_dp_reset_macro(dp);
 
+	memset(&dp->link_train, 0, sizeof(dp->link_train));
+
 	/* Initialize by reading RX's DPCD */
 	ret = analogix_dp_get_max_rx_bandwidth(dp, &dp->link_train.link_rate);
 	if (ret) {
@@ -677,6 +712,8 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 		dev_err(dp->dev, "Failed to get max lane count %d\n", ret);
 		return ret;
 	}
+	dp->link_train.lane_count = dp->link_train.lane_count &
+				    DP_MAX_LANE_COUNT_MASK;
 
 	if ((dp->link_train.link_rate != DP_LINK_BW_1_62) &&
 	    (dp->link_train.link_rate != DP_LINK_BW_2_7) &&
@@ -698,8 +735,12 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	if (dp->link_train.link_rate > max_rate)
 		dp->link_train.link_rate = max_rate;
 
-	/* All DP analog module power up */
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
+	ret =dp_link_power_up(dp);
+	if (ret < 0) {
+		dev_err(dp->dev, "failed to power up eDP link: %d\n",
+			ret);
+		return ret;
+	}
 
 	dp->link_train.lt_state = START;
 

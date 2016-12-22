@@ -943,7 +943,7 @@ static int machine_constraints_voltage(struct regulator_dev *rdev,
 				rdev_err(rdev,
 					"failed to apply %d-%duV constraint(%d)\n",
 					target_min, target_max, ret);
-				return ret;
+				//return ret;
 			}
 		}
 	}

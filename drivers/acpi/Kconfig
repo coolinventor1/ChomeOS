@@ -206,6 +206,14 @@ config ACPI_PROCESSOR_IDLE
 	bool
 	select CPU_IDLE
 
+config ACPI_VALIDATE_FREEZE
+	bool
+	default n
+	help
+	  If this option is enabled, CPU is programmed to wake up X seconds
+	  after entering freeze to make sure we enter the least power state.
+	  Otherwise, exits freeze and reports error to userspace.
+
 config ACPI_CPPC_LIB
 	bool
 	depends on ACPI_PROCESSOR

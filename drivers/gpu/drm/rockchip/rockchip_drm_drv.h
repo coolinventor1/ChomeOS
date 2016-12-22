@@ -81,6 +81,9 @@ struct rockchip_drm_private {
 
 	struct rockchip_atomic_commit commit;
 	struct iommu_domain *domain;
+
+	/* protect drm_mm on multi-threads */
+	struct mutex mm_lock;
 	struct drm_mm mm;
 
 	struct list_head psr_list;

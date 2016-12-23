@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f74a6a97_8be8e49b",
+        "filename": "net/socket.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2016-12-23T16:12:53Z",
+      "side": 1,
+      "message": "Should this use sock_do_ioctl() or dev_ifsioc()?  When I look at e.g. SIOCSIFADDR it is using the latter.\n\nThe changelog for commit a2116ed223c88b6c424f42398e54d1607dc785ba seems to have some background on what the difference is.\n\nI would also verify that the data structure passed into the ioctl is identical when compiled for 32bit and 64bit.",
+      "revId": "f062b8b6a693d9a3d7a26d98dada048433d2c9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

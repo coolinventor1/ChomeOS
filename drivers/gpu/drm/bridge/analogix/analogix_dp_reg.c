@@ -119,6 +119,16 @@ void analogix_dp_init_interrupt(struct analogix_dp_device *dp)
 	writel(0x00, dp->reg_base + ANALOGIX_DP_INT_STA_MASK);
 }
 
+void analogix_dp_shutdown(struct analogix_dp_device *dp)
+{
+	u32 reg;
+
+	reg = 0xff;
+
+	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
+	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
+}
+
 void analogix_dp_reset(struct analogix_dp_device *dp)
 {
 	u32 reg;
@@ -321,15 +331,8 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
 		break;
 	case POWER_ALL:
 		if (enable) {
-			reg = DP_PHY_PD | AUX_PD | CH3_PD | CH2_PD |
-				CH1_PD | CH0_PD;
-			writel(reg, dp->reg_base + phy_pd_addr);
+			writel(0xff, dp->reg_base + phy_pd_addr);
 		} else {
-			reg = readl(dp->reg_base + phy_pd_addr);
-			reg &= ~DP_INC_BG;
-			writel(reg, dp->reg_base + phy_pd_addr);
-			usleep_range(10, 15);
-
 			writel(0x00, dp->reg_base + phy_pd_addr);
 		}
 		break;
@@ -1192,7 +1195,7 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 	while (readl(dp->reg_base + ANALOGIX_DP_AUX_CH_CTL_2) & AUX_EN) {
 		if (time_after(jiffies, timeout)) {
 			dev_err(dp->dev, "AUX CH enable timeout!\n");
-			return -ETIMEDOUT;
+			goto aux_error;
 		}
 		usleep_range(25, 100);
 	}
@@ -1202,7 +1205,7 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 	while (!(readl(dp->reg_base + ANALOGIX_DP_INT_STA) & RPLY_RECEIV)) {
 		if (time_after(jiffies, timeout)) {
 			dev_err(dp->dev, "AUX CH cmd reply timeout!\n");
-			return -ETIMEDOUT;
+			goto aux_error;
 		}
 		usleep_range(10, 20);
 	}
@@ -1212,15 +1215,18 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 
 	/* Clear interrupt source for AUX CH access error */
 	reg = readl(dp->reg_base + ANALOGIX_DP_INT_STA);
-	if (reg & AUX_ERR)
+	if (reg & AUX_ERR) {
+		dev_err(dp->dev, "AUX CH error\n");
 		writel(AUX_ERR, dp->reg_base + ANALOGIX_DP_INT_STA);
+		goto aux_error;
+	}
 
 	/* Check AUX CH error access status */
 	reg = readl(dp->reg_base + ANALOGIX_DP_AUX_CH_STA);
 	if ((reg & AUX_STATUS_MASK)) {
 		dev_err(dp->dev, "AUX CH error happened: %d\n\n",
 			reg & AUX_STATUS_MASK);
-		return -EREMOTEIO;
+		goto aux_error;
 	}
 
 	if (msg->request & DP_AUX_I2C_READ) {
@@ -1246,4 +1252,12 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 		msg->reply = DP_AUX_NATIVE_REPLY_ACK;
 
 	return num_transferred > 0 ? num_transferred : -EBUSY;
+
+aux_error:
+	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, true);
+	usleep_range(20, 25);
+	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, false);
+	/* if aux err happen, reset aux */
+	analogix_dp_init_aux(dp);
+	return -EREMOTEIO;
 }

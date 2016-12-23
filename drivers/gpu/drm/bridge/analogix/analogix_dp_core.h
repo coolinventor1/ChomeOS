@@ -164,6 +164,7 @@ struct analogix_dp_device {
 	struct drm_bridge	*bridge;
 	struct drm_dp_aux       aux;
 	struct clk		*clock;
+	struct clk		*pclk;
 	unsigned int		irq;
 	void __iomem		*reg_base;
 
@@ -176,6 +177,7 @@ struct analogix_dp_device {
 	bool			psr_enable;
 	bool			fast_train_support;
 
+	struct mutex		dp_lock;
 	struct mutex		panel_lock;
 	bool			panel_is_modeset;
 
@@ -260,5 +262,8 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 int analogix_dp_wait_hw_lt_done(struct analogix_dp_device *dp);
 void analogix_dp_hw_link_training_en(struct analogix_dp_device *dp);
 int analogix_dp_get_hw_lt_status(struct analogix_dp_device *dp);
-
+void analogix_dp_shutdown(struct analogix_dp_device *dp);
+int analogix_dp_write_byte_to_dpcd(struct analogix_dp_device *dp,
+				   unsigned int reg_addr,
+				   unsigned char data);
 #endif /* _ANALOGIX_DP_CORE_H */

@@ -229,6 +229,16 @@
 	status = "okay";
 	vmmc-supply = <&vcc33_sys>;
 	vqmmc-supply = <&vcc18_wl>;
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	btmrvl: btmrvl@2 {
+		compatible = "marvell,sd8897-bt";
+		reg = <2>;
+		marvell,wakeup-pin = /bits/ 16 <13>;
+		marvell,wakeup-gap-ms = /bits/ 16 <0x64>;
+	};
 };
 
 &spi2 {

@@ -118,15 +118,10 @@ static int rockchip_dp_pre_init(struct rockchip_dp_device *dp)
 		return ret;
 	}
 
-	reset_control_assert(dp->noc_rst);
-	usleep_range(10, 20);
-	reset_control_deassert(dp->noc_rst);
-
-	usleep_range(10, 20);
-
-	reset_control_assert(dp->ctl_rst);
-	usleep_range(10, 20);
+	//reset_control_deassert(dp->noc_rst);
+	//usleep_range(10, 20);
 	reset_control_deassert(dp->ctl_rst);
+	usleep_range(10, 20);
 
 	return 0;
 }
@@ -135,12 +130,6 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
 {
 	struct rockchip_dp_device *dp = to_dp(plat_data);
 	int ret;
-
-	ret = clk_prepare_enable(dp->pclk);
-	if (ret < 0) {
-		dev_err(dp->dev, "failed to enable pclk %d\n", ret);
-		return ret;
-	}
 
 	ret = rockchip_dp_pre_init(dp);
 	if (ret < 0) {
@@ -160,7 +149,8 @@ static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
 	if (ret != 0)
 		return ret;
 
-	clk_disable_unprepare(dp->pclk);
+	//reset_control_assert(dp->noc_rst);
+	reset_control_assert(dp->ctl_rst);
 
 	return 0;
 }

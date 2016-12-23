@@ -186,49 +186,72 @@ static void analogix_dp_enable_sink_psr(struct analogix_dp_device *dp)
 	analogix_dp_enable_psr_crc(dp);
 }
 
-static void
+static int
 analogix_dp_enable_rx_to_enhanced_mode(struct analogix_dp_device *dp,
 				       bool enable)
 {
 	u8 data;
+	int ret;
 
-	drm_dp_dpcd_readb(&dp->aux, DP_LANE_COUNT_SET, &data);
+	ret = drm_dp_dpcd_readb(&dp->aux, DP_LANE_COUNT_SET, &data);
+	if (ret < 0)
+		return ret;
 
-	if (enable)
-		drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
-				   DP_LANE_COUNT_ENHANCED_FRAME_EN |
-					DPCD_LANE_COUNT_SET(data));
-	else
-		drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
-				   DPCD_LANE_COUNT_SET(data));
+	if (enable) {
+		ret = drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
+					 DP_LANE_COUNT_ENHANCED_FRAME_EN |
+					 DPCD_LANE_COUNT_SET(data));
+		return ret;
+	} else {
+		ret = drm_dp_dpcd_writeb(&dp->aux, DP_LANE_COUNT_SET,
+					 DPCD_LANE_COUNT_SET(data));
+		return ret;
+	}
 }
 
-static int analogix_dp_is_enhanced_mode_available(struct analogix_dp_device *dp)
+static int analogix_dp_is_enhanced_mode_available(struct analogix_dp_device *dp,
+						  u8 *enhanced_mode_support)
 {
 	u8 data;
+	int ret;
+
+	ret = drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
+	if (ret < 0)
+		return ret;
+
+	*enhanced_mode_support = DPCD_ENHANCED_FRAME_CAP(data);
+
+	return ret;
+}
+
+static int analogix_dp_set_enhanced_mode(struct analogix_dp_device *dp)
+{
+	u8 data;
+	int ret;
+
+	ret = analogix_dp_is_enhanced_mode_available(dp, &data);
+	if (ret < 0)
+		return ret;
+
+	ret = analogix_dp_enable_rx_to_enhanced_mode(dp, data);
+	if (ret < 0)
+		return ret;
+
+	analogix_dp_enable_enhanced_mode(dp, data);
+
+	return ret;
+}
+
+static int analogix_dp_training_pattern_dis(struct analogix_dp_device *dp)
+{
 	int retval;
 
-	drm_dp_dpcd_readb(&dp->aux, DP_MAX_LANE_COUNT, &data);
-	retval = DPCD_ENHANCED_FRAME_CAP(data);
-
-	return retval;
-}
-
-static void analogix_dp_set_enhanced_mode(struct analogix_dp_device *dp)
-{
-	u8 data;
-
-	data = analogix_dp_is_enhanced_mode_available(dp);
-	analogix_dp_enable_rx_to_enhanced_mode(dp, data);
-	analogix_dp_enable_enhanced_mode(dp, data);
-}
-
-static void analogix_dp_training_pattern_dis(struct analogix_dp_device *dp)
-{
 	analogix_dp_set_training_pattern(dp, DP_NONE);
 
-	drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
-			   DP_TRAINING_PATTERN_DISABLE);
+	retval = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+			   	    DP_TRAINING_PATTERN_DISABLE);
+
+	return retval;
 }
 
 static void
@@ -560,18 +583,19 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 
 	if (!analogix_dp_channel_eq_ok(link_status, link_align, lane_count)) {
 		/* traing pattern Set to Normal */
-		analogix_dp_training_pattern_dis(dp);
+		retval = analogix_dp_training_pattern_dis(dp);
+		if (retval < 0)
+			return retval; 
 
 		dev_info(dp->dev, "Link Training success!\n");
-
 		analogix_dp_get_link_bandwidth(dp, &reg);
 		dp->link_train.link_rate = reg;
-		dev_dbg(dp->dev, "final bandwidth = %.2x\n",
+		dev_info(dp->dev, "final bandwidth = %.2x\n",
 			dp->link_train.link_rate);
 
 		analogix_dp_get_lane_count(dp, &reg);
 		dp->link_train.lane_count = reg;
-		dev_dbg(dp->dev, "final lane count = %.2x\n",
+		dev_info(dp->dev, "final lane count = %.2x\n",
 			dp->link_train.lane_count);
 
 		retval = drm_dp_dpcd_readb(&dp->aux, DP_MAX_DOWNSPREAD,
@@ -588,8 +612,6 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 		dev_dbg(dp->dev, "fast link training %s\n",
 			dp->fast_train_support ? "supported" : "unsupported");
 
-		/* set enhanced mode if available */
-		analogix_dp_set_enhanced_mode(dp);
 		dp->link_train.lt_state = FINISHED;
 
 		return 0;
@@ -598,7 +620,7 @@ static int analogix_dp_process_equalizer_training(struct analogix_dp_device *dp)
 	/* not all locked */
 	dp->link_train.eq_loop++;
 
-	if (dp->link_train.eq_loop > MAX_EQ_LOOP) {
+	if (dp->link_train.eq_loop == MAX_EQ_LOOP) {
 		dev_err(dp->dev, "EQ Max loop\n");
 		analogix_dp_reduce_link_rate(dp);
 		return -EIO;
@@ -652,6 +674,32 @@ static int analogix_dp_get_max_rx_lane_count(struct analogix_dp_device *dp,
 		return 0;
 	}
 	return ret;
+}
+
+int dp_link_power_down(struct analogix_dp_device *dp)
+{
+	u8 value;
+	int err;
+	u8 version;
+
+	drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &version);
+
+	/* DP_SET_POWER register is only available on DPCD v1.1 and later */
+	if (version < 0x11)
+		return 0;
+
+	err = drm_dp_dpcd_readb(&dp->aux, DP_SET_POWER, &value);
+	if (err < 0)
+		return err;
+
+	value &= ~DP_SET_POWER_MASK;
+	value |= DP_SET_POWER_D3;
+
+	err = drm_dp_dpcd_writeb(&dp->aux, DP_SET_POWER, value);
+	if (err < 0)
+		return err;
+
+	return 0;
 }
 
 static int dp_link_power_up(struct analogix_dp_device *dp)
@@ -720,13 +768,13 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	    (dp->link_train.link_rate != DP_LINK_BW_5_4)) {
 		dev_err(dp->dev, "Rx Max Link Rate is abnormal :%x !\n",
 			dp->link_train.link_rate);
-		dp->link_train.link_rate = DP_LINK_BW_1_62;
+		return -EINVAL; 
 	}
 
 	if (dp->link_train.lane_count == 0) {
 		dev_err(dp->dev, "Rx Max Lane count is abnormal :%x !\n",
 			dp->link_train.lane_count);
-		dp->link_train.lane_count = (u8)LANE_COUNT1;
+		return -EINVAL; 
 	}
 
 	/* Setup TX lane count & rate */
@@ -735,12 +783,6 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	if (dp->link_train.link_rate > max_rate)
 		dp->link_train.link_rate = max_rate;
 
-	ret =dp_link_power_up(dp);
-	if (ret < 0) {
-		dev_err(dp->dev, "failed to power up eDP link: %d\n",
-			ret);
-		return ret;
-	}
 
 	dp->link_train.lt_state = START;
 
@@ -748,16 +790,19 @@ static int analogix_dp_full_link_train(struct analogix_dp_device *dp,
 	while (!ret && !training_finished) {
 		switch (dp->link_train.lt_state) {
 		case START:
+			printk("=====start lt\n");
 			ret = analogix_dp_link_start(dp);
 			if (ret)
 				dev_err(dp->dev, "LT link start failed!\n");
 			break;
 		case CLOCK_RECOVERY:
+			printk("=====start clock recovery\n");
 			ret = analogix_dp_process_clock_recovery(dp);
 			if (ret)
 				dev_err(dp->dev, "LT CR failed!\n");
 			break;
 		case EQUALIZER_TRAINING:
+			printk("=====start equ\n");
 			ret = analogix_dp_process_equalizer_training(dp);
 			if (ret)
 				dev_err(dp->dev, "LT EQ failed!\n");
@@ -850,19 +895,19 @@ static int analogix_dp_fast_link_train(struct analogix_dp_device *dp)
 	return 0;
 }
 
-
 static int analogix_dp_train_link(struct analogix_dp_device *dp)
 {
-	unsigned long timeout = 0;
-	int ret;
+	//unsigned long timeout = 0;
+	int ret = 0;
 
-	if (dp->fast_train_support)
+	if (0)//(dp->fast_train_support)
 		return analogix_dp_fast_link_train(dp);
 
-	if (0)
-	analogix_dp_full_link_train(dp, dp->video_info.max_lane_count,
+	ret = analogix_dp_full_link_train(dp, dp->video_info.max_lane_count,
 				    dp->video_info.max_link_rate);
-
+	if (ret)
+		return ret;
+#if 0 
 	analogix_dp_hw_link_training_en(dp);
 	timeout = jiffies + msecs_to_jiffies(50);
 	while (analogix_dp_wait_hw_lt_done(dp)) {
@@ -874,6 +919,7 @@ static int analogix_dp_train_link(struct analogix_dp_device *dp)
 	ret = analogix_dp_get_hw_lt_status(dp);
 	if (ret)
 		dev_err(dp->dev, "hw lt err:%d\n", ret);
+#endif
 	return  ret;
 }
 
@@ -943,24 +989,30 @@ static int analogix_dp_config_video(struct analogix_dp_device *dp)
 	return retval;
 }
 
-static void analogix_dp_enable_scramble(struct analogix_dp_device *dp,
+static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
 					bool enable)
 {
 	u8 data;
+	int ret;
 
 	if (enable) {
 		analogix_dp_enable_scrambling(dp);
 
-		drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
-		drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+		ret = drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
+		if (ret)
+			return ret;
+		ret = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 				   (u8)(data & ~DP_LINK_SCRAMBLING_DISABLE));
 	} else {
 		analogix_dp_disable_scrambling(dp);
 
-		drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
-		drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
+		ret = drm_dp_dpcd_readb(&dp->aux, DP_TRAINING_PATTERN_SET, &data);
+		if (ret)
+			return ret;
+		ret = drm_dp_dpcd_writeb(&dp->aux, DP_TRAINING_PATTERN_SET,
 				   (u8)(data | DP_LINK_SCRAMBLING_DISABLE));
 	}
+	return ret;
 }
 
 static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
@@ -1009,20 +1061,38 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 			DRM_ERROR("failed to disable the panel\n");
 	}
 
-	ret = readx_poll_timeout(analogix_dp_train_link, dp, ret, !ret, 100,
-				 DP_TIMEOUT_TRAINING_US * 5);
+	ret = dp_link_power_up(dp);
+	if (ret < 0) {
+		dev_err(dp->dev, "failed to power up eDP link: %d\n",
+			ret);
+		return ret;
+	}
+
+	ret = analogix_dp_train_link(dp);
 	if (ret) {
 		dev_err(dp->dev, "unable to do link train, ret=%d\n", ret);
 		return ret;
 	}
-	analogix_dp_enable_scramble(dp, 1);
-	analogix_dp_enable_rx_to_enhanced_mode(dp, 1);
-	analogix_dp_enable_enhanced_mode(dp, 1);
+	ret = analogix_dp_enable_scramble(dp, 1);
+	if (ret < 0) {
+		dev_err(dp->dev, "can not enable scramble\n");
+		return ret;
+	}
+
+	/* set enhanced mode if available */
+	ret = analogix_dp_set_enhanced_mode(dp);
+	if (ret < 0) {
+		dev_err(dp->dev, "enhance mode error\n");
+		return ret;
+	}
 
 	analogix_dp_init_video(dp);
+
 	ret = analogix_dp_config_video(dp);
-	if (ret)
+	if (ret) {
 		dev_err(dp->dev, "unable to config video\n");
+		return ret;
+	}
 
 	/* Safe to enable the panel now */
 	if (dp->plat_data->panel) {
@@ -1031,6 +1101,7 @@ static int analogix_dp_commit(struct analogix_dp_device *dp)
 	}
 
 	dp->psr_enable = analogix_dp_detect_sink_psr(dp);
+	dp->psr_enable = false;
 	if (dp->psr_enable)
 		analogix_dp_enable_sink_psr(dp);
 	return 0;
@@ -1138,7 +1209,7 @@ analogix_dp_detect(struct drm_connector *connector, bool force)
 
 	if (dp->plat_data->panel)
 		return connector_status_connected;
-
+printk("=====================%s, %d\n", __func__, __LINE__);
 	ret = analogix_dp_prepare_panel(dp, true, false);
 	if (ret) {
 		DRM_ERROR("Failed to prepare panel (%d)\n", ret);
@@ -1228,9 +1299,11 @@ static void analogix_dp_bridge_pre_enable(struct drm_bridge *bridge)
 	struct analogix_dp_device *dp = bridge->driver_private;
 	int ret;
 
+	mutex_lock(&dp->dp_lock);
 	ret = analogix_dp_prepare_panel(dp, true, true);
 	if (ret)
 		DRM_ERROR("failed to setup the panel ret = %d\n", ret);
+	mutex_unlock(&dp->dp_lock);
 }
 
 static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
@@ -1245,24 +1318,37 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 		return ret;
 	}
 
+	ret = clk_prepare_enable(dp->pclk);
+	if (ret < 0) {
+		DRM_ERROR("Failed to prepare_enable the pclk [%d]\n", ret);
+		return ret;
+	}
+
+	analogix_dp_set_analog_power_down(dp, POWER_ALL, 0);
+
 	if (dp->plat_data->power_on)
 		dp->plat_data->power_on(dp->plat_data);
-
-	analogix_dp_detect_hpd(dp);
 
 	phy_power_on(dp->phy);
 	ret = analogix_dp_init_dp(dp);
 	if (ret)
 		goto out_dp_init;
 
-	enable_irq(dp->irq);
+	//enable_irq(dp->irq);
+	ret = analogix_dp_detect_hpd(dp);
+	if (ret < 0) {
+		DRM_ERROR("failed to get hpd single ret = %d\n", ret);
+		return ret;
+	}
 	ret = analogix_dp_commit(dp);
-	if (ret)
+	if (ret) {
+		DRM_ERROR("dp commit error, ret = %d\n", ret);
 		goto out_dp_commit;
+	}
 	return 0;
 
 out_dp_commit:
-	disable_irq(dp->irq);
+	//disable_irq(dp->irq);
 out_dp_init:
 	phy_power_off(dp->phy);
 	if (dp->plat_data->power_off)
@@ -1277,18 +1363,26 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 	struct analogix_dp_device *dp = bridge->driver_private;
 	int timeout_loop = 0;
 
-	if (dp->dpms_mode == DRM_MODE_DPMS_ON)
+	mutex_lock(&dp->dp_lock);
+printk("=====================%s, %d\n", __func__, __LINE__);
+	if (dp->dpms_mode == DRM_MODE_DPMS_ON) {
+		mutex_unlock(&dp->dp_lock);
 		return;
+	}
 
+printk("=====================%s, %d\n", __func__, __LINE__);
 	while (timeout_loop < MAX_PLL_LOCK_LOOP) {
 		if (analogix_dp_set_bridge(dp) == 0) {
+			printk(" commit success, timeout_loop = %d\n", timeout_loop);
 			dp->dpms_mode = DRM_MODE_DPMS_ON;
+			mutex_unlock(&dp->dp_lock);
 			return;
 		}
 		dev_err(dp->dev, "failed to set bridge, retry: %d\n",
 			timeout_loop);
 		timeout_loop++;
 	}
+	mutex_unlock(&dp->dp_lock);
 	dev_err(dp->dev, "too many times retry set bridge, give it up\n");
 }
 
@@ -1297,25 +1391,33 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 	struct analogix_dp_device *dp = bridge->driver_private;
 	int ret;
 
-	if (dp->dpms_mode != DRM_MODE_DPMS_ON)
+	mutex_lock(&dp->dp_lock);
+	if (dp->dpms_mode != DRM_MODE_DPMS_ON) {
+		mutex_unlock(&dp->dp_lock);
 		return;
+	}
 
+	dp_link_power_down(dp);
 	analogix_dp_reset(dp);
-	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
+	analogix_dp_shutdown(dp);
+
+	if (dp->plat_data->power_off)
+		dp->plat_data->power_off(dp->plat_data);
 
 	if (dp->plat_data->panel) {
 		if (drm_panel_disable(dp->plat_data->panel)) {
 			DRM_ERROR("failed to disable the panel\n");
+			mutex_unlock(&dp->dp_lock);
 			return;
 		}
 	}
 	disable_irq(dp->irq);
 	phy_power_off(dp->phy);
-
-	if (dp->plat_data->power_off)
-		dp->plat_data->power_off(dp->plat_data);
+	
+	analogix_dp_set_analog_power_down(dp, POWER_ALL, 1);
 
 	clk_disable_unprepare(dp->clock);
+	clk_disable_unprepare(dp->pclk);
 
 	pm_runtime_put_sync(dp->dev);
 
@@ -1325,6 +1427,7 @@ static void analogix_dp_bridge_disable(struct drm_bridge *bridge)
 
 	dp->psr_enable = false;
 	dp->dpms_mode = DRM_MODE_DPMS_OFF;
+	mutex_unlock(&dp->dp_lock);
 }
 
 static void analogix_dp_bridge_mode_set(struct drm_bridge *bridge,
@@ -1337,6 +1440,7 @@ static void analogix_dp_bridge_mode_set(struct drm_bridge *bridge,
 	struct device_node *dp_node = dp->dev->of_node;
 	int vic;
 
+	mutex_lock(&dp->dp_lock);
 	/* Input video interlaces & hsync pol & vsync pol */
 	video->interlaced = !!(mode->flags & DRM_MODE_FLAG_INTERLACE);
 	video->v_sync_polarity = !!(mode->flags & DRM_MODE_FLAG_NVSYNC);
@@ -1404,6 +1508,7 @@ static void analogix_dp_bridge_mode_set(struct drm_bridge *bridge,
 		video->v_sync_polarity = true;
 	if (of_property_read_bool(dp_node, "interlaced"))
 		video->interlaced = true;
+	mutex_unlock(&dp->dp_lock);
 }
 
 static void analogix_dp_bridge_nop(struct drm_bridge *bridge)
@@ -1507,6 +1612,7 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 	dp->dev = &pdev->dev;
 	dp->dpms_mode = DRM_MODE_DPMS_OFF;
 
+	mutex_init(&dp->dp_lock);
 	mutex_init(&dp->panel_lock);
 	dp->panel_is_modeset = false;
 
@@ -1543,7 +1649,13 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		return PTR_ERR(dp->clock);
 	}
 
-	clk_prepare_enable(dp->clock);
+	dp->pclk = devm_clk_get(&pdev->dev, "pclk");
+	if (IS_ERR(dp->pclk)) {
+		dev_err(dev, "failed to get pclk\n");
+		return PTR_ERR(dp->pclk);
+	}
+
+	//clk_prepare_enable(dp->clock);
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 

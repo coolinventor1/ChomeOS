@@ -16,6 +16,24 @@
       "revId": "8816f78edca7e23527b12b85273c09d64325c68f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_f63a38f3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2016-12-25T13:38:18Z",
+      "side": 1,
+      "message": "Do you do the right way as the set#2?",
+      "parentUuid": "f7498a7c_8e167c72",
+      "revId": "8816f78edca7e23527b12b85273c09d64325c68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

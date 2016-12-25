@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7498a7c_8e167c72",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-12-25T03:30:49Z",
+      "side": 1,
+      "message": "Noting how we were changing the dmc opp table until recently, I would just delete the entire thing and redefine another opp table.",
+      "revId": "8816f78edca7e23527b12b85273c09d64325c68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

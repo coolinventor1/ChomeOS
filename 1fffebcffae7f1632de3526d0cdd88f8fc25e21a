@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77059a49_965acc37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-26T06:32:20Z",
+      "side": 1,
+      "message": "nit: It\u0027s always good to write at least one sentence here for people that don\u0027t have too much context. For example:\n\nThe change makes the driver initialize the vb2_dma_contig context with dma_attrs struct that contains DMA_ATTR_NON_CONSISTENT attribute, to improve performance by using cacheable buffers.",
+      "revId": "1fffebcffae7f1632de3526d0cdd88f8fc25e21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

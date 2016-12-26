@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77059a49_d64bb473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-26T06:26:15Z",
+      "side": 1,
+      "message": "In general we would be better off with the fromlist patch instead. However since that one apparently suffers from some issues, we should post relevant comments there or possibly even a v2 of that patch with the issues we found fixed. jcliang@, could you do it?",
+      "revId": "2fe357e938dc2af699e53cb011550fab3c124c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "revId": "2fe357e938dc2af699e53cb011550fab3c124c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_f680784c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-12-26T08:09:07Z",
+      "side": 1,
+      "message": "I would do that but I didn\u0027t subscribe to the linux-media mailing list before the patch set by Laurent was posted, so I don\u0027t have the patch set in my mailbox. I just found a way to import the mbox file and left a comment on the list.\n\nOriginally I thought the patch did not free the dma_sgt in vb2_dc_put but after further inspection I realised freeing dma_sgt was already included in upstream in another patch already. I just left a comment on the if conditions in vb2_dc_prepare and vb2_dc_finish.\n\nHowever I\u0027d still like to merge this one instead the one on the list. The vb2-dma-contig module in chromeos-3.18 is quite different from upstream, and to cleanly apply the patch set by Laurent we need to backport a bunch of patches. The patch set by Laurent also adds the option to not sync the buffers if requested which we do not need here.\n\nWhat do you think?",
+      "parentUuid": "77059a49_d64bb473",
+      "revId": "2fe357e938dc2af699e53cb011550fab3c124c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

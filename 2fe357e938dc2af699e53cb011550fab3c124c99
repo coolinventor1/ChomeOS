@@ -34,6 +34,24 @@
       "revId": "2fe357e938dc2af699e53cb011550fab3c124c99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_b601d0ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-12-26T14:19:43Z",
+      "side": 1,
+      "message": "Yeah, there shouldn\u0027t be any problem if we stick with our patch. Just I think we should make sure that upstream addresses our concerns as well and we can use upstream solution in future projects using newer kernels.",
+      "parentUuid": "77059a49_f680784c",
+      "revId": "2fe357e938dc2af699e53cb011550fab3c124c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

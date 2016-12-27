@@ -194,6 +194,24 @@
       "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77059a49_96edacd9",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2016-12-27T17:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74a6a97_b1a1e27d",
+      "revId": "955c4b2337de484b0e8cacd4725b2b5687050ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

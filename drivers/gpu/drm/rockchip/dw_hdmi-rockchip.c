@@ -33,6 +33,7 @@ struct rockchip_hdmi {
 	struct device *dev;
 	struct regmap *regmap;
 	struct drm_encoder encoder;
+	const struct dw_hdmi_phy_config *phy_config;
 };
 
 #define CLK_SLOP(clk)		((clk) / 1000)
@@ -207,17 +208,22 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	},
 };
 
-static const struct dw_hdmi_phy_config rockchip_phy_config[] = {
-	/*pixelclk   symbol   term   vlev*/
-	{ CLK_PLUS_SLOP(74250000),  0x8009, 0x0004, 0x0272},
-	{ CLK_PLUS_SLOP(165000000), 0x802b, 0x0004, 0x0209},
-	{ CLK_PLUS_SLOP(297000000), 0x8039, 0x0005, 0x028d},
-	{ ~0UL,	                    0x0000, 0x0000, 0x0000}
-};
-
 static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 {
+	static struct dw_hdmi_phy_config rockchip_phy_config[] = {
+		/*pixelclk   symbol   term   vlev*/
+		{ CLK_PLUS_SLOP(74250000),  0x8009, 0x0004, 0x0272},
+		{ CLK_PLUS_SLOP(165000000), 0x802b, 0x0004, 0x0209},
+		{ CLK_PLUS_SLOP(297000000), 0x8039, 0x0005, 0x028d},
+		{ ~0UL,	                    0x0000, 0x0000, 0x0000}
+	};
+
+	int num_cfg = ARRAY_SIZE(rockchip_phy_config);
+	u16 phy_cfg[(num_cfg - 1) * 3];
 	struct device_node *np = hdmi->dev->of_node;
+	struct property *prop;
+	int cnt;
+	int i;
 
 	hdmi->regmap = syscon_regmap_lookup_by_phandle(np, "rockchip,grf");
 	if (IS_ERR(hdmi->regmap)) {
@@ -225,6 +231,27 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		return PTR_ERR(hdmi->regmap);
 	}
 
+	/* rewrite HDMI PHY configure parameters */
+	prop = of_find_property(np, "rockchip,hdmi-phy-config", NULL);
+	if (prop) {
+		cnt = of_property_count_u16_elems(np,
+						  "rockchip,hdmi-phy-config");
+		if (cnt != (num_cfg - 1) * 3) {
+			dev_err(hdmi->dev, "Invalid hdmi-phy-config params\n");
+			return -EINVAL;
+		}
+
+		of_property_read_u16_array(np, "rockchip,hdmi-phy-config",
+					   phy_cfg, cnt);
+
+		for (i = 0; i < num_cfg - 1; i++) {
+			rockchip_phy_config[i].sym_ctr = phy_cfg[i * 3];
+			rockchip_phy_config[i].term = phy_cfg[i * 3 + 1];
+			rockchip_phy_config[i].vlev_ctr = phy_cfg[i * 3 + 2];
+		}
+	}
+
+	hdmi->phy_config = rockchip_phy_config;
 	return 0;
 }
 
@@ -425,7 +452,6 @@ static const struct dw_hdmi_plat_data rockchip_hdmi_drv_data = {
 	.mode_valid = dw_hdmi_rockchip_mode_valid,
 	.mpll_cfg   = rockchip_mpll_cfg,
 	.cur_ctr    = rockchip_cur_ctr,
-	.phy_config = rockchip_phy_config,
 	.dev_type   = RK3288_HDMI,
 	.tmds_n_table = rockchip_werid_tmds_n_table,
 };
@@ -493,7 +519,7 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
 	drm_encoder_init(drm, encoder, &dw_hdmi_rockchip_encoder_funcs,
 			 DRM_MODE_ENCODER_TMDS);
 
-	ret = dw_hdmi_bind(dev, master, data, encoder, iores, irq, plat_data);
+	ret = dw_hdmi_bind(dev, master, data, encoder, iores, irq, plat_data, hdmi->phy_config);
 
 	/*
 	 * If dw_hdmi_bind() fails we'll never call dw_hdmi_unbind(),

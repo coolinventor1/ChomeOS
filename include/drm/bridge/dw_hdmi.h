@@ -94,7 +94,6 @@ struct dw_hdmi_plat_data {
 	const struct dw_hdmi_audio_tmds_n *tmds_n_table;
 	const struct dw_hdmi_mpll_config *mpll_cfg;
 	const struct dw_hdmi_curr_ctrl *cur_ctr;
-	const struct dw_hdmi_phy_config *phy_config;
 	enum drm_mode_status (*mode_valid)(struct drm_connector *connector,
 					   struct drm_display_mode *mode);
 };
@@ -105,7 +104,8 @@ void dw_hdmi_unbind(struct device *dev, struct device *master, void *data);
 int dw_hdmi_bind(struct device *dev, struct device *master,
 		 void *data, struct drm_encoder *encoder,
 		 struct resource *iores, int irq,
-		 const struct dw_hdmi_plat_data *plat_data);
+		 const struct dw_hdmi_plat_data *plat_data,
+		 const struct dw_hdmi_phy_config *phy_config);
 int dw_hdmi_config_hdcp_key(struct device *dev,
 			    const struct dw_hdmi_hdcp_key_1x *keys);
 #endif /* __IMX_HDMI_H__ */

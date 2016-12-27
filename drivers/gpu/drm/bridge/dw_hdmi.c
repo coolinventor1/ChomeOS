@@ -215,6 +215,7 @@ struct dw_hdmi {
 
 	struct hdmi_data_info hdmi_data;
 	const struct dw_hdmi_plat_data *plat_data;
+	const struct dw_hdmi_phy_config *phy_config;
 
 	int vic;
 
@@ -1189,7 +1190,7 @@ static int hdmi_phy_configure(struct dw_hdmi *hdmi, unsigned char prep,
 	const struct dw_hdmi_plat_data *plat_data = hdmi->plat_data;
 	const struct dw_hdmi_mpll_config *mpll_config = plat_data->mpll_cfg;
 	const struct dw_hdmi_curr_ctrl *curr_ctrl = plat_data->cur_ctr;
-	const struct dw_hdmi_phy_config *phy_config = plat_data->phy_config;
+	const struct dw_hdmi_phy_config *phy_config = hdmi->phy_config;
 
 	if (prep)
 		return -EINVAL;
@@ -2599,7 +2600,8 @@ EXPORT_SYMBOL_GPL(dw_hdmi_config_hdcp_key);
 int dw_hdmi_bind(struct device *dev, struct device *master,
 		 void *data, struct drm_encoder *encoder,
 		 struct resource *iores, int irq,
-		 const struct dw_hdmi_plat_data *plat_data)
+		 const struct dw_hdmi_plat_data *plat_data,
+		 const struct dw_hdmi_phy_config *phy_config)
 {
 	struct platform_device_info pdevinfo;
 	struct dw_hdmi_audio_data audio;
@@ -2615,6 +2617,7 @@ int dw_hdmi_bind(struct device *dev, struct device *master,
 		return -ENOMEM;
 
 	hdmi->plat_data = plat_data;
+	hdmi->phy_config = phy_config;
 	hdmi->dev = dev;
 	hdmi->dev_type = plat_data->dev_type;
 	hdmi->sample_rate = 48000;

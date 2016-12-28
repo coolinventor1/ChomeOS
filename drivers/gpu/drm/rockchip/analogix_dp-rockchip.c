@@ -154,6 +154,7 @@ static int rockchip_dp_powerdown(struct analogix_dp_plat_data *plat_data)
 		return ret;
 
 	clk_disable_unprepare(dp->pclk);
+	reset_control_assert(dp->rst);
 
 	return 0;
 }

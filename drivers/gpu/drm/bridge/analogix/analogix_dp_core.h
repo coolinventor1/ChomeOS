@@ -257,5 +257,4 @@ int analogix_dp_send_psr_spd(struct analogix_dp_device *dp,
 			     struct edp_vsc_psr *vsc, bool blocking);
 ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 			     struct drm_dp_aux_msg *msg);
-
 #endif /* _ANALOGIX_DP_CORE_H */

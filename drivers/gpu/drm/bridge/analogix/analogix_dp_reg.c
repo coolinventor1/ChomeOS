@@ -1181,8 +1181,10 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 
 	/* Clear interrupt source for AUX CH access error */
 	reg = readl(dp->reg_base + ANALOGIX_DP_INT_STA);
-	if (reg & AUX_ERR)
+	if (reg & AUX_ERR) {
+		dev_err(dp->dev, "AUX CH error\n");
 		writel(AUX_ERR, dp->reg_base + ANALOGIX_DP_INT_STA);
+	}
 
 	/* Check AUX CH error access status */
 	reg = readl(dp->reg_base + ANALOGIX_DP_AUX_CH_STA);

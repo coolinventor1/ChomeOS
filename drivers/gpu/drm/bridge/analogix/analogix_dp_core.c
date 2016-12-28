@@ -1002,6 +1002,7 @@ static int analogix_dp_enable_scramble(struct analogix_dp_device *dp,
 	return ret;
 }
 
+#if 0
 static irqreturn_t analogix_dp_hardirq(int irq, void *arg)
 {
 	struct analogix_dp_device *dp = arg;
@@ -1037,6 +1038,7 @@ static irqreturn_t analogix_dp_irq_thread(int irq, void *arg)
 
 	return IRQ_HANDLED;
 }
+#endif
 
 static int analogix_dp_commit(struct analogix_dp_device *dp)
 {
@@ -1306,7 +1308,7 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 	if (ret)
 		goto out_dp_init;
 
-	enable_irq(dp->irq);
+	//enable_irq(dp->irq);
 	ret = analogix_dp_detect_hpd(dp);
 	if (ret < 0) {
 		DRM_ERROR("failed to get hpd single ret = %d\n", ret);
@@ -1320,7 +1322,7 @@ static int analogix_dp_set_bridge(struct analogix_dp_device *dp)
 	return 0;
 
 out_dp_commit:
-	disable_irq(dp->irq);
+	//disable_irq(dp->irq);
 out_dp_init:
 	phy_power_off(dp->phy);
 	if (dp->plat_data->power_off)
@@ -1646,6 +1648,7 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 
 	pm_runtime_enable(dev);
 
+#if 0
 	ret = devm_request_threaded_irq(&pdev->dev, dp->irq,
 					analogix_dp_hardirq,
 					analogix_dp_irq_thread,
@@ -1655,7 +1658,7 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		goto err_disable_pm_runtime;
 	}
 	disable_irq(dp->irq);
-
+#endif
 	dp->drm_dev = drm_dev;
 	dp->encoder = dp->plat_data->encoder;
 

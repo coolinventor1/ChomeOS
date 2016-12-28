@@ -492,6 +492,15 @@ void analogix_dp_init_aux(struct analogix_dp_device *dp)
 	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
 }
 
+void analogix_dp_reset_aux_channel(struct analogix_dp_device *dp)
+{
+	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, true);
+	usleep_range(10, 11);
+	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, false);
+	/* if aux err happen, reset aux */
+	analogix_dp_init_aux(dp);
+}
+
 int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp)
 {
 	u32 reg;
@@ -1229,11 +1238,7 @@ ssize_t analogix_dp_transfer(struct analogix_dp_device *dp,
 	return num_transferred > 0 ? num_transferred : -EBUSY;
 
 aux_error:
-	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, true);
-	usleep_range(10, 11);
-	analogix_dp_set_analog_power_down(dp, AUX_BLOCK, false);
-	/* if aux err happen, reset aux */
-	analogix_dp_init_aux(dp);
+	analogix_dp_reset_aux_channel(dp);
 
 	return -EREMOTEIO;
 }

@@ -16,6 +16,24 @@
       "revId": "f062b8b6a693d9a3d7a26d98dada048433d2c9c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_866d721f",
+        "filename": "net/socket.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-12-28T02:00:01Z",
+      "side": 1,
+      "message": "You are right. The difference is that the sock_ioctl expects each ioctl implementation to call copy_from_user. However, dev_ifsioc is a wrapper around sock_ioctl that does the copy_from_user. Hence, the need for the change.",
+      "parentUuid": "f74a6a97_8be8e49b",
+      "revId": "f062b8b6a693d9a3d7a26d98dada048433d2c9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

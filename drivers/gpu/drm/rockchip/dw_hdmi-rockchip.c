@@ -33,6 +33,7 @@ struct rockchip_hdmi {
 	struct device *dev;
 	struct regmap *regmap;
 	struct drm_encoder encoder;
+	bool has_hdmi_1_4;
 	const struct dw_hdmi_phy_config *phy_config;
 };
 
@@ -41,49 +42,55 @@ struct rockchip_hdmi {
 
 #define to_rockchip_hdmi(x)	container_of(x, struct rockchip_hdmi, x)
 
-static const int dw_hdmi_rates[] = {
-	25176471,	/* for 25.175 MHz, 0.006% off */
-	25200000,
-	27000000,
-	28320000,
-	30240000,
-	31500000,
-	32000000,
-	33750000,
-	36000000,
-	40000000,
-	49500000,
-	50000000,
-	54000000,
-	57290323,	/* for 57.284 MHz, .011 % off */
-	65000000,
-	68250000,
-	71000000,
-	72000000,
-	73250000,
-	74250000,
-	74437500,	/* for 74.44 MHz, .003% off */
-	75000000,
-	78750000,
-	78800000,
-	79500000,
-	83500000,
-	85500000,
-	88750000,
-	97750000,
-	101000000,
-	106500000,
-	108000000,
-	115500000,
-	118666667,	/* for 118.68 MHz, .011% off */
-	119000000,
-	121714286,	/* for 121.75 MHz, .029% off */
-	135000000,
-	136800000,	/* for 136.75 MHz, .037% off */
-	146250000,
-	148500000,
-	154000000,
-	162000000,
+struct dw_hdmi_rate {
+	int rate;
+	bool is_v1_4;
+};
+
+static const struct dw_hdmi_rate dw_hdmi_rates[] = {
+	{ 25176471, 0 },	/* for 25.175 MHz, 0.006% off */
+	{ 25200000, 0 },
+	{ 27000000, 0 },
+	{ 28320000, 0 },
+	{ 30240000, 0 },
+	{ 31500000, 0 },
+	{ 32000000, 0 },
+	{ 33750000, 0 },
+	{ 36000000, 0 },
+	{ 40000000, 0 },
+	{ 49500000, 0 },
+	{ 50000000, 0 },
+	{ 54000000, 0 },
+	{ 57290323, 0 },	/* for 57.284 MHz, .011 % off */
+	{ 65000000, 0 },
+	{ 68250000, 0 },
+	{ 71000000, 0 },
+	{ 72000000, 0 },
+	{ 73250000, 0 },
+	{ 74250000, 0 },
+	{ 74437500, 0 },	/* for 74.44 MHz, .003% off */
+	{ 75000000, 0 },
+	{ 78750000, 0 },
+	{ 78800000, 0 },
+	{ 79500000, 0 },
+	{ 83500000, 0 },
+	{ 85500000, 0 },
+	{ 88750000, 0 },
+	{ 97750000, 0 },
+	{ 101000000, 0 },
+	{ 106500000, 0 },
+	{ 108000000, 0 },
+	{ 115500000, 0 },
+	{ 118666667, 0 },/* for 118.68 MHz, .011% off */
+	{ 119000000, 0 },
+	{ 121714286, 0 },	/* for 121.75 MHz, .029% off */
+	{ 135000000, 0 },
+	{ 136800000, 0 },	/* for 136.75 MHz, .037% off */
+	{ 146250000, 0 },
+	{ 148500000, 0 },
+	{ 154000000, 0 },
+	{ 162000000, 0 },
+	{ 297000000, 1 },
 };
 
 /*
@@ -231,6 +238,9 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		return PTR_ERR(hdmi->regmap);
 	}
 
+	prop = of_find_property(np, "rockchip,has_hdmi_1_4", NULL);
+	hdmi->has_hdmi_1_4 = !!prop;
+
 	/* rewrite HDMI PHY configure parameters */
 	prop = of_find_property(np, "rockchip,hdmi-phy-config", NULL);
 	if (prop) {
@@ -257,10 +267,12 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 
 static enum drm_mode_status
 dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
-			    struct drm_display_mode *mode)
+			    struct drm_display_mode *mode,
+			    struct drm_encoder *encoder)
 {
+	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(encoder);
 	int pclk = mode->clock * 1000;
-	int num_rates = ARRAY_SIZE(dw_hdmi_rates);
+	int slop = CLK_SLOP(pclk);
 	int i;
 
 	/*
@@ -275,11 +287,12 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	if (mode->hdisplay > 3840 || mode->vdisplay > 2160)
 		return MODE_BAD;
 
-	for (i = 0; i < num_rates; i++) {
-		int slop = CLK_SLOP(pclk);
+	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
+		if (dw_hdmi_rates[i].is_v1_4 && !hdmi->has_hdmi_1_4)
+			continue;
 
-		if ((pclk >= dw_hdmi_rates[i] - slop) &&
-		    (pclk <= dw_hdmi_rates[i] + slop))
+		if ((pclk >= dw_hdmi_rates[i].rate - slop) &&
+		    (pclk <= dw_hdmi_rates[i].rate + slop))
 			return MODE_OK;
 	}
 
@@ -305,16 +318,18 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 	int best_clock = 0;
 	int slop;
 	int i;
+	int diff;
 
 	/* Pick the best clock */
 	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
-		int diff = dw_hdmi_rates[i] - pclk;
+		if (dw_hdmi_rates[i].is_v1_4 && !hdmi->has_hdmi_1_4)
+			continue;
 
-		if (diff < 0)
-			diff = -diff;
+		diff = dw_hdmi_rates[i].rate - pclk;
+		diff = abs(diff);
 		if (diff < best_diff) {
 			best_diff = diff;
-			best_clock = dw_hdmi_rates[i];
+			best_clock = dw_hdmi_rates[i].rate;
 
 			/* Bail early if we're exact */
 			if (best_diff == 0)

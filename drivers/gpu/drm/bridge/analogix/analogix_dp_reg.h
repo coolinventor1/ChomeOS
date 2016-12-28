@@ -344,6 +344,7 @@
 /* ANALOGIX_DP_PHY_PD */
 #define DP_INC_BG				(0x1 << 7)
 #define DP_PHY_PD				(0x1 << 5)
+#define RK_AUX_PD				(0x1 << 5)
 #define AUX_PD					(0x1 << 4)
 #define CH3_PD					(0x1 << 3)
 #define CH2_PD					(0x1 << 2)

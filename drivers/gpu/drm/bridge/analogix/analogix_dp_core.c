@@ -1184,8 +1184,13 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 
 	phy_power_on(dp->phy);
 	analogix_dp_init_dp(dp);
-	enable_irq(dp->irq);
+
+	/* According to DP spec v1.3 chap 3.5.1.2 Link Training,
+	 * We should first make sure the HPD signal is asserted high by device
+         * when we want to establish a link with it. */
+	analogix_dp_detect_hpd(dp);
 	analogix_dp_commit(dp);
+	enable_irq(dp->irq);
 
 	dp->dpms_mode = DRM_MODE_DPMS_ON;
 }

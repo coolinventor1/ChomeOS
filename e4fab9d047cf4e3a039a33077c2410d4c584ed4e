@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77059a49_c4a49e8f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-01T14:32:36Z",
+      "side": 1,
+      "message": "Isn\u0027t it possible for one commit on one crtc to set this and another async commit on another crtc to reset this (or vice versa)? In other words, how is this supported against races between commits on different CRTCs? Maybe this should instead be a bitmap with each bit meaning that for given CRTC a flush is needed?",
+      "revId": "e4fab9d047cf4e3a039a33077c2410d4c584ed4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

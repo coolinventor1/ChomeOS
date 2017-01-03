@@ -185,8 +185,8 @@
 		regulator-always-on;
 		regulator-boot-on;
 
-		regulator-min-microvolt = <798674>;
-		regulator-max-microvolt = <1302172>;
+		regulator-min-microvolt = <800100>;
+		regulator-max-microvolt = <1302200>;
 
 		settle-time-up-us = <322>;
 		slowest-decay-rate = <225>;
@@ -208,8 +208,8 @@
 		regulator-always-on;
 		regulator-boot-on;
 
-		regulator-min-microvolt = <799065>;
-		regulator-max-microvolt = <1303738>;
+		regulator-min-microvolt = <797700>;
+		regulator-max-microvolt = <1307800>;
 
 		settle-time-up-us = <384>;
 		slowest-decay-rate = <225>;
@@ -231,8 +231,8 @@
 		regulator-always-on;
 		regulator-boot-on;
 
-		regulator-min-microvolt = <785782>;
-		regulator-max-microvolt = <1217729>;
+		regulator-min-microvolt = <786400>;
+		regulator-max-microvolt = <1217700>;
 
 		settle-time-up-us = <390>;
 		slowest-decay-rate = <225>;
@@ -254,8 +254,8 @@
 		regulator-always-on;
 		regulator-boot-on;
 
-		regulator-min-microvolt = <800069>;
-		regulator-max-microvolt = <1049692>;
+		regulator-min-microvolt = <799400>;
+		regulator-max-microvolt = <1049900>;
 
 		settle-time-up-us = <378>;
 		slowest-decay-rate = <225>;

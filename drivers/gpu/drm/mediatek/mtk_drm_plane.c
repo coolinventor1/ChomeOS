@@ -228,7 +228,8 @@ int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 
 	err = drm_universal_plane_init(dev, &mtk_plane->base, possible_crtcs,
 				       &mtk_plane_funcs, formats,
-				       ARRAY_SIZE(formats), type, NULL);
+				       ARRAY_SIZE(formats), NULL, 0, type,
+				       NULL);
 	if (err) {
 		DRM_ERROR("failed to initialize plane\n");
 		return err;

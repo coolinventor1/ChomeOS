@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f74a6a97_7b69cd34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:33:05Z",
+      "side": 1,
+      "message": "You\u0027re not actually removing rev0. You\u0027re renaming it. Is that what you intended?",
+      "range": {
+        "startLine": 7,
+        "startChar": 49,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "af6784d4ba21c0d8e7d6f373d3defe8f55512710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_3b5f4590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:33:05Z",
+      "side": 1,
+      "message": "Please file a new bug.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "af6784d4ba21c0d8e7d6f373d3defe8f55512710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_bb523581",
+        "filename": "arch/arm64/boot/dts/rockchip/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:33:05Z",
+      "side": 1,
+      "message": "Why are you renaming? If rev1 is really compatible with rev0 (as your code seems to be claiming) then just keep the rev0 name and add the new rev2 one. So you\u0027ll have ...r0.dtb and ...r2.dtb.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "af6784d4ba21c0d8e7d6f373d3defe8f55512710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f74a6a97_1bfb6956",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob-r1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-03T21:33:05Z",
+      "side": 1,
+      "message": "-",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 24
+      },
+      "revId": "af6784d4ba21c0d8e7d6f373d3defe8f55512710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

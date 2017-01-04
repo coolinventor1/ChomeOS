@@ -174,6 +174,32 @@ bool evdi_painter_is_connected(struct evdi_device *evdi)
 	return false;
 }
 
+static void evdi_set_pixel_clock_limit(struct evdi_device *evdi,
+	const struct drm_evdi_mode __user *usr_supported_modes,
+	unsigned int usr_supported_modes_size)
+{
+	int mode = 0;
+
+	evdi->pixel_clock_limit = 0;
+	for (mode = 0; mode < usr_supported_modes_size; ++mode) {
+		struct drm_evdi_mode user_mode = {0};
+		uint32_t pixel_clock = 0;
+
+		if (copy_from_user(&user_mode,
+			&usr_supported_modes[mode], sizeof(user_mode))) {
+			EVDI_ERROR("Failed to read user mode\n");
+			continue;
+		}
+
+		pixel_clock = user_mode.vdisplay *
+			user_mode.hdisplay *
+			user_mode.vrefresh;
+
+		evdi->pixel_clock_limit =
+			max(pixel_clock, evdi->pixel_clock_limit);
+	}
+}
+
 u8 *evdi_painter_get_edid_copy(struct evdi_device *evdi)
 {
 	u8 *block = NULL;
@@ -394,6 +420,8 @@ void evdi_painter_mode_changed_notify(struct evdi_device *evdi,
 int
 evdi_painter_connect(struct evdi_device *evdi,
 		     void const __user *edid_data, unsigned int edid_length,
+		     const struct drm_evdi_mode __user *usr_supported_modes,
+		     unsigned int usr_supported_modes_size,
 		     struct drm_file *file, int dev_index)
 {
 	struct evdi_painter *painter = evdi->painter;
@@ -417,7 +445,7 @@ evdi_painter_connect(struct evdi_device *evdi,
 		return -ENOMEM;
 
 	if (copy_from_user(new_edid, edid_data, edid_length)) {
-		EVDI_ERROR("(dev=%d) LSP Failed to read edid\n", dev_index);
+		EVDI_ERROR("(dev=%d) Failed to read edid\n", dev_index);
 		kfree(new_edid);
 		return -EFAULT;
 	}
@@ -447,6 +475,8 @@ evdi_painter_connect(struct evdi_device *evdi,
 	painter->edid = new_edid;
 	painter->is_connected = true;
 
+	evdi_set_pixel_clock_limit(evdi,
+		usr_supported_modes, usr_supported_modes_size);
 	painter_unlock(painter);
 
 	drm_helper_hpd_irq_event(evdi->ddev);
@@ -519,6 +549,8 @@ int evdi_painter_connect_ioctl(struct drm_device *drm_dev, void *data,
 			evdi_painter_connect(evdi,
 					     cmd->edid,
 					     cmd->edid_length,
+					     cmd->supported_modes,
+					     cmd->supported_modes_size,
 					     file,
 					     cmd->dev_index);
 		else

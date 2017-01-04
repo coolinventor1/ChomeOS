@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_adf25525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000868
+      },
+      "writtenOn": "2017-01-04T20:57:16Z",
+      "side": 1,
+      "message": "A quick visual scan and this looks like the upstream patch https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003dd29216842a85c7970c536108e093963f02714498 , was anything changed for the backport here?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "bfeba6ffc5f79d03ef0da78047be57f0e9d00640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

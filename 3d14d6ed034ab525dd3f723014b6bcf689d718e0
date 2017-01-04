@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_1b47ffc2",
+        "filename": "drivers/clk/rockchip/clk-rk3399.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-04T00:27:12Z",
+      "side": 1,
+      "message": "Why does this need to be critical? The eDP driver already enables it whenever it needs to use it. Is there some other user of this clock that we aren\u0027t describing properly? Or maybe some parent clock is getting turned off incorrectly?",
+      "range": {
+        "startLine": 1525,
+        "startChar": 2,
+        "endLine": 1525,
+        "endChar": 14
+      },
+      "revId": "3d14d6ed034ab525dd3f723014b6bcf689d718e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9b514f81",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-04T00:27:12Z",
+      "side": 1,
+      "message": "The TRM doesn\u0027t seem to document exactly what this bit is. It just says \"edp_ref_clk_sel\". How do I know what the values mean?\n\nIt seems like we\u0027re mostly defaulting to the 24MHz ref clock, according to the rest of the documentation. So if \u00271\u0027 is supposed to mean \"24 MHz\", then your change would be correct. But I can\u0027t actually confirm that...",
+      "range": {
+        "startLine": 486,
+        "startChar": 15,
+        "endLine": 486,
+        "endChar": 22
+      },
+      "revId": "3d14d6ed034ab525dd3f723014b6bcf689d718e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

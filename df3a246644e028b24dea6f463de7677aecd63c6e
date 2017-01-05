@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_431d86d7",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T12:59:41Z",
+      "side": 0,
+      "message": "move it out of this function.\nI think I should move this changes to other CLs.",
+      "parentUuid": "77acba9b_f3542740",
+      "revId": "df3a246644e028b24dea6f463de7677aecd63c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_13627b1f",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-05T03:23:54Z",
       "side": 0,
       "message": "same here, why? This isn\u0027t in the CL description",
+      "revId": "df3a246644e028b24dea6f463de7677aecd63c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_232a8aef",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T12:59:41Z",
+      "side": 0,
+      "message": "same to above.\nIn this patch, move analogix_dp_set_analog_power_down() to analogix_dp_set_bridge()",
+      "parentUuid": "77acba9b_13627b1f",
       "revId": "df3a246644e028b24dea6f463de7677aecd63c6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

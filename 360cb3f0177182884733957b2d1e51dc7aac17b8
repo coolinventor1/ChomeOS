@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_03278e27",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T12:59:41Z",
+      "side": 1,
+      "message": "Sorry, forgot to remove it.",
+      "parentUuid": "77acba9b_7332d723",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_93276be3",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_a3ee7a94",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T12:59:41Z",
+      "side": 1,
+      "message": "referred above",
+      "parentUuid": "77acba9b_93276be3",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_b32c6fc6",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 4
@@ -64,6 +100,24 @@
       "writtenOn": "2017-01-05T03:23:54Z",
       "side": 1,
       "message": "again a functional change, while the CL description doesn\u0027t mention anything of the sort",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_e3f47268",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T12:59:41Z",
+      "side": 1,
+      "message": "move it to other CLs",
+      "parentUuid": "77acba9b_b32c6fc6",
       "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

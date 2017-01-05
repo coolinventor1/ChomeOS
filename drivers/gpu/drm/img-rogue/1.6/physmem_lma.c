@@ -1432,7 +1432,8 @@ PhysmemNewLocalRamBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
     }
 
 
-	eError = PMRCreatePMR(psPhysHeap,
+	eError = PMRCreatePMR(psDevNode,
+						  psPhysHeap,
 						  uiSize,
                           uiChunkSize,
                           ui32NumPhysChunks,

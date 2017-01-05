@@ -137,6 +137,9 @@ typedef PVRSRV_ERROR (*PFN_TD_SECUREBUF_FREE)(IMG_UINT64 ui64SecBufHandle);
 
 struct _PVRSRV_DEVICE_CONFIG_
 {
+	/*! OS device used to fetch dma_ops (linux: 'struct device') */
+	void *pvOSDevice;
+
 	/*! Configuration flags */
 	IMG_UINT32			uiFlags;
 

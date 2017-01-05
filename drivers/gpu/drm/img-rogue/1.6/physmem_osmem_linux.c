@@ -109,6 +109,9 @@ static IMG_UINT32 g_uiMaxOrder = 0;
 #endif /* (LINUX_VERSION_CODE < KERNEL_VERSION(4, 4, 0)) */
 
 struct _PMR_OSPAGEARRAY_DATA_ {
+    /* Device for which this allocation has been made */
+    PVRSRV_DEVICE_NODE *psDevNode;
+
     /*
      * iNumPagesAllocated:
      * Number of pages allocated in this PMR so far.
@@ -182,7 +185,8 @@ _FreePagesFromPoolUnlocked(IMG_UINT32 uiMaxPagesToFree,
 						   IMG_UINT32 *puiPagesFreed);
 
 static inline PVRSRV_ERROR
-_ApplyOSPagesAttribute(struct page **ppsPage,
+_ApplyOSPagesAttribute(PVRSRV_DEVICE_NODE *psDevNode,
+					   struct page **ppsPage,
 					   IMG_UINT32 uiNumPages,
 					   IMG_BOOL bFlush,
 					   IMG_UINT32 ui32CPUCacheFlags);
@@ -1114,7 +1118,8 @@ _PutPagesToPoolUnlocked(IMG_UINT32 ui32CPUCacheFlags,
 /* Same as _PutPagesToPoolUnlocked but handles locking and checks whether the pages are 
  * suitable to be stored in the page pool. */
 static inline IMG_BOOL
-_PutPagesToPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
+_PutPagesToPoolLocked(PVRSRV_DEVICE_NODE *psDevNode,
+					  IMG_UINT32 ui32CPUCacheFlags,
 					  struct page **ppsPageArray,
 					  IMG_BOOL bUnpinned, 
 					  IMG_UINT32 uiOrder,
@@ -1130,7 +1135,8 @@ _PutPagesToPoolLocked(IMG_UINT32 ui32CPUCacheFlags,
 		if (ui32CPUCacheFlags == PVRSRV_MEMALLOCFLAG_CPU_CACHED)
 		{
 			PVRSRV_ERROR eError;
-			eError = _ApplyOSPagesAttribute(ppsPageArray,
+			eError = _ApplyOSPagesAttribute(psDevNode,
+			                                ppsPageArray,
 			                                uiNumPages,
 			                                IMG_FALSE,
 			                                ui32CPUCacheFlags);
@@ -1238,7 +1244,8 @@ static const IMG_UINT32 _FreePoisonSize = 11;
 
 /* Allocate and initialise the structure to hold the metadata of the allocation */
 static PVRSRV_ERROR
-_AllocOSPageArray(PMR_SIZE_T uiChunkSize,
+_AllocOSPageArray(PVRSRV_DEVICE_NODE *psDevNode,
+        PMR_SIZE_T uiChunkSize,
         IMG_UINT32 ui32NumPhysChunks,
         IMG_UINT32 ui32NumVirtChunks,
         IMG_UINT32 uiLog2DevPageSize,
@@ -1317,6 +1324,7 @@ _AllocOSPageArray(PMR_SIZE_T uiChunkSize,
     }
 
     /* Init metadata */
+    psPageArrayData->psDevNode = psDevNode;
     psPageArrayData->iNumPagesAllocated = 0;
     psPageArrayData->uiTotalNumPages = ui32NumVirtPages;
     psPageArrayData->uiLog2DevPageSize = uiLog2DevPageSize;
@@ -1356,7 +1364,8 @@ e_freed_psPageArrayData:
  * Flush/Invalidate pages in case the allocation is not cached. Necessary to
  * remove pages from the cache that might be flushed later and corrupt memory. */
 static inline PVRSRV_ERROR 
-_ApplyOSPagesAttribute(struct page **ppsPage,
+_ApplyOSPagesAttribute(PVRSRV_DEVICE_NODE *psDevNode,
+					   struct page **ppsPage,
 					   IMG_UINT32 uiNumPages,
 					   IMG_BOOL bFlush,
 					   IMG_UINT32 ui32CPUCacheFlags)
@@ -1442,14 +1451,16 @@ _ApplyOSPagesAttribute(struct page **ppsPage,
 					   of the cache before the cache lines are invalidated */
 					if (bFlush)
 					{
-						OSFlushCPUCacheRangeKM(pvPageVAddr,
+						OSFlushCPUCacheRangeKM(psDevNode,
+											   pvPageVAddr,
 											   pvPageVAddr + PAGE_SIZE,
 											   sCPUPhysAddrStart,
 											   sCPUPhysAddrEnd);
 					}
 					else
 					{
-						OSInvalidateCPUCacheRangeKM(pvPageVAddr,
+						OSInvalidateCPUCacheRangeKM(psDevNode,
+													pvPageVAddr,
 													pvPageVAddr + PAGE_SIZE,
 													sCPUPhysAddrStart,
 													sCPUPhysAddrEnd);
@@ -1618,7 +1629,8 @@ _AllocOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	}
 
 	/* Do the cache management as required */
-	eError = _ApplyOSPagesAttribute (&ppsPageArray[uiPagesFromPool],
+	eError = _ApplyOSPagesAttribute(psPageArrayData->psDevNode,
+									 &ppsPageArray[uiPagesFromPool],
 									 uiPagesToAlloc - uiPagesFromPool,
 									 psPageArrayData->bZero,
 									 ui32CPUCacheFlags);
@@ -1777,7 +1789,8 @@ _AllocOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	EnableOOMKiller();
 
 	/* Do the cache management as required */
-	eError = _ApplyOSPagesAttribute (ppsTempPageArray,
+	eError = _ApplyOSPagesAttribute (psPageArrayData->psDevNode,
+									 ppsTempPageArray,
 									 uiTempPageArrayIndex,
 									 psPageArrayData->bZero,
 									 ui32CPUCacheFlags);
@@ -2068,7 +2081,8 @@ _FreeOSPages_Sparse(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData,
 	}
 	
 	/* Try to move the temp page array to the pool */
-	bSuccess = _PutPagesToPoolLocked(psPageArrayData->ui32CPUCacheFlags,
+	bSuccess = _PutPagesToPoolLocked(psPageArrayData->psDevNode,
+									 psPageArrayData->ui32CPUCacheFlags,
 									 ppsTempPageArray,
 									 psPageArrayData->bUnpinned,
 									 uiOrder,
@@ -2138,7 +2152,8 @@ _FreeOSPages_Fast(struct _PMR_OSPAGEARRAY_DATA_ *psPageArrayData)
 	}
 
 	/* Try to move the page array to the pool */
-	bSuccess = _PutPagesToPoolLocked(psPageArrayData->ui32CPUCacheFlags,
+	bSuccess = _PutPagesToPoolLocked(psPageArrayData->psDevNode,
+									 psPageArrayData->ui32CPUCacheFlags,
 									 ppsPageArray,
 									 psPageArrayData->bUnpinned,
 									 uiOrder,
@@ -2929,7 +2944,8 @@ _NewOSAllocPagesPMR(PVRSRV_DEVICE_NODE *psDevNode,
 		: uiLog2DevPageSize;
 
 	/* Create Array structure that hold the physical pages */
-	eError = _AllocOSPageArray(uiChunkSize,
+	eError = _AllocOSPageArray(psDevNode,
+						   uiChunkSize,
 						   ui32NumPhysChunks,
 						   ui32NumVirtChunks,
 						   uiLog2DevPageSize,
@@ -2998,7 +3014,8 @@ _NewOSAllocPagesPMR(PVRSRV_DEVICE_NODE *psDevNode,
 		psPhysHeap = psDevNode->apsPhysHeap[PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL];
 	}
 
-    eError = PMRCreatePMR(psPhysHeap,
+    eError = PMRCreatePMR(psDevNode,
+                          psPhysHeap,
                           uiSize,
                           uiChunkSize,
                           ui32NumPhysChunks,

@@ -52,6 +52,24 @@
       "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_8a500dd7",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-05T20:37:40Z",
+      "side": 1,
+      "message": "I believe that you want to pick this patch upstream:\n\n  cb1d9f6ddaa4 clk: rockchip: add a clock-type for muxes based in the grf\n\nThen you can add a new MUXGRF clock to the main rk3399 clock tree (please post upstream) letting you choose between xin24m and whatever the parent of this clock is.",
+      "parentUuid": "d76ac62c_032deec3",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

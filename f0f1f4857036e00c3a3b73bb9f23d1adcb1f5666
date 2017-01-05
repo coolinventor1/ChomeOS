@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_7396572c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:00:43Z",
+      "side": 1,
+      "message": "drm/bridge/analogix: ensure edp is disabled when shutting down the panel",
+      "revId": "f0f1f4857036e00c3a3b73bb9f23d1adcb1f5666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_938beb01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:00:43Z",
+      "side": 1,
+      "message": "capitalize the first word in a sentence, also please fix the broken english",
+      "revId": "f0f1f4857036e00c3a3b73bb9f23d1adcb1f5666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_93c4cb34",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:00:43Z",
+      "side": 1,
+      "message": "don\u0027t you need to disable the clk in the error path here?",
+      "revId": "f0f1f4857036e00c3a3b73bb9f23d1adcb1f5666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b3c9cf4a",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:00:43Z",
+      "side": 1,
+      "message": "disable the clk in the error path",
+      "revId": "f0f1f4857036e00c3a3b73bb9f23d1adcb1f5666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_f834063b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T01:27:59Z",
+      "side": 1,
+      "message": "so here if we fail set_brdige, the irq is enabled and unmasked, so we run the risk of racing with the threaded interrupt handler?",
+      "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

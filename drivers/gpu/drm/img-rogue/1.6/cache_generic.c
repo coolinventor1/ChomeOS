@@ -55,7 +55,8 @@ static IMG_UINT32 guiCacheLineSize = 0;
 
 /* Perform requested CacheOp on the CPU data cache for successive cache
    line worth of bytes up to page or in-page cache-line boundary */
-static INLINE void CacheOpCPURangeBased (PVRSRV_CACHE_OP uiCacheOp,
+static INLINE void CacheOpCPURangeBased (PVRSRV_DEVICE_NODE *psDevNode,
+										 PVRSRV_CACHE_OP uiCacheOp,
 										 IMG_BYTE *pbCpuVirtAddr,
 										 IMG_CPU_PHYADDR sCpuPhyAddr,
 										 IMG_DEVMEM_OFFSET_T uiPgAlignedOffset,
@@ -117,15 +118,15 @@ static INLINE void CacheOpCPURangeBased (PVRSRV_CACHE_OP uiCacheOp,
 	switch (uiCacheOp)
 	{
 		case PVRSRV_CACHE_OP_CLEAN:
-			OSCleanCPUCacheRangeKM(pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
+			OSCleanCPUCacheRangeKM(psDevNode, pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
 									sCpuPhyAddrStart, sCpuPhyAddrEnd);
 			break;
 		case PVRSRV_CACHE_OP_INVALIDATE:
-			OSInvalidateCPUCacheRangeKM(pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
+			OSInvalidateCPUCacheRangeKM(psDevNode, pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
 									sCpuPhyAddrStart, sCpuPhyAddrEnd);
 			break;
 		case PVRSRV_CACHE_OP_FLUSH:
-			OSFlushCPUCacheRangeKM(pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
+			OSFlushCPUCacheRangeKM(psDevNode, pbCpuVirtAddrStart, pbCpuVirtAddrEnd,
 									sCpuPhyAddrStart, sCpuPhyAddrEnd);
 			break;
 		default:
@@ -180,7 +181,8 @@ static INLINE PVRSRV_ERROR CacheOpRangeBasedSlow (PMR *psPMR,
 			if (pbCpuPhyAddrValid[ui32PageIndex])
 			{
 				/* Perform actual CPU CacheOp */
-				CacheOpCPURangeBased(uiCacheOp,
+				CacheOpCPURangeBased(PMR_DeviceNode(psPMR),
+									 uiCacheOp,
 									 pbCpuVirtAddr,
 									 psCpuPhyAddr[ui32PageIndex],
 									 uiPgAlignedOffsetNext,
@@ -263,7 +265,8 @@ static INLINE PVRSRV_ERROR CacheOpRangeBasedSlow (PMR *psPMR,
 			if (pbCpuPhyAddrValid[ui32PageIndex])
 			{
 				/* Perform actual CPU CacheOp */
-				CacheOpCPURangeBased(uiCacheOp,
+				CacheOpCPURangeBased(PMR_DeviceNode(psPMR),
+									 uiCacheOp,
 									 pbCpuVirtAddr,
 									 psCpuPhyAddr[ui32PageIndex],
 									 uiPgAlignedOffsetNext,
@@ -302,7 +305,8 @@ e0:
 }
 
 /* This function assumes underlying PMR data for CacheOp range is valid */
-static INLINE PVRSRV_ERROR CacheOpRangeBasedFast (PVRSRV_CACHE_OP uiCacheOp,
+static INLINE PVRSRV_ERROR CacheOpRangeBasedFast (PMR *psPMR,
+												  PVRSRV_CACHE_OP uiCacheOp,
 												  IMG_BYTE *pbCpuVirtAddr,
 												  IMG_CPU_PHYADDR *psCpuPhyAddr,
 												  IMG_BOOL *pbCpuPhyAddrValid,
@@ -323,7 +327,8 @@ static INLINE PVRSRV_ERROR CacheOpRangeBasedFast (PVRSRV_CACHE_OP uiCacheOp,
 		if (pbCpuPhyAddrValid[ui32PageIndex])
 		{
 			/* Perform actual CPU CacheOp */
-			CacheOpCPURangeBased(uiCacheOp,
+			CacheOpCPURangeBased(PMR_DeviceNode(psPMR),
+								 uiCacheOp,
 								 pbCpuVirtAddrNext,
 								 psCpuPhyAddr[ui32PageIndex],
 								 uiPgAlignedOffsetNext,
@@ -479,7 +484,8 @@ PVRSRV_ERROR CacheOpQueue(PMR *psPMR,
 
 	if (bPMRKMapDataIsPreacquired == IMG_TRUE)
 	{
-		eError = CacheOpRangeBasedFast (uiCacheOp,
+		eError = CacheOpRangeBasedFast (psPMR,
+										uiCacheOp,
 										pbCpuVirtAddr,
 										psCpuPhyAddr,
 										pbValid,

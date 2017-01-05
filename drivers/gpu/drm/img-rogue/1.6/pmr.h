@@ -112,6 +112,7 @@ typedef struct _PMR_EXPORT_ PMR_EXPORT;
 typedef struct _PMR_PAGELIST_ PMR_PAGELIST;
 
 struct _PVRSRV_DEVICE_NODE_;
+typedef struct _PVRSRV_DEVICE_NODE_ PVRSRV_DEVICE_NODE;
 
 /*
  * PMRCreatePMR
@@ -211,7 +212,8 @@ struct _PVRSRV_DEVICE_NODE_;
  *
  */
 extern PVRSRV_ERROR
-PMRCreatePMR(PHYS_HEAP *psPhysHeap,
+PMRCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
+             PHYS_HEAP *psPhysHeap,
              PMR_SIZE_T uiLogicalSize,
              PMR_SIZE_T uiChunkSize,
              IMG_UINT32 ui32NumPhysChunks,
@@ -544,6 +546,9 @@ PMRUnrefPMR(PMR *psPMR);
  */
 extern PVRSRV_ERROR
 PMRUnrefUnlockPMR(PMR *psPMR);
+
+extern PVRSRV_DEVICE_NODE *
+PMR_DeviceNode(const PMR *psPMR);
 
 /*
  * PMR_Flags()

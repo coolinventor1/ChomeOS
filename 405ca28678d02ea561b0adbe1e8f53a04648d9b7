@@ -34,6 +34,24 @@
       "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_032deec3",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2017-01-05T04:09:28Z",
+      "side": 1,
+      "message": "The GRF clocks are not descibed in the CRU/PMUCRU diagram now, and usually, it\u0027s better to control the GRF clocks via drivers when they need it.",
+      "parentUuid": "d76ac62c_23774af4",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

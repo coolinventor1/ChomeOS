@@ -460,7 +460,8 @@ static PMR_IMPL_FUNCTAB _sPMRDmaBufFuncTab =
  *****************************************************************************/
 
 PVRSRV_ERROR
-PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
+PhysmemCreateNewDmaBufBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
+				PHYS_HEAP *psHeap,
 				struct dma_buf_attachment *psAttachment,
 				PFN_DESTROY_DMABUF_PMR pfnDestroy,
 				PVRSRV_MEMALLOCFLAGS_T uiFlags,
@@ -572,7 +573,8 @@ PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
 	 */
 	PVR_ASSERT(uiPMRFlags == (uiFlags & PVRSRV_MEMALLOCFLAGS_PMRFLAGSMASK));
 
-	eError = PMRCreatePMR(psHeap,
+	eError = PMRCreatePMR(psDevNode,
+			      psHeap,
 			      psDmaBuf->size,
 			      psDmaBuf->size,
 			      1,
@@ -817,7 +819,8 @@ PhysmemImportDmaBuf(CONNECTION_DATA *psConnection,
 		goto fail_physheap;
 	}
 
-	eError = PhysmemCreateNewDmaBufBackedPMR(psHeap,
+	eError = PhysmemCreateNewDmaBufBackedPMR(psDevNode,
+						 psHeap,
 						 psAttachment,
 						 PhysmemDestroyDmaBuf,
 						 uiFlags,
@@ -873,7 +876,8 @@ fail_params:
 #else /* LINUX_VERSION_CODE >= KERNEL_VERSION(3,5,0) || defined(SUPPORT_ION) */
 
 PVRSRV_ERROR
-PhysmemCreateNewDmaBufBackedPMR(PHYS_HEAP *psHeap,
+PhysmemCreateNewDmaBufBackedPMR(PVRSRV_DEVICE_NODE *psDevNode,
+                                PHYS_HEAP *psHeap,
                                 struct dma_buf_attachment *psAttachment,
                                 PFN_DESTROY_DMABUF_PMR pfnDestroy,
                                 PVRSRV_MEMALLOCFLAGS_T uiFlags,

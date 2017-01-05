@@ -235,7 +235,8 @@ PVRSRV_ERROR OSPhyContigPagesAlloc(PVRSRV_DEVICE_NODE *psDevNode, size_t uiSize,
 			sCPUPhysAddrStart.uiAddr = IMG_CAST_TO_CPUPHYADDR_UINT(page_to_phys(psPage + ui32Count));
 			sCPUPhysAddrEnd.uiAddr = sCPUPhysAddrStart.uiAddr + PAGE_SIZE;
 			pvPageVAddr = kmap(psPage + ui32Count);
-			OSInvalidateCPUCacheRangeKM(pvPageVAddr,
+			OSInvalidateCPUCacheRangeKM(psDevNode,
+									pvPageVAddr,
 									pvPageVAddr + PAGE_SIZE,
 									sCPUPhysAddrStart,
 									sCPUPhysAddrEnd);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_53d4eca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-05T23:37:10Z",
+      "side": 1,
+      "message": "And of course, this should be interpreted in German as:\n\n  The DDR Freq.  The.  The.\n\nI\u0027m not a murderer, you know.  https://www.youtube.com/watch?v\u003dgaXigSu72A4",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "335626da211772837f848cf7cfaee3daa21607c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

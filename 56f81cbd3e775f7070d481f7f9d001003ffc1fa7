@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d76ac62c_c36f5615",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T03:43:12Z",
+      "side": 1,
+      "message": "If ret is true, it will goto label out_dp_init and then return -ETIMEDOUT.",
+      "parentUuid": "77acba9b_73e8179b",
+      "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_f834063b",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "yes actually as I pointed out in my later review, this CL does nothing because analogix_dp_set_bridge always returns 0, so there is never any retry.",
       "parentUuid": "d76ac62c_0347aec2",
+      "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_439526cc",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T03:43:12Z",
+      "side": 1,
+      "message": "as my replay above, analogix_dp_set_bridge can return the TRUE value, so we would do retry. We can get the retry message in kernel log, like log:\n[ 1218.852902] dpcd(write) can\u0027t match -\u003e [0] \u003d 0, [1] \u003d a, offset \u003d 106\n[ 1218.852920] rockchip-dp ff970000.edp: LT link start failed!\n[ 1218.852926] rockchip-dp ff970000.edp: eDP link training failed (-22)\n[ 1218.852934] rockchip-dp ff970000.edp: unable to do link train, ret\u003d-22\n[ 1218.852941] [drm:analogix_dp_set_bridge] *ERROR* dp commit error, ret \u003d -22\n[ 1218.852985] rockchip-dp ff970000.edp: failed to set bridge, retry: 0\n[ 1218.867564] dpcd(write) can\u0027t match -\u003e [0] \u003d 0, [1] \u003d 3f, offset \u003d 105\n[ 1218.867583] rockchip-dp ff970000.edp: LT link start failed!\n[ 1218.867590] rockchip-dp ff970000.edp: eDP link training failed (-22)\n[ 1218.867595] rockchip-dp ff970000.edp: unable to do link train, ret\u003d-22\n[ 1218.867601] [drm:analogix_dp_set_bridge] *ERROR* dp commit error, ret \u003d -22\n[ 1218.867639] rockchip-dp ff970000.edp: failed to set bridge, retry: 1\n[ 1218.885412] rockchip-dp ff970000.edp: Link Training Clock Recovery success\n[ 1218.929669] rockchip-dp ff970000.edp: Link Training success!",
+      "parentUuid": "77acba9b_13035b78",
       "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

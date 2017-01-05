@@ -139,6 +139,10 @@ struct _PMR_
        (thus it is normal for allocated and exported memory to have a refcount of 3)
        The object is destroyed when and only when the refcount reaches 0
     */
+
+    /* Device node on which this PMR was created and is valid */
+    PVRSRV_DEVICE_NODE *psDevNode;
+
     /*
        Physical address translation (device <> cpu) is done on a per device
        basis which means we need the physical heap info
@@ -528,7 +532,8 @@ static IMG_BOOL _PMRIsSparse(const PMR *psPMR)
 }
 
 PVRSRV_ERROR
-PMRCreatePMR(PHYS_HEAP *psPhysHeap,
+PMRCreatePMR(PVRSRV_DEVICE_NODE *psDevNode,
+             PHYS_HEAP *psPhysHeap,
              PMR_SIZE_T uiLogicalSize,
              PMR_SIZE_T uiChunkSize,
              IMG_UINT32 ui32NumPhysChunks,
@@ -559,6 +564,7 @@ PMRCreatePMR(PHYS_HEAP *psPhysHeap,
         goto e0;
     }
 
+    psPMR->psDevNode = psDevNode;
     psPMR->psPhysHeap = psPhysHeap;
     psPMR->psFuncTab = psFuncTab;
     psPMR->pszPDumpDefaultMemspaceName = PhysHeapPDumpMemspaceName(psPhysHeap);
@@ -1612,6 +1618,14 @@ PMRUnrefUnlockPMR(PMR *psPMR)
 	PMRUnrefPMR(psPMR);
 
 	return PVRSRV_OK;
+}
+
+PVRSRV_DEVICE_NODE *
+PMR_DeviceNode(const PMR *psPMR)
+{
+	PVR_ASSERT(psPMR != NULL);
+
+	return psPMR->psDevNode;
 }
 
 PMR_FLAGS_T

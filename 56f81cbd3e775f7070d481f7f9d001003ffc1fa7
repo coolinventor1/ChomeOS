@@ -16,6 +16,24 @@
       "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_0347aec2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T01:55:00Z",
+      "side": 1,
+      "message": "if we failed to set_bridge, the irq would not be enabled.\nenable irq is the last step in set_bridge, so if set_bridge failed, the irq can\u0027t be enable; if succeed, the irq could be enable.",
+      "parentUuid": "77acba9b_f834063b",
+      "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

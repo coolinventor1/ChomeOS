@@ -16,6 +16,24 @@
       "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_23774af4",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-05T03:15:56Z",
+      "side": 1,
+      "message": "This clk node is not in clk tree, so we should set it in own edp driver.",
+      "parentUuid": "77acba9b_f8bde664",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -405,6 +405,7 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 
 	gsDevice.hDevData = &gsRGXData;
 	gsDevice.hSysData = mfg;
+	gsDevice.pvOSDevice = dev;
 
 	*ppsDevConfig = &gsDevice;
 

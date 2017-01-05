@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_f3542740",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 0,
+      "message": "why remove this? It has nothing to do with the patch description",
+      "revId": "df3a246644e028b24dea6f463de7677aecd63c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_13627b1f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 0,
+      "message": "same here, why? This isn\u0027t in the CL description",
+      "revId": "df3a246644e028b24dea6f463de7677aecd63c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

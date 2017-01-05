@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_9395abcf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 1,
+      "message": "use upper case at the beginning of sentences, also BUG\u003d TEST\u003d\n\nalso fix the english: \"check the dpcd write/read return value to see whether the write/read was successful\"",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_7332d723",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 1,
+      "message": "what?",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_93276be3",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 1,
+      "message": "what",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b32c6fc6",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T03:23:54Z",
+      "side": 1,
+      "message": "again a functional change, while the CL description doesn\u0027t mention anything of the sort",
+      "revId": "360cb3f0177182884733957b2d1e51dc7aac17b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

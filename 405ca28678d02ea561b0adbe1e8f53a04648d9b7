@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_f8bde664",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-05T01:30:23Z",
+      "side": 1,
+      "message": "I don\u0027t understand this, why not go through the clock framework for this?",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -259,7 +259,8 @@ PVRSRV_ERROR PhysmemNewTDSecureBufPMR(CONNECTION_DATA *psConnection,
 	}
 
 
-	eError = PMRCreatePMR(psPrivData->psTDSecBufPhysHeap,
+	eError = PMRCreatePMR(psDevNode,
+                              psPrivData->psTDSecBufPhysHeap,
 	                      psPrivData->ui64Size,
 	                      psPrivData->ui64Size,
 	                      1,                 /* ui32NumPhysChunks */

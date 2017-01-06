@@ -88,6 +88,24 @@
       "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_66ae5066",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2017-01-06T11:02:34Z",
+      "side": 1,
+      "message": "It looks like the bit of edp_ref_clk_sel is 1 by default. From coreboot log at startup:\n\ncoreboot: GRF_SOC_CON25 \u003d 0xd5b  // bit_11 is 1\n\nThe edp_ref_clk_sel:\n0 - using edp osc  // but by default is 0 in TRM\n1 - using xin24m\n\nIf the bit is 1 by default, I think we don\u0027t need this patch to set it any more.\n\nI will check the TRM with IC team.",
+      "parentUuid": "d7f646e5_03d78e51",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

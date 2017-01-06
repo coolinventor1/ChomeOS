@@ -16,6 +16,24 @@
       "revId": "2780c04c8988315162bf0d0c046edd2e0ba4e020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_269f383a",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T10:10:16Z",
+      "side": 0,
+      "message": "it should set at end of training if it succeed, and at the line 955(right side), it will force to re-set enhanced_mode again.\nSo, we should remove Line 955(right side) with analogix_dp_set_enhanced_mode(dp);",
+      "parentUuid": "77acba9b_e4545819",
+      "revId": "2780c04c8988315162bf0d0c046edd2e0ba4e020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

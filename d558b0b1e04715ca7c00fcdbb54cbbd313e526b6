@@ -22,6 +22,30 @@
       "revId": "d558b0b1e04715ca7c00fcdbb54cbbd313e526b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_27b1ef91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-06T19:15:29Z",
+      "side": 1,
+      "message": "I noted that it is not full cherry pick below (line 29). I did not mark it as BACKPORT because there were no material changes to the patch, just dropped some unapplicable chunks. I usually mark BACKPORT when there were changes to the code/logic.",
+      "parentUuid": "77acba9b_d418df5d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "d558b0b1e04715ca7c00fcdbb54cbbd313e526b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

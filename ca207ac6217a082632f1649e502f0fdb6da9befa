@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_430586c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T06:25:37Z",
+      "side": 1,
+      "message": "It seems not sequencing requirements, it just forgot to shutdown edp when we do not want it to display.",
+      "parentUuid": "77acba9b_e457f841",
+      "revId": "ca207ac6217a082632f1649e502f0fdb6da9befa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_e42b7892",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-06T05:09:16Z",
       "side": 1,
       "message": "this is leaking a pm_runtime reference? In other words, you should call pm_runtime_put_sync() here",
+      "revId": "ca207ac6217a082632f1649e502f0fdb6da9befa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_83025ebd",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T06:25:37Z",
+      "side": 1,
+      "message": "Yes, I missed it.",
+      "parentUuid": "77acba9b_e42b7892",
       "revId": "ca207ac6217a082632f1649e502f0fdb6da9befa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

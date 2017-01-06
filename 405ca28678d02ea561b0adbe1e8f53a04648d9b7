@@ -70,6 +70,24 @@
       "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_03d78e51",
+        "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1120034
+      },
+      "writtenOn": "2017-01-06T01:16:05Z",
+      "side": 1,
+      "message": "OK, doing it now.",
+      "parentUuid": "77acba9b_8a500dd7",
+      "revId": "405ca28678d02ea561b0adbe1e8f53a04648d9b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

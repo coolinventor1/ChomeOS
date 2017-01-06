@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_23684acd",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-06T00:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_aa687132",
+      "revId": "56f81cbd3e775f7070d481f7f9d001003ffc1fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_f834063b",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 9

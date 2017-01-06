@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_e457f841",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-06T05:03:40Z",
+      "side": 1,
+      "message": "this is probably because you need to turn off the source before turning off the panel because of sequencing requirements, right?",
+      "revId": "ca207ac6217a082632f1649e502f0fdb6da9befa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_6444c895",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-01-06T05:03:40Z",
+      "side": 1,
+      "message": "Ahhh here is the user of set_analog_power_down with 1 :)",
+      "revId": "ca207ac6217a082632f1649e502f0fdb6da9befa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

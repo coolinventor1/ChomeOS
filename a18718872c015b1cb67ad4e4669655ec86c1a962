@@ -16,6 +16,24 @@
       "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_5aab1153",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2017-01-08T02:12:59Z",
+      "side": 1,
+      "message": "It isn\u0027t strictly needed from the perspective of CQ submission, but is helpful for other purposes:\n1. As the added sysctl functionality isn\u0027t being used in the same CL, the CQ-DEPEND helps reference to where it\u0027s being used.\n2. The two CLs currently CQ-DEPEND on each other, which ensures them to be committed in the same build and avoids the rare chance that they spawn across the branch point.\n3. In case someone plans to revert the other CL, it helps remind people to consider whether this CL should be reverted as well.",
+      "parentUuid": "77acba9b_da96412a",
+      "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

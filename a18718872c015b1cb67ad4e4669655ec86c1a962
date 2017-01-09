@@ -34,6 +34,24 @@
       "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_8368e4ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-09T17:54:26Z",
+      "side": 1,
+      "message": "Forward CQ depends are a immediate red flag during a review because they often are a work-around for broken commits in the middle of a series.  But that reasoning seems OK to me.  The idea being that it shouldn\u0027t matter if the span across a couple of builds or branch points because we need each build to work so the tree remains bisectable.",
+      "parentUuid": "77acba9b_5aab1153",
+      "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

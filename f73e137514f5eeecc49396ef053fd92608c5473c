@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_dd98fbc6",
+        "filename": "include/linux/regulator/driver.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-09T06:08:56Z",
+      "side": 0,
+      "message": "I\u0027d have it in a separate patch so that we can upstream it more easily.",
+      "revId": "f73e137514f5eeecc49396ef053fd92608c5473c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

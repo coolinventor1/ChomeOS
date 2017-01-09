@@ -52,6 +52,24 @@
       "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_092875b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2017-01-09T19:47:15Z",
+      "side": 1,
+      "message": "I removed the CQ-DEPEND but instead mentioned the other two CLs in the commit message.",
+      "parentUuid": "77acba9b_8368e4ce",
+      "revId": "a18718872c015b1cb67ad4e4669655ec86c1a962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,24 @@
       "revId": "2b92c91178ce29833ee0d7c011f8e3fd55979216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_e016ebc0",
+        "filename": "kernel/sched/cpufreq_sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-10T03:02:32Z",
+      "side": 1,
+      "message": "Mostly because we didn\u0027t stop the thread.  ;)  cpufreq_sched_policy_exit() stops the thread, but not cpufreq_sched_stop().  I thought about trying to stop the thread in cpufreq_sched_stop() too, but that seemed scarier because I wasn\u0027t sure about the side effects.",
+      "parentUuid": "77acba9b_aa913434",
+      "revId": "2b92c91178ce29833ee0d7c011f8e3fd55979216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

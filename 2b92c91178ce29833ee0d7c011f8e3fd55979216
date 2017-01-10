@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_aa913434",
+        "filename": "kernel/sched/cpufreq_sched.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1179096
+      },
+      "writtenOn": "2017-01-10T01:09:20Z",
+      "side": 1,
+      "message": "Any idea why kthread_should_stop() isn\u0027t working here?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "2b92c91178ce29833ee0d7c011f8e3fd55979216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

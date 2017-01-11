@@ -16,6 +16,24 @@
       "revId": "f73e137514f5eeecc49396ef053fd92608c5473c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_0374d473",
+        "filename": "include/linux/regulator/driver.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 0,
+      "message": "Sounds good.",
+      "parentUuid": "77acba9b_dd98fbc6",
+      "revId": "f73e137514f5eeecc49396ef053fd92608c5473c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

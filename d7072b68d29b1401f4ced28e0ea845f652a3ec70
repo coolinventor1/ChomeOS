@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_830c641f",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "Ohh I see. I will get rid of this.",
+      "parentUuid": "77acba9b_ddc1db94",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_1d9353a9",
         "filename": "drivers/regulator/fixed.c",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-09T06:08:56Z",
       "side": 1,
       "message": "I think you need to export and use dev_fwnode() here.",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_639d624f",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_1d9353a9",
       "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d7be4636_a6676894",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_7d81af4d",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_9d7e837e",
         "filename": "drivers/regulator/fixed.c",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-09T06:08:56Z",
       "side": 1,
       "message": "Is it true for gpiod_get API as well? I do not think so, please double-check.",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_06063c88",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "Looks like gpiod_get API returns EPROBE_DEFER.",
+      "parentUuid": "77acba9b_9d7e837e",
       "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_a36b2898",
+        "filename": "drivers/regulator/of_regulator.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "True. I will take this out for now.",
+      "parentUuid": "77acba9b_bd9347aa",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_5d5b0b3d",
         "filename": "drivers/regulator/regulator_props.c",
         "patchSetId": 8
@@ -98,6 +188,24 @@
       "writtenOn": "2017-01-09T06:08:56Z",
       "side": 1,
       "message": "This breaks drivers such as Arizona, that use DT node different from one associated with the device itself, when parsing properties.\n\nYou need to use fwnode_property_read*() API with passed in fwnode, not device itself. In fact, I do not think you even need to pass device into this fucntion.\n\nFor iterating trhough children please try the series I just posted that implements fwnode_for_each_child() and fwnode_get_named_child_node().",
+      "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_866cec77",
+        "filename": "drivers/regulator/regulator_props.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-11T08:39:11Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. I have updated this in next patchset.",
+      "parentUuid": "77acba9b_5d5b0b3d",
       "revId": "d7072b68d29b1401f4ced28e0ea845f652a3ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

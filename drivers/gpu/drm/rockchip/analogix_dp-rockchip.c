@@ -96,7 +96,9 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 			dev_err(dp->dev, "failed to enable psr %d\n", ret);
 			return;
 		}
+		vop_disable_win(crtc, true);
 	} else {
+		vop_disable_win(crtc, false);
 		ret = analogix_dp_disable_psr(dp->dev);
 		if (ret) {
 			dev_err(dp->dev, "failed to disable psr %d\n", ret);

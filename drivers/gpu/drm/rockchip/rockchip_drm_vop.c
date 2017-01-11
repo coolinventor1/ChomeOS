@@ -125,6 +125,7 @@ struct vop {
 	struct notifier_block dmc_nb;
 
 	const struct vop_data *data;
+	u8 win_store;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -602,6 +603,36 @@ err_disable_hclk:
 err_put_pm_runtime:
 	pm_runtime_put_sync(vop->dev);
 	return ret;
+}
+
+void rockchip_drm_set_win_enabled(struct drm_crtc *crtc, bool enabled)
+{
+	struct vop *vop = to_vop(crtc);
+	int i;
+
+	mutex_lock(&vop->vop_lock);
+	spin_lock(&vop->reg_lock);
+	for (i = 0; i < vop->data->win_size; i++) {
+		struct vop_win *vop_win = &vop->win[i];
+		const struct vop_win_data *win = vop_win->data;
+
+		if (enabled) {
+			VOP_WIN_SET(vop, win, enable,
+				    (vop->win_store >> i) & 0x01);
+		} else {
+			vop->win_store |= VOP_WIN_GET(vop, win, enable) << i;
+			VOP_WIN_SET(vop, win, enable, 0);
+		}
+	}
+
+	if (!enabled)
+		vop->win_store = 0;
+
+	if (vop->data->afbdc)
+		VOP_AFBDC_SET(vop, enable, enabled);
+	vop_cfg_done(vop);
+	spin_unlock(&vop->reg_lock);
+	mutex_unlock(&vop->vop_lock);
 }
 
 static void vop_crtc_disable(struct drm_crtc *crtc)
@@ -1230,6 +1261,7 @@ static void vop_crtc_enable(struct drm_crtc *crtc)
 
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
+	vop->win_store = 0;
 	VOP_CTRL_SET(vop, standby, 0);
 	mutex_unlock(&vop->vop_lock);
 	rockchip_dmcfreq_register_clk_sync_nb(priv->devfreq, &vop->dmc_nb);

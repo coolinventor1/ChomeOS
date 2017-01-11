@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83de51f5_5b5aa663",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-11T22:06:36Z",
+      "side": 1,
+      "message": "CHROMIUM: LSM: fix crash caused by negative dentry",
+      "revId": "dc46acd633c19b038fb7164dd8a74138a15616fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_bb6872f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-11T22:06:36Z",
+      "side": 1,
+      "message": "This stack trace is completely uninteresting, please replace with the part that actually shows LSM call.",
+      "revId": "dc46acd633c19b038fb7164dd8a74138a15616fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_db653620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-11T22:06:36Z",
+      "side": 1,
+      "message": "Extra empty line.",
+      "revId": "dc46acd633c19b038fb7164dd8a74138a15616fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83de51f5_db8e96c0",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-11T22:06:36Z",
+      "side": 1,
+      "message": "This seems reasonable. dentry-\u003ed_inode is NULL for \"negative\" dentries and I can not assert that dentry itself will never be NULL when we call this lsm hook.",
+      "revId": "dc46acd633c19b038fb7164dd8a74138a15616fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

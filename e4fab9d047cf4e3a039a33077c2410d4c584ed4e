@@ -16,6 +16,47 @@
       "revId": "e4fab9d047cf4e3a039a33077c2410d4c584ed4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_c9527554",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-13T03:53:35Z",
+      "side": 1,
+      "message": "aka use crtc_mask, and move flush_for_cursor into private-\u003ecommit.",
+      "parentUuid": "77059a49_c4a49e8f",
+      "revId": "e4fab9d047cf4e3a039a33077c2410d4c584ed4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_29586971",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-13T03:53:35Z",
+      "side": 1,
+      "message": "80-cols, please",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 95
+      },
+      "revId": "e4fab9d047cf4e3a039a33077c2410d4c584ed4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

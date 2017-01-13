@@ -34,6 +34,24 @@
       "revId": "3819feb7f905ca13fc766ec81564c72c7e6fee27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_e07a8cd2",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-13T22:01:37Z",
+      "side": 1,
+      "message": "\u003e [ 1319.395265] mwifiex_pcie 0000:01:00.0: fail to init wakeup for\n \u003e mwifiex\n\nWow, I managed to copy the wrong line. That was from a different (non-fatal) issue. This is the actual failure:\n\n[ 1319.654187] mwifiex_pcie 0000:01:00.0: info: FW download over, size 597136 bytes\n[ 1334.804289] mwifiex_pcie 0000:01:00.0: FW failed to be active in time\n[ 1334.804315] mwifiex_pcie 0000:01:00.0: info: mwifiex_fw_dpc: unregister device",
+      "parentUuid": "c3a049a8_0549626f",
+      "revId": "3819feb7f905ca13fc766ec81564c72c7e6fee27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

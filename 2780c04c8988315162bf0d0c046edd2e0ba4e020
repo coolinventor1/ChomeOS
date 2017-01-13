@@ -52,6 +52,24 @@
       "revId": "2780c04c8988315162bf0d0c046edd2e0ba4e020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7be4636_69e5411e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-13T13:24:00Z",
+      "side": 0,
+      "message": "I have checked our edp tx phy spec, we should set the DP_LANE_COUNT_SET and DP_LINK_BW_SET in the LT_START and Reduce_Link_Rate. And it\u0027s not necessry to set DP_LANE_COUNT_SET after succeed training.\nAnd we can find the similar code in i915/intel_dp_link_training.c",
+      "parentUuid": "83de51f5_4a9ac492",
+      "revId": "2780c04c8988315162bf0d0c046edd2e0ba4e020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

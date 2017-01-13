@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_14b0bae6",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162814
+      },
+      "writtenOn": "2017-01-13T18:21:24Z",
+      "side": 1,
+      "message": "Can usb_gadget_get_string run concurrently with usb_string_copy?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "4d510cc158a3380c1cc0f3746c930afd8906f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

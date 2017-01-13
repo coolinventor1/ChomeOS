@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c3a049a8_34505e42",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1158869
+      },
+      "writtenOn": "2017-01-13T18:29:15Z",
+      "side": 1,
+      "message": "127 is confusing, I understand is due to above check (126+1). But still, would be better off in a #define",
+      "range": {
+        "startLine": 146,
+        "startChar": 17,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "4d510cc158a3380c1cc0f3746c930afd8906f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_14b0bae6",
         "filename": "drivers/usb/gadget/configfs.c",
         "patchSetId": 1
@@ -19,6 +42,40 @@
         "endLine": 150,
         "endChar": 17
       },
+      "revId": "4d510cc158a3380c1cc0f3746c930afd8906f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_144b5a98",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1158869
+      },
+      "writtenOn": "2017-01-13T18:29:15Z",
+      "side": 1,
+      "message": "so seems that work around here seems to be to use max allocation space and use override that memory, here. Problem could be that someone may me reading old date while updating this. May not be as big a problem as UAF though.",
+      "revId": "4d510cc158a3380c1cc0f3746c930afd8906f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_34a93e22",
+        "filename": "include/linux/usb/gadget_configfs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158869
+      },
+      "writtenOn": "2017-01-13T18:29:15Z",
+      "side": 1,
+      "message": "why is this applicable only to configuration node? Shouldn\u0027t it be a generic solution, what if other nodes start doing something similar",
       "revId": "4d510cc158a3380c1cc0f3746c930afd8906f02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_17d6fca8",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-13T18:55:10Z",
+      "side": 1,
+      "message": "Why do you need to wait for the  previous work to finish? I\u0027d expected you have requested rate variable that you can set at any time and then work would grab it and try to execute it. If you submit several requests at once the last one should win.",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_5732445f",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-13T18:55:10Z",
+      "side": 1,
+      "message": "This will become false when work is being executed (as opposed to being scheduled in the queue), are you sure you want to be poking registers while work is running?",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_572324d8",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-13T18:55:10Z",
+      "side": 1,
+      "message": "If we are waiting here, and we are sleeping on flush_work() in rockchip_ddrclk_sip_set_rate() why can\u0027t we simply wait in rockchip_ddrclk_sip_set_rate() and not touch this function at all and not export rockchip_ddrclk_wait_set_rate()?",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

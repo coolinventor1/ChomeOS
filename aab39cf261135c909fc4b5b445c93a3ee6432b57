@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c3a049a8_ebed0d42",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-13T23:09:09Z",
+      "side": 1,
+      "message": "There\u0027s the question of whether the work will actually get the updated frequency or if it already set the old frequency. I could set the tmp_rate before flushing the work which could affect the current work. I could then check the current rate with the get_rate smc call to see if we need to queue up work again (in the set_rate_func or here).",
+      "parentUuid": "c3a049a8_17d6fca8",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_5732445f",
         "filename": "drivers/clk/rockchip/clk-ddr.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c3a049a8_eb4b4d67",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-13T23:09:09Z",
+      "side": 1,
+      "message": "Oops. I could use work_busy instead.\n\nThe reason this is done is to avoid holding the global clk lock for up to one frame when we call recalc_rate after set_rate. We could also cache the rate all of the time and just call the get_rate smc in the set_rate code.",
+      "parentUuid": "c3a049a8_5732445f",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_572324d8",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2017-01-13T18:55:10Z",
       "side": 1,
       "message": "If we are waiting here, and we are sleeping on flush_work() in rockchip_ddrclk_sip_set_rate() why can\u0027t we simply wait in rockchip_ddrclk_sip_set_rate() and not touch this function at all and not export rockchip_ddrclk_wait_set_rate()?",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_6b6f5dd6",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-13T23:09:09Z",
+      "side": 1,
+      "message": "We don\u0027t want to hold the clk prepare lock for up to one frame which causes screen jank issues.",
+      "parentUuid": "c3a049a8_572324d8",
       "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

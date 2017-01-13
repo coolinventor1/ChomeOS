@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7be4636_a9f619dd",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2017-01-13T09:17:48Z",
+      "side": 1,
+      "message": "Change is ok.\n\nFirmware writes FIRMWARE_READY_PCIE to \"fw_status\" register at the beginning. It doesn\u0027t get changed later.\n\nWe can write the same value instead of zero.\n\nif (mwifiex_write_reg(adapter, reg-\u003efw_status, FIRMWARE_READY_PCIE)) {",
+      "revId": "3819feb7f905ca13fc766ec81564c72c7e6fee27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

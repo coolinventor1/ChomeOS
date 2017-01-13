@@ -12,7 +12,10 @@ int check_user_usb_string(const char *name,
 {							\
 	int ret;					\
 							\
-	ret = usb_string_copy(page, &gs->__name);	\
+	if (!strcmp(#__name, "configuration"))		\
+		ret = usb_string_copy(page, &gs->__name, true);	\
+	else							\
+		ret = usb_string_copy(page, &gs->__name, false);\
 	if (ret)					\
 		return ret;				\
 	return len;					\

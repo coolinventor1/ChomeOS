@@ -130,7 +130,7 @@ struct gadget_config_name {
 	struct list_head list;
 };
 
-static int usb_string_copy(const char *s, char **s_copy)
+static int usb_string_copy(const char *s, char **s_copy, bool is_configuration)
 {
 	int ret;
 	char *str;
@@ -139,12 +139,24 @@ static int usb_string_copy(const char *s, char **s_copy)
 	if (ret > 126)
 		return -EOVERFLOW;
 
-	str = kstrdup(s, GFP_KERNEL);
-	if (!str)
-		return -ENOMEM;
+	if (is_configuration) {
+		if (copy) {
+			str = copy;
+		} else {
+			str = kmalloc(127, GFP_KERNEL);
+			if (!str)
+				return -ENOMEM;
+		}
+		strcpy(str, s);
+	} else {
+		str = kstrdup(s, GFP_KERNEL);
+		if (!str)
+			return -ENOMEM;
+	}
 	if (str[ret - 1] == '\n')
 		str[ret - 1] = '\0';
-	kfree(copy);
+	if (!is_configuration)
+		kfree(copy);
 	*s_copy = str;
 	return 0;
 }

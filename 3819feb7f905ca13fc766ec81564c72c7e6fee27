@@ -16,6 +16,24 @@
       "revId": "3819feb7f905ca13fc766ec81564c72c7e6fee27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_0549626f",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-13T21:09:43Z",
+      "side": 1,
+      "message": "Thanks. Would be nice to comment upstream...\n\nActually, now that you mention it, this breaks re-probing the device. So if I do \u0027rmmod mwifiex_pcie; modprobe mwifiex_pcie\u0027, the driver fails to probe with:\n\n[ 1319.395265] mwifiex_pcie 0000:01:00.0: fail to init wakeup for mwifiex\n\nLooks like it was looking for that FIRMWARE_READY_PCIE value.\n\nI\u0027ll patch this to do as you suggested but...is there some other dummy register that we can poke with an arbitrary value without screwing things up?",
+      "parentUuid": "d7be4636_a9f619dd",
+      "revId": "3819feb7f905ca13fc766ec81564c72c7e6fee27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

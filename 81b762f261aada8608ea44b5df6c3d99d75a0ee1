@@ -16,6 +16,24 @@
       "revId": "81b762f261aada8608ea44b5df6c3d99d75a0ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_865ab860",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2017-01-14T00:17:25Z",
+      "side": 1,
+      "message": "Unlike spi, we didn\u0027t rely on tpm_tis_core_init() in probe.\nHence not tpm_tis_remove() in shutdown/remove.\n\u0027chip\u0027 is a part of spi_device, so while the device is not removed, it exists. Nobody removes the device on shutdown, but tpm_chip_unregister() makes sure it can\u0027t be used to send commands to tpm anymore.",
+      "parentUuid": "c3a049a8_a6fdfc46",
+      "revId": "81b762f261aada8608ea44b5df6c3d99d75a0ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

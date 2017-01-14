@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c3a049a8_a6a89c63",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-14T00:00:00Z",
+      "side": 1,
+      "message": "I think you only need to do:\n\nddrclk-\u003etmp_rate \u003d drate;\nmb(); // maybe, but I think queue_work() is implicit barrier as it goes through disabling interrupts\nqueue_work(...);\n\nCall to queue_work() will either do nothing if work is pending, or schedule it if it is either done executing or is executing at the moment, thus guaranteeing that it will act on the latest request. Note that there won\u0027t be several instances of this work running simultaneously (Tejun Heo killed this [mis]feature a few years ago).",
+      "parentUuid": "c3a049a8_ebed0d42",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_5732445f",
         "filename": "drivers/clk/rockchip/clk-ddr.c",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "c3a049a8_a6cfbc36",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-14T00:00:00Z",
+      "side": 1,
+      "message": "I think it is still racy however. You might want to do mutex_trylock(\u0026ddrclk-\u003elock) instead of work pending/work busy.",
+      "parentUuid": "c3a049a8_eb4b4d67",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_572324d8",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 3
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "We don\u0027t want to hold the clk prepare lock for up to one frame which causes screen jank issues.",
       "parentUuid": "c3a049a8_572324d8",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3a049a8_4608d0a1",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-14T00:00:00Z",
+      "side": 1,
+      "message": "I see. Yes, I think people are complaining about this global lock but there is no solution yet :(",
+      "parentUuid": "c3a049a8_6b6f5dd6",
       "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a049a8_a6fdfc46",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-01-14T00:00:43Z",
+      "side": 1,
+      "message": "Why is there no tpm_tis_remove() like in the spi driver? Also, what\u0027s the lifetime of \u0027chip\u0027? After this is completed someone tears the chip object down?",
+      "revId": "81b762f261aada8608ea44b5df6c3d99d75a0ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -38,6 +38,10 @@ Optional properties (all):
 - google,has-vbc-nvram: Some implementations of the EC include a small
   nvram space used to store verified boot context data. This boolean flag
   is used to specify whether this nvram is present or not.
+- google,cros-ec-pd-update: Send notification to cros-ec-pd-update when a
+  PD peripheral is attached. For certain Google-built PD peripherals,
+  cros-ec-pd-update will determine whether the peripheral is running the
+  newest available firmware, and flash its firmware if necessary.
 
 Example for I2C:
 

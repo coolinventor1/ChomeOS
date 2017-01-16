@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "438c594a_0d9a71b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-01-16T13:45:45Z",
+      "side": 1,
+      "message": "prefix with UPSTREAM: (clean cherry-pick from upstream), BACKPORT: (cherry-pick with changes), or FROMLIST: (patch from list, not upstream)",
+      "revId": "ce5c8a70c4b4d9f16147ecb9699ca6b06cac98ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_2d9f2da6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-01-16T13:45:45Z",
+      "side": 1,
+      "message": "Please cherry-pick with -x -s, so that it shows upstream commit (if UPSTREAM in mainline, or at least in linux-next/master).\n\nIf it\u0027s a FROMLIST, we usually add\n(am from http://patchwork.kernel.org/x/y/z)",
+      "revId": "ce5c8a70c4b4d9f16147ecb9699ca6b06cac98ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_4d947986",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-01-16T13:45:45Z",
+      "side": 1,
+      "message": "chrome-os-partner:61858",
+      "revId": "ce5c8a70c4b4d9f16147ecb9699ca6b06cac98ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

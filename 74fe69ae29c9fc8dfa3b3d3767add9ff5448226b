@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8342d14a_c3f7b661",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-01-16T15:50:46Z",
+      "side": 1,
+      "message": "As mentioned in the email, this header file is a clone of include/ec_commands.h in the EC source tree. Do not commit local modifications here which don\u0027t exist in the EC tree, those changes will be overridden and this will lead to breakages and confusion.",
+      "range": {
+        "startLine": 3533,
+        "startChar": 0,
+        "endLine": 3533,
+        "endChar": 39
+      },
+      "revId": "74fe69ae29c9fc8dfa3b3d3767add9ff5448226b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

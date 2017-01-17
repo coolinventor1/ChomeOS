@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "438c594a_1017ea65",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2017-01-17T08:34:50Z",
+      "side": 1,
+      "message": "needs_modeset |\u003d crtc_mask;\nhas_cursor_plane |\u003d crtc_mask;\n\nI think that can do only set bots for CRTCs that actually need modeset or have cursor plane, right?",
+      "parentUuid": "438c594a_900cba64",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 2
+      },
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438c594a_502332d8",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 5
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "438c594a_301ce687",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2017-01-17T08:34:50Z",
+      "side": 1,
+      "message": "Ok, I think I have to modify line#158 to private-\u003ecommit.flush_for_cursor |\u003d needs_modeset | has_cursor_plane;",
+      "parentUuid": "438c594a_502332d8",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438c594a_d0164272",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
         "patchSetId": 5
@@ -53,6 +95,30 @@
       "writtenOn": "2017-01-17T08:04:54Z",
       "side": 1,
       "message": "We don\u0027t have to treat this value globally. We can have one bit for each CRTC and only fall back to synchronous update if a bit for the CRTC given by crtc argument is set.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_502172be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2017-01-17T08:34:50Z",
+      "side": 1,
+      "message": "Sorry@@, I don\u0027t understand this comment...",
+      "parentUuid": "438c594a_d0164272",
       "range": {
         "startLine": 83,
         "startChar": 6,

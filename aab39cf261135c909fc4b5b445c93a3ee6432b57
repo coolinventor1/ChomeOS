@@ -194,6 +194,24 @@
       "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c39e897c_aa8c131c",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-17T21:46:41Z",
+      "side": 1,
+      "message": "While they\u0027re at it, can they fix how the return value of the set_rate function is ignored? :P",
+      "parentUuid": "c3a049a8_4608d0a1",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

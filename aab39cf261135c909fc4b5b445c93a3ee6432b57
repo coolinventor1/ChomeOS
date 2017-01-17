@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "63adddb0_44190232",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-17T21:44:53Z",
+      "side": 1,
+      "message": "Yeah, disabling interrupts is supposed to be an implicit memory barrier in the kernel.",
+      "parentUuid": "c3a049a8_a6a89c63",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a049a8_5732445f",
         "filename": "drivers/clk/rockchip/clk-ddr.c",
         "patchSetId": 3
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I think it is still racy however. You might want to do mutex_trylock(\u0026ddrclk-\u003elock) instead of work pending/work busy.",
       "parentUuid": "c3a049a8_eb4b4d67",
+      "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e70d23_d855e563",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-17T21:44:53Z",
+      "side": 1,
+      "message": "That\u0027s racy too. The work may be pending, so the trylock would succeed. You would then return the current rate instead of the pending rate change (which is what we want).",
+      "parentUuid": "c3a049a8_a6cfbc36",
       "revId": "aab39cf261135c909fc4b5b445c93a3ee6432b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

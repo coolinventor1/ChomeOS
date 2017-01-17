@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "438c594a_900cba64",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T08:03:06Z",
+      "side": 1,
+      "message": "Could we only set bits for CRTCs that actually need modeset or have cursor plane? This would be useful for addressing the comment below.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 2
+      },
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_502332d8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T08:03:06Z",
+      "side": 1,
+      "message": "This still has exactly the same problem as patch set 4. Flush_for_cursor should be made a bit map and each bit should be a separate flush for cursor for each crtc, i.e. (with my comment above addressed)\n\nprivate-\u003ecommit.flush_for_cursor |\u003d needs_modeset | has_cursor_plane;",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

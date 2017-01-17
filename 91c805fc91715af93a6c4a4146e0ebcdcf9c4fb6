@@ -39,6 +39,29 @@
       "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_d0164272",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T08:04:54Z",
+      "side": 1,
+      "message": "We don\u0027t have to treat this value globally. We can have one bit for each CRTC and only fall back to synchronous update if a bit for the CRTC given by crtc argument is set.",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 38
+      },
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -49,6 +49,24 @@
     },
     {
       "key": {
+        "uuid": "438c594a_30b86627",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T09:24:51Z",
+      "side": 1,
+      "message": "It will set the bits for all CRTCs included in the commit, even if only one of them needs modeset or has cursor plane.",
+      "parentUuid": "438c594a_1017ea65",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438c594a_502332d8",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 5
@@ -78,6 +96,24 @@
       "side": 1,
       "message": "Ok, I think I have to modify line#158 to private-\u003ecommit.flush_for_cursor |\u003d needs_modeset | has_cursor_plane;",
       "parentUuid": "438c594a_502332d8",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_b0553601",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T09:24:51Z",
+      "side": 1,
+      "message": "Also flush_for_cursor field have to be changed to uint32_t.",
+      "parentUuid": "438c594a_301ce687",
       "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -195,6 +231,24 @@
         "endLine": 83,
         "endChar": 38
       },
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "438c594a_90c67a99",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-17T09:24:51Z",
+      "side": 1,
+      "message": "Yeah. Sorry for not being clear enough.",
+      "parentUuid": "438c594a_30430657",
       "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43aa999c_e39006a5",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1158869
+      },
+      "writtenOn": "2017-01-17T21:29:25Z",
+      "side": 1,
+      "message": "nit: could be replaced with macro",
+      "range": {
+        "startLine": 142,
+        "startChar": 11,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "41071649240aeff8d652082d173e8da75312c406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "236e8540_2de1f5b0",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1158869
+      },
+      "writtenOn": "2017-01-17T21:29:25Z",
+      "side": 1,
+      "message": "nit: should ideally be using strncpy since s is untrusted. But since length is being checked in beginning of function this should be okay",
+      "revId": "41071649240aeff8d652082d173e8da75312c406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

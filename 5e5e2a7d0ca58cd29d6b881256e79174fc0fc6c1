@@ -22,6 +22,30 @@
       "revId": "5e5e2a7d0ca58cd29d6b881256e79174fc0fc6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_4532bc2f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-18T22:33:44Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure how to resolve that discrepancy.\n\nOh, well I guess one way is to add this kind of stuff into the variant DTS files (e.g., -tiger-revX.dts).\n\nFWIW, I see Marvell BT over SDIO on Jaq (which happens to be sitting on my desk). So it might be nice if we port whatever solution for Tiger to Jaq (and others?) too.",
+      "parentUuid": "e8852ac9_a5e4e88d",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 43
+      },
+      "revId": "5e5e2a7d0ca58cd29d6b881256e79174fc0fc6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

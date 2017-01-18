@@ -67,6 +67,24 @@
     },
     {
       "key": {
+        "uuid": "23c205c8_84eea690",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2017-01-18T05:12:58Z",
+      "side": 1,
+      "message": "You mean:\nwe don\u0027t use the for loop to detect all CRTC, we just set a bit for only one CRTC that actually need modeset or have cursor plane?",
+      "parentUuid": "438c594a_30b86627",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438c594a_502332d8",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 5

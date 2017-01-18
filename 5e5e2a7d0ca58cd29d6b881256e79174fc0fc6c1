@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_a5e4e88d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-18T22:30:15Z",
+      "side": 1,
+      "message": "You need an \u0027interrupts\u0027 property. Otherwise, we partly fail in registration with:\n\n[   12.595724] btmrvl_sdio mmc2:0001:2: fail to parse irq_bt from device tree\n\nAnd later, the suspend/resume code is confused because you\u0027re trying to enable/disable IRQ 0:\n\n[   33.542535] WARNING: CPU: 3 PID: 6472 at /mnt/host/source/src/third_party/kernel/v3.14/kernel/irq/manage.c:531 irq_set_irq_wake+0xac/0x120()\n[   33.555123] Unbalanced IRQ 0 wake disable\n[   33.559126] Modules linked in: hidp evdi uinput rfcomm cmac uvcvideo i2c_dev videobuf2_vmalloc iio_trig_sysfs btmrvl_sdio btmrvl bluetooth zram fuse ip6table_filter ip6_tables asix usbnet mwifiex_sdio mwifiex cfg80211 joydev cros_ec_accel kfifo_buf snd_seq_midi snd_seq_midi_event snd_rawmidi snd_seq snd_seq_device ppp_async ppp_generic slhc tun\n[   33.589992] CPU: 3 PID: 6472 Comm: kworker/u8:27 Not tainted 3.14.0 #245\n[   33.596687] Workqueue: events_unbound async_run_entry_fn\n[   33.602012] [\u003cc010e4bc\u003e] (unwind_backtrace) from [\u003cc010a910\u003e] (show_stack+0x20/0x24)\n[   33.609751] [\u003cc010a910\u003e] (show_stack) from [\u003cc06e82ec\u003e] (dump_stack+0x7c/0xc0)\n[   33.616967] [\u003cc06e82ec\u003e] (dump_stack) from [\u003cc01235b4\u003e] (warn_slowpath_common+0x7c/0xa0)\n[   33.625049] [\u003cc01235b4\u003e] (warn_slowpath_common) from [\u003cc0123624\u003e] (warn_slowpath_fmt+0x4c/0x6c)\n[   33.633740] [\u003cc0123624\u003e] (warn_slowpath_fmt) from [\u003cc0174df8\u003e] (irq_set_irq_wake+0xac/0x120)\n[   33.642173] [\u003cc0174df8\u003e] (irq_set_irq_wake) from [\u003cbf1d80ac\u003e] (btmrvl_sdio_resume+0xac/0xd4 [btmrvl_sdio])\n[   33.651826] [\u003cbf1d80ac\u003e] (btmrvl_sdio_resume [btmrvl_sdio]) from [\u003cc0554dc8\u003e] (mmc_sdio_resume+0x158/0x1b0)\n[   33.661556] [\u003cc0554dc8\u003e] (mmc_sdio_resume) from [\u003cc054d954\u003e] (mmc_bus_resume+0x30/0x80)\n[   33.669553] [\u003cc054d954\u003e] (mmc_bus_resume) from [\u003cc0445f00\u003e] (dpm_run_callback+0x48/0x84)\n[   33.677638] [\u003cc0445f00\u003e] (dpm_run_callback) from [\u003cc04465d8\u003e] (device_resume+0x158/0x19c)\n[   33.685807] [\u003cc04465d8\u003e] (device_resume) from [\u003cc0446644\u003e] (async_resume+0x28/0x54)\n[   33.693457] [\u003cc0446644\u003e] (async_resume) from [\u003cc014c194\u003e] (async_run_entry_fn+0x8c/0x188)\n[   33.701629] [\u003cc014c194\u003e] (async_run_entry_fn) from [\u003cc013e08c\u003e] (process_one_work+0x244/0x438)\n[   33.710231] [\u003cc013e08c\u003e] (process_one_work) from [\u003cc013f2d4\u003e] (worker_thread+0x234/0x38c)\n[   33.718400] [\u003cc013f2d4\u003e] (worker_thread) from [\u003cc0144fb4\u003e] (kthread+0xe4/0xfc)\n[   33.725615] [\u003cc0144fb4\u003e] (kthread) from [\u003cc01064f8\u003e] (ret_from_fork+0x14/0x20)\n[   33.732828] ---[ end trace 54879fb5f1dee697 ]---\n\nSo this is partly a driver problem (it has bad error handling) and partly a DT problem, because the binding is expecting you to have an \u0027interrupts\u0027 property.\n\nUnfortunately, we also have the GPIO being owned by gpio-keys, because that\u0027s the solution used for UART-based systems. I\u0027m not sure how to resolve that discrepancy.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 43
+      },
+      "revId": "5e5e2a7d0ca58cd29d6b881256e79174fc0fc6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

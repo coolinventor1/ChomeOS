@@ -13,6 +13,7 @@
 #include <linux/init.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
 #include <linux/pm.h>
 #include <linux/spi/spi.h>
 #include <linux/wait.h>
@@ -280,6 +281,7 @@ static int cr50_spi_probe(struct spi_device *dev)
 	char fw_ver[TPM_CR50_MAX_FW_VER_LEN + 1];
 	struct cr50_spi_phy *phy;
 	int rc;
+	struct device_node *of_node = dev->dev.of_node;
 
 	phy = devm_kzalloc(&dev->dev, sizeof(struct cr50_spi_phy),
 			   GFP_KERNEL);
@@ -307,6 +309,12 @@ static int cr50_spi_probe(struct spi_device *dev)
 
 	/* Disable deep-sleep, ignore if command failed. */
 	cr50_control_deep_sleep(spi_get_drvdata(dev), 0);
+
+	if (IS_ENABLED(CONFIG_OF) && of_node) {
+		rc = of_platform_populate(of_node, NULL, NULL, &dev->dev);
+		if (rc)
+			dev_warn(&dev->dev, "Failed to register cr50 sub-devices\n");
+	}
 
 	return 0;
 }

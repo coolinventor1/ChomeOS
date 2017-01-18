@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_45e87cf2",
+        "filename": "drivers/bluetooth/btmrvl_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-18T22:50:44Z",
+      "side": 0,
+      "message": "It\u0027s odd this binding is being changed, but apparently no one\u0027s using it, and this matches upstream, so...",
+      "range": {
+        "startLine": 527,
+        "startChar": 44,
+        "endLine": 527,
+        "endChar": 59
+      },
+      "revId": "1473a694ff4505df1134dab7fc1072e1fd6174b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

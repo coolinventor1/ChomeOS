@@ -191,6 +191,9 @@ ap_i2c_nfc: &i2c7 {
 		compatible = "google,cr50";
 		reg = <0>;
 		spi-max-frequency = <800000>; // TODO: review later
+		u2f_hid: u2f-hid {
+			compatible = "google,u2f-hid";
+		};
 	};
 };
 

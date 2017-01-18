@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4377f97f_fb8ba7ba",
+        "filename": "drivers/clk/rockchip/clk-ddr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-18T18:00:43Z",
+      "side": 1,
+      "message": "Nit: Prefer assigning and checking together (as opposed to initializing something that will not fail):\n\n\nstruct rockchip_ddrclk *ddrclk \u003d to_rockchip_ddrclk_hw(hw);\nlong rate;\n\nrate \u003d rockchip_ddrclk_sip_round_rate(hw, drate, \u0026prate);\nif (rate \u003c 0)\n        return rate;",
+      "revId": "24ee25fce248ad6627369408e4b6244a5950b6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4377f97f_db542b38",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-18T18:00:43Z",
+      "side": 1,
+      "message": "Nit: are these checks really necessary? We should know what device we are dealing with and we know it has drvdata, because otherwise how can we be sure that drvdata actually points to instance of rk3399_dmcfreq?",
+      "revId": "24ee25fce248ad6627369408e4b6244a5950b6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

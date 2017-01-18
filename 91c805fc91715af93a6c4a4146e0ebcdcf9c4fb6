@@ -85,6 +85,24 @@
     },
     {
       "key": {
+        "uuid": "23c205c8_a437624f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-18T05:28:36Z",
+      "side": 1,
+      "message": "He means:\n\n\tneeds_modeset \u003d 0;\n\tfor_each_crtc_in_state(state, crtc, crtc_state, i) {\n\t\tif (drm_atomic_crtc_needs_modeset(crtc_state)) {\n\t\t\tneeds_modeset |\u003d (1 \u003c\u003c drm_crtc_index(crtc));\n\t\t\tbreak;\n\t\t}\n\t}\n\n\thas_cursor_plane \u003d 0;\n\tfor_each_plane_in_state(state, plane, plane_state, i) {\n\t\tif (plane-\u003ecrtc \u0026\u0026 plane \u003d\u003d plane-\u003ecrtc-\u003ecursor) {\n\t\t\thas_cursor_plane |\u003d (1 \u003c\u003c drm_crtc_index(plane-\u003ecrtc));\n\t\t\tbreak;\n\t\t}\n\t}",
+      "parentUuid": "23c205c8_84eea690",
+      "revId": "91c805fc91715af93a6c4a4146e0ebcdcf9c4fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438c594a_502332d8",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 5

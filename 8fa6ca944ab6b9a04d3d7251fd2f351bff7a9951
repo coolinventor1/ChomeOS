@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_623b2ba2",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "Move this to the end of the loop.  Otherwise you\u0027re only doing 2 tries.  AKA if we pass on the 3rd try you will consider it a failure, like this:\n\n  retry \u003d 0\n  retry \u003d 1\n  try \u003d\u003e fail\n  retry \u003d 2\n  try \u003d\u003e fail\n  retry \u003d 3\n  try \u003d\u003e pass, break out of loop\n\n  if (retry \u003d\u003d 3) \u003d\u003e return error.\n\nAlso: why do you need 3 tries for this read but for none of the others.\n\nAlso also: it seems like drm_dp_dpcd_readb() calls drm_dp_dpcd_read() calls drm_dp_dpcd_access().  That does _32_ retries.  Are you seeing some instance where those 32 retries are not enough???",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_fd992059",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "You do \"return ret\" in both the \"if\" and \"else\" cases.  Move it outside the \"if\"",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_98502276",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "It gets _very_ confusing which functions use zero/non-zero for errors and which return negative/non-negative and you have no documentation explain which is which.\n\nI don\u0027t see any bugs due to this, but they could easily sneak in.\n\nIn general: for functions where a positive number doesn\u0027t have any special meaning, you should avoid return positive numbers for success.  So here you really want:\n\n  return retval \u003c 0 ? retval : 0;\n\nOther functions in this file are similar.",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 15
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_58be1aa4",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "As of this patch retval is initted to 0 and never touched.\n\nNot necessary to fix in this patch, but just pointing it out.",
+      "range": {
+        "startLine": 944,
+        "startChar": 1,
+        "endLine": 945,
+        "endChar": 54
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_d8ca2a24",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "This should always be preceded by another error since every error return case of analogix_dp_config_video() already prints, right?  ...but I guess it doesn\u0027t hurt...",
+      "range": {
+        "startLine": 1037,
+        "startChar": 2,
+        "endLine": 1037,
+        "endChar": 47
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_d81f8ad5",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T20:51:06Z",
+      "side": 1,
+      "message": "Useless.\n\nIf ret is not \u003d\u003d 0, you return ret.  If ret \u003d\u003d 0, you\u0027ll fall through below and return 0.\n\nJust return ret",
+      "range": {
+        "startLine": 1056,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 14
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

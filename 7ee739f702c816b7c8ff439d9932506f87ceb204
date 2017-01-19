@@ -130,6 +130,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_58ab7a78",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-19T21:49:54Z",
+      "side": 1,
+      "message": "I don\u0027t check specifically for -EINVAL anywhere. I could document that this is a 0 on success, -errno on failure function, but that seems a bit verbose.\n\nIf you feel strongly about it I can add a comment about this but I expanded the comment at the top of jail_lockdown to show that these only work on USB devices for now.",
+      "parentUuid": "e8852ac9_98dd82f6",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

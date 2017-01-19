@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_df9bf45f",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "not needed.",
+      "range": {
+        "startLine": 50,
+        "startChar": 51,
+        "endLine": 50,
+        "endChar": 55
+      },
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_a26b7358",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "/*\n * comment\n * more comment\n */",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_42706746",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "how did you decide on this error?",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_828f4f12",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "Is this function USB specific?\nShould the name reflect that?",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_62756b35",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "comment style",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_e2997b59",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_a2e293b4",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "should this also limit to USB devices as many of the functions are USB specific?",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_42d707d4",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "check everywhere for multi-line comment format.",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_7fc8a859",
+        "filename": "security/chromiumos/jail_device.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "nit: 2017, and we\u0027ve stopped using the (C) for some reason.\nNow it\u0027s just supposed to be\"\nCopyright 2017 Google, Inc.",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_5fd7e4fa",
+        "filename": "security/chromiumos/jail_device.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "nit: add new line after",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_bfc5d03e",
+        "filename": "security/chromiumos/jail_device.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "nit: add comments",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_a207f391",
+        "filename": "security/chromiumos/jail_request.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T18:49:02Z",
+      "side": 1,
+      "message": "A description of the states and transition would make this easier to follow.",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

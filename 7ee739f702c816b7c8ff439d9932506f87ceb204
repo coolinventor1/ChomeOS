@@ -112,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_98dd82f6",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T20:39:08Z",
+      "side": 1,
+      "message": "Is the current behavior to return EINVAL if passed a non-USB device?  Should that be documented somehow?",
+      "parentUuid": "e8852ac9_0249ff20",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

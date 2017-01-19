@@ -16,6 +16,24 @@
       "revId": "69e08a50a5fcf1e462f75c6df7faa732e6539685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_2632362f",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-19T04:46:25Z",
+      "side": 1,
+      "message": "mainline default is 250 (see kernel/Kconfig.hz).  This is not overridden by any mainline arch/arm64 defconfig.\n\nIn chromeos-3.18, this was changed across all arm64 by:\ne2f53e296e5e CHROMIUM: config: update tegra64 config\n\nIn chromeos-3.18, it was changed back to 250 for mediatek config by:\n4e3158c5eadb CHROMIUM: config: arm64: mediatek: set CONFIG_HZ to 250\n\n\nIn any case, any reason this should block the chromeos-4.4 rebase :-) ?\n\nIf want to revisit this, let\u0027s do it separately.",
+      "parentUuid": "68b05abf_46ae5244",
+      "revId": "69e08a50a5fcf1e462f75c6df7faa732e6539685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

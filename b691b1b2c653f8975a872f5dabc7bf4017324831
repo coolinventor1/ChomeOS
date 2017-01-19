@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_86ee8a3b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-19T07:05:16Z",
+      "side": 1,
+      "message": "Isn\u0027t this racing with mtk_atomic_get_crtcs()?\n\nI think this is a possible scenario:\n\nOn CPU0:\nmtk_plane_update()\n  checks private-\u003ecommit.flush_for_cursor \u0026 crtc_mask) and finds it is \u003d\u003d 0\n\nMeanwhile on CPU1:\n\nmtk_atomic_get_crtcs():\n\n  spin_lock(\u0026private-\u003ecommit.crtcs_event.lock);\n  ret \u003d wait_event_interruptible_locked(private-\u003ecommit.crtcs_event,\n \t!(private-\u003ecommit.crtcs \u0026 crtc_mask));\n  if (ret \u003d\u003d 0)\n \tprivate-\u003ecommit.crtcs |\u003d crtc_mask;\n\n  private-\u003ecommit.flush_for_cursor |\u003d needs_modeset | has_cursor_plane;\n  spin_unlock(\u0026private-\u003ecommit.crtcs_event.lock);\n\n  \u003d\u003e Do modeset / cursor_plane update\n\n...\n\nBack on CPU0:\n  mtk_plane_cursor_update();  \u003c\u003d This should not be allowed, b/c a modeset or cursor_plane update is now in progress.\n\nBack on CPU1:\n  spin_lock(\u0026private-\u003ecommit.crtcs_event.lock);\n  private-\u003ecommit.crtcs \u0026\u003d ~crtc_mask;\n  private-\u003ecommit.flush_for_cursor \u0026\u003d ~crtc_mask;\n  wake_up_all_locked(\u0026private-\u003ecommit.crtcs_event);\n  spin_unlock(\u0026private-\u003ecommit.crtcs_event.lock);",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "b691b1b2c653f8975a872f5dabc7bf4017324831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -59,6 +59,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_221d232f",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-19T19:59:07Z",
+      "side": 1,
+      "message": "ENOTTY seems to be the standard error to return when the ioctl doesn\u0027t apply to this kind of device.",
+      "parentUuid": "e8852ac9_42706746",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_828f4f12",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5
@@ -70,6 +88,24 @@
       "writtenOn": "2017-01-19T18:49:02Z",
       "side": 1,
       "message": "Is this function USB specific?\nShould the name reflect that?",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_0249ff20",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-19T19:59:07Z",
+      "side": 1,
+      "message": "It is, but it doesn\u0027t have to be in the future. It might seem weird if I take an arbitrary device from jail_open and jail_release and shove it through a function with usb in the name, even if that doesn\u0027t cause any issues.",
+      "parentUuid": "e8852ac9_828f4f12",
       "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +157,24 @@
       "writtenOn": "2017-01-19T18:49:02Z",
       "side": 1,
       "message": "should this also limit to USB devices as many of the functions are USB specific?",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_c24237fd",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-19T19:59:07Z",
+      "side": 1,
+      "message": "I didn\u0027t want to just check the major number and cross my fingers, but also permission_broker can give allow/deny on any kind of device, not just USB devices (even if the intermediate levels of access are USB-only for now).",
+      "parentUuid": "e8852ac9_a2e293b4",
       "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

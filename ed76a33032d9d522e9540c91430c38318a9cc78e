@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_468f3213",
+        "filename": "kernel/power/process.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-01-19T01:28:30Z",
+      "side": 1,
+      "message": "There\u0027s something fishy with the indentation here...",
+      "revId": "ed76a33032d9d522e9540c91430c38318a9cc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

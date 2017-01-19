@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_46ae5244",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-01-19T02:21:10Z",
+      "side": 1,
+      "message": "Any reason we should use HZ\u003d250 on mediatek, vs HZ\u003d1000 on other platforms?",
+      "revId": "69e08a50a5fcf1e462f75c6df7faa732e6539685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

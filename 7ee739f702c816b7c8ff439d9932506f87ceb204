@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_ee30840b",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-19T23:19:05Z",
+      "side": 1,
+      "message": "Correct.\n\nThe detach code in permission_broker already seems to make the assumption that it\u0027s handling a USB device, so I guess it just doesn\u0027t give out these verdicts for non-USB devices at the moment. If it did, the kernel would just deny it (see line 171-2 below). I could change this so it\u0027s treated as a regular ALLOW in these cases, if you want.\n\nIs there something else you think I can do to make this more obvious?",
+      "parentUuid": "e8852ac9_7338df3c",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

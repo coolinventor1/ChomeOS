@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_aeb7dc37",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-19T23:23:07Z",
+      "side": 1,
+      "message": "Hmm wait, what\u0027s up with this? Is this always active low? Your DT says it\u0027s active high.\n\nMaybe this should just be \u00270\u0027, and let it take the flags from the DT.",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "863712649cba39398de5af05d1cae529d9856714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

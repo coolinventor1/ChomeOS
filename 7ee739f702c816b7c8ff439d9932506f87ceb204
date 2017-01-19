@@ -148,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_7338df3c",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2017-01-19T22:07:00Z",
+      "side": 1,
+      "message": "I\u0027m just trying to understand how it works and the usb subsystem dependencies are non-obvious to me.\n\nI figured if it was non USB, bus_find_device would return NULL and the return below of EINVAL on line 86 would be taken.  Is that right?",
+      "parentUuid": "e8852ac9_58ab7a78",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

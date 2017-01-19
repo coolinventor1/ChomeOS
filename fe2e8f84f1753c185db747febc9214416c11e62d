@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_0e2da8f9",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-19T23:13:59Z",
+      "side": 1,
+      "message": "So you\u0027ve removed the pinctrl for gpio4/31 from gpio_keys, but now it should be put here in the btmrvl node.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "fe2e8f84f1753c185db747febc9214416c11e62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_4e541037",
+        "filename": "arch/arm/boot/dts/rk3288-tiger-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-01-19T23:13:59Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 19
+      },
+      "revId": "fe2e8f84f1753c185db747febc9214416c11e62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

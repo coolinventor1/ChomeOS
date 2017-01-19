@@ -1708,6 +1708,8 @@ struct spi_master *spi_alloc_master(struct device *dev, unsigned size)
 	master->dev.parent = dev;
 	spi_master_set_devdata(master, &master[1]);
 
+	arch_setup_dma_ops(&master->dev, 0, 0x100000000, NULL, false);
+
 	return master;
 }
 EXPORT_SYMBOL_GPL(spi_alloc_master);

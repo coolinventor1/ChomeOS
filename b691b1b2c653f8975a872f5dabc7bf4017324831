@@ -22,6 +22,30 @@
       "revId": "b691b1b2c653f8975a872f5dabc7bf4017324831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_06393af1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-19T07:16:21Z",
+      "side": 1,
+      "message": "I think you probably need to hold \u0026private-\u003ecommit.crtcs_event.lock  while taking actions based on private-\u003ecommit.crtcs.\n\nOr at least you need to stop mtk)atomic_get_crtcs() from proceeding until mtk_plane_cursor_update has completed.\n\nPerhaps with something like this:\n\n  if (!crtc || plane !\u003d crtc-\u003ecursor ||\n      plane-\u003estate-\u003ecrtc !\u003d crtc)\n    goto helper_update_plane;\n\n  spin_lock(\u0026private-\u003ecommit.crtcs_event.lock);\n  if (private-\u003ecommit.flush_for_cursor \u0026 crtc_mask) {\n    spin_unlock(\u0026private-\u003ecommit.crtcs_event.lock);\n    goto helper_update_plane;\n  }\n  private-\u003ecommit.flush_for_cursor |\u003d crtc_mask;\n  spin_unlock(\u0026private-\u003ecommit.crtcs_event.lock);\n\n  ret \u003d mtk_plane_cursor_update(plane, crtc, fb,\n      crtc_x, crtc_y, crtc_w, crtc_h,\n      src_x, src_y, src_w, src_h);\n\n  spin_lock(\u0026private-\u003ecommit.crtcs_event.lock);\n  private-\u003ecommit.flush_for_cursor \u0026\u003d ~crtc_mask;\n  spin_unlock(\u0026private-\u003ecommit.crtcs_event.lock);\n  \n  return ret;\n  \nhelper_update_plane:\n  return drm_atomic_helper_update_plane(plane, crtc, fb,\n      crtc_x, crtc_y, crtc_w, crtc_h,\n      src_x, src_y, src_w, src_h);\n\n\nAnd in mtk_atomic_get_crtcs():\n\n  ret \u003d wait_event_interruptible_locked(private-\u003ecommit.crtcs_event,\n      !(private-\u003ecommit.crtcs \u0026 crtc_mask || private-\u003ecommit.flush_for_cursor \u0026 crtc_mask));",
+      "parentUuid": "68b05abf_86ee8a3b",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "b691b1b2c653f8975a872f5dabc7bf4017324831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

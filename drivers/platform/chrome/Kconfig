@@ -101,4 +101,14 @@ config CROS_KBD_LED_BACKLIGHT
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_kbd_led_backlight.
 
+config CROS_EC_TBSW
+	tristate "ChromeOS Tablet Switch Controller"
+	depends on MFD_CROS_EC && ACPI && (X86 || COMPILE_TEST)
+	---help---
+	  This option adds a driver for the tablet switch on
+	  select Chrome OS systems.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called cros_ec_tbsw.
+
 endif # CHROMEOS_PLATFORMS

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_5fc12482",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T18:13:52Z",
+      "side": 1,
+      "message": "If commit-\u003edev is not the same as \"dev\" then I might not have the right modeset locks, I think...",
+      "range": {
+        "startLine": 352,
+        "startChar": 33,
+        "endLine": 352,
+        "endChar": 39
+      },
+      "revId": "c42ba736b93761be3000826e1b4d206694c79cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_7fb2e84a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T18:13:52Z",
+      "side": 1,
+      "message": "Needs commit-\u003ework_oustanding for here too.",
+      "revId": "c42ba736b93761be3000826e1b4d206694c79cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_5f8cc48a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-19T18:13:52Z",
+      "side": 1,
+      "message": "Not sure if I have the modeset locks on commit-\u003edev here.  Ugh.",
+      "revId": "c42ba736b93761be3000826e1b4d206694c79cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

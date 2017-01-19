@@ -3783,6 +3783,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 		return -ENOENT;
 	}
 
+	htt->tx_stats.total_tx++;
 	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	skb_len = skb->len;
@@ -3808,6 +3809,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	if (unlikely(ret)) {
 		ath10k_warn(ar, "failed to push frame: %d\n", ret);
 
+		htt->tx_stats.total_drop++;
 		spin_lock_bh(&ar->htt.tx_lock);
 		ath10k_htt_tx_dec_pending(htt);
 		if (is_mgmt)
@@ -4048,6 +4050,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 	bool is_presp;
 	int ret;
 
+	htt->tx_stats.total_tx++;
 	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);
@@ -4065,6 +4068,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 			ath10k_warn(ar, "failed to increase tx pending count: %d, dropping\n",
 				    ret);
 			spin_unlock_bh(&ar->htt.tx_lock);
+			htt->tx_stats.total_drop++;
 			ieee80211_free_txskb(ar->hw, skb);
 			return;
 		}
@@ -4075,6 +4079,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 				   ret);
 			ath10k_htt_tx_dec_pending(htt);
 			spin_unlock_bh(&ar->htt.tx_lock);
+			htt->tx_stats.total_drop++;
 			ieee80211_free_txskb(ar->hw, skb);
 			return;
 		}
@@ -4083,6 +4088,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 
 	ret = ath10k_mac_tx(ar, vif, sta, txmode, txpath, skb);
 	if (ret) {
+		htt->tx_stats.total_drop++;
 		ath10k_warn(ar, "failed to transmit frame: %d\n", ret);
 		if (is_htt) {
 			spin_lock_bh(&ar->htt.tx_lock);

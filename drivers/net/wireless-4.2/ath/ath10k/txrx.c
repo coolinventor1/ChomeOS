@@ -103,6 +103,17 @@ int ath10k_txrx_tx_unref(struct ath10k_htt *htt,
 	info->status.rates[0].idx = -1;
 	trace_ath10k_txrx_tx_unref(ar, tx_done->msdu_id);
 
+	htt->tx_stats.total_ack++;
+	if (tx_done->success) {
+		htt->tx_stats.total_ack_succ++;
+		if (htt->tx_stats.cur_cont_fail > htt->tx_stats.max_cont_fail)
+			  htt->tx_stats.max_cont_fail = htt->tx_stats.cur_cont_fail;
+		htt->tx_stats.cur_cont_fail = 0;
+	} else {
+		htt->tx_stats.total_ack_fail++;
+		htt->tx_stats.cur_cont_fail++;
+	}
+
 	if (tx_done->discard) {
 		ieee80211_free_txskb(htt->ar->hw, msdu);
 		return 0;

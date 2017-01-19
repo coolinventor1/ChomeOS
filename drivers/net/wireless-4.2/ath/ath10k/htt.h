@@ -1755,6 +1755,16 @@ struct ath10k_htt {
 		enum htt_tx_mode_switch_mode mode;
 		enum htt_q_depth_type type;
 	} tx_q_state;
+
+	struct {
+		u64 total_tx;
+		u64 total_ack;
+		u64 total_ack_fail;
+		u64 total_ack_succ;
+		u64 total_drop;
+		u64 max_cont_fail;
+		u64 cur_cont_fail;
+	} tx_stats;
 };
 
 #define RX_HTT_HDR_STATUS_LEN 64

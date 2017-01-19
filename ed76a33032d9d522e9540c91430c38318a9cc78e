@@ -16,6 +16,24 @@
       "revId": "ed76a33032d9d522e9540c91430c38318a9cc78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_260f9619",
+        "filename": "kernel/power/process.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-19T07:47:48Z",
+      "side": 1,
+      "message": "yes, there is, but that is a pre-existing problem.\n\nThere is a missing \"if (!wakeup) {\" / \"}\" block around this hunk of code due to cros/chromeos-4.4 patch:\n\n1adb5b403433 power: Avoids bogus error messages for the suspend aborts.",
+      "parentUuid": "68b05abf_468f3213",
+      "revId": "ed76a33032d9d522e9540c91430c38318a9cc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

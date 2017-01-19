@@ -46,6 +46,24 @@
       "revId": "b691b1b2c653f8975a872f5dabc7bf4017324831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_469bb2b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_plane.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-19T07:40:56Z",
+      "side": 1,
+      "message": "FYI, mode setting ioctls touching the same mode setting objects (plane, CRTC, encoder, connector) are serialized. Of course it doesn\u0027t the async part of async commits, but mtk_atomic_get_crtcs() is called from the sync part, so we should by safe.",
+      "parentUuid": "68b05abf_06393af1",
+      "revId": "b691b1b2c653f8975a872f5dabc7bf4017324831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

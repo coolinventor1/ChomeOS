@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_c91fb527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-20T14:09:25Z",
+      "side": 1,
+      "message": "Could you explain what and why was wrong before? I looked at the code, but can\u0027t understand why new one is better.",
+      "revId": "b1d61b944c4e5ab31f4a310a4c2615e865590e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_e91cf134",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-20T14:09:25Z",
+      "side": 1,
+      "message": "nit: Blank line would be nice above the comment.",
+      "revId": "b1d61b944c4e5ab31f4a310a4c2615e865590e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

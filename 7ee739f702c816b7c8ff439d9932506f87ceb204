@@ -202,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_56fca646",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-20T00:46:36Z",
+      "side": 1,
+      "message": "You tell me! Like I said, permission_broker does seem to handle more devices, but I\u0027m not sure if we\u0027re piping those through device_jail.",
+      "parentUuid": "e8852ac9_d31be88d",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_2108ac9f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T23:16:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right:\n\n* RK_VID_CAP_FUNC_EN_N - bit 6\n* AUD_FIFO_FUNC_EN_N - bit 4\n* AUD_FUNC_EN_N - bit 3\n* HDCP_FUNC_EN_N - bit 2\n* SW_FUNC_EN_N - bit 0\n\n...but your TRM only defines bits 6, 5, and 0.  ...and you\u0027re not turning on bit 5, which seems important since it\u0027s labelled \"VID_FIFO_FUNC_EN_N\" and is on my default.  Did you really mean not to enable that?",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

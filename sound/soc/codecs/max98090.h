@@ -11,6 +11,8 @@
 #ifndef _MAX98090_H
 #define _MAX98090_H
 
+#include <linux/mutex.h>
+
 /*
  * The default operating frequency for a DMIC attached to the codec.
  * This can be overridden by a device tree property.
@@ -1517,6 +1519,15 @@ struct max98090_cdata {
 	unsigned int fmt;
 };
 
+/* Save state when temporarily shutting down the codec to change registers that
+ * must only be changes while in software shutdown.
+ */
+struct max98090_shdn_state {
+	int old_shdn;
+	int old_level_control;
+	bool saved;
+};
+
 struct max98090_priv {
 	struct regmap *regmap;
 	struct snd_soc_codec *codec;
@@ -1543,6 +1554,12 @@ struct max98090_priv {
 	unsigned int pa2en;
 	unsigned int sidetone;
 	bool master;
+	bool shdn_pending;
+	bool sysclk_changed;
+	snd_pcm_format_t pcm_format;
+	struct mutex mutex;
+	struct max98090_shdn_state state;
+	bool dmic_post_pmu_done;
 };
 
 int max98090_mic_detect(struct snd_soc_codec *codec,

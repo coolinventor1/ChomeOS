@@ -238,6 +238,24 @@
     },
     {
       "key": {
+        "uuid": "e8852ac9_76952a82",
+        "filename": "security/chromiumos/jail_device.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2017-01-20T01:10:30Z",
+      "side": 1,
+      "message": "OK, so should I do bus_find_device on the usb_bus when creating a jail and fail to create one if it\u0027s not on that bus?",
+      "parentUuid": "e8852ac9_b6017228",
+      "revId": "7ee739f702c816b7c8ff439d9932506f87ceb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_62756b35",
         "filename": "security/chromiumos/jail_device.c",
         "patchSetId": 5

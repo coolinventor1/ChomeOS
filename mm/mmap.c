@@ -43,7 +43,7 @@
 #include <linux/printk.h>
 #include <linux/userfaultfd_k.h>
 
-#include <asm/uaccess.h>
+#include <linux/uaccess.h>
 #include <asm/cacheflush.h>
 #include <asm/tlb.h>
 #include <asm/mmu_context.h>

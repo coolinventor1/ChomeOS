@@ -91,7 +91,7 @@
 #include <linux/slab.h>
 #include <linux/android_aid.h>
 
-#include <asm/uaccess.h>
+#include <linux/uaccess.h>
 
 #include <linux/inet.h>
 #include <linux/igmp.h>

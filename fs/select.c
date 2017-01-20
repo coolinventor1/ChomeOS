@@ -30,7 +30,7 @@
 #include <linux/freezer.h>
 #include <net/busy_poll.h>
 
-#include <asm/uaccess.h>
+#include <linux/uaccess.h>
 
 
 /*

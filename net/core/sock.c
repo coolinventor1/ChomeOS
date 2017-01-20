@@ -120,7 +120,7 @@
 #include <linux/cred.h>
 #include <linux/uidgid.h>
 
-#include <asm/uaccess.h>
+#include <linux/uaccess.h>
 
 #include <linux/netdevice.h>
 #include <net/protocol.h>

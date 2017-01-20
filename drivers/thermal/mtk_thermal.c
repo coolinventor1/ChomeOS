@@ -373,7 +373,7 @@ static const struct mtk_svs_bank_cfg svs_bank_cfgs[MT8173_NUM_SVS_BANKS] = {
 		.ts = MT8173_TS3
 	},
 	[MT8173_SVS_BANK_CA72] = {
-		.dev_id = 2,
+		.dev_id = 4,
 		.vmax_uV = 1125000,
 		.vmin_uV = 800000,
 		.vboot_uV = 1000000,

@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_e18c075f",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "Technically you no longer need braces...",
+      "range": {
+        "startLine": 230,
+        "startChar": 13,
+        "endLine": 230,
+        "endChar": 14
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_a13b5fa0",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "ret \u003c 0 ? ret : 0",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 11
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_e13167c4",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "ret \u003c 0 ? ret : 0",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 11
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_419b7394",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "ret \u003c 0 ? ret : 0",
+      "range": {
+        "startLine": 272,
+        "startChar": 8,
+        "endLine": 272,
+        "endChar": 11
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_41493320",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "Why 2 blank lines?",
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_41bcd3c7",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "If _this_ error isn\u0027t serious, then just \"break\" here.",
+      "range": {
+        "startLine": 897,
+        "startChar": 3,
+        "endLine": 897,
+        "endChar": 21
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_01f1ebad",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "Seems like you should bail out here.  Many of the errors in analogix_dp_config_video() are serious and we shouldn\u0027t continue.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 2,
+        "endLine": 1026,
+        "endChar": 47
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_21c3cf39",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1043,
+        "startChar": 2,
+        "endLine": 1044,
+        "endChar": 2
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_01c6cb49",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-20T21:06:12Z",
+      "side": 1,
+      "message": "ret",
+      "range": {
+        "startLine": 1045,
+        "startChar": 8,
+        "endLine": 1045,
+        "endChar": 9
+      },
+      "revId": "0dda4dde607b3338fee0c6306a8793922701377d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

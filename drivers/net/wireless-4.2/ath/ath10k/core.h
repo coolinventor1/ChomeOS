@@ -418,6 +418,13 @@ struct ath10k_sta {
 	u8 tpc;
 
 	struct ath10k_smart_ant_sta *smart_ant_sta;
+	struct {
+		u64 tx;
+		u64 tx_succ;
+		u64 tx_fail;
+		u64 max_cont_fail;
+		u64 cur_cont_fail;
+	} sta_stats;
 };
 
 #define ATH10K_VDEV_SETUP_TIMEOUT_HZ (5*HZ)

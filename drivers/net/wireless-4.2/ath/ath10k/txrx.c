@@ -59,6 +59,8 @@ int ath10k_txrx_tx_unref(struct ath10k_htt *htt,
 	struct ath10k_skb_cb *skb_cb;
 	struct ath10k_txq *artxq;
 	struct sk_buff *msdu;
+	struct ieee80211_sta *sta = NULL;
+	struct ath10k_sta *arsta = NULL;
 
 	ath10k_dbg(ar, ATH10K_DBG_HTT,
 		   "htt tx completion msdu_id %u discard %d no_ack %d success %d\n",
@@ -103,15 +105,31 @@ int ath10k_txrx_tx_unref(struct ath10k_htt *htt,
 	info->status.rates[0].idx = -1;
 	trace_ath10k_txrx_tx_unref(ar, tx_done->msdu_id);
 
+	if (txq)
+		sta = txq->sta;
+
 	htt->tx_stats.total_ack++;
 	if (tx_done->success) {
 		htt->tx_stats.total_ack_succ++;
 		if (htt->tx_stats.cur_cont_fail > htt->tx_stats.max_cont_fail)
 			  htt->tx_stats.max_cont_fail = htt->tx_stats.cur_cont_fail;
 		htt->tx_stats.cur_cont_fail = 0;
+		if (sta) {
+			arsta = (struct ath10k_sta *)sta->drv_priv;
+			arsta->sta_stats.tx_succ++;
+			if (arsta->sta_stats.cur_cont_fail > arsta->sta_stats.max_cont_fail)
+				arsta->sta_stats.max_cont_fail =
+					arsta->sta_stats.cur_cont_fail;
+			arsta->sta_stats.cur_cont_fail = 0;
+		}
 	} else {
 		htt->tx_stats.total_ack_fail++;
 		htt->tx_stats.cur_cont_fail++;
+		if (sta) {
+			arsta = (struct ath10k_sta *)sta->drv_priv;
+			arsta->sta_stats.tx_fail++;
+			arsta->sta_stats.cur_cont_fail++;
+		}
 	}
 
 	if (tx_done->discard) {

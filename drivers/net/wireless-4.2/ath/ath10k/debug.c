@@ -109,6 +109,12 @@ struct ath10k_dump_file_data {
 	u8 data[0];
 } __packed;
 
+struct ath10k_sta_txs_dump {
+	char *buf;
+	int len;
+} __packed;
+
+
 void ath10k_info(struct ath10k *ar, const char *fmt, ...)
 {
 	struct va_format vaf = {
@@ -2612,22 +2618,41 @@ static const struct file_operations fops_adjacent_wlan_interfrc = {
 };
 
 #define ATH10K_TX_STATS(s, p) (\
-	len += scnprintf(buf + len, size - len, "%-28s : %10llu\n", s, \
+	txs_dump.len += scnprintf(txs_dump.buf + txs_dump.len, size - txs_dump.len, "%-28s : %10llu\n", s, \
 			 ar->htt.tx_stats.p))
+
+#define ATH10K_STA_TX_STATS(s, p) (\
+	txs->len += scnprintf(txs->buf + txs->len, 8000 - txs->len, "%-28s : %10llu\n", s, \
+		arsta->sta_stats.p))
+
+static void ath10k_debug_read_sta_txstat_iter(void *data,
+					      struct ieee80211_sta *sta)
+{
+	struct ath10k_sta_txs_dump *txs = data;
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+
+	txs->len += scnprintf(txs->buf + txs->len, 8000 - txs->len, "%-28s : %pM\n",
+			      "Station address", sta->addr);
+	ATH10K_STA_TX_STATS("Total tx", tx);
+	ATH10K_STA_TX_STATS("Total Ack Success", tx_succ);
+	ATH10K_STA_TX_STATS("Total Ack Failure", tx_fail);
+	ATH10K_STA_TX_STATS("Max Continuous failure", max_cont_fail);
+	ATH10K_STA_TX_STATS("Current Continuous failure", cur_cont_fail);
+}
 
 static ssize_t ath10k_read_tx_stats(struct file *file, char __user *user_buf,
 				    size_t count, loff_t *ppos)
 {
-	int retval = 0, len = 0;
+	int retval = 0;
 	const int size = 8000;
 	struct ath10k *ar = file->private_data;
-	char *buf;
+	struct ath10k_sta_txs_dump txs_dump = {};
 
-	buf = kzalloc(size, GFP_KERNEL);
-	if (buf == NULL)
+	txs_dump.buf = kzalloc(size, GFP_KERNEL);
+	if (txs_dump.buf == NULL)
 		return -ENOMEM;
 
-	len += scnprintf(buf + len, size - len, "Tx statistics:\n");
+	txs_dump.len += scnprintf(txs_dump.buf + txs_dump.len, size - txs_dump.len, "Tx statistics:\n");
 
 	ATH10K_TX_STATS("Total tx", total_tx);
 	ATH10K_TX_STATS("Total tx drop", total_drop);
@@ -2637,13 +2662,25 @@ static ssize_t ath10k_read_tx_stats(struct file *file, char __user *user_buf,
 	ATH10K_TX_STATS("Max Continuous failure", max_cont_fail);
 	ATH10K_TX_STATS("Current Continuous failure", cur_cont_fail);
 
-	if (len > size)
-		len = size;
+	ieee80211_iterate_stations_atomic(ar->hw,
+					  ath10k_debug_read_sta_txstat_iter,
+					  &txs_dump);
 
-	retval = simple_read_from_buffer(user_buf, count, ppos, buf, len);
-	kfree(buf);
+	if (txs_dump.len > size)
+		txs_dump.len = size;
+
+	retval = simple_read_from_buffer(user_buf, count, ppos, txs_dump.buf, txs_dump.len);
+	kfree(txs_dump.buf);
 
 	return retval;
+}
+
+static void ath10k_debug_write_sta_txstat_iter(void *data,
+					      struct ieee80211_sta *sta)
+{
+	struct ath10k_sta *arsta = (struct ath10k_sta *)sta->drv_priv;
+
+	memset(&arsta->sta_stats, 0, sizeof(arsta->sta_stats));
 }
 
 static ssize_t ath10k_write_tx_stats(struct file *file,
@@ -2653,6 +2690,9 @@ static ssize_t ath10k_write_tx_stats(struct file *file,
 	struct ath10k *ar = file->private_data;
 
 	memset(&ar->htt.tx_stats, 0, sizeof(ar->htt.tx_stats));
+	ieee80211_iterate_stations_atomic(ar->hw,
+					  ath10k_debug_write_sta_txstat_iter,
+					  NULL);
 
 	return count;
 }

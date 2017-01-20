@@ -3759,6 +3759,7 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	struct ath10k_txq *artxq = (void *)txq->drv_priv;
 	struct ieee80211_vif *vif = txq->vif;
 	struct ieee80211_sta *sta = txq->sta;
+	struct ath10k_sta *arsta;
 	enum ath10k_hw_txrx_mode txmode;
 	enum ath10k_mac_tx_path txpath;
 	struct sk_buff *skb;
@@ -3784,6 +3785,10 @@ int ath10k_mac_tx_push_txq(struct ieee80211_hw *hw,
 	}
 
 	htt->tx_stats.total_tx++;
+	if (sta) {
+		arsta = (struct ath10k_sta *)sta->drv_priv;
+		arsta->sta_stats.tx++;
+	}
 	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	skb_len = skb->len;
@@ -4041,6 +4046,7 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
 	struct ieee80211_vif *vif = info->control.vif;
 	struct ieee80211_sta *sta = control->sta;
+	struct ath10k_sta *arsta;
 	struct ieee80211_txq *txq = NULL;
 	struct ieee80211_hdr *hdr = (void *)skb->data;
 	enum ath10k_hw_txrx_mode txmode;
@@ -4051,6 +4057,10 @@ static void ath10k_mac_op_tx(struct ieee80211_hw *hw,
 	int ret;
 
 	htt->tx_stats.total_tx++;
+	if (sta) {
+		arsta = (struct ath10k_sta *)sta->drv_priv;
+		arsta->sta_stats.tx++;
+	}
 	ath10k_mac_tx_h_fill_cb(ar, vif, txq, skb);
 
 	txmode = ath10k_mac_tx_h_get_txmode(ar, vif, sta, skb);

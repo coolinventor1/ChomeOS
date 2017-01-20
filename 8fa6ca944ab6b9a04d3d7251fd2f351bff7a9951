@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_49398542",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "It\u0027s no need here. I will remove it.",
+      "parentUuid": "e8852ac9_623b2ba2",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_fd992059",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 16
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-19T20:51:06Z",
       "side": 1,
       "message": "You do \"return ret\" in both the \"if\" and \"else\" cases.  Move it outside the \"if\"",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 13
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_693ec12d",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "Ok, done",
+      "parentUuid": "e8852ac9_fd992059",
       "range": {
         "startLine": 246,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_09338d64",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "Thanks, done",
+      "parentUuid": "e8852ac9_98502276",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 15
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_58be1aa4",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 16
@@ -82,6 +154,30 @@
       "writtenOn": "2017-01-19T20:51:06Z",
       "side": 1,
       "message": "As of this patch retval is initted to 0 and never touched.\n\nNot necessary to fix in this patch, but just pointing it out.",
+      "range": {
+        "startLine": 944,
+        "startChar": 1,
+        "endLine": 945,
+        "endChar": 54
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_2938c93b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "But I think we should remove useless to clean the code.\nRemove it.",
+      "parentUuid": "e8852ac9_58be1aa4",
       "range": {
         "startLine": 944,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_c92c9500",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "Yes, remove it.",
+      "parentUuid": "e8852ac9_d8ca2a24",
+      "range": {
+        "startLine": 1037,
+        "startChar": 2,
+        "endLine": 1037,
+        "endChar": 47
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_d81f8ad5",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 16
@@ -128,6 +248,30 @@
       "writtenOn": "2017-01-19T20:51:06Z",
       "side": 1,
       "message": "Useless.\n\nIf ret is not \u003d\u003d 0, you return ret.  If ret \u003d\u003d 0, you\u0027ll fall through below and return 0.\n\nJust return ret",
+      "range": {
+        "startLine": 1056,
+        "startChar": 2,
+        "endLine": 1057,
+        "endChar": 14
+      },
+      "revId": "8fa6ca944ab6b9a04d3d7251fd2f351bff7a9951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_e92951ed",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-20T01:28:52Z",
+      "side": 1,
+      "message": "Ok, done",
+      "parentUuid": "e8852ac9_d81f8ad5",
       "range": {
         "startLine": 1056,
         "startChar": 2,

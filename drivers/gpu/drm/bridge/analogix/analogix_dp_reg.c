@@ -256,11 +256,17 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
 	case AUX_BLOCK:
 		if (enable) {
 			reg = readl(dp->reg_base + phy_pd_addr);
-			reg |= AUX_PD;
+			if (dp->plat_data && (dp->plat_data->dev_type == ROCKCHIP_DP))
+				reg |= RK_AUX_PD;
+			else
+				reg |= AUX_PD;
 			writel(reg, dp->reg_base + phy_pd_addr);
 		} else {
 			reg = readl(dp->reg_base + phy_pd_addr);
-			reg &= ~AUX_PD;
+			if (dp->plat_data && (dp->plat_data->dev_type == ROCKCHIP_DP))
+				reg &= ~RK_AUX_PD;
+			else
+				reg &= ~AUX_PD;
 			writel(reg, dp->reg_base + phy_pd_addr);
 		}
 		break;
@@ -310,12 +316,25 @@ void analogix_dp_set_analog_power_down(struct analogix_dp_device *dp,
 		break;
 	case ANALOG_TOTAL:
 		if (enable) {
+			/*
+			 * There is no bit named DP_PHY_PD, so We used DP_INC_BG
+			 * to power off everything instead of DP_PHY_PD in
+			 * Rockchip
+			 */
 			reg = readl(dp->reg_base + phy_pd_addr);
-			reg |= DP_PHY_PD;
+			if (dp->plat_data && (dp->plat_data->dev_type == ROCKCHIP_DP)) {
+				reg |= DP_INC_BG;
+				usleep_range(10, 15);
+			} else {
+				reg |= DP_PHY_PD;
+			}
 			writel(reg, dp->reg_base + phy_pd_addr);
 		} else {
 			reg = readl(dp->reg_base + phy_pd_addr);
-			reg &= ~DP_PHY_PD;
+			if (dp->plat_data && (dp->plat_data->dev_type == ROCKCHIP_DP))
+				reg &= ~DP_INC_BG;
+			else
+				reg &= ~DP_PHY_PD;
 			writel(reg, dp->reg_base + phy_pd_addr);
 		}
 		break;

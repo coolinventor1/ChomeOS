@@ -64,6 +64,24 @@
       "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_2c38d73b",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-21T05:36:29Z",
+      "side": 1,
+      "message": "+1.\n\nAlso this is getting stylistically awful, with all these ifs over dev_type everywhere, so I\u0027d suggest moving hardware description to some struct and always reading values from there, even for the default (Exynos) case.",
+      "parentUuid": "e8852ac9_8d4449b4",
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

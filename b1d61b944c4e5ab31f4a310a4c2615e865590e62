@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_e9b871d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-21T02:03:19Z",
+      "side": 1,
+      "message": "Original, it would set enhanced_mode in training when we do reduce_link_rate, but it would force to set enhanced_mode again, when training succeed.\nIn edp spec, I don\u0027t see any details about set enhanced mode separately after training. I think setting LANE_COUNT_SET together better than setting it separately.\nSo I changed it.",
+      "parentUuid": "68b05abf_c91fb527",
+      "revId": "b1d61b944c4e5ab31f4a310a4c2615e865590e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68b05abf_e91cf134",
         "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
         "patchSetId": 3

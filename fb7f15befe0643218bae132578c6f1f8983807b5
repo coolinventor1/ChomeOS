@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_0c0cfbb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001439
+      },
+      "writtenOn": "2017-01-21T05:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_24e99ac8",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "fb7f15befe0643218bae132578c6f1f8983807b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_e4e2d2e3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_cc1583ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001439
+      },
+      "writtenOn": "2017-01-21T05:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_e4e2d2e3",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "fb7f15befe0643218bae132578c6f1f8983807b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_e4b092e7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2017-01-21T01:20:55Z",
       "side": 1,
       "message": "This is hard to understand because 1000 / 1024 is about 1.  Also, \"to be added into the ...\" is not clear unless you also specify under what circumstances (every second?  Until there are X random bits in the pool?)\n\nThis is a very useful explanation, but it would be nice if it were clearer.",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "fb7f15befe0643218bae132578c6f1f8983807b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_8c4d4bd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001439
+      },
+      "writtenOn": "2017-01-21T05:23:24Z",
+      "side": 1,
+      "message": "Do you think it is better to make it 1024 instead?",
+      "parentUuid": "e8852ac9_e4b092e7",
       "range": {
         "startLine": 16,
         "startChar": 53,

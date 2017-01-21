@@ -22,6 +22,30 @@
       "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_09ab8d79",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-21T02:25:25Z",
+      "side": 1,
+      "message": "VID_FIFO_FUNC_EN_N means disable VID FIFO FUNC, if I set this bit, I should reset it in analogix_dp_config_video_slave_mode().\nAnd I compare this code with kernel v3.14, it set the same value to FUNC_EN_1 besides bit5.\nRK3288 and RK3399 use the same edp tx phy, so I think we should set it following rk3288 behaviors, like v3.14.",
+      "parentUuid": "e8852ac9_2108ac9f",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 48
+      },
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

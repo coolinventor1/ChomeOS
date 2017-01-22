@@ -136,6 +136,24 @@
       "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_ec5abf5e",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-22T05:48:18Z",
+      "side": 1,
+      "message": "Yes, I have confirmed it with our IC team. They replied that there is no valid bit in 1-4 bits.",
+      "parentUuid": "68b05abf_0c54fb35",
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

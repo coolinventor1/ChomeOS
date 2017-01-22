@@ -82,6 +82,42 @@
       "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_0c9f1bf4",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-22T02:08:51Z",
+      "side": 1,
+      "message": "Ok, fix it as TRM.",
+      "parentUuid": "e8852ac9_8d4449b4",
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_2ca45747",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-22T02:08:51Z",
+      "side": 1,
+      "message": "I will have a try.",
+      "parentUuid": "68b05abf_2c38d73b",
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

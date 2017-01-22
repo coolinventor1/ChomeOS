@@ -118,6 +118,24 @@
       "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_0c54fb35",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-22T04:18:25Z",
+      "side": 1,
+      "message": "I meant that this should be consulted with hardware team and verified if TRM is correct. I also understood Doug\u0027s comment in the same way.",
+      "parentUuid": "68b05abf_0c9f1bf4",
+      "revId": "ff0235346bda86957f544489c6d6e06b03cff5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

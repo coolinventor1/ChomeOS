@@ -22,6 +22,30 @@
       "revId": "863712649cba39398de5af05d1cae529d9856714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_4f00a5ea",
+        "filename": "drivers/bluetooth/btmrvl_sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-01-23T04:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_aeb7dc37",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 28
+      },
+      "revId": "863712649cba39398de5af05d1cae529d9856714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

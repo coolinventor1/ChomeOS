@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_1995d823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-01-23T20:46:03Z",
+      "side": 1,
+      "message": "It was called from atomic_begin, not atomic_check.",
+      "range": {
+        "startLine": 11,
+        "startChar": 44,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "dc6d193647efed6daca2ffc89ec739e9f2244838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_990b28d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-01-23T20:46:03Z",
+      "side": 1,
+      "message": "I read this as \"it\u0027s only called sometimes\", but the problem is that it\u0027s called from drm_atomic_helper_commit_planes(). We call that after calling modeset disables/enables, and as such the flush doesn\u0027t avoid the races.",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "dc6d193647efed6daca2ffc89ec739e9f2244838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68b05abf_cfc57590",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-01-23T03:50:35Z",
+      "side": 1,
+      "message": "If rising edge is the expected value, then just make it the default by changing the parameter name to \"sel-falling\", and omitting it from the .dts.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 36
+      },
+      "revId": "6485d0a9dabf0f647555124347a656d8c76ca62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

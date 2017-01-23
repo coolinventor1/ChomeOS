@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_fe06da3d",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-01-23T19:41:56Z",
+      "side": 1,
+      "message": "Not new for this patch, but...\n\nDon\u0027t you need to check the num_sync_nb somewhere here?  What happens if you do:\n* Use a monitor with a vblank that\u0027s too small.\n* Plug in a 2nd monitor with a long vblank.\n* Change the mode of the first monitor to have a large enough vblank.\n\nYou\u0027ll end up unblocking ddr freq, won\u0027t you?",
+      "revId": "d21972b9ce8c2bbf284ccf78b93006f6ae7aa1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

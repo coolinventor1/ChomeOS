@@ -295,9 +295,9 @@ static int h264_enc_alloc_work_buf(struct venc_h264_inst *inst)
 		wb[i].iova = inst->work_bufs[i].dma_addr;
 
 		mtk_vcodec_debug(inst,
-				 "work_buf[%d] va=0x%p iova=%pad size=%zu",
+				 "work_buf[%d] va=0x%p iova=0x%p size=%zu",
 				 i, inst->work_bufs[i].va,
-				 &inst->work_bufs[i].dma_addr,
+				 (void *)inst->work_bufs[i].dma_addr,
 				 inst->work_bufs[i].size);
 	}
 
@@ -664,16 +664,14 @@ static int h264_enc_deinit(unsigned long handle)
 	return ret;
 }
 
-static const struct venc_common_if venc_h264_if = {
+static struct venc_common_if venc_h264_if = {
 	h264_enc_init,
 	h264_enc_encode,
 	h264_enc_set_param,
 	h264_enc_deinit,
 };
 
-const struct venc_common_if *get_h264_enc_comm_if(void);
-
-const struct venc_common_if *get_h264_enc_comm_if(void)
+struct venc_common_if *get_h264_enc_comm_if(void)
 {
 	return &venc_h264_if;
 }

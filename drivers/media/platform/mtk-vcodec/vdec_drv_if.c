@@ -18,14 +18,15 @@
 #include <linux/slab.h>
 
 #include "vdec_drv_if.h"
-#include "mtk_vcodec_dec.h"
 #include "vdec_drv_base.h"
+
 #include "mtk_vcodec_dec_pm.h"
+#include "mtk_vcodec_util.h"
 #include "mtk_vpu.h"
 
-const struct vdec_common_if *get_h264_dec_comm_if(void);
-const struct vdec_common_if *get_vp8_dec_comm_if(void);
-const struct vdec_common_if *get_vp9_dec_comm_if(void);
+struct vdec_common_if *get_h264_dec_comm_if(void);
+struct vdec_common_if *get_vp8_dec_comm_if(void);
+struct vdec_common_if *get_vp9_dec_comm_if(void);
 
 int vdec_if_init(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
@@ -74,9 +75,6 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
 		}
 	}
 
-	if (ctx->drv_handle == 0)
-		return -EIO;
-
 	mtk_vdec_lock(ctx);
 
 	mtk_vcodec_set_curr_ctx(ctx->dev, ctx);
@@ -96,9 +94,6 @@ int vdec_if_get_param(struct mtk_vcodec_ctx *ctx, enum vdec_get_param_type type,
 		      void *out)
 {
 	int ret = 0;
-
-	if (ctx->drv_handle == 0)
-		return -EIO;
 
 	mtk_vdec_lock(ctx);
 	ret = ctx->dec_if->get_param(ctx->drv_handle, type, out);

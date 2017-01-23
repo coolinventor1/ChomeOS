@@ -102,7 +102,6 @@ void mtk_vcodec_set_curr_ctx(struct mtk_vcodec_dev *dev,
 	dev->curr_ctx = ctx;
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 }
-EXPORT_SYMBOL(mtk_vcodec_set_curr_ctx);
 
 struct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *dev)
 {
@@ -114,4 +113,3 @@ struct mtk_vcodec_ctx *mtk_vcodec_get_curr_ctx(struct mtk_vcodec_dev *dev)
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 	return ctx;
 }
-EXPORT_SYMBOL(mtk_vcodec_get_curr_ctx);

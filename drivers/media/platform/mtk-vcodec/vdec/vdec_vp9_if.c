@@ -475,7 +475,7 @@ static void vp9_swap_frm_bufs(struct vdec_vp9_inst *inst)
 			 */
 			if (frm_to_show->fb != NULL)
 				mtk_vcodec_err(inst,
-					"inst->cur_fb->base_y.size=%zu, frm_to_show->fb.base_y.size=%zu",
+					"inst->cur_fb->base_y.size=%lx, frm_to_show->fb.base_y.size=%lx",
 					inst->cur_fb->base_y.size,
 					frm_to_show->fb->base_y.size);
 		}
@@ -791,7 +791,7 @@ static int vdec_vp9_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 		return -EINVAL;
 	}
 
-	mtk_vcodec_debug(inst, "Input BS Size = %zu", bs->size);
+	mtk_vcodec_debug(inst, "Input BS Size = %ld", bs->size);
 
 	while (1) {
 		struct vdec_fb *cur_fb = NULL;
@@ -911,14 +911,14 @@ DECODE_ERROR:
 	return ret;
 }
 
-static void get_crop_info(struct vdec_vp9_inst *inst, struct v4l2_rect *cr)
+static void get_crop_info(struct vdec_vp9_inst *inst, struct v4l2_crop *cr)
 {
-	cr->left = 0;
-	cr->top = 0;
-	cr->width = inst->vsi->pic_w;
-	cr->height = inst->vsi->pic_h;
+	cr->c.left = 0;
+	cr->c.top = 0;
+	cr->c.width = inst->vsi->pic_w;
+	cr->c.height = inst->vsi->pic_h;
 	mtk_vcodec_debug(inst, "get crop info l=%d, t=%d, w=%d, h=%d\n",
-			 cr->left, cr->top, cr->width, cr->height);
+			 cr->c.left, cr->c.top, cr->c.width, cr->c.height);
 }
 
 static int vdec_vp9_get_param(unsigned long h_vdec,

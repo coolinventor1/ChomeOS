@@ -50,8 +50,7 @@ static const struct of_device_id mtk_mdp_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8173-mdp-wrot",
 		.data = (void *)MTK_MDP_WROT
-	},
-	{ },
+	}
 };
 
 static const struct of_device_id mtk_mdp_of_ids[] = {
@@ -118,7 +117,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	mutex_init(&mdp->vpulock);
 
 	/* Iterate over sibling MDP function blocks */
-	for_each_child_of_node(dev->of_node, node) {
+	for_each_child_of_node(dev->of_node->parent, node) {
 		const struct of_device_id *of_id;
 		enum mtk_mdp_comp_type comp_type;
 		int comp_id;
@@ -188,12 +187,19 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, mdp);
 
-	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+	mdp->alloc_ctx = vb2_dma_contig_init_ctx(dev);
+	if (IS_ERR(mdp->alloc_ctx)) {
+		ret = PTR_ERR(mdp->alloc_ctx);
+		goto err_alloc_ctx;
+	}
 
 	pm_runtime_enable(dev);
 	dev_dbg(dev, "mdp-%d registered successfully\n", mdp->id);
 
 	return 0;
+
+err_alloc_ctx:
+	mtk_mdp_unregister_m2m_device(mdp);
 
 err_m2m_register:
 	v4l2_device_unregister(&mdp->v4l2_dev);
@@ -220,7 +226,7 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	int i;
 
 	pm_runtime_disable(&pdev->dev);
-	vb2_dma_contig_clear_max_seg_size(&pdev->dev);
+	vb2_dma_contig_cleanup_ctx(mdp->alloc_ctx);
 	mtk_mdp_unregister_m2m_device(mdp);
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
@@ -234,7 +240,8 @@ static int mtk_mdp_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static int __maybe_unused mtk_mdp_pm_suspend(struct device *dev)
+#if defined(CONFIG_PM_RUNTIME) || defined(CONFIG_PM_SLEEP)
+static int mtk_mdp_pm_suspend(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
@@ -243,7 +250,7 @@ static int __maybe_unused mtk_mdp_pm_suspend(struct device *dev)
 	return 0;
 }
 
-static int __maybe_unused mtk_mdp_pm_resume(struct device *dev)
+static int mtk_mdp_pm_resume(struct device *dev)
 {
 	struct mtk_mdp_dev *mdp = dev_get_drvdata(dev);
 
@@ -251,8 +258,10 @@ static int __maybe_unused mtk_mdp_pm_resume(struct device *dev)
 
 	return 0;
 }
+#endif /* CONFIG_PM_RUNTIME || CONFIG_PM_SLEEP */
 
-static int __maybe_unused mtk_mdp_suspend(struct device *dev)
+#ifdef CONFIG_PM_SLEEP
+static int mtk_mdp_suspend(struct device *dev)
 {
 	if (pm_runtime_suspended(dev))
 		return 0;
@@ -260,13 +269,14 @@ static int __maybe_unused mtk_mdp_suspend(struct device *dev)
 	return mtk_mdp_pm_suspend(dev);
 }
 
-static int __maybe_unused mtk_mdp_resume(struct device *dev)
+static int mtk_mdp_resume(struct device *dev)
 {
 	if (pm_runtime_suspended(dev))
 		return 0;
 
 	return mtk_mdp_pm_resume(dev);
 }
+#endif /* CONFIG_PM_SLEEP */
 
 static const struct dev_pm_ops mtk_mdp_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(mtk_mdp_suspend, mtk_mdp_resume)
@@ -278,6 +288,7 @@ static struct platform_driver mtk_mdp_driver = {
 	.remove		= mtk_mdp_remove,
 	.driver = {
 		.name	= MTK_MDP_MODULE_NAME,
+		.owner	= THIS_MODULE,
 		.pm	= &mtk_mdp_pm_ops,
 		.of_match_table = mtk_mdp_of_ids,
 	}

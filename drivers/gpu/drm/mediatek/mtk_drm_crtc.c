@@ -436,6 +436,7 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 	int ret;
+	printk("[BB DBG] %s\n", __func__);
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
@@ -551,6 +552,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	int pipe = priv->num_pipes;
 	int ret;
 	int i;
+	printk("[BB DBG] %s\n", __func__);
 
 	for (i = 0; i < path_len; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];

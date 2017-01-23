@@ -145,7 +145,7 @@ int mtk_fbdev_init(struct drm_device *dev)
 
 	ret = drm_fb_helper_single_add_all_connectors(helper);
 	if (ret) {
-		dev_err(dev->dev, "failed to add connectors, %d\n", ret);
+		dev_err(dev->dev, "faqiled to add connectors, %d\n", ret);
 		goto fini;
 	}
 

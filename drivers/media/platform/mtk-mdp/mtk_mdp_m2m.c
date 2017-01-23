@@ -811,22 +811,22 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);
 }
 
-static inline bool mtk_mdp_is_target_compose(u32 target)
+/*
+ * Return true if rectangle a is enclosed in rectangle b, or false otherwise.
+ */
+static bool mtk_mdp_m2m_is_rectangle_enclosed(struct v4l2_rect *a,
+					     struct v4l2_rect *b)
 {
-	if (target == V4L2_SEL_TGT_COMPOSE_DEFAULT
-	    || target == V4L2_SEL_TGT_COMPOSE_BOUNDS
-	    || target == V4L2_SEL_TGT_COMPOSE)
-		return true;
-	return false;
-}
+	if (a->left < b->left || a->top < b->top)
+		return false;
 
-static inline bool mtk_mdp_is_target_crop(u32 target)
-{
-	if (target == V4L2_SEL_TGT_CROP_DEFAULT
-	    || target == V4L2_SEL_TGT_CROP_BOUNDS
-	    || target == V4L2_SEL_TGT_CROP)
-		return true;
-	return false;
+	if (a->left + a->width > b->left + b->width)
+		return false;
+
+	if (a->top + a->height > b->top + b->height)
+		return false;
+
+	return true;
 }
 
 static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
@@ -834,20 +834,6 @@ static int mtk_mdp_m2m_g_selection(struct file *file, void *fh,
 {
 	struct mtk_mdp_frame *frame;
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
-	bool valid = false;
-
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-		if (mtk_mdp_is_target_compose(s->target))
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-		if (mtk_mdp_is_target_crop(s->target))
-			valid = true;
-	}
-	if (!valid) {
-		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
-			    s->target);
-		return -EINVAL;
-	}
 
 	frame = mtk_mdp_ctx_get_frame(ctx, s->type);
 
@@ -904,30 +890,36 @@ static int mtk_mdp_m2m_s_selection(struct file *file, void *fh,
 	struct v4l2_rect new_r;
 	struct mtk_mdp_variant *variant = ctx->mdp_dev->variant;
 	int ret;
-	bool valid = false;
-
-	if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-		if (s->target == V4L2_SEL_TGT_COMPOSE)
-			valid = true;
-	} else if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-		if (s->target == V4L2_SEL_TGT_CROP)
-			valid = true;
-	}
-	if (!valid) {
-		mtk_mdp_dbg(1, "[%d] invalid type:%d,%u", ctx->id, s->type,
-			    s->target);
-		return -EINVAL;
-	}
 
 	new_r = s->r;
 	ret = mtk_mdp_try_crop(ctx, s->type, &new_r);
 	if (ret)
 		return ret;
 
-	if (mtk_mdp_is_target_crop(s->target))
+	if (s->flags & V4L2_SEL_FLAG_LE &&
+	    !mtk_mdp_m2m_is_rectangle_enclosed(&new_r, &s->r))
+		return -ERANGE;
+
+	if (s->flags & V4L2_SEL_FLAG_GE &&
+	    !mtk_mdp_m2m_is_rectangle_enclosed(&s->r, &new_r))
+		return -ERANGE;
+
+	switch (s->target) {
+	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
+	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
+	case V4L2_SEL_TGT_COMPOSE:
 		frame = &ctx->s_frame;
-	else
+		break;
+
+	case V4L2_SEL_TGT_CROP_BOUNDS:
+	case V4L2_SEL_TGT_CROP:
+	case V4L2_SEL_TGT_CROP_DEFAULT:
 		frame = &ctx->d_frame;
+		break;
+
+	default:
+		return -EINVAL;
+	}
 
 	/* Check to see if scaling ratio is within supported range */
 	if (mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT | MTK_MDP_SRC_FMT)) {

@@ -26,12 +26,14 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 {
 	struct device_node *node;
 	struct platform_device *pdev;
+	struct device *dev;
 	struct mtk_vcodec_pm *pm;
 	int ret = 0;
 
 	pdev = mtkdev->plat_dev;
 	pm = &mtkdev->pm;
 	pm->mtkdev = mtkdev;
+	dev = &pdev->dev;
 	node = of_parse_phandle(pdev->dev.of_node, "mediatek,larb", 0);
 	if (!node) {
 		mtk_v4l2_err("of_parse_phandle mediatek,larb fail!");
@@ -48,51 +50,51 @@ int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 	pm->dev = &pdev->dev;
 
 	pm->vcodecpll = devm_clk_get(&pdev->dev, "vcodecpll");
-	if (IS_ERR(pm->vcodecpll)) {
+	if (pm->vcodecpll == NULL) {
 		mtk_v4l2_err("devm_clk_get vcodecpll fail");
-		ret = PTR_ERR(pm->vcodecpll);
+		ret = -1;
 	}
 
 	pm->univpll_d2 = devm_clk_get(&pdev->dev, "univpll_d2");
-	if (IS_ERR(pm->univpll_d2)) {
+	if (pm->univpll_d2 == NULL) {
 		mtk_v4l2_err("devm_clk_get univpll_d2 fail");
-		ret = PTR_ERR(pm->univpll_d2);
+		ret = -1;
 	}
 
 	pm->clk_cci400_sel = devm_clk_get(&pdev->dev, "clk_cci400_sel");
-	if (IS_ERR(pm->clk_cci400_sel)) {
+	if (pm->clk_cci400_sel == NULL) {
 		mtk_v4l2_err("devm_clk_get clk_cci400_sel fail");
-		ret = PTR_ERR(pm->clk_cci400_sel);
+		ret = -1;
 	}
 
 	pm->vdec_sel = devm_clk_get(&pdev->dev, "vdec_sel");
-	if (IS_ERR(pm->vdec_sel)) {
+	if (pm->vdec_sel == NULL) {
 		mtk_v4l2_err("devm_clk_get vdec_sel fail");
-		ret = PTR_ERR(pm->vdec_sel);
+		ret = -1;
 	}
 
 	pm->vdecpll = devm_clk_get(&pdev->dev, "vdecpll");
-	if (IS_ERR(pm->vdecpll)) {
+	if (pm->vdecpll == NULL) {
 		mtk_v4l2_err("devm_clk_get vdecpll fail");
-		ret = PTR_ERR(pm->vdecpll);
+		ret = -1;
 	}
 
 	pm->vencpll = devm_clk_get(&pdev->dev, "vencpll");
-	if (IS_ERR(pm->vencpll)) {
+	if (pm->vencpll == NULL) {
 		mtk_v4l2_err("devm_clk_get vencpll fail");
-		ret = PTR_ERR(pm->vencpll);
+		ret = -1;
 	}
 
 	pm->venc_lt_sel = devm_clk_get(&pdev->dev, "venc_lt_sel");
-	if (IS_ERR(pm->venc_lt_sel)) {
+	if (pm->venc_lt_sel == NULL) {
 		mtk_v4l2_err("devm_clk_get venc_lt_sel fail");
-		ret = PTR_ERR(pm->venc_lt_sel);
+		ret = -1;
 	}
 
-	pm->vdec_bus_clk_src = devm_clk_get(&pdev->dev, "vdec_bus_clk_src");
-	if (IS_ERR(pm->vdec_bus_clk_src)) {
-		mtk_v4l2_err("devm_clk_get vdec_bus_clk_src");
-		ret = PTR_ERR(pm->vdec_bus_clk_src);
+	pm->vcodecpll_370p5_ck = devm_clk_get(&pdev->dev, "vcodecpll_370p5_ck");
+	if (pm->vcodecpll_370p5_ck == NULL) {
+		mtk_v4l2_err("devm_clk_get vcodecpll_370p5_ck fail");
+		ret = -1;
 	}
 
 	pm_runtime_enable(&pdev->dev);
@@ -143,19 +145,20 @@ void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 	if (ret)
 		mtk_v4l2_err("clk_prepare_enable vencpll fail %d", ret);
 
-	ret = clk_prepare_enable(pm->vdec_bus_clk_src);
+	ret = clk_prepare_enable(pm->vcodecpll_370p5_ck);
 	if (ret)
-		mtk_v4l2_err("clk_prepare_enable vdec_bus_clk_src fail %d",
+		mtk_v4l2_err("clk_prepare_enable vcodecpll_370p5_ck fail %d",
 				ret);
 
 	ret = clk_prepare_enable(pm->venc_lt_sel);
 	if (ret)
 		mtk_v4l2_err("clk_prepare_enable venc_lt_sel fail %d", ret);
 
-	ret = clk_set_parent(pm->venc_lt_sel, pm->vdec_bus_clk_src);
+	ret = clk_set_parent(pm->venc_lt_sel, pm->vcodecpll_370p5_ck);
 	if (ret)
-		mtk_v4l2_err("clk_set_parent venc_lt_sel vdec_bus_clk_src fail %d",
+		mtk_v4l2_err("clk_set_parent venc_lt_sel vcodecpll_370p5_ck fail %d",
 				ret);
+
 
 	ret = clk_prepare_enable(pm->univpll_d2);
 	if (ret)
@@ -196,7 +199,7 @@ void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 	clk_disable_unprepare(pm->univpll_d2);
 	clk_disable_unprepare(pm->clk_cci400_sel);
 	clk_disable_unprepare(pm->venc_lt_sel);
-	clk_disable_unprepare(pm->vdec_bus_clk_src);
+	clk_disable_unprepare(pm->vcodecpll_370p5_ck);
 	clk_disable_unprepare(pm->vencpll);
 	clk_disable_unprepare(pm->vcodecpll);
 }

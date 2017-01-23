@@ -13,10 +13,6 @@
  * GNU General Public License for more details.
  */
 
-#include <linux/slab.h>
-#include "../vdec_drv_if.h"
-#include "../mtk_vcodec_util.h"
-#include "../mtk_vcodec_dec.h"
 #include "../mtk_vcodec_intr.h"
 #include "../vdec_vpu_if.h"
 #include "../vdec_drv_base.h"
@@ -564,14 +560,14 @@ static void get_free_fb(struct vdec_vp8_inst *inst, struct vdec_fb **out_fb)
 	*out_fb = fb;
 }
 
-static void get_crop_info(struct vdec_vp8_inst *inst, struct v4l2_rect *cr)
+static void get_crop_info(struct vdec_vp8_inst *inst, struct v4l2_crop *cr)
 {
-	cr->left = 0;
-	cr->top = 0;
-	cr->width = inst->vsi->pic.pic_w;
-	cr->height = inst->vsi->pic.pic_h;
+	cr->c.left = 0;
+	cr->c.top = 0;
+	cr->c.width = inst->vsi->pic.pic_w;
+	cr->c.height = inst->vsi->pic.pic_h;
 	mtk_vcodec_debug(inst, "get crop info l=%d, t=%d, w=%d, h=%d",
-			 cr->left, cr->top, cr->width, cr->height);
+			 cr->c.left, cr->c.top, cr->c.width, cr->c.height);
 }
 
 static int vdec_vp8_get_param(unsigned long h_vdec,

@@ -15,9 +15,6 @@
 #include <linux/module.h>
 #include <linux/slab.h>
 
-#include "../vdec_drv_if.h"
-#include "../mtk_vcodec_util.h"
-#include "../mtk_vcodec_dec.h"
 #include "../mtk_vcodec_intr.h"
 #include "../vdec_vpu_if.h"
 #include "../vdec_drv_base.h"
@@ -239,7 +236,7 @@ static void put_fb_to_free(struct vdec_h264_inst *inst, struct vdec_fb *fb)
 		mtk_vcodec_debug(inst, "[FB] put fb into free_list @(%p, %llx)",
 				 fb->base_y.va, (u64)fb->base_y.dma_addr);
 
-		list->fb_list[list->write_idx].vdec_fb_va = (u64)(uintptr_t)fb;
+		list->fb_list[list->write_idx].vdec_fb_va = (u64)fb;
 		list->write_idx = (list->write_idx == H264_MAX_FB_NUM - 1) ?
 				  0 : list->write_idx + 1;
 		list->count++;
@@ -256,15 +253,11 @@ static void get_pic_info(struct vdec_h264_inst *inst,
 			 pic->y_len_sz, pic->c_bs_sz, pic->c_len_sz);
 }
 
-static void get_crop_info(struct vdec_h264_inst *inst, struct v4l2_rect *cr)
+static void get_crop_info(struct vdec_h264_inst *inst, struct v4l2_crop *cr)
 {
-	cr->left = inst->vsi->crop.left;
-	cr->top = inst->vsi->crop.top;
-	cr->width = inst->vsi->crop.width;
-	cr->height = inst->vsi->crop.height;
-
+	cr->c = inst->vsi->crop;
 	mtk_vcodec_debug(inst, "l=%d, t=%d, w=%d, h=%d",
-			 cr->left, cr->top, cr->width, cr->height);
+			 cr->c.left, cr->c.top, cr->c.width, cr->c.height);
 }
 
 static void get_dpb_size(struct vdec_h264_inst *inst, unsigned int *dpb_sz)
@@ -350,7 +343,7 @@ static int vdec_h264_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 	unsigned char *buf;
 	unsigned int buf_sz;
 	unsigned int data[2];
-	uint64_t vdec_fb_va = (u64)(uintptr_t)fb;
+	uint64_t vdec_fb_va = (u64)fb;
 	uint64_t y_fb_dma = fb ? (u64)fb->base_y.dma_addr : 0;
 	uint64_t c_fb_dma = fb ? (u64)fb->base_c.dma_addr : 0;
 
@@ -443,8 +436,7 @@ static void vdec_h264_get_fb(struct vdec_h264_inst *inst,
 		return;
 	}
 
-	fb = (struct vdec_fb *)
-		(uintptr_t)list->fb_list[list->read_idx].vdec_fb_va;
+	fb = (struct vdec_fb *)list->fb_list[list->read_idx].vdec_fb_va;
 	fb->status |= (disp_list ? FB_ST_DISPLAY : FB_ST_FREE);
 
 	*out_fb = fb;

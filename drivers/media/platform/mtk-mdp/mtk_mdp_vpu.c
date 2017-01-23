@@ -42,6 +42,12 @@ static void mtk_mdp_vpu_ipi_handler(void *data, unsigned int len, void *priv)
 					(unsigned long)msg->ap_inst;
 	struct mtk_mdp_ctx *ctx;
 
+	if (!msg->ap_inst) {
+		pr_err("%s: invalid ap_inst with id=%X status=%d len=%u\n",
+		       __func__, msg->msg_id, msg->status, len);
+		return;
+	}
+
 	vpu->failure = msg->status;
 	if (!vpu->failure) {
 		switch (msg_id) {
@@ -84,11 +90,6 @@ static int mtk_mdp_vpu_send_msg(void *msg, int len, struct mtk_mdp_vpu *vpu,
 {
 	struct mtk_mdp_ctx *ctx = vpu_to_ctx(vpu);
 	int err;
-
-	if (!vpu->pdev) {
-		mtk_mdp_dbg(1, "[%d]:vpu pdev is NULL", ctx->id);
-		return -EINVAL;
-	}
 
 	mutex_lock(&ctx->mdp_dev->vpulock);
 	err = vpu_ipi_send(vpu->pdev, (enum ipi_id)id, msg, len);

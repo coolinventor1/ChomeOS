@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4842b67f_ec9b935f",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2017-01-23T20:48:32Z",
+      "side": 1,
+      "message": "Pulling my comment from the other review:\n\nHmm, yeah, I see the race. \n\nWe need to be careful when swapping the order, though. Since the FLUSH set_state will be cutting into the flush timeout. So we need to ensure that there is plenty of overhead in the timeout, otherwise we could end up enabling PSR directly after disabling it.\n\nI think the following would avoid both:\n\npsr_set_state(psr, PSR_DISABLE);\nmod_delayed_work(system_wq, \u0026psr-\u003eflush_work, PSR_FLUSH_TIMEOUT_MS);\npsr_set_state(psr, PSR_FLUSH);",
+      "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

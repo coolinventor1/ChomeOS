@@ -35,27 +35,13 @@
 #define MTK_MDP_FMT_FLAG_OUTPUT		BIT(0)
 #define MTK_MDP_FMT_FLAG_CAPTURE	BIT(1)
 
-#define MTK_MDP_VPU_INIT		BIT(0)
 #define MTK_MDP_SRC_FMT			BIT(1)
 #define MTK_MDP_DST_FMT			BIT(2)
 #define MTK_MDP_CTX_ERROR		BIT(5)
 
 /**
- *  struct mtk_mdp_pix_align - alignement of image
- *  @org_w: source alignment of width
- *  @org_h: source alignment of height
- *  @target_w: dst alignment of width
- *  @target_h: dst alignment of height
- */
-struct mtk_mdp_pix_align {
-	u16 org_w;
-	u16 org_h;
-	u16 target_w;
-	u16 target_h;
-};
-
-/**
  * struct mtk_mdp_fmt - the driver's internal color format data
+ * @name: format description
  * @pixelformat: the fourcc code for this format, 0 if not applicable
  * @num_planes: number of physically non-contiguous data planes
  * @num_comp: number of logical data planes
@@ -64,16 +50,15 @@ struct mtk_mdp_pix_align {
  * @flags: flags indicating which operation mode format applies to
 	   MTK_MDP_FMT_FLAG_OUTPUT is used in OUTPUT stream
 	   MTK_MDP_FMT_FLAG_CAPTURE is used in CAPTURE stream
- * @align: pointer to a pixel alignment struct, NULL if using default value
  */
 struct mtk_mdp_fmt {
+	char	*name;
 	u32	pixelformat;
 	u16	num_planes;
 	u16	num_comp;
 	u8	depth[VIDEO_MAX_PLANES];
 	u8	row_depth[VIDEO_MAX_PLANES];
 	u32	flags;
-	struct mtk_mdp_pix_align *align;
 };
 
 /**
@@ -197,10 +182,6 @@ struct mtk_mdp_dev {
  * @ctrl_handler:	v4l2 controls handler
  * @ctrls		image processor control set
  * @ctrls_rdy:		true if the control handler is initialized
- * @colorspace:		enum v4l2_colorspace; supplemental to pixelformat
- * @ycbcr_enc:		enum v4l2_ycbcr_encoding, Y'CbCr encoding
- * @xfer_func:		enum v4l2_xfer_func, colorspace transfer function
- * @quant:		enum v4l2_quantization, colorspace quantization
  * @vpu:		VPU instance
  * @slock:		the mutex protecting mtp_mdp_ctx.state
  * @work:		worker for image processing
@@ -221,10 +202,6 @@ struct mtk_mdp_ctx {
 	struct v4l2_ctrl_handler	ctrl_handler;
 	struct mtk_mdp_ctrls		ctrls;
 	bool				ctrls_rdy;
-	enum v4l2_colorspace		colorspace;
-	enum v4l2_ycbcr_encoding	ycbcr_enc;
-	enum v4l2_xfer_func		xfer_func;
-	enum v4l2_quantization		quant;
 
 	struct mtk_mdp_vpu		vpu;
 	struct mutex			slock;
@@ -232,6 +209,8 @@ struct mtk_mdp_ctx {
 };
 
 extern int mtk_mdp_dbg_level;
+
+#define DEBUG	1
 
 #if defined(DEBUG)
 

@@ -237,6 +237,9 @@ struct path_debugfs_work {
 /* Threshold of link metric difference (in percent) to switch path selection */
 #define MESH_PATH_SWITCH_TH		15
 
+/* Moving failure average weight of mesh peer link (in percent) */
+#define MESH_FAIL_AVG_WEIGHT 10
+
 /* Public interfaces */
 /* Various */
 int ieee80211_fill_mesh_addresses(struct ieee80211_hdr *hdr, __le16 *fc,

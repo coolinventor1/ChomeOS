@@ -305,6 +305,7 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 	int failed, rate;
 	struct rate_info rinfo;
 	u8 weight = sta->sdata->u.mesh.bitrate_avg_weight;
+	u8 fail_avg_weight = sta->sdata->u.mesh.fail_avg_weight;
 
 	if (!ieee80211_is_data(hdr->frame_control))
 		return;
@@ -313,8 +314,8 @@ void ieee80211s_update_metric(struct ieee80211_local *local,
 
 	/* moving average, scaled to 100 */
 	sta->mesh->fail_avg =
-		((80 * sta->mesh->fail_avg + 5) / 100 +
-		 20 * (retry_count + failed) / (retry_count + 1));
+		(((100 - fail_avg_weight) * sta->mesh->fail_avg + 5) / 100 +
+		 fail_avg_weight * (retry_count + failed) / (retry_count + 1));
 	if (sta->mesh->fail_avg > 95)
 		mesh_plink_broken(sta);
 

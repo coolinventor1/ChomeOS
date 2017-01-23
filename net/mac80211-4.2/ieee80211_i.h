@@ -720,6 +720,7 @@ struct ieee80211_if_mesh {
 
 	u8 bitrate_avg_weight;
 	u8 path_switch_threshold;
+	u8 fail_avg_weight;
 
 #if CONFIG_MAC80211_DEBUGFS
 	/* mpath debugfs structures */

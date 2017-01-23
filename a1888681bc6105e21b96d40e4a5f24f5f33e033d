@@ -22,6 +22,30 @@
       "revId": "a1888681bc6105e21b96d40e4a5f24f5f33e033d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_6f1692c7",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-23T21:28:58Z",
+      "side": 1,
+      "message": "Correct for the disable_count, but block/unblock need num_sync_nb \u003c\u003d 1 and the register/unregister functions need num_sync_nb \u003d\u003d 1.",
+      "parentUuid": "e8852ac9_1e2a9e48",
+      "range": {
+        "startLine": 306,
+        "startChar": 5,
+        "endLine": 306,
+        "endChar": 61
+      },
+      "revId": "a1888681bc6105e21b96d40e4a5f24f5f33e033d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

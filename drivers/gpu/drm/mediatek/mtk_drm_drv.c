@@ -342,6 +342,7 @@ static const enum mtk_ddp_comp_id mtk_ddp_main[] = {
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_UFOE,
 	DDP_COMPONENT_DSI0,
+	DDP_COMPONENT_SPLIT0,
 	DDP_COMPONENT_PWM0,
 };
 

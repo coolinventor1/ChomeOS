@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68b05abf_8fa8ddc8",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-01-23T04:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_4dbc0cc8",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "43693451a004d17af4585fc2326f07497178467d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8852ac9_2d40a8f2",
         "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-01-20T18:50:49Z",
       "side": 1,
       "message": "No, it\u0027s actually LEVEL_LOW. If you tested this patch set, you\u0027d see that now we will never stay asleep -- we\u0027ll always get a wakeup interrupt.\n\nDouble checking the schematic, it actually looks like this is wired quite differently for Marvell vs. Broadcom. For the Marvell wiring, there\u0027s actually an external pull-up and the signal is active low, whereas Broadcom has no pull and is active high. So you should define a new pinctrl node in rk3288-veyron.dtsi for \u0027bt_host_wake_l\u0027 and give it a \u0027pull_none\u0027 setting. Reference it in this node, and make this IRQ_TYPE_LEVEL_LOW. *This* tested fine on my Jaq.",
+      "range": {
+        "startLine": 147,
+        "startChar": 19,
+        "endLine": 147,
+        "endChar": 38
+      },
+      "revId": "43693451a004d17af4585fc2326f07497178467d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b05abf_6f0561f9",
+        "filename": "arch/arm/boot/dts/rk3288-fievel-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-01-23T04:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8852ac9_2d40a8f2",
       "range": {
         "startLine": 147,
         "startChar": 19,

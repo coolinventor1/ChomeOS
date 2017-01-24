@@ -70,6 +70,24 @@
       "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68f3faab_1d071f94",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-01-24T02:53:10Z",
+      "side": 1,
+      "message": "How about the following:\n\ncancel_delayed_work_sync(\u0026psr-\u003eflush_work);\npsr_set_state(psr, PSR_FLUSH);\nmod_delayed_work(system_wq, \u0026psr-\u003eflush_work, PSR_FLUSH_TIMEOUT_MS);\n\nIt will make sure any work is finished or cancelled before attempting to change the PSR state and only schedule the new timeout after the state is already set.",
+      "parentUuid": "c804e64f_57c18482",
+      "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

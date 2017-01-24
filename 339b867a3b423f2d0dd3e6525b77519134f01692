@@ -34,6 +34,24 @@
       "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4842b67f_f712407d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2017-01-24T00:13:45Z",
+      "side": 1,
+      "message": "I think that could cause deadlock if the worker starts running while we\u0027re holding the lock. iirc, the workqueue code busy-waits on the work function to complete if it\u0027s active whilst trying to mod the timer.",
+      "parentUuid": "e8852ac9_f5a27099",
+      "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

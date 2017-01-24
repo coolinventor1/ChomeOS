@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bc7ee2f_e7633bec",
+        "filename": "include/soc/rockchip/rk3399_dmc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:48:41Z",
+      "side": 1,
+      "message": "This structure should probably not be here in the first place as none of the functions declared in this header file use it.",
+      "revId": "52b2a5001082436c0a36944e953e75aa32c18cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

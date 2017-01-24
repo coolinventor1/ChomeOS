@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78ed8a65_c6afde89",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL() to make random builders happy?",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30667c9_6984fe23",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "EXPORT_SYMBOL() to make random builders happy?",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7829b1d8_5078a0c8",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "Move to the declaration now that we don\u0027t check.",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84dbbeac_dedc6941",
+        "filename": "drivers/devfreq/event/rockchip-dfi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "#if IS_ENABLED(CONFIG_DEVFREQ_EVENT_ROCKCHIP_DFI)",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0057f6cd_d0284985",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "I do not see us unregistering it anywhere and there isn;t even a method to do so. Also the opp notifier. It woudl be great it it was cleaned up in followup CL(s).",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31ba8750_4cadc5d7",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T20:58:57Z",
+      "side": 1,
+      "message": "I do not think you need to do this regulator_put() as it was obtained via devm.",
+      "revId": "af9a0b5bbb8865bfc22f1e432f0cb5b532f1244f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

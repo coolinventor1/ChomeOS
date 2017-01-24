@@ -52,6 +52,24 @@
       "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c804e64f_57c18482",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-01-24T02:22:36Z",
+      "side": 1,
+      "message": "I think the better way to avoid case referred by Sean is to make sure PSR FLUSH TIMEOUT_MS does not too short.\n\nWe may hit the case below with Sean\u0027s changes:\n1. psr_set_state(psr_disable)\u003c----called by rockchip_drm_do_flush\n2. psr_set_state(psr_enable)\u003c----called by delayed work\n3. mode_delay_work\u003c----called by rockchip_drm_do_flush\n4. psr_set_state(psr_flush)\u003c----called by rockchip_drm_do_flush\n\nIn this case, we still count the psr_set_state(psr_flush) running time to PSR_FLUSH_TIMEOUT_MS.",
+      "parentUuid": "4842b67f_ec9b935f",
+      "revId": "339b867a3b423f2d0dd3e6525b77519134f01692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

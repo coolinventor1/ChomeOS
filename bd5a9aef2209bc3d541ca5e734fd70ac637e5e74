@@ -116,6 +116,24 @@
     },
     {
       "key": {
+        "uuid": "e828cac7_cd64bd26",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:22:21Z",
+      "side": 1,
+      "message": "We don\u0027t want it running. If the work races with rockchip_dfi_calc_floor_threshold, we could end up not disabling the floor threshold for the throttle time.",
+      "parentUuid": "e828cac7_0a819b9d",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e828cac7_ca12e37d",
         "filename": "drivers/devfreq/rk3399_dmc.c",
         "patchSetId": 4
@@ -161,6 +179,24 @@
       "writtenOn": "2017-01-24T00:42:43Z",
       "side": 1,
       "message": "Hmm, not your patch, but why explicit put? You used devm_regulator_get() to get it, it should clean up automacally.",
+      "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e828cac7_cd3dddfa",
+        "filename": "drivers/devfreq/rk3399_dmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-01-24T01:22:21Z",
+      "side": 1,
+      "message": "I\u0027ll write another patch to do this.",
+      "parentUuid": "e828cac7_8a5aab5d",
       "revId": "bd5a9aef2209bc3d541ca5e734fd70ac637e5e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
